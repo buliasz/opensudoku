@@ -16,6 +16,7 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="1" />
 
         <Button
@@ -23,6 +24,7 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="2" />
 
         <Button
@@ -30,13 +32,31 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="3" />
+
+        <Button
+            android:id="@+id/button_clear"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
+            android:text="C" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_weight="1"
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/button_4"
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="4" />
 
         <Button
@@ -44,7 +64,16 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="5" />
+
+        <Button
+            android:id="@+id/button_6"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
+            android:text="6" />
 
         <ImageButton
             android:id="@+id/switch_num_note"
@@ -62,17 +91,11 @@
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/button_6"
-            android:layout_width="fill_parent"
-            android:layout_height="fill_parent"
-            android:layout_weight="1"
-            android:text="6" />
-
-        <Button
             android:id="@+id/button_7"
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="7" />
 
         <Button
@@ -80,6 +103,7 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="8" />
 
         <Button
@@ -87,14 +111,8 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="9" />
-
-        <Button
-            android:id="@+id/button_clear"
-            android:layout_width="fill_parent"
-            android:layout_height="fill_parent"
-            android:layout_weight="1"
-            android:text="C" />
 
         <Button
             android:id="@+id/switch_input_mode"
