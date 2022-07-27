@@ -1,15 +1,15 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 32
     buildToolsVersion "29.0.3"
 
     defaultConfig {
         applicationId "org.moire.opensudoku"
         minSdkVersion 19
-        targetSdkVersion 30
-        versionCode 20210622
-        versionName "3.8.0"
+        targetSdkVersion 32
+        versionCode 20220727
+        versionName "3.8.1"
 
         vectorDrawables.useSupportLibrary true
     }
@@ -41,8 +41,8 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'androidx.preference:preference:1.1.1'
+    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'androidx.preference:preference:1.2.0'
 
     implementation 'net.margaritov.preference.colorpicker.ColorPickerPreference:ColorPickerPreference:1.0.0'
     // TODO: Migrate entirely to AndroidX Preference, using this version with it
