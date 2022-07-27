@@ -6,32 +6,16 @@
     <string name="puzzle_folders">Open Sudokuko sudokuen karpetak</string>
 
     <string name="version">%s bertsioa</string>
-    <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
-    <string name="email" translatable="false">&lt;opensudoku@moire.org&gt;</string>
     <string name="send_me_bugs">
 		Akatsik aurkitzen baduzu, jar zaitez nirekin harremanetan e-posta
 		bidez edo erabili proiektuaren webguneko arazo-bilatzailea.
 	</string>
 
     <string name="current_developers_label">Gaur egungo garatzailea</string>
-    <string name="current_developers" translatable="false">Óscar García Amor</string>
 
     <string name="old_developers_label">Garatzaile zaharrak</string>
-    <string name="old_developers" translatable="false">Roman Mašek</string>
 
     <string name="localization_contributors_label">Itzulpenerako kolaboratzaileak</string>
-    <string name="localization_contributors" translatable="false">
-        Vit Hnilica\n
-        Martin Sobola\n
-        Martin Helff\n
-        Diego Pierotto\n
-        Gokay Can Kayki\n
-        Paulo Schopf\n
-        Joaquim Pedroto Costa\n
-        @madcrow\n
-        @Tubix\n
-		Porrumentzio
-    </string>
 
     <string name="close">Itxi</string>
     <string name="clear">Garbitu</string>
@@ -249,13 +233,6 @@
 		berbereko botoia hautatuko da (eta alderantziz).
     </string>
     <string name="contributors_label">Kolaboratzaileak</string>
-    <string name="contributors" translatable="false">
-        Sergey Pimanov\n
-        @TacoTheDank\n
-        @steve3424\n
-        Chris Lane\n
-        Justin Nordin
-    </string>
 
     <!-- Strings added/changed in 2.5.0 -->
     <string name="game_state_not_started">Hasi gabea</string>

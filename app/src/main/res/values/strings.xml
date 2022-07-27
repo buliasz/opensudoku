@@ -7,7 +7,8 @@
 
     <string name="version">Version %s</string>
     <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
-    <string name="email" translatable="false">&lt;opensudoku@moire.org&gt;</string>
+    <string name="issues" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/issues</string>
+    <string name="email" translatable="false">&lt;contact-project+opensudoku-opensudoku-support@incoming.gitlab.com&gt;</string>
     <string name="send_me_bugs">
         If you run into a bug, don\'t hesitate to contact me by e-mail
 		or use the issue tracker on the project\'s homepage.
@@ -30,7 +31,8 @@
         Joaquim Pedroto Costa\n
         @madcrow\n
         @Tubix\n
-        @ceskyDJ
+        @ceskyDJ\n
+        @fabpolli
     </string>
 
     <string name="close">Close</string>

@@ -46,6 +46,15 @@
             android:layout_marginBottom="6dp"
             android:autoLink="all"
             android:gravity="center_horizontal"
+            android:text="@string/issues" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:autoLink="all"
+            android:gravity="center_horizontal"
             android:text="@string/email" />
 
         <TextView
