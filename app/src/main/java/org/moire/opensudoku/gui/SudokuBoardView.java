@@ -394,6 +394,9 @@ public class SudokuBoardView extends View {
         mCellNotePaint.setTextSize((mCellHeight - mNoteTop * 2) / 3.0f);
 
         computeSectorLineWidth(width, height);
+
+        mBackgroundColorSelected.setStyle(Paint.Style.STROKE);
+        mBackgroundColorSelected.setStrokeWidth(mSectorLineWidth);
     }
 
     private void computeSectorLineWidth(int widthInPx, int heightInPx) {
@@ -450,8 +453,7 @@ public class SudokuBoardView extends View {
                     cellTop = Math.round((row * mCellHeight) + paddingTop);
 
                     // draw read-only field background
-                    if (!cell.isEditable() && hasBackgroundColorReadOnly &&
-                            (mSelectedCell == null || mSelectedCell != cell)) {
+                    if (!cell.isEditable() && hasBackgroundColorReadOnly) {
                         if (mBackgroundColorReadOnly.getColor() != NO_COLOR) {
                             canvas.drawRect(
                                     cellLeft, cellTop,
@@ -501,16 +503,6 @@ public class SudokuBoardView extends View {
                 }
             }
 
-            // highlight selected cell
-            if (!mReadonly && mSelectedCell != null) {
-                cellLeft = Math.round(mSelectedCell.getColumnIndex() * mCellWidth) + paddingLeft;
-                cellTop = Math.round(mSelectedCell.getRowIndex() * mCellHeight) + paddingTop;
-                canvas.drawRect(
-                        cellLeft, cellTop,
-                        cellLeft + mCellWidth, cellTop + mCellHeight,
-                        mBackgroundColorSelected);
-            }
-
             // visually highlight cell under the finger (to cope with touch screen
             // imprecision)
             if (mHighlightTouchedCell && mTouchedCell != null) {
@@ -524,6 +516,23 @@ public class SudokuBoardView extends View {
                         paddingLeft, cellTop,
                         width, cellTop + mCellHeight,
                         mBackgroundColorTouched);
+            }
+
+
+            // highlight selected cell
+            if (!mReadonly && mSelectedCell != null) {
+                cellLeft = Math.round(mSelectedCell.getColumnIndex() * mCellWidth) + paddingLeft;
+                cellTop = Math.round(mSelectedCell.getRowIndex() * mCellHeight) + paddingTop;
+
+                // The stroke is drawn half inside and half outside the given rect. This looks odd
+                // when the highlighted cell is at an edge/corner of the grid, as part of the stroke
+                // is cut-off. Compensate by adjusting the rect's bounds by half the stroke width to
+                // move it entirely inside the cell.
+                float halfStrokeWidth = mBackgroundColorSelected.getStrokeWidth() / 2;
+                canvas.drawRect(
+                        cellLeft + halfStrokeWidth, cellTop + halfStrokeWidth,
+                        cellLeft + mCellWidth - halfStrokeWidth, cellTop + mCellHeight - halfStrokeWidth,
+                        mBackgroundColorSelected);
             }
 
             for (int row = 0; row < 9; row++) {
