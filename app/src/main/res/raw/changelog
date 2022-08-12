@@ -1,6 +1,10 @@
 <html>
 <head><style type="text/css">body {font-size: smaller;}</style></head>
 <body>
+  <b>3.9.0</b>
+  <ul>
+    <li>Now a frame is drawn around the selected cell making it easier to know which cell it is. Thanks @nikclayton!</li>
+  </ul>
   <b>3.8.1</b>
   <ul>
     <li>The keyboard layout has been modified and the numbers are now larger.</li>
