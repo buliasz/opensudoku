@@ -42,3 +42,21 @@ merge request to be rejected without even checking it.
 
 Commits must be signed. [See here how to set it
 up](https://docs.gitlab.com/ee/user/project/repository/gpg_signed_commits/).
+
+## Tips
+
+### Keep your fork up to date
+
+To keep your fork of the repository up to date
+
+1. Add the official repository as a remote (e.g., called `upstream`)
+
+```shell
+git remote add upstream git@gitlab.com:opensudoku/opensudoku.git
+```
+
+2. Periodically pull that in to your forked copy of the `develop` branch.
+
+```shell
+git pull upstream develop
+```
