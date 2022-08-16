@@ -73,6 +73,9 @@ public class IMNumpad extends InputMethod {
                         break;
                     case MODE_EDIT_VALUE:
                         if (selNumber >= 0 && selNumber <= 9) {
+                            if (selCell.getValue() == selNumber) {
+                                selNumber = 0;
+                            }
                             mGame.setCellValue(selCell, selNumber);
                             mBoard.setHighlightedValue(selNumber);
                             if (isMoveCellSelectionOnPress()) {
