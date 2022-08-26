@@ -134,7 +134,7 @@
 
 
     <string name="game">Gioco</string>
-    <string name="show_hints">Suggerimenti primo avvio</string>
+    <string name="show_hints">Suggerimenti al primo avvio</string>
     <string name="show_hints_summary">Mostra suggerimenti sui controlli del gioco.</string>
     <string name="show_time">Mostra tempo</string>
     <string name="show_time_summary">Mostra tempo durante il gioco.</string>
@@ -258,4 +258,89 @@
 
     <string name="default_backgroundColorHighlighted">Sfondo cella evidenziata</string>
     <string name="default_backgroundColorHighlighted_summary">Colore di sfondo della cella evidenziata.</string>
+    <!-- Strings added/changed in 2.6.0 -->
+    <string name="solve_puzzle">Risolvi rompicapo</string>
+    <string name="solve_puzzle_confirm">Sei sicuro di voler vedere la soluzione?</string>
+    <string name="used_solver">Hai usato il risolutore per vedere la soluzione!</string>
+    <string name="puzzle_not_solved">Questo rompicapo non ha nessuna soluzione.</string>
+
+    <string name="solver_hint">Aiuto</string>
+    <string name="hint_confirm">Verrà inserito il valore corretto nella cella selezionata. Vuoi continuare?</string>
+    <string name="cannot_give_hint">Non puoi ricevere aiuto per quella cella.</string>
+
+    <string name="check_solvabitily">Verifica risolvibilità</string>
+    <string name="puzzle_solvable">Questo rompicapo ha una soluzione.</string>
+
+    <string name="copy_from_existing_theme">Copia da tema esistente…</string>
+
+    <!-- Strings added/changed in 3.0.0 -->
+    <string name="theme_default">Scuro</string>
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_latte">Caffé latte</string>
+    <string name="theme_espresso">Espresso</string>
+    <string name="theme_sunrise">Alva</string>
+    <string name="theme_honeybee">Ape</string>
+    <string name="theme_crystal">Cristallo</string>
+    <string name="theme_midnight_blue">Blu notte</string>
+    <string name="theme_emerald">Smeraldo</string>
+    <string name="theme_forest">Foresta</string>
+    <string name="theme_amethyst">Ametista</string>
+    <string name="theme_ruby">Rubino</string>
+
+    <string name="is_light_theme_title">Tema chiaro</string>
+    <string name="is_light_theme_summary">Cambia se i colori dell'app sono basati sul tema chiaro o scuro.</string>
+    <string name="app_color_primary_title">Colore primario app</string>
+    <string name="app_color_primary_summary">Questo colore è utilizzato per lo sfondo della barra del titolo.</string>
+    <string name="app_color_secondary_title">Colore secondario app</string>
+    <string name="app_color_secondary_summary">Questo colore è usato per la barra di stato di Android e solitamente è una tonalità più scura del colore primario.</string>
+    <string name="app_color_accent_title">Colore evidenziazione</string>
+    <string name="app_color_accent_summary">Questo colore è utilizzato per evidenziare vari controlli dell'interfaccia grafica.</string>
+    <string name="app_color_button_title">Colore pulsanti</string>
+    <string name="app_color_button_summary">Questo colore è usato per i pulsanti.</string>
+
+    <string name="highlight_similar_notes">Evidenzia note simili</string>
+    <string name="highlight_similar_notes_summary">Evidenzia celle contenenti note simili</string>
+
+    <string name="resume">Riprendi</string>
+    <string name="sudoku_lists">Lista Sudoku</string>
+
+    <!-- Strings added/changed in 3.1.0 -->
+    <string name="undo_to_before_mistake">Annulla fino al precedente errore</string>
+    <string name="undo_to_before_mistake_confirm">Sei sicuro di voler annullare tutte le azioni fino ad uno stato di risolvibilità del rompicapo??</string>
+
+    <!-- Strings added/changed in 3.2.0 -->
+    <string name="remove_notes_title">Rimuovi le note su inserimento di un numero</string>
+    <string name="remove_notes_summary">Rimuove automaticamente le note dalla stessa colonna, riga, riquadro quando viene inserito un numero</string>
+
+    <string name="create_from_single_color">Crea da colore singolo…</string>
+
+    <!-- Strings added/changed in 3.3.0 -->
+    <string name="show_sudoku_lists_on_startup_title">Mosta la lista dei Sudoku all'avvio</string>
+    <string name="show_sudoku_lists_on_startup_summary">Mosta la lista dei Sudoku all'avvio e salta la schermata principale.</string>
+    <string name="app_startup_category">Avvio applicazione</string>
+
+    <!-- Strings added/changed in 3.4.0 -->
+    <string name="sort">Ordina</string>
+    <string name="sort_puzzles_by">Ordina i rompicapo per</string>
+    <string name="sort_creation_date">Data creazione</string>
+    <string name="sort_play_time">Tempo di gioco</string>
+    <string name="sort_last_played">Ultimi giocati</string>
+
+    <!-- Strings added/changed in 3.7.0 -->
+    <string name="pasted_from_clipboard">Incolla dagli appunti</string>
+    <string name="copied_to_clipboard">Copiato negli appunti</string>
+
+    <string name="invalid_puzzle_format">Formato rompicapo non valido</string>
+    <string name="invalid_mime_type">Tipo MIME non valido, verificare contenuto appunti</string>
+
+    <!-- Strings added/changed in 3.x.x -->
+    <string name="reset_all_puzzles">Azzera tutto</string>
+    <string name="reset_all_puzzles_confirm">Sei sicuro di voler azzerare tutti i rompicapo di questa cartella?</string>
+
+    <string name="fill_all_notes">Compila le note con tutti i valori</string>
+
+    <string name="sort_order_ascending">ASC</string>
+    <string name="sort_order_descending">DESC</string>
+
+    <string name="press_color_to_apply">Premi sul colore per applicare</string>
 </resources>
