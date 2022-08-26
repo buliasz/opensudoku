@@ -3,7 +3,11 @@
 <body>
   <b>3.9.0</b>
   <ul>
-    <li>Now a frame is drawn around the selected cell making it easier to know which cell it is. Thanks @nikclayton!</li>
+    <li>UI updated to use Material Design.</li>
+    <li>The buttons now have BIGGER numbers.</li>
+    <li>Now a frame is drawn around the selected cell making it easier to know which cell it is.</li>
+    <li>Thanks @nikclayton for all new features!</li>
+    <li>Italian translation updated. Thanks @fabpolli!</li>
   </ul>
   <b>3.8.1</b>
   <ul>

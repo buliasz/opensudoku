@@ -288,13 +288,13 @@
     <string name="theme_ruby">Rubino</string>
 
     <string name="is_light_theme_title">Tema chiaro</string>
-    <string name="is_light_theme_summary">Cambia se i colori dell'app sono basati sul tema chiaro o scuro.</string>
+    <string name="is_light_theme_summary">Cambia se i colori dell\'app sono basati sul tema chiaro o scuro.</string>
     <string name="app_color_primary_title">Colore primario app</string>
     <string name="app_color_primary_summary">Questo colore è utilizzato per lo sfondo della barra del titolo.</string>
     <string name="app_color_secondary_title">Colore secondario app</string>
     <string name="app_color_secondary_summary">Questo colore è usato per la barra di stato di Android e solitamente è una tonalità più scura del colore primario.</string>
     <string name="app_color_accent_title">Colore evidenziazione</string>
-    <string name="app_color_accent_summary">Questo colore è utilizzato per evidenziare vari controlli dell'interfaccia grafica.</string>
+    <string name="app_color_accent_summary">Questo colore è utilizzato per evidenziare vari controlli dell\'interfaccia grafica.</string>
     <string name="app_color_button_title">Colore pulsanti</string>
     <string name="app_color_button_summary">Questo colore è usato per i pulsanti.</string>
 
@@ -315,8 +315,8 @@
     <string name="create_from_single_color">Crea da colore singolo…</string>
 
     <!-- Strings added/changed in 3.3.0 -->
-    <string name="show_sudoku_lists_on_startup_title">Mosta la lista dei Sudoku all'avvio</string>
-    <string name="show_sudoku_lists_on_startup_summary">Mosta la lista dei Sudoku all'avvio e salta la schermata principale.</string>
+    <string name="show_sudoku_lists_on_startup_title">Mosta la lista dei Sudoku all\'avvio</string>
+    <string name="show_sudoku_lists_on_startup_summary">Mosta la lista dei Sudoku all\'avvio e salta la schermata principale.</string>
     <string name="app_startup_category">Avvio applicazione</string>
 
     <!-- Strings added/changed in 3.4.0 -->
