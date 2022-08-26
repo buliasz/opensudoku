@@ -24,8 +24,9 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.widget.Button;
-import android.widget.ImageButton;
+
+import com.airbnb.paris.Paris;
+import com.google.android.material.button.MaterialButton;
 
 import org.moire.opensudoku.R;
 import org.moire.opensudoku.game.Cell;
@@ -34,9 +35,10 @@ import org.moire.opensudoku.game.CellCollection.OnChangeListener;
 import org.moire.opensudoku.game.CellNote;
 import org.moire.opensudoku.game.SudokuGame;
 import org.moire.opensudoku.gui.HintsQueue;
+import org.moire.opensudoku.gui.IconButton;
+import org.moire.opensudoku.gui.NumberButton;
 import org.moire.opensudoku.gui.SudokuBoardView;
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle;
-import org.moire.opensudoku.utils.ThemeUtils;
 
 import java.util.HashMap;
 import java.util.List;
@@ -50,11 +52,12 @@ public class IMNumpad extends InputMethod {
     private boolean mHighlightCompletedValues = true;
     private boolean mShowNumberTotals = false;
     private Cell mSelectedCell;
-    private ImageButton mSwitchNumNoteButton;
+    private MaterialButton mSwitchNumNoteButton;
+    private IconButton mClearButton;
 
     private int mEditMode = MODE_EDIT_VALUE;
 
-    private Map<Integer, Button> mNumberButtons;
+    private Map<Integer, NumberButton> mNumberButtons;
     private OnClickListener mNumberButtonClick = new OnClickListener() {
 
         @Override
@@ -147,13 +150,17 @@ public class IMNumpad extends InputMethod {
         mNumberButtons.put(7, controlPanel.findViewById(R.id.button_7));
         mNumberButtons.put(8, controlPanel.findViewById(R.id.button_8));
         mNumberButtons.put(9, controlPanel.findViewById(R.id.button_9));
-        mNumberButtons.put(0, controlPanel.findViewById(R.id.button_clear));
 
         for (Integer num : mNumberButtons.keySet()) {
-            Button b = mNumberButtons.get(num);
+            NumberButton b = mNumberButtons.get(num);
             b.setTag(num);
             b.setOnClickListener(mNumberButtonClick);
+            b.setShowNumbersPlaced(mShowNumberTotals);
         }
+
+        mClearButton = controlPanel.findViewById(R.id.button_clear);
+        mClearButton.setTag(0);
+        mClearButton.setOnClickListener(mNumberButtonClick);
 
         mSwitchNumNoteButton = controlPanel.findViewById(R.id.switch_num_note);
         mSwitchNumNoteButton.setOnClickListener(v -> {
@@ -198,33 +205,20 @@ public class IMNumpad extends InputMethod {
     }
 
     private void update() {
-        switch (mEditMode) {
-            case MODE_EDIT_NOTE:
-                mSwitchNumNoteButton.setImageResource(R.drawable.ic_edit_white);
-                break;
-            case MODE_EDIT_VALUE:
-                mSwitchNumNoteButton.setImageResource(R.drawable.ic_edit_grey);
-                break;
-        }
+        mSwitchNumNoteButton.setChecked(mEditMode == MODE_EDIT_NOTE);
 
         if (mEditMode == MODE_EDIT_VALUE) {
             int selectedNumber = mSelectedCell == null ? 0 : mSelectedCell.getValue();
-            for (Button b : mNumberButtons.values()) {
-                if (b.getTag().equals(selectedNumber)) {
-                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT);
-                } else {
-                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.DEFAULT);
-                }
+            for (NumberButton b : mNumberButtons.values()) {
+                b.setMode(mEditMode);
+                b.setChecked(b.getTag().equals(selectedNumber));
             }
         } else {
             CellNote note = mSelectedCell == null ? new CellNote() : mSelectedCell.getNote();
             List<Integer> notedNumbers = note.getNotedNumbers();
-            for (Button b : mNumberButtons.values()) {
-                if (notedNumbers.contains(b.getTag())) {
-                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT);
-                } else {
-                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.DEFAULT);
-                }
+            for (NumberButton b : mNumberButtons.values()) {
+                b.setMode(mEditMode);
+                b.setChecked(notedNumbers.contains(b.getTag()));
             }
         }
 
@@ -237,18 +231,30 @@ public class IMNumpad extends InputMethod {
             for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
                 boolean highlightValue = entry.getValue() >= CellCollection.SUDOKU_SIZE;
                 boolean selected = entry.getKey() == selectedNumber;
-                Button b = mNumberButtons.get(entry.getKey());
-                if (highlightValue && !selected) {
-                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT_HIGHCONTRAST);
-                }
+                MaterialButton b = mNumberButtons.get(entry.getKey());
+                Paris.style(b).apply(!highlightValue || selected ? R.style.keypadButton : R.style.keypadButton_Tonal);
             }
         }
 
-        if (mShowNumberTotals) {
-            for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
-                Button b = mNumberButtons.get(entry.getKey());
-                b.setText(entry.getKey() + " (" + entry.getValue() + ")");
+        // Enable/disable keypad buttons depending on the editable state of the selected cell
+        if (mSelectedCell != null) {
+            boolean editable = mSelectedCell.isEditable();
+            for (NumberButton b : mNumberButtons.values()) {
+                b.setEnabled(editable);
             }
+            mClearButton.setEnabled(editable);
+            // Hack: The Material style names aren't fully used through styles.xml yet. Until they
+            // are, adjust the alpha for the enabled/disabled clear button consistent with
+            // m3_text_button_foreground_color_selector.xml.
+            if (editable) {
+                mClearButton.setAlpha(1f);
+            } else {
+                mClearButton.setAlpha(0.38f);
+            }
+        }
+        for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
+            NumberButton b = mNumberButtons.get(entry.getKey());
+            b.setNumbersPlaced(entry.getValue());
         }
     }
 
