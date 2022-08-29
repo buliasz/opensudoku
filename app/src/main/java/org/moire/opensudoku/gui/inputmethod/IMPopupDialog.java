@@ -58,6 +58,8 @@ public class IMPopupDialog extends Dialog {
     // selected numbers on "Edit note" tab
     private Set<Integer> mNoteSelectedNumbers = new HashSet<>();
 
+    private boolean mShowNumberTotals = false;
+
     private OnNumberEditListener mOnNumberEditListener;
     private OnNoteEditListener mOnNoteEditListener;
     /**
@@ -148,6 +150,16 @@ public class IMPopupDialog extends Dialog {
      */
     public void setOnNoteEditListener(OnNoteEditListener l) {
         mOnNoteEditListener = l;
+    }
+
+    public void setShowNumberTotals(boolean showNumberTotals) {
+        if (mShowNumberTotals == showNumberTotals) {
+            return;
+        }
+        mShowNumberTotals = showNumberTotals;
+        for (NumberButton b : mNumberButtons.values()) {
+            b.setShowNumbersPlaced(mShowNumberTotals);
+        }
     }
 
     public void resetButtons() {
