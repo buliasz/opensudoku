@@ -15,26 +15,26 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_1"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="1" />
+                android:textOff="1"
+                android:textOn="1" />
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_2"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="2" />
+                android:textOff="2"
+                android:textOn="2" />
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_3"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="3" />
+                android:textOff="3"
+                android:textOn="3" />
 
         </TableRow>
 
@@ -43,26 +43,26 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_4"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="4" />
+                android:textOff="4"
+                android:textOn="4" />
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_5"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="5" />
+                android:textOff="5"
+                android:textOn="5" />
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_6"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="6" />
+                android:textOff="6"
+                android:textOn="6" />
 
         </TableRow>
 
@@ -71,26 +71,26 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_7"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="7" />
+                android:textOff="7"
+                android:textOn="7" />
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_8"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="8" />
+                android:textOff="8"
+                android:textOn="8" />
 
-            <org.moire.opensudoku.gui.NumberButton
+            <ToggleButton
                 android:id="@+id/button_9"
-                style="@style/keypadButton"
                 android:layout_width="95dp"
                 android:layout_height="70dp"
-                android:text="9" />
+                android:textOff="9"
+                android:textOn="9" />
 
         </TableRow>
 
@@ -101,14 +101,12 @@
 
             <Button
                 android:id="@+id/button_clear"
-                style="@style/Widget.Material3.Button.TextButton.Dialog"
                 android:layout_width="fill_parent"
                 android:layout_height="70dp"
                 android:text="@string/clear" />
 
             <Button
                 android:id="@+id/button_close"
-                style="@style/Widget.Material3.Button.TextButton.Dialog"
                 android:layout_width="fill_parent"
                 android:layout_height="70dp"
                 android:layout_span="2"

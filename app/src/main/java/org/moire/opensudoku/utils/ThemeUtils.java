@@ -5,7 +5,10 @@ import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.ContextThemeWrapper;
+import android.widget.TextView;
 
 import androidx.preference.PreferenceManager;
 
@@ -360,6 +363,10 @@ public class ThemeUtils {
         return gameSettings.getString("theme", "opensudoku");
     }
 
+    public static int getThemeResourceIdFromPreferences(Context context) {
+        return getThemeResourceIdFromString(getCurrentThemeFromPreferences(context));
+    }
+
     public static void setThemeFromPreferences(Context context) {
         String theme = getCurrentThemeFromPreferences(context);
         context.setTheme(getThemeResourceIdFromString(theme));
@@ -384,6 +391,27 @@ public class ThemeUtils {
         int[] attributes = {styleAttribute};
         TypedArray themeStyles = context.getTheme().obtainStyledAttributes(attributes);
         return themeStyles.getResourceId(0, 0);
+    }
+
+    public static void applyIMButtonStateToView(TextView view, IMButtonStyle style) {
+        switch (style) {
+            case DEFAULT:
+                view.getBackground().setColorFilter(null);
+                view.setTextColor(getCurrentThemeColor(view.getContext(), android.R.attr.textColorPrimary));
+                break;
+
+            case ACCENT:
+                view.getBackground().setColorFilter(new PorterDuffColorFilter(
+                        getCurrentThemeColor(view.getContext(), android.R.attr.colorAccent), PorterDuff.Mode.SRC_ATOP));
+                view.setTextColor(getCurrentThemeColor(view.getContext(), android.R.attr.textColorPrimaryInverse));
+                break;
+
+            case ACCENT_HIGHCONTRAST:
+                view.getBackground().setColorFilter(new PorterDuffColorFilter(
+                        getCurrentThemeColor(view.getContext(), android.R.attr.textColorPrimaryInverse), PorterDuff.Mode.SRC_ATOP));
+                view.setTextColor(getCurrentThemeColor(view.getContext(), android.R.attr.textColorPrimary));
+                break;
+        }
     }
 
     public static void applyCustomThemeToSudokuBoardViewFromContext(SudokuBoardView board, Context context) {
@@ -507,5 +535,11 @@ public class ThemeUtils {
 
     public static int getButtonColorResourceId(Context context, int color) {
         return getColorResourceIdHelper(context, "colorButtonNormal_", color);
+    }
+
+    public enum IMButtonStyle {
+        DEFAULT,            // no background tint, default text color
+        ACCENT,             // accent background tint, inverse text color
+        ACCENT_HIGHCONTRAST // inverse text color background, default text color
     }
 }

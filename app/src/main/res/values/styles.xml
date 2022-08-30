@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme" parent="Theme.Material3.Light" />
+    <style name="Theme" parent="Theme.AppCompat" />
 
     <style name="Theme.Default">
         <item name="colorPrimary">@color/default_backgroundColorTouched</item>
@@ -20,7 +20,7 @@
         <item name="backgroundColorHighlighted">@color/default_backgroundColorHighlighted</item>
     </style>
 
-    <style name="Theme.OpenSudoku" parent="Theme.Material3.Light">
+    <style name="Theme.OpenSudoku" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/opensudoku_colorPrimary</item>
         <item name="colorPrimaryDark">@color/opensudoku_colorPrimaryDark</item>
         <item name="colorAccent">@color/opensudoku_colorAccent</item>
@@ -35,20 +35,9 @@
         <item name="backgroundColorTouched">@color/opensudoku_colorAccent</item>
         <item name="backgroundColorSelected">@color/opensudoku_colorPrimaryDark</item>
         <item name="backgroundColorHighlighted">@color/opensudoku_colorPrimary</item>
-
-        <!-- Colors required by Material, see https://material.io/blog/android-material-theme-color -->
-
-        <!-- Foreground color for a button that is *not* enabled/checked -->
-        <item name="colorOnSurface">@color/grey_900</item>
-
-        <!-- Text color for a button that is enabled/checked -->
-        <item name="colorOnSecondaryContainer">@color/grey_200</item>
-
-        <!-- Background color for a button that is enabled/checked-->
-        <item name="colorSecondaryContainer">@color/opensudoku_colorPrimaryDark</item>
     </style>
 
-    <style name="Theme.AMOLED" parent="Theme.Material3.Dark">
+    <style name="Theme.AMOLED">
         <item name="lineColor">@color/opensudoku_colorPrimary</item>
         <item name="sectorLineColor">@color/opensudoku_colorPrimary</item>
         <item name="textColor">@android:color/white</item>
@@ -61,18 +50,12 @@
         <item name="backgroundColorSelected">@color/opensudoku_colorAccent</item>
         <item name="backgroundColorHighlighted">@color/opensudoku_colorAccent</item>
         <item name="android:background">@android:color/black</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorPrimary">@color/opensudoku_colorPrimary</item>
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">@android:color/white</item>
+        <item name="colorButtonNormal">@android:color/black</item>
     </style>
 
-    <style name="Theme.Latte" parent="Theme.Material3.Light">
-        <item name="colorPrimary">@color/brown_400</item>
-        <item name="colorPrimaryDark">@color/brown_600</item>
+    <style name="Theme.Latte" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">@color/amber_50</item>
+        <item name="colorPrimaryDark">@color/brown_100</item>
         <item name="colorAccent">@color/brown_600</item>
         <item name="lineColor">@color/brown_100</item>
         <item name="sectorLineColor">@color/brown_100</item>
@@ -85,17 +68,11 @@
         <item name="backgroundColorTouched">@color/brown_600</item>
         <item name="backgroundColorSelected">@color/amber_200</item>
         <item name="backgroundColorHighlighted">@color/amber_300</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">@color/brown_100</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">@color/brown_100</item>
     </style>
 
-    <style name="Theme.Espresso" parent="Theme.Material3.Dark">
-        <item name="colorPrimary">@color/brown_500</item>
-        <item name="colorPrimaryDark">@color/brown_700</item>
+    <style name="Theme.Espresso">
+        <item name="colorPrimary">@color/brown_700</item>
+        <item name="colorPrimaryDark">@color/brown_500</item>
         <item name="colorAccent">@color/yellow_200</item>
         <item name="lineColor">@color/brown_100</item>
         <item name="sectorLineColor">@color/brown_100</item>
@@ -108,15 +85,9 @@
         <item name="backgroundColorTouched">@color/yellow_500</item>
         <item name="backgroundColorSelected">@color/brown_300</item>
         <item name="backgroundColorHighlighted">@color/brown_400</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Sunrise" parent="Theme.Material3.Light">
+    <style name="Theme.Sunrise" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/orange_500</item>
         <item name="colorPrimaryDark">@color/orange_600</item>
         <item name="colorAccent">@color/pink_400</item>
@@ -131,15 +102,9 @@
         <item name="backgroundColorTouched">@color/pink_400</item>
         <item name="backgroundColorSelected">@color/red_100</item>
         <item name="backgroundColorHighlighted">@color/red_200</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.HoneyBee" parent="Theme.Material3.Dark">
+    <style name="Theme.HoneyBee">
         <item name="colorPrimary">@color/orange_600</item>
         <item name="colorPrimaryDark">@color/orange_700</item>
         <item name="colorAccent">@color/yellow_600</item>
@@ -154,15 +119,9 @@
         <item name="backgroundColorTouched">@color/yellow_600</item>
         <item name="backgroundColorSelected">@color/deep_orange_700</item>
         <item name="backgroundColorHighlighted">@color/deep_orange_800</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Crystal" parent="Theme.Material3.Light">
+    <style name="Theme.Crystal" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/light_blue_500</item>
         <item name="colorPrimaryDark">@color/light_blue_600</item>
         <item name="colorAccent">@color/cyan_A700</item>
@@ -177,15 +136,9 @@
         <item name="backgroundColorTouched">@color/purple_A400</item>
         <item name="backgroundColorSelected">@color/light_blue_300</item>
         <item name="backgroundColorHighlighted">@color/light_blue_200</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">@android:color/white</item>
     </style>
 
-    <style name="Theme.MidnightBlue" parent="Theme.Material3.Dark">
+    <style name="Theme.MidnightBlue">
         <item name="colorPrimary">@color/indigo_700</item>
         <item name="colorPrimaryDark">@color/indigo_500</item>
         <item name="colorAccent">@color/light_blue_A400</item>
@@ -200,15 +153,9 @@
         <item name="backgroundColorTouched">@color/light_blue_200</item>
         <item name="backgroundColorSelected">@color/light_blue_500</item>
         <item name="backgroundColorHighlighted">@color/light_blue_600</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Emerald" parent="Theme.Material3.Light">
+    <style name="Theme.Emerald" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/green_300</item>
         <item name="colorPrimaryDark">@color/green_400</item>
         <item name="colorAccent">@color/green_A700</item>
@@ -223,15 +170,9 @@
         <item name="backgroundColorTouched">@color/green_A700</item>
         <item name="backgroundColorSelected">@color/green_400</item>
         <item name="backgroundColorHighlighted">@color/green_300</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Forest" parent="Theme.Material3.Dark">
+    <style name="Theme.Forest">
         <item name="colorPrimary">@color/green_700</item>
         <item name="colorPrimaryDark">@color/green_500</item>
         <item name="colorAccent">@color/green_A400</item>
@@ -246,15 +187,9 @@
         <item name="backgroundColorTouched">@color/green_A400</item>
         <item name="backgroundColorSelected">@color/green_400</item>
         <item name="backgroundColorHighlighted">@color/green_300</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Amethyst" parent="Theme.Material3.Light">
+    <style name="Theme.Amethyst" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/purple_200</item>
         <item name="colorPrimaryDark">@color/purple_800</item>
         <item name="colorAccent">@color/purple_A400</item>
@@ -269,15 +204,9 @@
         <item name="backgroundColorTouched">@color/purple_A700</item>
         <item name="backgroundColorSelected">@color/purple_300</item>
         <item name="backgroundColorHighlighted">@color/purple_200</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">@android:color/white</item>
     </style>
 
-    <style name="Theme.Ruby" parent="Theme.Material3.Dark">
+    <style name="Theme.Ruby">
         <item name="colorPrimary">@color/red_700</item>
         <item name="colorPrimaryDark">@android:color/black</item>
         <item name="colorAccent">#FFFF0000</item>
@@ -292,15 +221,9 @@
         <item name="backgroundColorTouched">@color/red_A400</item>
         <item name="backgroundColorSelected">@color/red_800</item>
         <item name="backgroundColorHighlighted">@color/red_900</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Paper" parent="Theme.Material3.Dark">
+    <style name="Theme.Paper">
         <item name="colorPrimary">@color/default_backgroundColorTouched</item>
         <item name="colorPrimaryDark">@color/default_backgroundColorHighlighted</item>
         <item name="colorAccent">@color/blue_grey_200</item>
@@ -315,15 +238,9 @@
         <item name="backgroundColorTouched">@color/default_backgroundColorTouched</item>
         <item name="backgroundColorSelected">@color/default_backgroundColorSelected</item>
         <item name="backgroundColorHighlighted">@color/default_backgroundColorHighlighted</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.GraphPaper" parent="Theme.Material3.Dark">
+    <style name="Theme.GraphPaper">
         <item name="colorPrimary">@color/default_backgroundColorTouched</item>
         <item name="colorPrimaryDark">@color/default_backgroundColorHighlighted</item>
         <item name="colorAccent">@color/blue_grey_200</item>
@@ -337,15 +254,9 @@
         <item name="backgroundColorTouched">@color/default_backgroundColorTouched</item>
         <item name="backgroundColorSelected">@color/default_backgroundColorSelected</item>
         <item name="backgroundColorHighlighted">@color/default_backgroundColorHighlighted</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.Light" parent="Theme.Material3.Light">
+    <style name="Theme.Light" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/light_backgroundColorTouched</item>
         <item name="colorPrimaryDark">@color/light_backgroundColorHighlighted</item>
         <item name="colorAccent">@color/blue_grey_700</item>
@@ -360,15 +271,9 @@
         <item name="backgroundColorTouched">@color/light_backgroundColorTouched</item>
         <item name="backgroundColorSelected">@color/light_backgroundColorSelected</item>
         <item name="backgroundColorHighlighted">@color/light_backgroundColorHighlighted</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.PaperLight" parent="Theme.Material3.Light">
+    <style name="Theme.PaperLight" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/light_backgroundColorTouched</item>
         <item name="colorPrimaryDark">@color/light_backgroundColorHighlighted</item>
         <item name="colorAccent">@color/blue_grey_700</item>
@@ -383,15 +288,9 @@
         <item name="backgroundColorTouched">@color/light_backgroundColorTouched</item>
         <item name="backgroundColorSelected">@color/light_backgroundColorSelected</item>
         <item name="backgroundColorHighlighted">@color/light_backgroundColorHighlighted</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.GraphPaperLight" parent="Theme.Material3.Light">
+    <style name="Theme.GraphPaperLight" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/light_backgroundColorTouched</item>
         <item name="colorPrimaryDark">@color/light_backgroundColorHighlighted</item>
         <item name="colorAccent">@color/blue_grey_700</item>
@@ -405,15 +304,9 @@
         <item name="backgroundColorTouched">@color/light_backgroundColorTouched</item>
         <item name="backgroundColorSelected">@color/light_backgroundColorSelected</item>
         <item name="backgroundColorHighlighted">@color/light_backgroundColorHighlighted</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.HighContrast" parent="Theme.Material3.Dark">
+    <style name="Theme.HighContrast">
         <item name="colorPrimary">@color/highcontrast_highlight</item>
         <item name="colorPrimaryDark">@color/light_backgroundColorHighlighted</item>
         <item name="colorAccent">@color/highcontrast_bright</item>
@@ -428,15 +321,9 @@
         <item name="backgroundColorTouched">@color/highcontrast_select</item>
         <item name="backgroundColorSelected">@color/highcontrast_select</item>
         <item name="backgroundColorHighlighted">@color/highcontrast_highlight</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
-    <style name="Theme.InvertedHighContrast" parent="Theme.Material3.Light">
+    <style name="Theme.InvertedHighContrast" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">@color/highcontrast_invertedHighlight</item>
         <item name="colorPrimaryDark">@color/highcontrast_invertedSelect</item>
         <item name="colorAccent">@color/highcontrast_dark</item>
@@ -451,12 +338,6 @@
         <item name="backgroundColorTouched">@color/highcontrast_invertedSelect</item>
         <item name="backgroundColorSelected">@color/highcontrast_invertedSelect</item>
         <item name="backgroundColorHighlighted">@color/highcontrast_invertedHighlight</item>
-
-        <!-- Material 3 colors -->
-        <item name="colorOnPrimary">?attr/textColor</item>
-        <item name="colorOnSurface">?attr/textColor</item>
-        <item name="colorSecondaryContainer">?attr/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">?attr/textColor</item>
     </style>
 
     <!-- Support styles for customizing app UI theme. -->
@@ -4556,23 +4437,4 @@
         <item name="colorButtonNormal">@color/blue_grey_900</item>
     </style>
 
-    <!-- Buttons that show a number the user can select to enter, like a keypad -->
-    <style name="keypadButton" parent="@style/Widget.Material3.Button.IconButton">
-        <item name="android:checkable">true</item>
-        <item name="cornerRadius">4dp</item>
-    </style>
-
-    <style name="keypadButton.Tonal" parent="@style/Widget.Material3.Button.TonalButton">
-        <item name="android:checkable">true</item>
-        <item name="cornerRadius">4dp</item>
-    </style>
-
-    <!-- Buttons to switch between input modes -->
-    <style name="modeSwitchButton" parent="@style/Widget.Material3.Button.TonalButton">
-        <item name="android:checkable">false</item>
-        <item name="android:padding">0dp</item>
-        <item name="cornerRadius">4dp</item>
-        <item name="android:insetLeft">@dimen/m3_btn_inset</item>
-        <item name="android:insetRight">@dimen/m3_btn_inset</item>
-    </style>
 </resources>

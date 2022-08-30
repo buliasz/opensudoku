@@ -26,9 +26,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
-
-import com.airbnb.paris.Paris;
-import com.google.android.material.button.MaterialButton;
+import android.widget.ImageButton;
 
 import org.moire.opensudoku.R;
 import org.moire.opensudoku.game.Cell;
@@ -37,11 +35,10 @@ import org.moire.opensudoku.game.CellCollection.OnChangeListener;
 import org.moire.opensudoku.game.CellNote;
 import org.moire.opensudoku.game.SudokuGame;
 import org.moire.opensudoku.gui.HintsQueue;
-import org.moire.opensudoku.gui.IconButton;
-import org.moire.opensudoku.gui.NumberButton;
 import org.moire.opensudoku.gui.SudokuBoardView;
 import org.moire.opensudoku.gui.SudokuPlayActivity;
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle;
+import org.moire.opensudoku.utils.ThemeUtils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -66,9 +63,8 @@ public class IMSingleNumber extends InputMethod {
     private int mEditMode = MODE_EDIT_VALUE;
 
     private Handler mGuiHandler;
-    private Map<Integer, NumberButton> mNumberButtons;
-    private MaterialButton mSwitchNumNoteButton;
-    private IconButton mClearButton;
+    private Map<Integer, Button> mNumberButtons;
+    private ImageButton mSwitchNumNoteButton;
 
     private SudokuPlayActivity.OnSelectedNumberChangedListener mOnSelectedNumberChangedListener = null;
     private View.OnTouchListener mNumberButtonTouched = (view, motionEvent) -> {
@@ -174,19 +170,14 @@ public class IMSingleNumber extends InputMethod {
         mNumberButtons.put(7, controlPanel.findViewById(R.id.button_7));
         mNumberButtons.put(8, controlPanel.findViewById(R.id.button_8));
         mNumberButtons.put(9, controlPanel.findViewById(R.id.button_9));
+        mNumberButtons.put(0, controlPanel.findViewById(R.id.button_clear));
 
         for (Integer num : mNumberButtons.keySet()) {
-            NumberButton b = mNumberButtons.get(num);
+            Button b = mNumberButtons.get(num);
             b.setTag(num);
             b.setOnClickListener(mNumberButtonClicked);
             b.setOnTouchListener(mNumberButtonTouched);
-            b.setShowNumbersPlaced(mShowNumberTotals);
         }
-
-        mClearButton = controlPanel.findViewById(R.id.button_clear);
-        mClearButton.setTag(0);
-        mClearButton.setOnClickListener(mNumberButtonClicked);
-        mClearButton.setOnTouchListener(mNumberButtonTouched);
 
         mSwitchNumNoteButton = controlPanel.findViewById(R.id.switch_num_note);
         mSwitchNumNoteButton.setOnClickListener(v -> {
@@ -198,39 +189,55 @@ public class IMSingleNumber extends InputMethod {
     }
 
     private void update() {
-        mSwitchNumNoteButton.setChecked(mEditMode == MODE_EDIT_NOTE);
-        mClearButton.setChecked(mSelectedNumber == 0);
+        switch (mEditMode) {
+            case MODE_EDIT_NOTE:
+                mSwitchNumNoteButton.setImageResource(R.drawable.ic_edit_white);
+                break;
+            case MODE_EDIT_VALUE:
+                mSwitchNumNoteButton.setImageResource(R.drawable.ic_edit_grey);
+                break;
+        }
 
-        for (NumberButton b : mNumberButtons.values()) {
-            b.setMode(mEditMode);
-
-            if (b.getTag().equals(mSelectedNumber)) {
-                b.setChecked(true);
-                b.requestFocus();
-            } else {
-                b.setChecked(false);
+        // TODO: sometimes I change background too early and button stays in pressed state
+        // this is just ugly workaround
+        mGuiHandler.postDelayed(() -> {
+            for (Button b : mNumberButtons.values()) {
+                if (b.getTag().equals(mSelectedNumber)) {
+                    b.setTextAppearance(mContext, ThemeUtils.getCurrentThemeStyle(mContext, android.R.attr.textAppearanceLarge));
+                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT);
+                    b.requestFocus();
+                } else {
+                    b.setTextAppearance(mContext, ThemeUtils.getCurrentThemeStyle(mContext, android.R.attr.textAppearanceButton));
+                    ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.DEFAULT);
+                }
             }
-        }
 
-        Map<Integer, Integer> valuesUseCount = null;
-        if (mHighlightCompletedValues || mShowNumberTotals)
-            valuesUseCount = mGame.getCells().getValuesUseCount();
+            Map<Integer, Integer> valuesUseCount = null;
+            if (mHighlightCompletedValues || mShowNumberTotals)
+                valuesUseCount = mGame.getCells().getValuesUseCount();
 
-        if (mHighlightCompletedValues) {
-            for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
-                boolean highlightValue = entry.getValue() >= CellCollection.SUDOKU_SIZE;
-                boolean selected = entry.getKey() == mSelectedNumber;
-                MaterialButton b = mNumberButtons.get(entry.getKey());
-                Paris.style(b).apply(!highlightValue || selected ? R.style.keypadButton : R.style.keypadButton_Tonal);
+            if (mHighlightCompletedValues) {
+                for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
+                    boolean highlightValue = entry.getValue() >= CellCollection.SUDOKU_SIZE;
+                    boolean selected = entry.getKey() == mSelectedNumber;
+                    if (highlightValue && !selected) {
+                        ThemeUtils.applyIMButtonStateToView(mNumberButtons.get(entry.getKey()), ThemeUtils.IMButtonStyle.ACCENT_HIGHCONTRAST);
+                    }
+                }
             }
-        }
 
-        for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
-            NumberButton b = mNumberButtons.get(entry.getKey());
-            b.setNumbersPlaced(entry.getValue());
-        }
+            if (mShowNumberTotals) {
+                for (Map.Entry<Integer, Integer> entry : valuesUseCount.entrySet()) {
+                    Button b = mNumberButtons.get(entry.getKey());
+                    if (!b.getTag().equals(mSelectedNumber))
+                        b.setText(entry.getKey() + " (" + entry.getValue() + ")");
+                    else
+                        b.setText("" + entry.getKey());
+                }
+            }
 
-        mBoard.setHighlightedValue(mBoard.isReadOnly() ? 0 : mSelectedNumber);
+            mBoard.setHighlightedValue(mBoard.isReadOnly() ? 0 : mSelectedNumber);
+        }, 100);
     }
 
     @Override
@@ -278,10 +285,7 @@ public class IMSingleNumber extends InputMethod {
                 }
                 break;
             case MODE_EDIT_VALUE:
-                if (selNumber == 0) {
-                    mGame.setCellValue(cell, 0);
-                    mBoard.clearCellSelection();
-                } else if (selNumber > 0 && selNumber <= 9) {
+                if (selNumber >= 0 && selNumber <= 9) {
                     if (!mNumberButtons.get(selNumber).isEnabled()) {
                         // Number requested has been disabled but it is still selected. This means that
                         // this number can be no longer entered, however any of the existing fields

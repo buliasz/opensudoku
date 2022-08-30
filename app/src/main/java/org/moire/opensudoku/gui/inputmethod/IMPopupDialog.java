@@ -25,16 +25,16 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.TabHost;
 import android.widget.TabWidget;
-
-import com.google.android.material.button.MaterialButton;
+import android.widget.ToggleButton;
 
 import org.moire.opensudoku.R;
-import org.moire.opensudoku.gui.NumberButton;
+import org.moire.opensudoku.utils.ThemeUtils;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -49,9 +49,9 @@ public class IMPopupDialog extends Dialog {
     private TabHost mTabHost;
 
     // buttons from "Select number" tab
-    private Map<Integer, NumberButton> mNumberButtons = new HashMap<>();
+    private Map<Integer, Button> mNumberButtons = new HashMap<>();
     // buttons from "Edit note" tab
-    private Map<Integer, NumberButton> mNoteNumberButtons = new HashMap<>();
+    private Map<Integer, ToggleButton> mNoteNumberButtons = new HashMap<>();
 
     // selected number on "Select number" tab (0 if nothing is selected).
     private int mSelectedNumber;
@@ -78,13 +78,14 @@ public class IMPopupDialog extends Dialog {
     /**
      * Occurs when user checks or unchecks number in "Edit note" tab.
      */
-    private MaterialButton.OnCheckedChangeListener editNoteCheckedChangeListener = (buttonView, isChecked) -> {
+    private OnCheckedChangeListener editNoteCheckedChangeListener = (buttonView, isChecked) -> {
         Integer number = (Integer) buttonView.getTag();
         if (isChecked) {
             mNoteSelectedNumbers.add(number);
         } else {
             mNoteSelectedNumbers.remove(number);
         }
+        ThemeUtils.applyIMButtonStateToView(buttonView, isChecked ? ThemeUtils.IMButtonStyle.ACCENT : ThemeUtils.IMButtonStyle.DEFAULT);
     };
     /**
      * Occurs when user presses "Clear" button.
@@ -100,7 +101,7 @@ public class IMPopupDialog extends Dialog {
                 }
                 dismiss();
             } else {
-                for (MaterialButton b : mNoteNumberButtons.values()) {
+                for (ToggleButton b : mNoteNumberButtons.values()) {
                     b.setChecked(false);
                     mNoteSelectedNumbers.remove(b.getTag());
                 }
@@ -151,20 +152,26 @@ public class IMPopupDialog extends Dialog {
     }
 
     public void resetButtons() {
-        for (Map.Entry<Integer, NumberButton> entry : mNoteNumberButtons.entrySet()) {
-            entry.getValue().setChecked(false);
+        for (Map.Entry<Integer, ToggleButton> entry : mNoteNumberButtons.entrySet()) {
+            entry.getValue().setText("" + entry.getKey());
+            ThemeUtils.applyIMButtonStateToView(entry.getValue(), ThemeUtils.IMButtonStyle.DEFAULT);
         }
 
-        for (MaterialButton b : mNumberButtons.values()) {
-            b.setChecked(false);
+        for (Map.Entry<Integer, Button> entry : mNumberButtons.entrySet()) {
+            ThemeUtils.applyIMButtonStateToView(entry.getValue(), ThemeUtils.IMButtonStyle.DEFAULT);
         }
     }
 
+    // TODO: vsude jinde pouzivam misto number value
     public void updateNumber(Integer number) {
         mSelectedNumber = number;
-        for (Map.Entry<Integer, NumberButton> entry : mNumberButtons.entrySet()) {
-            NumberButton b = entry.getValue();
-            b.setChecked(entry.getKey().equals(mSelectedNumber));
+        for (Map.Entry<Integer, Button> entry : mNumberButtons.entrySet()) {
+            Button b = entry.getValue();
+            if (entry.getKey().equals(mSelectedNumber)) {
+                ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT);
+            } else {
+                ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.DEFAULT);
+            }
         }
     }
 
@@ -180,21 +187,29 @@ public class IMPopupDialog extends Dialog {
             mNoteSelectedNumbers.addAll(numbers);
         }
 
-        MaterialButton button;
+        ToggleButton toggleButton;
         for (Integer number : mNoteNumberButtons.keySet()) {
-            button = mNoteNumberButtons.get(number);
-            button.setChecked(mNoteSelectedNumbers.contains(number));
+            toggleButton = mNoteNumberButtons.get(number);
+            toggleButton.setChecked(mNoteSelectedNumbers.contains(number));
+            if (toggleButton.isChecked()) {
+                ThemeUtils.applyIMButtonStateToView(toggleButton, ThemeUtils.IMButtonStyle.ACCENT);
+            }
         }
     }
 
     public void highlightNumber(int number) {
-        MaterialButton b = mNumberButtons.get(number);
-        // Set color of completed and selected number
-        b.setChecked(number == mSelectedNumber);
+
+        Button b = mNumberButtons.get(number);
+        if (number == mSelectedNumber) {
+            // Set color of completed and selected number
+            ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT);
+        } else {
+            ThemeUtils.applyIMButtonStateToView(b, ThemeUtils.IMButtonStyle.ACCENT_HIGHCONTRAST);
+        }
     }
 
     public void setValueCount(int number, int count) {
-        mNumberButtons.get(number).setNumbersPlaced(count);
+        mNumberButtons.get(number).setText(number + " (" + count + ")");
     }
 
     /**
@@ -290,10 +305,9 @@ public class IMPopupDialog extends Dialog {
         mNoteNumberButtons.put(9, v.findViewById(R.id.button_9));
 
         for (Integer num : mNoteNumberButtons.keySet()) {
-            NumberButton b = mNoteNumberButtons.get(num);
+            ToggleButton b = mNoteNumberButtons.get(num);
             b.setTag(num);
-            b.addOnCheckedChangeListener(editNoteCheckedChangeListener);
-            b.setMode(NumberButton.MODE_EDIT_CORNER_NOTE);
+            b.setOnCheckedChangeListener(editNoteCheckedChangeListener);
         }
 
         Button closeButton = v.findViewById(R.id.button_close);
