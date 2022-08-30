@@ -66,6 +66,3 @@ was contributed to by Vit Hnilica, Martin Sobola, Martin Helff, and Diego Pierot
 
 * [Роман](https://github.com/D0ct0rZl0):
   * Added _reset all_ option in sudoku list menu
-
-* [Nik Clayton](https://gitlab.com/nikclayton):
-  * Improved highlighting of the selected cell

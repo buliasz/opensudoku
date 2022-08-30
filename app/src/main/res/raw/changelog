@@ -1,6 +1,10 @@
 <html>
 <head><style type="text/css">body {font-size: smaller;}</style></head>
 <body>
+  <b>3.9.2</b>
+  <ul>
+    <li>All user interface changes introduced in version 3.9.0 have been reverted, they need to go back to the oven.</li>
+  </ul>
   <b>3.9.1</b>
   <ul>
     <li>Fixed a problem with the dark theme that was using light colors as a base instead of dark colors.</li>
