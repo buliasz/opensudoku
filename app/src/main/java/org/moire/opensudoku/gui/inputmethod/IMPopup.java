@@ -99,7 +99,6 @@ public class IMPopup extends InputMethod {
             mEditCellDialog.setOnNumberEditListener(mOnNumberEditListener);
             mEditCellDialog.setOnNoteEditListener(mOnNoteEditListener);
             mEditCellDialog.setOnDismissListener(mOnPopupDismissedListener);
-            mEditCellDialog.setShowNumberTotals(mShowNumberTotals);
         }
 
     }
