@@ -55,7 +55,7 @@ To keep your fork of the repository up to date
 git remote add upstream git@gitlab.com:opensudoku/opensudoku.git
 ```
 
-2. Periodically pull that in to your forked copy of the `develop` branch.
+1. Periodically pull that in to your forked copy of the `develop` branch.
 
 ```shell
 git pull upstream develop

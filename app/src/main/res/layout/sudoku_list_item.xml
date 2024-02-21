@@ -1,67 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2009-2024 by original authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="6dp">
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:padding="6dp">
 
-    <org.moire.opensudoku.gui.SudokuBoardView
-        android:id="@+id/sudoku_board"
-        android:layout_width="100sp"
-        android:layout_height="100sp"
-        android:layout_marginEnd="6dp"
-        android:layout_marginRight="6dp" />
+	<org.moire.opensudoku.gui.SudokuBoardView android:id="@+id/board_view"
+		android:layout_width="100sp"
+		android:layout_height="100sp"
+		android:layout_marginEnd="6dp" />
 
-    <TextView
-        android:id="@+id/state"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_toEndOf="@+id/sudoku_board"
-        android:layout_toRightOf="@+id/sudoku_board"
-        android:text="State"
-        android:textAppearance="?android:attr/textAppearanceMedium" />
+	<TextView android:id="@+id/state"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_toEndOf="@+id/board_view"
+		android:text="State"
+		android:textAppearance="?android:attr/textAppearanceMedium"
+		tools:ignore="HardcodedText" />
 
-    <TextView
-        android:id="@+id/time"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8sp"
-        android:layout_marginLeft="8sp"
-        android:layout_toEndOf="@+id/state"
-        android:layout_toRightOf="@+id/state"
-        android:gravity="end"
-        android:text="00:00"
-        android:textAppearance="?android:attr/textAppearanceMedium" />
+	<TextView android:id="@+id/time"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="8sp"
+		android:layout_toEndOf="@+id/state"
+		android:gravity="end"
+		android:text="00:00"
+		android:textAppearance="?android:attr/textAppearanceMedium"
+		tools:ignore="HardcodedText" />
 
-    <TextView
-        android:id="@+id/last_played"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/state"
-        android:layout_marginTop="4sp"
-        android:layout_toEndOf="@+id/sudoku_board"
-        android:layout_toRightOf="@+id/sudoku_board"
-        android:text="last_played" />
+	<TextView android:id="@+id/last_played"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_below="@+id/state"
+		android:layout_marginTop="4sp"
+		android:layout_toEndOf="@+id/board_view"
+		android:text="last_played"
+		tools:ignore="HardcodedText" />
 
-    <TextView
-        android:id="@+id/created"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/last_played"
-        android:layout_marginTop="4sp"
-        android:layout_toEndOf="@+id/sudoku_board"
-        android:layout_toRightOf="@+id/sudoku_board"
-        android:text="created" />
+	<TextView android:id="@+id/created"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_below="@+id/last_played"
+		android:layout_marginTop="4sp"
+		android:layout_toEndOf="@+id/board_view"
+		android:text="created"
+		tools:ignore="HardcodedText" />
 
-    <TextView
-        android:id="@+id/note"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/created"
-        android:layout_marginTop="4sp"
-        android:layout_toEndOf="@+id/sudoku_board"
-        android:layout_toRightOf="@+id/sudoku_board"
-        android:text="note" />
+	<TextView android:id="@+id/user_note"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_below="@+id/created"
+		android:layout_marginTop="4sp"
+		android:layout_toEndOf="@+id/board_view"
+		android:text="note"
+		tools:ignore="HardcodedText" />
 
 </RelativeLayout>
