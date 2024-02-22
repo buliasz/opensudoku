@@ -142,7 +142,7 @@ class CommandStack(private val mCells: CellCollection) {
 		return lastCommand
 	}
 
-	fun deserialize(data: String?) {
+	fun deserialize(data: String?, makeAllCommandsManual: Boolean = false) {
 		if (data == null || data == "") {
 			return
 		}
@@ -151,6 +151,9 @@ class CommandStack(private val mCells: CellCollection) {
 		val stackSize = st.nextToken().toInt()
 		for (i in 0..<stackSize) {
 			val command: AbstractCommand = AbstractCommand.deserialize(st)
+			if (makeAllCommandsManual && command !is ManualActionCommand) {
+				push(ManualActionCommand())
+			}
 			push(command)
 		}
 	}

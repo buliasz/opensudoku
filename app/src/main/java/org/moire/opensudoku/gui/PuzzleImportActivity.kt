@@ -32,7 +32,6 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.gui.importing.AbstractImportTask
 import org.moire.opensudoku.gui.importing.OpenSudokuImportTask
-import org.moire.opensudoku.gui.importing.OpenSudokuV3ImportTask
 import org.moire.opensudoku.gui.importing.SdmImportTask
 import org.moire.opensudoku.gui.importing.SepbImportTask
 import org.moire.opensudoku.gui.importing.SepbRegex
@@ -139,8 +138,6 @@ class PuzzleImportActivity : ThemedActivity() {
 		@Suppress("RegExpSimplifiable")
 		importTask = if (cBufferStr.contains("<opensudoku")) { // Recognized OpenSudoku file
 			OpenSudokuImportTask(dataUri)
-		} else if (cBufferStr.contains("<opensudoku")) { // Recognized OpenSudoku1 file
-			OpenSudokuV3ImportTask(dataUri)
 		} else if (cBufferStr.matches("""[.0-9\n\r]{$numberOfCharactersRead}""".toRegex())) { // Recognized Sudoku SDM file
 			SdmImportTask(dataUri)
 		} else if (SepbRegex.containsMatchIn(cBufferStr)) { // Recognized Sudoku Exchange "Puzzle Bank" file

@@ -20,6 +20,7 @@ package org.moire.opensudoku.gui.importing
 
 import android.content.Context
 import android.net.Uri
+import android.text.format.DateFormat
 import androidx.core.text.isDigitsOnly
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.Names
@@ -37,11 +38,12 @@ import java.io.IOException
 import java.io.InputStreamReader
 import java.io.Reader
 import java.net.URI
+import java.util.Date
 
 /**
  * Handles import of .opensudoku files.
  */
-class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
+class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 	@Throws(SudokuInvalidFormatException::class)
 	override suspend fun processImport(context: Context) {
 		val streamReader: InputStreamReader = if (mUri.scheme == "content") {
@@ -71,15 +73,19 @@ class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
 				if (rootTag == "opensudoku") {
 					when (parser.getAttributeValue(null, "version")) {
 						null -> {
-							importOpenSudoku1v1Puzzles(parser)
+							importOpenSudokuV1Puzzles(context, parser)
 						}
 
 						"2" -> {
-							importOpenSudoku1v2Puzzles(parser)
+							importOpenSudokuV2Puzzles(parser)
+						}
+
+						"3" -> {
+							importOpenSudokuV3Puzzles(parser)
 						}
 
 						else -> {
-							importError = "Unknown version of data."
+							importError = context.getString(R.string.invalid_format)
 						}
 					}
 				} else {
@@ -92,7 +98,7 @@ class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
 	}
 
 	@Throws(XmlPullParserException::class, IOException::class, SudokuInvalidFormatException::class)
-	private suspend fun importOpenSudoku1v2Puzzles(parser: XmlPullParser) {
+	private suspend fun importOpenSudokuV3Puzzles(parser: XmlPullParser) {
 		var eventType = parser.eventType
 		var lastTag: String
 		var lastFolderId: Long = 0
@@ -103,19 +109,19 @@ class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
 				if (lastTag == Names.FOLDER) {
-					val name = parser.getAttributeValue(null, "name")
-					val created = parser.getAttributeValue(null, "created").toLong()
+					val name = parser.getAttributeValue(null, Names.FOLDER_NAME)
+					val created = parser.getAttributeValue(null, Names.FOLDER_CREATED).toLong()
 					lastFolderId = importFolder(name, created)
 				} else if (lastTag == Names.GAME) {
 					with(SudokuGame()) {
-						created = parser.getAttributeValue(null, "created").toLong()
-						cells = CellCollection.deserialize(parser.getAttributeValue(null, "data"))
-						lastPlayed = parser.getAttributeValue(null, "last_played").toLong()
-						state = parser.getAttributeValue(null, "state").toInt()
-						time = parser.getAttributeValue(null, "time").toLong()
-						userNote = parser.getAttributeValue(null, "note")
+						created = parser.getAttributeValue(null, Names.CREATED).toLong()
+						cells = CellCollection.deserialize(parser.getAttributeValue(null, Names.CELLS_DATA))
+						lastPlayed = parser.getAttributeValue(null, Names.LAST_PLAYED).toLong()
+						state = parser.getAttributeValue(null, Names.STATE).toInt()
+						time = parser.getAttributeValue(null, Names.TIME).toLong()
+						userNote = parser.getAttributeValue(null, Names.USER_NOTE)
 						folderId = lastFolderId
-						commandStack.deserialize(parser.getAttributeValue(null, "command_stack"))
+						commandStack.deserialize(parser.getAttributeValue(null, Names.COMMAND_STACK))
 						id = existingPuzzles[cells.originalValues] ?: -1L
 
 						// update database
@@ -124,7 +130,7 @@ class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
 							existingPuzzles[cells.originalValues] = newId
 							importedCount += 1
 						} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
-							mDatabase.updatePuzzle(this)    // those saved may be in progress, update makes sense for puzzles exported
+							mDatabase.updatePuzzle(this)    // update makes sense for started puzzles
 							updatedCount += 1
 						} else {
 							duplicatesCount += 1
@@ -138,7 +144,53 @@ class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
 	}
 
 	@Throws(XmlPullParserException::class, IOException::class, SudokuInvalidFormatException::class)
-	private suspend fun importOpenSudoku1v1Puzzles(parser: XmlPullParser) {
+	private suspend fun importOpenSudokuV2Puzzles(parser: XmlPullParser) {
+		var eventType = parser.eventType
+		var lastTag: String
+		var lastFolderId: Long = 0
+		val existingPuzzles = HashMap<String, Long>()
+
+		mDatabase.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
+		while (eventType != XmlPullParser.END_DOCUMENT) {
+			if (eventType == XmlPullParser.START_TAG) {
+				lastTag = parser.name
+				if (lastTag == Names.FOLDER) {
+					val name = parser.getAttributeValue(null, "name")
+					val created = parser.getAttributeValue(null, Names.CREATED).toLong()
+					lastFolderId = importFolder(name, created)
+				} else if (lastTag == Names.GAME) {
+					with(SudokuGame()) {
+						cells = CellCollection.deserialize(parser.getAttributeValue(null, "data") ?: return@with)
+						state = parser.getAttributeValue(null, Names.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
+						time = parser.getAttributeValue(null, Names.TIME)?.toLong() ?: 0
+						created = (parser.getAttributeValue(null, Names.CREATED)?.toLong() ?: 0) / 1000 // convert to seconds
+						lastPlayed = (parser.getAttributeValue(null, Names.LAST_PLAYED)?.toLong() ?: 0) / 1000 // convert to seconds
+						userNote = parser.getAttributeValue(null, "note") ?: ""
+						commandStack.deserialize(parser.getAttributeValue(null, Names.COMMAND_STACK), true)
+						folderId = lastFolderId
+						id = existingPuzzles[cells.originalValues] ?: -1L
+
+						// update database
+						if (id == -1L) {
+							val newId = mDatabase.insertPuzzle(this)
+							existingPuzzles[cells.originalValues] = newId
+							importedCount += 1
+						} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
+							mDatabase.updatePuzzle(this)    // update makes sense only for started puzzles import
+							updatedCount += 1
+						} else {
+							duplicatesCount += 1
+						}
+					}
+					mProgressUpdate.maxValue = importedCount + updatedCount + duplicatesCount
+				}
+			}
+			eventType = parser.next()
+		}
+	}
+
+	@Throws(XmlPullParserException::class, IOException::class, SudokuInvalidFormatException::class)
+	private suspend fun importOpenSudokuV1Puzzles(context: Context, parser: XmlPullParser) {
 		var eventType = parser.eventType
 		var lastTag = ""
 		var folderId: Long = -1L
@@ -164,7 +216,9 @@ class OpenSudokuV3ImportTask(private val mUri: Uri) : AbstractImportTask() {
 			eventType = parser.next()
 		}
 		if (folderId == -1L) {
-			folderId = importFolder("OpenSudoku")
+			folderId = importFolder(
+				"${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"
+			)
 		}
 
 		// skip existing puzzles and count duplicates
