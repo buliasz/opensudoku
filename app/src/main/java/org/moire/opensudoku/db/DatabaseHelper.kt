@@ -22,36 +22,27 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.database.sqlite.SQLiteQueryBuilder
 import android.util.Log
 import org.moire.opensudoku.BuildConfig
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.command.CommandStack
 import java.time.Instant
 
 /**
  * This class helps open, create, and upgrade the database file.
  */
 class DatabaseHelper internal constructor(private val mContext: Context) :
-	SQLiteOpenHelper(mContext, SudokuDatabase.DATABASE_NAME, null, DATABASE_VERSION) {
+	SQLiteOpenHelper(mContext, DATABASE_NAME, null, DATABASE_VERSION) {
 	override fun onCreate(db: SQLiteDatabase) {
+		createPuzzlesTable(db)
 		db.execSQL(
-			"CREATE TABLE ${Names.GAME} (" +
-				"${Names.ID} INTEGER PRIMARY KEY," +
-				"${Names.FOLDER_ID} INTEGER," +
-				"${Names.CREATED} INTEGER," +
-				"${Names.STATE} INTEGER," +
-				"${Names.TIME} INTEGER," +
-				"${Names.LAST_PLAYED} INTEGER," +
-				"${Names.CELLS_DATA} Text," +
-				"${Names.ORIGINAL_VALUES} Text NOT NULL," +
-				"${Names.USER_NOTE} Text NOT NULL," +
-				"${Names.COMMAND_STACK} Text);"
-		)
-		db.execSQL(
-			"CREATE TABLE ${Names.FOLDER} (" +
-				"${Names.ID} INTEGER PRIMARY KEY," +
-				"${Names.FOLDER_CREATED} INTEGER," +
-				"${Names.FOLDER_NAME} TEXT UNIQUE NOT NULL);"
+			"CREATE TABLE $FOLDERS_TABLE_NAME (" +
+				"${Column.ID} INTEGER PRIMARY KEY," +
+				"${Column.CREATED} INTEGER," +
+				"${Column.NAME} TEXT UNIQUE NOT NULL);"
 		)
 		insertFolder(db, 1, mContext.getString(R.string.difficulty_easy))
 		insertPuzzle(db, 1, 1, "052006000160900004049803620400000800083201590001000002097305240200009056000100970")
@@ -149,33 +140,110 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 		createIndexes(db)
 	}
 
-	private fun insertFolder(db: SQLiteDatabase, folderId: Long, folderName: String) {
-		val now = Instant.now().epochSecond
-		db.execSQL("INSERT INTO ${Names.FOLDER} VALUES ($folderId, $now, '$folderName');")
-	}
-
-	private fun insertPuzzle(db: SQLiteDatabase, folderId: Long, puzzleID: Long, originalValues: String) {
-		val cv = ContentValues()
-		cv.put(Names.ID, puzzleID)
-		cv.put(Names.FOLDER_ID, folderId)
-		cv.put(Names.CREATED, 0)
-		cv.put(Names.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
-		cv.put(Names.TIME, 0)
-		cv.put(Names.ORIGINAL_VALUES, originalValues)
-		cv.put(Names.USER_NOTE, "")
-		cv.put(Names.COMMAND_STACK, "")
-		db.insert(Names.GAME, null, cv)
+	private fun createPuzzlesTable(db: SQLiteDatabase) {
+		db.execSQL(
+			"CREATE TABLE $PUZZLES_TABLE_NAME (" +
+				"${Column.ID} INTEGER PRIMARY KEY," +
+				"${Column.FOLDER_ID} INTEGER," +
+				"${Column.CREATED} INTEGER," +
+				"${Column.STATE} INTEGER," +
+				"${Column.TIME} INTEGER," +
+				"${Column.LAST_PLAYED} INTEGER," +
+				"${Column.ORIGINAL_VALUES} Text NOT NULL," +
+				"${Column.CELLS_DATA} Text," +
+				"${Column.COMMAND_STACK} Text," +
+				"${Column.USER_NOTE} Text);"
+		)
 	}
 
 	override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
 		if (BuildConfig.DEBUG) Log.i(javaClass.simpleName, "Upgrading database from version $oldVersion to $newVersion")
+
+		if (oldVersion < 8) {
+			db.execSQL("create index ${Column.FOLDER_ID}_idx on sudoku (${Column.FOLDER_ID});")
+		}
+
+		if (oldVersion < 9) {
+			db.execSQL("ALTER TABLE sudoku ADD COLUMN " + Column.COMMAND_STACK + " TEXT")
+		}
+
+		if (oldVersion < 11) {
+			db.execSQL("ALTER TABLE folder RENAME TO $FOLDERS_TABLE_NAME; ")
+			convertPuzzlesTableToV11(db)
+		}
+	}
+
+	private fun convertPuzzlesTableToV11(db: SQLiteDatabase) {
+		createPuzzlesTable(db)
+
+		val oldColumns = arrayOf(
+			Column.ID,            // 0
+			Column.FOLDER_ID,     // 1
+			Column.CREATED,       // 2
+			Column.STATE,         // 3
+			Column.TIME,          // 4
+			Column.LAST_PLAYED,   // 5
+			"data",               // 6
+			Column.COMMAND_STACK, // 7
+			"puzzle_note"         // 8
+		)
+
+		val qb = SQLiteQueryBuilder()
+		qb.tables = "sudoku"
+		qb.query(db, oldColumns, null, null, null, null, null).forEach { cursor ->
+			with(ContentValues()) {
+				put(Column.ID, cursor.getLong(0))
+				put(Column.FOLDER_ID, cursor.getLong(1))
+				put(Column.CREATED, cursor.getLong(2))
+				put(Column.STATE, cursor.getInt(3))
+				put(Column.TIME, cursor.getLong(4))
+				put(Column.LAST_PLAYED, cursor.getLong(5))
+				val cellsData = cursor.getString(6)
+				val cells = CellCollection.deserialize(cellsData)
+				put(Column.ORIGINAL_VALUES, cells.originalValues)
+				put(Column.CELLS_DATA, cellsData)
+				val commandStackData = cursor.getString(7)
+				with(CommandStack(cells)) {
+					deserialize(commandStackData, true)
+					put(Column.COMMAND_STACK, serialize())
+				}
+				put(Column.USER_NOTE, cursor.getString(8))
+				db.insert(PUZZLES_TABLE_NAME, null, this)
+			}
+		}
+		createOriginalValuesIndex(db)
+		db.execSQL("DROP TABLE sudoku;")
+	}
+
+	private fun insertFolder(db: SQLiteDatabase, folderId: Long, folderName: String) {
+		val now = Instant.now().toEpochMilli()
+		db.execSQL("INSERT INTO $FOLDERS_TABLE_NAME VALUES ($folderId, $now, '$folderName');")
+	}
+
+	private fun insertPuzzle(db: SQLiteDatabase, folderId: Long, puzzleID: Long, originalValues: String) {
+		with(ContentValues()) {
+			put(Column.ID, puzzleID)
+			put(Column.FOLDER_ID, folderId)
+			put(Column.CREATED, 0)
+			put(Column.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
+			put(Column.TIME, 0)
+			put(Column.ORIGINAL_VALUES, originalValues)
+			put(Column.USER_NOTE, "")
+			put(Column.COMMAND_STACK, "")
+			db.insert(PUZZLES_TABLE_NAME, null, this)
+		}
 	}
 
 	private fun createIndexes(db: SQLiteDatabase) {
-		db.execSQL("create index ${Names.GAME}_idx1 on ${Names.GAME} (${Names.FOLDER_ID});")
+		createFolderIDIndex(db)
+		createOriginalValuesIndex(db)
 	}
 
-	companion object {
-		const val DATABASE_VERSION: Int = 11
+	private fun createFolderIDIndex(db: SQLiteDatabase) {
+		db.execSQL("create index ${Column.FOLDER_ID}_idx on $PUZZLES_TABLE_NAME (${Column.FOLDER_ID});")
+	}
+
+	private fun createOriginalValuesIndex(db: SQLiteDatabase) {
+		db.execSQL("create index ${Column.ORIGINAL_VALUES}_idx on $PUZZLES_TABLE_NAME (${Column.ORIGINAL_VALUES});")
 	}
 }

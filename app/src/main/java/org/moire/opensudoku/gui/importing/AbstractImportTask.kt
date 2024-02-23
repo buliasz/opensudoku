@@ -135,7 +135,7 @@ abstract class AbstractImportTask {
 	 * @return folder ID
 	 */
 	protected fun importFolder(name: String, created: Long = 0): Long {
-		mFolder = mDatabase.insertFolder(name, if (created > 0) created else Instant.now().epochSecond)
+		mFolder = mDatabase.insertFolder(name, if (created > 0) created else Instant.now().toEpochMilli())
 		mFoldersUsed.add(mFolder.name)
 		return mFolder.id
 	}

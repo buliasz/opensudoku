@@ -31,7 +31,6 @@ import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.fragments.DeletePuzzleDialogFragment
@@ -88,10 +87,10 @@ class PuzzleListActivity : ThemedActivity() {
 		mFolderDetailLoader = FolderDetailLoader(applicationContext)
 		val intent = intent
 
-		mFolderID = if (intent.hasExtra(Names.FOLDER_ID)) {
-			intent.getLongExtra(Names.FOLDER_ID, 0)
+		mFolderID = if (intent.hasExtra(Tag.FOLDER_ID)) {
+			intent.getLongExtra(Tag.FOLDER_ID, 0)
 		} else {
-			Log.d(javaClass.simpleName, "No '${Names.FOLDER_ID}' extra provided, exiting.")
+			Log.d(javaClass.simpleName, "No '${Tag.FOLDER_ID}' extra provided, exiting.")
 			finish()
 			return
 		}
@@ -215,7 +214,7 @@ class PuzzleListActivity : ThemedActivity() {
 			MenuItems.EDIT.id -> {
 				val i = Intent(this, PuzzleEditActivity::class.java)
 				i.setAction(Intent.ACTION_EDIT)
-				i.putExtra(Names.PUZZLE_ID, mAdapter.selectedGameId)
+				i.putExtra(Tag.PUZZLE_ID, mAdapter.selectedGameId)
 				startActivity(i)
 				return true
 			}
@@ -242,8 +241,8 @@ class PuzzleListActivity : ThemedActivity() {
 			MenuItems.EXPORT_GAME.id -> {
 				val intent = Intent()
 				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Names.FOLDER_ID, mFolderID)
-				intent.putExtra(Names.ID, mAdapter.selectedGameId)
+				intent.putExtra(Tag.FOLDER_ID, mFolderID)
+				intent.putExtra(Tag.PUZZLE_ID, mAdapter.selectedGameId)
 				startActivity(intent)
 				return true
 			}
@@ -258,7 +257,7 @@ class PuzzleListActivity : ThemedActivity() {
 				// Launch activity to insert a new item
 				i = Intent(this, PuzzleEditActivity::class.java)
 				i.setAction(Intent.ACTION_INSERT)
-				i.putExtra(Names.FOLDER_ID, mFolderID)    // we need to know folder in which the new puzzle will be stored
+				i.putExtra(Tag.FOLDER_ID, mFolderID)    // we need to know folder in which the new puzzle will be stored
 				startActivity(i)
 				return true
 			}
@@ -294,7 +293,7 @@ class PuzzleListActivity : ThemedActivity() {
 			MenuItems.EXPORT_FOLDER.id -> {
 				val intent = Intent()
 				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Names.FOLDER_ID, mFolderID)
+				intent.putExtra(Tag.FOLDER_ID, mFolderID)
 				startActivity(intent)
 				return true
 			}
@@ -330,7 +329,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 	private fun playSudoku(puzzleID: Long) {
 		val i = Intent(this@PuzzleListActivity, SudokuPlayActivity::class.java)
-		i.putExtra(Names.PUZZLE_ID, puzzleID)
+		i.putExtra(Tag.PUZZLE_ID, puzzleID)
 		startActivity(i)
 	}
 

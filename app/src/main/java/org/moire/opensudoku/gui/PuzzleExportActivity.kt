@@ -30,7 +30,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.gui.exporting.FileExportTask
 import org.moire.opensudoku.gui.exporting.FileExportTaskParams
@@ -50,14 +49,14 @@ class PuzzleExportActivity : ThemedActivity() {
 		mFileExportTask = FileExportTask()
 		mExportParams = FileExportTaskParams()
 		var intent = intent
-		if (!intent.hasExtra(Names.FOLDER_ID)) {
+		if (!intent.hasExtra(Tag.FOLDER_ID)) {
 			Log.d(javaClass.simpleName, "No 'FOLDER_ID' extra provided, exiting.")
 			finish()
 			return
 		}
-		val folderId = intent.getLongExtra(Names.FOLDER_ID, ALL_IDS)
+		val folderId = intent.getLongExtra(Tag.FOLDER_ID, ALL_IDS)
 		mExportParams.folderId = folderId
-		val puzzleId = intent.getLongExtra(Names.ID, ALL_IDS)
+		val puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, ALL_IDS)
 		mExportParams.puzzleId = puzzleId
 		val timestamp = DateFormat.format("yyyy-MM-dd-HH-mm-ss", Date()).toString()
 

@@ -18,7 +18,7 @@
 
 package org.moire.opensudoku.gui
 
-import org.moire.opensudoku.db.Names
+import org.moire.opensudoku.db.Column
 
 class PuzzleListSorter @JvmOverloads constructor(sortType: Int = SORT_BY_CREATED, var isAscending: Boolean = false) {
 	internal var sortType: Int = sortType
@@ -29,13 +29,14 @@ class PuzzleListSorter @JvmOverloads constructor(sortType: Int = SORT_BY_CREATED
 
 	val sortOrder: String
 		get() {
-			val order = if (isAscending) " ASC" else " DESC"
-			when (sortType) {
-				SORT_BY_CREATED -> return Names.CREATED + order
-				SORT_BY_TIME -> return Names.TIME + order
-				SORT_BY_LAST_PLAYED -> return Names.LAST_PLAYED + order
+			val sortBy = when (sortType) {
+				SORT_BY_CREATED -> Column.CREATED
+				SORT_BY_TIME -> Column.TIME
+				SORT_BY_LAST_PLAYED -> Column.LAST_PLAYED
+				else -> Column.CREATED
 			}
-			return Names.CREATED + order
+			val order = if (isAscending) " ASC" else " DESC"
+			return sortBy + order
 		}
 
 	companion object {

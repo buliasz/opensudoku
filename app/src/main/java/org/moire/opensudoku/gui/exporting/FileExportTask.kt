@@ -24,7 +24,6 @@ import android.util.Xml
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
 import org.moire.opensudoku.db.forEach
@@ -32,6 +31,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.ProgressUpdater
 import org.moire.opensudoku.gui.PuzzleExportActivity.Companion.ALL_IDS
+import org.moire.opensudoku.gui.Tag
 import org.xmlpull.v1.XmlSerializer
 import java.io.BufferedWriter
 import java.io.IOException
@@ -94,9 +94,9 @@ class FileExportTask {
 	private fun serializeFolders(db: SudokuDatabase, serializer: XmlSerializer, folderId: Long, gameId: Long = ALL_IDS, progressUpdater: ProgressUpdater) {
 		val folderList: List<FolderInfo> = if (folderId == -1L) db.getFolderList() else listOf(db.getFolderInfo(folderId)!!)
 		for (folder in folderList) {
-			serializer.startTag("", Names.FOLDER)
-			serializer.attribute("", Names.FOLDER_NAME, folder.name)
-			serializer.attribute("", Names.FOLDER_CREATED, folder.created.toString())
+			serializer.startTag("", Tag.FOLDER)
+			serializer.attribute("", Tag.NAME, folder.name)
+			serializer.attribute("", Tag.CREATED, folder.created.toString())
 			progressUpdater.titleParam = folder.name
 
 			var exportedCount = 0
@@ -111,20 +111,20 @@ class FileExportTask {
 				serializeGame(serializer, db.getPuzzle(gameId)!!)
 			}
 
-			serializer.endTag("", Names.FOLDER)
+			serializer.endTag("", Tag.FOLDER)
 		}
 	}
 
 	private fun serializeGame(serializer: XmlSerializer, game: SudokuGame) {
-		serializer.startTag("", Names.GAME)
-		serializer.attribute("", Names.CREATED, game.created.toString())
-		serializer.attribute("", Names.STATE, game.state.toString())
-		serializer.attribute("", Names.TIME, game.time.toString())
-		serializer.attribute("", Names.LAST_PLAYED, game.lastPlayed.toString())
-		serializer.attribute("", Names.CELLS_DATA, game.cells.serialize())
-		serializer.attribute("", Names.USER_NOTE, game.userNote)
-		serializer.attribute("", Names.COMMAND_STACK, game.commandStack.serialize())
-		serializer.endTag("", Names.GAME)
+		serializer.startTag("", Tag.GAME)
+		serializer.attribute("", Tag.CREATED, game.created.toString())
+		serializer.attribute("", Tag.STATE, game.state.toString())
+		serializer.attribute("", Tag.TIME, game.time.toString())
+		serializer.attribute("", Tag.LAST_PLAYED, game.lastPlayed.toString())
+		serializer.attribute("", Tag.CELLS_DATA, game.cells.serialize())
+		serializer.attribute("", Tag.USER_NOTE, game.userNote)
+		serializer.attribute("", Tag.COMMAND_STACK, game.commandStack.serialize())
+		serializer.endTag("", Tag.GAME)
 	}
 
 	companion object {

@@ -21,7 +21,7 @@ import android.content.ContentValues
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.Log
-import org.moire.opensudoku.db.Names
+import org.moire.opensudoku.db.Column
 import org.moire.opensudoku.game.CellCollection.Companion.SUDOKU_SIZE
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllNotesCommand
@@ -32,6 +32,7 @@ import org.moire.opensudoku.game.command.FillInNotesCommand
 import org.moire.opensudoku.game.command.FillInNotesWithAllValuesCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveNotesCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
+import org.moire.opensudoku.gui.Tag
 import java.time.Instant
 
 class SudokuGame {
@@ -60,15 +61,15 @@ class SudokuGame {
 	val contentValues: ContentValues
 		get() {
 			with(ContentValues()) {
-				put(Names.ORIGINAL_VALUES, cells.originalValues)
-				put(Names.CELLS_DATA, cells.serialize())
-				put(Names.CREATED, created)
-				put(Names.LAST_PLAYED, lastPlayed)
-				put(Names.STATE, state)
-				put(Names.TIME, time)
-				put(Names.USER_NOTE, userNote)
-				put(Names.COMMAND_STACK, commandStack.serialize())
-				put(Names.FOLDER_ID, folderId)
+				put(Column.ORIGINAL_VALUES, cells.originalValues)
+				put(Column.CELLS_DATA, cells.serialize())
+				put(Column.CREATED, created)
+				put(Column.LAST_PLAYED, lastPlayed)
+				put(Column.STATE, state)
+				put(Column.TIME, time)
+				put(Column.USER_NOTE, userNote)
+				put(Column.COMMAND_STACK, commandStack.serialize())
+				put(Column.FOLDER_ID, folderId)
 				return this
 			}
 		}
@@ -79,29 +80,29 @@ class SudokuGame {
 
 	fun saveState(outState: Bundle) {
 		with(outState) {
-			putLong(Names.ID, id)
-			putLong(Names.CREATED, created)
-			putInt(Names.STATE, state)
-			putLong(Names.TIME, mTime)
-			putLong(Names.LAST_PLAYED, lastPlayed)
-			putString(Names.CELLS_DATA, mCells.serialize())
-			putString(Names.USER_NOTE, userNote)
-			putString(Names.COMMAND_STACK, commandStack.serialize())
-			putLong(Names.FOLDER_ID, folderId)
+			putLong(Tag.PUZZLE_ID, id)
+			putLong(Tag.CREATED, created)
+			putInt(Tag.STATE, state)
+			putLong(Tag.TIME, mTime)
+			putLong(Tag.LAST_PLAYED, lastPlayed)
+			putString(Tag.CELLS_DATA, mCells.serialize())
+			putString(Tag.USER_NOTE, userNote)
+			putString(Tag.COMMAND_STACK, commandStack.serialize())
+			putLong(Tag.FOLDER_ID, folderId)
 		}
 	}
 
 	fun restoreState(inState: Bundle) {
 		try {
-			id = inState.getLong(Names.ID)
-			created = inState.getLong(Names.CREATED)
-			state = inState.getInt(Names.STATE)
-			mTime = inState.getLong(Names.TIME)
-			lastPlayed = inState.getLong(Names.LAST_PLAYED)
-			cells = CellCollection.deserialize(inState.getString(Names.CELLS_DATA) ?: "")
-			userNote = inState.getString(Names.USER_NOTE) ?: ""
-			commandStack.deserialize(inState.getString(Names.COMMAND_STACK))
-			folderId = inState.getLong(Names.FOLDER_ID)
+			id = inState.getLong(Tag.PUZZLE_ID)
+			created = inState.getLong(Tag.CREATED)
+			state = inState.getInt(Tag.STATE)
+			mTime = inState.getLong(Tag.TIME)
+			lastPlayed = inState.getLong(Tag.LAST_PLAYED)
+			cells = CellCollection.deserialize(inState.getString(Tag.CELLS_DATA) ?: "")
+			userNote = inState.getString(Tag.USER_NOTE) ?: ""
+			commandStack.deserialize(inState.getString(Tag.COMMAND_STACK))
+			folderId = inState.getLong(Tag.FOLDER_ID)
 			mCells.validate()
 		} catch (e: Exception) {    // this shouldn't normally happen, stored state corrupted
 			Log.e(javaClass.simpleName, "Error restoring Game state", e)
@@ -218,7 +219,7 @@ class SudokuGame {
 		// save time we have spent playing so far - it will be reset after resuming
 		mTime += SystemClock.uptimeMillis() - mActiveFromTime
 		mActiveFromTime = -1
-		lastPlayed = Instant.now().epochSecond
+		lastPlayed = Instant.now().toEpochMilli()
 	}
 
 	val solutionCount: Int
@@ -309,7 +310,7 @@ class SudokuGame {
 			val game = SudokuGame()
 			game.cells = CellCollection.createEmpty()
 			// set creation time
-			game.created = Instant.now().epochSecond
+			game.created = Instant.now().toEpochMilli()
 			return game
 		}
 	}

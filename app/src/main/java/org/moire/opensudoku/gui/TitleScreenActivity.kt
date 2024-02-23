@@ -27,9 +27,9 @@ import android.view.View
 import android.widget.Button
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names.PUZZLE_ID
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 
 class TitleScreenActivity : ThemedActivity() {

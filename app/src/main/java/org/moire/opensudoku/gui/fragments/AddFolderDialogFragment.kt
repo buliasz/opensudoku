@@ -44,7 +44,7 @@ class AddFolderDialogFragment(
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
 				mDatabase.insertFolder(
 					addFolderNameInput.text.toString().trim { it <= ' ' },
-					Instant.now().epochSecond
+					Instant.now().toEpochMilli()
 				)
 				updateList()
 			}

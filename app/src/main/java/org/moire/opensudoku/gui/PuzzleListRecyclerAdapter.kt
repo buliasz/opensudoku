@@ -140,8 +140,8 @@ internal class PuzzleListRecyclerAdapter(
 		holder.userNote.text = game.userNote
 	}
 
-	private fun getDateAndTimeForHumans(epochSeconds: Long): String {
-		val dateTime = LocalDateTime.ofEpochSecond(epochSeconds, 0, LocalZoneOffset)
+	private fun getDateAndTimeForHumans(epochMilliseconds: Long): String {
+		val dateTime = LocalDateTime.ofEpochSecond(epochMilliseconds / 1000, 0, LocalZoneOffset)
 		val today = LocalDate.now()
 		val yesterday = today.minusDays(1)
 		return if (dateTime.isAfter(today.atStartOfDay())) {

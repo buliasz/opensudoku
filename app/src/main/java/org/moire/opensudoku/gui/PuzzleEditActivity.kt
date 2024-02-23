@@ -30,7 +30,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.SudokuGame
@@ -60,7 +59,7 @@ class PuzzleEditActivity : ThemedActivity() {
 		when (action) {
 			Intent.ACTION_EDIT -> {
 				// Requested to edit: set that state, and the data being edited.
-				mPuzzleID = intent.getLongExtra(Names.PUZZLE_ID, -1L)
+				mPuzzleID = intent.getLongExtra(Tag.PUZZLE_ID, -1L)
 				require(mPuzzleID >= 0L) { "Extra with key PUZZLE_ID is required." }
 			}
 
@@ -86,7 +85,7 @@ class PuzzleEditActivity : ThemedActivity() {
 				newPuzzle.cells.markAllCellsAsEditable()
 			} else {
 				newPuzzle = SudokuGame.createEmptyGame()
-				newPuzzle.folderId = intent.getLongExtra(Names.FOLDER_ID, -1L)
+				newPuzzle.folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
 				require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
 			}
 		}
@@ -223,7 +222,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	private fun savePuzzle() {
 		newPuzzle.cells.markCellsWithValuesAsNotEditable()
 		newPuzzle.reset()
-		newPuzzle.created = Instant.now().epochSecond
+		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
 			mDatabase.insertPuzzle(newPuzzle)
 			Toast.makeText(applicationContext, R.string.puzzle_inserted, Toast.LENGTH_SHORT).show()

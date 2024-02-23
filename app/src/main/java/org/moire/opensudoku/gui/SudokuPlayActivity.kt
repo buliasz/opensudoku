@@ -31,11 +31,11 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names.PUZZLE_ID
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
+import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister

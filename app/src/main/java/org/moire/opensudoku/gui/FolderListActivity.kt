@@ -36,7 +36,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.gui.fragments.AddFolderDialogFragment
@@ -83,7 +82,7 @@ class FolderListActivity : ThemedActivity() {
 		mDatabase = SudokuDatabase(applicationContext, true)
 		mAdapter = FolderListRecyclerAdapter(this, mDatabase.getFolderList()) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
-			i.putExtra(Names.FOLDER_ID, id)
+			i.putExtra(Tag.FOLDER_ID, id)
 			startActivity(i)
 		}
 
@@ -187,7 +186,7 @@ class FolderListActivity : ThemedActivity() {
 			MenuItems.EXPORT.id -> {
 				val intent = Intent()
 				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Names.FOLDER_ID, mAdapter.selectedFolderId)
+				intent.putExtra(Tag.FOLDER_ID, mAdapter.selectedFolderId)
 				startActivity(intent)
 				return true
 			}
@@ -226,7 +225,7 @@ class FolderListActivity : ThemedActivity() {
 			MenuItems.EXPORT_ALL.id -> {
 				intent = Intent()
 				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Names.FOLDER_ID, PuzzleExportActivity.ALL_IDS)
+				intent.putExtra(Tag.FOLDER_ID, PuzzleExportActivity.ALL_IDS)
 				startActivity(intent)
 				return true
 			}

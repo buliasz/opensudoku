@@ -29,7 +29,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.gui.importing.AbstractImportTask
 import org.moire.opensudoku.gui.importing.OpenSudokuImportTask
 import org.moire.opensudoku.gui.importing.SdmImportTask
@@ -52,7 +51,7 @@ class PuzzleImportActivity : ThemedActivity() {
 				if (folderId != -1L) {
 					// one folder was imported, show this folder automatically
 					val i = Intent(this@PuzzleImportActivity, PuzzleListActivity::class.java)
-					i.putExtra(Names.FOLDER_ID, folderId)
+					i.putExtra(Tag.FOLDER_ID, folderId)
 					startActivity(i)
 				}
 			}

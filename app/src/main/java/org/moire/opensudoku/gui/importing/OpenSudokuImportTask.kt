@@ -23,13 +23,13 @@ import android.net.Uri
 import android.text.format.DateFormat
 import androidx.core.text.isDigitsOnly
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.Names
 import org.moire.opensudoku.db.SudokuInvalidFormatException
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.db.id
 import org.moire.opensudoku.db.originalValues
 import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.Tag
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserException
 import org.xmlpull.v1.XmlPullParserFactory
@@ -108,20 +108,20 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		while (eventType != XmlPullParser.END_DOCUMENT) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
-				if (lastTag == Names.FOLDER) {
-					val name = parser.getAttributeValue(null, Names.FOLDER_NAME)
-					val created = parser.getAttributeValue(null, Names.FOLDER_CREATED).toLong()
+				if (lastTag == Tag.FOLDER) {
+					val name = parser.getAttributeValue(null, Tag.NAME)
+					val created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 					lastFolderId = importFolder(name, created)
-				} else if (lastTag == Names.GAME) {
+				} else if (lastTag == Tag.GAME) {
 					with(SudokuGame()) {
-						created = parser.getAttributeValue(null, Names.CREATED).toLong()
-						cells = CellCollection.deserialize(parser.getAttributeValue(null, Names.CELLS_DATA))
-						lastPlayed = parser.getAttributeValue(null, Names.LAST_PLAYED).toLong()
-						state = parser.getAttributeValue(null, Names.STATE).toInt()
-						time = parser.getAttributeValue(null, Names.TIME).toLong()
-						userNote = parser.getAttributeValue(null, Names.USER_NOTE)
+						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
+						cells = CellCollection.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA))
+						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
+						state = parser.getAttributeValue(null, Tag.STATE).toInt()
+						time = parser.getAttributeValue(null, Tag.TIME).toLong()
+						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						folderId = lastFolderId
-						commandStack.deserialize(parser.getAttributeValue(null, Names.COMMAND_STACK))
+						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK))
 						id = existingPuzzles[cells.originalValues] ?: -1L
 
 						// update database
@@ -154,19 +154,19 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		while (eventType != XmlPullParser.END_DOCUMENT) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
-				if (lastTag == Names.FOLDER) {
-					val name = parser.getAttributeValue(null, "name")
-					val created = parser.getAttributeValue(null, Names.CREATED).toLong()
+				if (lastTag == Tag.FOLDER) {
+					val name = parser.getAttributeValue(null, Tag.NAME)
+					val created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 					lastFolderId = importFolder(name, created)
-				} else if (lastTag == Names.GAME) {
+				} else if (lastTag == Tag.GAME) {
 					with(SudokuGame()) {
 						cells = CellCollection.deserialize(parser.getAttributeValue(null, "data") ?: return@with)
-						state = parser.getAttributeValue(null, Names.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
-						time = parser.getAttributeValue(null, Names.TIME)?.toLong() ?: 0
-						created = (parser.getAttributeValue(null, Names.CREATED)?.toLong() ?: 0) / 1000 // convert to seconds
-						lastPlayed = (parser.getAttributeValue(null, Names.LAST_PLAYED)?.toLong() ?: 0) / 1000 // convert to seconds
+						state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
+						time = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
+						created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0
+						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED)?.toLong() ?: 0
 						userNote = parser.getAttributeValue(null, "note") ?: ""
-						commandStack.deserialize(parser.getAttributeValue(null, Names.COMMAND_STACK), true)
+						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), true)
 						folderId = lastFolderId
 						id = existingPuzzles[cells.originalValues] ?: -1L
 

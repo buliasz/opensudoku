@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2024 by original authors.
+ * Copyright (C) 2009-2023 by original authors.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,25 +16,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.db
+package org.moire.opensudoku.gui
 
-import android.provider.BaseColumns
+import org.moire.opensudoku.db.Column
 
-object Names : BaseColumns {
+// Intent data names and XML tags for export and import
+object Tag {
 	const val FOLDER = "folder"
 	const val GAME = "game"
-	const val ID = BaseColumns._ID
 	const val PUZZLE_ID = "puzzle_id"
-	const val FOLDER_ID = "folder_id"
-	const val CREATED = "created"
-	const val STATE = "state"
-	const val TIME = "time"
-	const val LAST_PLAYED = "last_played"
-	const val ORIGINAL_VALUES = "original_values"
-	const val CELLS_DATA = "cells_data"
-	const val USER_NOTE = "user_note"
-	const val COMMAND_STACK = "command_stack"
-	const val FOLDER_NAME = "folder_name"
-	const val FOLDER_CREATED = "folder_created"
-	const val COUNT = "count"
+	const val FOLDER_ID = Column.FOLDER_ID
+	const val CREATED = Column.CREATED
+	const val STATE = Column.STATE
+	const val TIME = Column.TIME
+	const val LAST_PLAYED = Column.LAST_PLAYED
+	const val CELLS_DATA = Column.CELLS_DATA
+	const val USER_NOTE = Column.USER_NOTE
+	const val COMMAND_STACK = Column.COMMAND_STACK
+	const val NAME = Column.NAME
 }

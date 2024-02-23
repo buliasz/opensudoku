@@ -34,15 +34,14 @@ class GameTimeFormat {
 	 */
 	fun format(time: Long): String {
 		mTimeText.setLength(0)
-		if (time > TIME_99_99) {
-			mGameTimeFormatter.format("%d:%02d", time / 60000, time / 1000 % 60)
+		val seconds = time / 1000
+		val minutes = seconds / 60
+		val hours = minutes / 60
+		if (hours > 0) {
+			mGameTimeFormatter.format("%d:%02d:%02d", hours, minutes % 60, seconds % 60)
 		} else {
-			mGameTimeFormatter.format("%02d:%02d", time / 60000, time / 1000 % 60)
+			mGameTimeFormatter.format("%02d:%02d", minutes, seconds % 60)
 		}
 		return "$mTimeText"
-	}
-
-	companion object {
-		private const val TIME_99_99 = 99 * 99 * 1000
 	}
 }
