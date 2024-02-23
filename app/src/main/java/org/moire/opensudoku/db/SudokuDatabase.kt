@@ -111,16 +111,17 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		val puzzleCountColumn = "puzzle_count"
 		val folder = FolderInfo(folderId, "")
 		val q = """
-select
-	f.${Column.ID} as ${Column.ID},
-	f.${Column.NAME} as ${Column.NAME},
-	p.${Column.STATE} as ${Column.STATE},
-	count(*) as $puzzleCountColumn
-from $FOLDERS_TABLE_NAME f left join $PUZZLES_TABLE_NAME p on f.${Column.ID} = p.${Column.FOLDER_ID}
-where f.${Column.ID} = $folderId
-group by p.${Column.STATE}
+SELECT
+	f.${Column.ID} AS ${Column.ID},
+	f.${Column.NAME} AS ${Column.NAME},
+	p.${Column.STATE} AS ${Column.STATE},
+	COUNT(*) AS $puzzleCountColumn
+FROM $FOLDERS_TABLE_NAME f INNER JOIN $PUZZLES_TABLE_NAME p ON f.${Column.ID} = p.${Column.FOLDER_ID}
+WHERE f.${Column.ID} = $folderId
+GROUP BY p.${Column.STATE}
 """
 		db.rawQuery(q, null).use { cursor ->
+			if (cursor.count < 1) return@getFolderInfoWithCounts getFolderInfo(folderId) ?: folder
 			while (cursor.moveToNext()) {
 				val state = cursor.getInt(cursor.getColumnIndexOrThrow(Column.STATE))
 				val count = cursor.getInt(cursor.getColumnIndexOrThrow(puzzleCountColumn))
