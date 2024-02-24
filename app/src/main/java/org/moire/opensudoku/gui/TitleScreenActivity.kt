@@ -32,6 +32,8 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 
+private var firstOnCreate: Boolean = true
+
 class TitleScreenActivity : ThemedActivity() {
 	private lateinit var mResumeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
@@ -49,12 +51,15 @@ class TitleScreenActivity : ThemedActivity() {
 		aboutDialog = AboutDialogFragment(factory)
 
 		// check the preference to skip the title screen and launch the folder list activity directly
-		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val showPuzzleFolderListOnStartup = gameSettings.getBoolean("show_puzzle_lists_on_startup", false)
-		if (showPuzzleFolderListOnStartup) {
-			startActivity(Intent(this, FolderListActivity::class.java))
-		} else { // show changelog on first run
-			Changelog(this).showOnFirstRun()
+		if (firstOnCreate) {
+			val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+			val showPuzzleFolderListOnStartup = gameSettings.getBoolean("show_puzzle_lists_on_startup", false)
+			if (showPuzzleFolderListOnStartup) {
+				startActivity(Intent(this, FolderListActivity::class.java))
+			} else { // show changelog on first run
+				Changelog(this).showOnFirstRun()
+			}
+			firstOnCreate = false
 		}
 	}
 
