@@ -46,8 +46,10 @@ class SudokuGame {
 	private lateinit var mCells: CellCollection
 	private var mUsedSolver = false
 	internal var removeNotesOnEntry = true
+	internal var checkIndirectErrors: Boolean = true
 	internal var onPuzzleSolvedListener: (() -> Unit)? = null
 	internal var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
+	internal var onInvalidDigitEnteredListener: (() -> Unit)? = null
 	var onHasUndoChangedListener: (isEmpty: Boolean) -> Unit
 		get() = commandStack.onEmptyChangeListener
 		set(value) {
@@ -137,14 +139,22 @@ class SudokuGame {
 		} else {
 			executeCommand(SetCellValueCommand(cell, value), isManual)
 		}
-		if (mCells.validate()) {
-			if (isManual && value > 0 && cells.valuesUseCount[value] == 9) {
-				onDigitFinishedManuallyListener?.invoke(value)
-			}
-		}
+
 		if (isCompleted) {
 			finish()
 			onPuzzleSolvedListener?.invoke()
+		}
+
+		if (isManual && value > 0) {
+			val isValid = if (checkIndirectErrors) cell.matchesSolution else mCells.validate()
+
+			if (isValid && cells.valuesUseCount[value] == 9) {
+				onDigitFinishedManuallyListener?.invoke(value)
+			}
+
+			if (!isValid) {
+				onInvalidDigitEnteredListener?.invoke()
+			}
 		}
 	}
 

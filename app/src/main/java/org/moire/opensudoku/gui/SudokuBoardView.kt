@@ -164,7 +164,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		val noteAscent = mTextNote.ascent()
 		val noteWidth = mCellWidth / (notesPerRow + 1)
 		if (highlightIndirectlyWrongValues) {
-			mCells.solutionCount // make sure solution is filled in cells for highlighting
+			mCells.solutionCount // make sure solution is known for cells to use for highlighting
 		}
 		for (row in 0..8) {
 			for (col in 0..8) {

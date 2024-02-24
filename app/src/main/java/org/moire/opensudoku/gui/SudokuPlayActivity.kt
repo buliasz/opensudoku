@@ -87,14 +87,22 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	/**
-	 * Occurs when puzzle is solved.
+	 * Occurs when valid 9 entries of a digit are placed.
 	 */
 	private val onDigitFinishedListener: ((Int) -> Unit) = { digit ->
 		mSudokuBoard.blinkValue(digit)
+		playTone(ToneGenerator.TONE_PROP_ACK)
+	}
+
+	private val onInvalidDigitEntryListener: (() -> Unit) = {
+		playTone(ToneGenerator.TONE_SUP_ERROR)
+	}
+
+	private fun playTone(toneType: Int) {
 		val audioService = getSystemService(Context.AUDIO_SERVICE) as AudioManager
 		if (bellEnabled && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
 			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(ToneGenerator.TONE_PROP_ACK, 300)
+			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
 		}
 	}
 
@@ -141,6 +149,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		mSudokuBoard.setGame(mSudokuGame)
 		mSudokuGame.onPuzzleSolvedListener = onSolvedListener
 		mSudokuGame.onDigitFinishedManuallyListener = onDigitFinishedListener
+		mSudokuGame.onInvalidDigitEnteredListener = onInvalidDigitEntryListener
 		mSudokuGame.onHasUndoChangedListener = { isUndoStackEmpty ->
 			mOptionsMenu.findItem(MenuItems.UNDO_ACTION.id)?.isEnabled = !isUndoStackEmpty
 		}
@@ -172,7 +181,8 @@ class SudokuPlayActivity : ThemedActivity() {
 			mSudokuBoard.setAllColorsFromThemedContext(this)
 		}
 		mSudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean("highlight_directly_wrong_values", true)
-		mSudokuBoard.highlightIndirectlyWrongValues = gameSettings.getBoolean("highlight_indirectly_wrong_values", true)
+		val checkIndirectErrors = gameSettings.getBoolean("highlight_indirectly_wrong_values", true)
+		mSudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
 		mSudokuBoard.highlightTouchedCell = gameSettings.getBoolean("highlight_touched_cell", true)
 		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
 		val highlightSimilarNotes = gameSettings.getBoolean("highlight_similar_notes", true)
@@ -182,6 +192,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			mSudokuBoard.highlightSimilarCells = HighlightMode.NONE
 		}
 		mSudokuGame.removeNotesOnEntry = gameSettings.getBoolean("remove_notes_on_input", true)
+		mSudokuGame.checkIndirectErrors = checkIndirectErrors
 		mShowTime = gameSettings.getBoolean("show_time", true)
 		if (mSudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
 			mSudokuGame.resume()
