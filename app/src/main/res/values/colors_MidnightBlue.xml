@@ -48,6 +48,7 @@
 	<color name="MidnightBlue_md_theme_light_inverseSurface">#2e3132</color>
 	<color name="MidnightBlue_md_theme_light_inverseOnSurface">#eff1f2</color>
 	<color name="MidnightBlue_md_theme_light_inversePrimary">#49d7f4</color>
+	<!--DARK-->
 	<color name="MidnightBlue_md_theme_dark_primary">#00b0ff</color>
 	<color name="MidnightBlue_md_theme_dark_onPrimary">#000000</color>
 	<color name="MidnightBlue_md_theme_dark_primaryDark">#3f51b5</color>

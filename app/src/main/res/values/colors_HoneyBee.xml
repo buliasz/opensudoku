@@ -48,6 +48,7 @@
 	<color name="HoneyBee_md_theme_light_inverseSurface">#352f30</color>
 	<color name="HoneyBee_md_theme_light_inverseOnSurface">#faeeef</color>
 	<color name="HoneyBee_md_theme_light_inversePrimary">#ffb1c2</color>
+	<!--DARK-->
 	<color name="HoneyBee_md_theme_dark_primary">#fdd835</color>
 	<color name="HoneyBee_md_theme_dark_onPrimary">#000000</color>
 	<color name="HoneyBee_md_theme_dark_primaryDark">#f57c00</color>

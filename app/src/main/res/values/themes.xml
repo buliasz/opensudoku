@@ -22,7 +22,6 @@
 		<item name="colorSectorLine">?attr/colorOutline</item>
 
 		<item name="colorText">@color/dimmable_black</item>
-		<item name="android:textColorHint">#757575</item>
 		<item name="colorNoteText">?attr/colorOnSurface</item>
 		<item name="colorBackground">?attr/colorSurface</item>
 
@@ -46,6 +45,7 @@
 		<item name="colorEvenNoteText">?attr/colorOnSurfaceVariant</item>
 		<item name="colorEvenBackground">@android:color/transparent</item> <!-- Transparent color here disables the functionality by default -->
 
+		<item name="android:textColorHint">#757575</item>
 		<item name="android:textColorLink">#5C5CFF</item>
 		<item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
 		<item name="android:itemTextAppearance">@style/myCustomMenuTextAppearance</item>

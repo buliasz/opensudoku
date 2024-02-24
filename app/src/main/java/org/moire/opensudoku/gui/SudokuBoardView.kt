@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
  * Sudoku board widget.
  */
 class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
-	private var blinkingValue: Int = 0
+	private var blinkingDigit: Int = 0
 	private val blinker = Blinker(this)
 	var mSelectedCell: Cell? = null
 		private set(value) {
@@ -251,13 +251,9 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 				// Draw cell contents
 				val value = cell.value
 				if (value != 0) {
-					var valuePaint = mPaints[row][col][1]
-					if (value == blinkingValue) {
-						valuePaint = mTextTouched
+					if (value != blinkingDigit) { // draw the digit if not in the blinking phase, otherwise hide the digit
+						canvas.drawText("$value", (cellLeft + mNumberLeft).toFloat(), cellTop + mNumberTop - numberAscent, mPaints[row][col][1])
 					}
-					canvas.drawText(
-						"$value", (cellLeft + mNumberLeft).toFloat(), cellTop + mNumberTop - numberAscent, valuePaint
-					)
 				} else {
 					// To draw notes the cell is divided to 3 rows (0-2) and notesPerRow columns.
 
@@ -772,21 +768,21 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		private class Blinker(private val sudokuBoard: SudokuBoardView) : Timer(250, Looper.getMainLooper()) {
 			private var blinkCount = 0
-			private var blinkValue = 0
+			private var blinkingDigit = 0
 
-			fun blink(newValue: Int) {
-				blinkValue = newValue
+			fun blink(newDigit: Int) {
+				blinkingDigit = newDigit
 				blinkCount = 0
 				start()
 			}
 
 			override fun step(count: Int, time: Long): Boolean {
-				if (sudokuBoard.blinkingValue == 0) {
-					sudokuBoard.blinkingValue = blinkValue
+				if (sudokuBoard.blinkingDigit == 0) {
+					sudokuBoard.blinkingDigit = blinkingDigit
 					blinkCount += 1
 				} else {
-					sudokuBoard.blinkingValue = 0
-					if (blinkCount >= 2) {
+					sudokuBoard.blinkingDigit = 0
+					if (blinkCount >= 2) { // stop blinking
 						sudokuBoard.postInvalidate()
 						return true
 					}

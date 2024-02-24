@@ -48,6 +48,7 @@
 	<color name="Ruby_md_theme_light_inverseSurface">#332f32</color>
 	<color name="Ruby_md_theme_light_inverseOnSurface">#f7eef3</color>
 	<color name="Ruby_md_theme_light_inversePrimary">#f8acff</color>
+	<!--DARK-->
 	<color name="Ruby_md_theme_dark_primary">#ff0000</color>
 	<color name="Ruby_md_theme_dark_onPrimary">#ffffff</color>
 	<color name="Ruby_md_theme_dark_primaryDark">#000000</color>

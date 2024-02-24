@@ -48,6 +48,7 @@
 	<color name="Espresso_md_theme_light_inverseSurface">#33302f</color>
 	<color name="Espresso_md_theme_light_inverseOnSurface">#f6efed</color>
 	<color name="Espresso_md_theme_light_inversePrimary">#e9bdae</color>
+	<!--DARK-->
 	<color name="Espresso_md_theme_dark_primary">#fff59d</color>
 	<color name="Espresso_md_theme_dark_onPrimary">#000000</color>
 	<color name="Espresso_md_theme_dark_primaryDark">#795548</color>
