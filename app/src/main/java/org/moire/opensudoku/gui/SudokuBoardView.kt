@@ -57,7 +57,6 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	private var mCellHeight = 0f
 	private var mTouchedCell: Cell? = null
 	internal var highlightedValue = 0
-	private var mReadonly = false
 	internal var highlightDirectlyWrongValues = true
 		set(value) {
 			field = value
@@ -73,6 +72,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	internal var highlightSimilarCells = HighlightMode.NONE
 	private lateinit var mGame: SudokuGame
 	private lateinit var mCells: CellCollection
+	var onReadonlyChangeListener: (() -> Unit)? = null
 
 	/**
 	 * Registers callback which will be invoked when user taps the cell.
@@ -351,7 +351,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		// highlight selected cell
 		val selectedCell = mSelectedCell
-		if (!mReadonly && selectedCell != null) {
+		if (!isReadOnly && selectedCell != null) {
 			cellLeft = (selectedCell.columnIndex * mCellWidth).roundToInt() + paddingLeft
 			cellTop = (selectedCell.rowIndex * mCellHeight).roundToInt() + paddingTop
 
@@ -509,11 +509,13 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 			mCells.ensureOnChangeListener(this::postInvalidate)
 			postInvalidate()
 		}
-	var isReadOnly: Boolean
-		get() = mReadonly
-		set(readonly) {
-			mReadonly = readonly
-			postInvalidate()
+	var isReadOnly: Boolean = false
+		set(newValue) {
+			if (field != newValue) {
+				field = newValue
+				postInvalidate()
+				onReadonlyChangeListener?.invoke()
+			}
 		}
 
 	fun hideTouchedCellHint() {
@@ -605,7 +607,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	}
 
 	override fun onTouchEvent(event: MotionEvent): Boolean {
-		if (mReadonly) return false
+		if (isReadOnly) return false
 
 		val x = event.x.toInt()
 		val y = event.y.toInt()
@@ -632,7 +634,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	}
 
 	override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-		if (mReadonly) return false
+		if (isReadOnly) return false
 
 		val selectedCell = mSelectedCell
 

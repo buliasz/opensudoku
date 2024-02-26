@@ -125,10 +125,10 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (savedInstanceState == null) {
 			// activity runs for the first time, read game from database
 			val mSudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-			mSudokuGame = mDatabase.getPuzzle(mSudokuGameID) ?: SudokuGame()
+			mSudokuGame = mDatabase.getPuzzle(mSudokuGameID) ?: SudokuGame.createEmptyGame()
 		} else {
 			// activity has been running before, restore its state
-			mSudokuGame = SudokuGame()
+			mSudokuGame = SudokuGame.createEmptyGame()
 			mSudokuGame.restoreState(savedInstanceState)
 			mGameTimer.restoreState(savedInstanceState)
 		}
@@ -147,12 +147,11 @@ class SudokuPlayActivity : ThemedActivity() {
 			mSudokuBoard.isReadOnly = true
 		}
 		mSudokuBoard.setGame(mSudokuGame)
+		mSudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
+		mSudokuGame.onHasUndoChangedListener = ::updateUndoButtonState
 		mSudokuGame.onPuzzleSolvedListener = onSolvedListener
 		mSudokuGame.onDigitFinishedManuallyListener = onDigitFinishedListener
 		mSudokuGame.onInvalidDigitEnteredListener = onInvalidDigitEntryListener
-		mSudokuGame.onHasUndoChangedListener = { isUndoStackEmpty ->
-			mOptionsMenu.findItem(MenuItems.UNDO_ACTION.id)?.isEnabled = !isUndoStackEmpty
-		}
 		mHintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
 		mIMControlPanel = findViewById(R.id.input_methods)
 		mIMControlPanel.initialize(mSudokuBoard, mSudokuGame, mHintsQueue)
@@ -163,6 +162,10 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (!mSudokuBoard.isReadOnly) selectCell(mSudokuGame.lastCommandCell)
 
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }
+	}
+
+	private fun updateUndoButtonState() {
+		mOptionsMenu.findItem(MenuItems.UNDO_ACTION.id)?.isEnabled = !mSudokuBoard.isReadOnly && mSudokuGame.hasSomethingToUndo()
 	}
 
 	override fun onResume() {
@@ -248,14 +251,16 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
+		mOptionsMenu = menu
+
 		// action menu
 		menu.add(0, MenuItems.BELL_ACTION.id, 0, "bell")
 			.setIcon(if (bellEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off)
 			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
 		menu.add(0, MenuItems.UNDO_ACTION.id, 1, R.string.undo)
 			.setIcon(R.drawable.ic_undo)
-			.setEnabled(mSudokuGame.hasSomethingToUndo())
 			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+		updateUndoButtonState()
 		menu.add(0, MenuItems.SETTINGS_ACTION.id, 2, R.string.settings)
 			.setIcon(R.drawable.ic_settings)
 			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
@@ -295,7 +300,6 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.addIntentOptions(
 			Menu.CATEGORY_ALTERNATIVE, 0, 0, ComponentName(this, SudokuPlayActivity::class.java), null, intent, 0, null
 		)
-		mOptionsMenu = menu
 		return true
 	}
 
@@ -305,6 +309,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.findItem(MenuItems.FILL_IN_NOTES_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
 		menu.findItem(MenuItems.CLEAR_ALL_NOTES.id)?.isEnabled = isPlaying
 		menu.findItem(MenuItems.FILL_IN_NOTES.id)?.isEnabled = isPlaying && mFillInNotesEnabled
+		menu.findItem(MenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(MenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && mSudokuGame.hasUndoCheckpoint()
 		menu.findItem(MenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.cells.hasMistakes
 		menu.findItem(MenuItems.SOLVE.id)?.isEnabled = isPlaying
@@ -460,7 +465,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		mOptionsMenu.findItem(MenuItems.SOLVE.id)?.isEnabled = true
 		mOptionsMenu.findItem(MenuItems.HINT.id)?.isEnabled = true
-		mOptionsMenu.findItem(MenuItems.UNDO_ACTION.id)?.isEnabled = mSudokuGame.hasSomethingToUndo()
+		updateUndoButtonState()
 	}
 
 	/**

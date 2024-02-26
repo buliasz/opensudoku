@@ -35,7 +35,7 @@ import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.gui.Tag
 import java.time.Instant
 
-class SudokuGame {
+class SudokuGame(initialCells: CellCollection) {
 	var id: Long = -1
 	var folderId: Long = -1
 	var created: Long = 0
@@ -43,22 +43,39 @@ class SudokuGame {
 	private var mTime: Long = 0
 	var lastPlayed: Long = 0
 	var userNote: String = ""
-	private lateinit var mCells: CellCollection
 	private var mUsedSolver = false
 	internal var removeNotesOnEntry = true
 	internal var checkIndirectErrors: Boolean = true
 	internal var onPuzzleSolvedListener: (() -> Unit)? = null
 	internal var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
 	internal var onInvalidDigitEnteredListener: (() -> Unit)? = null
-	var onHasUndoChangedListener: (isEmpty: Boolean) -> Unit
-		get() = commandStack.onEmptyChangeListener
-		set(value) {
-			commandStack.onEmptyChangeListener = value
-		}
-	lateinit var commandStack: CommandStack
+	private var mActiveFromTime: Long = -1 // time when current activity has become active.
 
-	// Time when current activity has become active.
-	private var mActiveFromTime: Long = -1
+	var cells: CellCollection = initialCells
+		internal set(newCells) {
+			field = newCells
+			newCells.validate()
+			commandStack = CommandStack(newCells)
+		}
+	var onHasUndoChangedListener: (() -> Unit)? = null
+		set(newValue) {
+			field = newValue
+			commandStack.onEmptyChangeListener = newValue
+		}
+	var commandStack: CommandStack = CommandStack(cells)
+		set(value) {
+			field = value
+			field.onEmptyChangeListener = onHasUndoChangedListener
+		}
+
+	/**
+	 * Time of game-play in milliseconds.
+	 */
+	var time: Long
+		get() = (if (mActiveFromTime != -1L) mTime + SystemClock.uptimeMillis() - mActiveFromTime else mTime)
+		set(time) {
+			mTime = time
+		}
 
 	val contentValues: ContentValues
 		get() {
@@ -87,7 +104,7 @@ class SudokuGame {
 			putInt(Tag.STATE, state)
 			putLong(Tag.TIME, mTime)
 			putLong(Tag.LAST_PLAYED, lastPlayed)
-			putString(Tag.CELLS_DATA, mCells.serialize())
+			putString(Tag.CELLS_DATA, cells.serialize())
 			putString(Tag.USER_NOTE, userNote)
 			putString(Tag.COMMAND_STACK, commandStack.serialize())
 			putLong(Tag.FOLDER_ID, folderId)
@@ -105,27 +122,11 @@ class SudokuGame {
 			userNote = inState.getString(Tag.USER_NOTE) ?: ""
 			commandStack.deserialize(inState.getString(Tag.COMMAND_STACK))
 			folderId = inState.getLong(Tag.FOLDER_ID)
-			mCells.validate()
+			cells.validate()
 		} catch (e: Exception) {    // this shouldn't normally happen, stored state corrupted
 			Log.e(javaClass.simpleName, "Error restoring Game state", e)
 		}
 	}
-
-	/**
-	 * Time of game-play in milliseconds.
-	 */
-	var time: Long
-		get() = (if (mActiveFromTime != -1L) mTime + SystemClock.uptimeMillis() - mActiveFromTime else mTime)
-		set(time) {
-			mTime = time
-		}
-	var cells: CellCollection
-		get() = mCells
-		set(cells) {
-			mCells = cells
-			mCells.validate()
-			commandStack = CommandStack(mCells)
-		}
 
 	/**
 	 * Sets value for the given cell. 0 means empty cell.
@@ -140,13 +141,13 @@ class SudokuGame {
 			executeCommand(SetCellValueCommand(cell, value), isManual)
 		}
 
-		if (isCompleted) {
-			finish()
+		if (isSolved) {
+			markGameAsCompletedAndPause()
 			onPuzzleSolvedListener?.invoke()
 		}
 
 		if (isManual && value > 0) {
-			val isValid = if (checkIndirectErrors) cell.matchesSolution else mCells.validate()
+			val isValid = if (checkIndirectErrors) cell.matchesSolution else cells.validate()
 
 			if (isValid && cells.valuesUseCount[value] == 9) {
 				onDigitFinishedManuallyListener?.invoke(value)
@@ -233,19 +234,19 @@ class SudokuGame {
 	}
 
 	val solutionCount: Int
-		get() = mCells.solutionCount
+		get() = cells.solutionCount
 
 	/**
 	 * Solves puzzle from original state
 	 */
 	fun solve(): Int {
 		mUsedSolver = true
-		if (mCells.solutionCount != 1) {
-			return mCells.solutionCount
+		if (cells.solutionCount != 1) {
+			return cells.solutionCount
 		}
 		for (row in 0..<SUDOKU_SIZE) {
 			for (col in 0..<SUDOKU_SIZE) {
-				val cell = mCells.getCell(row, col)
+				val cell = cells.getCell(row, col)
 				setCellValue(cell, cell.solution, false)
 			}
 		}
@@ -259,14 +260,14 @@ class SudokuGame {
 	 * Solves puzzle and fills in correct value for selected cell
 	 */
 	fun solveCell(cell: Cell) {
-		require(mCells.solutionCount == 1) { "This puzzle has " + mCells.solutionCount + " solutions" }
+		require(cells.solutionCount == 1) { "This puzzle has " + cells.solutionCount + " solutions" }
 		setCellValue(cell, cell.solution, true)
 	}
 
 	/**
-	 * Finishes game-play. Called when puzzle is solved.
+	 * Pauses game-play and sets state to completed. Called when puzzle is solved.
 	 */
-	private fun finish() {
+	private fun markGameAsCompletedAndPause() {
 		pause()
 		state = GAME_STATE_COMPLETED
 	}
@@ -277,7 +278,7 @@ class SudokuGame {
 	fun reset() {
 		for (r in 0..<SUDOKU_SIZE) {
 			for (c in 0..<SUDOKU_SIZE) {
-				val cell = mCells.getCell(r, c)
+				val cell = cells.getCell(r, c)
 				if (cell.isEditable) {
 					cell.value = 0
 				}
@@ -285,8 +286,8 @@ class SudokuGame {
 				cell.centerNote = CellNote()
 			}
 		}
-		commandStack = CommandStack(mCells)
-		mCells.validate()
+		commandStack = CommandStack(cells)
+		cells.validate()
 		time = 0
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED
@@ -294,11 +295,10 @@ class SudokuGame {
 	}
 
 	/**
-	 * Returns true, if puzzle is solved. In order to know the current state, you have to
-	 * call validate first.
+	 * Returns true, if puzzle is solved. In order to know the current state, you have to call validate first.
 	 */
-	private val isCompleted: Boolean
-		get() = mCells.isCompleted
+	private val isSolved: Boolean
+		get() = cells.isSolved
 
 	fun clearAllNotesManual() = executeCommand(ClearAllNotesCommand(), true)
 
@@ -317,10 +317,8 @@ class SudokuGame {
 		const val GAME_STATE_NOT_STARTED = 1
 		const val GAME_STATE_COMPLETED = 2
 		fun createEmptyGame(): SudokuGame {
-			val game = SudokuGame()
-			game.cells = CellCollection.createEmpty()
-			// set creation time
-			game.created = Instant.now().toEpochMilli()
+			val game = SudokuGame(CellCollection.createEmpty())
+			game.created = Instant.now().toEpochMilli() // set creation time
 			return game
 		}
 	}

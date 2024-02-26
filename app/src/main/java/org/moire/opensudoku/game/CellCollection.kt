@@ -153,7 +153,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		return valid
 	}
 
-	val isCompleted: Boolean
+	val isSolved: Boolean
 		get() {
 			for (r in 0..<SUDOKU_SIZE) {
 				for (c in 0..<SUDOKU_SIZE) {

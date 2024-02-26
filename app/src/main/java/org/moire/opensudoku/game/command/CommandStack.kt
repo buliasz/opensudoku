@@ -26,12 +26,12 @@ import java.util.StringTokenizer
 class CommandStack(private val mCells: CellCollection) {
 
 	private val mCommandStack = Stack<AbstractCommand>()
-	var onEmptyChangeListener: (isEmpty: Boolean) -> Unit = {}
+	var onEmptyChangeListener: (() -> Unit)? = null
 	var isEmpty = true // true if no commands are recorded on this CommandStack
 		set(value) {
 			if (field != value) {
 				field = value
-				onEmptyChangeListener(value)
+				onEmptyChangeListener?.invoke()
 			}
 		}
 

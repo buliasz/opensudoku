@@ -297,17 +297,18 @@ GROUP BY p.${Column.STATE}
 }
 
 internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
-	val game = SudokuGame()
+	val game: SudokuGame
 	try {
+		val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
+		val cells = CellCollection.deserialize(
+			cursor.getString(
+				if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
+			),
+		)
+		game = SudokuGame(cells)
 		with(game) {
 			id = cursor.id
 			created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
-			val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
-			cells = CellCollection.deserialize(
-				cursor.getString(
-					if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
-				),
-			)
 			lastPlayed = cursor.getLong(cursor.getColumnIndexOrThrow(Column.LAST_PLAYED))
 			state = cursor.getInt(cursor.getColumnIndexOrThrow(Column.STATE))
 			time = cursor.getLong(cursor.getColumnIndexOrThrow(Column.TIME))
@@ -317,6 +318,7 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 		}
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
 		Log.e(DB_TAG, "Error extracting SudokuGame from cursor", e)
+		return SudokuGame.createEmptyGame()
 	}
 	return game
 }

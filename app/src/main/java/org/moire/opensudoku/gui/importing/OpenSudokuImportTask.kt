@@ -113,9 +113,8 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 					val created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 					lastFolderId = importFolder(name, created)
 				} else if (lastTag == Tag.GAME) {
-					with(SudokuGame()) {
+					with(SudokuGame(CellCollection.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA)))) {
 						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
-						cells = CellCollection.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA))
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
 						time = parser.getAttributeValue(null, Tag.TIME).toLong()
@@ -159,27 +158,28 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 					val created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 					lastFolderId = importFolder(name, created)
 				} else if (lastTag == Tag.GAME) {
-					with(SudokuGame()) {
-						cells = CellCollection.deserialize(parser.getAttributeValue(null, "data") ?: return@with)
-						state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
-						time = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
-						created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0
-						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED)?.toLong() ?: 0
-						userNote = parser.getAttributeValue(null, "note") ?: ""
-						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), true)
-						folderId = lastFolderId
-						id = existingPuzzles[cells.originalValues] ?: -1L
+					parser.getAttributeValue(null, "data")?.run {
+						with(SudokuGame(CellCollection.deserialize(this))) {
+							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
+							time = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
+							created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0
+							lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED)?.toLong() ?: 0
+							userNote = parser.getAttributeValue(null, "note") ?: ""
+							commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), true)
+							folderId = lastFolderId
+							id = existingPuzzles[cells.originalValues] ?: -1L
 
-						// update database
-						if (id == -1L) {
-							val newId = mDatabase.insertPuzzle(this)
-							existingPuzzles[cells.originalValues] = newId
-							importedCount += 1
-						} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
-							mDatabase.updatePuzzle(this)    // update makes sense only for started puzzles import
-							updatedCount += 1
-						} else {
-							duplicatesCount += 1
+							// update database
+							if (id == -1L) {
+								val newId = mDatabase.insertPuzzle(this)
+								existingPuzzles[cells.originalValues] = newId
+								importedCount += 1
+							} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
+								mDatabase.updatePuzzle(this)    // update makes sense only for started puzzles import
+								updatedCount += 1
+							} else {
+								duplicatesCount += 1
+							}
 						}
 					}
 					mProgressUpdate.maxValue = importedCount + updatedCount + duplicatesCount

@@ -75,7 +75,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			}
 		}
 		if (savedInstanceState != null) {
-			newPuzzle = SudokuGame()
+			newPuzzle = SudokuGame.createEmptyGame()
 			newPuzzle.restoreState(savedInstanceState)
 		} else {
 			if (mPuzzleID != -1L) { // existing puzzle, read it from database
@@ -308,8 +308,8 @@ class PuzzleEditActivity : ThemedActivity() {
 	private fun pasteFromClipboard() {
 		if (!mClipboard.hasPrimaryClip() || (
 				mClipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) != true &&
-				mClipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML) != true
-			)
+					mClipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML) != true
+				)
 		) {
 			Toast.makeText(applicationContext, R.string.invalid_mime_type, Toast.LENGTH_LONG).show()
 			return
