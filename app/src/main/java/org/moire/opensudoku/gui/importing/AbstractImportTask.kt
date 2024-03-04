@@ -30,6 +30,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.gui.ProgressUpdater
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import java.time.Instant
+import kotlin.reflect.KFunction2
 
 /**
  * To add support for new import source, do following:
@@ -56,9 +57,9 @@ abstract class AbstractImportTask {
 	lateinit var mProgressUpdate: ProgressUpdater
 		private set
 
-	suspend fun doInBackground(
+	suspend fun importFromFile(
 		context: Context,
-		onImportFinished: OnImportFinishedListener,
+		onImportFinished: KFunction2<Boolean, Long, Unit>,
 		supportFragmentManager: FragmentManager,
 		progressUpdate: ProgressUpdater
 	) {
@@ -80,7 +81,7 @@ abstract class AbstractImportTask {
 
 	private fun onPostExecute(
 		isSuccess: Boolean,
-		onImportFinished: OnImportFinishedListener,
+		onImportFinished: KFunction2<Boolean, Long, Unit>,
 		supportFragmentManager: FragmentManager
 	) {
 		var resultMessage = ""
@@ -97,9 +98,7 @@ abstract class AbstractImportTask {
 		with(SimpleDialog(supportFragmentManager)) {
 			titleId = R.string.import_title
 			message = resultMessage
-			onDismiss = {
-				onImportFinished.onImportFinished(isSuccess, folderId)
-			}
+			onDismiss = { onImportFinished(isSuccess, folderId) }
 			show()
 		}
 	}
@@ -138,15 +137,5 @@ abstract class AbstractImportTask {
 		mFolder = mDatabase.insertFolder(name, if (created > 0) created else Instant.now().toEpochMilli())
 		mFoldersUsed.add(mFolder.name)
 		return mFolder.id
-	}
-
-	interface OnImportFinishedListener {
-		/**
-		 * Occurs when import is finished.
-		 *
-		 * @param importSuccessful Indicates whether import was successful.
-		 * @param folderId         Contains id of imported folder, or -1 if multiple folders were imported.
-		 */
-		fun onImportFinished(importSuccessful: Boolean, folderId: Long)
 	}
 }

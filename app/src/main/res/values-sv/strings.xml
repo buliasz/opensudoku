@@ -174,7 +174,7 @@
 	<string name="export">Exportera</string>
 	<string name="export_folder">Exportera mapp</string>
 	<string name="export_all_folders">Exportera alla mappar</string>
-	<string name="importing">Importerar pussel %1$d/%2$d…</string>
+	<string name="importing_status">Importerar pussel %1$d/%2$d…</string>
 	<string name="exporting">Från mappen \'%s\'…</string>
 	<string name="exported_num">Exporterade %1$d/%2$d pussel…</string>
 	<string name="unknown_export_error">Okänt fel uppstod vid pusselexport.</string>
@@ -191,6 +191,7 @@
 	<string name="current_developers_label">Current Developer</string>
 	<string name="fill_in_notes_summary">Aktivera menyalternativet Fyll i anteckningar.</string>
 	<string name="import_title">Import</string>
+	<string name="importing_from">Importera pussel från %s</string>
 	<string name="localization_contributors_label">Localization Contributors</string>
 	<string name="old_developers_label">Old Developers</string>
 	<string name="set_checkpoint">Ställ in kontrollpunkt</string>

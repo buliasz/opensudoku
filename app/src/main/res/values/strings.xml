@@ -174,7 +174,8 @@
 	<string name="puzzle_updated">Puzzle has been updated</string>
 
 	<string name="import_title">Import</string>
-	<string name="importing">Imported %1$d/%2$d puzzles…</string>
+	<string name="importing_from">Importing puzzles from %s</string>
+	<string name="importing_status">Imported %1$d/%2$d puzzles…</string>
 	<string name="import_puzzles_found">Found %d puzzles…</string>
 	<string name="checking_duplicates">Checking existing Sudoku puzzles…</string>
 	<string name="puzzles_saved">Changes were applied to %s folder(s).</string>

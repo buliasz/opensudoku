@@ -44,11 +44,12 @@ class PuzzleExportActivity : ThemedActivity() {
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		setContentView(R.layout.sudoku_export)
+
+		setContentView(R.layout.progress)
 		setTitle(R.string.export)
+
 		mFileExportTask = FileExportTask()
 		mExportParams = FileExportTaskParams()
-		var intent = intent
 		if (!intent.hasExtra(Tag.FOLDER_ID)) {
 			Log.d(javaClass.simpleName, "No 'FOLDER_ID' extra provided, exiting.")
 			finish()
@@ -75,17 +76,18 @@ class PuzzleExportActivity : ThemedActivity() {
 			if (puzzleId != ALL_IDS) "$folderName-$puzzleId-$timestamp" else "$folderName-$timestamp"
 		}
 
-		intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
-		intent.addCategory(Intent.CATEGORY_OPENABLE)
-		intent.setType("application/x-opensudoku")
-		intent.putExtra(Intent.EXTRA_TITLE, "$fileName.opensudoku")
 		registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
 			if (result.resultCode == Activity.RESULT_OK) {
 				result.data?.data?.let(::startExportToFileTask)
 			} else if (result.resultCode == RESULT_CANCELED) {
 				finish()
 			}
-		}.launch(intent)
+		}.launch(
+			Intent(Intent.ACTION_CREATE_DOCUMENT)
+				.addCategory(Intent.CATEGORY_OPENABLE)
+				.setType("application/x-opensudoku")
+				.putExtra(Intent.EXTRA_TITLE, "$fileName.opensudoku")
+		)
 	}
 
 	private fun startExportToFileTask(uri: Uri) {
@@ -108,10 +110,10 @@ class PuzzleExportActivity : ThemedActivity() {
 		}
 
 
-		with(ProgressUpdater(applicationContext, findViewById(R.id.progressBar))) {
-			titleTextView = findViewById(R.id.title)
+		with(ProgressUpdater(applicationContext, findViewById(R.id.progress_bar))) {
+			titleTextView = findViewById(R.id.progress_introduction)
 			titleStringRes = R.string.exporting
-			progressTextView = findViewById(R.id.progressText)
+			progressTextView = findViewById(R.id.progress_status_text)
 			progressStringRes = R.string.exported_num
 			this
 		}.use { progressUpdater ->

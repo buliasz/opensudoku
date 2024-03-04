@@ -37,6 +37,7 @@
 	<string name="edit_note">Editar anotação</string>
 	<string name="add_folder">Adicionar pasta</string>
 	<string name="import_title">Importar</string>
+	<string name="importing_from">Importando quebra-cabeças de %s</string>
 	<string name="about">Sobre</string>
 	<string name="error">Erro</string>
 	<string name="rename_folder">Renomear pasta</string>
@@ -159,7 +160,7 @@
 	<string name="export">Exportação</string>
 	<string name="export_folder">Exportar pasta</string>
 	<string name="export_all_folders">Exportar todas as pastas</string>
-	<string name="importing">Importando jogos %1$d/%2$d…</string>
+	<string name="importing_status">Importando jogos %1$d/%2$d…</string>
 	<string name="exporting">Da pasta \'%s\'…</string>
 	<string name="exported_num">Quebra-cabeças %1$d/%2$d exportados…</string>
 	<string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>

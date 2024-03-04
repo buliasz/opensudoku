@@ -46,6 +46,7 @@
 
 	<string name="add_folder">Új mappa</string>
 	<string name="import_title">Importálás</string>
+	<string name="importing_from">Rejtvények importálása %s rendszerből</string>
 	<string name="about">Névjegy</string>
 	<string name="error">Hiba</string>
 	<string name="rename_folder">Mappa átnevezése</string>
@@ -198,7 +199,7 @@
 	<string name="export">Exportálás</string>
 	<string name="export_folder">Mappa exportálása</string>
 	<string name="export_all_folders">Minden mappa exportálása</string>
-	<string name="importing">Feladványok importálása %1$d/%2$d…</string>
+	<string name="importing_status">Feladványok importálása %1$d/%2$d…</string>
 	<string name="exporting">A mappából \'%s\'…</string>
 	<string name="exported_num">Exportált %1$d/%2$d rejtvények…</string>
 	<string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>

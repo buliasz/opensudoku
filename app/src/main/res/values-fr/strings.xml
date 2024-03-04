@@ -43,6 +43,7 @@
 
 	<string name="add_folder">Ajout dossier</string>
 	<string name="import_title">Importer</string>
+	<string name="importing_from">Importer des puzzles à partir de %s</string>
 	<string name="about">À propos</string>
 	<string name="error">Erreur</string>
 	<string name="rename_folder">Renommer le dossier</string>
@@ -175,7 +176,7 @@
 	<string name="export">Exporter</string>
 	<string name="export_folder">Exporter le dossier</string>
 	<string name="export_all_folders">Exporter tous les dossiers</string>
-	<string name="importing">Importation de grilles %1$d/%2$d…</string>
+	<string name="importing_status">Importation de grilles %1$d/%2$d…</string>
 	<string name="exporting">À partir du dossier \'%s\'…</string>
 	<string name="exported_num">Puzzles %1$d/%2$d exportés…</string>
 	<string name="unknown_export_error">Erreur inconnue lors de l\'exportation des grilles.</string>

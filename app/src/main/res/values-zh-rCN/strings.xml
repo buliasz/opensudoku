@@ -51,6 +51,7 @@
 
 	<string name="add_folder">添加分类</string>
 	<string name="import_title">导入</string>
+	<string name="importing_from">从 %s 导入拼图</string>
 	<string name="about">关于</string>
 	<string name="error">错误</string>
 	<string name="rename_folder">重命名分类</string>
@@ -198,7 +199,7 @@
 	<string name="export">导出</string>
 	<string name="export_folder">导出分类</string>
 	<string name="export_all_folders">导出所有分类</string>
-	<string name="importing">导入谜题 %1$d/%2$d…</string>
+	<string name="importing_status">导入谜题 %1$d/%2$d…</string>
 	<string name="exporting">从文件夹 \'%s\'…</string>
 	<string name="exported_num">导出了 %1$d/%2$d 的谜题…</string>
 	<string name="unknown_export_error">导出谜题时发生未知错误。</string>

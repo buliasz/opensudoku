@@ -46,6 +46,7 @@
 
 	<string name="add_folder">Añadir carpeta</string>
 	<string name="import_title">Importar</string>
+	<string name="importing_from">Importar rompecabezas desde %s</string>
 	<string name="about">Sobre</string>
 	<string name="error">Error</string>
 	<string name="rename_folder">Renombrar carpeta</string>
@@ -179,7 +180,7 @@
 	<string name="export">Exportar</string>
 	<string name="export_folder">Exportar carpeta</string>
 	<string name="export_all_folders">Exportar todas las carpetas</string>
-	<string name="importing">Importando puzzles %1$d/%2$d…</string>
+	<string name="importing_status">Importando puzzles %1$d/%2$d…</string>
 	<string name="exporting">Desde la carpeta \'%s\'…</string>
 	<string name="exported_num">Rompecabezas exportados %1$d/%2$d…</string>
 	<string name="unknown_export_error">Error desconocido exportando puzzles.</string>

@@ -47,6 +47,7 @@
 
 	<string name="add_folder">Klasör Ekle</string>
 	<string name="import_title">İçeri Aktar</string>
+	<string name="importing_from">%s\'den bulmacaları içe aktarma</string>
 	<string name="about">Hakkında</string>
 	<string name="error">Hata</string>
 	<string name="rename_folder">Klasörün İsmini Değiştir</string>
@@ -166,7 +167,7 @@
 	<string name="export">Dışarı Aktar</string>
 	<string name="export_folder">Klasörü Dışarı Aktar</string>
 	<string name="export_all_folders">Klasörleri Dışarı Aktar</string>
-	<string name="importing">Bulmacalar içeri aktarılıyor %1$d/%2$d…</string>
+	<string name="importing_status">Bulmacalar içeri aktarılıyor %1$d/%2$d…</string>
 	<string name="exporting">\'%s\' klasöründen…</string>
 	<string name="exported_num">Dışa aktarılan %1$d/%2$d bulmacalar…</string>
 	<string name="unknown_export_error">Bulmacalar dışarı aktarılırken bilinmeyen bir hata oluştu.</string>

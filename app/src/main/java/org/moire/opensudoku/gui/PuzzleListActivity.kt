@@ -161,9 +161,7 @@ class PuzzleListActivity : ThemedActivity() {
 		// if there is no activity in history and back button was pressed, go
 		// to FolderListActivity, which is the root activity.
 		if (isTaskRoot && keyCode == KeyEvent.KEYCODE_BACK) {
-			val i = Intent()
-			i.setClass(this, FolderListActivity::class.java)
-			startActivity(i)
+			startActivity(Intent(this, FolderListActivity::class.java))
 			finish()
 			return true
 		}
@@ -239,11 +237,11 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			MenuItems.EXPORT_GAME.id -> {
-				val intent = Intent()
-				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Tag.FOLDER_ID, mFolderID)
-				intent.putExtra(Tag.PUZZLE_ID, mAdapter.selectedGameId)
-				startActivity(intent)
+				startActivity(
+					Intent(this, PuzzleExportActivity::class.java)
+						.putExtra(Tag.FOLDER_ID, mFolderID)
+						.putExtra(Tag.PUZZLE_ID, mAdapter.selectedGameId),
+				)
 				return true
 			}
 		}
@@ -291,10 +289,10 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			MenuItems.EXPORT_FOLDER.id -> {
-				val intent = Intent()
-				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Tag.FOLDER_ID, mFolderID)
-				startActivity(intent)
+				startActivity(
+					Intent(this, PuzzleExportActivity::class.java)
+						.putExtra(Tag.FOLDER_ID, mFolderID)
+				)
 				return true
 			}
 		}

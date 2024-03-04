@@ -24,19 +24,19 @@
 	android:orientation="vertical"
 	android:padding="16dp">
 
-	<TextView android:id="@+id/title"
+	<TextView android:id="@+id/progress_introduction"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/exporting" />
+		android:text=""/>
 
-	<ProgressBar android:id="@+id/progressBar"
+	<ProgressBar android:id="@+id/progress_bar"
 		style="@android:style/Widget.DeviceDefault.Light.ProgressBar.Horizontal"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:indeterminate="true" />
+		android:indeterminate="true"/>
 
-	<TextView android:id="@+id/progressText"
+	<TextView android:id="@+id/progress_status_text"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/exported_num" />
+		android:text=""/>
 </LinearLayout>

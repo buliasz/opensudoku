@@ -175,7 +175,7 @@
 	<string name="export">Esporta</string>
 	<string name="export_folder">Esporta cartella</string>
 	<string name="export_all_folders">Esporta tutte le cartelle</string>
-	<string name="importing">Importazione rompicapi %1$d/%2$d…</string>
+	<string name="importing_status">Importazione rompicapi %1$d/%2$d…</string>
 	<string name="exporting">Dalla cartella \'%s\'…</string>
 	<string name="exported_num">Puzzle %1$d/%2$d esportati…</string>
 	<string name="unknown_export_error">Errore sconosciuto durante esportazione rompicapi.</string>
@@ -193,6 +193,7 @@
 	<string name="current_developers_label">Sviluppatore attuale</string>
 	<string name="fill_in_notes_summary">Abilita il menu \"Riempi nelle note\".</string>
 	<string name="import_title">Importa</string>
+	<string name="importing_from">Importazione di puzzle da %s</string>
 	<string name="localization_contributors_label">Contributori localizzazione</string>
 	<string name="old_developers_label">Sviluppatori precedenti</string>
 	<string name="set_checkpoint">Imposta punto di controllo</string>

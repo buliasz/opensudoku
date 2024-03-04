@@ -46,6 +46,7 @@
 
 	<string name="add_folder">Přidat složku</string>
 	<string name="import_title">Importovat sudoku</string>
+	<string name="importing_from">Import křížovek z %s</string>
 	<string name="about">O aplikaci</string>
 	<string name="error">Chyba</string>
 	<string name="rename_folder">Přejmenovat složku</string>
@@ -195,7 +196,7 @@
 	<string name="export">Export</string>
 	<string name="export_folder">Exportovat složku</string>
 	<string name="export_all_folders">Exportovat všechny složky</string>
-	<string name="importing">Importuji sudoku %1$d/%2$d…</string>
+	<string name="importing_status">Importuji sudoku %1$d/%2$d…</string>
 	<string name="exporting">Ze složky \'%s\'…</string>
 	<string name="exported_num">Exportované %1$d/%2$d křížovky…</string>
 	<string name="unknown_export_error">Při exportu sudoku došlo k neznámé chybě.</string>

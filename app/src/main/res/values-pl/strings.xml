@@ -107,7 +107,8 @@
 	<string name="puzzle_inserted">Zapisano nową łamigłówkę</string>
 	<string name="puzzle_updated">Łamigłówka została zaktualizowana</string>
 	<string name="import_title">Importuj</string>
-	<string name="importing">Zaimportowano %1$d/%2$d łamigłówek…</string>
+	<string name="importing_from">Importowanie łamigłówek z %s</string>
+	<string name="importing_status">Zaimportowano %1$d/%2$d łamigłówek…</string>
 	<string name="import_puzzles_found">Znaleziono %d łamigłówek…</string>
 	<string name="checking_duplicates">Sprawdzam istniejące łamigłówki Sudoku…</string>
 	<string name="puzzles_saved">Zmiany zostały wproadzone do katalogów: %s.</string>

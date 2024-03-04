@@ -366,9 +366,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			MenuItems.SETTINGS_ACTION.id, MenuItems.SETTINGS.id -> {
-				val i = Intent()
-				i.setClass(this, GameSettingsActivity::class.java)
-				settingsLauncher.launch(i)
+				settingsLauncher.launch(Intent(this, GameSettingsActivity::class.java))
 				return true
 			}
 

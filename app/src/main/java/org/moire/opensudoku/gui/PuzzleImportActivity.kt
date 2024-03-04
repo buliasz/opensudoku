@@ -18,13 +18,13 @@
 
 package org.moire.opensudoku.gui
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.view.Window
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,52 +45,23 @@ import java.net.URISyntaxException
  * (web, file, .opensudoku, .sdm, extras).
  */
 class PuzzleImportActivity : ThemedActivity() {
-	private val mOnImportFinishedListener = object : AbstractImportTask.OnImportFinishedListener {
-		override fun onImportFinished(importSuccessful: Boolean, folderId: Long) {
-			if (importSuccessful) {
-				if (folderId != -1L) {
-					// one folder was imported, show this folder automatically
-					val i = Intent(this@PuzzleImportActivity, PuzzleListActivity::class.java)
-					i.putExtra(Tag.FOLDER_ID, folderId)
-					startActivity(i)
-				}
-			}
-			finish()
-		}
-	}
-
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 
-		supportRequestWindowFeature(Window.FEATURE_LEFT_ICON)
-		setContentView(R.layout.import_puzzle)
+		setContentView(R.layout.progress)
 		setTitle(R.string.import_title)
-		window.setFeatureDrawableResource(Window.FEATURE_LEFT_ICON, R.mipmap.ic_launcher)
-		val importTask: AbstractImportTask
-		val intent = intent
-		val action = intent.action
 
-		val dataUri: Uri? = if (action == null) {
-			intent.data
-		} else if (action.equals("android.intent.action.SEND", ignoreCase = true)) {
-			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-				intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+		registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+			if (result.resultCode == Activity.RESULT_OK) {
+				result.data?.data?.let(::startImportFromFileTask)
 			} else {
-				@Suppress("DEPRECATION") intent.extras?.get(Intent.EXTRA_STREAM) as Uri?
+				Log.e(javaClass.simpleName, "No data provided, exiting.")
+				finish()
 			}
-		} else if (action.equals("android.intent.action.VIEW", ignoreCase = true)) {
-			intent.data
-		} else {
-			finish()
-			return
-		}
+		}.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"))
+	}
 
-		if (dataUri == null) {
-			Log.e(javaClass.simpleName, "No data provided, exiting.")
-			finish()
-			return
-		}
-
+	private fun startImportFromFileTask(dataUri: Uri) {
 		Log.v(javaClass.simpleName, "$dataUri")
 		var streamReader: InputStreamReader? = null
 		if (dataUri.scheme == "content") {
@@ -134,8 +105,9 @@ class PuzzleImportActivity : ThemedActivity() {
 		}
 
 		val cBufferStr = String(cBuffer)
+
 		@Suppress("RegExpSimplifiable")
-		importTask = if (cBufferStr.contains("<opensudoku")) { // Recognized OpenSudoku file
+		val importTask: AbstractImportTask = if (cBufferStr.contains("<opensudoku")) { // Recognized OpenSudoku file
 			OpenSudokuImportTask(dataUri)
 		} else if (cBufferStr.matches("""[.0-9\n\r]{$numberOfCharactersRead}""".toRegex())) { // Recognized Sudoku SDM file
 			SdmImportTask(dataUri)
@@ -148,16 +120,36 @@ class PuzzleImportActivity : ThemedActivity() {
 			return
 		}
 
-		with(ProgressUpdater(applicationContext, findViewById(R.id.progressBar))) {
-			progressTextView = findViewById(R.id.progressText)
-			progressStringRes = R.string.importing
+		with(ProgressUpdater(applicationContext, findViewById(R.id.progress_bar))) {
+			titleTextView = findViewById(R.id.progress_introduction)
+			titleStringRes = R.string.importing_from
+			progressTextView = findViewById(R.id.progress_status_text)
+			progressStringRes = R.string.importing_status
 			progressStringResMaxOnly = R.string.import_puzzles_found
 			progressStringResNoValues = R.string.checking_duplicates
 			this
 		}.use { progressUpdater ->
 			CoroutineScope(Dispatchers.IO).launch {
-				importTask.doInBackground(applicationContext, mOnImportFinishedListener, supportFragmentManager, progressUpdater)
+				importTask.importFromFile(applicationContext, ::onImportFinishedListener, supportFragmentManager, progressUpdater)
 			}
 		}
+	}
+
+	/**
+	 * Occurs when import is finished.
+	 *
+	 * @param importSuccessful Indicates whether import was successful.
+	 * @param folderId         Contains id of imported folder, or -1 if multiple folders were imported.
+	 */
+	private fun onImportFinishedListener(importSuccessful: Boolean, folderId: Long) {
+		if (importSuccessful) {
+			if (folderId != -1L) {
+				// only one folder was imported, open this folder automatically
+				val i = Intent(this@PuzzleImportActivity, PuzzleListActivity::class.java)
+				i.putExtra(Tag.FOLDER_ID, folderId)
+				startActivity(i)
+			}
+		}
+		finish()
 	}
 }

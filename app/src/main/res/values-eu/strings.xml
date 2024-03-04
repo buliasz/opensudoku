@@ -46,6 +46,7 @@
 
 	<string name="add_folder">Gehitu karpeta</string>
 	<string name="import_title">Inportatu</string>
+	<string name="importing_from">%s-etik buru-hauskagarriak inportatzea</string>
 	<string name="about">Honi buruz</string>
 	<string name="error">Errorea</string>
 	<string name="rename_folder">Berrizendatu karpeta</string>
@@ -200,7 +201,7 @@
 	<string name="export">Esportatu</string>
 	<string name="export_folder">Esportatu karpeta</string>
 	<string name="export_all_folders">Esportatu karpeta guztiak</string>
-	<string name="importing">Sudokuak inportatzen %1$d/%2$d…</string>
+	<string name="importing_status">Sudokuak inportatzen %1$d/%2$d…</string>
 	<string name="exporting">Karpetatik \'%s\'…</string>
 	<string name="exported_num">Esportatutako buru-hausturak %1$d/%2$d…</string>
 	<string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>

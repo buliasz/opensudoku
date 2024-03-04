@@ -17,7 +17,6 @@
  */
 package org.moire.opensudoku.gui
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.DialogInterface
@@ -30,8 +29,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -61,7 +58,6 @@ class FolderListActivity : ThemedActivity() {
 		val id = ordinal + Menu.FIRST
 	}
 
-	private lateinit var importLauncher: ActivityResultLauncher<Intent>
 	private lateinit var addFolderDialog: AddFolderDialogFragment
 	private lateinit var renameFolderDialog: RenameFolderDialogFragment
 	private lateinit var aboutDialog: AboutDialogFragment
@@ -96,18 +92,6 @@ class FolderListActivity : ThemedActivity() {
 		addFolderDialog = AddFolderDialogFragment(factory, mDatabase, ::updateList)
 		deleteFolderDialog = DeleteFolderDialogFragment(mDatabase, ::updateList)
 		renameFolderDialog = RenameFolderDialogFragment(factory, mDatabase, ::updateList)
-
-		importLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-			if (result.resultCode == Activity.RESULT_OK) {
-				val data: Intent? = result.data
-				if (data != null) {
-					val uri = data.data
-					val i = Intent(this, PuzzleImportActivity::class.java)
-					i.setData(uri)
-					startActivity(i)
-				}
-			}
-		}
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog(this).showOnFirstRun()
@@ -184,10 +168,10 @@ class FolderListActivity : ThemedActivity() {
 	override fun onContextItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
 			MenuItems.EXPORT.id -> {
-				val intent = Intent()
-				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Tag.FOLDER_ID, mAdapter.selectedFolderId)
-				startActivity(intent)
+				startActivity(
+					Intent(this, PuzzleExportActivity::class.java)
+						.putExtra(Tag.FOLDER_ID, mAdapter.selectedFolderId)
+				)
 				return true
 			}
 
@@ -215,25 +199,19 @@ class FolderListActivity : ThemedActivity() {
 			}
 
 			MenuItems.IMPORT.id -> {
-				intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-				intent.addCategory(Intent.CATEGORY_OPENABLE)
-				intent.setType("*/*")
-				importLauncher.launch(intent)
+				startActivity(Intent(this, PuzzleImportActivity::class.java))
 				return true
 			}
 
 			MenuItems.EXPORT_ALL.id -> {
-				intent = Intent()
-				intent.setClass(this, PuzzleExportActivity::class.java)
-				intent.putExtra(Tag.FOLDER_ID, PuzzleExportActivity.ALL_IDS)
-				startActivity(intent)
+				startActivity(
+					Intent(this, PuzzleExportActivity::class.java).putExtra(Tag.FOLDER_ID, PuzzleExportActivity.ALL_IDS)
+				)
 				return true
 			}
 
 			MenuItems.SETTINGS.id -> {
-				intent = Intent()
-				intent.setClass(this, GameSettingsActivity::class.java)
-				startActivity(intent)
+				startActivity(Intent(this, GameSettingsActivity::class.java))
 				return true
 			}
 
