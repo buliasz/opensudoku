@@ -178,6 +178,8 @@
 	<string name="difficulty_easy">Leicht</string>
 
 	<string name="current_developers_label">Aktive Entwickler</string>
+	<string name="enable_center_notes">Zentriernotizen aktivieren</string>
+	<string name="enable_center_notes_summary">Aktiviert "Noten zentrieren" als zweiten Notentyp. Wenn diese Option aktiviert ist, werden alle Ecknotizen oben und unten in einer Zelle und die mittleren Notizen in der Mitte angezeigt.</string>
 	<string name="fill_in_notes_summary">Aktiviere den Menüpunkt \"Notizen eintragen\" im Spielmenü.</string>
 	<string name="import_title">Import</string>
 	<string name="importing_from">Importieren von Rätseln aus %s</string>

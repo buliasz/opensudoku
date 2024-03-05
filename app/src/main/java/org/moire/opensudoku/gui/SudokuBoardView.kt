@@ -70,6 +70,8 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
 	internal var highlightSimilarCells = HighlightMode.NONE
+	internal var areCenterNotesEnabled: Boolean = true
+
 	private lateinit var mGame: SudokuGame
 	private lateinit var mCells: CellCollection
 	var onReadonlyChangeListener: (() -> Unit)? = null
@@ -159,10 +161,8 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		// draw cells
 		var cellLeft: Int
 		var cellTop: Int
-		val notesPerRow = 5
 		val numberAscent = mText.ascent()
 		val noteAscent = mTextNote.ascent()
-		val noteWidth = mCellWidth / (notesPerRow + 1)
 		if (highlightIndirectlyWrongValues) {
 			mCells.solutionCount // make sure solution is known for cells to use for highlighting
 		}
@@ -255,48 +255,43 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 						canvas.drawText("$value", (cellLeft + mNumberLeft).toFloat(), cellTop + mNumberTop - numberAscent, mPaints[row][col][1])
 					}
 				} else {
-					// To draw notes the cell is divided to 3 rows (0-2) and notesPerRow columns.
+					// Each cell is divided to 3 rows for all notes drawing
+					val colsPerRow = if (areCenterNotesEnabled) arrayOf(5, 0, 4) else arrayOf(3, 3, 3)
+					for (number in cell.cornerNote.notedNumbers) {
+						val (noteRow, noteCol) = getRowAndCol(number, colsPerRow)
+						val noteNumber = "$number"
+						val charWidth = mPaints[row][col][2].getCharWidth(noteNumber)
+						val noteSpaceWidth = mCellWidth / (colsPerRow[noteRow] + 1f)
+						val posX = cellLeft + (noteCol + 1f) * noteSpaceWidth - charWidth / 2f
+						val posY = cellTop + mNoteTop - noteAscent + noteRow * mPaints[row][col][2].textSize
 
-					// "corner" notes are drawn in rows 0 and 2, up to 5 in row 0, up to 4 in row 3, left-aligned.
-					if (!cell.cornerNote.isEmpty) {
-						for ((i, number) in cell.cornerNote.notedNumbers.withIndex()) {
-							val noteCol = i % notesPerRow
-							// First notesPerRow numbers draw on row 0, remaining draw on row 2.
-							val noteRow = if (i < notesPerRow) 0 else 2
-							if (number == highlightedValue) {
-								canvas.drawCircle(
-									cellLeft + (noteCol + 0.5f) * noteWidth + 2,
-									cellTop + mNoteTop + (noteRow + 0.5f) * mPaints[row][col][2].textSize,
-									mPaints[row][col][2].textSize * 0.6f,
-									mBackgroundHighlighted
-								)
-							}
-							canvas.drawText(
-								"$number",
-								cellLeft + noteCol * noteWidth + 2,
-								cellTop + mNoteTop - noteAscent + noteRow * mPaints[row][col][2].textSize - 1,
-								mPaints[row][col][2]
+						if (number == highlightedValue) {
+							canvas.drawCircle(
+								posX + charWidth / 2f,
+								posY - mPaints[row][col][2].textSize * 0.38f,
+								mPaints[row][col][2].textSize * 0.6f,
+								mBackgroundHighlighted
 							)
 						}
+
+						canvas.drawText(noteNumber, posX, posY, mPaints[row][col][2])
 					}
 
-					// "center" notes are drawn in row 1, centre-aligned.
-					if (!cell.centerNote.isEmpty) {
+					if (areCenterNotesEnabled && !cell.centerNote.isEmpty) {
+						// "center" notes are drawn in the second row only, centre-aligned.
 						paint.set(mPaints[row][col][2])
 						paint.textAlign = Paint.Align.CENTER
 						val note = cell.centerNote.notedNumbers.joinToString("")
 
-						// Determine the font size (specifically, width) to use. The string
-						// may run out of the cell (typically if it's more than 5 digits long).
-						// If it will exceed the cell width, shrink the font.
+						// Determine the font size (specifically, width) to use. The string may run out of the cell (typically if it's more than 5 digits
+						// long). If it will exceed the cell width, shrink the font.
 						paint.getTextBounds(note, 0, note.length, bounds)
 
 						// Horizontally align the centre note
 						val offsetX = mCellWidth / 2f
 
-						// If the centre note's width exceeds some percentage of the cell's
-						// width then scale down the size of the centre note, and recalculate
-						// the y offset.
+						// If the centre note's width exceeds some percentage of the cell's width then scale down the size of the centre note, and
+						// recalculate the y offset.
 						if (bounds.width() / mCellWidth > 0.97f) {
 							paint.textSize = paint.textSize * mCellWidth * 0.97f / bounds.width()
 							paint.getTextBounds(note, 0, note.length, bounds)
@@ -367,6 +362,16 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 				mBackgroundFocused
 			)
 		}
+	}
+
+	private fun getRowAndCol(number: Int, colsPerRow: Array<Int>): Pair<Int, Int> {
+		var row = 0
+		var col = number - 1
+		while (row < 2 && col >= colsPerRow[row]) {
+			col -= colsPerRow[row]
+			row += 1
+		}
+		return row to col
 	}
 
 	fun setAllColorsFromThemedContext(context: Context) {
@@ -794,4 +799,10 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 			}
 		}
 	}
+}
+
+internal fun Paint.getCharWidth(singleCharString: String): Float {
+	val widths = FloatArray(1)
+	getTextWidths(singleCharString, widths)
+	return widths[0]
 }

@@ -179,6 +179,8 @@
 	<string name="show_number_totals_summary">Mostra a contagem de cada número colocado.</string>
 	<string name="what_is_new">Novidades</string>
 
+	<string name="enable_center_notes">Ativar Notas do Centro</string>
+	<string name="enable_center_notes_summary">Habilita o Center Notes como um segundo tipo de notas. Se ativada, todas as Notas de Canto serão exibidas na parte superior e inferior de uma célula e as Notas do Centro no meio.</string>
 	<string name="fill_in_notes_summary">Ativa o item de menu "Preencher nas observações".</string>
 
 	<string name="set_checkpoint">Definir checkpoint</string>

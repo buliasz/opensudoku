@@ -23,6 +23,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
@@ -129,26 +130,30 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		clearButton.iconTint = colorText
 		mClearButton = clearButton
 
-		val enterNumberButton = controlPanel.findViewById<MaterialButton>(R.id.enter_number)
-		enterNumberButton.tag = MODE_EDIT_VALUE
-		enterNumberButton.setOnClickListener(mModeButtonClicked)
-		enterNumberButton.backgroundTintList = colorBackground
-		enterNumberButton.iconTint = colorText
-		mEnterNumberButton = enterNumberButton
+		mEnterNumberButton = with(controlPanel.findViewById<MaterialButton>(R.id.enter_number)) {
+			tag = MODE_EDIT_VALUE
+			setOnClickListener(mModeButtonClicked)
+			backgroundTintList = colorBackground
+			iconTint = colorText
+			this
+		}
 
-		val cornerNoteButton = controlPanel.findViewById<MaterialButton>(R.id.corner_note)
-		cornerNoteButton.tag = MODE_EDIT_CORNER_NOTE
-		cornerNoteButton.setOnClickListener(mModeButtonClicked)
-		cornerNoteButton.backgroundTintList = colorBackground
-		cornerNoteButton.iconTint = colorText
-		mCornerNoteButton = cornerNoteButton
+		mCornerNoteButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_note)) {
+			tag = MODE_EDIT_CORNER_NOTE
+			setOnClickListener(mModeButtonClicked)
+			backgroundTintList = colorBackground
+			iconTint = colorText
+			this
+		}
 
-		val centerNoteButton = controlPanel.findViewById<MaterialButton>(R.id.center_note)
-		centerNoteButton.tag = MODE_EDIT_CENTER_NOTE
-		centerNoteButton.setOnClickListener(mModeButtonClicked)
-		centerNoteButton.backgroundTintList = colorBackground
-		centerNoteButton.iconTint = colorText
-		mCenterNoteButton = centerNoteButton
+		mCenterNoteButton = with(controlPanel.findViewById<MaterialButton>(R.id.center_note)) {
+			tag = MODE_EDIT_CENTER_NOTE
+			setOnClickListener(mModeButtonClicked)
+			backgroundTintList = colorBackground
+			iconTint = colorText
+			isVisible = areCenterNotesEnabled
+			this
+		}
 
 		mSwitchModeButton = controlPanel.findViewById(R.id.sot_switch_input_mode)
 		mSwitchModeButton.text = abbrName

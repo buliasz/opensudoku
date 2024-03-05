@@ -219,6 +219,8 @@
 	<string name="show_number_totals_summary">Zenbaki bakoitza zenbat aldiz jarri den erakusten du</string>
 	<string name="what_is_new">Zer berri?</string>
 
+	<string name="enable_center_notes">Habilitar Center Notes</string>
+	<string name="enable_center_notes_summary">Bigarren nota mota bat bezalako notak zentratzeko gaitzen du. Gaituta badago, izkinetako nota guztiak ziega baten goiko eta behealdean erakutsiko dira, eta erdiko notak erdian.</string>
 	<string name="fill_in_notes_summary">Gaitu "Osatu oharrak" menu-aukera</string>
 
 	<string name="set_checkpoint">Ezarri kontrol-puntua</string>

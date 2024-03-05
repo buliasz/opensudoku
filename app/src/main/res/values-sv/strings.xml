@@ -189,6 +189,8 @@
 	<string name="difficulty_easy">Enkel</string>
 
 	<string name="current_developers_label">Current Developer</string>
+	<string name="enable_center_notes">Aktivera Centrera anteckningar</string>
+	<string name="enable_center_notes_summary">Aktiverar Centrera anteckningar som en andra typ av anteckningar. Om det här alternativet är aktiverat visas alla hörnanteckningar högst upp och längst ned i cellen och de mittersta anteckningarna i mitten.</string>
 	<string name="fill_in_notes_summary">Aktivera menyalternativet Fyll i anteckningar.</string>
 	<string name="import_title">Import</string>
 	<string name="importing_from">Importera pussel från %s</string>

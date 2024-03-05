@@ -165,10 +165,9 @@
 
 	<string name="game">Game</string>
 	<string name="show_hints">First launch hints</string>
-	<string name="show_hints_summary">Show hints that guide you through application controls
-	</string>
+	<string name="show_hints_summary">Show hints that guide you through application controls.</string>
 	<string name="show_time">Show time</string>
-	<string name="show_time_summary">Show time during gameplay</string>
+	<string name="show_time_summary">Show time during a gameplay.</string>
 
 	<string name="puzzle_inserted">New puzzle has been saved</string>
 	<string name="puzzle_updated">Puzzle has been updated</string>
@@ -184,11 +183,9 @@
 	<string name="unknown_import_error">Unknown error occurred while importing puzzles. Import was interrupted.</string>
 
 	<string name="screen_border_size">Screen border size</string>
-	<string name="screen_border_size_summary">Some displays do not react to touches on screen edges.
-		This should help in such cases.
-	</string>
+	<string name="screen_border_size_summary">Some displays do not react to touches on screen edges. This should help in such cases.</string>
 	<string name="highlight_touched_cell">Highlight cells on touch</string>
-	<string name="highlight_touched_cell_summary">Highlights row and column of touched cell</string>
+	<string name="highlight_touched_cell_summary">Highlights row and column of touched cell.</string>
 	<string name="export">Export</string>
 	<string name="export_folder">Export folder</string>
 	<string name="export_all_folders">Export all folders</string>
@@ -196,21 +193,22 @@
 	<string name="exported_num">Exported %1$d/%2$d puzzles…</string>
 	<string name="unknown_export_error">An unknown error occurred while exporting puzzles</string>
 	<string name="highlight_completed_values">Highlight completed numbers</string>
-	<string name="highlight_completed_values_summary">Highlight buttons for numbers which have been
-		entered 9 times
-	</string>
+	<string name="highlight_completed_values_summary">Highlight buttons for numbers which have been entered 9 times.</string>
 	<string name="theme">Theme</string>
 	<string name="select_theme">Select theme</string>
 	<string name="puzzles_have_been_exported">Puzzles have been successfully exported to the \‘%s\’ file</string>
 	<string name="difficulty_hard">Hard</string>
 	<string name="difficulty_medium">Medium</string>
 	<string name="difficulty_easy">Easy</string>
-
-	<string name="show_number_totals">Show Number Totals</string>
-	<string name="show_number_totals_summary">Displays count of each number placed</string>
 	<string name="what_is_new">What\’s new?</string>
 
-	<string name="fill_in_notes_summary">Enable “Fill in notes” menu item</string>
+	<string name="show_number_totals">Show Number Totals</string>
+	<string name="show_number_totals_summary">Displays count of each number placed.</string>
+
+	<string name="enable_center_notes">Enable Center Notes</string>
+	<string name="enable_center_notes_summary">Enables Center Notes as a second type of notes. If enabled all Corner Notes will be displayed on top and bottom of a cell and the Center Notes in the middle.</string>
+
+	<string name="fill_in_notes_summary">Enable “Fill in notes” menu item.</string>
 
 	<string name="set_checkpoint">Set checkpoint</string>
 	<string name="undo_to_checkpoint">Undo to checkpoint</string>
@@ -219,7 +217,7 @@
 	</string>
 
 	<string name="highlight_similar_cells">Highlight similar cells</string>
-	<string name="highlight_similar_cells_summary">Highlight cells with similar values</string>
+	<string name="highlight_similar_cells_summary">Highlight cells with similar values.</string>
 
 	<string name="bidirectional_selection">Bidirectional selection</string>
 	<string name="bidirectional_selection_summary">In the \'Insert on cell tap\' input mode, tapping a non-editable cell automatically selects the cell\'s value
@@ -238,7 +236,7 @@
 	<string name="theme_custom">Custom Theme</string>
 
 	<string name="screen_custom_theme">Custom theme colors</string>
-	<string name="screen_custom_theme_summary_disabled">Choose \“Custom Theme\” in the \“Theme\” setting above to enable this option</string>
+	<string name="screen_custom_theme_summary_disabled">Choose \“Custom Theme\” in the \“Theme\” setting above to enable this option.</string>
 
 	<string name="default_colorLine">Cell border</string>
 
@@ -300,7 +298,7 @@
 
 	<string name="remove_notes_title">Remove notes on number entry</string>
 	<string name="remove_notes_summary">Automatically remove notes from the same column, row, and
-		box when entering a number
+		box when entering a number.
 	</string>
 
 	<string name="create_from_single_color">Create from single color</string>

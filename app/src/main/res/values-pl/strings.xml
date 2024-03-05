@@ -64,7 +64,7 @@
 	<string name="filter_active">Filter: %s</string>
 	<string name="undo">Cofnij</string>
 	<string name="clear_all_notes">Wyczyść wszystkie adnotacje</string>
-	<string name="fill_in_notes">Wypełnij środkowe adnotacje</string>
+	<string name="fill_in_notes">Wypełnij adnotacje</string>
 	<string name="restart">Zrestartuj</string>
 	<string name="congrats">Gratulacje, rozwiązałeś tę łamigłówkę w czasie %s!</string>
 	<string name="restart_confirm">Czy na pewno chcesz zrestartować tę grę?</string>
@@ -94,10 +94,10 @@
 	<string name="help">Pomoc</string>
 	<string name="that_is_all">To wszystko</string>
 	<string name="first_run_hint">Jest kilka trybów wprowadzania, których możesz użyć aby rozwiązać łamigłówkę. W celu zapoznania cię z tymi trybami pojawią się wskazówki w trakcie gry. Możesz wyłączyć te wskazówki w ustawieniach gry.</string>
-	<string name="im_popup_hint">Jesteś teraz w trybie <i>Pop-up</i>. Dotkij dowolnego pola aby zmodyfikować jego zawartość. Zwróć uwagę na przycisk w prawym-dolnym rogu, użyj go aby przełączyć na inny tryb wprowadzania. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> notatki aby włączyć tryb modyfikacji notatek.</string>
-	<string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> notatki aby włączyć tryb modyfikacji notatek.</string>
-	<string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> notatki aby włączyć tryb modyfikacji notatek.</string>
-	<string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać notatki za pomocą klawiatury, naciśnij cyfrę z alt (notatki środkowe) lub shift (notatki narożne).</string>
+	<string name="im_popup_hint">Jesteś teraz w trybie <i>Pop-up</i>. Dotkij dowolnego pola aby zmodyfikować jego zawartość. Zwróć uwagę na przycisk w prawym-dolnym rogu, użyj go aby przełączyć na inny tryb wprowadzania. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
+	<string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
+	<string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
+	<string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z alt (adnotacje środkowe) lub shift (adnotacje narożne).</string>
 	<string name="help_text"><b>Klawiatura</b> Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Shift lub Alt z wybraną cyfrą. <b>Tryby wprowadzania</b> Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.</string>
 	<string name="game">Gra</string>
 	<string name="show_hints">Wskazówki przy pierwszym uruchomieniu</string>
@@ -136,7 +136,9 @@
 	<string name="show_number_totals">Pokaż ilość wprowadzonych</string>
 	<string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry</string>
 	<string name="what_is_new">Co nowego?</string>
-	<string name="fill_in_notes_summary">Włącz opcję \"Wypełnij środkowe adnotacje\"</string>
+	<string name="enable_center_notes">Włącz środkowe adnotacje</string>
+	<string name="enable_center_notes_summary">Włącza środkowe adnotacje jako drugi typ adnotacji. Jeśli ta opcja jest włączona, wszystkie narożne adnotacje będą wyświetlane na górze i na dole komórki, a adnotacje środkowe pośrodku.</string>
+	<string name="fill_in_notes_summary">Włącz opcję \"Wypełnij adnotacje\"</string>
 	<string name="set_checkpoint">Zapisz punkt kontrolny</string>
 	<string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
 	<string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>

@@ -63,10 +63,13 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 				cellUpdateCallback = ::mOnCellUpdate
 				setOnDismissListener(mOnPopupDismissedListener)
 				setShowNumberTotals(showDigitCount)
+				areCenterNotesEnabled = this@IMPopup.areCenterNotesEnabled
 				setHighlightCompletedValues(highlightCompletedValues)
 				mDigitButtons = mNumberButtons
 				this
 			}
+		} else { // update only volatile properties from the abstract class
+			mEditCellDialog?.areCenterNotesEnabled = areCenterNotesEnabled
 		}
 	}
 

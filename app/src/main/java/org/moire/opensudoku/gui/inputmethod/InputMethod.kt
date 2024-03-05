@@ -54,6 +54,7 @@ abstract class InputMethod {
 				}
 			}
 		}
+	internal var areCenterNotesEnabled: Boolean = true
 	internal var mDigitButtons: MutableMap<Int, NumberButton>? = null
 
 	/**

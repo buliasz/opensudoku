@@ -23,6 +23,7 @@ import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.NumberButton
@@ -51,6 +52,13 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	private val mEnterNumberButton: MaterialButton
 	private val mCornerNoteButton: MaterialButton
 	private val mCenterNoteButton: MaterialButton
+	var areCenterNotesEnabled: Boolean = true
+		set(newValue) {
+			if (newValue != field) {
+				field = newValue
+				mCenterNoteButton.isVisible = newValue
+			}
+		}
 
 	/**
 	 * Callback to be invoked when user selects a new cell value and/or corner/center notes.
@@ -149,23 +157,30 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 			update()
 		}
 
-		mEnterNumberButton = keypad.findViewById(R.id.enter_number)
-		mEnterNumberButton.tag = InputMethod.MODE_EDIT_VALUE
-		mEnterNumberButton.setOnClickListener(modeButtonClicked)
-		mEnterNumberButton.backgroundTintList = colorBackground
-		mEnterNumberButton.iconTint = colorText
+		mEnterNumberButton = with(keypad.findViewById<MaterialButton>(R.id.enter_number)) {
+			tag = InputMethod.MODE_EDIT_VALUE
+			setOnClickListener(modeButtonClicked)
+			backgroundTintList = colorBackground
+			iconTint = colorText
+			this
+		}
 
-		mCornerNoteButton = keypad.findViewById(R.id.corner_note)
-		mCornerNoteButton.tag = InputMethod.MODE_EDIT_CORNER_NOTE
-		mCornerNoteButton.setOnClickListener(modeButtonClicked)
-		mCornerNoteButton.backgroundTintList = colorBackground
-		mCornerNoteButton.iconTint = colorText
+		mCornerNoteButton = with(keypad.findViewById<MaterialButton>(R.id.corner_note)) {
+			tag = InputMethod.MODE_EDIT_CORNER_NOTE
+			setOnClickListener(modeButtonClicked)
+			backgroundTintList = colorBackground
+			iconTint = colorText
+			this
+		}
 
-		mCenterNoteButton = keypad.findViewById(R.id.center_note)
-		mCenterNoteButton.tag = InputMethod.MODE_EDIT_CENTER_NOTE
-		mCenterNoteButton.setOnClickListener(modeButtonClicked)
-		mCenterNoteButton.backgroundTintList = colorBackground
-		mCenterNoteButton.iconTint = colorText
+		mCenterNoteButton = with(keypad.findViewById<MaterialButton>(R.id.center_note)) {
+			tag = InputMethod.MODE_EDIT_CENTER_NOTE
+			setOnClickListener(modeButtonClicked)
+			backgroundTintList = colorBackground
+			iconTint = colorText
+			isVisible = areCenterNotesEnabled
+			this
+		}
 
 		val closeButton = keypad.findViewById<View>(R.id.button_close)
 		closeButton.setOnClickListener(closeButtonListener)

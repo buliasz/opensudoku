@@ -186,6 +186,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		mSudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean("highlight_directly_wrong_values", true)
 		val checkIndirectErrors = gameSettings.getBoolean("highlight_indirectly_wrong_values", true)
 		mSudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
+		mSudokuBoard.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
 		mSudokuBoard.highlightTouchedCell = gameSettings.getBoolean("highlight_touched_cell", true)
 		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
 		val highlightSimilarNotes = gameSettings.getBoolean("highlight_similar_notes", true)
@@ -203,19 +204,26 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		val moveCellSelectionOnPress = gameSettings.getBoolean("im_move_right_on_insert_move_right", false)
 		mSudokuBoard.moveCellSelectionOnPress = moveCellSelectionOnPress
-		mIMSelectOnTap.isMoveCellSelectionOnPress = (moveCellSelectionOnPress)
+
 		mIMPopup.isEnabled = (gameSettings.getBoolean("im_popup", true))
-		mIMInsertOnTap.isEnabled = (gameSettings.getBoolean("insert_on_tap", true))
-		mIMSelectOnTap.isEnabled = (gameSettings.getBoolean("select_on_tap", true))
 		mIMPopup.highlightCompletedValues = gameSettings.getBoolean("highlight_completed_values", true)
 		mIMPopup.showDigitCount = gameSettings.getBoolean("show_number_totals", false)
+		mIMPopup.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
+
+		mIMInsertOnTap.isEnabled = (gameSettings.getBoolean("insert_on_tap", true))
 		mIMInsertOnTap.highlightCompletedValues = gameSettings.getBoolean("highlight_completed_values", true)
 		mIMInsertOnTap.showDigitCount = gameSettings.getBoolean("show_number_totals", false)
+		mIMInsertOnTap.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
 		mIMInsertOnTap.bidirectionalSelection = gameSettings.getBoolean("bidirectional_selection", true)
 		mIMInsertOnTap.highlightSimilar = gameSettings.getBoolean("highlight_similar", true)
 		mIMInsertOnTap.onSelectedNumberChangedListener = onSelectedNumberChangedListener
+
+		mIMSelectOnTap.isEnabled = (gameSettings.getBoolean("select_on_tap", true))
 		mIMSelectOnTap.highlightCompletedValues = gameSettings.getBoolean("highlight_completed_values", true)
 		mIMSelectOnTap.showDigitCount = gameSettings.getBoolean("show_number_totals", false)
+		mIMSelectOnTap.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
+		mIMSelectOnTap.isMoveCellSelectionOnPress = (moveCellSelectionOnPress)
+
 		mIMControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		mIMControlPanelStatePersister.restoreState(mIMControlPanel)
 		if (!mSudokuBoard.isReadOnly) {

@@ -215,6 +215,9 @@
 	<string name="show_number_totals_summary">Zobrazuje, kolikrát bylo které číslo zadáno.</string>
 	<string name="what_is_new">Co je nového?</string>
 
+	<string name="enable_center_notes">Povolit středové poznámky</string>
+	<string name="enable_center_notes_summary">Povolí volbu Vystředit poznámky jako druhý typ poznámek. Pokud je tato možnost povolena, všechny rohové poznámky budou zobrazeny v horní a dolní části buňky a středové poznámky uprostřed.</string>
+
 	<string name="fill_in_notes_summary">Povolit zobrazení položku \"Vyplnit poznámky\" v menu</string>
 
 	<string name="set_checkpoint">Nastavit záchytný bod</string>
