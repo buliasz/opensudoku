@@ -84,7 +84,7 @@ internal class PuzzleListRecyclerAdapter(
 //          R.id.board_view
 		holder.boardView.isReadOnly = true
 		holder.boardView.isFocusable = false
-		holder.boardView.cells = game.cells
+		holder.boardView.cells = game.mCells
 		ThemeUtils.applyThemeToSudokuBoardViewFromContext(ThemeUtils.getCurrentThemeFromPreferences(mContext), holder.boardView, mContext)
 
 //          R.id.state

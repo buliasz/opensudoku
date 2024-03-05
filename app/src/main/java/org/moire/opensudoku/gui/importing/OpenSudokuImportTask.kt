@@ -56,7 +56,6 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		streamReader.use { importXml(context, it) }
 	}
 
-
 	@Throws(SudokuInvalidFormatException::class)
 	private suspend fun importXml(context: Context, reader: Reader) {
 		val inBR = BufferedReader(reader)
@@ -113,20 +112,21 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 					val created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 					lastFolderId = importFolder(name, created)
 				} else if (lastTag == Tag.GAME) {
-					with(SudokuGame(CellCollection.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA)))) {
+					val (data, dataVersion) = CellCollection.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA))
+					with(SudokuGame(data)) {
 						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
 						time = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						folderId = lastFolderId
-						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK))
-						id = existingPuzzles[cells.originalValues] ?: -1L
+						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
+						id = existingPuzzles[mCells.originalValues] ?: -1L
 
 						// update database
 						if (id == -1L) {
 							val newId = mDatabase.insertPuzzle(this)
-							existingPuzzles[cells.originalValues] = newId
+							existingPuzzles[mCells.originalValues] = newId
 							importedCount += 1
 						} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
 							mDatabase.updatePuzzle(this)    // update makes sense for started puzzles
@@ -159,20 +159,21 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 					lastFolderId = importFolder(name, created)
 				} else if (lastTag == Tag.GAME) {
 					parser.getAttributeValue(null, "data")?.run {
-						with(SudokuGame(CellCollection.deserialize(this))) {
+						val (data, dataVersion) = CellCollection.deserialize(this)
+						with(SudokuGame(data)) {
 							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
 							time = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
 							created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0
 							lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED)?.toLong() ?: 0
 							userNote = parser.getAttributeValue(null, "note") ?: ""
-							commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), true)
+							commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
 							folderId = lastFolderId
-							id = existingPuzzles[cells.originalValues] ?: -1L
+							id = existingPuzzles[mCells.originalValues] ?: -1L
 
 							// update database
 							if (id == -1L) {
 								val newId = mDatabase.insertPuzzle(this)
-								existingPuzzles[cells.originalValues] = newId
+								existingPuzzles[mCells.originalValues] = newId
 								importedCount += 1
 							} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
 								mDatabase.updatePuzzle(this)    // update makes sense only for started puzzles import

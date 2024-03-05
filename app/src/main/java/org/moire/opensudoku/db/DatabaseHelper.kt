@@ -199,12 +199,12 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 				put(Column.TIME, cursor.getLong(4))
 				put(Column.LAST_PLAYED, cursor.getLong(5))
 				val cellsData = cursor.getString(6)
-				val cells = CellCollection.deserialize(cellsData)
+				val (cells, dataVersion) = CellCollection.deserialize(cellsData)
 				put(Column.ORIGINAL_VALUES, cells.originalValues)
 				put(Column.CELLS_DATA, cellsData)
 				val commandStackData = cursor.getString(7)
 				with(CommandStack(cells)) {
-					deserialize(commandStackData, true)
+					deserialize(commandStackData, dataVersion)
 					put(Column.COMMAND_STACK, serialize())
 				}
 				put(Column.USER_NOTE, cursor.getString(8))

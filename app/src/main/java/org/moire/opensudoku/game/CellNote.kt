@@ -100,7 +100,7 @@ class CellNote(private val binaryNotedNumbers: Int = 0) {
 		 * earlier.
 		 */
 		@JvmOverloads
-		fun deserialize(note: String, version: Int = CellCollection.DATA_VERSION): CellNote {
+		fun deserialize(note: String, version: Int = CellCollection.CURRENT_DATA_VERSION): CellNote {
 			var noteValue = 0
 			if (note != "" && note != "-") {
 				if (version == CellCollection.DATA_VERSION_1) {

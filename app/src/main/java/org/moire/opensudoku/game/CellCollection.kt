@@ -295,7 +295,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 */
 	fun serialize(): String {
 		val sb = StringBuilder()
-		serialize(sb, DATA_VERSION)
+		serialize(sb, CURRENT_DATA_VERSION)
 		return "$sb"
 	}
 
@@ -329,7 +329,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * @see .serialize
 	 */
 	@JvmOverloads
-	fun serialize(data: StringBuilder, dataVersion: Int = DATA_VERSION) {
+	fun serialize(data: StringBuilder, dataVersion: Int = CURRENT_DATA_VERSION) {
 		if (dataVersion > DATA_VERSION_PLAIN) {
 			data.append("version: ")
 			data.append(dataVersion)
@@ -386,11 +386,14 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 */
 		var DATA_VERSION_1 = 1
 
+		var DATA_VERSION_2 = 2
+		var DATA_VERSION_3 = 3
+
 		/**
 		 * Center notes
 		 */
 		var DATA_VERSION_4 = 4
-		var DATA_VERSION = DATA_VERSION_4
+		var CURRENT_DATA_VERSION = DATA_VERSION_4
 		private val DATA_PATTERN_VERSION_PLAIN = Pattern.compile("^\\d{81}$")
 
 		// version: <version:1..4>
@@ -446,7 +449,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 * Creates instance from given string created by [serialize] method or simple 81 digit string.
 		 * earlier.
 		 */
-		fun deserialize(data: String): CellCollection {
+		fun deserialize(data: String): Pair<CellCollection, Int> {
 			val lines = data.split("\n".toRegex())
 				.dropLastWhile(String::isEmpty)
 				.toTypedArray()
@@ -458,9 +461,9 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 					.toTypedArray()
 				val version = kv[1].trim { it <= ' ' }.toInt()
 				val tokenizer = StringTokenizer(lines[1], "|")
-				deserialize(tokenizer, version)
+				deserialize(tokenizer, version) to version
 			} else {
-				fromString(data)
+				fromString(data) to DATA_VERSION_PLAIN
 			}
 		}
 
@@ -511,14 +514,26 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		/**
 		 * Returns true, if given `data` conform to format of any version.
 		 */
-		fun isValid(data: String?): Boolean {
-			return data != null && (
-				DATA_PATTERN_VERSION_PLAIN.matcher(data).matches() ||
-					DATA_PATTERN_VERSION_1.matcher(data).matches() ||
-					DATA_PATTERN_VERSION_2.matcher(data).matches() ||
-					DATA_PATTERN_VERSION_3.matcher(data).matches() ||
-					DATA_PATTERN_VERSION_4.matcher(data).matches()
-				)
+		fun getDataVersion(data: String?): Int {
+			if (data == null) {
+				return -2
+			}
+			if (DATA_PATTERN_VERSION_PLAIN.matcher(data).matches()) {
+				return DATA_VERSION_PLAIN
+			}
+			if (DATA_PATTERN_VERSION_1.matcher(data).matches()) {
+				return DATA_VERSION_1
+			}
+			if (DATA_PATTERN_VERSION_2.matcher(data).matches()) {
+				return DATA_VERSION_2
+			}
+			if (DATA_PATTERN_VERSION_3.matcher(data).matches()) {
+				return DATA_VERSION_3
+			}
+			if (DATA_PATTERN_VERSION_4.matcher(data).matches()) {
+				return DATA_VERSION_4
+			}
+			return -2
 		}
 	}
 }

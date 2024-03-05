@@ -93,7 +93,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 
 	override fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {
 		super.initialize(context, controlPanel, game, board, hintsQueue)
-		game.cells.ensureOnChangeListener(mOnCellsChangeListener)
+		game.mCells.ensureOnChangeListener(mOnCellsChangeListener)
 	}
 
 	override fun createControlPanelView(abbrName: String): View {
@@ -208,7 +208,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				mSelectedCell?.let { buttonsToCheck = it.centerNote.notedNumbers }
 			}
 		}
-		val valuesUseCount = mGame.cells.valuesUseCount
+		val valuesUseCount = mGame.mCells.valuesUseCount
 		mDigitButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
 

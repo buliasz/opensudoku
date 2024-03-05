@@ -187,10 +187,12 @@ class Cell private constructor(value: Int, cornerNote: CellNote, centerNote: Cel
 				} else {
 					mCornerNote.serialize(data)
 				}
-				if (mCenterNote.isEmpty) {
-					data.append("0").append("|")
-				} else {
-					mCenterNote.serialize(data)
+				if (dataVersion >= CellCollection.DATA_VERSION_4) {
+					if (mCenterNote.isEmpty) {
+						data.append("0").append("|")
+					} else {
+						mCenterNote.serialize(data)
+					}
 				}
 				data.append(if (mEditable) "1" else "0").append("|")
 			}
@@ -202,7 +204,7 @@ class Cell private constructor(value: Int, cornerNote: CellNote, centerNote: Cel
 	 */
 	fun serialize(): String {
 		val sb = StringBuilder()
-		serialize(sb, CellCollection.DATA_VERSION)
+		serialize(sb, CellCollection.CURRENT_DATA_VERSION)
 		return "$sb"
 	}
 
@@ -250,7 +252,7 @@ class Cell private constructor(value: Int, cornerNote: CellNote, centerNote: Cel
 		 */
 		fun deserialize(cellData: String?): Cell {
 			val data = StringTokenizer(cellData, "|")
-			return deserialize(data, CellCollection.DATA_VERSION)
+			return deserialize(data, CellCollection.CURRENT_DATA_VERSION)
 		}
 	}
 }

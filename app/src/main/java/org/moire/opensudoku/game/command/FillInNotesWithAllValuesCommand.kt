@@ -21,7 +21,7 @@ package org.moire.opensudoku.game.command
 class FillInNotesWithAllValuesCommand : AbstractMultiNoteCommand() {
 	override fun execute() {
 		val cells = cells
-		mOldCornerNotes.clear()
+		mCornerNotes.clear()
 		saveOldNotes()
 		cells.fillInCenterNotesWithAllValues()
 	}

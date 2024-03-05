@@ -36,8 +36,8 @@ class SetCellValueCommand : AbstractSingleCellCommand {
 		data.append(mOldValue).append("|")
 	}
 
-	override fun deserialize(data: StringTokenizer) {
-		super.deserialize(data)
+	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+		super.deserialize(data, dataVersion)
 		mValue = data.nextToken().toInt()
 		mOldValue = data.nextToken().toInt()
 	}

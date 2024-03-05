@@ -24,16 +24,16 @@ import org.moire.opensudoku.game.CellNote
 class ClearAllNotesCommand : AbstractMultiNoteCommand() {
 	override fun execute() {
 		val cells = cells
-		mOldCornerNotes.clear()
+		mCornerNotes.clear()
 		for (r in 0..<CellCollection.SUDOKU_SIZE) {
 			for (c in 0..<CellCollection.SUDOKU_SIZE) {
 				val cell = cells.getCell(r, c)
 				if (!cell.cornerNote.isEmpty) {
-					mOldCornerNotes.add(NoteEntry(r, c, cell.cornerNote))
+					mCornerNotes.add(NoteEntry(r, c, cell.cornerNote))
 					cell.cornerNote = CellNote()
 				}
 				if (!cell.centerNote.isEmpty) {
-					mOldCenterNotes.add(NoteEntry(r, c, cell.centerNote))
+					mCenterNotes.add(NoteEntry(r, c, cell.centerNote))
 					cell.centerNote = CellNote()
 				}
 			}

@@ -24,60 +24,60 @@ import org.moire.opensudoku.game.CellNote
 import java.util.StringTokenizer
 
 abstract class AbstractMultiNoteCommand : AbstractCellCommand() {
-	protected var mOldCornerNotes: MutableList<NoteEntry> = ArrayList()
-	protected var mOldCenterNotes: MutableList<NoteEntry> = ArrayList()
+	protected var mCornerNotes: MutableList<NoteEntry> = ArrayList()
+	protected var mCenterNotes: MutableList<NoteEntry> = ArrayList()
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		data.append(mOldCornerNotes.size).append("|")
-		for (ne in mOldCornerNotes) {
+		data.append(mCornerNotes.size).append("|")
+		for (ne in mCornerNotes) {
 			data.append(ne.rowIndex).append("|")
 			data.append(ne.colIndex).append("|")
 			ne.note.serialize(data)
 		}
-		data.append(mOldCenterNotes.size).append("|")
-		for (ne in mOldCenterNotes) {
+		data.append(mCenterNotes.size).append("|")
+		for (ne in mCenterNotes) {
 			data.append(ne.rowIndex).append("|")
 			data.append(ne.colIndex).append("|")
 			ne.note.serialize(data)
 		}
 	}
 
-	override fun deserialize(data: StringTokenizer) {
-		super.deserialize(data)
+	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+		super.deserialize(data, dataVersion)
 		var notesSize = data.nextToken().toInt()
 		for (i in 0..<notesSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
-			mOldCornerNotes.add(NoteEntry(row, col, CellNote.deserialize(data.nextToken())))
+			mCornerNotes.add(NoteEntry(row, col, CellNote.deserialize(data.nextToken())))
 		}
 
 		// Might be no more tokens if deserializing data from before center notes existed.
-		if (!data.hasMoreTokens()) {
+		if (dataVersion < CellCollection.DATA_VERSION_4 || !data.hasMoreTokens()) {
 			return
 		}
 		notesSize = data.nextToken().toInt()
 		for (i in 0..<notesSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
-			mOldCenterNotes.add(NoteEntry(row, col, CellNote.deserialize(data.nextToken())))
+			mCenterNotes.add(NoteEntry(row, col, CellNote.deserialize(data.nextToken())))
 		}
 	}
 
 	override fun undo(): Cell? {
-		for (ne in mOldCornerNotes) {
-			cells.getCell(ne.rowIndex, ne.colIndex).cornerNote = ne.note
+		for (noteEntry in mCornerNotes) {
+			cells.getCell(noteEntry.rowIndex, noteEntry.colIndex).cornerNote = noteEntry.note
 		}
-		for (ne in mOldCenterNotes) {
-			cells.getCell(ne.rowIndex, ne.colIndex).centerNote = ne.note
+		for (noteEntry in mCenterNotes) {
+			cells.getCell(noteEntry.rowIndex, noteEntry.colIndex).centerNote = noteEntry.note
 		}
 		return null
 	}
 
 	protected fun saveOldNotes() {
-		for (r in 0..<CellCollection.SUDOKU_SIZE) {
-			for (c in 0..<CellCollection.SUDOKU_SIZE) {
-				mOldCornerNotes.add(NoteEntry(r, c, cells.getCell(r, c).cornerNote))
-				mOldCenterNotes.add(NoteEntry(r, c, cells.getCell(r, c).centerNote))
+		for (row in 0..<CellCollection.SUDOKU_SIZE) {
+			for (col in 0..<CellCollection.SUDOKU_SIZE) {
+				mCornerNotes.add(NoteEntry(row, col, cells.getCell(row, col).cornerNote))
+				mCenterNotes.add(NoteEntry(row, col, cells.getCell(row, col).centerNote))
 			}
 		}
 	}

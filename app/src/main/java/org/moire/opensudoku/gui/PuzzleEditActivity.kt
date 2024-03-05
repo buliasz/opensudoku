@@ -80,9 +80,9 @@ class PuzzleEditActivity : ThemedActivity() {
 		} else {
 			if (mPuzzleID != -1L) { // existing puzzle, read it from database
 				newPuzzle = mDatabase.getPuzzle(mPuzzleID)!!
-				originalValues = newPuzzle.cells.originalValues
+				originalValues = newPuzzle.mCells.originalValues
 				newPuzzle.reset()
-				newPuzzle.cells.markAllCellsAsEditable()
+				newPuzzle.mCells.markAllCellsAsEditable()
 			} else {
 				newPuzzle = SudokuGame.createEmptyGame()
 				newPuzzle.folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
@@ -200,27 +200,27 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	private fun getNumberOfSolutions(): Int {
-		newPuzzle.cells.markCellsWithValuesAsNotEditable()
+		newPuzzle.mCells.markCellsWithValuesAsNotEditable()
 		val numberOfSolutions = newPuzzle.solutionCount
-		newPuzzle.cells.markAllCellsAsEditable()
+		newPuzzle.mCells.markAllCellsAsEditable()
 		return numberOfSolutions
 	}
 
 	fun isModified(): Boolean {
-		if (newPuzzle.cells.isEmpty) {
+		if (newPuzzle.mCells.isEmpty) {
 			return false
 		}
 		if (newPuzzle.id < 0) {
 			return true
 		}
-		newPuzzle.cells.markCellsWithValuesAsNotEditable()
-		val isOriginalModified = newPuzzle.cells.originalValues != originalValues
-		newPuzzle.cells.markAllCellsAsEditable()
+		newPuzzle.mCells.markCellsWithValuesAsNotEditable()
+		val isOriginalModified = newPuzzle.mCells.originalValues != originalValues
+		newPuzzle.mCells.markAllCellsAsEditable()
 		return isOriginalModified
 	}
 
 	private fun savePuzzle() {
-		newPuzzle.cells.markCellsWithValuesAsNotEditable()
+		newPuzzle.mCells.markCellsWithValuesAsNotEditable()
 		newPuzzle.reset()
 		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
@@ -231,7 +231,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			Toast.makeText(applicationContext, R.string.puzzle_updated, Toast.LENGTH_SHORT).show()
 		}
 
-		originalValues = newPuzzle.cells.originalValues
+		originalValues = newPuzzle.mCells.originalValues
 	}
 
 	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
@@ -242,7 +242,7 @@ class PuzzleEditActivity : ThemedActivity() {
 				if (askAndFinish) {
 					finish()
 				} else {
-					newPuzzle.cells.markAllCellsAsEditable()
+					newPuzzle.mCells.markAllCellsAsEditable()
 				}
 			}
 			if (askAndFinish) {
@@ -267,7 +267,7 @@ class PuzzleEditActivity : ThemedActivity() {
 		}
 
 		// check already existing puzzles
-		val existingPuzzle = mDatabase.findPuzzle(newPuzzle.cells)
+		val existingPuzzle = mDatabase.findPuzzle(newPuzzle.mCells)
 		if (existingPuzzle != null) {
 			dialog.show(
 				applicationContext.getString(
@@ -293,7 +293,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	 * @see CellCollection.serialize
 	 */
 	private fun copyToClipboard() {
-		val cells = newPuzzle.cells
+		val cells = newPuzzle.mCells
 		val serializedCells: String = cells.serialize(CellCollection.DATA_VERSION_PLAIN)
 		val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedCells)
 		mClipboard.setPrimaryClip(clipData)
@@ -317,15 +317,17 @@ class PuzzleEditActivity : ThemedActivity() {
 
 		val clipDataItem = mClipboard.primaryClip!!.getItemAt(0)
 		val clipDataText = clipDataItem.text.toString()
-		if (CellCollection.isValid(clipDataText)) {
+		val clipDataVersion = CellCollection.getDataVersion(clipDataText)
+		if (clipDataVersion >= CellCollection.DATA_VERSION_PLAIN) {
 			val cells: CellCollection = try {
-				CellCollection.deserialize(clipDataText)
+				val (cells, _) = CellCollection.deserialize(clipDataText)
+				cells
 			} catch (e: Exception) {
 				Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()
 				return
 			}
 
-			newPuzzle.cells = cells
+			newPuzzle.mCells = cells
 			(mRootLayout.getChildAt(0) as SudokuBoardView).cells = cells
 			Toast.makeText(applicationContext, R.string.pasted_from_clipboard, Toast.LENGTH_SHORT).show()
 		} else {

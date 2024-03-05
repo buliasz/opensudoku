@@ -80,7 +80,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 
 	override fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {
 		super.initialize(context, controlPanel, game, board, hintsQueue)
-		game.cells.ensureOnChangeListener(mOnCellsChangeListener)
+		game.mCells.ensureOnChangeListener(mOnCellsChangeListener)
 	}
 
 	override val nameResID: Int
@@ -179,7 +179,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 				mCenterNoteButton.isChecked = true
 			}
 		}
-		val valuesUseCount = mGame.cells.valuesUseCount
+		val valuesUseCount = mGame.mCells.valuesUseCount
 		mDigitButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
 			button.mode = mEditMode

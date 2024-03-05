@@ -89,7 +89,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 			mEditCellDialog!!.setNumber(cell.value)
 			mEditCellDialog!!.setCornerNotes(cell.cornerNote.notedNumbers)
 			mEditCellDialog!!.setCenterNotes(cell.centerNote.notedNumbers)
-			val valuesUseCount = mGame.cells.valuesUseCount
+			val valuesUseCount = mGame.mCells.valuesUseCount
 			mEditCellDialog!!.setValueCount(valuesUseCount)
 			mEditCellDialog!!.show()
 		} else {

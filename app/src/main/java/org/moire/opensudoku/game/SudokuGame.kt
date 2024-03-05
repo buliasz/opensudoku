@@ -51,7 +51,7 @@ class SudokuGame(initialCells: CellCollection) {
 	internal var onInvalidDigitEnteredListener: (() -> Unit)? = null
 	private var mActiveFromTime: Long = -1 // time when current activity has become active.
 
-	var cells: CellCollection = initialCells
+	var mCells: CellCollection = initialCells
 		internal set(newCells) {
 			field = newCells
 			newCells.validate()
@@ -62,7 +62,7 @@ class SudokuGame(initialCells: CellCollection) {
 			field = newValue
 			commandStack.onEmptyChangeListener = newValue
 		}
-	var commandStack: CommandStack = CommandStack(cells)
+	var commandStack: CommandStack = CommandStack(mCells)
 		set(value) {
 			field = value
 			field.onEmptyChangeListener = onHasUndoChangedListener
@@ -80,8 +80,8 @@ class SudokuGame(initialCells: CellCollection) {
 	val contentValues: ContentValues
 		get() {
 			with(ContentValues()) {
-				put(Column.ORIGINAL_VALUES, cells.originalValues)
-				put(Column.CELLS_DATA, cells.serialize())
+				put(Column.ORIGINAL_VALUES, mCells.originalValues)
+				put(Column.CELLS_DATA, mCells.serialize())
 				put(Column.CREATED, created)
 				put(Column.LAST_PLAYED, lastPlayed)
 				put(Column.STATE, state)
@@ -104,7 +104,7 @@ class SudokuGame(initialCells: CellCollection) {
 			putInt(Tag.STATE, state)
 			putLong(Tag.TIME, mTime)
 			putLong(Tag.LAST_PLAYED, lastPlayed)
-			putString(Tag.CELLS_DATA, cells.serialize())
+			putString(Tag.CELLS_DATA, mCells.serialize())
 			putString(Tag.USER_NOTE, userNote)
 			putString(Tag.COMMAND_STACK, commandStack.serialize())
 			putLong(Tag.FOLDER_ID, folderId)
@@ -118,11 +118,12 @@ class SudokuGame(initialCells: CellCollection) {
 			state = inState.getInt(Tag.STATE)
 			mTime = inState.getLong(Tag.TIME)
 			lastPlayed = inState.getLong(Tag.LAST_PLAYED)
-			cells = CellCollection.deserialize(inState.getString(Tag.CELLS_DATA) ?: "")
+			val (cells, dataVersion) = CellCollection.deserialize(inState.getString(Tag.CELLS_DATA) ?: "")
+			mCells = cells
 			userNote = inState.getString(Tag.USER_NOTE) ?: ""
-			commandStack.deserialize(inState.getString(Tag.COMMAND_STACK))
+			commandStack.deserialize(inState.getString(Tag.COMMAND_STACK), dataVersion)
 			folderId = inState.getLong(Tag.FOLDER_ID)
-			cells.validate()
+			mCells.validate()
 		} catch (e: Exception) {    // this shouldn't normally happen, stored state corrupted
 			Log.e(javaClass.simpleName, "Error restoring Game state", e)
 		}
@@ -147,9 +148,9 @@ class SudokuGame(initialCells: CellCollection) {
 		}
 
 		if (isManual && value > 0) {
-			val isValid = if (checkIndirectErrors) cell.matchesSolution else cells.validate()
+			val isValid = if (checkIndirectErrors) cell.matchesSolution else mCells.validate()
 
-			if (isValid && cells.valuesUseCount[value] == 9) {
+			if (isValid && mCells.valuesUseCount[value] == 9) {
 				onDigitFinishedManuallyListener?.invoke(value)
 			}
 
@@ -234,19 +235,19 @@ class SudokuGame(initialCells: CellCollection) {
 	}
 
 	val solutionCount: Int
-		get() = cells.solutionCount
+		get() = mCells.solutionCount
 
 	/**
 	 * Solves puzzle from original state
 	 */
 	fun solve(): Int {
 		mUsedSolver = true
-		if (cells.solutionCount != 1) {
-			return cells.solutionCount
+		if (mCells.solutionCount != 1) {
+			return mCells.solutionCount
 		}
 		for (row in 0..<SUDOKU_SIZE) {
 			for (col in 0..<SUDOKU_SIZE) {
-				val cell = cells.getCell(row, col)
+				val cell = mCells.getCell(row, col)
 				setCellValue(cell, cell.solution, false)
 			}
 		}
@@ -260,7 +261,7 @@ class SudokuGame(initialCells: CellCollection) {
 	 * Solves puzzle and fills in correct value for selected cell
 	 */
 	fun solveCell(cell: Cell) {
-		require(cells.solutionCount == 1) { "This puzzle has " + cells.solutionCount + " solutions" }
+		require(mCells.solutionCount == 1) { "This puzzle has " + mCells.solutionCount + " solutions" }
 		setCellValue(cell, cell.solution, true)
 	}
 
@@ -278,7 +279,7 @@ class SudokuGame(initialCells: CellCollection) {
 	fun reset() {
 		for (r in 0..<SUDOKU_SIZE) {
 			for (c in 0..<SUDOKU_SIZE) {
-				val cell = cells.getCell(r, c)
+				val cell = mCells.getCell(r, c)
 				if (cell.isEditable) {
 					cell.value = 0
 				}
@@ -286,8 +287,8 @@ class SudokuGame(initialCells: CellCollection) {
 				cell.centerNote = CellNote()
 			}
 		}
-		commandStack = CommandStack(cells)
-		cells.validate()
+		commandStack = CommandStack(mCells)
+		mCells.validate()
 		time = 0
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED
@@ -298,7 +299,7 @@ class SudokuGame(initialCells: CellCollection) {
 	 * Returns true, if puzzle is solved. In order to know the current state, you have to call validate first.
 	 */
 	private val isSolved: Boolean
-		get() = cells.isSolved
+		get() = mCells.isSolved
 
 	fun clearAllNotesManual() = executeCommand(ClearAllNotesCommand(), true)
 

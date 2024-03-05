@@ -24,7 +24,7 @@ import java.util.StringTokenizer
  * Generic interface for command in application.
  */
 abstract class AbstractCommand {
-	protected open fun deserialize(data: StringTokenizer) {}
+	protected open fun deserialize(data: StringTokenizer, dataVersion: Int) {}
 	open fun serialize(data: StringBuilder) {
 		val cmdLongName = commandClass
 		for (cmdDef in commands) {
@@ -97,12 +97,12 @@ abstract class AbstractCommand {
 				})
 		)
 
-		fun deserialize(data: StringTokenizer): AbstractCommand {
+		fun deserialize(data: StringTokenizer, dataVersion: Int): AbstractCommand {
 			val cmdShortName = data.nextToken()
 			for (cmdDef in commands) {
 				if (cmdDef.shortName == cmdShortName) {
 					val cmd = cmdDef.create()
-					cmd.deserialize(data)
+					cmd.deserialize(data, dataVersion)
 					return cmd
 				}
 			}

@@ -504,7 +504,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 	fun setGame(game: SudokuGame) {
 		mGame = game
-		cells = game.cells
+		cells = game.mCells
 	}
 
 	var cells: CellCollection

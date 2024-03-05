@@ -300,7 +300,7 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 	val game: SudokuGame
 	try {
 		val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
-		val cells = CellCollection.deserialize(
+		val (cells, dataVersion) = CellCollection.deserialize(
 			cursor.getString(
 				if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
 			),
@@ -314,7 +314,7 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 			time = cursor.getLong(cursor.getColumnIndexOrThrow(Column.TIME))
 			userNote = cursor.getString(cursor.getColumnIndexOrThrow(Column.USER_NOTE)) ?: ""
 			folderId = cursor.getLong(cursor.getColumnIndexOrThrow(Column.FOLDER_ID))
-			commandStack.deserialize(cursor.getString(cursor.getColumnIndexOrThrow(Column.COMMAND_STACK)))
+			commandStack.deserialize(cursor.getString(cursor.getColumnIndexOrThrow(Column.COMMAND_STACK)), dataVersion)
 		}
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
 		Log.e(DB_TAG, "Error extracting SudokuGame from cursor", e)

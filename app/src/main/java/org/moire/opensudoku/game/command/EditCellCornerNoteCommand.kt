@@ -38,8 +38,8 @@ class EditCellCornerNoteCommand : AbstractSingleCellCommand {
 		mOldNote.serialize(data)
 	}
 
-	override fun deserialize(data: StringTokenizer) {
-		super.deserialize(data)
+	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+		super.deserialize(data, dataVersion)
 		mNote = CellNote.deserialize(data.nextToken())
 		mOldNote = CellNote.deserialize(data.nextToken())
 	}

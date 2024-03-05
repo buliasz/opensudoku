@@ -319,7 +319,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.findItem(MenuItems.FILL_IN_NOTES.id)?.isEnabled = isPlaying && mFillInNotesEnabled
 		menu.findItem(MenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(MenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && mSudokuGame.hasUndoCheckpoint()
-		menu.findItem(MenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.cells.hasMistakes
+		menu.findItem(MenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.mCells.hasMistakes
 		menu.findItem(MenuItems.SOLVE.id)?.isEnabled = isPlaying
 		menu.findItem(MenuItems.HINT.id)?.isEnabled = isPlaying
 		return true

@@ -46,8 +46,8 @@ class SetCellValueAndRemoveNotesCommand : AbstractMultiNoteCommand {
 		data.append(mOldValue).append("|")
 	}
 
-	override fun deserialize(data: StringTokenizer) {
-		super.deserialize(data)
+	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+		super.deserialize(data, dataVersion)
 		mCellRow = data.nextToken().toInt()
 		mCellColumn = data.nextToken().toInt()
 		mValue = data.nextToken().toInt()
@@ -55,7 +55,7 @@ class SetCellValueAndRemoveNotesCommand : AbstractMultiNoteCommand {
 	}
 
 	override fun execute() {
-		mOldCornerNotes.clear()
+		mCornerNotes.clear()
 		saveOldNotes()
 		cells.removeNotesForChangedCell(cell, mValue)
 		mOldValue = cell.value
