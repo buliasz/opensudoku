@@ -87,7 +87,7 @@
 	<string name="clear_all_notes">清除所有笔记</string>
 	<string name="fill_in_notes">填写笔记</string>
 	<string name="restart">重新开始</string>
-	<string name="congrats">恭喜，你解决这个谜题用时 %s</string>
+	<string name="congrats">恭喜你，你已经解决了这个难题！\n期间： %s\n错误计数： %d</string>
 	<string name="restart_confirm">你确定想重新开始这个游戏？</string>
 	<string name="well_done">非常好！</string>
 	<string name="clear_all_notes_confirm">你确定想清除所有笔记？</string>
@@ -348,4 +348,5 @@
 	<string name="center_note">中间的注释</string>
 	<string name="cell_value">单元格值</string>
 	<string name="user_note_value">用户注释值</string>
+	<string name="mistakes_and_duration">错误： %d, 期间： %s</string>
 </resources>

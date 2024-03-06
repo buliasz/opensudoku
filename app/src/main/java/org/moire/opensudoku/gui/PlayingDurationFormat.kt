@@ -22,7 +22,7 @@ import java.util.Formatter
 /**
  * Game time formatter.
  */
-class GameTimeFormat {
+class PlayingDurationFormat {
 	private val mTimeText = StringBuilder()
 	private val mGameTimeFormatter = Formatter(mTimeText)
 

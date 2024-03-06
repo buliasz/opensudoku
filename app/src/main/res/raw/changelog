@@ -1,16 +1,17 @@
 <html>
 <head></head>
 <body>
-  <b>4.0.0</b>
+  <b>4.0.0 RC2</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
-    <li>Added centre notes support (used @nikclayton's draft as a base).</li>
-    <li>Added support for Sudoku Exchange "Puzzle Bank" format import.</li>
+    <li>Added centre notes support (used Nik Clayton's draft as a base).</li>
+    <li>Added mistake counter to count incorrect value inserts.</li>
     <li>Added option to highlight value if entry doesn't match final solution value.</li>
     <li>Added verification if the puzzle is invalid (has more than one solution).</li>
     <li>Added single puzzle export functionality.</li>
-    <li>Added verification if the imported puzzle(s) already exists.</li>
+    <li>Added verification if the imported puzzle(s) already exists (prevent duplicates).</li>
     <li>Added sound and blink when all of a digit are entered.</li>
+    <li>Added support for Sudoku Exchange "Puzzle Bank" format import.</li>
     <li>Added Polish translation.</li>
     <li>Automatically close current puzzle after it is solved.</li>
     <li>Import/export speed-up and fixes. Supports big amounts now</li>

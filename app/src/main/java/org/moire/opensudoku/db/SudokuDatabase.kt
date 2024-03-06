@@ -50,18 +50,17 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		val qb = SQLiteQueryBuilder()
 		val folderList: MutableList<FolderInfo> = LinkedList()
 		qb.tables = FOLDERS_TABLE_NAME
-		qb.query(db, null, null, null, null, null, null)
-			.forEach { cursor ->
-				val folderInfo = FolderInfo()
-				folderInfo.id = cursor.id
-				folderInfo.name = cursor.name
-				folderInfo.created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
-				if (withCounts) {
-					folderList.add(getFolderInfoWithCounts(folderInfo.id))
-				} else {
-					folderList.add(folderInfo)
-				}
+		qb.query(db, null, null, null, null, null, null).forEach { cursor ->
+			val folderInfo = FolderInfo()
+			folderInfo.id = cursor.id
+			folderInfo.name = cursor.name
+			folderInfo.created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
+			if (withCounts) {
+				folderList.add(getFolderInfoWithCounts(folderInfo.id))
+			} else {
+				folderList.add(folderInfo)
 			}
+		}
 		return folderList
 	}
 
@@ -228,6 +227,7 @@ GROUP BY p.${Column.STATE}
 			put(Column.CREATED, Instant.now().toEpochMilli())
 			put(Column.LAST_PLAYED, 0)
 			put(Column.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
+			put(Column.MISTAKE_COUNTER, 0)
 			put(Column.TIME, 0)
 			put(Column.USER_NOTE, "")
 			put(Column.COMMAND_STACK, "")
@@ -254,12 +254,13 @@ GROUP BY p.${Column.STATE}
 			putNull(Column.CELLS_DATA)
 			put(Column.LAST_PLAYED, 0)
 			put(Column.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
+			put(Column.MISTAKE_COUNTER, 0)
 			put(Column.TIME, 0)
 			put(Column.USER_NOTE, "")
 			put(Column.COMMAND_STACK, "")
 			val rowsCount = db.update(PUZZLES_TABLE_NAME, this, "${Column.FOLDER_ID}=$folderID", null)
 			if (rowsCount <= 0) {
-				throw SQLException("Failed to insert puzzle.")
+				throw SQLException("Failed to update puzzles.")
 			}
 		}
 	}
@@ -311,7 +312,8 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 			created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
 			lastPlayed = cursor.getLong(cursor.getColumnIndexOrThrow(Column.LAST_PLAYED))
 			state = cursor.getInt(cursor.getColumnIndexOrThrow(Column.STATE))
-			time = cursor.getLong(cursor.getColumnIndexOrThrow(Column.TIME))
+			mistakeCounter = cursor.getInt(cursor.getColumnIndexOrThrow(Column.MISTAKE_COUNTER))
+			playingDuration = cursor.getLong(cursor.getColumnIndexOrThrow(Column.TIME))
 			userNote = cursor.getString(cursor.getColumnIndexOrThrow(Column.USER_NOTE)) ?: ""
 			folderId = cursor.getLong(cursor.getColumnIndexOrThrow(Column.FOLDER_ID))
 			commandStack.deserialize(cursor.getString(cursor.getColumnIndexOrThrow(Column.COMMAND_STACK)), dataVersion)

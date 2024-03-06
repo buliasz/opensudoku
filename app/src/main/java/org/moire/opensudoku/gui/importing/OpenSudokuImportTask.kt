@@ -117,7 +117,8 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
-						time = parser.getAttributeValue(null, Tag.TIME).toLong()
+						mistakeCounter = parser.getAttributeValue(null, Tag.MISTAKE_COUNTER)?.toInt() ?: 0
+						playingDuration = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						folderId = lastFolderId
 						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
@@ -162,7 +163,7 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 						val (data, dataVersion) = CellCollection.deserialize(this)
 						with(SudokuGame(data)) {
 							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
-							time = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
+							playingDuration = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
 							created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0
 							lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED)?.toLong() ?: 0
 							userNote = parser.getAttributeValue(null, "note") ?: ""

@@ -148,6 +148,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 				"${Column.CREATED} INTEGER," +
 				"${Column.STATE} INTEGER," +
 				"${Column.TIME} INTEGER," +
+				"${Column.MISTAKE_COUNTER} INTEGER DEFAULT 0," +
 				"${Column.LAST_PLAYED} INTEGER," +
 				"${Column.ORIGINAL_VALUES} Text NOT NULL," +
 				"${Column.CELLS_DATA} Text," +
@@ -164,12 +165,16 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 		}
 
 		if (oldVersion < 9) {
-			db.execSQL("ALTER TABLE sudoku ADD COLUMN " + Column.COMMAND_STACK + " TEXT")
+			db.execSQL("ALTER TABLE sudoku ADD COLUMN ${Column.COMMAND_STACK} TEXT;")
 		}
 
 		if (oldVersion < 11) {
 			db.execSQL("ALTER TABLE folder RENAME TO $FOLDERS_TABLE_NAME; ")
 			convertPuzzlesTableToV11(db)
+		}
+
+		if (oldVersion < 12) {
+			db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME ADD COLUMN ${Column.MISTAKE_COUNTER} INTEGER DEFAULT 0;")
 		}
 	}
 
@@ -226,6 +231,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 			put(Column.FOLDER_ID, folderId)
 			put(Column.CREATED, 0)
 			put(Column.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
+			put(Column.MISTAKE_COUNTER, 0)
 			put(Column.TIME, 0)
 			put(Column.ORIGINAL_VALUES, originalValues)
 			put(Column.USER_NOTE, "")

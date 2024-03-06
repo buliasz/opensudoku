@@ -71,7 +71,7 @@
 	<string name="clear_all_notes">Limpar todas as anotações</string>
 	<string name="fill_in_notes">Preencher anotação</string>
 	<string name="restart">Reiniciar</string>
-	<string name="congrats">Parabéns, você resolveu o jogo em %s.</string>
+	<string name="congrats">Parabéns, você resolveu o jogo!\nDuração: %s\nContagem de erros: %d</string>
 	<string name="restart_confirm">Quer realmente reiniciar este jogo?</string>
 	<string name="well_done">Bom Trabalho!</string>
 	<string name="clear_all_notes_confirm">Quer realmente limpar todas as anotações?</string>
@@ -299,5 +299,6 @@
 	<string name="center_note">nota no centro</string>
 	<string name="cell_value">valor da célula</string>
 	<string name="user_note_value">valor da nota do usuário</string>
+	<string name="mistakes_and_duration">Erros: %d, Duração: %s</string>
 
 </resources>

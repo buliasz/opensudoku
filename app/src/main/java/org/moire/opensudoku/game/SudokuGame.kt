@@ -40,7 +40,7 @@ class SudokuGame(initialCells: CellCollection) {
 	var folderId: Long = -1
 	var created: Long = 0
 	var state: Int
-	private var mTime: Long = 0
+	var mistakeCounter: Int = 0
 	var lastPlayed: Long = 0
 	var userNote: String = ""
 	private var mUsedSolver = false
@@ -71,10 +71,13 @@ class SudokuGame(initialCells: CellCollection) {
 	/**
 	 * Time of game-play in milliseconds.
 	 */
-	var time: Long
-		get() = (if (mActiveFromTime != -1L) mTime + SystemClock.uptimeMillis() - mActiveFromTime else mTime)
-		set(time) {
-			mTime = time
+	var playingDuration: Long = 0
+		get() = (if (mActiveFromTime != -1L) field + SystemClock.uptimeMillis() - mActiveFromTime else field)
+		set(value) {
+			field = value
+			if (mActiveFromTime != -1L) {
+				mActiveFromTime = SystemClock.uptimeMillis()
+			}
 		}
 
 	val contentValues: ContentValues
@@ -85,7 +88,8 @@ class SudokuGame(initialCells: CellCollection) {
 				put(Column.CREATED, created)
 				put(Column.LAST_PLAYED, lastPlayed)
 				put(Column.STATE, state)
-				put(Column.TIME, time)
+				put(Column.MISTAKE_COUNTER, mistakeCounter)
+				put(Column.TIME, playingDuration)
 				put(Column.USER_NOTE, userNote)
 				put(Column.COMMAND_STACK, commandStack.serialize())
 				put(Column.FOLDER_ID, folderId)
@@ -102,7 +106,8 @@ class SudokuGame(initialCells: CellCollection) {
 			putLong(Tag.PUZZLE_ID, id)
 			putLong(Tag.CREATED, created)
 			putInt(Tag.STATE, state)
-			putLong(Tag.TIME, mTime)
+			putInt(Tag.MISTAKE_COUNTER, mistakeCounter)
+			putLong(Tag.TIME, playingDuration)
 			putLong(Tag.LAST_PLAYED, lastPlayed)
 			putString(Tag.CELLS_DATA, mCells.serialize())
 			putString(Tag.USER_NOTE, userNote)
@@ -116,7 +121,8 @@ class SudokuGame(initialCells: CellCollection) {
 			id = inState.getLong(Tag.PUZZLE_ID)
 			created = inState.getLong(Tag.CREATED)
 			state = inState.getInt(Tag.STATE)
-			mTime = inState.getLong(Tag.TIME)
+			mistakeCounter = inState.getInt(Tag.MISTAKE_COUNTER)
+			playingDuration = inState.getLong(Tag.TIME)
 			lastPlayed = inState.getLong(Tag.LAST_PLAYED)
 			val (cells, dataVersion) = CellCollection.deserialize(inState.getString(Tag.CELLS_DATA) ?: "")
 			mCells = cells
@@ -156,6 +162,7 @@ class SudokuGame(initialCells: CellCollection) {
 
 			if (!isValid) {
 				onInvalidDigitEnteredListener?.invoke()
+				mistakeCounter += 1
 			}
 		}
 	}
@@ -229,8 +236,9 @@ class SudokuGame(initialCells: CellCollection) {
 	 */
 	fun pause() {
 		// save time we have spent playing so far - it will be reset after resuming
-		mTime += SystemClock.uptimeMillis() - mActiveFromTime
-		mActiveFromTime = -1
+		val lastPlayingDuration = playingDuration // getter calculated value
+		mActiveFromTime = -1L
+		playingDuration = lastPlayingDuration
 		lastPlayed = Instant.now().toEpochMilli()
 	}
 
@@ -289,7 +297,8 @@ class SudokuGame(initialCells: CellCollection) {
 		}
 		commandStack = CommandStack(mCells)
 		mCells.validate()
-		time = 0
+		mistakeCounter = 0
+		playingDuration = 0
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED
 		mUsedSolver = false

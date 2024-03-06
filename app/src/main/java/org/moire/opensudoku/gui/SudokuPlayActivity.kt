@@ -60,7 +60,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var mIMSelectOnTap: IMSelectOnTap
 	private var mShowTime = true
 	private lateinit var mGameTimer: GameTimer
-	private val mGameTimeFormatter = GameTimeFormat()
+	private val mPlayingDurationFormatter = PlayingDurationFormat()
 	private var mFillInNotesEnabled = false
 	private lateinit var mHintsQueue: HintsQueue
 
@@ -79,7 +79,11 @@ class SudokuPlayActivity : ThemedActivity() {
 			with(SimpleDialog(supportFragmentManager)) {
 				iconId = R.drawable.ic_info
 				titleId = R.string.well_done
-				message = this@SudokuPlayActivity.getString(R.string.congrats, mGameTimeFormatter.format(mSudokuGame.time))
+				message = this@SudokuPlayActivity.getString(
+					R.string.congrats,
+					mPlayingDurationFormatter.format(mSudokuGame.playingDuration),
+					mSudokuGame.mistakeCounter
+				)
 				positiveButtonCallback = ::finish
 				show()
 			}
@@ -497,7 +501,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	 */
 	fun updateTime() {
 		if (mShowTime) {
-			title = mGameTimeFormatter.format(mSudokuGame.time)
+			title = mPlayingDurationFormatter.format(mSudokuGame.playingDuration)
 		} else {
 			setTitle(R.string.app_name)
 		}

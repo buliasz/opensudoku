@@ -73,7 +73,7 @@
 	<string name="clear_all_notes">Rimuovi tutte le note</string>
 	<string name="fill_in_notes">Riempi le note</string>
 	<string name="restart">Riavvia</string>
-	<string name="congrats">Congratulazioni, hai risolto il rompicapo in %s.</string>
+	<string name="congrats">Congratulazioni, hai risolto il rompicapo!\nDurata: %s\nConteggio degli errori: %d</string>
 	<string name="restart_confirm">Sei sicuro di voler riavviare questo gioco?</string>
 	<string name="well_done">Ben fatto!</string>
 	<string name="clear_all_notes_confirm">Sei sicuro di voler rimuovere tutte le note?</string>
@@ -333,4 +333,5 @@
 	<string name="center_note">Nota al centro</string>
 	<string name="cell_value">valore della cella</string>
 	<string name="user_note_value">Valore della nota utente</string>
+	<string name="mistakes_and_duration">sbagli: %d, durata: %s</string>
 </resources>

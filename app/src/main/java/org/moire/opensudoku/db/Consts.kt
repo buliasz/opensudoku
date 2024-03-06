@@ -21,7 +21,7 @@ package org.moire.opensudoku.db
 import android.provider.BaseColumns
 
 const val DATABASE_NAME = "opensudoku"
-const val DATABASE_VERSION: Int = 11
+const val DATABASE_VERSION: Int = 12
 const val PUZZLES_TABLE_NAME = "puzzles"
 const val FOLDERS_TABLE_NAME = "folders"
 
@@ -30,6 +30,7 @@ object Column : BaseColumns {
 	const val FOLDER_ID = "folder_id"
 	const val CREATED = "created"
 	const val STATE = "state"
+	const val MISTAKE_COUNTER = "mistake_counter"
 	const val TIME = "time"
 	const val LAST_PLAYED = "last_played"
 	const val ORIGINAL_VALUES = "original_values"

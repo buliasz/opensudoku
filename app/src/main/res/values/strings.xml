@@ -99,7 +99,7 @@
 	<string name="clear_all_notes">Clear all notes</string>
 	<string name="fill_in_notes">Fill in notes</string>
 	<string name="restart">Restart</string>
-	<string name="congrats">Congratulations, you have solved the puzzle in %s!</string>
+	<string name="congrats">Congratulations, you have solved the puzzle!\nDuration: %s\nMistake count: %d</string>
 	<string name="restart_confirm">Are you sure you want to restart this game?</string>
 	<string name="well_done">Well done!</string>
 	<string name="clear_all_notes_confirm">Are you sure you want to clear all notes?</string>
@@ -370,4 +370,5 @@
 	<string name="center_note">note in center</string>
 	<string name="cell_value">cell value</string>
 	<string name="user_note_value">Input your note here</string>
+	<string name="mistakes_and_duration">mistakes: %d, duration: %s</string>
 </resources>

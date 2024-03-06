@@ -28,6 +28,7 @@ object Tag {
 	const val FOLDER_ID = Column.FOLDER_ID
 	const val CREATED = Column.CREATED
 	const val STATE = Column.STATE
+	const val MISTAKE_COUNTER = Column.MISTAKE_COUNTER
 	const val TIME = Column.TIME
 	const val LAST_PLAYED = Column.LAST_PLAYED
 	const val CELLS_DATA = Column.CELLS_DATA

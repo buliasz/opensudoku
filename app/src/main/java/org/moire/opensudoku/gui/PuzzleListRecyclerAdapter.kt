@@ -46,7 +46,7 @@ internal class PuzzleListRecyclerAdapter(
 ) : RecyclerView.Adapter<PuzzleListRecyclerAdapter.ViewHolder?>(), Closeable {
 	private val LocalZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
 	var selectedGameId: Long = 0
-	private val mGameTimeFormatter = GameTimeFormat()
+	private val mPlayingDurationFormatter = PlayingDurationFormat()
 	private val mDateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
 	private val mTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
 
@@ -102,16 +102,18 @@ internal class PuzzleListRecyclerAdapter(
 		}
 
 //            R.id.time
-		var timeString: String? = null
-		if (game.time != 0L) {
-			timeString = mGameTimeFormatter.format(game.time)
-		}
-		holder.time.visibility = if (timeString == null) View.GONE else View.VISIBLE
-		holder.time.text = timeString
-		if (game.state == SudokuGame.GAME_STATE_COMPLETED) {
-			holder.time.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.colorAccent))
+		if (game.playingDuration != 0L) {
+			val durationText = mPlayingDurationFormatter.format(game.playingDuration)
+			holder.mistakesAndDuration.text = mContext.getString(R.string.mistakes_and_duration, game.mistakeCounter, durationText)
+			holder.mistakesAndDuration.visibility = View.VISIBLE
 		} else {
-			holder.time.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColorPrimary))
+			holder.mistakesAndDuration.visibility = View.GONE
+		}
+
+		if (game.state == SudokuGame.GAME_STATE_COMPLETED) {
+			holder.mistakesAndDuration.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.colorAccent))
+		} else {
+			holder.mistakesAndDuration.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColorPrimary))
 		}
 
 //            R.id.last_played
@@ -156,7 +158,7 @@ internal class PuzzleListRecyclerAdapter(
 	internal class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 		val boardView: SudokuBoardView = itemView.findViewById(R.id.board_view)
 		val state: TextView = itemView.findViewById(R.id.state)
-		val time: TextView = itemView.findViewById(R.id.time)
+		val mistakesAndDuration: TextView = itemView.findViewById(R.id.mistakes_and_time)
 		val lastPlayed: TextView = itemView.findViewById(R.id.last_played)
 		val created: TextView = itemView.findViewById(R.id.created)
 		val userNote: TextView = itemView.findViewById(R.id.user_note)
