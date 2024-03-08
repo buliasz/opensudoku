@@ -82,7 +82,7 @@
 	<string name="clear_all_marks">Ezabatu ohar guztiak</string>
 	<string name="fill_in_marks">Osatu oharrak</string>
 	<string name="restart">Berrasi</string>
-	<string name="congrats">Zorionak, sudokua ebatzi duzu!\nIraupena: %s\nAkatsen zenbaketa: %d</string>
+	<string name="congrats">Zorionak, sudokua ebatzi duzu!\nIraupena: %1$s\nAkatsen zenbaketa: %2$d</string>
 	<string name="restart_confirm">Are you sure you want to restart this game?</string>
 	<string name="well_done">Well done!</string>
 	<string name="clear_all_marks_confirm">Ziur ohar guztiak garbitu nahi dituzula?</string>
@@ -357,5 +357,4 @@
 	<string name="central_marks">erdiko oharrean</string>
 	<string name="cell_value">Ziega-balioa</string>
 	<string name="user_note_value">Erabiltzaile-oharraren balioa</string>
-	<string name="mistakes_and_duration">Erroreak: %d, Iraupena: %s</string>
 </resources>

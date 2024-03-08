@@ -82,7 +82,7 @@
 	<string name="clear_all_marks">Eliminar todas las anotaciones</string>
 	<string name="fill_in_marks">Autorellenar anotaciones</string>
 	<string name="restart">Reiniciar</string>
-	<string name="congrats">Felicidades, has resuelto el puzzle!\nDuración: %s\nRecuento de errores: %d</string>
+	<string name="congrats">Felicidades, has resuelto el puzzle!\nDuración: %1$s\nRecuento de errores: %2$d</string>
 	<string name="restart_confirm">¿Estas seguro de querer reiniciar el juego?</string>
 	<string name="well_done">¡Bien hecho!</string>
 	<string name="clear_all_marks_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>
@@ -338,5 +338,4 @@
 	<string name="central_marks">Nota en el centro</string>
 	<string name="cell_value">Valor de celda</string>
 	<string name="user_note_value">Valor de nota de usuario</string>
-	<string name="mistakes_and_duration">Errores: %d, Duración: %s</string>
 </resources>

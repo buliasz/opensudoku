@@ -82,7 +82,7 @@
 	<string name="clear_all_marks">Smazat poznámky</string>
 	<string name="fill_in_marks">Vyplnit poznámky</string>
 	<string name="restart">Restartovat</string>
-	<string name="congrats">Gratuluji, vyřešil jste sudoku!\nTrvání: %s\nPočet chyb: %d</string>
+	<string name="congrats">Gratuluji, vyřešil jste sudoku!\nTrvání: %1$s\nPočet chyb: %2$d</string>
 	<string name="restart_confirm">Opravdu chcete restartovat vybrané sudoku?</string>
 	<string name="well_done">Dobrá práce!</string>
 	<string name="clear_all_marks_confirm">Opravdu chcete smazat všechny poznámky?</string>
@@ -352,5 +352,4 @@
 	<string name="central_marks">Středová poznámka</string>
 	<string name="cell_value">Hodnota buňky</string>
 	<string name="user_note_value">Hodnota poznámky uživatele</string>
-	<string name="mistakes_and_duration">omyly: %d, trvání: %s</string>
 </resources>

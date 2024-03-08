@@ -82,7 +82,7 @@
 	<string name="clear_all_marks">Minden megjegyzés törlése</string>
 	<string name="fill_in_marks">Megjegyzések generálása</string>
 	<string name="restart">Újrakezdés</string>
-	<string name="congrats">Gratulálok!\nTeljes játékidő: %s\nHibák száma: %d</string>
+	<string name="congrats">Gratulálok!\nTeljes játékidő: %1$s\nHibák száma: %2$d</string>
 	<string name="restart_confirm">Biztosan újra akarod kezdeni a kiválaszott feladványt?</string>
 	<string name="well_done">Szép volt!</string>
 	<string name="clear_all_marks_confirm">Biztosan törölni akarod az összes megjegyzést?</string>
@@ -351,7 +351,6 @@
 	<string name="central_marks">Megjegyzés középen</string>
 	<string name="cell_value">cellaérték</string>
 	<string name="user_note_value">Felhasználói megjegyzés értéke</string>
-	<string name="mistakes_and_duration">Hibák: %d, Időtartam: %s</string>
 </resources>
 
 

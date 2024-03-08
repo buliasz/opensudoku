@@ -74,7 +74,7 @@
 	<string name="clear_all_marks">Ta bort alla anteckningar</string>
 	<string name="fill_in_marks">Fyll i anteckningar</string>
 	<string name="restart">Starta om</string>
-	<string name="congrats">Grattis, du har löst pusslet!\nVaraktighet: %s\nAntal misstag: %d</string>
+	<string name="congrats">Grattis, du har löst pusslet!\nVaraktighet: %1$s\nAntal misstag: %2$d</string>
 	<string name="restart_confirm">Är du säker på att du vill starta om det här spelet?</string>
 	<string name="well_done">Bra gjort!</string>
 	<string name="clear_all_marks_confirm">Är du säker på att du vill ta bort alla anteckningar?</string>
@@ -311,6 +311,4 @@
 	<string name="central_marks">Anteckning i mitten</string>
 	<string name="cell_value">Cellens värde</string>
 	<string name="user_note_value">Värde för användaranteckning</string>
-	<string name="mistakes_and_duration">misstag: %d, varaktighet: %s</string>
-
 </resources>
