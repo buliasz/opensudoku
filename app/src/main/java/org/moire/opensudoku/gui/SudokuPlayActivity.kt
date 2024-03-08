@@ -44,6 +44,12 @@ import org.moire.opensudoku.gui.inputmethod.IMPopup
 import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
 import org.moire.opensudoku.utils.ThemeUtils
 
+private const val double_marks_enabled = "double_marks_enabled"
+private const val highlight_directly_wrong_values = "highlight_directly_wrong_values"
+private const val highlight_indirectly_wrong_values = "highlight_indirectly_wrong_values"
+private const val highlight_touched_cell = "highlight_touched_cell"
+private const val highlight_completed_values = "highlight_completed_values"
+private const val show_number_totals = "show_number_totals"
 
 class SudokuPlayActivity : ThemedActivity() {
 	private var bellEnabled: Boolean = true
@@ -61,7 +67,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private var mShowTime = true
 	private lateinit var mGameTimer: GameTimer
 	private val mPlayingDurationFormatter = PlayingDurationFormat()
-	private var mFillInNotesEnabled = false
+	private var mFillInMarksEnabled = false
 	private lateinit var mHintsQueue: HintsQueue
 
 	/**
@@ -179,7 +185,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
 		val screenPadding = gameSettings.getInt("screen_border_size", 0)
 		mRootLayout.setPadding(screenPadding, screenPadding, screenPadding, screenPadding)
-		mFillInNotesEnabled = gameSettings.getBoolean("fill_in_notes_enabled", false)
+		mFillInMarksEnabled = gameSettings.getBoolean("fill_in_marks_enabled", false)
 		bellEnabled = gameSettings.getBoolean("bell_enabled", true)
 		val theme = gameSettings.getString("theme", "opensudoku")
 		if (theme == "custom" || theme == "custom_light") {
@@ -187,19 +193,19 @@ class SudokuPlayActivity : ThemedActivity() {
 		} else {
 			mSudokuBoard.setAllColorsFromThemedContext(this)
 		}
-		mSudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean("highlight_directly_wrong_values", true)
-		val checkIndirectErrors = gameSettings.getBoolean("highlight_indirectly_wrong_values", true)
+		mSudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean(highlight_directly_wrong_values, true)
+		val checkIndirectErrors = gameSettings.getBoolean(highlight_indirectly_wrong_values, true)
 		mSudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
-		mSudokuBoard.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
-		mSudokuBoard.highlightTouchedCell = gameSettings.getBoolean("highlight_touched_cell", true)
+		mSudokuBoard.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
+		mSudokuBoard.highlightTouchedCell = gameSettings.getBoolean(highlight_touched_cell, true)
 		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
-		val highlightSimilarNotes = gameSettings.getBoolean("highlight_similar_notes", true)
+		val highlightSimilarMarks = gameSettings.getBoolean("highlight_similar_marks", true)
 		if (highlightSimilarCells) {
-			mSudokuBoard.highlightSimilarCells = if (highlightSimilarNotes) HighlightMode.NUMBERS_AND_NOTES else HighlightMode.NUMBERS
+			mSudokuBoard.highlightSimilarCells = if (highlightSimilarMarks) HighlightMode.NUMBERS_AND_MARKS else HighlightMode.NUMBERS
 		} else {
 			mSudokuBoard.highlightSimilarCells = HighlightMode.NONE
 		}
-		mSudokuGame.removeNotesOnEntry = gameSettings.getBoolean("remove_notes_on_input", true)
+		mSudokuGame.removeMarksOnEntry = gameSettings.getBoolean("remove_marks_on_input", true)
 		mSudokuGame.checkIndirectErrors = checkIndirectErrors
 		mShowTime = gameSettings.getBoolean("show_time", true)
 		if (mSudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
@@ -210,22 +216,22 @@ class SudokuPlayActivity : ThemedActivity() {
 		mSudokuBoard.moveCellSelectionOnPress = moveCellSelectionOnPress
 
 		mIMPopup.isEnabled = (gameSettings.getBoolean("im_popup", true))
-		mIMPopup.highlightCompletedValues = gameSettings.getBoolean("highlight_completed_values", true)
-		mIMPopup.showDigitCount = gameSettings.getBoolean("show_number_totals", false)
-		mIMPopup.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
+		mIMPopup.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
+		mIMPopup.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
+		mIMPopup.areDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 
 		mIMInsertOnTap.isEnabled = (gameSettings.getBoolean("insert_on_tap", true))
-		mIMInsertOnTap.highlightCompletedValues = gameSettings.getBoolean("highlight_completed_values", true)
-		mIMInsertOnTap.showDigitCount = gameSettings.getBoolean("show_number_totals", false)
-		mIMInsertOnTap.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
+		mIMInsertOnTap.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
+		mIMInsertOnTap.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
+		mIMInsertOnTap.areDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mIMInsertOnTap.bidirectionalSelection = gameSettings.getBoolean("bidirectional_selection", true)
 		mIMInsertOnTap.highlightSimilar = gameSettings.getBoolean("highlight_similar", true)
 		mIMInsertOnTap.onSelectedNumberChangedListener = onSelectedNumberChangedListener
 
 		mIMSelectOnTap.isEnabled = (gameSettings.getBoolean("select_on_tap", true))
-		mIMSelectOnTap.highlightCompletedValues = gameSettings.getBoolean("highlight_completed_values", true)
-		mIMSelectOnTap.showDigitCount = gameSettings.getBoolean("show_number_totals", false)
-		mIMSelectOnTap.areCenterNotesEnabled = gameSettings.getBoolean("center_notes_enabled", true)
+		mIMSelectOnTap.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
+		mIMSelectOnTap.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
+		mIMSelectOnTap.areDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mIMSelectOnTap.isMoveCellSelectionOnPress = (moveCellSelectionOnPress)
 
 		mIMControlPanel.activateFirstInputMethod() // make sure that some input method is activated
@@ -278,13 +284,13 @@ class SudokuPlayActivity : ThemedActivity() {
 			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
 
 		// drop-down menu
-		if (mFillInNotesEnabled) {
-			menu.add(0, MenuItems.FILL_IN_NOTES.id, 1, R.string.fill_in_notes)
+		if (mFillInMarksEnabled) {
+			menu.add(0, MenuItems.FILL_IN_MAIN_MARKS.id, 1, R.string.fill_in_marks)
 				.setIcon(R.drawable.ic_edit)
 		}
-		menu.add(0, MenuItems.FILL_IN_NOTES_WITH_ALL_VALUES.id, 1, R.string.fill_all_notes)
+		menu.add(0, MenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id, 1, R.string.fill_all_marks)
 			.setIcon(R.drawable.ic_edit)
-		menu.add(0, MenuItems.CLEAR_ALL_NOTES.id, 2, R.string.clear_all_notes)
+		menu.add(0, MenuItems.CLEAR_ALL_MARKS.id, 2, R.string.clear_all_marks)
 			.setShortcut('3', 'a')
 			.setIcon(R.drawable.ic_delete)
 		menu.add(0, MenuItems.SET_CHECKPOINT.id, 3, R.string.set_checkpoint)
@@ -318,9 +324,9 @@ class SudokuPlayActivity : ThemedActivity() {
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		super.onPrepareOptionsMenu(menu)
 		val isPlaying = (mSudokuGame.state == SudokuGame.GAME_STATE_PLAYING)
-		menu.findItem(MenuItems.FILL_IN_NOTES_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
-		menu.findItem(MenuItems.CLEAR_ALL_NOTES.id)?.isEnabled = isPlaying
-		menu.findItem(MenuItems.FILL_IN_NOTES.id)?.isEnabled = isPlaying && mFillInNotesEnabled
+		menu.findItem(MenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
+		menu.findItem(MenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
+		menu.findItem(MenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && mFillInMarksEnabled
 		menu.findItem(MenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(MenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && mSudokuGame.hasUndoCheckpoint()
 		menu.findItem(MenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.mCells.hasMistakes
@@ -341,23 +347,23 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.CLEAR_ALL_NOTES.id -> {
+			MenuItems.CLEAR_ALL_MARKS.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					iconId = R.drawable.ic_delete
-					messageId = R.string.clear_all_notes_confirm
-					positiveButtonCallback = mSudokuGame::clearAllNotesManual
+					messageId = R.string.clear_all_marks_confirm
+					positiveButtonCallback = mSudokuGame::clearAllMarksManual
 					show()
 				}
 				return true
 			}
 
-			MenuItems.FILL_IN_NOTES.id -> {
-				mSudokuGame.fillInNotesManual()
+			MenuItems.FILL_IN_MAIN_MARKS.id -> {
+				mSudokuGame.fillInMarksManual()
 				return true
 			}
 
-			MenuItems.FILL_IN_NOTES_WITH_ALL_VALUES.id -> {
-				mSudokuGame.fillInNotesWithAllValuesManual()
+			MenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id -> {
+				mSudokuGame.fillInMarksWithAllValuesManual()
 				return true
 			}
 
@@ -510,9 +516,9 @@ class SudokuPlayActivity : ThemedActivity() {
 	companion object {
 		enum class MenuItems {
 			RESTART,
-			CLEAR_ALL_NOTES,
-			FILL_IN_NOTES,
-			FILL_IN_NOTES_WITH_ALL_VALUES,
+			CLEAR_ALL_MARKS,
+			FILL_IN_MAIN_MARKS,
+			FILL_IN_MAIN_MARKS_WITH_ALL_VALUES,
 			UNDO_ACTION,
 			HELP,
 			SETTINGS_ACTION,

@@ -40,11 +40,11 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 	/** Paint when entering main numbers  */
 	private val mEnterNumberPaint: Paint = Paint()
 
-	/** Paint when entering centre notes  */
-	private val mCenterNotePaint: Paint = Paint()
+	/** Paint when entering central marks  */
+	private val mCentralMarksPaint: Paint = Paint()
 
-	/** Paint when entering corner notes  */
-	private val mCornerNotePaint: Paint = Paint()
+	/** Paint when entering corner marks  */
+	private val mCornerMarksPaint: Paint = Paint()
 
 	/** Paint for "numbers placed" count  */
 	private val mNumbersPlacedPaint: Paint = Paint()
@@ -78,8 +78,8 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 
 	init {
 		mEnterNumberPaint.isAntiAlias = true
-		mCenterNotePaint.isAntiAlias = true
-		mCornerNotePaint.isAntiAlias = true
+		mCentralMarksPaint.isAntiAlias = true
+		mCornerMarksPaint.isAntiAlias = true
 		mNumbersPlacedPaint.isAntiAlias = true
 	}
 
@@ -89,8 +89,8 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 		// Adjust key text sizes
 		val third = h / 3f
 		mEnterNumberPaint.textSize = third * 2
-		mCornerNotePaint.textSize = third * 1.5f
-		mCenterNotePaint.textSize = third * 1.5f
+		mCornerMarksPaint.textSize = third * 1.5f
+		mCentralMarksPaint.textSize = third * 1.5f
 		mNumbersPlacedPaint.textSize = third / 1.5f
 	}
 
@@ -138,12 +138,12 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 				}
 			}
 
-			InputMethod.MODE_EDIT_CORNER_NOTE -> {
-				mCornerNotePaint.color = currentTextColor
+			InputMethod.MODE_EDIT_CORNER_MARKS -> {
+				mCornerMarksPaint.color = currentTextColor
 				// Small numbers, vertically/horizontally centered, then offset based on col/row
-				mCornerNotePaint.getTextBounds(number, 0, 1, mTextBounds)
+				mCornerMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
 				textHeight = mTextBounds.height().toFloat()
-				textWidth = mCornerNotePaint.measureText(number, 0, 1)
+				textWidth = mCornerMarksPaint.measureText(number, 0, 1)
 
 				// Move each number's location along the X/Y axis based on the col/row it is in.
 				val tag = tag as Int
@@ -159,17 +159,17 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 				val offsetX = (col - 1) * offsetPct + 1
 				val offsetY = (row - 1) * offsetPct + 1
 				canvas.drawText(
-					number, 0, 1, midX * offsetX - textWidth / 2, midY * offsetY + textHeight / 2, mCornerNotePaint
+					number, 0, 1, midX * offsetX - textWidth / 2, midY * offsetY + textHeight / 2, mCornerMarksPaint
 				)
 			}
 
-			InputMethod.MODE_EDIT_CENTER_NOTE -> {
-				mCenterNotePaint.color = currentTextColor
+			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
+				mCentralMarksPaint.color = currentTextColor
 				// Small numbers, vertically/horizontally centered.
-				mCenterNotePaint.getTextBounds(number, 0, 1, mTextBounds)
+				mCentralMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
 				textHeight = mTextBounds.height().toFloat()
-				textWidth = mCenterNotePaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCenterNotePaint)
+				textWidth = mCentralMarksPaint.measureText(number, 0, 1)
+				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCentralMarksPaint)
 			}
 		}
 	}

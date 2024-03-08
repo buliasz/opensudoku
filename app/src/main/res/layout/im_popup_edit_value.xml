@@ -68,10 +68,10 @@
 			android:text="6"
 			tools:ignore="HardcodedText"/>
 
-		<org.moire.opensudoku.gui.IconButton android:id="@+id/corner_note"
+		<org.moire.opensudoku.gui.IconButton android:id="@+id/corner_mark"
 			style="@style/popupButton"
-			android:contentDescription="@string/corner_note"
-			app:icon="@drawable/ic_corner_note"
+			android:contentDescription="@string/corner_mark"
+			app:icon="@drawable/ic_corner_mark"
 			app:iconGravity="textStart"/>
 	</TableRow>
 
@@ -93,10 +93,10 @@
 			android:text="9"
 			tools:ignore="HardcodedText"/>
 
-		<org.moire.opensudoku.gui.IconButton android:id="@+id/center_note"
+		<org.moire.opensudoku.gui.IconButton android:id="@+id/central_mark"
 			style="@style/popupButton"
-			android:contentDescription="@string/center_note"
-			app:icon="@drawable/ic_center_note"
+			android:contentDescription="@string/central_marks"
+			app:icon="@drawable/ic_central_mark"
 			app:iconGravity="textStart"/>
 	</TableRow>
 

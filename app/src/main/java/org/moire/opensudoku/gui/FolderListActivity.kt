@@ -133,8 +133,7 @@ class FolderListActivity : ThemedActivity() {
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
 
-		// This is our one standard application action -- inserting a
-		// new note into the list.
+		// This is our one standard application action.
 		menu.add(0, MenuItems.ADD.id, 0, R.string.add_folder)
 			.setShortcut('3', 'a')
 			.setIcon(R.drawable.ic_add)

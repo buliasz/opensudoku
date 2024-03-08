@@ -28,7 +28,7 @@ import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
-import org.moire.opensudoku.game.CellNote
+import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.HintsQueue
 import org.moire.opensudoku.gui.NumberButton
@@ -56,8 +56,8 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	// handle the toggle logic in the code here.
 	private lateinit var mClearButton: MaterialButton
 	private lateinit var mEnterNumberButton: MaterialButton
-	private lateinit var mCornerNoteButton: MaterialButton
-	private lateinit var mCenterNoteButton: MaterialButton
+	private lateinit var mCornerMarksButton: MaterialButton
+	private lateinit var mCentralMarksButton: MaterialButton
 	private lateinit var mSwitchModeButton: Button
 	internal var onSelectedNumberChangedListener: ((Int) -> Unit)? = null
 
@@ -136,21 +136,21 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			mEnterNumberButton = this
 		}
 
-		with(controlPanel.findViewById<MaterialButton>(R.id.corner_note)) {
-			tag = MODE_EDIT_CORNER_NOTE
+		with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
+			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			mCornerNoteButton = this
+			mCornerMarksButton = this
 		}
 
-		with(controlPanel.findViewById<MaterialButton>(R.id.center_note)) {
-			tag = MODE_EDIT_CENTER_NOTE
+		with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
+			tag = MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			mCenterNoteButton = this
-			isVisible = areCenterNotesEnabled
+			mCentralMarksButton = this
+			isVisible = areDoubleMarksEnabled
 		}
 
 		mSwitchModeButton = controlPanel.findViewById(R.id.single_number_switch_input_mode)
@@ -163,20 +163,20 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		when (mEditMode) {
 			MODE_EDIT_VALUE -> {
 				mEnterNumberButton.isChecked = true
-				mCornerNoteButton.isChecked = false
-				mCenterNoteButton.isChecked = false
+				mCornerMarksButton.isChecked = false
+				mCentralMarksButton.isChecked = false
 			}
 
-			MODE_EDIT_CORNER_NOTE -> {
+			MODE_EDIT_CORNER_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerNoteButton.isChecked = true
-				mCenterNoteButton.isChecked = false
+				mCornerMarksButton.isChecked = true
+				mCentralMarksButton.isChecked = false
 			}
 
-			MODE_EDIT_CENTER_NOTE -> {
+			MODE_EDIT_CENTRAL_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerNoteButton.isChecked = false
-				mCenterNoteButton.isChecked = true
+				mCornerMarksButton.isChecked = false
+				mCentralMarksButton.isChecked = true
 			}
 		}
 		val valuesUseCount = mGame.mCells.valuesUseCount
@@ -223,23 +223,23 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	override fun onCellTapped(cell: Cell) {
 		var selectedDigit = mSelectedNumber
 		when (mEditMode) {
-			MODE_EDIT_CORNER_NOTE -> if (selectedDigit == 0) {
-				mGame.setCellCornerNote(cell, CellNote.EMPTY, true)
+			MODE_EDIT_CORNER_MARKS -> if (selectedDigit == 0) {
+				mGame.setCellCornerMarks(cell, CellMarks.EMPTY, true)
 			} else if (selectedDigit in 1..9) {
-				val newNote = cell.cornerNote.toggleNumber(selectedDigit)
-				mGame.setCellCornerNote(cell, newNote, true)
-				// if we toggled the note off we want to de-select the cell
-				if (!newNote.hasNumber(selectedDigit)) {
+				val newMark = cell.cornerMarks.toggleNumber(selectedDigit)
+				mGame.setCellCornerMarks(cell, newMark, true)
+				// if we toggled the mark off we want to de-select the cell
+				if (!newMark.hasNumber(selectedDigit)) {
 					mBoard.clearCellSelection()
 				}
 			}
 
-			MODE_EDIT_CENTER_NOTE -> if (selectedDigit == 0) {
-				mGame.setCellCenterNote(cell, CellNote.EMPTY, true)
+			MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
+				mGame.setCellCentralMarks(cell, CellMarks.EMPTY, true)
 			} else if (selectedDigit in 1..9) {
-				val newNote = cell.centerNote.toggleNumber(selectedDigit)
-				mGame.setCellCenterNote(cell, newNote, true)
-				if (!newNote.hasNumber(selectedDigit)) {
+				val newMark = cell.centralMarks.toggleNumber(selectedDigit)
+				mGame.setCellCentralMarks(cell, newMark, true)
+				if (!newMark.hasNumber(selectedDigit)) {
 					mBoard.clearCellSelection()
 				}
 			}

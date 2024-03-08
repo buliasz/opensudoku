@@ -18,11 +18,11 @@
 
 package org.moire.opensudoku.game.command
 
-class FillInNotesWithAllValuesCommand : AbstractMultiNoteCommand() {
+class FillInMarksCommand : AbstractMultiMarksCommand() {
 	override fun execute() {
 		val cells = cells
-		mCornerNotes.clear()
-		saveOldNotes()
-		cells.fillInCenterNotesWithAllValues()
+		mCornerMarksEntries.clear()
+		saveOldMarks()
+		cells.fillInCentralMarks()
 	}
 }

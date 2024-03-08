@@ -26,7 +26,7 @@ import android.widget.Button
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
-import org.moire.opensudoku.game.CellNote
+import org.moire.opensudoku.game.CellMarks
 
 class IMPopup(val parent: ViewGroup) : InputMethod() {
 
@@ -41,11 +41,11 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	/**
 	 * Occurs when user selects number in EditCellDialog.
-	 * Occurs when user edits note in EditCellDialog
+	 * Occurs when user edits marks in EditCellDialog
 	 */
-	private fun mOnCellUpdate(value: Int, cornerNotes: Array<Int>, centerNotes: Array<Int>) {
-		var manualRecorded = mGame.setCellCornerNote(mSelectedCell, CellNote.fromIntArray(cornerNotes), true)
-		manualRecorded = mGame.setCellCenterNote(mSelectedCell, CellNote.fromIntArray(centerNotes), !manualRecorded) || manualRecorded
+	private fun mOnCellUpdate(value: Int, cornerMarks: Array<Int>, centralMarks: Array<Int>) {
+		var manualRecorded = mGame.setCellCornerMarks(mSelectedCell, CellMarks.fromIntArray(cornerMarks), true)
+		manualRecorded = mGame.setCellCentralMarks(mSelectedCell, CellMarks.fromIntArray(centralMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
 			mGame.setCellValue(mSelectedCell, value, !manualRecorded)
 			mBoard.highlightedValue = value
@@ -63,13 +63,13 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 				cellUpdateCallback = ::mOnCellUpdate
 				setOnDismissListener(mOnPopupDismissedListener)
 				setShowNumberTotals(showDigitCount)
-				areCenterNotesEnabled = this@IMPopup.areCenterNotesEnabled
+				areDoubleMarksEnabled = this@IMPopup.areDoubleMarksEnabled
 				setHighlightCompletedValues(highlightCompletedValues)
 				mDigitButtons = mNumberButtons
 				this
 			}
 		} else { // update only volatile properties from the abstract class
-			mEditCellDialog?.areCenterNotesEnabled = areCenterNotesEnabled
+			mEditCellDialog?.areDoubleMarksEnabled = areDoubleMarksEnabled
 		}
 	}
 
@@ -87,8 +87,8 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 			ensureEditCellDialog()
 			mEditCellDialog!!.resetState()
 			mEditCellDialog!!.setNumber(cell.value)
-			mEditCellDialog!!.setCornerNotes(cell.cornerNote.notedNumbers)
-			mEditCellDialog!!.setCenterNotes(cell.centerNote.notedNumbers)
+			mEditCellDialog!!.setCornerMarks(cell.cornerMarks.marksValue)
+			mEditCellDialog!!.setCentralMarks(cell.centralMarks.marksValue)
 			val valuesUseCount = mGame.mCells.valuesUseCount
 			mEditCellDialog!!.setValueCount(valuesUseCount)
 			mEditCellDialog!!.show()

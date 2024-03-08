@@ -63,17 +63,17 @@ abstract class AbstractCommand {
 				object : CommandCreatorFunction {
 					override fun create(): AbstractCommand = ManualActionCommand()
 				}),
-			CommandDef(ClearAllNotesCommand::class.java.simpleName, "c1",
+			CommandDef(ClearAllMarksCommand::class.java.simpleName, "c1",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = ClearAllNotesCommand()
+					override fun create(): AbstractCommand = ClearAllMarksCommand()
 				}),
-			CommandDef(EditCellCornerNoteCommand::class.java.simpleName, "c2",
+			CommandDef(EditCellCornerMarksCommand::class.java.simpleName, "c2",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = EditCellCornerNoteCommand()
+					override fun create(): AbstractCommand = EditCellCornerMarksCommand()
 				}),
-			CommandDef(FillInNotesCommand::class.java.simpleName, "c3",
+			CommandDef(FillInMarksCommand::class.java.simpleName, "c3",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = FillInNotesCommand()
+					override fun create(): AbstractCommand = FillInMarksCommand()
 				}),
 			CommandDef(SetCellValueCommand::class.java.simpleName, "c4",
 				object : CommandCreatorFunction {
@@ -83,17 +83,17 @@ abstract class AbstractCommand {
 				object : CommandCreatorFunction {
 					override fun create(): AbstractCommand = CheckpointCommand()
 				}),
-			CommandDef(SetCellValueAndRemoveNotesCommand::class.java.simpleName, "c6",
+			CommandDef(SetCellValueAndRemoveMarksCommand::class.java.simpleName, "c6",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = SetCellValueAndRemoveNotesCommand()
+					override fun create(): AbstractCommand = SetCellValueAndRemoveMarksCommand()
 				}),
-			CommandDef(FillInNotesWithAllValuesCommand::class.java.simpleName, "c7",
+			CommandDef(FillInMarksWithAllValuesCommand::class.java.simpleName, "c7",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = FillInNotesWithAllValuesCommand()
+					override fun create(): AbstractCommand = FillInMarksWithAllValuesCommand()
 				}),
-			CommandDef(EditCellCenterNoteCommand::class.java.simpleName, "c8",
+			CommandDef(EditCellCentralMarksCommand::class.java.simpleName, "c8",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = EditCellCenterNoteCommand()
+					override fun create(): AbstractCommand = EditCellCentralMarksCommand()
 				})
 		)
 

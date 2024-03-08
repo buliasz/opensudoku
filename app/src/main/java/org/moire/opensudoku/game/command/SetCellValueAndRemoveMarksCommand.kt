@@ -21,7 +21,7 @@ package org.moire.opensudoku.game.command
 import org.moire.opensudoku.game.Cell
 import java.util.StringTokenizer
 
-class SetCellValueAndRemoveNotesCommand : AbstractMultiNoteCommand {
+class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
 	private var mCellRow = 0
 	private var mCellColumn = 0
 	private var mValue = 0
@@ -55,9 +55,9 @@ class SetCellValueAndRemoveNotesCommand : AbstractMultiNoteCommand {
 	}
 
 	override fun execute() {
-		mCornerNotes.clear()
-		saveOldNotes()
-		cells.removeNotesForChangedCell(cell, mValue)
+		mCornerMarksEntries.clear()
+		saveOldMarks()
+		cells.removeMarksForChangedCell(cell, mValue)
 		mOldValue = cell.value
 		cell.value = mValue
 	}

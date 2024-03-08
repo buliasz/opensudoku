@@ -75,9 +75,9 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
-			android:defaultValue="@color/default_colorNoteText"
-			android:key="custom_theme_colorNoteText"
-			android:title="@string/default_colorNoteText"
+			android:defaultValue="@color/default_colorMarksText"
+			android:key="custom_theme_colorMarksText"
+			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -120,9 +120,9 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
-			android:defaultValue="@color/default_colorTouchedNoteText"
-			android:key="custom_theme_colorTouchedNoteText"
-			android:title="@string/default_colorNoteText"
+			android:defaultValue="@color/default_colorTouchedMarksText"
+			android:key="custom_theme_colorTouchedMarksText"
+			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -158,9 +158,9 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
-			android:defaultValue="@color/default_colorHighlightedNoteText"
-			android:key="custom_theme_colorHighlightedNoteText"
-			android:title="@string/default_colorNoteText"
+			android:defaultValue="@color/default_colorHighlightedMarksText"
+			android:key="custom_theme_colorHighlightedMarksText"
+			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -205,8 +205,8 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorText"
-			android:key="custom_theme_colorEvenNoteText"
-			android:title="@string/default_colorNoteText"
+			android:key="custom_theme_colorEvenMarksText"
+			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference

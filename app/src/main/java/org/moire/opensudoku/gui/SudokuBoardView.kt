@@ -34,7 +34,7 @@ import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
-import org.moire.opensudoku.game.CellNote
+import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuGame
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -70,7 +70,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
 	internal var highlightSimilarCells = HighlightMode.NONE
-	internal var areCenterNotesEnabled: Boolean = true
+	internal var isDoubleMarksEnabled: Boolean = true
 
 	private lateinit var mGame: SudokuGame
 	private lateinit var mCells: CellCollection
@@ -93,16 +93,16 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	private val mTextTouched = Paint()
 	private val mTextFocused = Paint()
 	private val mTextHighlighted = Paint()
-	private val mTextNote = Paint()
-	private val mTextNoteSecondary = Paint()
-	private val mTextNoteTouched = Paint()
-	private val mTextNoteFocused = Paint()
-	private val mTextNoteHighlighted = Paint()
+	private val mTextMark = Paint()
+	private val mTextMarkSecondary = Paint()
+	private val mTextMarkTouched = Paint()
+	private val mTextMarkFocused = Paint()
+	private val mTextMarkHighlighted = Paint()
 
 	/**
 	 * Stores the background and foreground paints for each cell so they can be drawn
 	 * in one pass. First two indices are the cell's row and column, the last one is
-	 * paints for the cell's background, text, or note text, respectively.
+	 * paints for the cell's background, text, or marks text, respectively.
 	 *
 	 *
 	 * So [1][3][0] is the background ([0]) paint of the cell in the second ([1]) row
@@ -111,7 +111,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	private var mPaints: Array<Array<Array<Paint>>>
 	private var mNumberLeft = 0
 	private var mNumberTop = 0
-	private var mNoteTop = 0f
+	private var mMarksTop = 0f
 	private var mSectorLineWidth = 0
 	private val mBackground = Paint()
 	private val mBackgroundSecondary = Paint()
@@ -124,7 +124,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	private val bounds = Rect()
 	private val paint = Paint()
 
-	/** Move the cell focus to the right if a number (not note, digit) is entered  */
+	/** Move the cell focus to the right if a value (not mark) is entered  */
 	internal var moveCellSelectionOnPress = false
 
 	init {
@@ -137,12 +137,12 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		mTextTouched.isAntiAlias = true
 		mTextFocused.isAntiAlias = true
 		mTextHighlighted.isAntiAlias = true
-		mTextNote.isAntiAlias = true
-		mTextNoteSecondary.isAntiAlias = true
-		mTextNoteFocused.isAntiAlias = true
-		mTextNoteTouched.isAntiAlias = true
-		mTextNoteHighlighted.isAntiAlias = true
-		mPaints = Array(9) { Array(9) { arrayOf(mBackground, mText, mTextNote) } }
+		mTextMark.isAntiAlias = true
+		mTextMarkSecondary.isAntiAlias = true
+		mTextMarkFocused.isAntiAlias = true
+		mTextMarkTouched.isAntiAlias = true
+		mTextMarkHighlighted.isAntiAlias = true
+		mPaints = Array(9) { Array(9) { arrayOf(mBackground, mText, mTextMark) } }
 		setAllColorsFromThemedContext(context)
 		contentDescription = context.getString(R.string.sudoku_board_widget)
 	}
@@ -162,7 +162,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		var cellLeft: Int
 		var cellTop: Int
 		val numberAscent = mText.ascent()
-		val noteAscent = mTextNote.ascent()
+		val marksAscent = mTextMark.ascent()
 		if (highlightIndirectlyWrongValues) {
 			mCells.solutionCount // make sure solution is known for cells to use for highlighting
 		}
@@ -171,7 +171,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 				// Default colours for ordinary cells
 				mPaints[row][col][0] = mBackground
 				mPaints[row][col][1] = mText
-				mPaints[row][col][2] = mTextNote
+				mPaints[row][col][2] = mTextMark
 				val cell = mCells.getCell(row, col)
 
 				// Even boxes
@@ -180,11 +180,11 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 					if (boxNumber % 2 == 0) {
 						mPaints[row][col][0] = mBackgroundSecondary
 						mPaints[row][col][1] = mTextSecondary
-						mPaints[row][col][2] = mTextNoteSecondary
+						mPaints[row][col][2] = mTextMarkSecondary
 					} else {
 						mPaints[row][col][0] = mBackground
 						mPaints[row][col][1] = mText
-						mPaints[row][col][2] = mTextNote
+						mPaints[row][col][2] = mTextMark
 					}
 				}
 
@@ -194,8 +194,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 					mPaints[row][col][1] = mTextReadOnly
 				}
 
-				// Possibly highlight this cell if it contains the same digit (or, optionally,
-				// note) as the selected cell.
+				// Possibly highlight this cell if it contains the same value (or, optionally, mark) as the selected cell.
 				val cellIsNotAlreadySelected = mSelectedCell == null || mSelectedCell !== cell
 				val highlightedValueIsValid = highlightedValue != 0
 				var shouldHighlightCell = false
@@ -205,14 +204,14 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 						shouldHighlightCell = cellIsNotAlreadySelected && highlightedValueIsValid && highlightedValue == cell.value
 					}
 
-					HighlightMode.NUMBERS_AND_NOTES -> {
+					HighlightMode.NUMBERS_AND_MARKS -> {
 						shouldHighlightCell = highlightedValueIsValid && (highlightedValue == cell.value)
 					}
 				}
 				if (shouldHighlightCell) {
 					mPaints[row][col][0] = mBackgroundHighlighted
 					if (cell.isEditable) mPaints[row][col][1] = mTextHighlighted
-					mPaints[row][col][2] = mTextNoteHighlighted
+					mPaints[row][col][2] = mTextMarkHighlighted
 				}
 
 				// Seeing that a cell is invalid is more important than it being highlighted. Only mark editable cells as errors, there's no point
@@ -221,12 +220,12 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 				if (highlightDirectlyWrongValues && cell.value != 0 && cell.isEditable && !cell.isValid) {
 					mPaints[row][col][0] = mBackgroundInvalid
 					mPaints[row][col][1] = mTextInvalid
-					mPaints[row][col][2] = mTextNote // Not read, set to avoid risk of NPEs
+					mPaints[row][col][2] = mTextMark // Not read, set to avoid risk of NPEs
 				}
 				if (highlightIndirectlyWrongValues && cell.value != 0 && !cell.matchesSolution) {
 					mPaints[row][col][0] = mBackgroundInvalid
 					mPaints[row][col][1] = mTextInvalid
-					mPaints[row][col][2] = mTextNote // Not read, set to avoid risk of NPEs
+					mPaints[row][col][2] = mTextMark // Not read, set to avoid risk of NPEs
 				}
 
 				// Highlight this cell if (a) we're highlighting cells in the same row/column as the touched cell, and (b) this cell is in that row or column.
@@ -237,7 +236,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 					if (row == touchedRow || col == touchedCol) {
 						mPaints[row][col][0] = mBackgroundTouched
 						mPaints[row][col][1] = mTextTouched
-						mPaints[row][col][2] = mTextNoteTouched
+						mPaints[row][col][2] = mTextMarkTouched
 					}
 				}
 				cellLeft = (col * mCellWidth + paddingLeft).roundToInt()
@@ -255,15 +254,15 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 						canvas.drawText("$value", (cellLeft + mNumberLeft).toFloat(), cellTop + mNumberTop - numberAscent, mPaints[row][col][1])
 					}
 				} else {
-					// Each cell is divided to 3 rows for all notes drawing
-					val colsPerRow = if (areCenterNotesEnabled) arrayOf(5, 0, 4) else arrayOf(3, 3, 3)
-					for (number in cell.cornerNote.notedNumbers) {
-						val (noteRow, noteCol) = getRowAndCol(number, colsPerRow)
-						val noteNumber = "$number"
-						val charWidth = mPaints[row][col][2].getCharWidth(noteNumber)
-						val noteSpaceWidth = mCellWidth / (colsPerRow[noteRow] + 1f)
-						val posX = cellLeft + (noteCol + 1f) * noteSpaceWidth - charWidth / 2f
-						val posY = cellTop + mNoteTop - noteAscent + noteRow * mPaints[row][col][2].textSize
+					// Each cell is divided to 3 rows for all marks drawing
+					val colsPerRow = if (isDoubleMarksEnabled) arrayOf(5, 0, 4) else arrayOf(3, 3, 3)
+					for (number in cell.cornerMarks.marksValue) {
+						val (markRow, markCol) = getRowAndCol(number, colsPerRow)
+						val markNumber = "$number"
+						val charWidth = mPaints[row][col][2].getCharWidth(markNumber)
+						val markSpaceWidth = mCellWidth / (colsPerRow[markRow] + 1f)
+						val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
+						val posY = cellTop + mMarksTop - marksAscent + markRow * mPaints[row][col][2].textSize
 
 						if (number == highlightedValue) {
 							canvas.drawCircle(
@@ -274,43 +273,43 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 							)
 						}
 
-						canvas.drawText(noteNumber, posX, posY, mPaints[row][col][2])
+						canvas.drawText(markNumber, posX, posY, mPaints[row][col][2])
 					}
 
-					if (areCenterNotesEnabled && !cell.centerNote.isEmpty) {
-						// "center" notes are drawn in the second row only, centre-aligned.
+					if (isDoubleMarksEnabled && !cell.centralMarks.isEmpty) {
+						// "central" marks are drawn in the second row only, centre-aligned.
 						paint.set(mPaints[row][col][2])
 						paint.textAlign = Paint.Align.CENTER
-						val note = cell.centerNote.notedNumbers.joinToString("")
+						val marks = cell.centralMarks.marksValue.joinToString("")
 
 						// Determine the font size (specifically, width) to use. The string may run out of the cell (typically if it's more than 5 digits
 						// long). If it will exceed the cell width, shrink the font.
-						paint.getTextBounds(note, 0, note.length, bounds)
+						paint.getTextBounds(marks, 0, marks.length, bounds)
 
-						// Horizontally align the centre note
+						// Horizontally align the central mark
 						val offsetX = mCellWidth / 2f
 
-						// If the centre note's width exceeds some percentage of the cell's width then scale down the size of the centre note, and
+						// If the central marks's width exceeds some percentage of the cell's width then scale down the size of the central marks, and
 						// recalculate the y offset.
 						if (bounds.width() / mCellWidth > 0.97f) {
 							paint.textSize = paint.textSize * mCellWidth * 0.97f / bounds.width()
-							paint.getTextBounds(note, 0, note.length, bounds)
+							paint.getTextBounds(marks, 0, marks.length, bounds)
 						}
 
-						// Vertically align the centre note
+						// Vertically align the central marks
 						val offsetY = mCellHeight / 2f + bounds.height() / 2f
-						cell.centerNote.notedNumbers.withIndex()
+						cell.centralMarks.marksValue.withIndex()
 							.forEach {
 								if (it.value == highlightedValue) {
 									canvas.drawCircle(
-										cellLeft + offsetX - bounds.width() / 2f + bounds.width() / cell.centerNote.notedNumbers.size * (it.index + 0.5f),
+										cellLeft + offsetX - bounds.width() / 2f + bounds.width() / cell.centralMarks.marksValue.size * (it.index + 0.5f),
 										cellTop + offsetY - bounds.height() / 2f,
 										mPaints[row][col][2].textSize * 0.6f,
 										mBackgroundHighlighted
 									)
 								}
 							}
-						canvas.drawText(note, cellLeft + offsetX, cellTop + offsetY, paint)
+						canvas.drawText(marks, cellLeft + offsetX, cellTop + offsetY, paint)
 					}
 				}
 			}
@@ -381,7 +380,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		// Normal cell
 		setTextColor(MaterialColors.getColor(context, R.attr.colorText, Color.BLACK))
-		setTextColorNote(MaterialColors.getColor(context, R.attr.colorNoteText, Color.BLACK))
+		setTextColorMarks(MaterialColors.getColor(context, R.attr.colorMarksText, Color.BLACK))
 		mBackground.color = MaterialColors.getColor(context, R.attr.colorBackground, Color.WHITE)
 
 		// Default view behaviour is to highlight a view that has the focus. This highlights the entire board and leads to incorrect colours.
@@ -393,12 +392,12 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		// Even 3x3 boxes
 		setTextColorEven(MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK))
-		setTextColorNoteEven(MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK))
+		setTextColorMarksEven(MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK))
 		setBackgroundColorEven(MaterialColors.getColor(context, R.attr.colorEvenBackground, Color.TRANSPARENT))
 
 		// Touched
 		setTextColorTouched(MaterialColors.getColor(context, R.attr.colorTouchedText, Color.BLACK))
-		setTextColorNoteTouched(MaterialColors.getColor(context, R.attr.colorTouchedNoteText, Color.BLACK))
+		setTextColorMarksTouched(MaterialColors.getColor(context, R.attr.colorTouchedMarksText, Color.BLACK))
 		setBackgroundColorTouched(MaterialColors.getColor(context, R.attr.colorTouchedBackground, Color.WHITE))
 
 		// Selected / focused
@@ -406,7 +405,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		// Highlighted cell
 		colorHighlightedText = MaterialColors.getColor(context, R.attr.colorHighlightedText, Color.WHITE)
-		setTextColorNoteHighlighted(MaterialColors.getColor(context, R.attr.colorHighlightedNoteText, Color.WHITE))
+		setTextColorMarksHighlighted(MaterialColors.getColor(context, R.attr.colorHighlightedMarksText, Color.WHITE))
 		colorHighlightedBackground = MaterialColors.getColor(context, R.attr.colorHighlightedBackground, Color.BLACK)
 
 		// Invalid values
@@ -426,8 +425,8 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		mText.color = color
 	}
 
-	fun setTextColorNote(@ColorInt color: Int) {
-		mTextNote.color = color
+	fun setTextColorMarks(@ColorInt color: Int) {
+		mTextMark.color = color
 	}
 
 	override fun setBackgroundColor(@ColorInt color: Int) {
@@ -474,24 +473,24 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 			mTextHighlighted.color = color
 		}
 
-	fun setTextColorNoteHighlighted(@ColorInt color: Int) {
-		mTextNoteHighlighted.color = color
+	fun setTextColorMarksHighlighted(@ColorInt color: Int) {
+		mTextMarkHighlighted.color = color
 	}
 
 	fun setTextColorEven(@ColorInt color: Int) {
 		mTextSecondary.color = color
 	}
 
-	fun setTextColorNoteEven(@ColorInt color: Int) {
-		mTextNoteSecondary.color = color
+	fun setTextColorMarksEven(@ColorInt color: Int) {
+		mTextMarkSecondary.color = color
 	}
 
 	fun setTextColorTouched(@ColorInt color: Int) {
 		mTextTouched.color = color
 	}
 
-	fun setTextColorNoteTouched(@ColorInt color: Int) {
-		mTextNoteTouched.color = color
+	fun setTextColorMarksTouched(@ColorInt color: Int) {
+		mTextMarkTouched.color = color
 	}
 
 	fun setTextColorError(@ColorInt color: Int) {
@@ -587,14 +586,14 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		mNumberLeft = ((mCellWidth - mText.measureText("9")) / 2).toInt()
 		mNumberTop = ((mCellHeight - mText.textSize) / 2).toInt()
 
-		// add some offset because in some resolutions notes are cut-off in the top
-		mNoteTop = mCellHeight / 50.0f
-		val noteTextSize = (mCellHeight - mNoteTop * 2) / 3.0f
-		mTextNote.textSize = noteTextSize
-		mTextNoteSecondary.textSize = noteTextSize
-		mTextNoteFocused.textSize = noteTextSize
-		mTextNoteTouched.textSize = noteTextSize
-		mTextNoteHighlighted.textSize = noteTextSize
+		// add some offset because in some resolutions marks are cut-off in the top
+		mMarksTop = mCellHeight / 50.0f
+		val marksTextSize = (mCellHeight - mMarksTop * 2) / 3.0f
+		mTextMark.textSize = marksTextSize
+		mTextMarkSecondary.textSize = marksTextSize
+		mTextMarkFocused.textSize = marksTextSize
+		mTextMarkTouched.textSize = marksTextSize
+		mTextMarkHighlighted.textSize = marksTextSize
 		mSectorLineWidth = computeSectorLineWidth(width, height)
 		mBackgroundFocused.style = Paint.Style.STROKE
 		mBackgroundFocused.strokeWidth = mSectorLineWidth.toFloat()
@@ -652,9 +651,9 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 				// clear value in selected cell
 				if (selectedCell != null) {
 					if (event.isShiftPressed) {
-						mGame.setCellCornerNote(selectedCell, CellNote.EMPTY, true)
+						mGame.setCellCornerMarks(selectedCell, CellMarks.EMPTY, true)
 					} else if (event.isAltPressed) {
-						mGame.setCellCenterNote(selectedCell, CellNote.EMPTY, true)
+						mGame.setCellCentralMarks(selectedCell, CellMarks.EMPTY, true)
 					} else {
 						mGame.setCellValue(selectedCell, 0, true)
 						moveCellSelectionRight()
@@ -671,10 +670,10 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9 && selectedCell != null) {
 			val selNumber = keyCode - KeyEvent.KEYCODE_0
-			if (event.isShiftPressed) {    // add or remove number in cell's corner note
-				mGame.setCellCornerNote(selectedCell, selectedCell.cornerNote.toggleNumber(selNumber), true)
-			} else if (event.isAltPressed) {    // add or remove number in cell's center note
-				mGame.setCellCenterNote(selectedCell, selectedCell.cornerNote.toggleNumber(selNumber), true)
+			if (event.isShiftPressed) {    // add or remove number in cell's corner marks
+				mGame.setCellCornerMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
+			} else if (event.isAltPressed) {    // add or remove number in cell's central marks
+				mGame.setCellCentralMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
 			} else {  // enter number in cell
 				mGame.setCellValue(selectedCell, selNumber, true)
 				if (moveCellSelectionOnPress) {
@@ -767,7 +766,7 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 	enum class HighlightMode {
 		NONE,
 		NUMBERS,
-		NUMBERS_AND_NOTES
+		NUMBERS_AND_MARKS
 	}
 
 	companion object {

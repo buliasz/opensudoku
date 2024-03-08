@@ -18,39 +18,38 @@
 package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.CellNote
+import org.moire.opensudoku.game.CellMarks
 import java.util.StringTokenizer
 
-class EditCellCornerNoteCommand : AbstractSingleCellCommand {
-	private lateinit var mNote: CellNote
-	private lateinit var mOldNote: CellNote
+class EditCellCentralMarksCommand : AbstractSingleCellCommand {
+	private lateinit var mMarks: CellMarks
+	private lateinit var mOldMarks: CellMarks
 
-	constructor(cell: Cell, note: CellNote) : super(cell) {
-		mNote = note
-		mOldNote = CellNote()
+	constructor(cell: Cell, marks: CellMarks) : super(cell) {
+		mMarks = marks
 	}
 
 	internal constructor()
 
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		mNote.serialize(data)
-		mOldNote.serialize(data)
+		mMarks.serialize(data)
+		mOldMarks.serialize(data)
 	}
 
 	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
 		super.deserialize(data, dataVersion)
-		mNote = CellNote.deserialize(data.nextToken())
-		mOldNote = CellNote.deserialize(data.nextToken())
+		mMarks = CellMarks.deserialize(data.nextToken())
+		mOldMarks = CellMarks.deserialize(data.nextToken())
 	}
 
 	override fun execute() {
-		mOldNote = cell.cornerNote
-		cell.cornerNote = mNote
+		mOldMarks = cell.centralMarks
+		cell.centralMarks = mMarks
 	}
 
 	override fun undo(): Cell {
-		cell.cornerNote = mOldNote
+		cell.centralMarks = mOldMarks
 		return cell
 	}
 }

@@ -118,7 +118,7 @@ class CommandStack(private val mCells: CellCollection) {
 						return o.cell
 					}
 
-					is SetCellValueAndRemoveNotesCommand -> {
+					is SetCellValueAndRemoveMarksCommand -> {
 						return o.cell
 					}
 				}

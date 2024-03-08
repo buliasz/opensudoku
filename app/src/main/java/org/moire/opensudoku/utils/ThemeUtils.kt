@@ -33,6 +33,30 @@ import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
 
+object CustomTheme {
+	const val colorEvenMarksText = "custom_theme_colorEvenMarksText"
+	const val colorBackground = "custom_theme_colorBackground"
+	const val colorLine = "custom_theme_colorLine"
+	const val colorSectorLine = "custom_theme_colorSectorLine"
+	const val colorText = "custom_theme_colorText"
+	const val colorMarksText = "custom_theme_colorMarksText"
+	const val colorReadOnlyText = "custom_theme_colorReadOnlyText"
+	const val colorReadOnlyBackground = "custom_theme_colorReadOnlyBackground"
+	const val colorTouchedText = "custom_theme_colorTouchedText"
+	const val colorTouchedMarksText = "custom_theme_colorTouchedMarksText"
+	const val colorTouchedBackground = "custom_theme_colorTouchedBackground"
+	const val colorSelectedBackground = "custom_theme_colorSelectedBackground"
+	const val colorHighlightedText = "custom_theme_colorHighlightedText"
+	const val colorHighlightedMarksText = "custom_theme_colorHighlightedMarksText"
+	const val colorHighlightedBackground = "custom_theme_colorHighlightedBackground"
+	const val colorEvenText = "custom_theme_colorEvenText"
+	const val colorEvenBackground = "custom_theme_colorEvenBackground"
+	const val colorTextError = "custom_theme_colorTextError"
+	const val colorBackgroundError = "custom_theme_colorBackgroundError"
+	const val colorPrimary = "custom_theme_colorPrimary"
+	const val colorAccent = "custom_theme_colorAccent"
+}
+
 object ThemeUtils {
 	private val MATERIAL_COLORS = intArrayOf(
 		-0x21f24,
@@ -393,11 +417,11 @@ object ThemeUtils {
 		if (customTheme) {
 			val themeResource = activity.theme
 			val colorPrimaryResourceId = getColorPrimaryResourceId(
-				activity, findClosestMaterialColor(sharedPreferences.getInt("custom_theme_colorPrimary", -0xb24954))
+				activity, findClosestMaterialColor(sharedPreferences.getInt(CustomTheme.colorPrimary, -0xb24954))
 			)
 			themeResource.applyStyle(colorPrimaryResourceId, true)
 			val colorAccentResourceId = getColorAccentResourceId(
-				activity, findClosestMaterialColor(sharedPreferences.getInt("custom_theme_colorAccent", -0x9a9a9b))
+				activity, findClosestMaterialColor(sharedPreferences.getInt(CustomTheme.colorAccent, -0x9a9a9b))
 			)
 			themeResource.applyStyle(colorAccentResourceId, true)
 		}
@@ -415,97 +439,97 @@ object ThemeUtils {
 	fun applyCustomThemeToSudokuBoardViewFromSharedPreferences(context: Context?, board: SudokuBoardView) {
 		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context!!)
 		board.setLineColor(
-			sharedPreferences.getInt("custom_theme_colorLine", ContextCompat.getColor(context, R.color.default_colorLine))
+			sharedPreferences.getInt(CustomTheme.colorLine, ContextCompat.getColor(context, R.color.default_colorLine))
 		)
 		board.setSectorLineColor(
-			sharedPreferences.getInt("custom_theme_colorSectorLine", ContextCompat.getColor(context, R.color.default_colorSectorLine))
+			sharedPreferences.getInt(CustomTheme.colorSectorLine, ContextCompat.getColor(context, R.color.default_colorSectorLine))
 		)
 		board.setTextColor(
-			sharedPreferences.getInt("custom_theme_colorText", ContextCompat.getColor(context, R.color.default_colorText))
+			sharedPreferences.getInt(CustomTheme.colorText, ContextCompat.getColor(context, R.color.default_colorText))
 		)
-		board.setTextColorNote(
-			sharedPreferences.getInt("custom_theme_colorNoteText", ContextCompat.getColor(context, R.color.default_colorNoteText))
+		board.setTextColorMarks(
+			sharedPreferences.getInt(CustomTheme.colorMarksText, ContextCompat.getColor(context, R.color.default_colorMarksText))
 		)
 		board.setBackgroundColor(
 			sharedPreferences.getInt(
-				"custom_theme_colorBackground",
+				CustomTheme.colorBackground,
 				ContextCompat.getColor(context, R.color.default_colorBackground)
 			)
 		)
 		board.colorReadOnlyText =
-			sharedPreferences.getInt("custom_theme_colorReadOnlyText", ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
+			sharedPreferences.getInt(CustomTheme.colorReadOnlyText, ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
 		board.colorReadOnlyBackground =
 			sharedPreferences.getInt(
-				"custom_theme_colorReadOnlyBackground",
+				CustomTheme.colorReadOnlyBackground,
 				ContextCompat.getColor(context, R.color.default_colorReadOnlyBackground)
 			)
 		board.setTextColorTouched(
 			sharedPreferences.getInt(
-				"custom_theme_colorTouchedText",
+				CustomTheme.colorTouchedText,
 				ContextCompat.getColor(context, R.color.default_colorTouchedText)
 			)
 		)
-		board.setTextColorNoteTouched(
+		board.setTextColorMarksTouched(
 			sharedPreferences.getInt(
-				"custom_theme_colorTouchedNoteText",
-				ContextCompat.getColor(context, R.color.default_colorTouchedNoteText)
+				CustomTheme.colorTouchedMarksText,
+				ContextCompat.getColor(context, R.color.default_colorTouchedMarksText)
 			)
 		)
 		board.setBackgroundColorTouched(
 			sharedPreferences.getInt(
-				"custom_theme_colorTouchedBackground",
+				CustomTheme.colorTouchedBackground,
 				ContextCompat.getColor(context, R.color.default_colorTouchedBackground)
 			)
 		)
 		board.setBackgroundColorSelected(
 			sharedPreferences.getInt(
-				"custom_theme_colorSelectedBackground",
+				CustomTheme.colorSelectedBackground,
 				ContextCompat.getColor(context, R.color.default_colorSelectedBackground)
 			)
 		)
 		board.colorHighlightedText =
 			sharedPreferences.getInt(
-				"custom_theme_colorHighlightedText",
+				CustomTheme.colorHighlightedText,
 				ContextCompat.getColor(context, R.color.default_colorHighlightedText)
 			)
-		board.setTextColorNoteHighlighted(
+		board.setTextColorMarksHighlighted(
 			sharedPreferences.getInt(
-				"custom_theme_colorHighlightedNoteText",
-				ContextCompat.getColor(context, R.color.default_colorHighlightedNoteText)
+				CustomTheme.colorHighlightedMarksText,
+				ContextCompat.getColor(context, R.color.default_colorHighlightedMarksText)
 			)
 		)
 		board.colorHighlightedBackground =
 			sharedPreferences.getInt(
-				"custom_theme_colorHighlightedBackground",
+				CustomTheme.colorHighlightedBackground,
 				ContextCompat.getColor(context, R.color.default_colorHighlightedBackground)
 			)
 		board.setTextColorEven(
 			sharedPreferences.getInt(
-				"custom_theme_colorEvenText",
+				CustomTheme.colorEvenText,
 				ContextCompat.getColor(context, R.color.default_colorText)
 			)
 		)
-		board.setTextColorNoteEven(
+		board.setTextColorMarksEven(
 			sharedPreferences.getInt(
-				"custom_theme_colorEvenNoteText",
+				CustomTheme.colorEvenMarksText,
 				ContextCompat.getColor(context, R.color.default_colorText)
 			)
 		)
 		board.setBackgroundColorEven(
 			sharedPreferences.getInt(
-				"custom_theme_colorEvenBackground",
+				CustomTheme.colorEvenBackground,
 				ContextCompat.getColor(context, R.color.default_colorBackground)
 			)
 		)
 		board.setTextColorError(
 			sharedPreferences.getInt(
-				"custom_theme_colorTextError",
+				CustomTheme.colorTextError,
 				ContextCompat.getColor(context, R.color.default_colorTextError)
 			)
 		)
 		board.setBackgroundColorError(
 			sharedPreferences.getInt(
-				"custom_theme_colorBackgroundError",
+				CustomTheme.colorBackgroundError,
 				ContextCompat.getColor(context, R.color.default_colorBackgroundError)
 			)
 		)
@@ -551,7 +575,7 @@ object ThemeUtils {
 		board.isFocusable = false
 
 		// Create a sample game by starting with the debug game, removing an extra box (sector),
-		// adding in notes, and filling in the first 3 clues, an an invalid digit. This provides a
+		// adding in marks, and filling in the first 3 clues, an an invalid digit. This provides a
 		// sample of an in-progress game that will demonstrate all of the possible scenarios that
 		// have different theme colors applied to them.
 		val cells: CellCollection = CellCollection.createDebugGame()
@@ -567,7 +591,7 @@ object ThemeUtils {
 		cells.getCell(0, 0).value = 1
 		cells.getCell(0, 1).value = 2 // Invalid value
 		cells.getCell(0, 2).value = 3
-		cells.fillInCenterNotes()
+		cells.fillInCentralMarks()
 		cells.validate()
 		board.cells = cells
 		board.highlightDirectlyWrongValues = true

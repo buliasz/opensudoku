@@ -28,7 +28,7 @@ import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
-import org.moire.opensudoku.game.CellNote
+import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.HintsQueue
 import org.moire.opensudoku.gui.IconButton
@@ -54,8 +54,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	// to work properly in a ConstraintLayout, so it's simpler and more consistent in the UI to
 	// handle the toggle logic in the code here.
 	private lateinit var mEnterNumberButton: MaterialButton
-	private lateinit var mCornerNoteButton: MaterialButton
-	private lateinit var mCenterNoteButton: MaterialButton
+	private lateinit var mCornerMarksButton: MaterialButton
+	private lateinit var mCentralMarksButton: MaterialButton
 	private lateinit var mSwitchModeButton: Button
 
 	private val mNumberButtonClicked = View.OnClickListener { v: View ->
@@ -71,16 +71,16 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 					}
 				}
 
-				MODE_EDIT_CORNER_NOTE -> if (selectedDigit == 0) {
-					mGame.setCellCornerNote(selCell, CellNote.EMPTY, true)
+				MODE_EDIT_CORNER_MARKS -> if (selectedDigit == 0) {
+					mGame.setCellCornerMarks(selCell, CellMarks.EMPTY, true)
 				} else if (selectedDigit in 1..9) {
-					mGame.setCellCornerNote(selCell, selCell.cornerNote.toggleNumber(selectedDigit), true)
+					mGame.setCellCornerMarks(selCell, selCell.cornerMarks.toggleNumber(selectedDigit), true)
 				}
 
-				MODE_EDIT_CENTER_NOTE -> if (selectedDigit == 0) {
-					mGame.setCellCenterNote(selCell, CellNote.EMPTY, true)
+				MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
+					mGame.setCellCentralMarks(selCell, CellMarks.EMPTY, true)
 				} else if (selectedDigit in 1..9) {
-					mGame.setCellCenterNote(selCell, selCell.centerNote.toggleNumber(selectedDigit), true)
+					mGame.setCellCentralMarks(selCell, selCell.centralMarks.toggleNumber(selectedDigit), true)
 				}
 			}
 		}
@@ -138,20 +138,20 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			this
 		}
 
-		mCornerNoteButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_note)) {
-			tag = MODE_EDIT_CORNER_NOTE
+		mCornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
+			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			this
 		}
 
-		mCenterNoteButton = with(controlPanel.findViewById<MaterialButton>(R.id.center_note)) {
-			tag = MODE_EDIT_CENTER_NOTE
+		mCentralMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
+			tag = MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			isVisible = areCenterNotesEnabled
+			isVisible = areDoubleMarksEnabled
 			this
 		}
 
@@ -184,28 +184,28 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		val editable = mSelectedCell?.isEditable ?: false
 		mClearButton.isEnabled = editable
 
-		// Determine which buttons to check, based on the value / notes in the selected cell
+		// Determine which buttons to check, based on the value / marks in the selected cell
 		var buttonsToCheck: MutableList<Int> = ArrayList()
 		when (mEditMode) {
 			MODE_EDIT_VALUE -> {
 				mEnterNumberButton.isChecked = true
-				mCornerNoteButton.isChecked = false
-				mCenterNoteButton.isChecked = false
+				mCornerMarksButton.isChecked = false
+				mCentralMarksButton.isChecked = false
 				mSelectedCell?.let { buttonsToCheck.add(it.value) }
 			}
 
-			MODE_EDIT_CORNER_NOTE -> {
+			MODE_EDIT_CORNER_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerNoteButton.isChecked = true
-				mCenterNoteButton.isChecked = false
-				mSelectedCell?.let { buttonsToCheck = it.cornerNote.notedNumbers }
+				mCornerMarksButton.isChecked = true
+				mCentralMarksButton.isChecked = false
+				mSelectedCell?.let { buttonsToCheck = it.cornerMarks.marksValue }
 			}
 
-			MODE_EDIT_CENTER_NOTE -> {
+			MODE_EDIT_CENTRAL_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerNoteButton.isChecked = false
-				mCenterNoteButton.isChecked = true
-				mSelectedCell?.let { buttonsToCheck = it.centerNote.notedNumbers }
+				mCornerMarksButton.isChecked = false
+				mCentralMarksButton.isChecked = true
+				mSelectedCell?.let { buttonsToCheck = it.centralMarks.marksValue }
 			}
 		}
 		val valuesUseCount = mGame.mCells.valuesUseCount

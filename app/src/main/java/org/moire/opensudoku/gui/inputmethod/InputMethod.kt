@@ -54,7 +54,7 @@ abstract class InputMethod {
 				}
 			}
 		}
-	internal var areCenterNotesEnabled: Boolean = true
+	internal var areDoubleMarksEnabled: Boolean = true
 	internal var mDigitButtons: MutableMap<Int, NumberButton>? = null
 
 	/**
@@ -125,8 +125,7 @@ abstract class InputMethod {
 	protected open fun onDeactivated() {}
 
 	/**
-	 * Called when cell is selected. Please note that cell selection can
-	 * change without direct user interaction.
+	 * Called when cell is selected. Please note that cell selection can change without direct user interaction.
 	 */
 	open fun onCellSelected(cell: Cell?) {}
 
@@ -139,8 +138,8 @@ abstract class InputMethod {
 
 	companion object {
 		const val MODE_EDIT_VALUE = 0
-		const val MODE_EDIT_CORNER_NOTE = 1
-		const val MODE_EDIT_CENTER_NOTE = 2
+		const val MODE_EDIT_CORNER_MARKS = 1
+		const val MODE_EDIT_CENTRAL_MARKS = 2
 
 		/**
 		 * Generates a [ColorStateList] using colors from boardView suitable

@@ -40,6 +40,10 @@ import org.moire.opensudoku.gui.fragments.ResetAllDialogFragment
 import org.moire.opensudoku.gui.fragments.ResetPuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.SortDialogFragment
 
+private const val DeletePuzzleID = "DeletePuzzleID"
+private const val ResetPuzzleID = "ResetPuzzleID"
+private const val EditUserNotePuzzleID = "EditUserNotePuzzleID"
+
 class PuzzleListActivity : ThemedActivity() {
 	enum class MenuItems {
 		INSERT,
@@ -48,7 +52,7 @@ class PuzzleListActivity : ThemedActivity() {
 		PLAY,
 		RESET,
 		RESET_ALL,
-		EDIT_NOTE,
+		EDIT_USER_NOTE,
 		FILTER,
 		SORT,
 		FOLDERS,
@@ -139,16 +143,16 @@ class PuzzleListActivity : ThemedActivity() {
 
 	override fun onSaveInstanceState(outState: Bundle) {
 		super.onSaveInstanceState(outState)
-		outState.putLong("DeletePuzzleID", deletePuzzleDialog.puzzleID)
-		outState.putLong("ResetPuzzleID", resetPuzzleDialog.puzzleID)
-		outState.putLong("EditNotePuzzleID", editUserNoteDialog.puzzleId)
+		outState.putLong(DeletePuzzleID, deletePuzzleDialog.puzzleID)
+		outState.putLong(ResetPuzzleID, resetPuzzleDialog.puzzleID)
+		outState.putLong(EditUserNotePuzzleID, editUserNoteDialog.puzzleId)
 	}
 
 	override fun onRestoreInstanceState(state: Bundle) {
 		super.onRestoreInstanceState(state)
-		deletePuzzleDialog.puzzleID = state.getLong("DeletePuzzleID")
-		resetPuzzleDialog.puzzleID = state.getLong("ResetPuzzleID")
-		editUserNoteDialog.puzzleId = state.getLong("EditNotePuzzleID")
+		deletePuzzleDialog.puzzleID = state.getLong(DeletePuzzleID)
+		resetPuzzleDialog.puzzleID = state.getLong(ResetPuzzleID)
+		editUserNoteDialog.puzzleId = state.getLong(EditUserNotePuzzleID)
 	}
 
 	override fun onResume() {
@@ -171,8 +175,7 @@ class PuzzleListActivity : ThemedActivity() {
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
 
-		// This is our one standard application action -- inserting a
-		// new note into the list.
+		// This is our one standard application action.
 		menu.add(0, MenuItems.FOLDERS.id, 0, R.string.folders).setShortcut('1', 'f')
 			.setIcon(R.drawable.ic_folder)
 		menu.add(0, MenuItems.INSERT.id, 1, R.string.add_puzzle).setShortcut('2', 'a')
@@ -219,20 +222,20 @@ class PuzzleListActivity : ThemedActivity() {
 
 			MenuItems.DELETE.id -> {
 				deletePuzzleDialog.puzzleID = mAdapter.selectedGameId
-				deletePuzzleDialog.show(supportFragmentManager, "DeletePuzzleDialog")
+				deletePuzzleDialog.show(supportFragmentManager, MenuItems.DELETE.name)
 				return true
 			}
 
-			MenuItems.EDIT_NOTE.id -> {
+			MenuItems.EDIT_USER_NOTE.id -> {
 				editUserNoteDialog.puzzleId = mAdapter.selectedGameId
 				editUserNoteDialog.currentValue = mDatabase.getPuzzle(editUserNoteDialog.puzzleId)!!.userNote
-				editUserNoteDialog.show(supportFragmentManager, "EditUserNoteDialog")
+				editUserNoteDialog.show(supportFragmentManager, MenuItems.EDIT_USER_NOTE.name)
 				return true
 			}
 
 			MenuItems.RESET.id -> {
 				resetPuzzleDialog.puzzleID = mAdapter.selectedGameId
-				resetPuzzleDialog.show(supportFragmentManager, "ResetPuzzleDialog")
+				resetPuzzleDialog.show(supportFragmentManager, MenuItems.RESET.name)
 				return true
 			}
 

@@ -18,11 +18,25 @@
 
 package org.moire.opensudoku.game.command
 
-class FillInNotesCommand : AbstractMultiNoteCommand() {
+import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.CellMarks
+
+class ClearAllMarksCommand : AbstractMultiMarksCommand() {
 	override fun execute() {
 		val cells = cells
-		mCornerNotes.clear()
-		saveOldNotes()
-		cells.fillInCenterNotes()
+		mCornerMarksEntries.clear()
+		for (r in 0..<CellCollection.SUDOKU_SIZE) {
+			for (c in 0..<CellCollection.SUDOKU_SIZE) {
+				val cell = cells.getCell(r, c)
+				if (!cell.cornerMarks.isEmpty) {
+					mCornerMarksEntries.add(MarksEntry(r, c, cell.cornerMarks))
+					cell.cornerMarks = CellMarks()
+				}
+				if (!cell.centralMarks.isEmpty) {
+					mCentralMarksEntries.add(MarksEntry(r, c, cell.centralMarks))
+					cell.centralMarks = CellMarks()
+				}
+			}
+		}
 	}
 }

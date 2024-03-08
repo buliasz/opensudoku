@@ -30,11 +30,11 @@ import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
 
 /**
- * Dialog for selecting and entering numbers and notes.
+ * Dialog for selecting and entering values and marks.
  *
- * When entering a number, the dialog automatically closes.
+ * When entering a value, the dialog automatically closes.
  *
- * When entering a note the dialog remains open, to allow multiple notes to be entered at once.
+ * When entering a mark the dialog remains open, to allow multiple marks to be entered at once.
  */
 class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoardView) : Dialog(mContext) {
 	private val mInflater: LayoutInflater
@@ -43,27 +43,27 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 
 	// selected number on "Select number" tab (0 if nothing is selected).
 	private var mSelectedNumber = 0
-	private val mCornerNoteSelectedNumbers: MutableSet<Int> = HashSet()
-	private val mCenterNoteSelectedNumbers: MutableSet<Int> = HashSet()
+	private val mCornerMarksSelectedNumbers: MutableSet<Int> = HashSet()
+	private val mCentralMarksSelectedNumbers: MutableSet<Int> = HashSet()
 	private var mShowNumberTotals = false
 
 	/** True if buttons with completed values should be highlighted  */
 	private var mHighlightCompletedValues = false
 	private val mEnterNumberButton: MaterialButton
-	private val mCornerNoteButton: MaterialButton
-	private val mCenterNoteButton: MaterialButton
-	var areCenterNotesEnabled: Boolean = true
+	private val mCornerMarksButton: MaterialButton
+	private val mCentralMarksButton: MaterialButton
+	var areDoubleMarksEnabled: Boolean = true
 		set(newValue) {
 			if (newValue != field) {
 				field = newValue
-				mCenterNoteButton.isVisible = newValue
+				mCentralMarksButton.isVisible = newValue
 			}
 		}
 
 	/**
-	 * Callback to be invoked when user selects a new cell value and/or corner/center notes.
+	 * Callback to be invoked when user selects a new cell value and/or corner/central marks.
 	 */
-	internal lateinit var cellUpdateCallback: ((value: Int, cornerNotes: Array<Int>, centerNotes: Array<Int>) -> Unit)
+	internal lateinit var cellUpdateCallback: ((value: Int, cornerMarks: Array<Int>, centralMarks: Array<Int>) -> Unit)
 
 	private val mValueCount: MutableMap<Int, Int> = HashMap()
 
@@ -75,16 +75,16 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 				syncAndDismiss()
 			}
 
-			InputMethod.MODE_EDIT_CORNER_NOTE -> if ((v as MaterialButton).isChecked) {
-				mCornerNoteSelectedNumbers.add(number)
+			InputMethod.MODE_EDIT_CORNER_MARKS -> if ((v as MaterialButton).isChecked) {
+				mCornerMarksSelectedNumbers.add(number)
 			} else {
-				mCornerNoteSelectedNumbers.remove(number)
+				mCornerMarksSelectedNumbers.remove(number)
 			}
 
-			InputMethod.MODE_EDIT_CENTER_NOTE -> if ((v as MaterialButton).isChecked) {
-				mCenterNoteSelectedNumbers.add(number)
+			InputMethod.MODE_EDIT_CENTRAL_MARKS -> if ((v as MaterialButton).isChecked) {
+				mCentralMarksSelectedNumbers.add(number)
 			} else {
-				mCenterNoteSelectedNumbers.remove(number)
+				mCentralMarksSelectedNumbers.remove(number)
 			}
 		}
 	}
@@ -100,11 +100,11 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 				syncAndDismiss()
 			}
 
-			InputMethod.MODE_EDIT_CORNER_NOTE ->                     // Clear the corner notes. Dialog should stay visible
-				setCornerNotes(emptyList())
+			InputMethod.MODE_EDIT_CORNER_MARKS ->                     // Clear the corner marks. Dialog should stay visible
+				setCornerMarks(emptyList())
 
-			InputMethod.MODE_EDIT_CENTER_NOTE ->                     // Clear the center notes. Dialog should stay visible
-				setCenterNotes(emptyList())
+			InputMethod.MODE_EDIT_CENTRAL_MARKS ->                     // Clear the central marks. Dialog should stay visible
+				setCentralMarks(emptyList())
 		}
 		update()
 	}
@@ -116,7 +116,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 
 	/** Synchronises state with the hosting activity and dismisses the dialog  */
 	private fun syncAndDismiss() {
-		cellUpdateCallback(mSelectedNumber, mCornerNoteSelectedNumbers.toTypedArray(), mCenterNoteSelectedNumbers.toTypedArray())
+		cellUpdateCallback(mSelectedNumber, mCornerMarksSelectedNumbers.toTypedArray(), mCentralMarksSelectedNumbers.toTypedArray())
 		dismiss()
 	}
 
@@ -165,20 +165,20 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 			this
 		}
 
-		mCornerNoteButton = with(keypad.findViewById<MaterialButton>(R.id.corner_note)) {
-			tag = InputMethod.MODE_EDIT_CORNER_NOTE
+		mCornerMarksButton = with(keypad.findViewById<MaterialButton>(R.id.corner_mark)) {
+			tag = InputMethod.MODE_EDIT_CORNER_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			this
 		}
 
-		mCenterNoteButton = with(keypad.findViewById<MaterialButton>(R.id.center_note)) {
-			tag = InputMethod.MODE_EDIT_CENTER_NOTE
+		mCentralMarksButton = with(keypad.findViewById<MaterialButton>(R.id.central_mark)) {
+			tag = InputMethod.MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			isVisible = areCenterNotesEnabled
+			isVisible = areDoubleMarksEnabled
 			this
 		}
 
@@ -188,28 +188,28 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	}
 
 	private fun update() {
-		// Determine which buttons to check, based on the value / notes in the selected cell
+		// Determine which buttons to check, based on the value / marks in the selected cell
 		val buttonsToCheck: List<Int>
 		when (mEditMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
 				mEnterNumberButton.isChecked = true
-				mCornerNoteButton.isChecked = false
-				mCenterNoteButton.isChecked = false
+				mCornerMarksButton.isChecked = false
+				mCentralMarksButton.isChecked = false
 				buttonsToCheck = listOf(mSelectedNumber)
 			}
 
-			InputMethod.MODE_EDIT_CORNER_NOTE -> {
+			InputMethod.MODE_EDIT_CORNER_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerNoteButton.isChecked = true
-				mCenterNoteButton.isChecked = false
-				buttonsToCheck = ArrayList(mCornerNoteSelectedNumbers)
+				mCornerMarksButton.isChecked = true
+				mCentralMarksButton.isChecked = false
+				buttonsToCheck = ArrayList(mCornerMarksSelectedNumbers)
 			}
 
-			InputMethod.MODE_EDIT_CENTER_NOTE -> {
+			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerNoteButton.isChecked = false
-				mCenterNoteButton.isChecked = true
-				buttonsToCheck = ArrayList(mCenterNoteSelectedNumbers)
+				mCornerMarksButton.isChecked = false
+				mCentralMarksButton.isChecked = true
+				buttonsToCheck = ArrayList(mCentralMarksSelectedNumbers)
 			}
 
 			else ->                 // Can't happen
@@ -250,7 +250,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	}
 
 	/**
-	 * Reset most of the state of the dialog (selected values, notes, etc).
+	 * Reset most of the state of the dialog (selected values, marks, etc).
 	 *
 	 * DO NOT reset the edit mode, for compatibility with the previous code that used a tab.
 	 * The selected tab (which was the edit mode) was retained if the dialog was dismissed on
@@ -258,8 +258,8 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	 */
 	fun resetState() {
 		mSelectedNumber = 0
-		mCornerNoteSelectedNumbers.clear()
-		mCenterNoteSelectedNumbers.clear()
+		mCornerMarksSelectedNumbers.clear()
+		mCentralMarksSelectedNumbers.clear()
 		mValueCount.clear()
 		update()
 	}
@@ -269,15 +269,15 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 		update()
 	}
 
-	fun setCornerNotes(numbers: List<Int>) {
-		mCornerNoteSelectedNumbers.clear()
-		mCornerNoteSelectedNumbers.addAll(numbers)
+	fun setCornerMarks(numbers: List<Int>) {
+		mCornerMarksSelectedNumbers.clear()
+		mCornerMarksSelectedNumbers.addAll(numbers)
 		update()
 	}
 
-	fun setCenterNotes(numbers: List<Int>) {
-		mCenterNoteSelectedNumbers.clear()
-		mCenterNoteSelectedNumbers.addAll(numbers)
+	fun setCentralMarks(numbers: List<Int>) {
+		mCentralMarksSelectedNumbers.clear()
+		mCentralMarksSelectedNumbers.addAll(numbers)
 		update()
 	}
 

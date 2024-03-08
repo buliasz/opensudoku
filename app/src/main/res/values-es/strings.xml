@@ -79,13 +79,13 @@
 	<string name="filter_active">Filtrando: %s</string>
 
 	<string name="undo">Deshacer</string>
-	<string name="clear_all_notes">Eliminar todas las anotaciones</string>
-	<string name="fill_in_notes">Autorellenar anotaciones</string>
+	<string name="clear_all_marks">Eliminar todas las anotaciones</string>
+	<string name="fill_in_marks">Autorellenar anotaciones</string>
 	<string name="restart">Reiniciar</string>
 	<string name="congrats">Felicidades, has resuelto el puzzle!\nDuración: %s\nRecuento de errores: %d</string>
 	<string name="restart_confirm">¿Estas seguro de querer reiniciar el juego?</string>
 	<string name="well_done">¡Bien hecho!</string>
-	<string name="clear_all_notes_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>
+	<string name="clear_all_marks_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>
 	<string name="settings">Ajustes</string>
 	<string name="game_settings">Ajustes del juego</string>
 
@@ -199,9 +199,9 @@
 	<string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
 	<string name="what_is_new">Novedades</string>
 
-	<string name="enable_center_notes">Habilitar Center Notes</string>
-	<string name="enable_center_notes_summary">Habilita Centrar notas como un segundo tipo de notas. Si está habilitado, todas las notas de las esquinas se mostrarán en la parte superior e inferior de una celda y las notas centrales en el medio.</string>
-	<string name="fill_in_notes_summary">Habilitar el elemento del menú que permite que las anotaciones se cubran de forma automática.</string>
+	<string name="enable_double_marks">Habilitar Center Notes</string>
+	<string name="enable_central_marks_summary">Habilita Centrar notas como un segundo tipo de notas. Si está habilitado, todas las notas de las esquinas se mostrarán en la parte superior e inferior de una celda y las notas centrales en el medio.</string>
+	<string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones se cubran de forma automática.</string>
 
 	<string name="set_checkpoint">Crear punto de control</string>
 	<string name="undo_to_checkpoint">Deshacer al punto de control</string>
@@ -235,7 +235,7 @@
 
 	<string name="default_colorText">Texto</string>
 
-	<string name="default_colorNoteText">Texto de las notas</string>
+	<string name="default_colorMarksText">Texto de las notas</string>
 
 	<string name="default_colorBackground">Fondo primario</string>
 
@@ -273,8 +273,8 @@
 	<string name="app_color_accent_summary">Este color se usa para acentuar varios controles de la interfaz.</string>
 
 
-	<string name="highlight_similar_notes">Resaltar notas similares</string>
-	<string name="highlight_similar_notes_summary">Resaltar celdas con valores de notas similares</string>
+	<string name="highlight_similar_marks">Resaltar notas similares</string>
+	<string name="highlight_similar_marks_summary">Resaltar celdas con valores de notas similares</string>
 
 	<string name="resume">Continuar</string>
 	<string name="puzzle_lists">Lista de Sudokus</string>
@@ -282,8 +282,8 @@
 	<string name="undo_to_before_mistake">Deshacer a antes del error</string>
 	<string name="undo_to_before_mistake_confirm">¿Seguro que quieres deshacer todas las acciones desde el último estado solucionable?</string>
 
-	<string name="remove_notes_title">Eliminar anotaciones al introducir un número</string>
-	<string name="remove_notes_summary">Eliminar automáticamente las anotaciones de la misma columna, fila y celda al ingresar un número</string>
+	<string name="remove_marks_title">Eliminar anotaciones al introducir un número</string>
+	<string name="remove_marks_summary">Eliminar automáticamente las anotaciones de la misma columna, fila y celda al ingresar un número</string>
 
 	<string name="create_from_single_color">Crear desde un solo color</string>
 
@@ -306,7 +306,7 @@
 	<string name="reset_all_puzzles">Reiniciar todo</string>
 	<string name="reset_all_puzzles_confirm">¿Estas seguro de querer reiniciar todos los puzzles de esta carpeta?</string>
 
-	<string name="fill_all_notes">Rellenar notas con todos los valores</string>
+	<string name="fill_all_marks">Rellenar notas con todos los valores</string>
 
 	<string name="press_color_to_apply">Presiona el color para aplicar</string>
 	<string name="dark_mode_light">Modo de luz</string>
@@ -333,9 +333,9 @@
 	<string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
 	<string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
 	<string name="folder_name">Nombre de la carpeta</string>
-	<string name="corner_note">Nota en la esquina</string>
+	<string name="corner_mark">Nota en la esquina</string>
 	<string name="puzzle_selection_position">Puzzle selection position %d</string>
-	<string name="center_note">Nota en el centro</string>
+	<string name="central_marks">Nota en el centro</string>
 	<string name="cell_value">Valor de celda</string>
 	<string name="user_note_value">Valor de nota de usuario</string>
 	<string name="mistakes_and_duration">Errores: %d, Duración: %s</string>

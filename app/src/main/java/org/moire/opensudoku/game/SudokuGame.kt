@@ -24,13 +24,13 @@ import android.util.Log
 import org.moire.opensudoku.db.Column
 import org.moire.opensudoku.game.CellCollection.Companion.SUDOKU_SIZE
 import org.moire.opensudoku.game.command.AbstractCommand
-import org.moire.opensudoku.game.command.ClearAllNotesCommand
+import org.moire.opensudoku.game.command.ClearAllMarksCommand
 import org.moire.opensudoku.game.command.CommandStack
-import org.moire.opensudoku.game.command.EditCellCenterNoteCommand
-import org.moire.opensudoku.game.command.EditCellCornerNoteCommand
-import org.moire.opensudoku.game.command.FillInNotesCommand
-import org.moire.opensudoku.game.command.FillInNotesWithAllValuesCommand
-import org.moire.opensudoku.game.command.SetCellValueAndRemoveNotesCommand
+import org.moire.opensudoku.game.command.EditCellCentralMarksCommand
+import org.moire.opensudoku.game.command.EditCellCornerMarksCommand
+import org.moire.opensudoku.game.command.FillInMarksCommand
+import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
+import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.gui.Tag
 import java.time.Instant
@@ -44,7 +44,7 @@ class SudokuGame(initialCells: CellCollection) {
 	var lastPlayed: Long = 0
 	var userNote: String = ""
 	private var mUsedSolver = false
-	internal var removeNotesOnEntry = true
+	internal var removeMarksOnEntry = true
 	internal var checkIndirectErrors: Boolean = true
 	internal var onPuzzleSolvedListener: (() -> Unit)? = null
 	internal var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
@@ -142,8 +142,8 @@ class SudokuGame(initialCells: CellCollection) {
 		if (!cell.isEditable || cell.value == value) return
 		require(!(value < 0 || value > 9)) { "Value must be between 0-9." }
 
-		if (removeNotesOnEntry) {
-			executeCommand(SetCellValueAndRemoveNotesCommand(cell, value), isManual)
+		if (removeMarksOnEntry) {
+			executeCommand(SetCellValueAndRemoveMarksCommand(cell, value), isManual)
 		} else {
 			executeCommand(SetCellValueCommand(cell, value), isManual)
 		}
@@ -168,22 +168,22 @@ class SudokuGame(initialCells: CellCollection) {
 	}
 
 	/**
-	 * Sets corner note attached to the given cell.
+	 * Sets corner marks attached to the given cell.
 	 */
-	fun setCellCornerNote(cell: Cell, note: CellNote, isManual: Boolean): Boolean {
-		if (cell.isEditable && cell.cornerNote != note) {
-			executeCommand(EditCellCornerNoteCommand(cell, note), isManual)
+	fun setCellCornerMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
+		if (cell.isEditable && cell.cornerMarks != marks) {
+			executeCommand(EditCellCornerMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
 	}
 
 	/**
-	 * Sets center note attached to the given cell.
+	 * Sets central marks attached to the given cell.
 	 */
-	fun setCellCenterNote(cell: Cell, note: CellNote, isManual: Boolean): Boolean {
-		if (cell.isEditable && cell.centerNote != note) {
-			executeCommand(EditCellCenterNoteCommand(cell, note), isManual)
+	fun setCellCentralMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
+		if (cell.isEditable && cell.centralMarks != marks) {
+			executeCommand(EditCellCentralMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
@@ -291,8 +291,8 @@ class SudokuGame(initialCells: CellCollection) {
 				if (cell.isEditable) {
 					cell.value = 0
 				}
-				cell.cornerNote = CellNote()
-				cell.centerNote = CellNote()
+				cell.cornerMarks = CellMarks()
+				cell.centralMarks = CellMarks()
 			}
 		}
 		commandStack = CommandStack(mCells)
@@ -310,17 +310,17 @@ class SudokuGame(initialCells: CellCollection) {
 	private val isSolved: Boolean
 		get() = mCells.isSolved
 
-	fun clearAllNotesManual() = executeCommand(ClearAllNotesCommand(), true)
+	fun clearAllMarksManual() = executeCommand(ClearAllMarksCommand(), true)
 
 	/**
 	 * Fills in possible values which can be entered in each cell.
 	 */
-	fun fillInNotesManual() = executeCommand(FillInNotesCommand(), true)
+	fun fillInMarksManual() = executeCommand(FillInMarksCommand(), true)
 
 	/**
 	 * Fills in all values which can be entered in each cell.
 	 */
-	fun fillInNotesWithAllValuesManual() = executeCommand(FillInNotesWithAllValuesCommand(), true)
+	fun fillInMarksWithAllValuesManual() = executeCommand(FillInMarksWithAllValuesCommand(), true)
 
 	companion object {
 		const val GAME_STATE_PLAYING = 0

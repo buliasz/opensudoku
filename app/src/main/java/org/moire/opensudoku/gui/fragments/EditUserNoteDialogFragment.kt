@@ -38,17 +38,17 @@ class EditUserNoteDialogFragment(
 	lateinit var currentValue: String
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val noteView = factory.inflate(R.layout.sudoku_list_item_note, null)
-		val mEditNoteInput = noteView.findViewById<TextView>(R.id.user_note)!!
-		mEditNoteInput.text = currentValue
+		val userNoteView = factory.inflate(R.layout.sudoku_list_item_user_note, null)
+		val mEditUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
+		mEditUserNoteInput.text = currentValue
 
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_add)
 			.setTitle(R.string.edit_note)
-			.setView(noteView)
+			.setView(userNoteView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
 				val game = mDatabase.getPuzzle(puzzleId)!!
-				game.userNote = mEditNoteInput.text.toString()
+				game.userNote = mEditUserNoteInput.text.toString()
 				mDatabase.updatePuzzle(game)
 				updateList()
 			}

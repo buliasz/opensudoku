@@ -72,13 +72,13 @@
     <string name="filter_active">Gefiltert: %s</string>
 
     <string name="undo">Undo</string>
-    <string name="clear_all_notes">Alle Notizen löschen</string>
-    <string name="fill_in_notes">Notizen eintragen</string>
+    <string name="clear_all_marks">Alle Notizen löschen</string>
+    <string name="fill_in_marks">Notizen eintragen</string>
     <string name="restart">Spiel neu starten</string>
     <string name="congrats">Herzlichen Glückwunsch, Sie haben das Sudoku-Rätsel gelöst.\nDauer: %s\nAnzahl der Fehler: %d</string>
     <string name="restart_confirm">Möchten Sie dieses Spiel wirklich neu starten?</string>
     <string name="well_done">Gut gemacht!</string>
-    <string name="clear_all_notes_confirm">Möchten Sie wirklich alle Notizen löschen?</string>
+    <string name="clear_all_marks_confirm">Möchten Sie wirklich alle Notizen löschen?</string>
     <string name="settings">Einstellungen</string>
     <string name="game_settings">Spiel-Einstellungen</string>
 
@@ -178,9 +178,9 @@
 	<string name="difficulty_easy">Leicht</string>
 
 	<string name="current_developers_label">Aktive Entwickler</string>
-	<string name="enable_center_notes">Zentriernotizen aktivieren</string>
-	<string name="enable_center_notes_summary">Aktiviert "Noten zentrieren" als zweiten Notentyp. Wenn diese Option aktiviert ist, werden alle Ecknotizen oben und unten in einer Zelle und die mittleren Notizen in der Mitte angezeigt.</string>
-	<string name="fill_in_notes_summary">Aktiviere den Menüpunkt \"Notizen eintragen\" im Spielmenü.</string>
+	<string name="enable_double_marks">Zentriernotizen aktivieren</string>
+	<string name="enable_central_marks_summary">Aktiviert "Noten zentrieren" als zweiten Notentyp. Wenn diese Option aktiviert ist, werden alle Ecknotizen oben und unten in einer Zelle und die mittleren Notizen in der Mitte angezeigt.</string>
+	<string name="fill_in_marks_summary">Aktiviere den Menüpunkt \"Notizen eintragen\" im Spielmenü.</string>
 	<string name="import_title">Import</string>
 	<string name="importing_from">Importieren von Rätseln aus %s</string>
 	<string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
@@ -216,7 +216,7 @@
 
 	<string name="default_colorText">Eingefügte Zahl</string>
 
-	<string name="default_colorNoteText">Notiztext</string>
+	<string name="default_colorMarksText">Notiztext</string>
 
 	<string name="default_colorBackground">Hintergrund ungerader Block</string>
 
@@ -250,15 +250,15 @@
 	<string name="check_validity">Lösbarkeit prüfen</string>
 	<string name="copy_from_existing_theme">Von existierendem Schema kopieren</string>
 	<string name="create_from_single_color">Aus einzelner Farbe erstellen</string>
-	<string name="highlight_similar_notes">Gleiche Notizen hervorheben</string>
-	<string name="highlight_similar_notes_summary">Hebt Felder mit gleichen Notizwerten hervor</string>
+	<string name="highlight_similar_marks">Gleiche Notizen hervorheben</string>
+	<string name="highlight_similar_marks_summary">Hebt Felder mit gleichen Notizwerten hervor</string>
 	<string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
 	<string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %s.</string>
 	<string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
 	<string name="puzzle_has_no_solution">Dieses Puzzle hat keine Lösung.</string>
 	<string name="puzzle_solvable">Dieses Puzzle hat eine Lösung.</string>
-	<string name="remove_notes_summary">Entfernt die Notiz automatisch aus der gleichen Spalte, Zeile und Quadrat wenn eine Zahl eingegeben wird</string>
-	<string name="remove_notes_title">Notizen bei Eingabe entfernen</string>
+	<string name="remove_marks_summary">Entfernt die Notiz automatisch aus der gleichen Spalte, Zeile und Quadrat wenn eine Zahl eingegeben wird</string>
+	<string name="remove_marks_title">Notizen bei Eingabe entfernen</string>
 	<string name="app_startup_category">Appstart</string>
 	<string name="app_color_primary_title">Erste Appfarbe</string>
 	<string name="app_color_accent_title">Akzentfarbe</string>
@@ -270,7 +270,7 @@
 	<string name="invalid_mime_type">Ungültiger MIME-Typ, bitte überprüfen Sie den Inhalt der Zwischenablage</string>
 	<string name="reset_all_puzzles">Alle zurücksetzen</string>
 	<string name="reset_all_puzzles_confirm">Bist du sicher, dass du alle Rätsel in diesem Ordner zurücksetzen möchtest?</string>
-	<string name="fill_all_notes">Füllen Sie Notizen mit allen Werten aus</string>
+	<string name="fill_all_marks">Füllen Sie Notizen mit allen Werten aus</string>
 	<string name="press_color_to_apply">Drücken Sie zum Anwenden auf Farbe</string>
 	<string name="dark_mode_light">Light-Modus</string>
 	<string name="dark_mode_dark">Dunkler Modus</string>
@@ -296,9 +296,9 @@
 	<string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
 	<string name="sudoku_board_widget">Sudoku-Board-Widget</string>
 	<string name="folder_name">Name des Ordners</string>
-	<string name="corner_note">Eck-Notiz</string>
+	<string name="corner_mark">Eck-Notiz</string>
 	<string name="puzzle_selection_position">Position der Rätselauswahl %d</string>
-    <string name="center_note">Zentrale Notiz</string>
+    <string name="central_marks">Zentrale Notiz</string>
 	<string name="cell_value">Zellenwert</string>
     <string name="user_note_value">Wert der Benutzernotiz</string>
 	<string name="mistakes_and_duration">Fehler: %d, Dauer: %s</string>

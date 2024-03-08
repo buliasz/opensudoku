@@ -70,13 +70,13 @@
 	<string name="filter_active">Filtrato: %s</string>
 
 	<string name="undo">Annulla</string>
-	<string name="clear_all_notes">Rimuovi tutte le note</string>
-	<string name="fill_in_notes">Riempi le note</string>
+	<string name="clear_all_marks">Rimuovi tutte le note</string>
+	<string name="fill_in_marks">Riempi le note</string>
 	<string name="restart">Riavvia</string>
 	<string name="congrats">Congratulazioni, hai risolto il rompicapo!\nDurata: %s\nConteggio degli errori: %d</string>
 	<string name="restart_confirm">Sei sicuro di voler riavviare questo gioco?</string>
 	<string name="well_done">Ben fatto!</string>
-	<string name="clear_all_notes_confirm">Sei sicuro di voler rimuovere tutte le note?</string>
+	<string name="clear_all_marks_confirm">Sei sicuro di voler rimuovere tutte le note?</string>
 	<string name="settings">Impostazioni</string>
 	<string name="game_settings">Impostazioni di gioco</string>
 
@@ -191,9 +191,9 @@
 	<string name="difficulty_easy">Facile</string>
 
 	<string name="current_developers_label">Sviluppatore attuale</string>
-	<string name="enable_center_notes">Abilita note centrali</string>
-	<string name="enable_center_notes_summary">Abilita le note centrali come secondo tipo di note. Se abilitato, tutte le note d\'angolo verranno visualizzate nella parte superiore e inferiore di una cella e le note centrali al centro.</string>
-	<string name="fill_in_notes_summary">Abilita il menu \"Riempi nelle note\".</string>
+	<string name="enable_double_marks">Abilita note centrali</string>
+	<string name="enable_central_marks_summary">Abilita le note centrali come secondo tipo di note. Se abilitato, tutte le note d\'angolo verranno visualizzate nella parte superiore e inferiore di una cella e le note centrali al centro.</string>
+	<string name="fill_in_marks_summary">Abilita il menu \"Riempi nelle note\".</string>
 	<string name="import_title">Importa</string>
 	<string name="importing_from">Importazione di puzzle da %s</string>
 	<string name="localization_contributors_label">Contributori localizzazione</string>
@@ -231,7 +231,7 @@
 
 	<string name="default_colorText">Colore testo</string>
 
-	<string name="default_colorNoteText">Colore testo note</string>
+	<string name="default_colorMarksText">Colore testo note</string>
 
 	<string name="default_colorBackground">Sfondo primario</string>
 
@@ -268,8 +268,8 @@
 	<string name="app_color_accent_title">Colore evidenziazione</string>
 	<string name="app_color_accent_summary">Questo colore è utilizzato per evidenziare vari controlli dell\'interfaccia grafica.</string>
 
-	<string name="highlight_similar_notes">Evidenzia note simili</string>
-	<string name="highlight_similar_notes_summary">Evidenzia celle contenenti note simili</string>
+	<string name="highlight_similar_marks">Evidenzia note simili</string>
+	<string name="highlight_similar_marks_summary">Evidenzia celle contenenti note simili</string>
 
 	<string name="resume">Riprendi</string>
 	<string name="puzzle_lists">Lista Sudoku</string>
@@ -277,8 +277,8 @@
 	<string name="undo_to_before_mistake">Annulla fino al precedente errore</string>
 	<string name="undo_to_before_mistake_confirm">Sei sicuro di voler annullare tutte le azioni fino ad uno stato di risolvibilità del rompicapo?</string>
 
-	<string name="remove_notes_title">Rimuovi le note su inserimento di un numero</string>
-	<string name="remove_notes_summary">Rimuove automaticamente le note dalla stessa colonna, riga, riquadro quando viene inserito un numero</string>
+	<string name="remove_marks_title">Rimuovi le note su inserimento di un numero</string>
+	<string name="remove_marks_summary">Rimuove automaticamente le note dalla stessa colonna, riga, riquadro quando viene inserito un numero</string>
 
 	<string name="create_from_single_color">Crea da colore singolo</string>
 
@@ -301,7 +301,7 @@
 	<string name="reset_all_puzzles">Azzera tutto</string>
 	<string name="reset_all_puzzles_confirm">Sei sicuro di voler azzerare tutti i rompicapo di questa cartella?</string>
 
-	<string name="fill_all_notes">Compila le note con tutti i valori</string>
+	<string name="fill_all_marks">Compila le note con tutti i valori</string>
 
 	<string name="press_color_to_apply">Premi sul colore per applicare</string>
 	<string name="dark_mode_light">Modalità luce</string>
@@ -328,9 +328,9 @@
 	<string name="folder_already_exists">La cartella con questo nome esiste già. Si prega di utilizzare un nome di cartella univoco.</string>
 	<string name="sudoku_board_widget">Widget per la bacheca del Sudoku</string>
 	<string name="folder_name">Nome della cartella</string>
-	<string name="corner_note">Nota nell\'angolo</string>
+	<string name="corner_mark">Nota nell\'angolo</string>
 	<string name="puzzle_selection_position">Posizione di selezione del puzzle %d</string>
-	<string name="center_note">Nota al centro</string>
+	<string name="central_marks">Nota al centro</string>
 	<string name="cell_value">valore della cella</string>
 	<string name="user_note_value">Valore della nota utente</string>
 	<string name="mistakes_and_duration">sbagli: %d, durata: %s</string>

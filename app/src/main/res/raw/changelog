@@ -4,13 +4,14 @@
   <b>4.0.0 RC2</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
-    <li>Added centre notes support (used Nik Clayton's draft as a base).</li>
+    <li>Added double (central and corner) pencil marks support (used Nik Clayton's draft as a base).</li>
     <li>Added mistake counter to count incorrect value inserts.</li>
     <li>Added option to highlight value if entry doesn't match final solution value.</li>
     <li>Added verification if the puzzle is invalid (has more than one solution).</li>
     <li>Added single puzzle export functionality.</li>
     <li>Added verification if the imported puzzle(s) already exists (prevent duplicates).</li>
     <li>Added sound and blink when all of a digit are entered.</li>
+    <li>Added sound notification when wrong value is entered.</li>
     <li>Added support for Sudoku Exchange "Puzzle Bank" format import.</li>
     <li>Added Polish translation.</li>
     <li>Automatically close current puzzle after it is solved.</li>
@@ -51,7 +52,7 @@
   <b>3.8.0</b>
   <ul>
     <li>Added <i>reset all</i> option in sudoku list menu. Thanks @D0ct0rZl0!</li>
-    <li>Added a new option to fill in notes with all values.</li>
+    <li>Added a new option to fill in pencil marks with all values.</li>
     <li>Added <i>ASC/DESC</i> sorting and hex input for custom theme colours. Thanks @demield!</li>
   </ul>
   <b>3.7.0</b>
@@ -84,7 +85,7 @@
   <b>3.4.1</b>
   <ul>
     <li>Improved SDM importer to support files with dots instead of zeros.</li>
-    <li>If a digit is not present in the board, clear selection and highlight notes (if any).</li>
+    <li>If a digit is not present in the board, clear selection and highlight pencil marks (if any).</li>
     <li>French translation updated. Thanks @Tubix!</li>
     <li>German translation updated. Thanks @cweiske!</li>
   </ul>
@@ -94,7 +95,7 @@
   </ul>
   <b>3.3.1</b>
   <ul>
-    <li>Fix crash when using the new feature to automatically remove cell notes. Thanks @jlnordin!</li>
+    <li>Fix crash when using the new feature to automatically remove cell pencil marks. Thanks @jlnordin!</li>
   </ul>
   <b>3.3.0</b>
   <ul>
@@ -105,7 +106,7 @@
   </ul>
   <b>3.2.0</b>
   <ul>
-    <li>Adds a new config option to remove notes on number entry. Thanks @jlnordin!</li>
+    <li>Adds a new config option to remove pencil marks on number entry. Thanks @jlnordin!</li>
   </ul>
   <b>3.1.0</b>
   <ul>
@@ -117,7 +118,7 @@
     <li>New title screen with resume feature.</li>
     <li>Spectacular full App UI themes.</li>
     <li>New action buttons for undo and settings in game screen.</li>
-    <li>New option for highlight notes that match a particular number when a cell is selected.</li>
+    <li>New option for highlight pencil marks that match a particular number when a cell is selected.</li>
     <li>Thanks @jlnordin for all new features!</li>
   </ul>
   <b>2.7.0</b>
@@ -164,7 +165,7 @@
   <b>2.4.2</b>
   <ul><li>Added brazilian portuguese language. Thanks @prschopf!</li></ul>
   <b>2.4.1</b>
-  <ul><li>Minor bug importing version 1 notes fixed.</li></ul>
+  <ul><li>Minor bug importing version 1 pencil marks fixed.</li></ul>
   <b>2.4.0</b>
   <ul>
     <li>Checkpoint issue - Now app saves undo history for games which are in "Playing" status. As
@@ -215,7 +216,7 @@
     <li>Android 2.2 - move application to SD card support.</li>
     <li>Fixes few bugs reported via new Android 2.2 "Report" button.</li>
     <li>Few visual tweaks for Nexus One.</li>
-    <li>"Fill in notes" menu item can now be enabled in game settings.</li>
+    <li>"Fill in pencil marks" menu item can now be enabled in game settings.</li>
   </ul>
   <b>1.1.0</b>
   <ul>

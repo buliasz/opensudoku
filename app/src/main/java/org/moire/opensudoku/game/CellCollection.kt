@@ -193,20 +193,20 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	}
 
 	/**
-	 * Fills in all valid center notes for all cells based on the values in each row, column,
-	 * and sector. This is a destructive operation in that the existing notes are overwritten.
+	 * Fills in all valid central marks for all cells based on the values in each row, column,
+	 * and sector. This is a destructive operation in that the existing marks are overwritten.
 	 */
-	fun fillInCenterNotes() {
+	fun fillInCentralMarks() {
 		for (r in 0..<SUDOKU_SIZE) {
 			for (c in 0..<SUDOKU_SIZE) {
 				val cell = getCell(r, c)
-				cell.centerNote = CellNote()
+				cell.centralMarks = CellMarks()
 				val row = cell.row
 				val column = cell.column
 				val sector = cell.sector
 				for (i in 1..SUDOKU_SIZE) {
 					if (!row!!.contains(i) && !column!!.contains(i) && !sector!!.contains(i)) {
-						cell.centerNote = cell.centerNote.addNumber(i)
+						cell.centralMarks = cell.centralMarks.addNumber(i)
 					}
 				}
 			}
@@ -214,22 +214,22 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	}
 
 	/**
-	 * Fills in center notes with all values for all cells.
-	 * This is a destructive operation in that the existing notes are overwritten.
+	 * Fills in main marks with all values for all cells.
+	 * This is a destructive operation in that the existing main marks are overwritten.
 	 */
-	fun fillInCenterNotesWithAllValues() {
+	fun fillInCentralMarksWithAllValues() {
 		for (r in 0..<SUDOKU_SIZE) {
 			for (c in 0..<SUDOKU_SIZE) {
 				val cell = getCell(r, c)
-				cell.centerNote = CellNote()
+				cell.centralMarks = CellMarks()
 				for (i in 1..SUDOKU_SIZE) {
-					cell.centerNote = cell.centerNote.addNumber(i)
+					cell.centralMarks = cell.centralMarks.addNumber(i)
 				}
 			}
 		}
 	}
 
-	fun removeNotesForChangedCell(cell: Cell, number: Int) {
+	fun removeMarksForChangedCell(cell: Cell, number: Int) {
 		if (number < 1 || number > 9) {
 			return
 		}
@@ -238,8 +238,8 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		cells.addAll(listOf(*cell.column!!.cells))
 		cells.addAll(listOf(*cell.sector!!.cells))
 		for (c in cells) {
-			c!!.cornerNote = c.cornerNote.removeNumber(number)
-			c.centerNote = c.centerNote.removeNumber(number)
+			c!!.cornerMarks = c.cornerMarks.removeNumber(number)
+			c.centralMarks = c.centralMarks.removeNumber(number)
 		}
 	}
 
@@ -382,7 +382,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 
 		/**
 		 * See [.DATA_PATTERN_VERSION_1] and [.serialize].
-		 * Notes stored as an array of numbers
+		 * Marks are stored as an array of numbers
 		 */
 		var DATA_VERSION_1 = 1
 
@@ -390,25 +390,25 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		var DATA_VERSION_3 = 3
 
 		/**
-		 * Center notes
+		 * Central marks added
 		 */
 		var DATA_VERSION_4 = 4
 		var CURRENT_DATA_VERSION = DATA_VERSION_4
 		private val DATA_PATTERN_VERSION_PLAIN = Pattern.compile("^\\d{81}$")
 
 		// version: <version:1..4>
-		// <value:1..9>|<notes>|<editable:0,1> x81
+		// <value:1..9>|<marks>|<editable:0,1> x81
 		private val DATA_PATTERN_VERSION_1 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 1\n(?<nodeInfo>(?<value>\d)[|](?<cornerNotes>(?<note>\d,)+|-)[|](?<isEditable>[01])[|]){81}$"""
+			"""^version: 1\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>(?<mark>\d,)+|-)[|](?<isEditable>[01])[|]){81}$"""
 		)
 		private val DATA_PATTERN_VERSION_2 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 2\n(?<nodeInfo>(?<value>\d)[|](?<cornerNotes>\d{1,3})[|]{1,2}(?<isEditable>[01])[|]){81}$"""
+			"""^version: 2\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>\d{1,3})[|]{1,2}(?<isEditable>[01])[|]){81}$"""
 		)
 		private val DATA_PATTERN_VERSION_3 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 3\n(?<nodeInfo>(?<value>\d)[|](?<cornerNotes>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+			"""^version: 3\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
 		)
 		private val DATA_PATTERN_VERSION_4 = Pattern.compile(
-			"""^version: 4\n(?<nodeInfo>(?<value>\d)[|](?<cornerNotes>\d{1,3})[|](?<centerNotes>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+			"""^version: 4\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>\d{1,3})[|](?<cornerMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
 		)
 
 		/**

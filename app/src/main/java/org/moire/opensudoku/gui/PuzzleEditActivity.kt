@@ -118,8 +118,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
-		// This is our one standard application action -- inserting a
-		// new note into the list.
+		// This is our one standard application action.
 		menu.add(0, MenuItems.COPY.id, 0, android.R.string.copy)
 		menu.add(0, MenuItems.PASTE.id, 1, android.R.string.paste)
 		menu.add(0, MenuItems.CHECK_VALIDITY.id, 2, R.string.check_validity)
