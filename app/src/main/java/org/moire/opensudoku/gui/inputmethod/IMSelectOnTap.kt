@@ -198,14 +198,14 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				mEnterNumberButton.isChecked = false
 				mCornerMarksButton.isChecked = true
 				mCentralMarksButton.isChecked = false
-				mSelectedCell?.let { buttonsToCheck = it.cornerMarks.marksValue }
+				mSelectedCell?.let { buttonsToCheck = it.cornerMarks.marksValues }
 			}
 
 			MODE_EDIT_CENTRAL_MARKS -> {
 				mEnterNumberButton.isChecked = false
 				mCornerMarksButton.isChecked = false
 				mCentralMarksButton.isChecked = true
-				mSelectedCell?.let { buttonsToCheck = it.centralMarks.marksValue }
+				mSelectedCell?.let { buttonsToCheck = it.centralMarks.marksValues }
 			}
 		}
 		val valuesUseCount = mGame.mCells.valuesUseCount

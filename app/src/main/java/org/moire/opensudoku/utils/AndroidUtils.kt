@@ -63,3 +63,16 @@ internal fun Uri.getFileName(contentResolver: ContentResolver): String? {
 	}
 	return lastPathSegment
 }
+
+fun <T> List<T>.splitToN(parts: Int): List<List<T>> {
+	val result = ArrayList<List<T>>()
+	var remainingParts = parts
+	var startIndex = 0
+	while (remainingParts > 0) {
+		val endIndex = startIndex + (size - startIndex + remainingParts - 1) / remainingParts // <=> startIndex + ceil(remainingElements / remainingParts)
+		result.add(subList(startIndex, endIndex))
+		startIndex = endIndex
+		remainingParts -= 1
+	}
+	return result
+}

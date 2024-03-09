@@ -26,7 +26,7 @@ class CellMarks(private val binaryValue: Int = 0) {
 	/**
 	 * Marks associated with the cell.
 	 */
-	val marksValue: MutableList<Int>
+	val marksValues: MutableList<Int>
 		get() {
 			val result: MutableList<Int> = ArrayList()
 			var c = 1

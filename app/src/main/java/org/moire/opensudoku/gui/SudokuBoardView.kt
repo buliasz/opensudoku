@@ -36,6 +36,7 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.utils.splitToN
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -255,61 +256,40 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 					}
 				} else {
 					// Each cell is divided to 3 rows for all marks drawing
-					val colsPerRow = if (isDoubleMarksEnabled) arrayOf(5, 0, 4) else arrayOf(3, 3, 3)
-					for (number in cell.cornerMarks.marksValue) {
-						val (markRow, markCol) = getRowAndCol(number, colsPerRow)
-						val markNumber = "$number"
-						val charWidth = mPaints[row][col][2].getCharWidth(markNumber)
-						val markSpaceWidth = mCellWidth / (colsPerRow[markRow] + 1f)
-						val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
-						val posY = cellTop + mMarksTop - marksAscent + markRow * mPaints[row][col][2].textSize
+					if (!isDoubleMarksEnabled) {
+						for (number in cell.centralMarks.marksValues) {
+							val numberOfCols = 3
+							val markRow = (number - 1) / numberOfCols
+							val markCol = (number - 1) % numberOfCols
+							val markNumber = "$number"
+							val charWidth = mPaints[row][col][2].getCharWidth(markNumber)
+							val markSpaceWidth = mCellWidth / (numberOfCols + 1f)
+							val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
+							val posY = cellTop + mMarksTop - marksAscent + markRow * mPaints[row][col][2].textSize
 
-						if (number == highlightedValue) {
-							canvas.drawCircle(
-								posX + charWidth / 2f,
-								posY - mPaints[row][col][2].textSize * 0.38f,
-								mPaints[row][col][2].textSize * 0.6f,
-								mBackgroundHighlighted
-							)
-						}
-
-						canvas.drawText(markNumber, posX, posY, mPaints[row][col][2])
-					}
-
-					if (isDoubleMarksEnabled && !cell.centralMarks.isEmpty) {
-						// "central" marks are drawn in the second row only, centre-aligned.
-						paint.set(mPaints[row][col][2])
-						paint.textAlign = Paint.Align.CENTER
-						val marks = cell.centralMarks.marksValue.joinToString("")
-
-						// Determine the font size (specifically, width) to use. The string may run out of the cell (typically if it's more than 5 digits
-						// long). If it will exceed the cell width, shrink the font.
-						paint.getTextBounds(marks, 0, marks.length, bounds)
-
-						// Horizontally align the central mark
-						val offsetX = mCellWidth / 2f
-
-						// If the central marks's width exceeds some percentage of the cell's width then scale down the size of the central marks, and
-						// recalculate the y offset.
-						if (bounds.width() / mCellWidth > 0.97f) {
-							paint.textSize = paint.textSize * mCellWidth * 0.97f / bounds.width()
-							paint.getTextBounds(marks, 0, marks.length, bounds)
-						}
-
-						// Vertically align the central marks
-						val offsetY = mCellHeight / 2f + bounds.height() / 2f
-						cell.centralMarks.marksValue.withIndex()
-							.forEach {
-								if (it.value == highlightedValue) {
-									canvas.drawCircle(
-										cellLeft + offsetX - bounds.width() / 2f + bounds.width() / cell.centralMarks.marksValue.size * (it.index + 0.5f),
-										cellTop + offsetY - bounds.height() / 2f,
-										mPaints[row][col][2].textSize * 0.6f,
-										mBackgroundHighlighted
-									)
-								}
+							if (number == highlightedValue) {
+								canvas.drawCircle(
+									posX + charWidth / 2f,
+									posY - mPaints[row][col][2].textSize * 0.38f,
+									mPaints[row][col][2].textSize * 0.6f,
+									mBackgroundHighlighted
+								)
 							}
-						canvas.drawText(marks, cellLeft + offsetX, cellTop + offsetY, paint)
+
+							canvas.drawText(markNumber, posX, posY, mPaints[row][col][2])
+						}
+					} else {
+						if (!cell.centralMarks.isEmpty) { // central marks are drawn in the 2nd row only, centre-aligned.
+							drawMarks(mPaints[row][col][2], cell.centralMarks.marksValues, canvas, cellTop, cellLeft, MarkPlacement.CENTER)
+						}
+						if (!cell.cornerMarks.isEmpty) { // corner marks go to 1st and 3rd row corners
+							cell.cornerMarks.marksValues.sort()
+							val splitMarks = cell.cornerMarks.marksValues.splitToN(4)
+							drawMarks(mPaints[row][col][2], splitMarks[0], canvas, cellTop, cellLeft, MarkPlacement.TOP_LEFT)
+							drawMarks(mPaints[row][col][2], splitMarks[1], canvas, cellTop, cellLeft, MarkPlacement.TOP_RIGHT)
+							drawMarks(mPaints[row][col][2], splitMarks[2], canvas, cellTop, cellLeft, MarkPlacement.BOTTOM_LEFT)
+							drawMarks(mPaints[row][col][2], splitMarks[3], canvas, cellTop, cellLeft, MarkPlacement.BOTTOM_RIGHT)
+						}
 					}
 				}
 			}
@@ -363,14 +343,45 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 		}
 	}
 
-	private fun getRowAndCol(number: Int, colsPerRow: Array<Int>): Pair<Int, Int> {
-		var row = 0
-		var col = number - 1
-		while (row < 2 && col >= colsPerRow[row]) {
-			col -= colsPerRow[row]
-			row += 1
+	private fun drawMarks(paintSrc: Paint, marks: List<Int>, canvas: Canvas, cellTop: Int, cellLeft: Int, placement: MarkPlacement) {
+		if (marks.isEmpty()) {
+			return
 		}
-		return row to col
+
+		paint.set(paintSrc)
+		paint.textAlign = placement.textAlign
+		val marksText = marks.joinToString("")
+
+		// Determine the font size to use
+		paint.getTextBounds(marksText, 0, marksText.length, bounds)
+		if (bounds.width() / mCellWidth > 0.97f) { // if necessary scale down the size of text, and recalculate the bounds
+			paint.textSize = paint.textSize * 0.97f * mCellWidth / bounds.width()
+			paint.getTextBounds(marksText, 0, marksText.length, bounds)
+		}
+
+		// Horizontally align the text
+		val offsetX = mCellWidth * placement.xm
+
+		// Vertically align the central marks
+		val offsetY = bounds.height() + placement.ym * (mCellHeight - bounds.height())
+
+		marks.withIndex().forEach {
+			if (it.value == highlightedValue) {
+				var valueXOffset = bounds.width().toFloat() / marks.size.toFloat() * (it.index.toFloat() + 0.5f)
+				valueXOffset = when (placement.textAlign) {
+					Paint.Align.CENTER -> offsetX + valueXOffset - bounds.width() / 2f
+					Paint.Align.LEFT -> offsetX + valueXOffset + 1
+					Paint.Align.RIGHT -> offsetX + valueXOffset - bounds.width() - 1
+				}
+				canvas.drawCircle(
+					cellLeft + valueXOffset,
+					cellTop + offsetY - bounds.height() / 2f + 1,
+					bounds.height() * 0.7f,
+					mBackgroundHighlighted
+				)
+			}
+		}
+		canvas.drawText(marksText, cellLeft + offsetX, cellTop + offsetY, paint)
 	}
 
 	fun setAllColorsFromThemedContext(context: Context) {
@@ -798,6 +809,14 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 			}
 		}
 	}
+}
+
+enum class MarkPlacement(val textAlign: Paint.Align, val xm: Float, val ym: Float) {
+	CENTER(Paint.Align.CENTER, 0.5f, 0.5f),
+	TOP_LEFT(Paint.Align.LEFT, 0.05f, 0.06f),
+	TOP_RIGHT(Paint.Align.RIGHT, 0.97f, 0.06f),
+	BOTTOM_LEFT(Paint.Align.LEFT, 0.05f, 0.94f),
+	BOTTOM_RIGHT(Paint.Align.RIGHT, 0.97f, 0.94f),
 }
 
 internal fun Paint.getCharWidth(singleCharString: String): Float {

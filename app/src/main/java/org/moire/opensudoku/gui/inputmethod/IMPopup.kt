@@ -87,8 +87,8 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 			ensureEditCellDialog()
 			mEditCellDialog!!.resetState()
 			mEditCellDialog!!.setNumber(cell.value)
-			mEditCellDialog!!.setCornerMarks(cell.cornerMarks.marksValue)
-			mEditCellDialog!!.setCentralMarks(cell.centralMarks.marksValue)
+			mEditCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
+			mEditCellDialog!!.setCentralMarks(cell.centralMarks.marksValues)
 			val valuesUseCount = mGame.mCells.valuesUseCount
 			mEditCellDialog!!.setValueCount(valuesUseCount)
 			mEditCellDialog!!.show()
