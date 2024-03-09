@@ -661,10 +661,10 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 			KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_DEL -> {
 				// clear value in selected cell
 				if (selectedCell != null) {
-					if (event.isShiftPressed) {
-						mGame.setCellCornerMarks(selectedCell, CellMarks.EMPTY, true)
-					} else if (event.isAltPressed) {
+					if (event.isAltPressed) {
 						mGame.setCellCentralMarks(selectedCell, CellMarks.EMPTY, true)
+					} else if (event.isShiftPressed) {
+						mGame.setCellCornerMarks(selectedCell, CellMarks.EMPTY, true)
 					} else {
 						mGame.setCellValue(selectedCell, 0, true)
 						moveCellSelectionRight()
@@ -681,10 +681,10 @@ class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
 
 		if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9 && selectedCell != null) {
 			val selNumber = keyCode - KeyEvent.KEYCODE_0
-			if (event.isShiftPressed) {    // add or remove number in cell's corner marks
+			if (event.isAltPressed) {    // add or remove number in cell's central marks
+				mGame.setCellCentralMarks(selectedCell, selectedCell.centralMarks.toggleNumber(selNumber), true)
+			} else if (event.isShiftPressed) {    // add or remove number in cell's corner marks
 				mGame.setCellCornerMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
-			} else if (event.isAltPressed) {    // add or remove number in cell's central marks
-				mGame.setCellCentralMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
 			} else {  // enter number in cell
 				mGame.setCellValue(selectedCell, selNumber, true)
 				if (moveCellSelectionOnPress) {

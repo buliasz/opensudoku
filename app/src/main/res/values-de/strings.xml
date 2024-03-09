@@ -182,7 +182,7 @@
 
 	<string name="current_developers_label">Aktive Entwickler</string>
 	<string name="enable_double_marks">Zentriernotizen aktivieren</string>
-	<string name="enable_central_marks_summary">Aktiviert "Noten zentrieren" als zweiten Notentyp. Wenn diese Option aktiviert ist, werden alle Ecknotizen oben
+	<string name="enable_double_marks_summary">Aktiviert "Noten zentrieren" als zweiten Notentyp. Wenn diese Option aktiviert ist, werden alle Ecknotizen oben
 		und unten in einer Zelle und die mittleren Notizen in der Mitte angezeigt.
 	</string>
 	<string name="fill_in_marks_summary">Aktiviere den Menüpunkt \"Notizen eintragen\" im Spielmenü.</string>

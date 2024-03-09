@@ -23,7 +23,7 @@ import java.util.StringTokenizer
 /**
  * Sudoku cell. Every cell has a value, set of marks attached to it and a basic state (whether it is editable and valid).
  */
-class Cell private constructor(value: Int, cornerMark: CellMarks, centralMark: CellMarks, editable: Boolean, valid: Boolean) {
+class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: CellMarks, editable: Boolean, valid: Boolean) {
 	// final solution of this cell
 	var solution: Int = 0
 
@@ -67,8 +67,8 @@ class Cell private constructor(value: Int, cornerMark: CellMarks, centralMark: C
 	var column: CellGroup? = null // column containing this cell
 		private set
 	private var mValue: Int
-	private var mCornerMarks: CellMarks
 	private var mCentralMarks: CellMarks
+	private var mCornerMarks: CellMarks
 	private var mEditable: Boolean
 	private var mValid: Boolean
 
@@ -85,8 +85,8 @@ class Cell private constructor(value: Int, cornerMark: CellMarks, centralMark: C
 	init {
 		require(!(value < 0 || value > 9)) { "Value must be between 0-9." }
 		mValue = value
-		mCornerMarks = cornerMark
 		mCentralMarks = centralMark
+		mCornerMarks = cornerMark
 		mEditable = editable
 		mValid = valid
 	}
@@ -124,22 +124,22 @@ class Cell private constructor(value: Int, cornerMark: CellMarks, centralMark: C
 		}
 
 	/**
-	 * Corner marks attached to the cell
-	 */
-	var cornerMarks: CellMarks
-		get() = mCornerMarks
-		set(newValue) {
-			mCornerMarks = newValue
-			onChange()
-		}
-
-	/**
 	 * Central marks attached to the cell.
 	 */
 	var centralMarks: CellMarks
 		get() = mCentralMarks
 		set(newValue) {
 			mCentralMarks = newValue
+			onChange()
+		}
+
+	/**
+	 * Corner marks attached to the cell
+	 */
+	var cornerMarks: CellMarks
+		get() = mCornerMarks
+		set(newValue) {
+			mCornerMarks = newValue
 			onChange()
 		}
 
@@ -182,16 +182,16 @@ class Cell private constructor(value: Int, cornerMark: CellMarks, centralMark: C
 
 			else -> {
 				data.append(mValue).append("|")
-				if (mCornerMarks.isEmpty) {
+				if (mCentralMarks.isEmpty) {
 					data.append("0").append("|")
 				} else {
-					mCornerMarks.serialize(data)
+					mCentralMarks.serialize(data)
 				}
 				if (dataVersion >= CellCollection.DATA_VERSION_4) {
-					if (mCentralMarks.isEmpty) {
+					if (mCornerMarks.isEmpty) {
 						data.append("0").append("|")
 					} else {
-						mCentralMarks.serialize(data)
+						mCornerMarks.serialize(data)
 					}
 				}
 				data.append(if (mEditable) "1" else "0").append("|")
@@ -239,9 +239,9 @@ class Cell private constructor(value: Int, cornerMark: CellMarks, centralMark: C
 		fun deserialize(data: StringTokenizer, version: Int): Cell {
 			val cell = Cell()
 			cell.value = data.nextToken().toInt()
-			cell.cornerMarks = CellMarks.deserialize(data.nextToken(), version)
+			cell.centralMarks = CellMarks.deserialize(data.nextToken(), version)
 			if (version >= CellCollection.DATA_VERSION_4) {
-				cell.centralMarks = CellMarks.deserialize(data.nextToken(), version)
+				cell.cornerMarks = CellMarks.deserialize(data.nextToken(), version)
 			}
 			cell.isEditable = data.nextToken() == "1"
 			return cell

@@ -55,7 +55,7 @@ class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
 	}
 
 	override fun execute() {
-		mCornerMarksEntries.clear()
+		mCentralMarksBeforeCommandEntries.clear()
 		saveOldMarks()
 		cells.removeMarksForChangedCell(cell, mValue)
 		mOldValue = cell.value

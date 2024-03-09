@@ -139,12 +139,12 @@
 	</string>
 
 	<string name="im_insert_on_tap_hint">You\'re now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on
-		cells in which you want to have the selected key applied. Press one of the <i>Corner</i> or <i>Central</i> pencil marks button to toggle the cell\'s
+		cells in which you want to have the selected key applied. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s
 		pencil marks editing.
 	</string>
 
 	<string name="im_select_on_tap_hint">You\'re now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select
-		cell by tapping it, then press button to modify the selected cell. Press one of the <i>Corner</i> or <i>Central</i> pencil marks button to toggle the
+		cell by tapping it, then press button to modify the selected cell. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the
 		cell\'s pencil marks editing.
 	</string>
 
@@ -159,7 +159,7 @@
 		<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog.\n
 		<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap ona cell in which you want to have the selected number inserted.\n
 		<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard.\n
-		In any mode press one of the <i>Corner</i> or <i>Central</i> pencil marks button to toggle the cell\'s pencil marks editing."
+		In any mode press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing."
 	</string>
 
 
@@ -206,7 +206,7 @@
 	<string name="show_number_totals_summary">Displays count of each number placed.</string>
 
 	<string name="enable_double_marks">Enable Double Pencil Marks</string>
-	<string name="enable_central_marks_summary">Enables two types of pencil marks: Central (as the main ones) and Corner.</string>
+	<string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as the main ones) and Corner.</string>
 
 	<string name="fill_in_marks_summary">Enable “Fill in pencil marks” menu item.</string>
 

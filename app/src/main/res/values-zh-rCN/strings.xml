@@ -218,7 +218,7 @@
 	<string name="what_is_new">最新消息</string>
 
 	<string name="enable_double_marks">启用中心备注</string>
-	<string name="enable_central_marks_summary">启用中心注释作为第二种类型的注释。如果启用，所有角注释将显示在单元格的顶部和底部，中间将显示中心注释。</string>
+	<string name="enable_double_marks_summary">启用中心注释作为第二种类型的注释。如果启用，所有角注释将显示在单元格的顶部和底部，中间将显示中心注释。</string>
 	<string name="fill_in_marks_summary">启用“填充笔记”菜单。</string>
 
 	<string name="set_checkpoint">设置检查点</string>

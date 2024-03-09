@@ -89,8 +89,8 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 		// Adjust key text sizes
 		val third = h / 3f
 		mEnterNumberPaint.textSize = third * 2
-		mCornerMarksPaint.textSize = third * 1.5f
 		mCentralMarksPaint.textSize = third * 1.5f
+		mCornerMarksPaint.textSize = third * 1.5f
 		mNumbersPlacedPaint.textSize = third / 1.5f
 	}
 
@@ -138,6 +138,15 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 				}
 			}
 
+			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
+				mCentralMarksPaint.color = currentTextColor
+				// Small numbers, vertically/horizontally centered.
+				mCentralMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
+				textHeight = mTextBounds.height().toFloat()
+				textWidth = mCentralMarksPaint.measureText(number, 0, 1)
+				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCentralMarksPaint)
+			}
+
 			InputMethod.MODE_EDIT_CORNER_MARKS -> {
 				mCornerMarksPaint.color = currentTextColor
 				// Small numbers, vertically/horizontally centered, then offset based on col/row
@@ -161,15 +170,6 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 				canvas.drawText(
 					number, 0, 1, midX * offsetX - textWidth / 2, midY * offsetY + textHeight / 2, mCornerMarksPaint
 				)
-			}
-
-			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
-				mCentralMarksPaint.color = currentTextColor
-				// Small numbers, vertically/horizontally centered.
-				mCentralMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
-				textHeight = mTextBounds.height().toFloat()
-				textWidth = mCentralMarksPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCentralMarksPaint)
 			}
 		}
 	}

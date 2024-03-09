@@ -137,7 +137,7 @@
 	<string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry</string>
 	<string name="what_is_new">Co nowego?</string>
 	<string name="enable_double_marks">Włącz środkowe adnotacje</string>
-	<string name="enable_central_marks_summary">Włącza środkowe adnotacje jako drugi typ adnotacji. Jeśli ta opcja jest włączona, wszystkie narożne adnotacje będą wyświetlane na górze i na dole komórki, a adnotacje środkowe pośrodku.</string>
+	<string name="enable_double_marks_summary">Włącza środkowe adnotacje jako drugi typ adnotacji. Jeśli ta opcja jest włączona, wszystkie narożne adnotacje będą wyświetlane na górze i na dole komórki, a adnotacje środkowe pośrodku.</string>
 	<string name="fill_in_marks_summary">Włącz opcję \"Wypełnij adnotacje\"</string>
 	<string name="set_checkpoint">Zapisz punkt kontrolny</string>
 	<string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>

@@ -24,18 +24,18 @@ import org.moire.opensudoku.game.CellMarks
 import java.util.StringTokenizer
 
 abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
-	protected var mCornerMarksEntries: MutableList<MarksEntry> = ArrayList()
-	protected var mCentralMarksEntries: MutableList<MarksEntry> = ArrayList()
+	protected var mCentralMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
+	protected var mCornerMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		data.append(mCornerMarksEntries.size).append("|")
-		for (marksEntry in mCornerMarksEntries) {
+		data.append(mCentralMarksBeforeCommandEntries.size).append("|")
+		for (marksEntry in mCentralMarksBeforeCommandEntries) {
 			data.append(marksEntry.rowIndex).append("|")
 			data.append(marksEntry.colIndex).append("|")
 			marksEntry.marks.serialize(data)
 		}
-		data.append(mCentralMarksEntries.size).append("|")
-		for (marksEntry in mCentralMarksEntries) {
+		data.append(mCornerMarksBeforeCommandEntries.size).append("|")
+		for (marksEntry in mCornerMarksBeforeCommandEntries) {
 			data.append(marksEntry.rowIndex).append("|")
 			data.append(marksEntry.colIndex).append("|")
 			marksEntry.marks.serialize(data)
@@ -48,7 +48,7 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 		for (i in 0..<marksSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
-			mCornerMarksEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+			mCentralMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
 		}
 
 		// There are no tokens for secondary marks if deserializing data from before double marks existed.
@@ -59,16 +59,16 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 		for (i in 0..<marksSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
-			mCentralMarksEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+			mCornerMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
 		}
 	}
 
 	override fun undo(): Cell? {
-		for (marksEntry in mCornerMarksEntries) {
-			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).cornerMarks = marksEntry.marks
-		}
-		for (marksEntry in mCentralMarksEntries) {
+		for (marksEntry in mCentralMarksBeforeCommandEntries) {
 			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).centralMarks = marksEntry.marks
+		}
+		for (marksEntry in mCornerMarksBeforeCommandEntries) {
+			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).cornerMarks = marksEntry.marks
 		}
 		return null
 	}
@@ -76,8 +76,8 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 	protected fun saveOldMarks() {
 		for (row in 0..<CellCollection.SUDOKU_SIZE) {
 			for (col in 0..<CellCollection.SUDOKU_SIZE) {
-				mCornerMarksEntries.add(MarksEntry(row, col, cells.getCell(row, col).cornerMarks))
-				mCentralMarksEntries.add(MarksEntry(row, col, cells.getCell(row, col).centralMarks))
+				mCentralMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).centralMarks))
+				mCornerMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).cornerMarks))
 			}
 		}
 	}

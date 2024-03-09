@@ -54,8 +54,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	// to work properly in a ConstraintLayout, so it's simpler and more consistent in the UI to
 	// handle the toggle logic in the code here.
 	private lateinit var mEnterNumberButton: MaterialButton
-	private lateinit var mCornerMarksButton: MaterialButton
 	private lateinit var mCentralMarksButton: MaterialButton
+	private lateinit var mCornerMarksButton: MaterialButton
 	private lateinit var mSwitchModeButton: Button
 
 	private val mNumberButtonClicked = View.OnClickListener { v: View ->
@@ -71,16 +71,16 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 					}
 				}
 
-				MODE_EDIT_CORNER_MARKS -> if (selectedDigit == 0) {
-					mGame.setCellCornerMarks(selCell, CellMarks.EMPTY, true)
-				} else if (selectedDigit in 1..9) {
-					mGame.setCellCornerMarks(selCell, selCell.cornerMarks.toggleNumber(selectedDigit), true)
-				}
-
 				MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
 					mGame.setCellCentralMarks(selCell, CellMarks.EMPTY, true)
 				} else if (selectedDigit in 1..9) {
 					mGame.setCellCentralMarks(selCell, selCell.centralMarks.toggleNumber(selectedDigit), true)
+				}
+
+				MODE_EDIT_CORNER_MARKS -> if (selectedDigit == 0) {
+					mGame.setCellCornerMarks(selCell, CellMarks.EMPTY, true)
+				} else if (selectedDigit in 1..9) {
+					mGame.setCellCornerMarks(selCell, selCell.cornerMarks.toggleNumber(selectedDigit), true)
 				}
 			}
 		}
@@ -138,16 +138,16 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			this
 		}
 
-		mCornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
-			tag = MODE_EDIT_CORNER_MARKS
+		mCentralMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
+			tag = MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			this
 		}
 
-		mCentralMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
-			tag = MODE_EDIT_CENTRAL_MARKS
+		mCornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
+			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
@@ -189,23 +189,23 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		when (mEditMode) {
 			MODE_EDIT_VALUE -> {
 				mEnterNumberButton.isChecked = true
+				mCentralMarksButton.isChecked = false
 				mCornerMarksButton.isChecked = false
-				mCentralMarksButton.isChecked = false
 				mSelectedCell?.let { buttonsToCheck.add(it.value) }
-			}
-
-			MODE_EDIT_CORNER_MARKS -> {
-				mEnterNumberButton.isChecked = false
-				mCornerMarksButton.isChecked = true
-				mCentralMarksButton.isChecked = false
-				mSelectedCell?.let { buttonsToCheck = it.cornerMarks.marksValues }
 			}
 
 			MODE_EDIT_CENTRAL_MARKS -> {
 				mEnterNumberButton.isChecked = false
-				mCornerMarksButton.isChecked = false
 				mCentralMarksButton.isChecked = true
+				mCornerMarksButton.isChecked = false
 				mSelectedCell?.let { buttonsToCheck = it.centralMarks.marksValues }
+			}
+
+			MODE_EDIT_CORNER_MARKS -> {
+				mEnterNumberButton.isChecked = false
+				mCentralMarksButton.isChecked = false
+				mCornerMarksButton.isChecked = true
+				mSelectedCell?.let { buttonsToCheck = it.cornerMarks.marksValues }
 			}
 		}
 		val valuesUseCount = mGame.mCells.valuesUseCount

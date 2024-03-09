@@ -195,7 +195,7 @@
 	<string name="what_is_new">Quoi de neuf ?</string>
 
 	<string name="enable_double_marks">Activer les notes centrées</string>
-	<string name="enable_central_marks_summary">Active l’option Centrer les notes en tant que deuxième type de notes. Si cette option est activée, toutes les notes d’angle seront affichées en haut et en bas d’une cellule, et les notes centrales au milieu.</string>
+	<string name="enable_double_marks_summary">Active l’option Centrer les notes en tant que deuxième type de notes. Si cette option est activée, toutes les notes d’angle seront affichées en haut et en bas d’une cellule, et les notes centrales au milieu.</string>
 	<string name="fill_in_marks_summary">Activer l\'élément de menu "Remplir des notes"</string>
 
 	<string name="set_checkpoint">Établir un point de contrôle</string>

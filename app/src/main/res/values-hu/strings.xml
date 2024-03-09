@@ -218,7 +218,7 @@
 	<string name="what_is_new">Újdonságok</string>
 
 	<string name="enable_double_marks">A középső jegyzetek engedélyezése</string>
-	<string name="enable_central_marks_summary">A Jegyzetek középső beállítása második típusú jegyzetként. Ha engedélyezve van, az összes sarokjegyzet megjelenik a cella tetején és alján, a középső jegyzetek pedig középen.</string>
+	<string name="enable_double_marks_summary">A Jegyzetek középső beállítása második típusú jegyzetként. Ha engedélyezve van, az összes sarokjegyzet megjelenik a cella tetején és alján, a középső jegyzetek pedig középen.</string>
 	<string name="fill_in_marks_summary">\"Megjegyzések generálása\" menüpont engedélyezése.</string>
 
 	<string name="set_checkpoint">Állapot mentése</string>

@@ -67,9 +67,9 @@ abstract class AbstractCommand {
 				object : CommandCreatorFunction {
 					override fun create(): AbstractCommand = ClearAllMarksCommand()
 				}),
-			CommandDef(EditCellCornerMarksCommand::class.java.simpleName, "c2",
+			CommandDef(EditCellCentralMarksCommand::class.java.simpleName, "c2",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = EditCellCornerMarksCommand()
+					override fun create(): AbstractCommand = EditCellCentralMarksCommand()
 				}),
 			CommandDef(FillInMarksCommand::class.java.simpleName, "c3",
 				object : CommandCreatorFunction {
@@ -91,9 +91,9 @@ abstract class AbstractCommand {
 				object : CommandCreatorFunction {
 					override fun create(): AbstractCommand = FillInMarksWithAllValuesCommand()
 				}),
-			CommandDef(EditCellCentralMarksCommand::class.java.simpleName, "c8",
+			CommandDef(EditCellCornerMarksCommand::class.java.simpleName, "c8",
 				object : CommandCreatorFunction {
-					override fun create(): AbstractCommand = EditCellCentralMarksCommand()
+					override fun create(): AbstractCommand = EditCellCornerMarksCommand()
 				})
 		)
 

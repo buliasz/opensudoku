@@ -23,11 +23,11 @@ import java.util.StringTokenizer
 
 class EditCellCornerMarksCommand : AbstractSingleCellCommand {
 	private lateinit var mMarks: CellMarks
-	private lateinit var mOldMarks: CellMarks
+	private lateinit var mMarksBeforeCommand: CellMarks
 
 	constructor(cell: Cell, marks: CellMarks) : super(cell) {
 		mMarks = marks
-		mOldMarks = CellMarks()
+		mMarksBeforeCommand = CellMarks()
 	}
 
 	internal constructor()
@@ -35,22 +35,22 @@ class EditCellCornerMarksCommand : AbstractSingleCellCommand {
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
 		mMarks.serialize(data)
-		mOldMarks.serialize(data)
+		mMarksBeforeCommand.serialize(data)
 	}
 
 	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
 		super.deserialize(data, dataVersion)
 		mMarks = CellMarks.deserialize(data.nextToken())
-		mOldMarks = CellMarks.deserialize(data.nextToken())
+		mMarksBeforeCommand = CellMarks.deserialize(data.nextToken())
 	}
 
 	override fun execute() {
-		mOldMarks = cell.cornerMarks
+		mMarksBeforeCommand = cell.cornerMarks
 		cell.cornerMarks = mMarks
 	}
 
 	override fun undo(): Cell {
-		cell.cornerMarks = mOldMarks
+		cell.cornerMarks = mMarksBeforeCommand
 		return cell
 	}
 }

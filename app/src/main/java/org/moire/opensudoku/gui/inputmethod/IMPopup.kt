@@ -43,9 +43,9 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 	 * Occurs when user selects number in EditCellDialog.
 	 * Occurs when user edits marks in EditCellDialog
 	 */
-	private fun mOnCellUpdate(value: Int, cornerMarks: Array<Int>, centralMarks: Array<Int>) {
-		var manualRecorded = mGame.setCellCornerMarks(mSelectedCell, CellMarks.fromIntArray(cornerMarks), true)
-		manualRecorded = mGame.setCellCentralMarks(mSelectedCell, CellMarks.fromIntArray(centralMarks), !manualRecorded) || manualRecorded
+	private fun mOnCellUpdate(value: Int, centralMarks: Array<Int>, cornerMarks: Array<Int>) {
+		var manualRecorded = mGame.setCellCentralMarks(mSelectedCell, CellMarks.fromIntArray(centralMarks), true)
+		manualRecorded = mGame.setCellCornerMarks(mSelectedCell, CellMarks.fromIntArray(cornerMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
 			mGame.setCellValue(mSelectedCell, value, !manualRecorded)
 			mBoard.highlightedValue = value
@@ -87,8 +87,8 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 			ensureEditCellDialog()
 			mEditCellDialog!!.resetState()
 			mEditCellDialog!!.setNumber(cell.value)
-			mEditCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
 			mEditCellDialog!!.setCentralMarks(cell.centralMarks.marksValues)
+			mEditCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
 			val valuesUseCount = mGame.mCells.valuesUseCount
 			mEditCellDialog!!.setValueCount(valuesUseCount)
 			mEditCellDialog!!.show()

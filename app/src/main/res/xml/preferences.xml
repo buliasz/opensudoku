@@ -71,7 +71,7 @@
 		<SwitchPreference app:iconSpaceReserved="false"
 			android:defaultValue="true"
 			android:key="double_marks_enabled"
-			android:summary="@string/enable_central_marks_summary"
+			android:summary="@string/enable_double_marks_summary"
 			android:title="@string/enable_double_marks"/>
 		<SwitchPreference app:iconSpaceReserved="false"
 			android:defaultValue="false"

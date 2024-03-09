@@ -192,7 +192,7 @@
 
 	<string name="current_developers_label">Sviluppatore attuale</string>
 	<string name="enable_double_marks">Abilita note centrali</string>
-	<string name="enable_central_marks_summary">Abilita le note centrali come secondo tipo di note. Se abilitato, tutte le note d\'angolo verranno visualizzate nella parte superiore e inferiore di una cella e le note centrali al centro.</string>
+	<string name="enable_double_marks_summary">Abilita le note centrali come secondo tipo di note. Se abilitato, tutte le note d\'angolo verranno visualizzate nella parte superiore e inferiore di una cella e le note centrali al centro.</string>
 	<string name="fill_in_marks_summary">Abilita il menu \"Riempi nelle note\".</string>
 	<string name="import_title">Importa</string>
 	<string name="importing_from">Importazione di puzzle da %s</string>

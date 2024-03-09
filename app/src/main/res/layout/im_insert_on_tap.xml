@@ -135,10 +135,22 @@
 		android:contentDescription="@string/cell_value"
 		app:layout_constraintDimensionRatio="1:1"
 		app:layout_constraintTop_toTopOf="@id/button_3"
-		app:layout_constraintBottom_toTopOf="@id/corner_mark"
+		app:layout_constraintBottom_toTopOf="@id/central_mark"
 		app:layout_constraintStart_toEndOf="@+id/button_3"
 		app:layout_constraintEnd_toStartOf="@+id/button_clear"
 		app:layout_constraintVertical_bias="0.0"/>
+
+	<org.moire.opensudoku.gui.IconButton android:id="@+id/central_mark"
+		style="@style/keypadButton"
+		app:icon="@drawable/ic_central_mark"
+		android:contentDescription="@string/central_marks"
+		app:layout_constraintDimensionRatio="1:1"
+		app:layout_constraintHorizontal_bias="0.5"
+		app:layout_constraintTop_toBottomOf="@+id/enter_number"
+		app:layout_constraintBottom_toTopOf="@+id/corner_mark"
+		app:layout_constraintStart_toStartOf="@+id/enter_number"
+		app:layout_constraintEnd_toEndOf="@+id/enter_number"
+	/>
 
 	<org.moire.opensudoku.gui.IconButton android:id="@+id/corner_mark"
 		style="@style/keypadButton"
@@ -146,21 +158,10 @@
 		android:contentDescription="@string/corner_mark"
 		app:layout_constraintDimensionRatio="1:1"
 		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/enter_number"
-		app:layout_constraintBottom_toTopOf="@+id/central_mark"
-		app:layout_constraintStart_toStartOf="@+id/enter_number"
-		app:layout_constraintEnd_toEndOf="@+id/enter_number"
-	/>
-
-	<org.moire.opensudoku.gui.IconButton android:id="@+id/central_mark"
-		style="@style/keypadButton"
-		app:icon="@drawable/ic_central_mark"
-		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/corner_mark"
+		app:layout_constraintTop_toBottomOf="@+id/central_mark"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintStart_toStartOf="@id/corner_mark"
-		app:layout_constraintEnd_toEndOf="@+id/corner_mark"
+		app:layout_constraintStart_toStartOf="@id/central_mark"
+		app:layout_constraintEnd_toEndOf="@+id/central_mark"
 	/>
 
 	<org.moire.opensudoku.gui.IconButton android:id="@+id/button_clear"
@@ -184,9 +185,9 @@
 		android:insetRight="4dp"
 		android:textSize="16sp"
 		app:layout_constraintDimensionRatio="1:2"
-		app:layout_constraintTop_toTopOf="@+id/corner_mark"
+		app:layout_constraintTop_toTopOf="@+id/central_mark"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintStart_toEndOf="@+id/corner_mark"
+		app:layout_constraintStart_toEndOf="@+id/central_mark"
 		app:layout_constraintEnd_toEndOf="parent"
 	/>
 </androidx.constraintlayout.widget.ConstraintLayout>

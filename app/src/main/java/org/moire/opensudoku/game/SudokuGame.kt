@@ -168,22 +168,22 @@ class SudokuGame(initialCells: CellCollection) {
 	}
 
 	/**
-	 * Sets corner marks attached to the given cell.
+	 * Sets central marks attached to the given cell.
 	 */
-	fun setCellCornerMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
-		if (cell.isEditable && cell.cornerMarks != marks) {
-			executeCommand(EditCellCornerMarksCommand(cell, marks), isManual)
+	fun setCellCentralMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
+		if (cell.isEditable && cell.centralMarks != marks) {
+			executeCommand(EditCellCentralMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
 	}
 
 	/**
-	 * Sets central marks attached to the given cell.
+	 * Sets corner marks attached to the given cell.
 	 */
-	fun setCellCentralMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
-		if (cell.isEditable && cell.centralMarks != marks) {
-			executeCommand(EditCellCentralMarksCommand(cell, marks), isManual)
+	fun setCellCornerMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
+		if (cell.isEditable && cell.cornerMarks != marks) {
+			executeCommand(EditCellCornerMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
@@ -291,8 +291,8 @@ class SudokuGame(initialCells: CellCollection) {
 				if (cell.isEditable) {
 					cell.value = 0
 				}
-				cell.cornerMarks = CellMarks()
 				cell.centralMarks = CellMarks()
+				cell.cornerMarks = CellMarks()
 			}
 		}
 		commandStack = CommandStack(mCells)

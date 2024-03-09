@@ -238,8 +238,8 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		cells.addAll(listOf(*cell.column!!.cells))
 		cells.addAll(listOf(*cell.sector!!.cells))
 		for (c in cells) {
-			c!!.cornerMarks = c.cornerMarks.removeNumber(number)
-			c.centralMarks = c.centralMarks.removeNumber(number)
+			c!!.centralMarks = c.centralMarks.removeNumber(number)
+			c.cornerMarks = c.cornerMarks.removeNumber(number)
 		}
 	}
 
