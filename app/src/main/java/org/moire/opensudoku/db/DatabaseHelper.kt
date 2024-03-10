@@ -170,15 +170,13 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 
 		if (oldVersion < 11) {
 			db.execSQL("ALTER TABLE folder RENAME TO $FOLDERS_TABLE_NAME; ")
-			convertPuzzlesTableToV11(db)
-		}
-
-		if (oldVersion < 12) {
+			convertPuzzlesTableToLatest(db)
+		} else if (oldVersion < 12) {
 			db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME ADD COLUMN ${Column.MISTAKE_COUNTER} INTEGER DEFAULT 0;")
 		}
 	}
 
-	private fun convertPuzzlesTableToV11(db: SQLiteDatabase) {
+	private fun convertPuzzlesTableToLatest(db: SQLiteDatabase) {
 		createPuzzlesTable(db)
 
 		val oldColumns = arrayOf(
