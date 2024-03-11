@@ -97,7 +97,7 @@
 
 	<string name="undo">Undo</string>
 	<string name="clear_all_marks">Clear all pencil marks</string>
-	<string name="fill_in_marks">Fill in main pencil marks</string>
+	<string name="fill_in_marks">Fill in pencil marks</string>
 	<string name="restart">Restart</string>
 	<string name="congrats">Congratulations, you have solved the puzzle!\nDuration: %1$s\nMistake count: %2$d</string>
 	<string name="restart_confirm">Are you sure you want to restart this game?</string>
@@ -323,7 +323,7 @@
 		folder?
 	</string>
 
-	<string name="fill_all_marks">Fill in main pencil marks with all values</string>
+	<string name="fill_all_marks">Fill in pencil marks with all values</string>
 
 	<string name="sort_order_ascending" translatable="false">ASC
 	</string>
