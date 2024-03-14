@@ -48,6 +48,13 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	private var mSelectedCell: Cell? = null
 	private lateinit var mClearButton: IconButton
 	private var mEditMode = MODE_EDIT_VALUE
+		set(value) {
+			field = if (value == MODE_EDIT_CORNER_MARKS && !mControlPanel.isDoubleMarksEnabled) {
+				MODE_EDIT_VALUE
+			} else {
+				value
+			}
+		}
 
 	// Conceptually these behave like RadioButtons. However, it's difficult to style a RadioButton
 	// without re-implementing all the drawables, and they would require a custom parent layout
@@ -57,6 +64,15 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	private lateinit var mCentralMarksButton: MaterialButton
 	private lateinit var mCornerMarksButton: MaterialButton
 	private lateinit var mSwitchModeButton: Button
+
+	override val nameResID: Int
+		get() = R.string.select_on_tap
+	override val helpResID: Int
+		get() = R.string.im_select_on_tap_hint
+	override val abbrName: String
+		get() = mContext.getString(R.string.select_on_tap_abbr)
+	override val switchModeButton: Button
+		get() = mSwitchModeButton
 
 	private val mNumberButtonClicked = View.OnClickListener { v: View ->
 		val selectedDigit = v.tag as Int
@@ -151,7 +167,6 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			isVisible = areDoubleMarksEnabled
 			this
 		}
 
@@ -160,15 +175,6 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 
 		return controlPanel
 	}
-
-	override val nameResID: Int
-		get() = R.string.select_on_tap
-	override val helpResID: Int
-		get() = R.string.im_select_on_tap_hint
-	override val abbrName: String
-		get() = mContext.getString(R.string.select_on_tap_abbr)
-	override val switchModeButton: Button
-		get() = mSwitchModeButton
 
 	override fun onActivated() {
 		onCellSelected(if (mBoard.isReadOnly) null else mBoard.mSelectedCell)
@@ -234,6 +240,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	override fun onRestoreState(savedState: StateBundle) {
 		mEditMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
 		if (isInputMethodViewCreated) {
+			mSwitchModeButton.isEnabled = mControlPanel.imInsertOnTap.isEnabled || mControlPanel.imPopup.isEnabled
+			mCornerMarksButton.isVisible = mControlPanel.isDoubleMarksEnabled
 			update()
 		}
 	}

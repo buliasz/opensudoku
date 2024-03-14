@@ -33,6 +33,7 @@ class IMControlPanel : LinearLayout {
 	val imPopup: IMPopup = IMPopup(this)
 	val imInsertOnTap: IMInsertOnTap = IMInsertOnTap(this)
 	val imSelectOnTap: IMSelectOnTap = IMSelectOnTap(this)
+	var isDoubleMarksEnabled: Boolean = true
 	private var mContext: Context
 	private lateinit var mBoard: SudokuBoardView
 	private lateinit var mGame: SudokuGame

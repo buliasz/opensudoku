@@ -155,14 +155,11 @@ class SudokuGame(initialCells: CellCollection) {
 
 		if (isManual && value > 0) {
 			val isValid = if (checkIndirectErrors) cell.matchesSolution else mCells.validate()
-
-			if (isValid && mCells.valuesUseCount[value] == 9) {
-				onDigitFinishedManuallyListener?.invoke(value)
-			}
-
 			if (!isValid) {
 				onInvalidDigitEnteredListener?.invoke()
 				mistakeCounter += 1
+			} else if (mCells.valuesUseCount[value] == 9 && !mCells.hasMistakes) {
+				onDigitFinishedManuallyListener?.invoke(value)
 			}
 		}
 	}

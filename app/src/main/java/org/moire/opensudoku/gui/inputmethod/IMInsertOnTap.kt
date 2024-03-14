@@ -150,7 +150,6 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			mCornerMarksButton = this
-			isVisible = areDoubleMarksEnabled
 		}
 
 		mSwitchModeButton = controlPanel.findViewById(R.id.single_number_switch_input_mode)
@@ -268,6 +267,8 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		mSelectedNumber = savedState.getInt("selectedNumber", 0)
 		mEditMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
 		if (isInputMethodViewCreated) {
+			mSwitchModeButton.isEnabled = mControlPanel.imPopup.isEnabled || mControlPanel.imSelectOnTap.isEnabled
+			mCornerMarksButton.isVisible = mControlPanel.isDoubleMarksEnabled
 			update()
 		}
 	}

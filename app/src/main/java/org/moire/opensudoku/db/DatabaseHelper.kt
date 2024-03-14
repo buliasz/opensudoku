@@ -28,7 +28,6 @@ import org.moire.opensudoku.BuildConfig
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.command.CommandStack
 import java.time.Instant
 
 /**
@@ -202,15 +201,16 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 				put(Column.TIME, cursor.getLong(4))
 				put(Column.LAST_PLAYED, cursor.getLong(5))
 				val cellsData = cursor.getString(6)
-				val (cells, dataVersion) = CellCollection.deserialize(cellsData)
-				put(Column.ORIGINAL_VALUES, cells.originalValues)
 				put(Column.CELLS_DATA, cellsData)
-				val commandStackData = cursor.getString(7)
-				with(CommandStack(cells)) {
-					deserialize(commandStackData, dataVersion)
-					put(Column.COMMAND_STACK, serialize())
-				}
+				put(Column.COMMAND_STACK, cursor.getString(7))
 				put(Column.USER_NOTE, cursor.getString(8))
+				if (cellsData.length == 81) {
+					put(Column.ORIGINAL_VALUES, cellsData)
+				} else {
+					val (cells, _) = CellCollection.deserialize(cellsData)
+					put(Column.ORIGINAL_VALUES, cells.originalValues)
+				}
+
 				db.insert(PUZZLES_TABLE_NAME, null, this)
 			}
 		}

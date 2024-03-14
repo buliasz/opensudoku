@@ -23,6 +23,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.core.view.isVisible
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
@@ -63,14 +64,15 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 				cellUpdateCallback = ::mOnCellUpdate
 				setOnDismissListener(mOnPopupDismissedListener)
 				setShowNumberTotals(showDigitCount)
-				areDoubleMarksEnabled = this@IMPopup.areDoubleMarksEnabled
 				setHighlightCompletedValues(highlightCompletedValues)
 				mDigitButtons = mNumberButtons
 				this
 			}
-		} else { // update only volatile properties from the abstract class
-			mEditCellDialog?.areDoubleMarksEnabled = areDoubleMarksEnabled
 		}
+
+		// update only volatile properties from the abstract class
+		mSwitchModeButton.isEnabled = mControlPanel.imInsertOnTap.isEnabled || mControlPanel.imSelectOnTap.isEnabled
+		mEditCellDialog?.mCornerMarksButton?.isVisible = mControlPanel.isDoubleMarksEnabled
 	}
 
 	override fun onActivated() {

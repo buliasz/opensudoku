@@ -218,12 +218,10 @@ class SudokuPlayActivity : ThemedActivity() {
 		mIMPopup.isEnabled = (gameSettings.getBoolean("im_popup", true))
 		mIMPopup.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
 		mIMPopup.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
-		mIMPopup.areDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 
 		mIMInsertOnTap.isEnabled = (gameSettings.getBoolean("insert_on_tap", true))
 		mIMInsertOnTap.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
 		mIMInsertOnTap.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
-		mIMInsertOnTap.areDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mIMInsertOnTap.bidirectionalSelection = gameSettings.getBoolean("bidirectional_selection", true)
 		mIMInsertOnTap.highlightSimilar = gameSettings.getBoolean("highlight_similar", true)
 		mIMInsertOnTap.onSelectedNumberChangedListener = onSelectedNumberChangedListener
@@ -231,9 +229,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		mIMSelectOnTap.isEnabled = (gameSettings.getBoolean("select_on_tap", true))
 		mIMSelectOnTap.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
 		mIMSelectOnTap.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
-		mIMSelectOnTap.areDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mIMSelectOnTap.isMoveCellSelectionOnPress = (moveCellSelectionOnPress)
 
+		mIMControlPanel.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mIMControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		mIMControlPanelStatePersister.restoreState(mIMControlPanel)
 		if (!mSudokuBoard.isReadOnly) {

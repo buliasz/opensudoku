@@ -23,7 +23,6 @@ import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.NumberButton
@@ -51,14 +50,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	private var mHighlightCompletedValues = false
 	private val mEnterNumberButton: MaterialButton
 	private val mCentralMarksButton: MaterialButton
-	private val mCornerMarksButton: MaterialButton
-	var areDoubleMarksEnabled: Boolean = true
-		set(newValue) {
-			if (newValue != field) {
-				field = newValue
-				mCornerMarksButton.isVisible = newValue
-			}
-		}
+	val mCornerMarksButton: MaterialButton
 
 	/**
 	 * Callback to be invoked when user selects a new cell value and/or central/corner marks.
@@ -170,7 +162,6 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			isVisible = areDoubleMarksEnabled
 			this
 		}
 
