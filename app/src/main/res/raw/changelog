@@ -1,11 +1,7 @@
 <html>
 <head></head>
 <body>
-  <b>4.1.X</b>
-  <ul>
-    <li>Puzzle scan / OCR implemented (used Nik Clayton's Java version MR as a base).</li>
-  </ul>
-  <b>4.0.X</b>
+  <b>4.0.1</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
     <li>Added double (central and corner) pencil marks support (used Nik Clayton's draft as a base).</li>
