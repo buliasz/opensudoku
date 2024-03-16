@@ -1,7 +1,7 @@
 <html>
 <head></head>
 <body>
-  <b>4.0.0 RC2</b>
+  <b>4.0.0</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
     <li>Added double (central and corner) pencil marks support (used Nik Clayton's draft as a base).</li>
