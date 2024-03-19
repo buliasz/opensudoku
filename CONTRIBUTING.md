@@ -8,6 +8,11 @@ First, see if your issue haven’t been yet reported
 discuss the change you wish to make via [a new
 issue](https://gitlab.com/opensudoku/opensudoku/issues/new).
 
+## Contributing Translations
+
+Interested in help to translate Open Sudoku? You can contribute in our
+[Weblate team](https://hosted.weblate.org/projects/opensudoku/).
+
 ## Contributing Code
 
 By default, merge requests should be opened against the **develop** branch
