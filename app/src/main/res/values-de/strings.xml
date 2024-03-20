@@ -73,7 +73,7 @@
 
 	<string name="undo">Undo</string>
 	<string name="clear_all_marks">Alle Kandidatenlisten löschen</string>
-	<string name="fill_in_marks">Kandidaten eintragen</string>
+	<string name="fill_in_marks">Füllen der Kandidatenlisten</string>
 	<string name="restart">Spiel neu starten</string>
 	<string name="congrats">Herzlichen Glückwunsch, Sie haben das Sudoku-Rätsel gelöst.\nDauer: %1$s\nAnzahl der Fehler: %2$d</string>
 	<string name="restart_confirm">Möchten Sie dieses Spiel wirklich neu starten?</string>
@@ -161,7 +161,7 @@
 	<string name="current_developers_label">Aktive Entwickler</string>
 	<string name="enable_double_marks">Zusatz-Kandidatenlisten aktivieren</string>
 	<string name="enable_double_marks_summary">Wenn diese Option aktiviert ist, werden die Werte der Zusatz-Kandidatenliste in der oberen und unteren Zeile und die Haupt-Kandidatenliste wird in der mittleren Zeile der Zelle angezeigt. \t</string>
-	<string name="fill_in_marks_summary">Menüpunkt \"Kandidaten eintragen\" im Spielmenü anzeigen</string>
+	<string name="fill_in_marks_summary">Menüpunkt \"Füllen der Kandidatenlisten\" im Spielmenü aktivieren.</string>
 	<string name="import_title">Import</string>
 	<string name="importing_from">Importieren von Rätseln aus %s</string>
 	<string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
