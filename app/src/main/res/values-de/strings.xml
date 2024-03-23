@@ -19,7 +19,7 @@
 
 <resources>
 	<string name="app_name">Open Sudoku</string>
-	<string name="edit_puzzle">Sudoku-Rätsel bearbeiten</string>
+	<string name="edit_puzzle">Rätsel bearbeiten</string>
 
 	<string name="version">Version: %s</string>
 	<string name="send_me_bugs">Falls Sie einen Fehler finden, den Sie gerne behoben haben möchten oder falls Sie
@@ -30,9 +30,9 @@
 	<string name="close">Schließen</string>
 	<string name="clear">Löschen</string>
 	<string name="save">Speichern</string>
-	<string name="discard">Abwerfen</string>
+	<string name="discard">Verwerfen</string>
 
-	<string name="get_more_puzzles_online">Mehr Sudoku-Rätsel herunterladen</string>
+	<string name="get_more_puzzles_online">Mehr Rätsel herunterladen</string>
 
 	<string name="name">Name:</string>
 	<string name="note">Notiz:</string>
@@ -47,7 +47,7 @@
 	<string name="rename_folder_title">%s umbenennen</string>
 	<string name="delete_folder_title">%s löschen</string>
 	<string name="delete_folder_confirm">Möchten Sie diesen Ordner wirklich löschen?</string>
-	<string name="n_puzzles">%d Sudoku-Rätsel</string>
+	<string name="n_puzzles">%d Rätsel</string>
 	<string name="all_solved">alles gelöst</string>
 	<string name="n_unsolved">%d neu</string>
 	<string name="n_playing">%d in Bearbeitung</string>
@@ -60,22 +60,22 @@
 	<string name="at_time">um %s</string>
 	<string name="yesterday_at_time">gestern um %s</string>
 	<string name="on_date">am %s</string>
-	<string name="add_puzzle">Sudoku-Rätsel hinzufügen</string>
+	<string name="add_puzzle">Rätsel hinzufügen</string>
 	<string name="filter">Filtern</string>
 	<string name="filter_by_game_state">Filtern nach Spiel-Status</string>
 	<string name="folders">Ordner</string>
-	<string name="delete_puzzle_confirm">Möchten Sie dieses Sudoku-Rätsel wirklich löschen?</string>
-	<string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Sudoku-Rätsel wirklich zurücksetzen?</string>
-	<string name="play_puzzle">Dieses Sudoku-Rätsel spielen</string>
-	<string name="reset_puzzle">Sudoku-Rätsel zurücksetzen</string>
-	<string name="delete_puzzle">Sudoku-Rätsel löschen</string>
+	<string name="delete_puzzle_confirm">Möchten Sie dieses Rätsel wirklich löschen?</string>
+	<string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Rätsel wirklich zurücksetzen?</string>
+	<string name="play_puzzle">Rätsel spielen</string>
+	<string name="reset_puzzle">Rätsel zurücksetzen</string>
+	<string name="delete_puzzle">Rätsel löschen</string>
 	<string name="filter_active">Gefiltert: %s</string>
 
 	<string name="undo">Undo</string>
 	<string name="clear_all_marks">Alle Kandidatenlisten löschen</string>
 	<string name="fill_in_marks">Füllen der Kandidatenlisten</string>
 	<string name="restart">Spiel neu starten</string>
-	<string name="congrats">Herzlichen Glückwunsch, Sie haben das Sudoku-Rätsel gelöst.\nDauer: %1$s\nAnzahl der Fehler: %2$d</string>
+	<string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst. Dauer: %1$s Anzahl der Fehler: %2$d</string>
 	<string name="restart_confirm">Möchten Sie dieses Spiel wirklich neu starten?</string>
 	<string name="well_done">Gut gemacht!</string>
 	<string name="clear_all_marks_confirm">Möchten Sie wirklich alle Kandidatenlisten löschen?</string>
@@ -126,12 +126,12 @@
 	<string name="show_time">Zeige Spielzeit</string>
 	<string name="show_time_summary">Zeige Zeit, während das Spiel läuft.</string>
 
-	<string name="puzzle_inserted">Das neue Sudoku-Rätsel wurde gespeichert.</string>
-	<string name="puzzle_updated">Das Sudoku-Rätsel wurde aktualisiert.</string>
+	<string name="puzzle_inserted">Das neue Rätsel wurde gespeichert.</string>
+	<string name="puzzle_updated">Das Rätsel wurde aktualisiert.</string>
 
 	<string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
-	<string name="puzzles_saved">Die Sudoku-Rätsel wurden im Ordner %s gespeichert.</string>
-	<string name="no_puzzles_found">Keine Sudoku-Rätsel gefunden.</string>
+	<string name="puzzles_saved">Die Rätsel wurden im Ordner %s gespeichert.</string>
+	<string name="no_puzzles_found">Keine Rätsel gefunden.</string>
 	<string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
 	<string name="invalid_format">Unbekanntes Format, importieren wurde abgebrochen.</string>
 
@@ -144,7 +144,7 @@
 	<string name="export">Export</string>
 	<string name="export_folder">Exportiere Ordner</string>
 	<string name="export_all_folders">Exportiere alle Ordner</string>
-	<string name="importing_status">Importiere Sudoku-Rätsel %1$d/%2$d…</string>
+	<string name="importing_status">Importiere Rätsel %1$d/%2$d…</string>
 	<string name="exporting">Aus dem Ordner \'%s\'…</string>
 	<string name="exported_num">%1$d/%2$d Rätsel exportiert…</string>
 	<string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten.</string>
@@ -152,7 +152,7 @@
 	<string name="highlight_completed_values_summary">Markiere Zahlen, die bereits vollständig eingegeben wurden.</string>
 	<string name="theme">Farbschema</string>
 	<string name="select_theme">Farbschema auswählen</string>
-	<string name="puzzles_have_been_exported">Sudoku-Rätsel wurden nach %s exportiert.</string>
+	<string name="puzzles_have_been_exported">Rätsel wurden nach %s exportiert.</string>
 	<!-- localization of default folder names -->
 	<string name="difficulty_hard">Schwer</string>
 	<string name="difficulty_medium">Mittel</string>
@@ -202,16 +202,16 @@
 	<string name="default_colorBackground">Hintergrund ungerader Block</string>
 
 	<string name="resume">Fortsetzen</string>
-	<string name="show_puzzle_lists_on_startup_summary">Sudoku-Liste zum Start anzeigen und Titelbildschirm überspringen.</string>
-	<string name="show_puzzle_lists_on_startup_title">Sudoku-Liste zum Start anzeigen</string>
-	<string name="solve_puzzle">Puzzle lösen</string>
+	<string name="show_puzzle_lists_on_startup_summary">Rätsellisten zum Start anzeigen und Titelbildschirm überspringen.</string>
+	<string name="show_puzzle_lists_on_startup_title">Rätsellisten zum Start anzeigen</string>
+	<string name="solve_puzzle">Rätsel lösen</string>
 	<string name="solve_puzzle_confirm">Möchten Sie die Lösung wirklich sehen?</string>
 	<string name="sort">Sortieren</string>
 	<string name="sort_creation_date">Erstellungsdatum</string>
-	<string name="sort_last_played">Zuletzt gespiele</string>
+	<string name="sort_last_played">Zuletzt gespielt</string>
 	<string name="sort_play_time">Spielzeit</string>
-	<string name="sort_puzzles_by">Puzzles sortieren nach</string>
-	<string name="puzzle_lists">Sudokulisten</string>
+	<string name="sort_puzzles_by">Rätsel sortieren nach</string>
+	<string name="puzzle_lists">Rätsellisten</string>
 	<string name="theme_amethyst">Amethyst</string>
 	<string name="theme_crystal">Kristall</string>
 	<string name="theme_default">Dunkel</string>
@@ -236,8 +236,8 @@
 	<string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
 	<string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %s.</string>
 	<string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
-	<string name="puzzle_has_no_solution">Dieses Puzzle hat keine Lösung.</string>
-	<string name="puzzle_solvable">Dieses Puzzle hat eine Lösung.</string>
+	<string name="puzzle_has_no_solution">Dieses Rätsel hat keine Lösung.</string>
+	<string name="puzzle_solvable">Dieses Rätsel hat eine Lösung.</string>
 	<string name="remove_marks_summary">Bei Eingabe einer Zahl in eine Zelle werden automatisch die Kandidatenlisten in den Zellen der gleichen Spalte, Zeile und Quadrat bereinigt.</string>
 	<string name="remove_marks_title">Kandidatenlisten bereinigen</string>
 	<string name="app_startup_category">Appstart</string>
@@ -247,17 +247,17 @@
 	<string name="app_color_primary_summary">Diese Farbe wird für den Hintergrund der Titelzeile genutzt</string>
 	<string name="pasted_from_clipboard">Aus der Zwischenablage eingefügt</string>
 	<string name="copied_to_clipboard">In die Zwischenablage kopiert</string>
-	<string name="invalid_puzzle_format">Ungültiges Puzzleformat</string>
+	<string name="invalid_puzzle_format">Ungültiges Rätselformat</string>
 	<string name="invalid_mime_type">Ungültiger MIME-Typ, bitte überprüfen Sie den Inhalt der Zwischenablage</string>
 	<string name="reset_all_puzzles">Alle zurücksetzen</string>
 	<string name="reset_all_puzzles_confirm">Bist du sicher, dass du alle Rätsel in diesem Ordner zurücksetzen möchtest?</string>
-	<string name="fill_all_marks">Füllen der Kandidatenlisten mit allen Werten</string>
+	<string name="fill_all_marks">Kandidaten eintragen - 1..9</string>
 	<string name="press_color_to_apply">Drücken Sie zum Anwenden auf Farbe</string>
 	<string name="dark_mode_light">Light-Modus</string>
 	<string name="dark_mode_dark">Dunkler Modus</string>
 	<string name="dark_mode_system">Hell-/Dunkelmodus des Systems verwenden</string>
 	<string name="disabled_by_theme">Ausgewähltes Thema legt den Modus fest</string>
-	<string name="theme_custom_light">Benutzerdefiniertes Lichtdesign</string>
+	<string name="theme_custom_light">Benutzerdefiniertes Design</string>
 	<string name="pref_border_title">Zellen-Ränder</string>
 	<string name="pref_border_summary">Rahmenfarben um Zellen und 3x3-Kästchen</string>
 	<string name="pref_touched_title">Berührte Zellen</string>
@@ -273,7 +273,7 @@
 	<string name="processing_input_file">Verarbeiten der Eingabedatei</string>
 	<string name="do_you_want_to_save_anyway">Drücken Sie OK, wenn Sie es trotzdem speichern möchten.</string>
 	<string name="press_ok_to_save">Klicken Sie auf OK, um das Rätsel zu speichern.</string>
-	<string name="import_puzzles_found">%d rätsel gefunden…</string>
+	<string name="import_puzzles_found">%d Rätsel gefunden…</string>
 	<string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
 	<string name="sudoku_board_widget">Sudoku-Board-Widget</string>
 	<string name="folder_name">Name des Ordners</string>
@@ -281,5 +281,5 @@
 	<string name="puzzle_selection_position">Position der Rätselauswahl %d</string>
 	<string name="central_marks">Haupt-Kandidatenlisten</string>
 	<string name="cell_value">Zellenwert</string>
-	<string name="user_note_value">Wert der Benutzernotiz</string>
+	<string name="user_note_value">Eingabe ihrer Notizen hier</string>
 </resources>
