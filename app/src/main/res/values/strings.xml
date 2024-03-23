@@ -37,6 +37,7 @@
 
 	<string name="localization_contributors_label">Localization Contributors</string>
 	<string name="localization_contributors" translatable="false">
+		Rainer Popella\n
 		Vit Hnilica\n
 		Martin Sobola\n
 		Martin Helff\n

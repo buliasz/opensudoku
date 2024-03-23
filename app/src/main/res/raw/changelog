@@ -1,7 +1,7 @@
 <html>
 <head></head>
 <body>
-  <b>4.0.0 RC2</b>
+  <b>4.0.1</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
     <li>Added double (central and corner) pencil marks support (used Nik Clayton's draft as a base).</li>
@@ -14,6 +14,7 @@
     <li>Added sound notification when wrong value is entered.</li>
     <li>Added support for Sudoku Exchange "Puzzle Bank" format import.</li>
     <li>Added Polish translation.</li>
+    <li>Updated german translation. Thanks @RainerPopella!</li>
     <li>Automatically close current puzzle after it is solved.</li>
     <li>Import/export speed-up and fixes. Supports big amounts now</li>
     <li>Prevent creating duplicate puzzles on import.</li>
