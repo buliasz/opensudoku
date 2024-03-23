@@ -190,7 +190,6 @@ class FolderListActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
-		val intent: Intent
 		when (item.itemId) {
 			MenuItems.ADD.id -> {
 				addFolderDialog.show(supportFragmentManager, "AddFolderDialog")
