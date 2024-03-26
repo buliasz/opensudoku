@@ -18,10 +18,9 @@
 
 package org.moire.opensudoku.gui.fragments
 
-import android.annotation.SuppressLint
-import android.content.ClipboardManager
 import android.app.Dialog
 import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.DialogInterface
 import android.os.Bundle
 import android.widget.Toast
@@ -31,39 +30,30 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.CellCollection
 
-class CopyToClpDialogFragment(private val mDatabase: SudokuDatabase, private val mClipboard: ClipboardManager, val updateList: () -> Unit) :
-	DialogFragment() {
+class CopyToClpDialogFragment(private val mDatabase: SudokuDatabase, private val mClipboard: ClipboardManager) : DialogFragment() {
 	var puzzleID: Long = 0
 	private var checkedItemIndex: Int = 0
 
-	@SuppressLint("StringFormatInvalid")
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
-
-		//.setIcon(R.drawable.ic_share)
-		.setTitle(R.string.copy_to_clp)
-
-		.setSingleChoiceItems(R.array.puzzle_value_types, checkedItemIndex) { _: DialogInterface?, whichButton: Int ->
-			checkedItemIndex = whichButton
-		}
-
-		.setPositiveButton(android.R.string.copy) { _: DialogInterface?, _: Int ->
-			val serializedValues: String
-			val puzzle = mDatabase.getPuzzle(puzzleID)!!
-			val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
-			if (selectedItem == getString(R.string.puzzle_value_initial)) {
-				serializedValues = puzzle.mCells.originalValues
-			} else {
-				val cells = puzzle.mCells
-				serializedValues = cells.serialize(CellCollection.DATA_VERSION_PLAIN)
+			.setTitle(R.string.copy_to_clp)
+			.setSingleChoiceItems(R.array.puzzle_value_types, checkedItemIndex) { _: DialogInterface?, whichButton: Int ->
+				checkedItemIndex = whichButton
 			}
-			val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedValues)
-			mClipboard.setPrimaryClip(clipData)
-			Toast.makeText(activity, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
-			updateList()
-		}
-
-		.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
+			.setPositiveButton(android.R.string.copy) { _: DialogInterface?, _: Int ->
+				val serializedValues: String
+				val puzzle = mDatabase.getPuzzle(puzzleID)!!
+				val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
+				serializedValues = if (selectedItem == getString(R.string.puzzle_value_initial)) {
+					puzzle.mCells.originalValues
+				} else {
+					puzzle.mCells.serialize(CellCollection.DATA_VERSION_PLAIN)
+				}
+				val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedValues)
+				mClipboard.setPrimaryClip(clipData)
+				Toast.makeText(activity, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
+			}
+			.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 
 		return builder.create()
 	}

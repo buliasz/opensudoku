@@ -33,7 +33,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.fragments.CopyToClpDialogFragment
 import org.moire.opensudoku.gui.fragments.DeletePuzzleDialogFragment
@@ -137,7 +136,7 @@ class PuzzleListActivity : ThemedActivity() {
 		filterDialog = FilterDialogFragment(mListFilter, settings, ::updateList)
 		sortDialog = SortDialogFragment(mListSorter, settings, ::updateList)
 		resetAllDialog = ResetAllDialogFragment(mDatabase, mFolderID, ::updateList)
-		copyToClpDialog = CopyToClpDialogFragment(mDatabase, mClipboard, ::updateList)
+		copyToClpDialog = CopyToClpDialogFragment(mDatabase, mClipboard)
 
 		val factory = LayoutInflater.from(this)
 		editUserNoteDialog = EditUserNoteDialogFragment(factory, mDatabase, ::updateList)
@@ -164,7 +163,6 @@ class PuzzleListActivity : ThemedActivity() {
 		resetPuzzleDialog.puzzleID = state.getLong(ResetPuzzleID)
 		editUserNoteDialog.puzzleId = state.getLong(EditUserNotePuzzleID)
 		copyToClpDialog.puzzleID = state.getLong(CopyToClpPuzzleID)
-
 	}
 
 	override fun onResume() {
@@ -265,7 +263,6 @@ class PuzzleListActivity : ThemedActivity() {
 				copyToClpDialog.show(supportFragmentManager, MenuItems.COPY_TO_CLP.name)
 				return true
 			}
-
 		}
 		return false
 	}
