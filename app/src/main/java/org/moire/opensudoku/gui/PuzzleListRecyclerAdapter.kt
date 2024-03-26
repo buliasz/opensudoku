@@ -78,6 +78,7 @@ internal class PuzzleListRecyclerAdapter(
 				add(0, PuzzleListActivity.MenuItems.RESET.id, 3, R.string.reset_puzzle)
 				add(0, PuzzleListActivity.MenuItems.EDIT.id, 4, R.string.edit_puzzle)
 				add(0, PuzzleListActivity.MenuItems.DELETE.id, 5, R.string.delete_puzzle)
+				add(0, PuzzleListActivity.MenuItems.COPY_TO_CLP.id, 6, R.string.copy_to_clp)
 			}
 		}
 
