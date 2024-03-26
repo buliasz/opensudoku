@@ -99,8 +99,12 @@
     <string name="hint">Sugerencias</string>
     <string name="help">Ayuda</string>
     <string name="that_is_all">Eso es todo</string>
-    <string name="first_run_hint">Hay varios modos de entrada que puedes utilizar para completar el puzzle. Para ayudarte a familiarizarte con estos modos, se mostrarán varias pistas a medida que vayas avanzando por ellos. Puedes desactivar estas pistas en los ajustes del juego.</string>
-    <string name="im_popup_hint">Ahora se encuentra en el modo de entrada <i>ventana emergente</i>. Elija cualquier celda con un toque para editar su contenido. Fíjese en el botón de la esquina inferior derecha. Puede utilizar este botón para cambiar a otro modo de entrada. \u0020</string>
+    <string name="first_run_hint">Existen varios modos de entrada que puedes utilizar para rellenar los puzzles. Con el fin de ayudar a que te familiarices con estos modos habrá varios consejos que aparecerán a medida que avanzas a traves de ellos.
+\n
+\nPuedes desactivar estas sugerencias en la configuración del juego.</string>
+    <string name="im_popup_hint">Ahora te encuentras en el modo de entrada de <i>ventana \u0020emergente</i>. Toca en cualquier celda con el dedo para editar su \u0020contenido.
+\n
+\nObserva el botón de la esquina inferior derecha. Puedes utilizar este botón \u0020para cambiar a otro modo de entrada. \u0020</string>
     <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada de <i>número
 		simple</i>. Primero selecciona cualquier botón numérico presionandolo. A
 		continuación, toca en las celdas en las que deseas poner el número seleccionado.\n\nPresiona
