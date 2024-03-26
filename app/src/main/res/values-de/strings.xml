@@ -282,4 +282,7 @@
 	<string name="central_marks">Haupt-Kandidatenlisten</string>
 	<string name="cell_value">Zellenwert</string>
 	<string name="user_note_value">Eingabe ihrer Notizen hier</string>
+    <string name="copy_to_clp">Kopiere in Zwischenablage</string>
+	<string name="puzzle_value_initial">Initiale Werte</string>
+	<string name="puzzle_value_current">Aktuelle Werte</string>
 </resources>
