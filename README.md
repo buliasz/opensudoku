@@ -17,6 +17,11 @@ height="80">](https://f-droid.org/packages/org.moire.opensudoku/)
 alt="Get it on Google Play"
 height="80">](https://play.google.com/store/apps/details?id=org.moire.opensudoku)
 
+## Testing incoming versions through Play Store
+
+You can test incoming versions of Open Sudoku before they get released at Google Play Store.
+To join testers go to https://play.google.com/apps/testing/org.moire.opensudoku
+
 ## Authors and Contributors
 
 Open Sudoku since version 4 is authored by [Bart Uliasz](https://github.com/buliasz).
