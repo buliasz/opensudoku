@@ -267,4 +267,5 @@
     <string name="puzzle_value_current">Geçerli değerler</string>
     <string name="copy_to_clp">Panoya kopyala</string>
     <string name="puzzle_value_initial">Ilk değerler</string>
+    <string name="sound">Ses</string>
 </resources>
