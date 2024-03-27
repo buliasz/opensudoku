@@ -29,6 +29,8 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,6 +40,9 @@ import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.gui.fragments.AddFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.DeleteFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment
+import org.moire.opensudoku.utils.ContextMenuItem
+import org.moire.opensudoku.utils.OptionsMenuItem
+import org.moire.opensudoku.utils.addAll
 
 const val storagePermissionCode = 1
 
@@ -45,18 +50,6 @@ const val storagePermissionCode = 1
  * List of puzzle's folder. This activity also serves as root activity of application.
  */
 class FolderListActivity : ThemedActivity() {
-	enum class MenuItems {
-		ADD,
-		RENAME,
-		DELETE,
-		ABOUT,
-		EXPORT,
-		EXPORT_ALL,
-		IMPORT,
-		SETTINGS;
-
-		val id = ordinal + Menu.FIRST
-	}
 
 	private lateinit var addFolderDialog: AddFolderDialogFragment
 	private lateinit var renameFolderDialog: RenameFolderDialogFragment
@@ -133,23 +126,7 @@ class FolderListActivity : ThemedActivity() {
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
 
-		// This is our one standard application action.
-		menu.add(0, MenuItems.ADD.id, 0, R.string.add_folder)
-			.setShortcut('3', 'a')
-			.setIcon(R.drawable.ic_add)
-		menu.add(0, MenuItems.IMPORT.id, 0, R.string.import_title)
-			.setShortcut('8', 'i')
-			.setIcon(R.drawable.ic_baseline_download)
-		menu.add(0, MenuItems.EXPORT_ALL.id, 1, R.string.export_all_folders)
-			.setShortcut('7', 'e')
-			.setIcon(R.drawable.ic_share)
-		menu.add(0, MenuItems.SETTINGS.id, 2, R.string.settings)
-			.setShortcut('6', 's')
-			.setIcon(R.drawable.ic_settings)
-		menu.add(0, MenuItems.ABOUT.id, 2, R.string.about)
-			.setShortcut('1', 'h')
-			.setIcon(R.drawable.ic_info)
-
+		menu.addAll(OptionsMenuItems.entries)
 
 		// Generate any additional actions that can be performed on the
 		// overall list.  In a normal install, there are no additional
@@ -166,7 +143,7 @@ class FolderListActivity : ThemedActivity() {
 
 	override fun onContextItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			MenuItems.EXPORT.id -> {
+			ContextMenuItems.EXPORT.id -> {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java)
 						.putExtra(Tag.FOLDER_ID, mAdapter.selectedFolderId)
@@ -174,13 +151,13 @@ class FolderListActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.RENAME.id -> {
+			ContextMenuItems.RENAME.id -> {
 				renameFolderDialog.mRenameFolderID = mAdapter.selectedFolderId
 				renameFolderDialog.show(supportFragmentManager, "RenameFolderDialog")
 				return true
 			}
 
-			MenuItems.DELETE.id -> {
+			ContextMenuItems.DELETE.id -> {
 				deleteFolderDialog.mDeleteFolderID = mAdapter.selectedFolderId
 				deleteFolderDialog.show(supportFragmentManager, "DeleteFolderDialog")
 				return true
@@ -191,29 +168,29 @@ class FolderListActivity : ThemedActivity() {
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			MenuItems.ADD.id -> {
+			OptionsMenuItems.ADD.id -> {
 				addFolderDialog.show(supportFragmentManager, "AddFolderDialog")
 				return true
 			}
 
-			MenuItems.IMPORT.id -> {
+			OptionsMenuItems.IMPORT.id -> {
 				startActivity(Intent(this, PuzzleImportActivity::class.java))
 				return true
 			}
 
-			MenuItems.EXPORT_ALL.id -> {
+			OptionsMenuItems.EXPORT_ALL.id -> {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java).putExtra(Tag.FOLDER_ID, PuzzleExportActivity.ALL_IDS)
 				)
 				return true
 			}
 
-			MenuItems.SETTINGS.id -> {
+			OptionsMenuItems.SETTINGS.id -> {
 				startActivity(Intent(this, GameSettingsActivity::class.java))
 				return true
 			}
 
-			MenuItems.ABOUT.id -> {
+			OptionsMenuItems.ABOUT.id -> {
 				aboutDialog.show(supportFragmentManager, "AboutDialog")
 				return true
 			}
@@ -224,7 +201,7 @@ class FolderListActivity : ThemedActivity() {
 	override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
 		if (requestCode == storagePermissionCode) {
 			if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-				onOptionsItemSelected(mMenu.findItem(MenuItems.IMPORT.id))
+				onOptionsItemSelected(mMenu.findItem(OptionsMenuItems.IMPORT.id))
 			} else {
 				Toast.makeText(this, "Permission DENIED", Toast.LENGTH_SHORT).show()
 			}
@@ -234,5 +211,28 @@ class FolderListActivity : ThemedActivity() {
 
 	private fun updateList() {
 		mAdapter.updateFoldersList(mDatabase.getFolderList(true))
+	}
+
+	companion object {
+		enum class ContextMenuItems(@StringRes override val titleRes: Int) : ContextMenuItem {
+			EXPORT(R.string.export_folder),
+			RENAME(R.string.rename_folder),
+			DELETE(R.string.delete_folder);
+
+			override val id = ordinal + Menu.FIRST
+		}
+
+		enum class OptionsMenuItems(
+			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
+		) : OptionsMenuItem {
+			ADD(R.string.add_folder, R.drawable.ic_add, 'a'),
+			EXPORT_ALL(R.string.export_all_folders, R.drawable.ic_share, 'e'),
+			IMPORT(R.string.import_title, R.drawable.ic_baseline_download, 'i'),
+			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
+			ABOUT(R.string.about, R.drawable.ic_info, 'b');
+
+			override val id = ordinal + Menu.FIRST
+			override val isAction: Boolean = false
+		}
 	}
 }

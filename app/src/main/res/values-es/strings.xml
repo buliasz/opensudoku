@@ -62,7 +62,6 @@
     <string name="folders">Carpetas</string>
     <string name="delete_puzzle_confirm">¿Estás seguro de que quieres borrar este puzzle?</string>
     <string name="reset_puzzle_confirm">¿Estás seguro de que quieres reiniciar este puzzle?</string>
-    <string name="play_puzzle">Jugar este puzzle</string>
     <string name="reset_puzzle">Reiniciar puzzle</string>
     <string name="delete_puzzle">Eliminar puzzle</string>
     <string name="filter_active">Filtrando: %s</string>

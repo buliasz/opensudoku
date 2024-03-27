@@ -30,6 +30,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.utils.ThemeUtils
+import org.moire.opensudoku.utils.addAll
 import java.io.Closeable
 import java.time.Instant
 import java.time.LocalDate
@@ -72,23 +73,17 @@ internal class PuzzleListRecyclerAdapter(
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
 			selectedGameId = game.id
 			with(menu ?: return@setOnCreateContextMenuListener) {
-				add(0, PuzzleListActivity.MenuItems.PLAY.id, 0, R.string.play_puzzle)
-				add(0, PuzzleListActivity.MenuItems.EDIT_USER_NOTE.id, 1, R.string.edit_note)
-				add(0, PuzzleListActivity.MenuItems.EXPORT_GAME.id, 2, R.string.export)
-				add(0, PuzzleListActivity.MenuItems.RESET.id, 3, R.string.reset_puzzle)
-				add(0, PuzzleListActivity.MenuItems.EDIT.id, 4, R.string.edit_puzzle)
-				add(0, PuzzleListActivity.MenuItems.DELETE.id, 5, R.string.delete_puzzle)
-				add(0, PuzzleListActivity.MenuItems.COPY_TO_CLP.id, 6, R.string.copy_to_clp)
+				addAll(PuzzleListActivity.ContextMenuItems.entries)
 			}
 		}
 
-//          R.id.board_view
+		//          R.id.board_view
 		holder.boardView.isReadOnly = true
 		holder.boardView.isFocusable = false
 		holder.boardView.cells = game.mCells
 		ThemeUtils.applyThemeToSudokuBoardViewFromContext(ThemeUtils.getCurrentThemeFromPreferences(mContext), holder.boardView, mContext)
 
-//          R.id.state
+		//          R.id.state
 		var stateString: String? = null
 		when (game.state) {
 			SudokuGame.GAME_STATE_COMPLETED -> stateString = mContext.getString(R.string.solved)
@@ -102,7 +97,7 @@ internal class PuzzleListRecyclerAdapter(
 			holder.state.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColorPrimary))
 		}
 
-//            R.id.time
+		//            R.id.time
 		if (game.playingDuration != 0L) {
 			val durationText = mPlayingDurationFormatter.format(game.playingDuration)
 			holder.mistakesAndDuration.text = mContext.getString(R.string.mistakes_and_duration, game.mistakeCounter, durationText)
@@ -117,7 +112,7 @@ internal class PuzzleListRecyclerAdapter(
 			holder.mistakesAndDuration.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColorPrimary))
 		}
 
-//            R.id.last_played
+		//            R.id.last_played
 		var lastPlayedString: String? = null
 		if (game.lastPlayed != 0L) {
 			lastPlayedString = mContext.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed))
@@ -125,7 +120,7 @@ internal class PuzzleListRecyclerAdapter(
 		holder.lastPlayed.visibility = if (lastPlayedString == null) View.GONE else View.VISIBLE
 		holder.lastPlayed.text = lastPlayedString
 
-//          R.id.created
+		//          R.id.created
 		var createdString: String? = null
 		if (game.created != 0L) {
 			createdString = mContext.getString(R.string.created_at, getDateAndTimeForHumans(game.created))
@@ -133,7 +128,7 @@ internal class PuzzleListRecyclerAdapter(
 		holder.created.visibility = if (createdString == null) View.GONE else View.VISIBLE
 		holder.created.text = createdString
 
-//          R.id.user_note
+		//          R.id.user_note
 		if (game.userNote == "") {
 			holder.userNote.visibility = View.GONE
 		} else {

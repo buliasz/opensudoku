@@ -66,7 +66,6 @@
 	<string name="folders">Ordner</string>
 	<string name="delete_puzzle_confirm">Möchten Sie dieses Rätsel wirklich löschen?</string>
 	<string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Rätsel wirklich zurücksetzen?</string>
-	<string name="play_puzzle">Rätsel spielen</string>
 	<string name="reset_puzzle">Rätsel zurücksetzen</string>
 	<string name="delete_puzzle">Rätsel löschen</string>
 	<string name="filter_active">Gefiltert: %s</string>

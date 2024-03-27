@@ -78,7 +78,6 @@
 	<string name="folders">分类</string>
 	<string name="delete_puzzle_confirm">你确定想删除选择的谜题？</string>
 	<string name="reset_puzzle_confirm">你确定想重置选择的谜题？</string>
-	<string name="play_puzzle">玩这个谜题</string>
 	<string name="reset_puzzle">重置谜题</string>
 	<string name="delete_puzzle">删除谜题</string>
 	<string name="filter_active">过滤：%s</string>

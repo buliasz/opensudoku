@@ -24,6 +24,9 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
+import android.view.ContextMenu
+import android.view.Menu
+import android.view.MenuItem
 import java.io.File
 
 object AndroidUtils {
@@ -75,4 +78,40 @@ fun <T> List<T>.splitToN(parts: Int): List<List<T>> {
 		remainingParts -= 1
 	}
 	return result
+}
+
+interface ContextMenuItem {
+	val ordinal: Int
+	val id: Int
+	val titleRes: Int
+}
+
+internal fun ContextMenu.addAll(entries: List<ContextMenuItem>) {
+	for (entry in entries) {
+		add(0, entry.id, entry.ordinal, entry.titleRes)
+	}
+}
+
+interface OptionsMenuItem {
+	val ordinal: Int
+	val id: Int
+	val titleRes: Int
+	val iconRes: Int
+	val shortcutKey: Char
+	val isAction: Boolean
+}
+
+internal fun Menu.addAll(entries: List<OptionsMenuItem>) {
+	for (entry in entries) {
+		val item = add(0, entry.id, entry.ordinal, entry.titleRes)
+		if (entry.iconRes != 0) {
+			item.setIcon(entry.iconRes)
+		}
+		if (entry.shortcutKey != Char(0)) {
+			item.setShortcut(entry.id.toChar(), entry.shortcutKey)
+		}
+		if (entry.isAction) {
+			item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+		}
+	}
 }

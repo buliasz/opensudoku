@@ -74,7 +74,6 @@
 	<string name="folders">Klasörler</string>
 	<string name="delete_puzzle_confirm">Bulmacayı silmek istediğine emin misin?</string>
 	<string name="reset_puzzle_confirm">Bulmacayı yeniden başlatmak istediğine emin misin?</string>
-	<string name="play_puzzle">Bulmacayı Oyna</string>
 	<string name="reset_puzzle">Bulmacayı Sıfırla</string>
 	<string name="delete_puzzle">Bulmacayı Sil</string>
 	<string name="filter_active">Filtrelendi: %s</string>

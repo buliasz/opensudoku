@@ -70,7 +70,6 @@
 	<string name="folders">Dossiers</string>
 	<string name="delete_puzzle_confirm">Voulez-vous vraiment supprimer la grille sélectionnée ?</string>
 	<string name="reset_puzzle_confirm">Voulez-vous vraiment réinitialiser la grille sélectionnée ?</string>
-	<string name="play_puzzle">Jouer la grille</string>
 	<string name="reset_puzzle">Réinitialiser la grille</string>
 	<string name="delete_puzzle">Supprimer la grille</string>
 	<string name="filter_active">Filtré : %s</string>

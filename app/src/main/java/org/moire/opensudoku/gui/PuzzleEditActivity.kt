@@ -29,12 +29,16 @@ import android.view.MenuItem
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
+import org.moire.opensudoku.utils.OptionsMenuItem
+import org.moire.opensudoku.utils.addAll
 import java.time.Instant
 
 /**
@@ -118,12 +122,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
-		// This is our one standard application action.
-		menu.add(0, MenuItems.COPY.id, 0, android.R.string.copy)
-		menu.add(0, MenuItems.PASTE.id, 1, android.R.string.paste)
-		menu.add(0, MenuItems.CHECK_VALIDITY.id, 2, R.string.check_validity)
-		menu.add(0, MenuItems.SAVE.id, 3, R.string.save).setShortcut('1', 's').setIcon(R.drawable.ic_save)
-		menu.add(0, MenuItems.DISCARD.id, 4, R.string.discard).setShortcut('3', 'c').setIcon(R.drawable.ic_close)
+		menu.addAll(OptionsMenuItems.entries)
 
 		// Generate any additional actions that can be performed on the
 		// overall list.  In a normal install, there are no additional
@@ -141,34 +140,34 @@ class PuzzleEditActivity : ThemedActivity() {
 		super.onPrepareOptionsMenu(menu)
 		if (!mClipboard.hasPrimaryClip()) {
 			// If the clipboard doesn't contain data, disable the paste menu item.
-			menu.findItem(MenuItems.PASTE.id)?.isEnabled = false
+			menu.findItem(OptionsMenuItems.PASTE.id)?.isEnabled = false
 		} else if (!(mClipboard.primaryClipDescription!!.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) || mClipboard.primaryClipDescription!!.hasMimeType(
 				ClipDescription.MIMETYPE_TEXT_HTML
 			))
 		) {
 			// This disables the paste menu item, since the clipboard has data but it is not plain text
 			Toast.makeText(applicationContext, mClipboard.primaryClipDescription!!.getMimeType(0), Toast.LENGTH_SHORT).show()
-			menu.findItem(MenuItems.PASTE.id)?.isEnabled = false
+			menu.findItem(OptionsMenuItems.PASTE.id)?.isEnabled = false
 		} else {
 			// This enables the paste menu item, since the clipboard contains plain text.
-			menu.findItem(MenuItems.PASTE.id)?.isEnabled = true
+			menu.findItem(OptionsMenuItems.PASTE.id)?.isEnabled = true
 		}
 		return true
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			MenuItems.COPY.id -> {
+			OptionsMenuItems.COPY.id -> {
 				copyToClipboard()
 				return true
 			}
 
-			MenuItems.PASTE.id -> {
+			OptionsMenuItems.PASTE.id -> {
 				pasteFromClipboard()
 				return true
 			}
 
-			MenuItems.CHECK_VALIDITY.id -> {
+			OptionsMenuItems.CHECK_VALIDITY.id -> {
 				when (getNumberOfSolutions()) {
 					1 -> {
 						SimpleDialog(supportFragmentManager).show(R.string.puzzle_solvable)
@@ -185,12 +184,12 @@ class PuzzleEditActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.SAVE.id -> {
+			OptionsMenuItems.SAVE.id -> {
 				showSaveDialogAndOrFinish(false)
 				return true
 			}
 
-			MenuItems.DISCARD.id -> {
+			OptionsMenuItems.DISCARD.id -> {
 				finish()
 				return true
 			}
@@ -335,14 +334,17 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	companion object {
-		enum class MenuItems {
-			CHECK_VALIDITY,
-			SAVE,
-			DISCARD,
-			COPY,
-			PASTE;
+		enum class OptionsMenuItems(
+			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int = 0, override val shortcutKey: Char = Char(0)
+		) : OptionsMenuItem {
+			COPY(android.R.string.copy),
+			PASTE(android.R.string.paste),
+			CHECK_VALIDITY(R.string.check_validity),
+			SAVE(R.string.save, R.drawable.ic_save, 's'),
+			DISCARD(R.string.discard, R.drawable.ic_close, 'd');
 
-			val id = ordinal + Menu.FIRST
+			override val id = ordinal + Menu.FIRST
+			override val isAction: Boolean = false
 		}
 	}
 }

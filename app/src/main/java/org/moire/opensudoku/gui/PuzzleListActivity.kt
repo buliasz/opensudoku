@@ -28,6 +28,8 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -41,6 +43,9 @@ import org.moire.opensudoku.gui.fragments.FilterDialogFragment
 import org.moire.opensudoku.gui.fragments.ResetAllDialogFragment
 import org.moire.opensudoku.gui.fragments.ResetPuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.SortDialogFragment
+import org.moire.opensudoku.utils.ContextMenuItem
+import org.moire.opensudoku.utils.OptionsMenuItem
+import org.moire.opensudoku.utils.addAll
 
 private const val DeletePuzzleID = "DeletePuzzleID"
 private const val ResetPuzzleID = "ResetPuzzleID"
@@ -48,25 +53,6 @@ private const val EditUserNotePuzzleID = "EditUserNotePuzzleID"
 private const val CopyToClpPuzzleID = "CopyToClpPuzzleID"
 
 class PuzzleListActivity : ThemedActivity() {
-	enum class MenuItems {
-		INSERT,
-		EDIT,
-		DELETE,
-		PLAY,
-		RESET,
-		RESET_ALL,
-		EDIT_USER_NOTE,
-		FILTER,
-		SORT,
-		FOLDERS,
-		SETTINGS,
-		EXPORT_GAME,
-		EXPORT_FOLDER,
-		COPY_TO_CLP;
-
-		val id = ordinal + Menu.FIRST
-	}
-
 	private lateinit var editUserNoteDialog: EditUserNoteDialogFragment
 	private lateinit var resetPuzzleDialog: ResetPuzzleDialogFragment
 	private lateinit var deletePuzzleDialog: DeletePuzzleDialogFragment
@@ -185,21 +171,7 @@ class PuzzleListActivity : ThemedActivity() {
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
 
-		// This is our one standard application action.
-		menu.add(0, MenuItems.FOLDERS.id, 0, R.string.folders).setShortcut('1', 'f')
-			.setIcon(R.drawable.ic_folder)
-		menu.add(0, MenuItems.INSERT.id, 1, R.string.add_puzzle).setShortcut('2', 'a')
-			.setIcon(R.drawable.ic_add)
-		menu.add(0, MenuItems.FILTER.id, 2, R.string.filter).setShortcut('3', 'f')
-			.setIcon(R.drawable.ic_view)
-		menu.add(0, MenuItems.SORT.id, 3, R.string.sort).setShortcut('4', 'o')
-			.setIcon(R.drawable.ic_sort)
-		menu.add(0, MenuItems.RESET_ALL.id, 4, R.string.reset_all_puzzles).setShortcut('5', 'r')
-			.setIcon(R.drawable.ic_undo)
-		menu.add(0, MenuItems.EXPORT_FOLDER.id, 5, R.string.export_folder).setShortcut('6', 'e')
-			.setIcon(R.drawable.ic_share)
-		menu.add(0, MenuItems.SETTINGS.id, 6, R.string.settings).setShortcut('7', 's')
-			.setIcon(R.drawable.ic_settings)
+		menu.addAll(OptionsMenuItems.entries)
 
 		// Generate any additional actions that can be performed on the
 		// overall list. In a normal install, there are no additional
@@ -217,12 +189,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 	override fun onContextItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			MenuItems.PLAY.id -> {
-				playSudoku(mAdapter.selectedGameId)
-				return true
-			}
-
-			MenuItems.EDIT.id -> {
+			ContextMenuItems.EDIT.id -> {
 				val i = Intent(this, PuzzleEditActivity::class.java)
 				i.setAction(Intent.ACTION_EDIT)
 				i.putExtra(Tag.PUZZLE_ID, mAdapter.selectedGameId)
@@ -230,26 +197,26 @@ class PuzzleListActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.DELETE.id -> {
+			ContextMenuItems.DELETE.id -> {
 				deletePuzzleDialog.puzzleID = mAdapter.selectedGameId
-				deletePuzzleDialog.show(supportFragmentManager, MenuItems.DELETE.name)
+				deletePuzzleDialog.show(supportFragmentManager, ContextMenuItems.DELETE.name)
 				return true
 			}
 
-			MenuItems.EDIT_USER_NOTE.id -> {
+			ContextMenuItems.EDIT_USER_NOTE.id -> {
 				editUserNoteDialog.puzzleId = mAdapter.selectedGameId
 				editUserNoteDialog.currentValue = mDatabase.getPuzzle(editUserNoteDialog.puzzleId)!!.userNote
-				editUserNoteDialog.show(supportFragmentManager, MenuItems.EDIT_USER_NOTE.name)
+				editUserNoteDialog.show(supportFragmentManager, ContextMenuItems.EDIT_USER_NOTE.name)
 				return true
 			}
 
-			MenuItems.RESET.id -> {
+			ContextMenuItems.RESET.id -> {
 				resetPuzzleDialog.puzzleID = mAdapter.selectedGameId
-				resetPuzzleDialog.show(supportFragmentManager, MenuItems.RESET.name)
+				resetPuzzleDialog.show(supportFragmentManager, ContextMenuItems.RESET.name)
 				return true
 			}
 
-			MenuItems.EXPORT_GAME.id -> {
+			ContextMenuItems.EXPORT_GAME.id -> {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java)
 						.putExtra(Tag.FOLDER_ID, mFolderID)
@@ -258,9 +225,9 @@ class PuzzleListActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.COPY_TO_CLP.id -> {
+			ContextMenuItems.COPY_TO_CLP.id -> {
 				copyToClpDialog.puzzleID = mAdapter.selectedGameId
-				copyToClpDialog.show(supportFragmentManager, MenuItems.COPY_TO_CLP.name)
+				copyToClpDialog.show(supportFragmentManager, ContextMenuItems.COPY_TO_CLP.name)
 				return true
 			}
 		}
@@ -268,46 +235,37 @@ class PuzzleListActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
-		val i: Intent
 		when (item.itemId) {
-			MenuItems.INSERT.id -> {
-				// Launch activity to insert a new item
-				i = Intent(this, PuzzleEditActivity::class.java)
-				i.setAction(Intent.ACTION_INSERT)
-				i.putExtra(Tag.FOLDER_ID, mFolderID)    // we need to know folder in which the new puzzle will be stored
-				startActivity(i)
+			OptionsMenuItems.INSERT.id -> { // Launch activity to insert a new item
+				startActivity(
+					Intent(this, PuzzleEditActivity::class.java)
+						.setAction(Intent.ACTION_INSERT)
+						.putExtra(Tag.FOLDER_ID, mFolderID)    // we need to know folder in which the new puzzle will be stored
+				)
 				return true
 			}
 
-			MenuItems.SETTINGS.id -> {
-				i = Intent(this, GameSettingsActivity::class.java)
-				startActivity(i)
+			OptionsMenuItems.SETTINGS.id -> {
+				startActivity(Intent(this, GameSettingsActivity::class.java))
 				return true
 			}
 
-			MenuItems.FILTER.id -> {
+			OptionsMenuItems.FILTER.id -> {
 				filterDialog.show(supportFragmentManager, "FilterDialog")
 				return true
 			}
 
-			MenuItems.SORT.id -> {
+			OptionsMenuItems.SORT.id -> {
 				sortDialog.show(supportFragmentManager, "SortDialog")
 				return true
 			}
 
-			MenuItems.FOLDERS.id -> {
-				i = Intent(this, FolderListActivity::class.java)
-				startActivity(i)
-				finish()
-				return true
-			}
-
-			MenuItems.RESET_ALL.id -> {
+			OptionsMenuItems.RESET_ALL.id -> {
 				resetAllDialog.show(supportFragmentManager, "ResetAllDialog")
 				return true
 			}
 
-			MenuItems.EXPORT_FOLDER.id -> {
+			OptionsMenuItems.EXPORT_FOLDER.id -> {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java)
 						.putExtra(Tag.FOLDER_ID, mFolderID)
@@ -356,5 +314,30 @@ class PuzzleListActivity : ThemedActivity() {
 		const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
 		const val SORT_TYPE = "sort_type"
 		const val SORT_ORDER = "sort_order"
+
+		enum class OptionsMenuItems(
+			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
+		) : OptionsMenuItem {
+			INSERT(R.string.add_puzzle, R.drawable.ic_add, 'i'),
+			RESET_ALL(R.string.reset_all_puzzles, R.drawable.ic_eraser, 'r'),
+			FILTER(R.string.filter, R.drawable.ic_view, 'f'),
+			SORT(R.string.sort, R.drawable.ic_sort, 's'),
+			SETTINGS(R.string.settings, R.drawable.ic_settings, 'o'),
+			EXPORT_FOLDER(R.string.export_folder, R.drawable.ic_share, 'e');
+
+			override val id = ordinal + Menu.FIRST
+			override val isAction: Boolean = false
+		}
+	}
+
+	enum class ContextMenuItems(@StringRes override val titleRes: Int) : ContextMenuItem {
+		EDIT(R.string.edit_puzzle),
+		DELETE(R.string.delete_puzzle),
+		RESET(R.string.reset_puzzle),
+		EDIT_USER_NOTE(R.string.edit_note),
+		EXPORT_GAME(R.string.export),
+		COPY_TO_CLP(R.string.copy_to_clp);
+
+		override val id = ordinal + Menu.FIRST
 	}
 }

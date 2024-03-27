@@ -64,7 +64,6 @@
 	<string name="folders">Cartelle</string>
 	<string name="delete_puzzle_confirm">Sei sicuro di voler eliminare i rompicapi selezionati?</string>
 	<string name="reset_puzzle_confirm">Sei sicuro di voler reimpostare i rompicapi selezionati?</string>
-	<string name="play_puzzle">Gioca a questo rompicapo</string>
 	<string name="reset_puzzle">Reimposta rompicapo</string>
 	<string name="delete_puzzle">Elimina rompicapo</string>
 	<string name="filter_active">Filtrato: %s</string>

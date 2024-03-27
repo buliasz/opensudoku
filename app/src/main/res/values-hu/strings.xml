@@ -73,7 +73,6 @@
 	<string name="folders">Mappák</string>
 	<string name="delete_puzzle_confirm">Biztosan törölni akarod a kiválaszott feladványt?</string>
 	<string name="reset_puzzle_confirm">Biztosan alaphelyzetbe szeretnéd állítani a feladványt?</string>
-	<string name="play_puzzle">Játék indítása</string>
 	<string name="reset_puzzle">Visszaállítás</string>
 	<string name="delete_puzzle">Feladvány törlése</string>
 	<string name="filter_active">Aktív szűrő(k): %s</string>

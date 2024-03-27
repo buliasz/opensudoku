@@ -73,7 +73,6 @@
 	<string name="folders">Karpetak</string>
 	<string name="delete_puzzle_confirm">Ziur hautatutako sudokua ezabatu nahi duzula?</string>
 	<string name="reset_puzzle_confirm">Ziur hautatutako sudokua berrezarri nahi duzula?</string>
-	<string name="play_puzzle">Jolastu sudoku hau</string>
 	<string name="reset_puzzle">Berrezarri sudokua</string>
 	<string name="delete_puzzle">Ezabatu sudokua</string>
 	<string name="filter_active">Iragazita: %s</string>

@@ -73,7 +73,6 @@
 	<string name="folders">Složky</string>
 	<string name="delete_puzzle_confirm">Opravdu chcete smazat vybrané sudoku?</string>
 	<string name="reset_puzzle_confirm">Opravdu chcete vybrané sudoku vrátit do stavu před hrou?</string>
-	<string name="play_puzzle">Hrát sudoku</string>
 	<string name="reset_puzzle">Reset sudoku</string>
 	<string name="delete_puzzle">Smazat sudoku</string>
 	<string name="filter_active">Filtrováno: %s</string>

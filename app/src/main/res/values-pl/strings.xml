@@ -58,7 +58,6 @@
 	<string name="folders">Katalogi</string>
 	<string name="delete_puzzle_confirm">Czy na pewno chcesz usunąć wybraną łamigłówkę?</string>
 	<string name="reset_puzzle_confirm">Czy na pewno chcesz zresetować wybraną łamigłówkę?</string>
-	<string name="play_puzzle">Uruchom tę łamigłówkę</string>
 	<string name="reset_puzzle">Zresetuj łamigłówkę</string>
 	<string name="delete_puzzle">Usuń łamigłówkę</string>
 	<string name="filter_active">Filter: %s</string>
@@ -242,4 +241,8 @@
 	<string name="central_marks">adnotacja środkowa</string>
 	<string name="cell_value">wartość komórki</string>
 	<string name="user_note_value">Notatka użytkownika</string>
+	<string name="copy_to_clp">Kopiuj do schowka</string>
+	<string name="puzzle_value_initial">początkowe wartości</string>
+	<string name="puzzle_value_current">aktualne wartości</string>
+	<string name="sound">Dźwięk</string>
 </resources>

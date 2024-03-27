@@ -91,7 +91,6 @@
 	<string name="folders">Folders</string>
 	<string name="delete_puzzle_confirm">Are you sure you want to delete selected puzzle?</string>
 	<string name="reset_puzzle_confirm">Are you sure you want to reset selected puzzle?</string>
-	<string name="play_puzzle">Play this puzzle</string>
 	<string name="reset_puzzle">Reset puzzle</string>
 	<string name="delete_puzzle">Delete puzzle</string>
 	<string name="filter_active">Filtered: %s</string>
@@ -373,4 +372,5 @@
 	<string name="copy_to_clp">Copy to clipboard</string>
 	<string name="puzzle_value_initial">initial values</string>
 	<string name="puzzle_value_current">current values</string>
+	<string name="sound">Sound</string>
 </resources>

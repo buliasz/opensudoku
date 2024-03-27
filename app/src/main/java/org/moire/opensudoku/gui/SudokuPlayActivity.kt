@@ -29,6 +29,8 @@ import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
@@ -42,7 +44,9 @@ import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister
 import org.moire.opensudoku.gui.inputmethod.IMInsertOnTap
 import org.moire.opensudoku.gui.inputmethod.IMPopup
 import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
+import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
+import org.moire.opensudoku.utils.addAll
 
 private const val double_marks_enabled = "double_marks_enabled"
 private const val highlight_directly_wrong_values = "highlight_directly_wrong_values"
@@ -175,7 +179,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun updateUndoButtonState() {
-		mOptionsMenu.findItem(MenuItems.UNDO_ACTION.id)?.isEnabled = !mSudokuBoard.isReadOnly && mSudokuGame.hasSomethingToUndo()
+		mOptionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !mSudokuBoard.isReadOnly && mSudokuGame.hasSomethingToUndo()
 	}
 
 	override fun onResume() {
@@ -269,43 +273,10 @@ class SudokuPlayActivity : ThemedActivity() {
 		super.onCreateOptionsMenu(menu)
 		mOptionsMenu = menu
 
-		// action menu
-		menu.add(0, MenuItems.BELL_ACTION.id, 0, "bell")
-			.setIcon(if (bellEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off)
-			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
-		menu.add(0, MenuItems.UNDO_ACTION.id, 1, R.string.undo)
-			.setIcon(R.drawable.ic_undo)
-			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+		menu.addAll(OptionsMenuItems.entries)
 		updateUndoButtonState()
-		menu.add(0, MenuItems.SETTINGS_ACTION.id, 2, R.string.settings)
-			.setIcon(R.drawable.ic_settings)
-			.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
-
-		// drop-down menu
-		if (mFillInMarksEnabled) {
-			menu.add(0, MenuItems.FILL_IN_MAIN_MARKS.id, 1, R.string.fill_in_marks)
-				.setIcon(R.drawable.ic_edit)
-		}
-		menu.add(0, MenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id, 1, R.string.fill_all_marks)
-			.setIcon(R.drawable.ic_edit)
-		menu.add(0, MenuItems.CLEAR_ALL_MARKS.id, 2, R.string.clear_all_marks)
-			.setShortcut('3', 'a')
-			.setIcon(R.drawable.ic_delete)
-		menu.add(0, MenuItems.SET_CHECKPOINT.id, 3, R.string.set_checkpoint)
-		menu.add(0, MenuItems.UNDO_TO_CHECKPOINT.id, 4, R.string.undo_to_checkpoint)
-		menu.add(0, MenuItems.UNDO_TO_BEFORE_MISTAKE.id, 4, R.string.undo_to_before_mistake)
-		menu.add(0, MenuItems.HINT.id, 5, R.string.hint)
-		menu.add(0, MenuItems.SOLVE.id, 6, R.string.solve_puzzle)
-		menu.add(0, MenuItems.RESTART.id, 7, R.string.restart)
-			.setShortcut('7', 'r')
-			.setIcon(R.drawable.ic_restore)
-		menu.add(0, MenuItems.SETTINGS.id, 8, R.string.settings)
-			.setShortcut('9', 's')
-			.setIcon(R.drawable.ic_settings)
-		menu.add(0, MenuItems.HELP.id, 9, R.string.help)
-			.setShortcut('0', 'h')
-			.setIcon(R.drawable.ic_help)
-
+		mOptionsMenu.findItem(OptionsMenuItems.SOUND_ACTION.id)?.setIcon(if (bellEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off)
+		mOptionsMenu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isVisible = mFillInMarksEnabled
 
 		// Generate any additional actions that can be performed on the
 		// overall list.  In a normal install, there are no additional
@@ -322,20 +293,20 @@ class SudokuPlayActivity : ThemedActivity() {
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		super.onPrepareOptionsMenu(menu)
 		val isPlaying = (mSudokuGame.state == SudokuGame.GAME_STATE_PLAYING)
-		menu.findItem(MenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
-		menu.findItem(MenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
-		menu.findItem(MenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && mFillInMarksEnabled
-		menu.findItem(MenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
-		menu.findItem(MenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && mSudokuGame.hasUndoCheckpoint()
-		menu.findItem(MenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.mCells.hasMistakes
-		menu.findItem(MenuItems.SOLVE.id)?.isEnabled = isPlaying
-		menu.findItem(MenuItems.HINT.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && mFillInMarksEnabled
+		menu.findItem(OptionsMenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && mSudokuGame.hasUndoCheckpoint()
+		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.mCells.hasMistakes
+		menu.findItem(OptionsMenuItems.SOLVE.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = isPlaying
 		return true
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			MenuItems.RESTART.id -> {
+			OptionsMenuItems.RESTART.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					iconId = R.drawable.ic_restore
 					messageId = R.string.restart_confirm
@@ -345,7 +316,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.CLEAR_ALL_MARKS.id -> {
+			OptionsMenuItems.CLEAR_ALL_MARKS.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					iconId = R.drawable.ic_delete
 					messageId = R.string.clear_all_marks_confirm
@@ -355,23 +326,23 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.FILL_IN_MAIN_MARKS.id -> {
+			OptionsMenuItems.FILL_IN_MAIN_MARKS.id -> {
 				mSudokuGame.fillInMarksManual()
 				return true
 			}
 
-			MenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id -> {
+			OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id -> {
 				mSudokuGame.fillInMarksWithAllValuesManual()
 				return true
 			}
 
-			MenuItems.UNDO_ACTION.id -> {
+			OptionsMenuItems.UNDO_ACTION.id -> {
 				val undoneCell = mSudokuGame.undo()
 				selectCell(undoneCell)
 				return true
 			}
 
-			MenuItems.BELL_ACTION.id -> {
+			OptionsMenuItems.SOUND_ACTION.id -> {
 				bellEnabled = !bellEnabled
 				val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
 				val editor = gameSettings.edit()
@@ -381,22 +352,17 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.SETTINGS_ACTION.id, MenuItems.SETTINGS.id -> {
-				settingsLauncher.launch(Intent(this, GameSettingsActivity::class.java))
-				return true
-			}
-
-			MenuItems.HELP.id -> {
+			OptionsMenuItems.HELP.id -> {
 				mHintsQueue.showHint(R.string.help, R.string.help_text)
 				return true
 			}
 
-			MenuItems.SET_CHECKPOINT.id -> {
+			OptionsMenuItems.SET_CHECKPOINT.id -> {
 				mSudokuGame.setUndoCheckpoint()
 				return true
 			}
 
-			MenuItems.UNDO_TO_CHECKPOINT.id -> {
+			OptionsMenuItems.UNDO_TO_CHECKPOINT.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					iconId = R.drawable.ic_undo
 					messageId = R.string.undo_to_checkpoint_confirm
@@ -409,7 +375,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.UNDO_TO_BEFORE_MISTAKE.id -> {
+			OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id -> {
 				if (mSudokuGame.solutionCount > 1) {
 					SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_multiple_solutions)
 				} else if (mSudokuGame.solutionCount < 1) {
@@ -428,7 +394,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.SOLVE.id -> {
+			OptionsMenuItems.SOLVE.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					messageId = R.string.solve_puzzle_confirm
 					positiveButtonCallback = {
@@ -444,7 +410,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			MenuItems.HINT.id -> {
+			OptionsMenuItems.HINT.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					messageId = R.string.hint_confirm
 					positiveButtonCallback = {
@@ -477,8 +443,8 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (mShowTime) {
 			mGameTimer.start()
 		}
-		mOptionsMenu.findItem(MenuItems.SOLVE.id)?.isEnabled = true
-		mOptionsMenu.findItem(MenuItems.HINT.id)?.isEnabled = true
+		mOptionsMenu.findItem(OptionsMenuItems.SOLVE.id)?.isEnabled = true
+		mOptionsMenu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = true
 		updateUndoButtonState()
 	}
 
@@ -512,23 +478,27 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	companion object {
-		enum class MenuItems {
-			RESTART,
-			CLEAR_ALL_MARKS,
-			FILL_IN_MAIN_MARKS,
-			FILL_IN_MAIN_MARKS_WITH_ALL_VALUES,
-			UNDO_ACTION,
-			HELP,
-			SETTINGS_ACTION,
-			SETTINGS,
-			SET_CHECKPOINT,
-			UNDO_TO_CHECKPOINT,
-			UNDO_TO_BEFORE_MISTAKE,
-			SOLVE,
-			HINT,
-			BELL_ACTION;
+		enum class OptionsMenuItems(
+			@StringRes override val titleRes: Int,
+			@DrawableRes override val iconRes: Int = 0,
+			override val shortcutKey: Char = Char(0),
+			override val isAction: Boolean = false
+		) : OptionsMenuItem {
+			SOUND_ACTION(R.string.sound, R.drawable.ic_sound_off, Char(0), true),
+			UNDO_ACTION(R.string.undo, R.drawable.ic_undo, Char(0), true),
+			FILL_IN_MAIN_MARKS(R.string.fill_in_marks, R.drawable.ic_edit),
+			FILL_IN_MAIN_MARKS_WITH_ALL_VALUES(R.string.fill_all_marks, R.drawable.ic_edit),
+			CLEAR_ALL_MARKS(R.string.clear_all_marks, R.drawable.ic_delete),
+			SET_CHECKPOINT(R.string.set_checkpoint),
+			UNDO_TO_CHECKPOINT(R.string.undo_to_checkpoint),
+			UNDO_TO_BEFORE_MISTAKE(R.string.undo_to_before_mistake),
+			HINT(R.string.hint),
+			SOLVE(R.string.solve_puzzle),
+			RESTART(R.string.restart, R.drawable.ic_restore, 'r'),
+			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
+			HELP(R.string.help, R.drawable.ic_help, 'h');
 
-			val id = ordinal + Menu.FIRST
+			override val id = ordinal + Menu.FIRST
 		}
 
 		// This class implements the game clock.  All it does is update the status each tick.

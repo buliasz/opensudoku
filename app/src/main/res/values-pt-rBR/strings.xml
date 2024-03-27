@@ -63,7 +63,6 @@
 	<string name="folders">Pastas</string>
 	<string name="delete_puzzle_confirm">Quer realmente excluir o jogo selecionado?</string>
 	<string name="reset_puzzle_confirm">Quer realmente resetar o jogo selecionado?</string>
-	<string name="play_puzzle">Jogar</string>
 	<string name="reset_puzzle">Resetar jogo</string>
 	<string name="delete_puzzle">Excluir jogo</string>
 	<string name="filter_active">Filtrar: %s</string>

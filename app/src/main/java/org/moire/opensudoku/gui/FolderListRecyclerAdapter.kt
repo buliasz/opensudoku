@@ -27,6 +27,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.utils.addAll
 
 internal class FolderListRecyclerAdapter(
 	private val mContext: Context,
@@ -55,9 +56,7 @@ internal class FolderListRecyclerAdapter(
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
 			selectedFolderId = folder.id
 			with(menu ?: return@setOnCreateContextMenuListener) {
-				add(0, FolderListActivity.MenuItems.EXPORT.id, 0, R.string.export_folder)
-				add(0, FolderListActivity.MenuItems.RENAME.id, 1, R.string.rename_folder)
-				add(0, FolderListActivity.MenuItems.DELETE.id, 2, R.string.delete_folder)
+				addAll(FolderListActivity.Companion.ContextMenuItems.entries)
 			}
 		}
 

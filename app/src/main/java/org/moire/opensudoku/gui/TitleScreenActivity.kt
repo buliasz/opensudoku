@@ -25,12 +25,16 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
+import org.moire.opensudoku.utils.OptionsMenuItem
+import org.moire.opensudoku.utils.addAll
 
 private var firstOnCreate: Boolean = true
 
@@ -87,23 +91,18 @@ class TitleScreenActivity : ThemedActivity() {
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
-		menu.add(0, MenuItems.SETTINGS.id, 0, R.string.settings)
-			.setShortcut('0', 's')
-			.setIcon(R.drawable.ic_settings)
-		menu.add(0, MenuItems.ABOUT.id, 1, R.string.about)
-			.setShortcut('1', 'h')
-			.setIcon(R.drawable.ic_info)
+		menu.addAll(OptionsMenuItems.entries)
 		return true
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			MenuItems.SETTINGS.id -> {
+			OptionsMenuItems.SETTINGS.id -> {
 				startActivity(Intent(this, GameSettingsActivity::class.java))
 				return true
 			}
 
-			MenuItems.ABOUT.id -> {
+			OptionsMenuItems.ABOUT.id -> {
 				aboutDialog.show(supportFragmentManager, "AboutDialog")
 				return true
 			}
@@ -117,11 +116,14 @@ class TitleScreenActivity : ThemedActivity() {
 	}
 
 	companion object {
-		enum class MenuItems {
-			SETTINGS,
-			ABOUT;
+		enum class OptionsMenuItems(
+			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
+		) : OptionsMenuItem {
+			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
+			ABOUT(R.string.about, R.drawable.ic_info, 'h');
 
-			val id = ordinal + Menu.FIRST
+			override val id = ordinal + Menu.FIRST
+			override val isAction: Boolean = false
 		}
 	}
 }

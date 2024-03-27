@@ -65,7 +65,6 @@
 	<string name="folders">Mappar</string>
 	<string name="delete_puzzle_confirm">Är du säker på att du vill ta bort det markerade pusslet?</string>
 	<string name="reset_puzzle_confirm">Är du säker på att du vill återställa det markerade pusslet?</string>
-	<string name="play_puzzle">Påbörja det här pusslet</string>
 	<string name="reset_puzzle">Återställ pussel</string>
 	<string name="delete_puzzle">Ta bort pussel</string>
 	<string name="filter_active">Filtrerade: %s</string>
