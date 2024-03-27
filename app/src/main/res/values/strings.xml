@@ -370,7 +370,7 @@
 	<string name="user_note_value">Input your note here</string>
 	<string name="mistakes_and_duration" translatable="false">\u2757%1$d\t\u231A%2$s</string>
 	<string name="copy_to_clp">Copy to clipboard</string>
-	<string name="puzzle_value_initial">initial values</string>
-	<string name="puzzle_value_current">current values</string>
+	<string name="puzzle_value_initial">Initial values</string>
+	<string name="puzzle_value_current">Current values</string>
 	<string name="sound">Sound</string>
 </resources>

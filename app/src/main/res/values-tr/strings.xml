@@ -264,7 +264,7 @@
     <string name="central_marks">Ortadaki not</string>
     <string name="cell_value">Hücre değeri</string>
     <string name="user_note_value">Kullanıcı Notu Değeri</string>
-    <string name="puzzle_value_current">geçerli değerler</string>
+    <string name="puzzle_value_current">Geçerli değerler</string>
     <string name="copy_to_clp">Panoya kopyala</string>
-    <string name="puzzle_value_initial">ilk değerler</string>
+    <string name="puzzle_value_initial">Ilk değerler</string>
 </resources>

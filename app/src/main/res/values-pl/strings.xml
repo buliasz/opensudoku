@@ -242,7 +242,7 @@
 	<string name="cell_value">wartość komórki</string>
 	<string name="user_note_value">Notatka użytkownika</string>
 	<string name="copy_to_clp">Kopiuj do schowka</string>
-	<string name="puzzle_value_initial">początkowe wartości</string>
-	<string name="puzzle_value_current">aktualne wartości</string>
+	<string name="puzzle_value_initial">Początkowe wartości</string>
+	<string name="puzzle_value_current">Aktualne wartości</string>
 	<string name="sound">Dźwięk</string>
 </resources>
