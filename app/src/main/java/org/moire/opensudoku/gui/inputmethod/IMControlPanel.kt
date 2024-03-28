@@ -22,6 +22,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.View.OnClickListener
 import android.widget.LinearLayout
+import androidx.core.view.isVisible
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
@@ -30,17 +31,61 @@ import org.moire.opensudoku.gui.SudokuBoardView
 import java.util.Collections
 
 class IMControlPanel : LinearLayout {
-	val imPopup: IMPopup = IMPopup(this)
-	val imInsertOnTap: IMInsertOnTap = IMInsertOnTap(this)
-	val imSelectOnTap: IMSelectOnTap = IMSelectOnTap(this)
-	var isDoubleMarksEnabled: Boolean = true
 	private var mContext: Context
 	private lateinit var mBoard: SudokuBoardView
 	private lateinit var mGame: SudokuGame
-	private var mHintsQueue: HintsQueue? = null
+	val imPopup: IMPopup = IMPopup(this)
+	val imInsertOnTap: IMInsertOnTap = IMInsertOnTap(this)
+	val imSelectOnTap: IMSelectOnTap = IMSelectOnTap(this)
 	private val mInputMethods: MutableList<InputMethod> = ArrayList()
+	internal var highlightCompletedValues = true
+	private var mHintsQueue: HintsQueue? = null
+
 	var activeMethodIndex = -1
 		private set
+
+	internal var mEditMode = InputMethod.MODE_EDIT_VALUE
+		set(value) {
+			field = if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) {
+				InputMethod.MODE_EDIT_CENTRAL_MARKS
+			} else {
+				value
+			}
+		}
+
+	internal var showDigitCount = false
+		set(value) {
+			if (field != value) {
+				field = value
+				mInputMethods.forEach {
+					it.mDigitButtons?.values?.forEach { button ->
+						button.showNumbersPlaced = value
+					}
+				}
+			}
+		}
+
+	private var isSwitchModeButtonEnabled: Boolean = true
+		set(value) {
+			if (field != value) {
+				field = value
+				mInputMethods.forEach {
+					it.mSwitchModeButton?.isEnabled = value
+				}
+			}
+		}
+	var isDoubleMarksEnabled: Boolean = true
+		set(value) {
+			if (value != field) {
+				field = value
+				if (mEditMode == InputMethod.MODE_EDIT_CORNER_MARKS) {
+					mEditMode = InputMethod.MODE_EDIT_CENTRAL_MARKS
+				}
+				mInputMethods.forEach {
+					it.mCornerMarksButton?.isVisible = value
+				}
+			}
+		}
 	private val mOnCellTapListener = { cell: Cell ->
 		if (activeMethodIndex != -1) {
 			mInputMethods[activeMethodIndex].onCellTapped(cell)
@@ -99,7 +144,7 @@ class IMControlPanel : LinearLayout {
 		if (id != -1) {
 			while (numOfCycles <= mInputMethods.size) {
 				if (mInputMethods[id].isEnabled) {
-					ensureControlPanel(id)
+					ensureInputMethod(id)
 					idFound = true
 					break
 				}
@@ -173,13 +218,23 @@ class IMControlPanel : LinearLayout {
 	/**
 	 * Ensures that control panel for given input method is created.
 	 */
-	private fun ensureControlPanel(methodID: Int) {
+	private fun ensureInputMethod(methodID: Int) {
 		val im = mInputMethods[methodID]
 		if (!im.isInputMethodViewCreated) {
 			im.createInputMethodView()
-			im.switchModeButton.setOnClickListener(mSwitchModeListener)
+			im.mSwitchModeButton?.setOnClickListener(mSwitchModeListener)
 			this.addView(im.inputMethodView, LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
 		}
+	}
+
+	fun onImEnabledChange() {
+		var enabledCount = 0
+		for (im in mInputMethods) {
+			if (im.isEnabled) {
+				enabledCount += 1
+			}
+		}
+		isSwitchModeButtonEnabled = enabledCount > 1
 	}
 
 	companion object {

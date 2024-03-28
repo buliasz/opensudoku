@@ -35,9 +35,8 @@ import org.moire.opensudoku.gui.SudokuBoardView
  *
  * When entering a mark the dialog remains open, to allow multiple marks to be entered at once.
  */
-class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoardView) : Dialog(mContext) {
+class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoardView, val mControlPanel: IMControlPanel) : Dialog(mContext) {
 	private val mInflater: LayoutInflater
-	private var mEditMode = InputMethod.MODE_EDIT_VALUE
 	val mNumberButtons: MutableMap<Int, NumberButton> = HashMap()
 
 	// selected number on "Select number" tab (0 if nothing is selected).
@@ -61,7 +60,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 
 	private val mNumberButtonClicked = View.OnClickListener { v: View ->
 		val number = v.tag as Int
-		when (mEditMode) {
+		when (mControlPanel.mEditMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
 				mSelectedNumber = number
 				syncAndDismiss()
@@ -86,7 +85,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	 */
 	private val clearButtonListener = View.OnClickListener { v ->
 		(v as MaterialButton).isChecked = false
-		when (mEditMode) {
+		when (mControlPanel.mEditMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
 				mSelectedNumber = 0
 				syncAndDismiss()
@@ -145,7 +144,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 
 		/* Switch mode, and update the UI */
 		val modeButtonClicked = View.OnClickListener { v: View ->
-			mEditMode = v.tag as Int
+			mControlPanel.mEditMode = v.tag as Int
 			update()
 		}
 
@@ -181,7 +180,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	private fun update() {
 		// Determine which buttons to check, based on the value / marks in the selected cell
 		val buttonsToCheck: List<Int>
-		when (mEditMode) {
+		when (mControlPanel.mEditMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
 				mEnterNumberButton.isChecked = true
 				mCentralMarksButton.isChecked = false
@@ -208,7 +207,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 		}
 		for (button in mNumberButtons.values) {
 			val tag = button.tag as Int
-			button.mode = mEditMode
+			button.mode = mControlPanel.mEditMode
 
 			// Check the button if necessary
 			button.isChecked = buttonsToCheck.contains(tag)
@@ -220,11 +219,11 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 		}
 	}
 
-	fun setShowNumberTotals(showNumberTotals: Boolean) {
-		if (mShowNumberTotals == showNumberTotals) {
+	fun setShowNumberTotals(newShowNumberTotals: Boolean) {
+		if (mShowNumberTotals == newShowNumberTotals) {
 			return
 		}
-		mShowNumberTotals = showNumberTotals
+		mShowNumberTotals = newShowNumberTotals
 		for (button in mNumberButtons.values) {
 			button.showNumbersPlaced = mShowNumberTotals
 		}

@@ -24,6 +24,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellCollection
@@ -35,10 +36,13 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 	 * If set to true, buttons for numbers, which occur in [CellCollection]
 	 * more than [CellCollection.SUDOKU_SIZE]-times, will be highlighted.
 	 */
-	internal var highlightCompletedValues = true
 	private var mEditCellDialog: IMPopupDialog? = null
 	private lateinit var mSelectedCell: Cell
-	private lateinit var mSwitchModeButton: Button
+	override var mSwitchModeButton: Button? = null
+
+	@Suppress("SuspiciousVarProperty")
+	override var mCornerMarksButton: MaterialButton? = null
+		get() = mEditCellDialog?.mCornerMarksButton
 
 	/**
 	 * Occurs when user selects number in EditCellDialog.
@@ -60,19 +64,16 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	private fun ensureEditCellDialog() {
 		if (mEditCellDialog == null) {
-			mEditCellDialog = with(IMPopupDialog(parent, mContext, mBoard)) {
+			mEditCellDialog = with(IMPopupDialog(parent, mContext, mBoard, mControlPanel)) {
 				cellUpdateCallback = ::mOnCellUpdate
 				setOnDismissListener(mOnPopupDismissedListener)
-				setShowNumberTotals(showDigitCount)
-				setHighlightCompletedValues(highlightCompletedValues)
+				setShowNumberTotals(mControlPanel.showDigitCount)
+				setHighlightCompletedValues(mControlPanel.highlightCompletedValues)
 				mDigitButtons = mNumberButtons
+				mCornerMarksButton.isVisible = mControlPanel.isDoubleMarksEnabled
 				this
 			}
 		}
-
-		// update only volatile properties from the abstract class
-		mSwitchModeButton.isEnabled = mControlPanel.imInsertOnTap.isEnabled || mControlPanel.imSelectOnTap.isEnabled
-		mEditCellDialog?.mCornerMarksButton?.isVisible = mControlPanel.isDoubleMarksEnabled
 	}
 
 	override fun onActivated() {
@@ -117,15 +118,15 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		get() = R.string.im_popup_hint
 	override val abbrName: String
 		get() = mContext.getString(R.string.popup_abbr)
-	override val switchModeButton: Button
-		get() = mSwitchModeButton
 
 	override fun createControlPanelView(abbrName: String): View {
 		val inflater = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 		val controlPanel = inflater.inflate(R.layout.im_popup, parent, false)
 
-		mSwitchModeButton = controlPanel.findViewById(R.id.popup_switch_input_mode)
-		mSwitchModeButton.text = abbrName
+		mSwitchModeButton = with(controlPanel.findViewById<Button>(R.id.popup_switch_input_mode)) {
+			text = abbrName
+			this
+		}
 
 		return controlPanel
 	}

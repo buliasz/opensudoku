@@ -22,6 +22,7 @@ import android.content.res.ColorStateList
 import android.view.View
 import android.widget.Button
 import androidx.annotation.ColorInt
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
@@ -36,24 +37,16 @@ import kotlin.math.ceil
  * Base class for several input methods used to edit puzzle contents.
  */
 abstract class InputMethod {
-	abstract val switchModeButton: Button
+	abstract var mSwitchModeButton: Button?
+	abstract var mCornerMarksButton: MaterialButton?
 
 	protected lateinit var mContext: Context
 	protected lateinit var mControlPanel: IMControlPanel
 	protected lateinit var mGame: SudokuGame
 	protected lateinit var mBoard: SudokuBoardView
+	protected var mActive = false
 	private var mHintsQueue: HintsQueue? = null
 	private var mInputMethodView: View? = null
-	protected var mActive = false
-	internal var showDigitCount = false
-		set(value) {
-			if (field != value) {
-				field = value
-				mDigitButtons?.values?.forEach { button ->
-					button.showNumbersPlaced = value
-				}
-			}
-		}
 	internal var mDigitButtons: MutableMap<Int, NumberButton>? = null
 
 	/**
@@ -105,6 +98,7 @@ abstract class InputMethod {
 			if (!enabled) {
 				mControlPanel.activateNextInputMethod()
 			}
+			mControlPanel.onImEnabledChange()
 		}
 
 	fun activate() {

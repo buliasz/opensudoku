@@ -219,22 +219,18 @@ class SudokuPlayActivity : ThemedActivity() {
 		val moveCellSelectionOnPress = gameSettings.getBoolean("im_move_right_on_insert_move_right", false)
 		mSudokuBoard.moveCellSelectionOnPress = moveCellSelectionOnPress
 
-		mIMPopup.isEnabled = (gameSettings.getBoolean("im_popup", true))
-		mIMPopup.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
-		mIMPopup.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
+		mIMPopup.isEnabled = gameSettings.getBoolean("im_popup", true)
 
-		mIMInsertOnTap.isEnabled = (gameSettings.getBoolean("insert_on_tap", true))
-		mIMInsertOnTap.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
-		mIMInsertOnTap.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
+		mIMInsertOnTap.isEnabled = gameSettings.getBoolean("insert_on_tap", true)
 		mIMInsertOnTap.bidirectionalSelection = gameSettings.getBoolean("bidirectional_selection", true)
 		mIMInsertOnTap.highlightSimilar = gameSettings.getBoolean("highlight_similar", true)
 		mIMInsertOnTap.onSelectedNumberChangedListener = onSelectedNumberChangedListener
 
-		mIMSelectOnTap.isEnabled = (gameSettings.getBoolean("select_on_tap", true))
-		mIMSelectOnTap.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
-		mIMSelectOnTap.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
-		mIMSelectOnTap.isMoveCellSelectionOnPress = (moveCellSelectionOnPress)
+		mIMSelectOnTap.isEnabled = gameSettings.getBoolean("select_on_tap", true)
+		mIMSelectOnTap.isMoveCellSelectionOnPress = moveCellSelectionOnPress
 
+		mIMControlPanel.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
+		mIMControlPanel.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
 		mIMControlPanel.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mIMControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		mIMControlPanelStatePersister.restoreState(mIMControlPanel)
@@ -349,6 +345,11 @@ class SudokuPlayActivity : ThemedActivity() {
 				editor.putBoolean("bell_enabled", bellEnabled)
 				editor.apply()
 				item.setIcon(if (bellEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off)
+				return true
+			}
+
+			OptionsMenuItems.SETTINGS.id -> {
+				settingsLauncher.launch(Intent(this, GameSettingsActivity::class.java))
 				return true
 			}
 

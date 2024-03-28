@@ -44,11 +44,9 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	 * If set to true, buttons for numbers, which occur in [CellCollection]
 	 * more than [CellCollection.SUDOKU_SIZE]-times, will be highlighted.
 	 */
-	internal var highlightCompletedValues = true
 	internal var bidirectionalSelection = true
 	internal var highlightSimilar = true
 	private var mSelectedNumber = 0
-	private var mEditMode: Int = MODE_EDIT_VALUE
 
 	// Conceptually these behave like RadioButtons. However, it's difficult to style a RadioButton
 	// without re-implementing all the drawables, and they would require a custom parent layout
@@ -57,9 +55,9 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	private lateinit var mClearButton: MaterialButton
 	private lateinit var mEnterNumberButton: MaterialButton
 	private lateinit var mCentralMarksButton: MaterialButton
-	private lateinit var mCornerMarksButton: MaterialButton
-	private lateinit var mSwitchModeButton: Button
 	internal var onSelectedNumberChangedListener: ((Int) -> Unit)? = null
+	override var mSwitchModeButton: Button? = null
+	override var mCornerMarksButton: MaterialButton? = null
 
 	private val mNumberButtonClicked = View.OnClickListener { v: View ->
 		mSelectedNumber = v.tag as Int
@@ -74,7 +72,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	private val mModeButtonClicked = View.OnClickListener { v: View ->
-		mEditMode = v.tag as Int
+		mControlPanel.mEditMode = v.tag as Int
 		update()
 	}
 
@@ -89,9 +87,6 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		get() = R.string.im_insert_on_tap_hint
 	override val abbrName: String
 		get() = mContext.getString(R.string.insert_on_tap_abbr)
-
-	override val switchModeButton: Button
-		get() = mSwitchModeButton
 
 	override fun createControlPanelView(abbrName: String): View {
 		val inflater = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
@@ -112,8 +107,8 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			with(button) {
 				tag = key
 				setOnClickListener(mNumberButtonClicked)
-				showNumbersPlaced = showDigitCount
-				enableAllNumbersPlaced = highlightCompletedValues
+				showNumbersPlaced = mControlPanel.showDigitCount
+				enableAllNumbersPlaced = mControlPanel.highlightCompletedValues
 				backgroundTintList = colorBackground
 				setTextColor(colorText)
 			}
@@ -144,44 +139,47 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			mCentralMarksButton = this
 		}
 
-		with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
+		mCornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
 			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(mModeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			mCornerMarksButton = this
+			isVisible = mControlPanel.isDoubleMarksEnabled
+			this
 		}
 
-		mSwitchModeButton = controlPanel.findViewById(R.id.single_number_switch_input_mode)
-		mSwitchModeButton.text = abbrName
+		mSwitchModeButton = with(controlPanel.findViewById<Button>(R.id.single_number_switch_input_mode)) {
+			text = abbrName
+			this
+		}
 
 		return controlPanel
 	}
 
 	private fun update() {
-		when (mEditMode) {
+		when (mControlPanel.mEditMode) {
 			MODE_EDIT_VALUE -> {
 				mEnterNumberButton.isChecked = true
 				mCentralMarksButton.isChecked = false
-				mCornerMarksButton.isChecked = false
+				mCornerMarksButton?.isChecked = false
 			}
 
 			MODE_EDIT_CENTRAL_MARKS -> {
 				mEnterNumberButton.isChecked = false
 				mCentralMarksButton.isChecked = true
-				mCornerMarksButton.isChecked = false
+				mCornerMarksButton?.isChecked = false
 			}
 
 			MODE_EDIT_CORNER_MARKS -> {
 				mEnterNumberButton.isChecked = false
 				mCentralMarksButton.isChecked = false
-				mCornerMarksButton.isChecked = true
+				mCornerMarksButton?.isChecked = true
 			}
 		}
 		val valuesUseCount = mGame.mCells.valuesUseCount
 		mDigitButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
-			button.mode = mEditMode
+			button.mode = mControlPanel.mEditMode
 			if (mSelectedNumber == tag) {
 				button.isChecked = true
 				button.requestFocus()
@@ -221,7 +219,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 
 	override fun onCellTapped(cell: Cell) {
 		var selectedDigit = mSelectedNumber
-		when (mEditMode) {
+		when (mControlPanel.mEditMode) {
 			MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
 				mGame.setCellCentralMarks(cell, CellMarks.EMPTY, true)
 			} else if (selectedDigit in 1..9) {
@@ -257,7 +255,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	override fun onSaveState(outState: StateBundle) {
 		outState.putLong("gameId", mGame.id)
 		outState.putInt("selectedNumber", mSelectedNumber)
-		outState.putInt("editMode", mEditMode)
+		outState.putInt("editMode", mControlPanel.mEditMode)
 	}
 
 	override fun onRestoreState(savedState: StateBundle) {
@@ -265,10 +263,8 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			return
 		}
 		mSelectedNumber = savedState.getInt("selectedNumber", 0)
-		mEditMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
+		mControlPanel.mEditMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
 		if (isInputMethodViewCreated) {
-			mSwitchModeButton.isEnabled = mControlPanel.imPopup.isEnabled || mControlPanel.imSelectOnTap.isEnabled
-			mCornerMarksButton.isVisible = mControlPanel.isDoubleMarksEnabled
 			update()
 		}
 	}
