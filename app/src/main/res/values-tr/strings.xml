@@ -155,7 +155,7 @@
     <string name="show_number_totals">Yerleştirilen Rakam Sayısı</string>
     <string name="show_number_totals_summary">Rakamların kaçar defa yerleştirildiğini gösterir.</string>
     <string name="what_is_new">Yenilikler</string>
-    <string name="enable_double_marks">Merkez Notları Etkinleştir</string>
+    <string name="enable_double_marks">Merkez Notları</string>
     <string name="enable_double_marks_summary">Orta Notlar\'ı ikinci bir not türü olarak etkinleştirir. Etkinleştirilirse, tüm Köşe Notları bir hücrenin üstünde ve altında ve ortadaki Orta Notlar görüntülenecektir.</string>
     <string name="fill_in_marks_summary">Menüye \'Not İle Doldur\' seçeneği ekler.</string>
     <string name="set_checkpoint">Kayıt Noktası Oluştur</string>
