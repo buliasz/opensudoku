@@ -171,7 +171,7 @@
     <string name="show_number_totals">Mostrar totales</string>
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
     <string name="what_is_new">Novedades</string>
-    <string name="enable_double_marks">Habilitar Center Notes</string>
+    <string name="enable_double_marks">Notas centrales</string>
     <string name="enable_double_marks_summary">Habilita Centrar notas como un segundo tipo de notas. Si está habilitado, todas las notas de las esquinas se mostrarán en la parte superior e inferior de una celda y las notas centrales en el medio.</string>
     <string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones se cubran de forma automática.</string>
     <string name="set_checkpoint">Crear punto de control</string>
