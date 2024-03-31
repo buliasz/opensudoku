@@ -12,16 +12,52 @@ android {
 		vectorDrawables.useSupportLibrary true
 	}
 
+	// Change the APK name for easier identification of the file for different build types
+	applicationVariants.all { variant ->
+		variant.outputs.all {
+			def appName
+			appName = "opensudoku"
+			//def formattedDate = new Date().format('yyyy-MM-dd_HHmm')  not in use
+			variant.outputs.all { output ->
+				// Version with a lot of information
+				//outputFileName = "${appName}-${output.baseName}-${variant.versionCode}" +
+				//	"(${variant.versionName})-${formattedDate}.apk"
+				// Simple version
+				outputFileName = "${appName}-${output.baseName}.apk"
+				println("outputFileName: " + outputFileName)
+			}
+		}
+	}
+
 	buildTypes {
 		release {
+			// This is the release version
 			minifyEnabled true
 			shrinkResources true
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 		}
 		debug {
+			// This is a debug version
+			// - it will not override a release version
+			// - it can be installed in parallel to a release version on a device
+			// - it use the release applicationId, but with an suffix '-DEBUG'
 			minifyEnabled true
 			shrinkResources true
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+			versionNameSuffix '-DEBUG'
+			applicationIdSuffix '.debug'
+		}
+		demo {
+			// This is a demo version, can be also used for BETA or RC or TEST versions
+			// - it will not override a release version
+			// - it can be installed in parallel to a release version on a device
+			// - it use the release applicationId, but with an suffix '-DEMO'
+			minifyEnabled true
+			shrinkResources true
+			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+			versionNameSuffix '-DEMO'
+			applicationIdSuffix '.demo'
+			signingConfig signingConfigs.debug
 		}
 	}
 
