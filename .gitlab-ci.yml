@@ -25,6 +25,10 @@ stages:
 Assemble Debug:
   stage: Assemble
   script: ./gradlew assembleDebug
+  artifacts:
+    name: opensudoku-debug-${CI_COMMIT_SHA}
+    paths:
+      - app/build/outputs/apk/debug/app-debug.apk
 
 Assemble Release:
   stage: Assemble
@@ -38,14 +42,18 @@ Generate Signed Develop APK:
   stage: APK
   script:
     - openssl aes-256-cbc -K ${OPENSUDOKU_KEYSTORE_KEY} -iv ${OPENSUDOKU_KEYSTORE_IV} -in opensudoku-keystore.enc -out opensudoku-keystore -base64 -d
-    - mkdir -p ${CI_PROJECT_DIR}/opensudoku-release
+    - mkdir -p ${CI_PROJECT_DIR}/opensudoku-debug ${CI_PROJECT_DIR}/opensudoku-release
+    - cp app/build/outputs/apk/debug/app-debug.apk ${CI_PROJECT_DIR}/opensudoku-debug/opensudoku-debug-${CI_COMMIT_SHA}.apk
     - cp app/build/outputs/apk/release/app-release-unsigned.apk ${CI_PROJECT_DIR}/opensudoku-release/opensudoku-${CI_COMMIT_SHA}.apk
     - APKSIGNER=(${ANDROID_HOME}/build-tools/*/apksigner)
+    - ${APKSIGNER[0]} sign --verbose --ks ${CI_PROJECT_DIR}/opensudoku-keystore --ks-pass pass:${OPENSUDOKU_KEYSTORE_STOREPASS} --key-pass pass:${OPENSUDOKU_KEYSTORE_KEYPASS} ${CI_PROJECT_DIR}/opensudoku-debug/opensudoku-debug-${CI_COMMIT_SHA}.apk
+    - ${APKSIGNER[0]} verify --verbose ${CI_PROJECT_DIR}/opensudoku-debug/opensudoku-debug-${CI_COMMIT_SHA}.apk
     - ${APKSIGNER[0]} sign --verbose --ks ${CI_PROJECT_DIR}/opensudoku-keystore --ks-pass pass:${OPENSUDOKU_KEYSTORE_STOREPASS} --key-pass pass:${OPENSUDOKU_KEYSTORE_KEYPASS} ${CI_PROJECT_DIR}/opensudoku-release/opensudoku-${CI_COMMIT_SHA}.apk
     - ${APKSIGNER[0]} verify --verbose ${CI_PROJECT_DIR}/opensudoku-release/opensudoku-${CI_COMMIT_SHA}.apk
   artifacts:
     name: opensudoku-${CI_COMMIT_SHA}
     paths:
+      - opensudoku-debug/
       - opensudoku-release/
   rules:
     - if: $CI_COMMIT_REF_NAME == "develop" && $CI_PROJECT_ID == "38056645"

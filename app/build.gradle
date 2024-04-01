@@ -12,23 +12,6 @@ android {
 		vectorDrawables.useSupportLibrary true
 	}
 
-	// Change the APK name for easier identification of the file for different build types
-	applicationVariants.all { variant ->
-		variant.outputs.all {
-			def appName
-			appName = "opensudoku"
-			//def formattedDate = new Date().format('yyyy-MM-dd_HHmm')  not in use
-			variant.outputs.all { output ->
-				// Version with a lot of information
-				//outputFileName = "${appName}-${output.baseName}-${variant.versionCode}" +
-				//	"(${variant.versionName})-${formattedDate}.apk"
-				// Simple version
-				outputFileName = "${appName}-${output.baseName}.apk"
-				println("outputFileName: " + outputFileName)
-			}
-		}
-	}
-
 	buildTypes {
 		release {
 			// This is the release version
