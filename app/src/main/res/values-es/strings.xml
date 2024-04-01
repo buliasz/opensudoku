@@ -98,27 +98,21 @@
     <string name="hint">Sugerencias</string>
     <string name="help">Ayuda</string>
     <string name="that_is_all">Eso es todo</string>
-    <string name="first_run_hint">Existen varios modos de entrada que puedes utilizar para rellenar los puzzles. Con el fin de ayudar a que te familiarices con estos modos habrá varios consejos que aparecerán a medida que avanzas a traves de ellos.
+    <string name="first_run_hint">Existen varios modos de entrada que puedes utilizar para rellenar los puzzles. Con el fin de ayudar a que te familiarices con estos modos habrá varios consejos que aparecerán a medida que avanzas a través de ellos.
 \n
 \nPuedes desactivar estas sugerencias en la configuración del juego.</string>
-    <string name="im_popup_hint">Ahora te encuentras en el modo de entrada de <i>ventana \u0020emergente</i>. Toca en cualquier celda con el dedo para editar su \u0020contenido.
+    <string name="im_popup_hint">Ahora te encuentras en el modo de entrada de <i>ventana emergente</i>. Toca en cualquier celda con el dedo para editar su contenido.
 \n
-\nObserva el botón de la esquina inferior derecha. Puedes utilizar este botón \u0020para cambiar a otro modo de entrada. \u0020</string>
-    <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada de <i>número
-		simple</i>. Primero selecciona cualquier botón numérico presionandolo. A
-		continuación, toca en las celdas en las que deseas poner el número seleccionado.\n\nPresiona
-		el <i>botón del lápiz</i> para cambiar al modo de anotaciones.\n
-	</string>
-    <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>teclado numérico</i>.
-		Los botones funcionan como un teclado numérico estándar.\n\nPresiona el <i>botón del
-			lápiz
-		</i> para cambiar al modo de anotaciones.\n
-	</string>
-    <string name="im_disable_modes_hint">Por favor, recuerda que no tienes porque utilizar todos
-		los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del
-		juego.\n\nTambién pueden usar el teclado y el <i>trackball</i> para controlar el juego. Si quieres
-		introducir anotaciones usando un teclado, presiona el número junto con <i>alt</i> o <i>shift</i>.\n
-	</string>
+\nObserva el botón de la esquina inferior derecha. Puedes utilizar este botón para cambiar a otro modo de entrada. \u0020</string>
+    <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada de <i>número simple</i>. Primero selecciona cualquier botón numérico presionándolo. A continuación, toca en las celdas en las que deseas poner el número seleccionado.
+\n
+\nPresiona el <i>botón del lápiz</i> para cambiar al modo de anotaciones. \u0020</string>
+    <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>teclado numérico</i>. Los botones funcionan como un teclado numérico estándar.
+\n
+\nPresiona el <i>botón del lápiz</i> para cambiar al modo de anotaciones. \u0020</string>
+    <string name="im_disable_modes_hint">Por favor, recuerda que no tienes porque utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego.
+\n
+\nTambién pueden usar el teclado y el <i>trackball</i> para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con <i>alt</i> o <i>shift</i>.</string>
     <string name="help_text"><b>Controles de teclado</b>\n\nUsa el <i>trackball</i> para navegar
 		hasta la celda deseada y pulsa número en el teclado para llenar el valor. Si quieres editar
 		las anotaciones de la celda presiona el número junto con <i>alt</i> o <i>shift</i>.\n\n<b>Modos
@@ -171,8 +165,8 @@
     <string name="show_number_totals">Mostrar totales</string>
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
     <string name="what_is_new">Novedades</string>
-    <string name="enable_double_marks">Habilitar Center Notes</string>
-    <string name="enable_double_marks_summary">Habilita Centrar notas como un segundo tipo de notas. Si está habilitado, todas las notas de las esquinas se mostrarán en la parte superior e inferior de una celda y las notas centrales en el medio.</string>
+    <string name="enable_double_marks">Anotaciones dobles</string>
+    <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones principales) y de esquina.</string>
     <string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones se cubran de forma automática.</string>
     <string name="set_checkpoint">Crear punto de control</string>
     <string name="undo_to_checkpoint">Deshacer al punto de control</string>
