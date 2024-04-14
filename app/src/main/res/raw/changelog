@@ -1,7 +1,11 @@
 <html>
 <head></head>
 <body>
-  <b>4.0.1</b>
+  <b>4.1.X</b>
+  <ul>
+    <li>Puzzle scan / OCR implemented (used Nik Clayton's Java version MR as a base).</li>
+  </ul>
+  <b>4.0.X</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
     <li>Added double (central and corner) pencil marks support (used Nik Clayton's draft as a base).</li>
@@ -10,11 +14,14 @@
     <li>Added verification if the puzzle is invalid (has more than one solution).</li>
     <li>Added single puzzle export functionality.</li>
     <li>Added verification if the imported puzzle(s) already exists (prevent duplicates).</li>
+    <li>New copy to clipboard function from puzzle list. Thanks Rainer Popella!</li>
     <li>Added sound and blink when all of a digit are entered.</li>
     <li>Added sound notification when wrong value is entered.</li>
     <li>Added support for Sudoku Exchange "Puzzle Bank" format import.</li>
+    <li>Weblate configured for translations. Thanks Óscar García Amor!</li>
     <li>Added Polish translation.</li>
-    <li>Updated german translation. Thanks @RainerPopella!</li>
+    <li>Updated Spanish translation. Thanks Óscar García Amor!</li>
+    <li>Updated German translation. Thanks Rainer Popella!</li>
     <li>Automatically close current puzzle after it is solved.</li>
     <li>Import/export speed-up and fixes. Supports big amounts now</li>
     <li>Prevent creating duplicate puzzles on import.</li>
