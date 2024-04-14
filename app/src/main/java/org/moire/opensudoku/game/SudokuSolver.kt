@@ -24,7 +24,7 @@ private const val numValues = 9
 private const val numConstraints = 4
 private const val numCells = numRows * numCols
 
-class SudokuSolver {
+class SudokuSolver(cellCollection: CellCollection) {
 	var validSolution = ArrayList<Array<Int>>()
 		private set
 	private lateinit var mLinkedList: Array<Array<Node?>>
@@ -35,26 +35,27 @@ class SudokuSolver {
 	init {
 		initializeNodesMatrix()
 		initializeNodesLinks()
+		setPuzzle(cellCollection)
 	}
 	/* ---------------PUBLIC FUNCTIONS--------------- */
 	/**
 	 * Modifies linked list based on the original state of the board
 	 */
-	fun setPuzzle(mCells: CellCollection) {
+	private fun setPuzzle(mCells: CellCollection) {
 		val board = mCells.cells
 		for (row in 0..8) {
 			for (col in 0..8) {
 				val cell = board[row][col]
-				if (!cell.isEditable) {
-					val matrixRow = cellToRow(row, col, cell.value - 1)
-					val matrixCol = 9 * row + col // calculates column of node based on cell constraint
-					val rowNode = mLinkedList[matrixRow][matrixCol] ?: continue // should not happen, only if imported sudoku has errors
-					var rightNode = rowNode
-					do {
-						cover(rightNode)
-						rightNode = rightNode.right
-					} while (rightNode !== rowNode)
-				}
+				if (cell.isEditable) continue
+
+				val matrixRow = cellToRow(row, col, cell.value - 1)
+				val matrixCol = 9 * row + col // calculates column of node based on cell constraint
+				val rowNode = mLinkedList[matrixRow][matrixCol] ?: continue // should not happen, only if imported sudoku has errors
+				var rightNode = rowNode
+				do {
+					cover(rightNode)
+					rightNode = rightNode.right
+				} while (rightNode !== rowNode)
 			}
 		}
 	}
@@ -183,14 +184,12 @@ class SudokuSolver {
 
 	/**
 	 * Dancing links algorithm
-	 *
-	 * @return array of solution nodes or empty array if no solution exists
 	 */
 	private fun dlx() {
-		if (mHead.right === mHead) {
+		if (mHead.right === mHead) { // all nodes covered
 			solutionCounter += 1
 			saveSolution()
-			return    // all nodes covered
+			return
 		}
 
 		var colNode = chooseLeastCountNode()
@@ -222,7 +221,9 @@ class SudokuSolver {
 		}
 		uncover(colNode)
 	}
+
 	/* ---------------UTILITY FUNCTIONS--------------- */
+
 	/**
 	 * Converts from puzzle cell to constraint matrix
 	 *
@@ -231,11 +232,7 @@ class SudokuSolver {
 	 * @param value           0-8 index (representing values 1-9)
 	 * @return row in mConstraintMatrix corresponding to cell indices and value
 	 */
-	private fun cellToRow(row: Int, col: Int, value: Int): Int {
-		var matrixRow = 81 * row + 9 * col + value
-		matrixRow++
-		return matrixRow
-	}
+	private fun cellToRow(row: Int, col: Int, value: Int): Int = 81 * row + 9 * col + value + 1
 
 	private fun matrixRowToRowColumnValue(matrixRow: Int): Array<Int> {
 		val matrixRowVal = matrixRow - 1

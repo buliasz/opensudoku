@@ -99,7 +99,6 @@ class CellMarks(private val binaryValue: Int = 0) {
 		 * created by [.serialize] or [.serialize] method).
 		 * earlier.
 		 */
-		@JvmOverloads
 		fun deserialize(pencilMarks: String, version: Int = CellCollection.CURRENT_DATA_VERSION): CellMarks {
 			var markValue = 0
 			if (pencilMarks != "" && pencilMarks != "-") {

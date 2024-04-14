@@ -90,7 +90,6 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 	 * Start the timer.  step() will be called at regular intervals
 	 * until it returns true; then done() will be called.
 	 *
-	 *
 	 * Subclasses may override this to do their own setup; but they
 	 * must then call super.start().
 	 */
@@ -112,7 +111,6 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 	/**
 	 * Stop the timer.  step() will not be called again until it is
 	 * restarted.
-	 *
 	 *
 	 * Subclasses may override this to do their own setup; but they
 	 * must then call super.stop().
@@ -173,7 +171,6 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 	 * if the saved state was incompatible with the
 	 * current configuration.
 	 */
-	@JvmOverloads
 	fun restoreState(map: Bundle, run: Boolean = true): Boolean {
 		mTickInterval = map.getLong("tickInterval")
 		isRunning = map.getBoolean("isRunning")

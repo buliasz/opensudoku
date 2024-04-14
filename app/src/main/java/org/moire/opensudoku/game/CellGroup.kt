@@ -36,22 +36,20 @@ class CellGroup {
 	 * @return True if validation is successful.
 	 */
 	fun validate(): Boolean {
-		var valid = true
-		val cellsByValue: MutableMap<Int, Cell> = HashMap()
+		var isAllValid = true
+		val alreadyFoundValuesToCellMap = HashMap<Int, Cell>()
 		for (cell in cells) {
-			val value = cell.value
-			if (value == 0) continue
-			if (cellsByValue[value] != null) {
+			val cellValue = cell.value
+			if (cellValue == 0) continue
+			if (alreadyFoundValuesToCellMap.containsKey(cellValue)) {
 				cell.isValid = false
-				cellsByValue[value]!!.isValid = (false)
-				valid = false
+				alreadyFoundValuesToCellMap.getValue(cellValue).isValid = false
+				isAllValid = false
 			} else {
-				cellsByValue[value] = cell
-				// we cannot set cell as valid here, because same cell can be invalid
-				// as part of another group
+				alreadyFoundValuesToCellMap[cellValue] = cell
 			}
 		}
-		return valid
+		return isAllValid
 	}
 
 	operator fun contains(value: Int): Boolean {

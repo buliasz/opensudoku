@@ -268,4 +268,5 @@
     <string name="copy_to_clp">Panoya kopyala</string>
     <string name="puzzle_value_initial">Ilk değerler</string>
     <string name="sound">Ses</string>
+	<string name="scan_puzzle">Tarama bulmacası</string>
 </resources>

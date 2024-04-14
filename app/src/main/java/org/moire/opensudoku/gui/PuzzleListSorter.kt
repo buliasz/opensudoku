@@ -20,7 +20,7 @@ package org.moire.opensudoku.gui
 
 import org.moire.opensudoku.db.Column
 
-class PuzzleListSorter @JvmOverloads constructor(sortType: Int = SORT_BY_CREATED, var isAscending: Boolean = false) {
+class PuzzleListSorter(sortType: Int = SORT_BY_CREATED, var isAscending: Boolean = false) {
 	internal var sortType: Int = sortType
 		set(value) {
 			field = if (value in 0..<SORT_TYPE_OPTIONS_LENGTH) value else SORT_BY_CREATED

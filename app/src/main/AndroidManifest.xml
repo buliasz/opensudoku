@@ -25,6 +25,13 @@
 		android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
 		tools:node="remove"
 	/>
+	<uses-permission android:name="android.permission.CAMERA"/>
+
+	<uses-feature android:name="android.hardware.camera" android:required="false"/>
+	<uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+	<uses-feature android:name="android.hardware.camera.front" android:required="false"/>
+	<uses-feature android:name="android.hardware.camera.front.autofocus" android:required="false"/>
+
 	<application
 		android:name="org.moire.opensudoku.OpenSudoku"
 		android:icon="@mipmap/ic_launcher"
@@ -103,8 +110,16 @@
 		<activity android:name=".gui.PuzzleExportActivity"/>
 		<activity android:name=".gui.SudokuPlayActivity"/>
 		<activity
+			android:name=".gui.SudokuScanActivity"
+			android:label="@string/scan_puzzle"
+			android:screenOrientation="landscape"/>
+		<activity
 			android:name=".gui.GameSettingsActivity"
 			android:label="@string/game_settings"
 		/>
+
+		<meta-data
+			android:name="com.google.mlkit.vision.DEPENDENCIES"
+			android:value="ocr"/>
 	</application>
 </manifest>

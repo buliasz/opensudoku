@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
 /**
  * Sudoku board widget.
  */
-class SudokuBoardView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
+class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 	private var blinkingDigit: Int = 0
 	private val blinker = Blinker(this)
 	var mSelectedCell: Cell? = null

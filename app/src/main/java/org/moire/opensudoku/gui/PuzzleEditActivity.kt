@@ -50,6 +50,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	private lateinit var newPuzzle: SudokuGame
 	private lateinit var mRootLayout: ViewGroup
 	private lateinit var mClipboard: ClipboardManager
+	private var cellCollection: CellCollection? = null
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 
@@ -69,6 +70,10 @@ class PuzzleEditActivity : ThemedActivity() {
 
 			Intent.ACTION_INSERT -> {
 				mPuzzleID = -1L
+				intent.getStringExtra(Tag.CELL_COLLECTION)?.let { collectionStr ->
+					val (newCellCollection, _) = CellCollection.deserialize(collectionStr)
+					cellCollection = newCellCollection
+				}
 			}
 
 			else -> {
@@ -91,6 +96,7 @@ class PuzzleEditActivity : ThemedActivity() {
 				newPuzzle = SudokuGame.createEmptyGame()
 				newPuzzle.folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
 				require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
+				cellCollection?.let { newPuzzle.mCells = it }
 			}
 		}
 		mBoard.setGame(newPuzzle)

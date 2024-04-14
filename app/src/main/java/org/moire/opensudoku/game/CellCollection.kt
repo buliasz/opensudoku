@@ -45,8 +45,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				with(SudokuSolver()) {
-					setPuzzle(this@CellCollection)
+				with(SudokuSolver(this@CellCollection)) {
 					field = solve()
 					if (field == 1) {
 						setSolution(validSolution)
@@ -265,6 +264,22 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		}
 
 	/**
+	 * Returns how many times any non-empty value is used in `CellCollection`.
+	 */
+	val valuesCount: Int
+		get() {
+			var valuesCount: Int = 0
+			for (r in 0..<SUDOKU_SIZE) {
+				for (c in 0..<SUDOKU_SIZE) {
+					if (getCell(r, c).value != 0) {
+						valuesCount += 1
+					}
+				}
+			}
+			return valuesCount
+		}
+
+	/**
 	 * Initializes collection, initialization has two steps:
 	 * 1) Groups of cells which must contain unique numbers are created.
 	 * 2) Row and column index for each cell is set.
@@ -293,33 +308,14 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * @see .serialize
 	 * @return A string representation of this collection.
 	 */
-	fun serialize(): String {
-		val sb = StringBuilder()
-		serialize(sb, CURRENT_DATA_VERSION)
-		return "$sb"
-	}
+	fun serialize(): String = serialize(CURRENT_DATA_VERSION)
 
 	/**
 	 * Returns a string representation of this collection in a given data format version.
 	 *
-	 * @see .serialize
 	 * @return A string representation of this collection.
-	 */
-	fun serialize(dataVersion: Int): String {
-		val sb = StringBuilder()
-		serialize(sb, dataVersion)
-		return "$sb"
-	}
-	/**
-	 * Writes collection to given `StringBuilder` in a given data format version.
-	 * You can later recreate object instance by calling [.deserialize] method.
-	 *
-	 * Supports only [.DATA_PATTERN_VERSION_PLAIN] and [.DATA_PATTERN_VERSION_4] formats.
-	 * All the other data format versions are ignored and treated as
-	 * [.DATA_PATTERN_VERSION_4] format.
 	 *
 	 * @see .DATA_PATTERN_VERSION_PLAIN
-	 *
 	 * @see .DATA_PATTERN_VERSION_4
 	 */
 	/**
@@ -328,19 +324,20 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 *
 	 * @see .serialize
 	 */
-	@JvmOverloads
-	fun serialize(data: StringBuilder, dataVersion: Int = CURRENT_DATA_VERSION) {
+	fun serialize(dataVersion: Int = CURRENT_DATA_VERSION): String {
+		val resultBuilder = StringBuilder()
 		if (dataVersion > DATA_VERSION_PLAIN) {
-			data.append("version: ")
-			data.append(dataVersion)
-			data.append("\n")
+			resultBuilder.append("version: ")
+			resultBuilder.append(dataVersion)
+			resultBuilder.append("\n")
 		}
 		for (r in 0..<SUDOKU_SIZE) {
 			for (c in 0..<SUDOKU_SIZE) {
 				val cell = cells[r][c]
-				cell.serialize(data, dataVersion)
+				cell.serialize(resultBuilder, dataVersion)
 			}
 		}
+		return "$resultBuilder"
 	}
 
 	fun ensureOnChangeListener(listener: (() -> Unit)?) {
@@ -416,11 +413,6 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 */
 		fun createEmpty(): CellCollection {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
-			for (r in 0..<SUDOKU_SIZE) {
-				for (c in 0..<SUDOKU_SIZE) {
-					cells[r][c] = Cell()
-				}
-			}
 			return CellCollection(cells)
 		}
 
@@ -428,18 +420,17 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 * Generates debug game.
 		 */
 		fun createDebugGame(): CellCollection {
-			val debugGame = CellCollection(
-				arrayOf(
-					arrayOf(Cell(), Cell(), Cell(), Cell(4), Cell(5), Cell(6), Cell(7), Cell(8), Cell(9)),
-					arrayOf(Cell(), Cell(), Cell(), Cell(7), Cell(8), Cell(9), Cell(1), Cell(2), Cell(3)),
-					arrayOf(Cell(), Cell(), Cell(), Cell(1), Cell(2), Cell(3), Cell(4), Cell(5), Cell(6)),
-					arrayOf(Cell(2), Cell(3), Cell(4), Cell(), Cell(), Cell(), Cell(8), Cell(9), Cell(1)),
-					arrayOf(Cell(5), Cell(6), Cell(7), Cell(), Cell(), Cell(), Cell(2), Cell(3), Cell(4)),
-					arrayOf(Cell(8), Cell(9), Cell(1), Cell(), Cell(), Cell(), Cell(5), Cell(6), Cell(7)),
-					arrayOf(Cell(3), Cell(4), Cell(5), Cell(6), Cell(7), Cell(8), Cell(9), Cell(1), Cell(2)),
-					arrayOf(Cell(6), Cell(7), Cell(8), Cell(9), Cell(1), Cell(2), Cell(3), Cell(4), Cell(5)),
-					arrayOf(Cell(9), Cell(1), Cell(2), Cell(3), Cell(4), Cell(5), Cell(6), Cell(7), Cell(8))
-				)
+			val debugGame = fromString(
+				"" +
+					" . . . 4 5 6 7 8 9 " +
+					" . . . 7 8 9 1 2 3 " +
+					" . . . 1 2 3 4 5 6 " +
+					" 2 3 4 . . . 8 9 1 " +
+					" 5 6 7 . . . 2 3 4 " +
+					" 8 9 1 . . . 5 6 7 " +
+					" 3 4 5 6 7 8 9 1 2 " +
+					" 6 7 8 9 1 2 3 4 5 " +
+					" 9 1 2 3 4 5 6 7 8 "
 			)
 			debugGame.markCellsWithValuesAsNotEditable()
 			return debugGame
@@ -468,26 +459,32 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		}
 
 		/**
-		 * Creates collection instance from given string. String is expected to be in format "00002343243202..." (81 digits),
-		 * where each digit represents cell value, no other information can be set using this method.
+		 * Creates collection instance from given string. String is expected to contain (81 digits or dots), where each digit represents a cell value.
+		 * Dots and 0s are converted to an empty cell.
 		 */
-		private fun fromString(data: String): CellCollection {
+		private fun fromString(inputData: String): CellCollection {
+			val normalized = inputData.replace(".", "0")
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var pos = 0
 			for (r in 0..<SUDOKU_SIZE) {
 				for (c in 0..<SUDOKU_SIZE) {
-					var value = 0
-					while (pos < data.length) {
+					while (pos < normalized.length && !normalized[pos].isDigit()) {
 						pos++
-						if (data[pos - 1].isDigit()) {
-							value = data[pos - 1].digitToInt()
-							break
-						}
 					}
-					val cell = Cell()
-					cell.value = value
-					cell.isEditable = value == 0
-					cells[r][c] = cell
+					val value = if (pos < normalized.length) normalized[pos].digitToInt() else 0
+					cells[r][c].value = value
+					cells[r][c].isEditable = value == 0
+					pos++
+				}
+			}
+			return CellCollection(cells)
+		}
+
+		fun fromArray(numbers: Array<IntArray>): CellCollection {
+			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
+			for (r in 0..<SUDOKU_SIZE) {
+				for (c in 0..<SUDOKU_SIZE) {
+					cells[r][c].value = numbers[r][c]
 				}
 			}
 			return CellCollection(cells)

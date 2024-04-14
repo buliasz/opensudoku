@@ -83,6 +83,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		mSudokuBoard.isReadOnly = (true)
 		if (mSudokuGame.usedSolver()) {
+			mSudokuGame.playingDuration = 0
 			SimpleDialog(supportFragmentManager).show(R.string.used_solver)
 
 		} else {

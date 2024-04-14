@@ -281,4 +281,5 @@
     <string name="central_marks">Nota no centro</string>
     <string name="cell_value">valor da célula</string>
     <string name="user_note_value">valor da nota do usuário</string>
+	<string name="scan_puzzle">Quebra-cabeça de varredura</string>
 </resources>

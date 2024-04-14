@@ -28,6 +28,8 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
@@ -53,6 +55,7 @@ private const val EditUserNotePuzzleID = "EditUserNotePuzzleID"
 private const val CopyToClpPuzzleID = "CopyToClpPuzzleID"
 
 class PuzzleListActivity : ThemedActivity() {
+	private lateinit var mScanActivityResult: ActivityResultLauncher<Intent>
 	private lateinit var editUserNoteDialog: EditUserNoteDialogFragment
 	private lateinit var resetPuzzleDialog: ResetPuzzleDialogFragment
 	private lateinit var deletePuzzleDialog: DeletePuzzleDialogFragment
@@ -126,6 +129,17 @@ class PuzzleListActivity : ThemedActivity() {
 
 		val factory = LayoutInflater.from(this)
 		editUserNoteDialog = EditUserNoteDialogFragment(factory, mDatabase, ::updateList)
+
+		mScanActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+			if (result.resultCode == RESULT_OK && result.data?.getStringExtra(Tag.CELL_COLLECTION) != null) {
+				startActivity(
+					Intent(this, PuzzleEditActivity::class.java)
+						.setAction(Intent.ACTION_INSERT)
+						.putExtra(Tag.FOLDER_ID, mFolderID)
+						.putExtra(Tag.CELL_COLLECTION, result.data?.getStringExtra(Tag.CELL_COLLECTION))
+				)
+			}
+		}
 	}
 
 	override fun onDestroy() {
@@ -245,6 +259,15 @@ class PuzzleListActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.SCAN.id -> { // Launch activity to insert a new item
+				mScanActivityResult.launch(
+					Intent(this, SudokuScanActivity::class.java)
+						.setAction(Intent.ACTION_INSERT)
+						.putExtra(Tag.FOLDER_ID, mFolderID)    // we need to know folder in which the new puzzle will be stored
+				)
+				return true
+			}
+
 			OptionsMenuItems.SETTINGS.id -> {
 				startActivity(Intent(this, GameSettingsActivity::class.java))
 				return true
@@ -318,12 +341,13 @@ class PuzzleListActivity : ThemedActivity() {
 		enum class OptionsMenuItems(
 			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
 		) : OptionsMenuItem {
-			INSERT(R.string.add_puzzle, R.drawable.ic_add, 'i'),
-			RESET_ALL(R.string.reset_all_puzzles, R.drawable.ic_eraser, 'r'),
-			FILTER(R.string.filter, R.drawable.ic_view, 'f'),
 			SORT(R.string.sort, R.drawable.ic_sort, 's'),
-			SETTINGS(R.string.settings, R.drawable.ic_settings, 'o'),
-			EXPORT_FOLDER(R.string.export_folder, R.drawable.ic_share, 'e');
+			FILTER(R.string.filter, R.drawable.ic_view, 'f'),
+			INSERT(R.string.add_puzzle, R.drawable.ic_add, 'i'),
+			SCAN(R.string.scan_puzzle, R.drawable.ic_baseline_photo_camera, 'c'),
+			RESET_ALL(R.string.reset_all_puzzles, R.drawable.ic_eraser, 'r'),
+			EXPORT_FOLDER(R.string.export_folder, R.drawable.ic_share, 'e'),
+			SETTINGS(R.string.settings, R.drawable.ic_settings, 'o');
 
 			override val id = ordinal + Menu.FIRST
 			override val isAction: Boolean = false
