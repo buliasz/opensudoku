@@ -32,7 +32,7 @@
     <string name="note">Notiz:</string>
     <string name="edit_note">Notiz bearbeiten</string>
     <string name="add_folder">Ordner hinzufügen</string>
-    <string name="about">Info</string>
+    <string name="about">Über</string>
     <string name="error">Fehler</string>
     <string name="rename_folder">Ordner umbenennen</string>
     <string name="delete_folder">Ordner löschen</string>
@@ -55,7 +55,7 @@
     <string name="filter">Filtern</string>
     <string name="filter_by_game_state">Filtern nach Spiel-Status</string>
     <string name="folders">Ordner</string>
-    <string name="delete_puzzle_confirm">Möchten Sie dieses Rätsel wirklich löschen?</string>
+    <string name="delete_puzzle_confirm">Möchten Sie das ausgewählte Rätsel wirklich löschen?</string>
     <string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Rätsel wirklich zurücksetzen?</string>
     <string name="reset_puzzle">Rätsel zurücksetzen</string>
     <string name="delete_puzzle">Rätsel löschen</string>
@@ -71,10 +71,10 @@
     <string name="settings">Einstellungen</string>
     <string name="game_settings">Spiel-Einstellungen</string>
     <string name="game_helpers">Spiel-Hilfen</string>
-    <string name="highlight_directly_wrong_values">Falsche Zahlen hervorheben</string>
-    <string name="highlight_directly_wrong_values_summary">Zahlen, die gegen die Sudoku-Regeln verstoßen, hervorheben.</string>
-    <string name="highlight_indirectly_wrong_values">Indirekt falsche Werte hervorheben</string>
-    <string name="highlight_indirectly_wrong_values_summary">Markieren Sie Werte, die nicht mit der endgültigen Lösung des Rätsels übereinstimmen\n (Kandidatenlisten werden ignoriert). \t</string>
+    <string name="highlight_directly_wrong_values">Falsche Zahlen sofort hervorheben</string>
+    <string name="highlight_directly_wrong_values_summary">Zahlen, welche gegen die Sudoku-Regeln verstoßen, sofort hervorheben (Kandidatenlisten werden ignoriert).</string>
+    <string name="highlight_indirectly_wrong_values">Falsche Lösungszahlen hervorheben</string>
+    <string name="highlight_indirectly_wrong_values_summary">Zahlen hervorheben, welche nicht mit der endgültigen Lösung des Rätsels übereinstimmen  (Kandidatenlisten werden ignoriert). \t</string>
     <string name="input_methods">Eingabe-Methoden</string>
     <string name="popup">Popup</string>
     <string name="popup_summary">Zahlen und Kandidatenlisten in einem Popup-Dialog bearbeiten.</string>
@@ -82,8 +82,8 @@
     <string name="insert_on_tap_summary">Zuerst die Zahl auswählen, danach auf die Zelle tippen, um den Wert oder den Kandidaten zu setzen.\n\t</string>
     <string name="select_on_tap">Zuerst eine Zelle auswählen</string>
     <string name="select_on_tap_summary">Zuerst eine Zelle auswählen, danach auf die Zahl tippen, um den Wert oder den Kandidaten zu setzen.</string>
-    <string name="move_right_on_insert">Fokus nach rechts verschieben</string>
-    <string name="move_right_on_insert_summary">Nach Eingabe einer Zahl den Fokus nach rechts verschieben.</string>
+    <string name="move_right_on_insert">Nach Eingabe eine Zelle weiter</string>
+    <string name="move_right_on_insert_summary">Nach Eingabe einer Zahl automatisch in die nächste Zelle gehen.</string>
     <string name="select_on_tap_abbr">Zuerst Zelle wählen, danach Zahl</string>
     <string name="popup_abbr">Pop-up auf Knopfdruck</string>
     <string name="insert_on_tap_abbr">Zuerst Zahl wählen, danach Zelle</string>
@@ -107,7 +107,7 @@
     <string name="show_hints">Zeige Bedienungsanleitung</string>
     <string name="show_hints_summary">Zeige Bedienungsanleitung beim ersten Start</string>
     <string name="show_time">Zeige Spielzeit</string>
-    <string name="show_time_summary">Zeige Zeit, während das Spiel läuft.</string>
+    <string name="show_time_summary">Zeige die Spielzeit, während das Spiel läuft.</string>
     <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert.</string>
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert.</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
@@ -116,9 +116,7 @@
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
     <string name="invalid_format">Unbekanntes Format, importieren wurde abgebrochen.</string>
     <string name="screen_border_size">Breite des Bildschirmrandes</string>
-    <string name="screen_border_size_summary">Spielfeld verkleinern, falls Ihr Bildschirm nicht auf Berührungen am
-		Bildschirmrand reagiert.
-	</string>
+    <string name="screen_border_size_summary">Spielfeld verkleinern, falls Ihr Bildschirm nicht auf Berührungen am Bildschirmrand reagiert.</string>
     <string name="highlight_touched_cell">Berührte Zelle hervorheben</string>
     <string name="highlight_touched_cell_summary">Spalte und Zeile einer berührten Zelle hervorheben.</string>
     <string name="export">Export</string>
@@ -138,8 +136,8 @@
     <string name="difficulty_medium">Mittel</string>
     <string name="difficulty_easy">Leicht</string>
     <string name="current_developers_label">Aktive Entwickler</string>
-    <string name="enable_double_marks">Zusatz-Kandidatenlisten aktivieren</string>
-    <string name="enable_double_marks_summary">Wenn diese Option aktiviert ist, werden die Werte der Zusatz-Kandidatenliste in der oberen und unteren Zeile und die Haupt-Kandidatenliste wird in der mittleren Zeile der Zelle angezeigt. \t</string>
+    <string name="enable_double_marks">Zwei Kandidatenlisten je Zelle</string>
+    <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten. Die Haupt-Kandidatenliste wird in der mittleren Zeile und die Zusatz-Kandidatenliste wird in der oberen und unteren Zeile der Zelle angezeigt.</string>
     <string name="fill_in_marks_summary">Menüpunkt \"Füllen der Kandidatenlisten\" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
     <string name="importing_from">Importieren von Rätseln aus %s</string>
