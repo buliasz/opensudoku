@@ -89,7 +89,7 @@ dependencies {
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
 	implementation 'com.github.attenzione:android-ColorPickerPreference:1.2.1'
 
-	implementation 'androidx.core:core-ktx:1.12.0'
+	implementation 'androidx.core:core-ktx:1.13.0'
 	implementation 'org.opencv:opencv:4.9.0'
 
 	// Text recognition
