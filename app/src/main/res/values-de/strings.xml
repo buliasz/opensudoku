@@ -253,5 +253,5 @@
     <string name="copy_to_clp">Kopiere in Zwischenablage</string>
     <string name="puzzle_value_initial">Initiale Werte</string>
     <string name="puzzle_value_current">Aktuelle Werte</string>
-	<string name="scan_puzzle">Puzzle scannen</string>
+    <string name="scan_puzzle">Puzzle scannen</string>
 </resources>

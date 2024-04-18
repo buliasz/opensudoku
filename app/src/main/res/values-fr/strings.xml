@@ -279,5 +279,5 @@
     <string name="central_marks">note au centre</string>
     <string name="cell_value">valeur de cellule</string>
     <string name="user_note_value">Valeur de la note de l’utilisateur</string>
-	<string name="scan_puzzle">Puzzle de numérisation</string>
+    <string name="scan_puzzle">Puzzle de numérisation</string>
 </resources>

@@ -300,5 +300,5 @@
     <string name="central_marks">erdiko oharrean</string>
     <string name="cell_value">Ziega-balioa</string>
     <string name="user_note_value">Erabiltzaile-oharraren balioa</string>
-	<string name="scan_puzzle">Eskaneatzeko buru-hauskagarriak</string>
+    <string name="scan_puzzle">Eskaneatzeko buru-hauskagarriak</string>
 </resources>
