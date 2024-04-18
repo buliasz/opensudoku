@@ -149,28 +149,13 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 
 			InputMethod.MODE_EDIT_CORNER_MARKS -> {
 				mCornerMarksPaint.color = currentTextColor
-				// Small numbers, vertically/horizontally centered, then offset based on col/row
+				// Small numbers, vertically/horizontally centered
 				mCornerMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
 				textHeight = mTextBounds.height().toFloat()
 				textWidth = mCornerMarksPaint.measureText(number, 0, 1)
-
-				// Move each number's location along the X/Y axis based on the col/row it is in.
-				val tag = tag as Int
-				val col = (tag - 1) % 3
-				val row = (tag - 1) / 3
-
-				// How far to move each number from the middle of the cell (as a percentage).
-				val offsetPct = 0.25f
-
-				// Compute the offset. Results in offsets of 1 - offsetPct for the first column
-				// and row, an offset of 1 for the center cell, and offsets of 1 + offsetPct for
-				// the last column and row.
-				val offsetX = (col - 1) * offsetPct + 1
-				val offsetY = (row - 1) * offsetPct + 1
-				canvas.drawText(
-					number, 0, 1, midX * offsetX - textWidth / 2, midY * offsetY + textHeight / 2, mCornerMarksPaint
-				)
+				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCornerMarksPaint)
 			}
+
 		}
 	}
 
