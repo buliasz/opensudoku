@@ -280,5 +280,5 @@
     <string name="central_marks">Anteckning i mitten</string>
     <string name="cell_value">Cellens värde</string>
     <string name="user_note_value">Värde för användaranteckning</string>
-	<string name="scan_puzzle">Skanna pussel</string>
+    <string name="scan_puzzle">Skanna pussel</string>
 </resources>

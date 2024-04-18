@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_puzzle">Редактировать пазл</string>
+    <string name="version">Версия %s</string>
+    <string name="localization_contributors_label">Переводчики</string>
+    <string name="app_name">Open Sudoku</string>
+    <string name="edit_note">Редактировать заметку</string>
+    <string name="add_folder">Добавить папку</string>
+    <string name="error">Ошибка</string>
+    <string name="rename_folder">Переименовать папку</string>
+    <string name="delete_folder_title">Удалить %s</string>
+    <string name="n_puzzles">%d пазл(-ов)</string>
+    <string name="all_solved">все решено</string>
+    <string name="n_unsolved">%d не решено</string>
+    <string name="created_at">Создано %s</string>
+    <string name="yesterday_at_time">вчера в %s</string>
+    <string name="add_puzzle">Добавить пазл</string>
+    <string name="filter">Фильтр</string>
+    <string name="folders">Папки</string>
+    <string name="reset_puzzle_confirm">Вы уверены, что хотите сбросить выбранный пазл?</string>
+    <string name="reset_puzzle">Сбросить пазл</string>
+    <string name="close">Закрыть</string>
+    <string name="save">Сохранить</string>
+    <string name="clear">Очистить</string>
+    <string name="discard">Отмена</string>
+    <string name="get_more_puzzles_online">Найти больше пазлов онлайн</string>
+    <string name="delete_folder">Удалить папку</string>
+    <string name="rename_folder_title">Переименовать %s</string>
+    <string name="delete_folder_confirm">Вы уверены, что хотите удалить эту папку?</string>
+    <string name="delete_puzzle_confirm">Вы уверены, что хотите удалить выбранный пазл?</string>
+    <string name="delete_puzzle">Удалить пазл</string>
+    <string name="send_me_bugs">Идеи, фиксы и т.д приветствуются. Если вы столкнулись с багом, не стесняйтесь воспользоваться Issues / New issue на главной странице проекта.</string>
+    <string name="current_developers_label">Автор Open Sudoku</string>
+    <string name="old_developers_label">Авторы Open Sudoku</string>
+    <string name="name">Имя:</string>
+    <string name="solved">Решено</string>
+    <string name="game_settings">Настройки игры</string>
+    <string name="input_methods">Режим ввода</string>
+    <string name="settings">Настройки</string>
+</resources>
