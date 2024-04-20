@@ -195,7 +195,7 @@
     <string name="default_colorText">Texto</string>
     <string name="default_colorMarksText">Texto de las notas</string>
     <string name="default_colorBackground">Fondo primario</string>
-    <string name="solve_puzzle">Resolver puzzle</string>
+    <string name="solve_puzzle">Resolver rompecabezas</string>
     <string name="solve_puzzle_confirm">¿Estás seguro de que quieres ver la solución?</string>
     <string name="used_solver">¡Has usado el solucionador para resolver el puzzle!</string>
     <string name="puzzle_has_no_solution">Este puzzle no tiene solución.</string>
