@@ -36,7 +36,7 @@
     <string name="edit_note">Editar notas</string>
     <string name="add_folder">Añadir carpeta</string>
     <string name="import_title">Importar</string>
-    <string name="importing_from">Importar rompecabezas desde %s</string>
+    <string name="importing_from">Importar puzzles desde %s</string>
     <string name="about">Sobre</string>
     <string name="error">Error</string>
     <string name="rename_folder">Renombrar carpeta</string>
@@ -79,9 +79,7 @@
     <string name="highlight_directly_wrong_values">Resaltar valores erroneos</string>
     <string name="highlight_directly_wrong_values_summary">Resalta los valores que rompen las reglas del sudoku.</string>
     <string name="highlight_indirectly_wrong_values">Resaltar valores indirectamente erróneos</string>
-    <string name="highlight_indirectly_wrong_values_summary">Resalte los valores que no coincidan con la solución final del rompecabezas (se ignoran las
-		notas).
-	</string>
+    <string name="highlight_indirectly_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzzle (se ignoran las notas).</string>
     <string name="input_methods">Métodos de entrada</string>
     <string name="popup">Ventana emergente</string>
     <string name="popup_summary">Editar el valor y las anotaciones de cada celda en una ventana emergente.</string>
@@ -134,7 +132,7 @@
     <string name="show_time_summary">Mostrar tiempo durante el juego.</string>
     <string name="puzzle_inserted">Nuevo puzzle guardado.</string>
     <string name="puzzle_updated">Puzzle actualizado.</string>
-    <string name="checking_duplicates">Revisando los rompecabezas de Sudoku existentes…</string>
+    <string name="checking_duplicates">Revisando los puzzles de Sudoku existentes…</string>
     <string name="puzzles_saved">Puzzles guardados en la carpeta %s.</string>
     <string name="no_puzzles_found">No se han encontrado puzzles.</string>
     <string name="unknown_import_error">Error desconocido importando puzzles, la importación se ha cancelado.</string>
@@ -150,7 +148,7 @@
     <string name="export_all_folders">Exportar todas las carpetas</string>
     <string name="importing_status">Importando puzzles %1$d/%2$d…</string>
     <string name="exporting">Desde la carpeta \'%s\'…</string>
-    <string name="exported_num">Rompecabezas exportados %1$d/%2$d…</string>
+    <string name="exported_num">Puzzles exportados %1$d/%2$d…</string>
     <string name="unknown_export_error">Error desconocido exportando puzzles.</string>
     <string name="highlight_completed_values">Resaltar completados</string>
     <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces.
@@ -195,12 +193,12 @@
     <string name="default_colorText">Texto</string>
     <string name="default_colorMarksText">Texto de las notas</string>
     <string name="default_colorBackground">Fondo primario</string>
-    <string name="solve_puzzle">Resolver rompecabezas</string>
+    <string name="solve_puzzle">Resolver puzzle</string>
     <string name="solve_puzzle_confirm">¿Estás seguro de que quieres ver la solución?</string>
     <string name="used_solver">¡Has usado el solucionador para resolver el puzzle!</string>
     <string name="puzzle_has_no_solution">Este puzzle no tiene solución.</string>
-    <string name="puzzle_has_multiple_solutions">Este es un rompecabezas no válido porque tiene múltiples soluciones.</string>
-    <string name="puzzle_already_exists">Este rompecabezas es válido pero ya existe en la carpeta %s.</string>
+    <string name="puzzle_has_multiple_solutions">Este es un puzzle no válido porque tiene múltiples soluciones.</string>
+    <string name="puzzle_already_exists">Este puzzle es válido pero ya existe en la carpeta %s.</string>
     <string name="hint_confirm">Esto introducirá el valor correcto en la celda seleccionada. ¿Quieres continuar?</string>
     <string name="cannot_give_hint">No puedes obtener una pista para esa celda.</string>
     <string name="check_validity">Comprobar si tiene solución</string>
@@ -266,8 +264,8 @@
     <string name="pref_even_summary">Celdas en cajas pares de 3x3</string>
     <string name="processing_input_file">Procesamiento del archivo de entrada</string>
     <string name="do_you_want_to_save_anyway">Presione OK si desea guardarlo de todos modos.</string>
-    <string name="press_ok_to_save">Presione OK para guardar el rompecabezas.</string>
-    <string name="import_puzzles_found">Encontrados %d rompecabezas…</string>
+    <string name="press_ok_to_save">Presione OK para guardar el puzzle.</string>
+    <string name="import_puzzles_found">Encontrados %d puzzles…</string>
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
     <string name="folder_name">Nombre de la carpeta</string>
@@ -280,5 +278,5 @@
     <string name="copy_to_clp">Copiar al portapapeles</string>
     <string name="puzzle_value_initial">Valores iniciales</string>
     <string name="sound">Sonido</string>
-    <string name="scan_puzzle">Rompecabezas de escaneo</string>
+    <string name="scan_puzzle">Escanear puzzle</string>
 </resources>
