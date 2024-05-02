@@ -1,5 +1,5 @@
 default:
-  image: cimg/android:2024.01
+  image: cimg/android:2024.04
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
