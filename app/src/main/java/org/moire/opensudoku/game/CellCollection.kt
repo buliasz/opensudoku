@@ -288,14 +288,14 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		mRows = Array(SUDOKU_SIZE) { CellGroup() }
 		mColumns = Array(SUDOKU_SIZE) { CellGroup() }
 		mSectors = Array(SUDOKU_SIZE) { CellGroup() }
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = cells[r][c]
+		for (rowIndex in 0..<SUDOKU_SIZE) {
+			for (colIndex in 0..<SUDOKU_SIZE) {
+				val cell = cells[rowIndex][colIndex]
 				cell.initCollection(
-					this, r, c,
-					mSectors[c / 3 * 3 + r / 3],
-					mRows[c],
-					mColumns[r]
+					this, rowIndex, colIndex,
+					mSectors[rowIndex / 3 * 3 + colIndex / 3],
+					mRows[rowIndex],
+					mColumns[colIndex]
 				)
 			}
 		}
