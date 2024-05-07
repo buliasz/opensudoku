@@ -53,7 +53,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		manualRecorded = mGame.setCellCornerMarks(mSelectedCell, CellMarks.fromIntArray(cornerMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
 			mGame.setCellValue(mSelectedCell, value, !manualRecorded)
-			mBoard.highlightedValue = value
+			mBoard.mHighlightedValue = value
 		}
 	}
 
@@ -102,7 +102,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	override fun onCellSelected(cell: Cell?) {
 		super.onCellSelected(cell)
-		mBoard.highlightedValue = cell?.value ?: 0
+		mBoard.mHighlightedValue = cell?.value ?: 0
 	}
 
 	override fun onPause() {

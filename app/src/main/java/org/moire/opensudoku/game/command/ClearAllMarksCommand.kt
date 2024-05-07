@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.command
 
-import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.CellMarks
 
 class ClearAllMarksCommand : AbstractMultiMarksCommand() {
@@ -26,15 +25,14 @@ class ClearAllMarksCommand : AbstractMultiMarksCommand() {
 		val cells = cells
 		mCentralMarksBeforeCommandEntries.clear()
 		mCornerMarksBeforeCommandEntries.clear()
-		for (r in 0..<CellCollection.SUDOKU_SIZE) {
-			for (c in 0..<CellCollection.SUDOKU_SIZE) {
-				val cell = cells.getCell(r, c)
+		cells.cells.forEachIndexed { rowIndex, row ->
+			row.forEachIndexed { columnIndex, cell ->
 				if (!cell.centralMarks.isEmpty) {
-					mCentralMarksBeforeCommandEntries.add(MarksEntry(r, c, cell.centralMarks))
+					mCentralMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.centralMarks))
 					cell.centralMarks = CellMarks()
 				}
 				if (!cell.cornerMarks.isEmpty) {
-					mCornerMarksBeforeCommandEntries.add(MarksEntry(r, c, cell.cornerMarks))
+					mCornerMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.cornerMarks))
 					cell.cornerMarks = CellMarks()
 				}
 			}

@@ -161,7 +161,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 	}
 
 	private fun prepareBoardPreviewView(initialTheme: String) {
-		mBoard.onCellSelectedListener = { cell: Cell? -> mBoard.highlightedValue = cell?.value ?: 0 }
+		mBoard.onCellSelectedListener = { cell: Cell? -> mBoard.mHighlightedValue = cell?.value ?: 0 }
 		ThemeUtils.prepareBoardPreviewView(mBoard)
 		applyThemePreview(initialTheme)
 	}

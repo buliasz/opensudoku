@@ -57,7 +57,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private var mCellWidth = 0f
 	private var mCellHeight = 0f
 	private var mTouchedCell: Cell? = null
-	internal var highlightedValue = 0
+	internal var mHighlightedValue = 0
 	internal var highlightDirectlyWrongValues = true
 		set(value) {
 			field = value
@@ -195,21 +195,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					mPaints[row][col][1] = mTextReadOnly
 				}
 
-				// Possibly highlight this cell if it contains the same value (or, optionally, mark) as the selected cell.
-				val cellIsNotAlreadySelected = mSelectedCell == null || mSelectedCell !== cell
-				val highlightedValueIsValid = highlightedValue != 0
-				var shouldHighlightCell = false
-				when (highlightSimilarCells) {
-					HighlightMode.NONE -> {}
-					HighlightMode.NUMBERS -> {
-						shouldHighlightCell = cellIsNotAlreadySelected && highlightedValueIsValid && highlightedValue == cell.value
-					}
-
-					HighlightMode.NUMBERS_AND_MARKS -> {
-						shouldHighlightCell = highlightedValueIsValid && (highlightedValue == cell.value)
-					}
-				}
-				if (shouldHighlightCell) {
+				if (shouldHighlightCell(cell)) {
 					mPaints[row][col][0] = mBackgroundHighlighted
 					if (cell.isEditable) mPaints[row][col][1] = mTextHighlighted
 					mPaints[row][col][2] = mTextMarkHighlighted
@@ -244,9 +230,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				cellTop = (row * mCellHeight + paddingTop).roundToInt()
 
 				// Draw the cell background
-				canvas.drawRect(
-					cellLeft.toFloat(), cellTop.toFloat(), cellLeft + mCellWidth, cellTop + mCellHeight, mPaints[row][col][0]
-				)
+				canvas.drawRect(cellLeft.toFloat(), cellTop.toFloat(), cellLeft + mCellWidth, cellTop + mCellHeight, mPaints[row][col][0])
 
 				// Draw cell contents
 				val value = cell.value
@@ -267,7 +251,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 							val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
 							val posY = cellTop + mMarksTop - marksAscent + markRow * mPaints[row][col][2].textSize
 
-							if (number == highlightedValue) {
+							if (number == mHighlightedValue && highlightSimilarCells == HighlightMode.NUMBERS_AND_MARK_VALUES) {
 								canvas.drawCircle(
 									posX + charWidth / 2f,
 									posY - mPaints[row][col][2].textSize * 0.38f,
@@ -302,8 +286,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 
 		// draw horizontal lines
-		for (r in 0..9) {
-			val y = r * mCellHeight + paddingTop
+		for (rowIndex in 0..9) {
+			val y = rowIndex * mCellHeight + paddingTop
 			canvas.drawLine(paddingLeft.toFloat(), y, width.toFloat(), y, mLinePaint)
 		}
 		val sectorLineWidth1 = mSectorLineWidth / 2
@@ -343,6 +327,25 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	}
 
+	private fun shouldHighlightCell(cell: Cell): Boolean {
+		if (mSelectedCell == cell || mHighlightedValue == 0) {
+			return false
+		}
+		return when (highlightSimilarCells) {
+			HighlightMode.NUMBERS, HighlightMode.NUMBERS_AND_MARK_VALUES -> {
+				mHighlightedValue == cell.value
+			}
+
+			HighlightMode.NUMBERS_AND_MARK_CELLS -> {
+				mHighlightedValue == cell.value || cell.centralMarks.hasNumber(mHighlightedValue) || cell.cornerMarks.hasNumber(mHighlightedValue)
+			}
+
+			else -> {
+				false
+			}
+		}
+	}
+
 	private fun drawMarks(paintSrc: Paint, marks: List<Int>, canvas: Canvas, cellTop: Int, cellLeft: Int, placement: MarkPlacement) {
 		if (marks.isEmpty()) {
 			return
@@ -365,20 +368,22 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// Vertically align the central marks
 		val offsetY = bounds.height() + placement.ym * (mCellHeight - bounds.height())
 
-		marks.withIndex().forEach {
-			if (it.value == highlightedValue) {
-				var valueXOffset = bounds.width().toFloat() / marks.size.toFloat() * (it.index.toFloat() + 0.5f)
-				valueXOffset = when (placement.textAlign) {
-					Paint.Align.CENTER -> offsetX + valueXOffset - bounds.width() / 2f
-					Paint.Align.LEFT -> offsetX + valueXOffset + 1
-					Paint.Align.RIGHT -> offsetX + valueXOffset - bounds.width() - 1
+		if (highlightSimilarCells == HighlightMode.NUMBERS_AND_MARK_VALUES) {
+			marks.forEachIndexed { index, value ->
+				if (value == mHighlightedValue) {
+					var valueXOffset = bounds.width().toFloat() / marks.size.toFloat() * (index.toFloat() + 0.5f)
+					valueXOffset = when (placement.textAlign) {
+						Paint.Align.CENTER -> offsetX + valueXOffset - bounds.width() / 2f
+						Paint.Align.LEFT -> offsetX + valueXOffset + 1
+						Paint.Align.RIGHT -> offsetX + valueXOffset - bounds.width() - 1
+					}
+					canvas.drawCircle(
+						cellLeft + valueXOffset,
+						cellTop + offsetY - bounds.height() / 2f + 1,
+						bounds.height() * 0.7f,
+						mBackgroundHighlighted
+					)
 				}
-				canvas.drawCircle(
-					cellLeft + valueXOffset,
-					cellTop + offsetY - bounds.height() / 2f + 1,
-					bounds.height() * 0.7f,
-					mBackgroundHighlighted
-				)
 			}
 		}
 		canvas.drawText(marksText, cellLeft + offsetX, cellTop + offsetY, paint)
@@ -777,7 +782,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	enum class HighlightMode {
 		NONE,
 		NUMBERS,
-		NUMBERS_AND_MARKS
+		NUMBERS_AND_MARK_VALUES,
+		NUMBERS_AND_MARK_CELLS,
 	}
 
 	companion object {
