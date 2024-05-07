@@ -122,7 +122,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private val onSelectedNumberChangedListener: (Int) -> Unit = {
-		mSudokuBoard.highlightedValue = it
+		mSudokuBoard.mHighlightedValue = it
 		mSudokuBoard.clearCellSelection()
 	}
 
@@ -204,9 +204,13 @@ class SudokuPlayActivity : ThemedActivity() {
 		mSudokuBoard.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		mSudokuBoard.highlightTouchedCell = gameSettings.getBoolean(highlight_touched_cell, true)
 		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
-		val highlightSimilarMarks = gameSettings.getBoolean("highlight_similar_marks", true)
+		val highlightSimilarMarks = gameSettings.getString("highlight_similar_marks_mode", "values")
 		if (highlightSimilarCells) {
-			mSudokuBoard.highlightSimilarCells = if (highlightSimilarMarks) HighlightMode.NUMBERS_AND_MARKS else HighlightMode.NUMBERS
+			mSudokuBoard.highlightSimilarCells = when (highlightSimilarMarks) {
+				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
+				"cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
+				else -> HighlightMode.NUMBERS
+			}
 		} else {
 			mSudokuBoard.highlightSimilarCells = HighlightMode.NONE
 		}

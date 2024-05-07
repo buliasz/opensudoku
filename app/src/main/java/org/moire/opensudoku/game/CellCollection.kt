@@ -18,6 +18,7 @@
 
 package org.moire.opensudoku.game
 
+import org.moire.opensudoku.utils.forEachForEach
 import java.util.StringTokenizer
 import java.util.regex.Pattern
 
@@ -109,11 +110,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 
 	private fun markAllCellsAsValid() {
 		mOnChangeEnabled = false
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				cells[r][c].isValid = true
-			}
-		}
+		cells.forEachForEach { it.isValid = true }
 		mOnChangeEnabled = true
 		onChange()
 	}
@@ -154,39 +151,28 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 
 	val isSolved: Boolean
 		get() {
-			for (r in 0..<SUDOKU_SIZE) {
-				for (c in 0..<SUDOKU_SIZE) {
-					val cell = cells[r][c]
-					if (cell.value == 0 || !cell.isValid) {
-						return false
-					}
+			var ret = true
+			cells.forEachForEach { cell ->
+				if (cell.value == 0 || !cell.isValid) {
+					ret = false
+					return@forEachForEach
 				}
 			}
-			return true
+			return ret
 		}
 
 	/**
 	 * Marks all cells as editable.
 	 */
 	fun markAllCellsAsEditable() {
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = cells[r][c]
-				cell.isEditable = true
-			}
-		}
+		cells.forEachForEach { it.isEditable = true }
 	}
 
 	/**
 	 * Marks all filled cells (cells with value other than 0) as not editable.
 	 */
 	fun markCellsWithValuesAsNotEditable() {
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = cells[r][c]
-				cell.isEditable = cell.value == 0
-			}
-		}
+		cells.forEachForEach { it.isEditable = it.value == 0 }
 		solutionCount = -1 // find new solution on next get
 		regenerateOriginalValues()
 	}
@@ -196,16 +182,12 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * and sector. This is a destructive operation in that the existing marks are overwritten.
 	 */
 	fun fillInCentralMarks() {
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = getCell(r, c)
-				cell.centralMarks = CellMarks()
-				val row = cell.row
-				val column = cell.column
-				val sector = cell.sector
+		cells.forEachForEach { cell ->
+			with(cell) {
+				centralMarks = CellMarks()
 				for (i in 1..SUDOKU_SIZE) {
 					if (!row!!.contains(i) && !column!!.contains(i) && !sector!!.contains(i)) {
-						cell.centralMarks = cell.centralMarks.addNumber(i)
+						centralMarks = centralMarks.addNumber(i)
 					}
 				}
 			}
@@ -217,13 +199,10 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * This is a destructive operation in that the existing main marks are overwritten.
 	 */
 	fun fillInCentralMarksWithAllValues() {
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = getCell(r, c)
-				cell.centralMarks = CellMarks()
-				for (i in 1..SUDOKU_SIZE) {
-					cell.centralMarks = cell.centralMarks.addNumber(i)
-				}
+		cells.forEachForEach { cell ->
+			cell.centralMarks = CellMarks()
+			for (i in 1..SUDOKU_SIZE) {
+				cell.centralMarks = cell.centralMarks.addNumber(i)
 			}
 		}
 	}
@@ -252,12 +231,9 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 			for (value in 1..SUDOKU_SIZE) {
 				valuesUseCount[value] = 0
 			}
-			for (r in 0..<SUDOKU_SIZE) {
-				for (c in 0..<SUDOKU_SIZE) {
-					val value = getCell(r, c).value
-					if (value != 0) {
-						valuesUseCount[value] = valuesUseCount[value]!! + 1
-					}
+			cells.forEachForEach { cell ->
+				if (cell.value != 0) {
+					valuesUseCount[cell.value] = valuesUseCount[cell.value]!! + 1
 				}
 			}
 			return valuesUseCount
@@ -268,12 +244,10 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 */
 	val valuesCount: Int
 		get() {
-			var valuesCount: Int = 0
-			for (r in 0..<SUDOKU_SIZE) {
-				for (c in 0..<SUDOKU_SIZE) {
-					if (getCell(r, c).value != 0) {
-						valuesCount += 1
-					}
+			var valuesCount = 0
+			cells.forEachForEach { cell ->
+				if (cell.value != 0) {
+					valuesCount += 1
 				}
 			}
 			return valuesCount
@@ -288,14 +262,13 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		mRows = Array(SUDOKU_SIZE) { CellGroup() }
 		mColumns = Array(SUDOKU_SIZE) { CellGroup() }
 		mSectors = Array(SUDOKU_SIZE) { CellGroup() }
-		for (rowIndex in 0..<SUDOKU_SIZE) {
-			for (colIndex in 0..<SUDOKU_SIZE) {
-				val cell = cells[rowIndex][colIndex]
+		cells.forEachIndexed { rowIndex, row ->
+			row.forEachIndexed { columnIndex, cell ->
 				cell.initCollection(
-					this, rowIndex, colIndex,
-					mSectors[rowIndex / 3 * 3 + colIndex / 3],
+					this, rowIndex, columnIndex,
+					mSectors[rowIndex / 3 * 3 + columnIndex / 3],
 					mRows[rowIndex],
-					mColumns[colIndex]
+					mColumns[columnIndex]
 				)
 			}
 		}
@@ -331,12 +304,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 			resultBuilder.append(dataVersion)
 			resultBuilder.append("\n")
 		}
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = cells[r][c]
-				cell.serialize(resultBuilder, dataVersion)
-			}
-		}
+		cells.forEachForEach { it.serialize(resultBuilder, dataVersion) }
 		return "$resultBuilder"
 	}
 
@@ -383,8 +351,8 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 */
 		var DATA_VERSION_1 = 1
 
-		var DATA_VERSION_2 = 2
-		var DATA_VERSION_3 = 3
+		private var DATA_VERSION_2 = 2
+		private var DATA_VERSION_3 = 3
 
 		/**
 		 * Central marks added
@@ -466,25 +434,23 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 			val normalized = inputData.replace(".", "0")
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var pos = 0
-			for (r in 0..<SUDOKU_SIZE) {
-				for (c in 0..<SUDOKU_SIZE) {
-					while (pos < normalized.length && !normalized[pos].isDigit()) {
-						pos++
-					}
-					val value = if (pos < normalized.length) normalized[pos].digitToInt() else 0
-					cells[r][c].value = value
-					cells[r][c].isEditable = value == 0
+			cells.forEachForEach { cell ->
+				while (pos < normalized.length && !normalized[pos].isDigit()) {
 					pos++
 				}
+				val newValue = if (pos < normalized.length) normalized[pos].digitToInt() else 0
+				cell.value = newValue
+				cell.isEditable = newValue == 0
+				pos++
 			}
 			return CellCollection(cells)
 		}
 
 		fun fromArray(numbers: Array<IntArray>): CellCollection {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
-			for (r in 0..<SUDOKU_SIZE) {
-				for (c in 0..<SUDOKU_SIZE) {
-					cells[r][c].value = numbers[r][c]
+			cells.forEachIndexed { rowIndex, row ->
+				row.forEachIndexed { columnIndex, cell ->
+					cell.value = numbers[rowIndex][columnIndex]
 				}
 			}
 			return CellCollection(cells)

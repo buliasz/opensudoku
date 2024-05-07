@@ -33,6 +33,7 @@ import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.gui.Tag
+import org.moire.opensudoku.utils.forEachForEach
 import java.time.Instant
 
 class SudokuGame(initialCells: CellCollection) {
@@ -282,15 +283,12 @@ class SudokuGame(initialCells: CellCollection) {
 	 * Resets game.
 	 */
 	fun reset() {
-		for (r in 0..<SUDOKU_SIZE) {
-			for (c in 0..<SUDOKU_SIZE) {
-				val cell = mCells.getCell(r, c)
-				if (cell.isEditable) {
-					cell.value = 0
-				}
-				cell.centralMarks = CellMarks()
-				cell.cornerMarks = CellMarks()
+		mCells.cells.forEachForEach { cell ->
+			if (cell.isEditable) {
+				cell.value = 0
 			}
+			cell.centralMarks = CellMarks()
+			cell.cornerMarks = CellMarks()
 		}
 		commandStack = CommandStack(mCells)
 		mCells.validate()

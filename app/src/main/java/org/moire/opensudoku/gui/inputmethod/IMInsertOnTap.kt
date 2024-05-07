@@ -191,7 +191,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			button.setNumbersPlaced(valuesUseCount[tag] ?: 0)
 		}
 		mClearButton.isChecked = mSelectedNumber == 0
-		mBoard.highlightedValue = if (mBoard.isReadOnly) 0 else mSelectedNumber
+		mBoard.mHighlightedValue = if (mBoard.isReadOnly) 0 else mSelectedNumber
 	}
 
 	override fun onActivated() {
@@ -207,13 +207,13 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 				update()
 			}
 		}
-		mBoard.highlightedValue = mSelectedNumber
+		mBoard.mHighlightedValue = mSelectedNumber
 	}
 
 	private fun onSelectedNumberChanged() {
 		if (highlightSimilar && !mBoard.isReadOnly) {
 			onSelectedNumberChangedListener?.invoke(mSelectedNumber)
-			mBoard.highlightedValue = mSelectedNumber
+			mBoard.mHighlightedValue = mSelectedNumber
 		}
 	}
 

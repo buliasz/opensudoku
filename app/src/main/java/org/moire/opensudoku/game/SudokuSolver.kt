@@ -43,13 +43,13 @@ class SudokuSolver(cellCollection: CellCollection) {
 	 */
 	private fun setPuzzle(mCells: CellCollection) {
 		val board = mCells.cells
-		for (row in 0..8) {
-			for (col in 0..8) {
-				val cell = board[row][col]
+		for (rowIndex in 0..8) {
+			for (columnIndex in 0..8) {
+				val cell = board[rowIndex][columnIndex]
 				if (cell.isEditable) continue
 
-				val matrixRow = cellToRow(row, col, cell.value - 1)
-				val matrixCol = 9 * row + col // calculates column of node based on cell constraint
+				val matrixRow = cellToRow(rowIndex, columnIndex, cell.value - 1)
+				val matrixCol = 9 * rowIndex + columnIndex // calculates column of node based on cell constraint
 				val rowNode = mLinkedList[matrixRow][matrixCol] ?: continue // should not happen, only if imported sudoku has errors
 				var rightNode = rowNode
 				do {

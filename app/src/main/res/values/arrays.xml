@@ -102,4 +102,14 @@
 		<item>custom_light</item>
 	</string-array>
 	<!-- End of theme codes -->
+	<string-array name="highlight_similar_marks_names">
+		<item>@string/values_only</item>
+		<item>@string/whole_cells</item>
+		<item>@string/off</item>
+	</string-array>
+	<string-array name="highlight_similar_marks_modes" translatable="false">
+		<item>values</item>
+		<item>cells</item>
+		<item>off</item>
+	</string-array>
 </resources>
