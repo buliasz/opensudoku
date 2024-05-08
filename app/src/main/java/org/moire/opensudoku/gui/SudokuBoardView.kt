@@ -48,7 +48,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private val blinker = Blinker(this)
 	var mSelectedCell: Cell? = null
 		private set(value) {
-			if (field != value) {
+			if (field !== value) {
 				field = value
 				onCellSelectedListener(value)
 			}
@@ -328,16 +328,20 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	private fun shouldHighlightCell(cell: Cell): Boolean {
-		if (mSelectedCell == cell || mHighlightedValue == 0) {
+		if (mSelectedCell === cell || mHighlightedValue == 0) {
 			return false
 		}
 		return when (highlightSimilarCells) {
 			HighlightMode.NUMBERS, HighlightMode.NUMBERS_AND_MARK_VALUES -> {
-				mHighlightedValue == cell.value
+				cell.value == mHighlightedValue
 			}
 
 			HighlightMode.NUMBERS_AND_MARK_CELLS -> {
-				mHighlightedValue == cell.value || cell.centralMarks.hasNumber(mHighlightedValue) || cell.cornerMarks.hasNumber(mHighlightedValue)
+				if (cell.value != 0) {
+					cell.value == mHighlightedValue
+				} else {
+					cell.centralMarks.hasNumber(mHighlightedValue) || cell.cornerMarks.hasNumber(mHighlightedValue)
+				}
 			}
 
 			else -> {
