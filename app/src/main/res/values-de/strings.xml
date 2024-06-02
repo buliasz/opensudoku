@@ -255,4 +255,5 @@
     <string name="puzzle_value_current">Aktuelle Werte</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Rätsel scannen</string>
+    <string name="next_step">Nächster Schritt</string>
 </resources>

@@ -36,6 +36,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.SudokuNextStep
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.SimpleDialog
@@ -302,6 +303,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && mSudokuGame.mCells.hasMistakes
 		menu.findItem(OptionsMenuItems.SOLVE.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.NEXT_STEP.id)?.isEnabled = isPlaying
 		return true
 	}
 
@@ -437,6 +439,14 @@ class SudokuPlayActivity : ThemedActivity() {
 				}
 				return true
 			}
+
+			OptionsMenuItems.NEXT_STEP.id -> {
+				val nextStep = SudokuNextStep(mSudokuGame.mCells)
+				val nextStepMsgList = nextStep.getNextStep()
+				SimpleDialog(supportFragmentManager).show(nextStepMsgList[0])
+				return true
+			}
+
 		}
 		return super.onOptionsItemSelected(item)
 	}
@@ -451,6 +461,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		mOptionsMenu.findItem(OptionsMenuItems.SOLVE.id)?.isEnabled = true
 		mOptionsMenu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = true
+		mOptionsMenu.findItem(OptionsMenuItems.NEXT_STEP.id)?.isEnabled = true
 		updateUndoButtonState()
 	}
 
@@ -499,6 +510,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			UNDO_TO_CHECKPOINT(R.string.undo_to_checkpoint),
 			UNDO_TO_BEFORE_MISTAKE(R.string.undo_to_before_mistake),
 			HINT(R.string.hint),
+			NEXT_STEP(R.string.next_step),
 			SOLVE(R.string.solve_puzzle),
 			RESTART(R.string.restart, R.drawable.ic_restore, 'r'),
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
