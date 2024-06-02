@@ -42,7 +42,6 @@ class SudokuGame(initialCells: CellCollection) {
 	var created: Long = 0
 	var state: Int
 	var mistakeCounter: Int = 0
-	var lastPlayed: Long = 0
 	var userNote: String = ""
 	private var mUsedSolver = false
 	internal var removeMarksOnEntry = true
@@ -69,14 +68,20 @@ class SudokuGame(initialCells: CellCollection) {
 			field.onEmptyChangeListener = onHasUndoChangedListener
 		}
 
+	private val isPaused: Boolean
+		get() = mActiveFromTime == -1L
+
+	var lastPlayed: Long = 0
+		get() = (if (isPaused) field else Instant.now().toEpochMilli())
+
 	/**
 	 * Time of game-play in milliseconds.
 	 */
 	var playingDuration: Long = 0
-		get() = (if (mActiveFromTime != -1L) field + SystemClock.uptimeMillis() - mActiveFromTime else field)
+		get() = (if (isPaused) field else field + SystemClock.uptimeMillis() - mActiveFromTime)
 		set(value) {
 			field = value
-			if (mActiveFromTime != -1L) {
+			if (!isPaused) {
 				mActiveFromTime = SystemClock.uptimeMillis()
 			}
 		}
