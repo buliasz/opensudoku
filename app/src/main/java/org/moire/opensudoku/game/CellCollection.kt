@@ -43,6 +43,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	private lateinit var mColumns: Array<CellGroup>
 	private var mOnChangeEnabled = true
 
+
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
@@ -107,6 +108,19 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * Gets cell at given position.
 	 */
 	fun getCell(rowIndex: Int, colIndex: Int): Cell = cells[rowIndex][colIndex]
+
+	/**
+	 * Get houses for rows, columns and sectors
+	 */
+	fun getHousesRows(): Array<CellGroup> {
+		return mRows
+	}
+	fun getHousesColumns(): Array<CellGroup> {
+		return mColumns
+	}
+	fun getHousesSectors(): Array<CellGroup> {
+		return mSectors
+	}
 
 	private fun markAllCellsAsValid() {
 		mOnChangeEnabled = false
