@@ -282,4 +282,5 @@
     <string name="whole_cells">Celdas enteras</string>
     <string name="off">Desactivar</string>
     <string name="values_only">Solo valores</string>
+    <string name="next_step">Próximo paso</string>
 </resources>
