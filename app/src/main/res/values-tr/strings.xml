@@ -272,4 +272,5 @@
     <string name="off">Devre dışı</string>
     <string name="values_only">Yalnızca değerler</string>
     <string name="whole_cells">Bütün hücreler</string>
+    <string name="next_step">Sonraki adım</string>
 </resources>
