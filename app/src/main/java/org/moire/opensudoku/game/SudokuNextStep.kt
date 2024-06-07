@@ -129,9 +129,7 @@
  *
  */
 
-
 package org.moire.opensudoku.game
-
 
 
 /**
@@ -143,7 +141,9 @@ package org.moire.opensudoku.game
  * 		- cells in a box (or sector)
  */
 enum class HouseTypes(val value: Int) {
-	ROW(0), COL(1), BOX(3);
+	ROW(0),
+	COL(1),
+	BOX(3);
 
 	/*
 	fun houseName(): String {
@@ -153,36 +153,30 @@ enum class HouseTypes(val value: Int) {
 	*/
 
 	private fun houseShortcut(): String {
-		val names = arrayOf("r","c","b")
-		return names[this.ordinal]
+		val names = arrayOf("r", "c", "b")
+		return names[ordinal]
 	}
 
-	private fun houseNbr(cell: Cell): Int {
-		val number = when(this) {
-			ROW -> { cell.rowIndex + 1 }
-			COL -> { cell.columnIndex + 1 }
-			BOX -> { ( (cell.rowIndex / 3 * 3) + (cell.columnIndex / 3) + 1 ) }
+	private fun houseNumber(cell: Cell): Int {
+		val number = when (this) {
+			ROW -> cell.rowIndex + 1
+			COL -> cell.columnIndex + 1
+			BOX -> (cell.rowIndex / 3 * 3) + (cell.columnIndex / 3) + 1
 		}
 		return number
 	}
 
-	fun houseAdr(cell: Cell): String {
-		return this.houseShortcut() + this.houseNbr(cell).toString()
-	}
-
+	fun houseAdr(cell: Cell): String = "${houseShortcut()}${houseNumber(cell)}"
 }
-
 
 private const val numRows = CellCollection.SUDOKU_SIZE
 private const val numCols = CellCollection.SUDOKU_SIZE
 
-
-
 class SudokuNextStep(cellCollection: CellCollection) {
 
 	private val mCells = cellCollection
-	private val mMsgList =  mutableListOf<String>()
-	private val groupSizeNames = listOf("null","Single","Pair","Triple","Quad")
+	private val mMsgList = mutableListOf<String>()
+	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
 
 
 	fun getNextStep(): List<String> {
@@ -234,8 +228,9 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				if (!cell.isEditable) continue // cell was given
 				if (cell.value == 0) continue // cell is empty
 				if (cell.value != cell.solution) {
-					mMsgList.add("Wrong value: ${cell.value} in ${getCellAdr(row,col)}\n"
-						+ "-> enter value ${cell.solution} into ${getCellAdr(row,col)}"
+					mMsgList.add(
+						"Wrong value: ${cell.value} in ${getCellAdr(row, col)}\n"
+							+ "-> enter value ${cell.solution} into ${getCellAdr(row, col)}"
 					)
 					problemFound = true
 					break@forCells
@@ -258,8 +253,9 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				val cell = board[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				if (!cell.centralMarks.hasNumber(cell.solution)) {
-					mMsgList.add("Missing candidate: ${cell.solution} in ${getCellAdr(row,col)}\n"
-						+ "-> add candidate ${cell.solution} into ${getCellAdr(row,col)}"
+					mMsgList.add(
+						"Missing candidate: ${cell.solution} in ${getCellAdr(row, col)}\n"
+							+ "-> add candidate ${cell.solution} into ${getCellAdr(row, col)}"
 					)
 					problemFound = true
 					break@forCells
@@ -282,8 +278,9 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				val boxCells = cell.sector
 				for (candidate in cell.centralMarks.marksValues) {
 					if (rowCells!!.contains(candidate) || colCells!!.contains(candidate) || boxCells!!.contains(candidate)) {
-						mMsgList.add("Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
-							+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
+						mMsgList.add(
+							"Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
+								+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
 						)
 						problemFound = true
 						break@forCells
@@ -309,20 +306,19 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// get all houses for the house type
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> { mCells.getHousesRows() }
-				HouseTypes.COL -> { mCells.getHousesColumns() }
-				HouseTypes.BOX -> { mCells.getHousesSectors() }
+				HouseTypes.ROW -> mCells.getHousesRows()
+				HouseTypes.COL -> mCells.getHousesColumns()
+				HouseTypes.BOX -> mCells.getHousesSectors()
 			}
 
 			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray){
+			forHouse@ for (houseCells in houseCellsArray) {
 				val cellsToCheck = houseCells.cells.filter { it.value == 0 }
-				if (cellsToCheck.count() != 1) continue@forHouse
+				if (cellsToCheck.size != 1) continue@forHouse
 				val emptyCell = cellsToCheck.elementAt(0)
 				mMsgList.add(
-					"Full House: ${houseType.houseAdr(emptyCell)}\n"
-						+ "-> place value ${emptyCell.solution} into "
-						+ getCellAdr(emptyCell)
+					"Full House: ${houseType.houseAdr(emptyCell)}\n" +
+						"-> place value ${emptyCell.solution} into ${getCellAdr(emptyCell)}"
 				)
 				stepFound = true
 				break@forAll
@@ -347,10 +343,10 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				val cell = board[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				val candidates = cell.centralMarks.marksValues
-				if (candidates.count() == 1) {
+				if (candidates.size == 1) {
 					mMsgList.add(
 						"Naked Single: ${candidates[0]} in ${getCellAdr(cell)}\n"
-						+ "-> enter value ${candidates[0]} into ${getCellAdr(cell)}"
+							+ "-> enter value ${candidates[0]} into ${getCellAdr(cell)}"
 					)
 					stepFound = true
 					break@forCells
@@ -413,9 +409,12 @@ class SudokuNextStep(cellCollection: CellCollection) {
 		return stepFound
 	}
 
-	private fun checkForNakedPair(): Boolean { return checkForNakedGroup(2) }
-	private fun checkForNakedTriple(): Boolean { return checkForNakedGroup(3) }
-	private fun checkForNakedQuad(): Boolean { return checkForNakedGroup(4) }
+	private fun checkForNakedPair(): Boolean = checkForNakedGroup(2)
+
+	private fun checkForNakedTriple(): Boolean = checkForNakedGroup(3)
+
+	private fun checkForNakedQuad(): Boolean = checkForNakedGroup(4)
+
 	private fun checkForNakedGroup(groupSize: Int): Boolean {
 
 		/** Naked pair / triple / quad
@@ -448,27 +447,27 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> { mCells.getHousesRows() }
-				HouseTypes.COL -> { mCells.getHousesColumns() }
-				HouseTypes.BOX -> { mCells.getHousesSectors() }
+				HouseTypes.ROW -> mCells.getHousesRows()
+				HouseTypes.COL -> mCells.getHousesColumns()
+				HouseTypes.BOX -> mCells.getHousesSectors()
 			}
 
 			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray){
+			forHouse@ for (houseCells in houseCellsArray) {
 				var groupTypeName = "Naked"
 				var houseAdr = houseType.houseAdr(houseCells.cells[0])
 
 				// create a list with needed solution values (= allowed candidates)
-				var allowedCandidates = setOf(1,2,3,4,5,6,7,8,9)
+				var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 				houseCells.cells
 					.filter { it.value != 0 }
 					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
 
 				// enough candidates to have a naked group ?
-				if (allowedCandidates.count() < groupSize) continue@forHouse
+				if (allowedCandidates.size < groupSize) continue@forHouse
 
 				// create a list with all group combinations
-				val groupCombinations = combinations(allowedCandidates.toList(),groupSize).toList()
+				val groupCombinations = combinations(allowedCandidates.toList(), groupSize).toList()
 
 				// loop over group combinations to find a hidden group
 				forGroupCombination@ for (groupCombination in groupCombinations) {
@@ -479,15 +478,15 @@ class SudokuNextStep(cellCollection: CellCollection) {
 						// cell solved?
 						if (cell.value != 0) continue
 						// more candidates as needed for this naked group?
-						if (cell.centralMarks.marksValues.count() > groupSize) continue
+						if (cell.centralMarks.marksValues.size > groupSize) continue
 						// not only group candidates for this cell?
 						if (cell.centralMarks.marksValues.filterNot { it in groupCombination }.isNotEmpty()) continue
 						// candidate from the group present?
-						if (cell.centralMarks.marksValues.filter { it in groupCombination }.isEmpty()) continue
+						if (cell.centralMarks.marksValues.none { it in groupCombination }) continue
 						cellsFound.add(cell)
 					}
 					// needed count of cells for the group found?
-					if (cellsFound.count() != groupSize) continue@forGroupCombination
+					if (cellsFound.size != groupSize) continue@forGroupCombination
 
 					// add cells from house which must be checked for remove of group candidates
 					val cellsToCheck = arrayListOf<Cell>()
@@ -500,11 +499,11 @@ class SudokuNextStep(cellCollection: CellCollection) {
 						// check for LOCKED only for pairs and triples
 						when (houseType) {
 
-							HouseTypes.ROW , HouseTypes.COL -> {
+							HouseTypes.ROW, HouseTypes.COL -> {
 								val cellsFoundInBoxList =
 									cellsFound.map { ((it.rowIndex / 3 * 3) + (it.columnIndex / 3)) }
 										.toSet()
-								if (cellsFoundInBoxList.count() == 1) {
+								if (cellsFoundInBoxList.size == 1) {
 									groupTypeName = "Locked"
 									val boxCells = mCells.getHousesSectors()[cellsFoundInBoxList.elementAt(0)].cells
 									boxCells
@@ -519,7 +518,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 							HouseTypes.BOX -> {
 								val cellsFoundInRowList = cellsFound.map { it.rowIndex }.toSet()
-								if (cellsFoundInRowList.count() == 1) {
+								if (cellsFoundInRowList.size == 1) {
 									groupTypeName = "Locked"
 									val rowCells = mCells.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
 									rowCells
@@ -531,7 +530,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 								}
 
 								val cellsFoundInColList = cellsFound.map { it.columnIndex }.toSet()
-								if (cellsFoundInColList.count() == 1) {
+								if (cellsFoundInColList.size == 1) {
 									groupTypeName = "Locked"
 									val colCells = mCells.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
 									colCells
@@ -547,27 +546,21 @@ class SudokuNextStep(cellCollection: CellCollection) {
 					}
 
 					// get actions
-					val removeCellsMap = mutableMapOf< Int, MutableList<Cell>>()
+					val removeCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 					for (cell in cellsToCheck) {
 						val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
 						for (candidate in candidates) {
-							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf<Cell>())
+							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf())
 							removeCells.add(cell)
 							removeCellsMap[candidate] = removeCells
 						}
 					}
 					// user action needed?
 					if (removeCellsMap.isNotEmpty()) {
-						var msg = ""
-						msg += "$groupTypeName ${groupSizeNames[groupSize]}: "
-						msg += groupCombination.joinToString(",","{","}")
-						msg += " in $houseAdr / "
-						msg += getCellAdrList(cellsFound)
-						msg += "\n"
-						for (action in removeCellsMap.toSortedMap()) {
-							msg += "-> remove ${action.key} from "
-							msg += getCellAdrList(action.value)
-							msg += "\n"
+						var msg = "$groupTypeName ${groupSizeNames[groupSize]}: " +
+							"${groupCombination.joinToString(",", "{", "}")} in $houseAdr / ${getCellAdrList(cellsFound)}\n"
+						for ((key, value) in removeCellsMap.toSortedMap()) {
+							msg += "-> remove $key from ${getCellAdrList(value)}\n"
 						}
 						mMsgList.add(msg)
 						stepFound = true
@@ -582,15 +575,11 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	}
 
-	private fun checkForHiddenPair(): Boolean {
-		return checkForHiddenGroup(2)
-	}
-	private fun checkForHiddenTriple(): Boolean {
-		return checkForHiddenGroup(3)
-	}
-	private fun checkForHiddenQuad(): Boolean {
-		return checkForHiddenGroup(4)
-	}
+	private fun checkForHiddenPair(): Boolean = checkForHiddenGroup(2)
+
+	private fun checkForHiddenTriple(): Boolean = checkForHiddenGroup(3)
+
+	private fun checkForHiddenQuad(): Boolean = checkForHiddenGroup(4)
 
 	private fun checkForHiddenGroup(groupSize: Int): Boolean {
 
@@ -611,40 +600,40 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> { mCells.getHousesRows() }
-				HouseTypes.COL -> { mCells.getHousesColumns() }
-				HouseTypes.BOX -> { mCells.getHousesSectors() }
+				HouseTypes.ROW -> mCells.getHousesRows()
+				HouseTypes.COL -> mCells.getHousesColumns()
+				HouseTypes.BOX -> mCells.getHousesSectors()
 			}
 
 			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray){
+			forHouse@ for (houseCells in houseCellsArray) {
 
 				// create a list with needed solution values (= allowed candidates)
-				var allowedCandidates = setOf(1,2,3,4,5,6,7,8,9)
+				var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 				houseCells.cells
 					.filter { it.value != 0 }
 					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
 
 				// enough candidates to have a hidden group ?
-				if (allowedCandidates.count() <= groupSize) continue@forHouse
+				if (allowedCandidates.size <= groupSize) continue@forHouse
 
 				// create a list with all group combinations
-				val groupCombinations = combinations(allowedCandidates.toList(),groupSize).toList()
+				val groupCombinations = combinations(allowedCandidates.toList(), groupSize).toList()
 
 				// loop over group combinations to find a hidden group
 				forGroupCombination@ for (groupCombination in groupCombinations) {
 					// loop over unsolved cells in a house
 					// search for each number in the group the cells with such a candidate
-					val numberCellsMap = mutableMapOf< Int, MutableList<Cell>>()
-					for (cell in houseCells.cells){
-						if (cell.value !=0) continue // cell solved
+					val numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+					for (cell in houseCells.cells) {
+						if (cell.value != 0) continue // cell solved
 						for (number in groupCombination) {
 							if (cell.centralMarks.hasNumber(number)) {
-								val numberCells = numberCellsMap.getOrDefault(number, mutableListOf<Cell>())
+								val numberCells = numberCellsMap.getOrDefault(number, mutableListOf())
 								numberCells.add(cell)
 								numberCellsMap[number] = numberCells
 								// a number should not be in more cells than group size
-								if (numberCells.count() > groupSize) continue@forGroupCombination
+								if (numberCells.size > groupSize) continue@forGroupCombination
 							}
 						}
 					}
@@ -653,14 +642,14 @@ class SudokuNextStep(cellCollection: CellCollection) {
 					val cellsFound = numberCellsMap.values.flatten().toSet().toList()
 
 					// the count of cells found must be equal to the group size
-					if (cellsFound.count() != groupSize) continue@forGroupCombination
+					if (cellsFound.size != groupSize) continue@forGroupCombination
 
 					// get actions
-					var removeCellsMap = mutableMapOf< Int, MutableList<Cell>>()
+					var removeCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 					for (cell in cellsFound) {
 						val candidates = cell.centralMarks.marksValues.filter { it !in groupCombination }
 						for (candidate in candidates) {
-							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf<Cell>())
+							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf())
 							removeCells.add(cell)
 							removeCellsMap[candidate] = removeCells
 						}
@@ -670,13 +659,10 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 					if (removeCellsMap.isNotEmpty()) {
 						// User can remove candidates
-						var msg = ""
-						msg += "$groupName: {${groupCombination.joinToString(",")}}" +
-							   " in ${houseType.houseAdr(houseCells.cells[0])}" +
-							   " / ${getCellAdrList(cellsFound)}\n"
+						var msg = "$groupName: {${groupCombination.joinToString(",")}}" +
+							" in ${houseType.houseAdr(houseCells.cells[0])} / ${getCellAdrList(cellsFound)}\n"
 						removeCellsMap.forEach { (number, cells) ->
-								msg += "-> remove $number" +
-									" from ${getCellAdrList(cells)}\n"
+							msg += "-> remove $number from ${getCellAdrList(cells)}\n"
 						}
 						mMsgList.add(msg)
 						stepFound = true
@@ -706,7 +692,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
-		val houseCellsArray =  mCells.getHousesSectors()
+		val houseCellsArray = mCells.getHousesSectors()
 
 		// loop over all houses in the house type
 		forHouse@ for (houseCells in houseCellsArray) {
@@ -718,51 +704,48 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				val marksValues = cell.centralMarks.marksValues
 				for (number in marksValues) {
 					val numberCells =
-						numberCellsMap.getOrDefault(number, mutableListOf<Cell>())
+						numberCellsMap.getOrDefault(number, mutableListOf())
 					numberCells.add(cell)
 					numberCellsMap[number] = numberCells
 				}
 			}
-			if ( numberCellsMap.isEmpty() ) continue@forHouse // all cells are solved
+			if (numberCellsMap.isEmpty()) continue@forHouse // all cells are solved
 			// filter list by count < 4 and sort to make it easier for the user ...
 			numberCellsMap = numberCellsMap
-				.filter { it.value.count() in listOf(2,3) } as MutableMap<Int, MutableList<Cell>>
-			if ( numberCellsMap.isEmpty() ) continue@forHouse // no cells found
+				.filter { it.value.size in listOf(2, 3) } as MutableMap<Int, MutableList<Cell>>
+			if (numberCellsMap.isEmpty()) continue@forHouse // no cells found
 			numberCellsMap = numberCellsMap
 				.toSortedMap()
 				.toList()
-				.sortedBy { (_, value) -> value.count() }
+				.sortedBy { (_, value) -> value.size }
 				.toMap() as MutableMap<Int, MutableList<Cell>>
 
 			// loop over number sorted by count (single,pair,triple)
-			forCount@ for ((number,cells) in numberCellsMap){
+			forCount@ for ((number, cells) in numberCellsMap) {
 				// all cells in the same row?
-				if (cells.map { it.rowIndex }.toSet().count() == 1) {
+				if (cells.map { it.rowIndex }.toSet().size == 1) {
 					val cellsToWorkOn = cells[0].row!!.cells
-						.filter{ it !in cells }
-						.filter{ it.value == 0 }
-						.filter{ it.centralMarks.hasNumber(number) }
+						.filter { it !in cells }
+						.filter { it.value == 0 }
+						.filter { it.centralMarks.hasNumber(number) }
 					if (cellsToWorkOn.isNotEmpty()) {
-						var msg = ""
-						msg += "$groupTypeName ${groupSizeNames[cells.count()]}:"
-						msg += " $number in ${houseType.houseAdr(cells[0])}"
-						msg += " / ${HouseTypes.ROW.houseAdr(cells[0])}"
-						msg += " / ${getCellAdrList(cells)}\n"
-						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
+						val msg = "$groupTypeName ${groupSizeNames[cells.size]}: " +
+							"$number in ${houseType.houseAdr(cells[0])} / ${HouseTypes.ROW.houseAdr(cells[0])} / ${getCellAdrList(cells)}\n" +
+							"-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
 						mMsgList.add(msg)
 						stepFound = true
 						break@forHouse
 					}
 				}
 				// all cells in the same column?
-				if (cells.map { it.columnIndex }.toSet().count() == 1) {
+				if (cells.map { it.columnIndex }.toSet().size == 1) {
 					val cellsToWorkOn = cells[0].column!!.cells
-						.filter{ it !in cells }
-						.filter{ it.value == 0 }
-						.filter{ it.centralMarks.hasNumber(number) }
+						.filter { it !in cells }
+						.filter { it.value == 0 }
+						.filter { it.centralMarks.hasNumber(number) }
 					if (cellsToWorkOn.isNotEmpty()) {
 						var msg = ""
-						msg += "$groupTypeName ${groupSizeNames[cells.count()]}:"
+						msg += "$groupTypeName ${groupSizeNames[cells.size]}:"
 						msg += " $number in ${houseType.houseAdr(cells[0])}"
 						msg += " / ${HouseTypes.COL.houseAdr(cells[0])}"
 						msg += " / ${getCellAdrList(cells)}\n"
@@ -800,12 +783,11 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> { mCells.getHousesRows() }
-				HouseTypes.COL -> { mCells.getHousesColumns() }
-				HouseTypes.BOX -> {
+				HouseTypes.ROW -> mCells.getHousesRows()
+				HouseTypes.COL -> mCells.getHousesColumns()
+				HouseTypes.BOX ->
 					//mCells.getHousesSectors()
 					continue@forHouseType
-				 }
 			}
 
 			// loop over all houses in the house type
@@ -818,7 +800,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 					val marksValues = cell.centralMarks.marksValues
 					for (number in marksValues) {
 						val numberCells =
-							numberCellsMap.getOrDefault(number, mutableListOf<Cell>())
+							numberCellsMap.getOrDefault(number, mutableListOf())
 						numberCells.add(cell)
 						numberCellsMap[number] = numberCells
 					}
@@ -827,12 +809,12 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 				// filter list by count < 4 and sort to make it easier for the user ...
 				numberCellsMap = numberCellsMap
-					.filter {it.value.count() in listOf(2,3) } as MutableMap<Int, MutableList<Cell>>
+					.filter { it.value.size in listOf(2, 3) } as MutableMap<Int, MutableList<Cell>>
 				if (numberCellsMap.isEmpty()) continue@forHouse // no cells found
 				numberCellsMap = numberCellsMap
 					.toSortedMap()
 					.toList()
-					.sortedBy { (_, value) -> value.count() }
+					.sortedBy { (_, value) -> value.size }
 					.toMap() as MutableMap<Int, MutableList<Cell>>
 
 				// loop over number sorted by count (single,pair,triple)
@@ -840,7 +822,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 					// all cells in the same box?
 					val cellBoxes = cells.map { ((it.rowIndex / 3 * 3) + (it.columnIndex / 3)) }.toSet()
-					if (cellBoxes.count() == 1) {
+					if (cellBoxes.size == 1) {
 						val boxCells = cells[0].sector!!.cells.toList()
 						val cellsToWorkOn = boxCells
 							.filter { it !in cells }
@@ -849,7 +831,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 						if (cellsToWorkOn.isNotEmpty()) {
 							var msg = ""
-							msg += "$groupTypeName ${groupSizeNames[cells.count()]}:"
+							msg += "$groupTypeName ${groupSizeNames[cells.size]}:"
 							msg += " $number in ${HouseTypes.BOX.houseAdr(cells[0])}"
 							msg += " / ${houseType.houseAdr(cells[0])}"
 							msg += " / ${getCellAdrList(cells)}\n"
@@ -872,18 +854,16 @@ class SudokuNextStep(cellCollection: CellCollection) {
 	 * Helper
 	 */
 
-	private fun getCellAdr(row: Int, column: Int): String {
-		return ("r" + (row+1) + "c" + (column+1))
-	}
-	private fun getCellAdr(cell: Cell): String {
-		return (getCellAdr(cell.rowIndex,cell.columnIndex))
-	}
+	private fun getCellAdr(row: Int, column: Int): String = ("r" + (row + 1) + "c" + (column + 1))
+
+	private fun getCellAdr(cell: Cell): String = (getCellAdr(cell.rowIndex, cell.columnIndex))
+
 	private fun getCellAdrList(cells: List<Cell>): String {
 		val cellAdrList = ArrayList<String>()
 		for (cell in cells) {
 			cellAdrList.add(getCellAdr(cell))
 		}
-		return cellAdrList.joinToString(",","[","]")
+		return cellAdrList.joinToString(",", "[", "]")
 	}
 
 	/*
@@ -914,10 +894,10 @@ class SudokuNextStep(cellCollection: CellCollection) {
 	}
 	*/
 
-	private fun <T> combinations(pool: List<T>,length: Int): Sequence<List<T>> = sequence {
+	private fun <T> combinations(pool: List<T>, length: Int): Sequence<List<T>> = sequence {
 
-		if (pool.count() < length) error("pool size must be >= length")
-		if (length !in listOf(2,3,4)) error("length must be 2, 3 or 4")
+		if (pool.size < length) error("pool size must be >= length")
+		if (length !in listOf(2, 3, 4)) error("length must be 2, 3 or 4")
 
 		/*
 		if (length == 2) {
@@ -938,33 +918,35 @@ class SudokuNextStep(cellCollection: CellCollection) {
 		}
  		*/
 
-		when(length){
-			2-> {
-				for (i in 0 until pool.size - 1)
-					for (j in i + 1 until pool.size)
+		when (length) {
+			2 -> {
+				for (i in 0..<pool.size - 1)
+					for (j in i + 1..<pool.size)
 						yield(listOf(pool[i], pool[j]))
 
 			}
-			3-> {
-				for(i in 0 until pool.size-2)
-					for(j in i+1 until pool.size-1)
-						for(k in j+1 until pool.size)
-							yield( listOf( pool[i] ,pool[j],pool[k] ) )
+
+			3 -> {
+				for (i in 0..<pool.size - 2)
+					for (j in i + 1..<pool.size - 1)
+						for (k in j + 1..<pool.size)
+							yield(listOf(pool[i], pool[j], pool[k]))
 			}
-			4->	{
-				for(i in 0 until pool.size-3)
-					for(j in i+1 until pool.size-2)
-						for(k in j+1 until pool.size-1)
-							for(l in k+1 until pool.size)
-								yield( listOf( pool[i],pool[j],pool[k],pool[l] ) )
+
+			4 -> {
+				for (i in 0..<pool.size - 3)
+					for (j in i + 1..<pool.size - 2)
+						for (k in j + 1..<pool.size - 1)
+							for (l in k + 1..<pool.size)
+								yield(listOf(pool[i], pool[j], pool[k], pool[l]))
 			}
 		}
 	}
 
 
 	/**
- 	* Tests
- 	*/
+	 * Tests
+	 */
 
 	/*
 	fun testGroupCollection() {
@@ -1047,4 +1029,3 @@ class SudokuNextStep(cellCollection: CellCollection) {
 	*/
 
 }
-//EOF
