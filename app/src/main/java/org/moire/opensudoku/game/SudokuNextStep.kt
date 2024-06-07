@@ -16,7 +16,123 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * This calls tries to find teh next step to solve the puzzle.
+ * Data used to find the next step:
+ * 	- value of the cells
+ * 		- given and entered
+ * 	- the central marks, the corner marks are not used
+ *  - solutions value for the cell
+ *
+ * Check to be done up front:
+ *
+ * 	- Check cells for wrong values
+ * 			|Wrong value: 9 in r5c7
+ * 			|-> enter value 4 into r5c7
+ *
+ * 	- Check central marks for missing of the solution value for the cell
+ * 			|Missing Candidate: 5 in r3c6
+ * 			|-> add candidate 5 into r3c6
+ *
+ *  - Check central marks for obsolete value
+ *  		|Obsolete candidate: 6 in r5c9
+ *  		|-> remove candidate 6 from r5c9
+ *
+ *  Strategies used to reduce the candidates and to find a value for a cell:
+ *
+ * 	- Check for full house
+ * 			|Full House: b5
+ * 		    |-> enter value 4 into r5c5
+ *
+ * 	- Check for naked single
+ * 			|Naked Single: 5 in r5c2
+ * 			|-> enter value 5 into r5c2
+ *
+ * 	- Check for hidden single
+ * 			|Hidden Single: 5 in r5 / r5c2
+ * 			|-> enter value 5 into r5c2
+ *
+ * 	- Check for naked / locked pair
+ * 			|Naked Pair: {1,3} in r4 / [r4c1,r4c4]
+ * 			|-> remove 1 from [r4c2,r4c9]
+ * 			|-> remove 3 from [r4c5,r4c9]
+ * 			|Locked Pair: {1,3} in [r4,b4] / [r4c1,r4c3]
+ * 			|-> remove 1 from [r4c2,r4c9,r5c1]
+ * 			|-> remove 3 from [r4c5,r4c9]
+ *
+ * 	- Check for hidden pair
+ * 			|Hidden Pair: {2,4} in c3 / [r4c3,r5c3]
+ * 			|-> remove 3 from [r5c3 ]
+ * 			|-> remove 5 from [r4c3 ]
+ * 			|-> remove 6 from [r4c3,r5c3]
+ * 			|-> remove 7 from [r5c3 ]
+ *
+ * 	- Check for pointing pairs and triples
+ * 			|Pointing Pair: 8 in b2 / c4 / [r1c4,r3c4]
+ * 		    |-> remove 8 from [r6c4 ]
+ * 			|Pointing Triple: 8 in b2 / c4 / [r1c4,r2c4,r3c4]
+ * 		    |-> remove 8 from [r4c4,r5c4,r6c4]
+
+ * 	- Check for claiming pairs and triples  (box line reduction)
+ * 			|Claiming Pair: 4 in b1 / c3 / [r1c3,r2c3]
+ * 		    |-> remove 4 from [r1c2,r2c2]
+ * 			|Claiming Triple: 4 in b2 / r1 / [r1c4,r1c5,r1c6]
+ * 		    |-> remove 4 from [r2c4,r3c4]
+ *
+ * 	- Check for naked / locked triples
+ * 			|Naked Triple: {1,2,3} in r4 / [r4c1,r4c2,r4c3]
+ * 			|-> remove 2 from [r4c5,r4c7]
+ * 			|-> remove 3 from [r4c8 ]
+ * 			|Locked Triple: {1,2,3} in [r4,b4] / [r4c1,r4c2,r4c3]
+ * 			|-> remove 1 from [r4c6,r4c9,r5c1]
+ * 			|-> remove 3 from [r4c5,r6c1]
+ *
+ * 	- Check for hidden triples
+ * 			|Hidden Triple: {2,4,5} in b7 / [r8c2,r9c2,r9c3]
+ * 			|-> remove 1 from [r9c2 ]
+ * 			|-> remove 6 from [r9c3 ]
+ *
+ * 	- Check for naked quads
+ * 			|Naked Quad: {1,5,6,8} in b1 / [r1c1,r2c1,r2c2,r3c1]
+ * 			|-> remove 5 from [r1c2,r1c3,r2c3]
+ * 			|-> remove 6 from [r2c3,r3c3]
+ * 			|-> remove 8 from [r2c3 ]
+ *
+ * 	- Check for hidden quads
+ * 			|Hidden Quad: {2,4,5,8} in b8 / [r7c5,r7c6,r8c5r8c6]
+ * 			|-> remove 3 from [r7c5 ]
+ * 			|-> remove 6 from [r7c5,r8c5]
+ *
+ *  - ...
+ *
+ *  - implemented:
+ *  	- full house
+ *  	- naked single
+ *  	- hidden single
+ *  	- naked pair / locked pair
+ *  	- hidden pair
+ *  	- pointing pairs and triples
+ *  	- claiming pairs and triples  (box line reduction)
+ *  	- naked triples / locked triples
+ *  	- hidden triples
+ *  	- naked quads
+ *  	- hidden quads
+ *
+ *  - not yet implemented:
+ *  	- x-wings
+ *  	- y-wings
+ *  	- swordfish
+ *  	- xyz-wings
+ *  	- rectangle elimination
+ *
+ * The next step will returned only as a message from type string.
+ *
+ */
+
+
 package org.moire.opensudoku.game
+
+
 
 /**
  * enum class for the base types of a house
@@ -29,17 +145,19 @@ package org.moire.opensudoku.game
 enum class HouseTypes(val value: Int) {
 	ROW(0), COL(1), BOX(3);
 
+	/*
 	fun houseName(): String {
 		val names = arrayOf("row","column","box")
 		return names[this.ordinal]
 	}
+	*/
 
 	private fun houseShortcut(): String {
 		val names = arrayOf("r","c","b")
 		return names[this.ordinal]
 	}
 
-	fun houseNumber(cell: Cell): Int {
+	private fun houseNbr(cell: Cell): Int {
 		val number = when(this) {
 			ROW -> { cell.rowIndex + 1 }
 			COL -> { cell.columnIndex + 1 }
@@ -48,8 +166,8 @@ enum class HouseTypes(val value: Int) {
 		return number
 	}
 
-	fun houseAddress(cell: Cell): String {
-		return this.houseShortcut() + this.houseNumber(cell).toString()
+	fun houseAdr(cell: Cell): String {
+		return this.houseShortcut() + this.houseNbr(cell).toString()
 	}
 
 }
@@ -59,80 +177,53 @@ private const val numRows = CellCollection.SUDOKU_SIZE
 private const val numCols = CellCollection.SUDOKU_SIZE
 
 
-/**
- * This calls tries to find teh next step to solve the puzzle.
- * Data used to find the next step:
- * 	- value of the cells
- * 		- given and entered
- * 	- the central marks, the corner marks are not used
- *  - solutions value for the cell
- *
- * Check to be done up front:
- *
- * 	- Check cells for wrong values
- * 	- Check central marks for missing of the solution value for the cell
- *  - Check central marks for obsolete value
- *
- *  Strategies used to reduce the candidates and to find a value for a cell:
- *
- * 	- Check for full house
- * 	- Check for naked single
- * 	- Check for hidden single
- * 	- Check for naked pair
- * 	- Check for pointing pairs and triples
- *  - ...
- *
- *  - MISSING
- *  	- hidden pair
- *  	- naked triples
- *  	- hidden triples
- *  	- naked quads
- *  	- hidden quads
- *  	- box/line reduction
- *  	- x-wings
- *  	- y-wings
- *  	- swordfish
- *  	- xyz-wings
- *  	- rectangle elimination
- *
- * The next step will returned only as a message from type string.
- *
- */
-
 
 class SudokuNextStep(cellCollection: CellCollection) {
 
 	private val mCells = cellCollection
 	private val mMsgList =  mutableListOf<String>()
+	private val groupSizeNames = listOf("null","Single","Pair","Triple","Quad")
 
-	private fun buildCellAddress(row: Int, column: Int): String {
-		return ("r" + (row+1) + "c" + (column+1))
-	}
 
 	fun getNextStep(): List<String> {
 
 		//testHouseTypes()
 		//testGroupCollection()
 
-		do {
-			if (checkCellsForWrongValue()) break
-			if (checkCandidatesForMissingSolutionValue()) break
-			if (checkCandidatesForObsoleteValue()) break
-			if (checkForFullHouse()) break
-			if (checkForNakedSingle()) break
-			if (checkForHiddenSingle()) break
-			if (checkForNakedPair()) break
-			if (checkForPointingPairsTriples()) break
-			mMsgList.add("Under construction - no step found")
-		} while (false)
+		// TEST
+		//if (checkForClaimingPairsTriples()) break
+		// TEST
 
-		//return mMsgList.reversed().joinToString("\n")
+		if (!checkCellsForWrongValue()
+			&& !checkCandidatesForMissingSolutionValue()
+			&& !checkCandidatesForObsoleteValue()
+
+			&& !checkForFullHouse()
+
+			&& !checkForNakedSingle()
+			&& !checkForHiddenSingle()
+
+			&& !checkForNakedPair() //inc. Locked Pair
+			&& !checkForHiddenPair()
+
+			&& !checkForPointingPairsTriples()
+			&& !checkForClaimingPairsTriples()
+
+			&& !checkForNakedTriple() //inc. Locked Triple
+			&& !checkForHiddenTriple()
+
+			&& !checkForNakedQuad()
+			&& !checkForHiddenQuad()
+		) {
+			mMsgList.add("No step found using the implemented strategies :-(")
+		}
+
 		return mMsgList.reversed()
 	}
 
 	private fun checkCellsForWrongValue(): Boolean {
 		/**
-		 * Check all cells in the grid for a wrong value.
+		 * Check all cells in the grid for a wrong value
 		 */
 		val board = mCells.cells
 		var problemFound = false
@@ -143,19 +234,15 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				if (!cell.isEditable) continue // cell was given
 				if (cell.value == 0) continue // cell is empty
 				if (cell.value != cell.solution) {
-					//mMsgList.add("Wrong value in cell " + buildCellAddress(row,col))
-					mMsgList.add("Wrong cell value: found in cell " + buildCellAddress(row,col)
-						+ "!"
-						+ "\n"
-						+ "The correct value for cell " + buildCellAddress(row,col)
-						+ " is " + cell.solution + "."
+					mMsgList.add("Wrong value: ${cell.value} in ${getCellAdr(row,col)}\n"
+						+ "-> enter value ${cell.solution} into ${getCellAdr(row,col)}"
 					)
 					problemFound = true
 					break@forCells
 				}
 			}
 		}
-		if (!problemFound) mMsgList.add("Check cells for wrong value done")
+		if (!problemFound) mMsgList.add("Check for wrong cell value done")
 		return problemFound
 	}
 
@@ -171,20 +258,15 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				val cell = board[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				if (!cell.centralMarks.hasNumber(cell.solution)) {
-					mMsgList.add("Candidate missing: cell = " + buildCellAddress(row,col)
-						+ "  value = "	+ cell.solution
-						+ "\n"
-						+ "Check your candidates!"
-						+ "\n"
-						+ "Add candidate " + cell.solution
-						+ " for cell " + buildCellAddress(row,col) + "!"
+					mMsgList.add("Missing candidate: ${cell.solution} in ${getCellAdr(row,col)}\n"
+						+ "-> add candidate ${cell.solution} into ${getCellAdr(row,col)}"
 					)
 					problemFound = true
 					break@forCells
 				}
 			}
 		}
-		if (!problemFound) mMsgList.add("Check candidates for missing solution value done")
+		if (!problemFound) mMsgList.add("Check for missing candidates done")
 		return problemFound
 	}
 
@@ -195,17 +277,13 @@ class SudokuNextStep(cellCollection: CellCollection) {
 			for (col in 0..<numCols) {
 				val cell = board[row][col]
 				if (cell.value > 0) continue // cell has already a value
-				val cellMarksValues = cell.centralMarks.marksValues
 				val rowCells = cell.row
 				val colCells = cell.column
 				val boxCells = cell.sector
-				for (n in cellMarksValues) {
-					if (rowCells!!.contains(n) || colCells!!.contains(n) || boxCells!!.contains(n)) {
-						mMsgList.add("Obsolete candidate: cell = " + buildCellAddress(row,col)
-							+ "  value = " + n
-							+ "\n"
-							+ "Remove candidate " + n
-							+ " from cell " + buildCellAddress(row,col) + "!"
+				for (candidate in cell.centralMarks.marksValues) {
+					if (rowCells!!.contains(candidate) || colCells!!.contains(candidate) || boxCells!!.contains(candidate)) {
+						mMsgList.add("Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
+							+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
 						)
 						problemFound = true
 						break@forCells
@@ -219,8 +297,10 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	private fun checkForFullHouse(): Boolean {
 
-		// full house
-		// last cell in a house (row, column or box) without a value
+		/*
+		 * full house
+		 * last cell in a house (row, column or box) without a value
+		 */
 
 		var stepFound = false
 
@@ -236,26 +316,28 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// loop over all houses
 			forHouse@ for (houseCells in houseCellsArray){
-				val cellsToCheck = houseCells.cells.filter { it.value == 0 }.toSet()
+				val cellsToCheck = houseCells.cells.filter { it.value == 0 }
 				if (cellsToCheck.count() != 1) continue@forHouse
 				val emptyCell = cellsToCheck.elementAt(0)
 				mMsgList.add(
-					"Full house:  in = ${houseType.houseAddress(emptyCell)}  value = ${emptyCell.solution}"
-						+ "\n"
-						+ "Fill cell "
-						+ buildCellAddress(emptyCell.rowIndex,emptyCell.columnIndex)
-						+ " with " + emptyCell.solution + "."
+					"Full House: ${houseType.houseAdr(emptyCell)}\n"
+						+ "-> place value ${emptyCell.solution} into "
+						+ getCellAdr(emptyCell)
 				)
 				stepFound = true
 				break@forAll
 			}
 		}
-
 		if (!stepFound) mMsgList.add("Check for full house done")
 		return stepFound
 	}
 
 	private fun checkForNakedSingle(): Boolean {
+
+		/*
+		 * naked single
+		 * find a cell with only one candidate
+		 */
 
 		val board = mCells.cells
 		var stepFound = false
@@ -264,28 +346,30 @@ class SudokuNextStep(cellCollection: CellCollection) {
 			for (col in 0..<numCols) {
 				val cell = board[row][col]
 				if (cell.value > 0) continue // cell has already a value
-				val cellMarksValues = cell.centralMarks.marksValues
-				if (cellMarksValues.count() == 1) {
+				val candidates = cell.centralMarks.marksValues
+				if (candidates.count() == 1) {
 					mMsgList.add(
-						"Naked single: " + cellMarksValues[0] + " in cell "
-						+ buildCellAddress(cell.rowIndex,cell.columnIndex)
-						+ "\n"
-						+ "Fill cell "
-						+ buildCellAddress(cell.rowIndex,cell.columnIndex)
-						+ " with " + cellMarksValues[0] + "."
+						"Naked Single: ${candidates[0]} in ${getCellAdr(cell)}\n"
+						+ "-> enter value ${candidates[0]} into ${getCellAdr(cell)}"
 					)
 					stepFound = true
 					break@forCells
 				}
 			}
 		}
-
 		if (!stepFound) mMsgList.add("Check for naked single done")
 		return stepFound
 	}
 
 	private fun checkForHiddenSingle(): Boolean {
 
+		/*
+		 * hidden single
+		 * Create a list with the count of all candidate numbers.
+		 * Filter the counts for all numbers with the count 1.
+		 * It could be that there are more than one hidden single in a house.
+		 * We take the first one ...
+		 */
 		var stepFound = false
 
 		// loop over all house types
@@ -300,28 +384,25 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// loop over all houses
 			forHouse@ for (houseCells in houseCellsArray) {
-				val markValueCountMap = mutableMapOf<Int, Int>()
-				val markValueCellMap = mutableMapOf<Int, Cell>()
+				val numberCountMap = mutableMapOf<Int, Int>()
+				val numberCellMap = mutableMapOf<Int, Cell>()
 				for (cell in houseCells.cells) {
 					if (cell.value > 0) continue
-					val marksValues = cell.centralMarks.marksValues
-					for (v in marksValues) {
-						val count = markValueCountMap.getOrDefault(v, 0)
-						markValueCountMap[v] = count + 1
-						markValueCellMap[v] = cell
+					val candidates = cell.centralMarks.marksValues
+					for (candidate in candidates) {
+						val count = numberCountMap.getOrDefault(candidate, 0)
+						numberCountMap[candidate] = count + 1
+						numberCellMap[candidate] = cell
 					}
 				}
-				val markValueCountMapSingle = markValueCountMap.filter { it.value == 1 }
-				if (markValueCountMapSingle.isNotEmpty()) {
-					val markValue = markValueCountMapSingle.keys.toIntArray()[0]
-					val cell = markValueCellMap[markValue]!!
+				val numberCountMapSingle = numberCountMap.filter { it.value == 1 }
+				if (numberCountMapSingle.isNotEmpty()) {
+					val candidate = numberCountMapSingle.keys.toIntArray()[0]
+					val cell = numberCellMap[candidate]!!
 					mMsgList.add(
-						"Hidden single: house = ${houseType.houseAddress(cell)}"
-							+ "  cell = " + buildCellAddress(cell.rowIndex, cell.columnIndex)
-							+ "  value = " + markValue
-							+ "\n"
-							+ "Fill cell " + buildCellAddress(cell.rowIndex, cell.columnIndex)
-							+ " with value " + markValue + "."
+						"Hidden Single: $candidate"
+							+ " in ${houseType.houseAdr(cell)} / ${getCellAdr(cell)}\n"
+							+ "-> enter value $candidate into ${getCellAdr(cell)}"
 					)
 					stepFound = true
 					break@forAll
@@ -332,16 +413,32 @@ class SudokuNextStep(cellCollection: CellCollection) {
 		return stepFound
 	}
 
-	private fun checkForNakedPair(): Boolean {
+	private fun checkForNakedPair(): Boolean { return checkForNakedGroup(2) }
+	private fun checkForNakedTriple(): Boolean { return checkForNakedGroup(3) }
+	private fun checkForNakedQuad(): Boolean { return checkForNakedGroup(4) }
+	private fun checkForNakedGroup(groupSize: Int): Boolean {
 
-		/** Naked pair
-		 *  Find 2 and only 2 cells with 2 candidates in a house.
-		 *  The 2 candidates must be the same in both in both cells.
-		 *  If found, the 2 candidates can be removed from the
-		 *  cell marks of the other cells of the house.
-		 *  In addition it must be checked for the house type BOX, if both cells are in the
-		 *  same row or the same column. If this is the case, then the 2 candidates can
-		 *  be deleted from the other cells in the row or column.
+		/** Naked pair / triple / quad
+		 *  groupSize ... 2 = pair | 3 = triple | 4 = quad
+		 *
+		 *  1. search all possible candidates for the unsolved cells in a house
+		 *  2. build groups (combinations) depending on the group size
+		 *  3. search with each group for a solution
+		 *     3.1 search for cells (count = group size) which contains only candidates
+		 *         from thr group
+		 *     3.2 each candidate from the group must be present in minimum in one found cell
+		 *  4. we have found a naked group, now we must check if a user action is possible
+		 *     4.1 search in the other unsolved cells which are not part of the naked group
+		 *         for group candidates
+		 *     4.2 found candidates can be removed by the user -> next step found
+		 *
+		 *  Special case: LOCKED PAIR & LOCKED TRIPLE
+		 *  	1. are the found cells of the house type ROW also in the same BOX
+		 *  	2. are the found cells of the house type COL also in the same BOX
+		 *  	3. are the found cells of the house type BOX also in the same ROW
+		 *  	4. are the found cells of the house type BOX also in the same COL
+		 *     -> then we have found LOCKED PAIR or LOCKED TRIPLE
+		 *     -> in this case the candidates can also removed from the other house type
 		 */
 
 		var stepFound = false
@@ -358,85 +455,118 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			// loop over all houses
 			forHouse@ for (houseCells in houseCellsArray){
-				forCellInHouse@ for (n1 in 0..< houseCells.cells.count()) {
-					// Start work for a cell in the house
-					val houseCell1 = houseCells.cells[n1]
-					//println("Naked pair: house = ${houseName}${houseNumber}  cell " + buildCellAddress(houseCell1.rowIndex,houseCell1.columnIndex))
-					if (houseCell1.value > 0) continue // not empty, next cell
-					if (houseCell1.centralMarks.marksValues.count() != 2) continue // not only two candidates
-					val marks1 = houseCell1.centralMarks.marksValues.sorted()
-					//println("Naked pair: house = ${houseName}${houseNumber}  cell1 = "
-					//	+ buildCellAddress(houseCell1.rowIndex,houseCell1.columnIndex)
-					//	+ "  marks = " + marks1)
-					// Search for second cell
-					for (n2 in (n1+1)..<houseCells.cells.count()) {
-						val houseCell2 = houseCells.cells[n2]
-						if (houseCell2.value > 0) continue // not empty, next cell
-						if (houseCell2.centralMarks.marksValues.count() != 2) continue // not only two candidates
-						val marks2 = houseCell2.centralMarks.marksValues.sorted()
-						if (marks1 != marks2) continue // not the same candidates
-						//println("Naked pair: house = ${houseName}${houseNumber}  cell2 = "
-						//	+ buildCellAddress(houseCell2.rowIndex,houseCell2.columnIndex)
-						//	+ "  marks = " + marks2)
-						// Search for third cell
-						for (n3 in (n2+1)..<houseCells.cells.count()) {
-							val houseCell3 = houseCells.cells[n3]
-							if (houseCell3.value > 0) continue // not empty, next cell
-							if (houseCell3.centralMarks.marksValues.count() != 2) continue // not only two candidates
-							val marks3 = houseCell3.centralMarks.marksValues.sorted()
-							if (marks1 != marks3) continue // not the same candidates
-							//println("Naked pair: house = ${houseName}${houseNumber}  cell3 = "
-							//	+ buildCellAddress(houseCell3.rowIndex,houseCell3.columnIndex)
-							//	+ "  marks = " + marks3)
-							mMsgList.add(
-								"Naked pair: More then two naked pairs in a house found !"
-									+ "\n"
-									+ "Please check the candidates in house ${houseType.houseAddress(houseCell1)}!"
-									+ "\n"
-									+ "The cells are: "
-									+ buildCellAddress(houseCell1.rowIndex,houseCell1.columnIndex) + "  "
-									+ buildCellAddress(houseCell2.rowIndex,houseCell2.columnIndex) + "  "
-									+ buildCellAddress(houseCell3.rowIndex,houseCell3.columnIndex)
-							)
-							stepFound = true
-							break@forAll
+				var groupTypeName = "Naked"
+				var houseAdr = houseType.houseAdr(houseCells.cells[0])
+
+				// create a list with needed solution values (= allowed candidates)
+				var allowedCandidates = setOf(1,2,3,4,5,6,7,8,9)
+				houseCells.cells
+					.filter { it.value != 0 }
+					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
+
+				// enough candidates to have a naked group ?
+				if (allowedCandidates.count() < groupSize) continue@forHouse
+
+				// create a list with all group combinations
+				val groupCombinations = combinations(allowedCandidates.toList(),groupSize).toList()
+
+				// loop over group combinations to find a hidden group
+				forGroupCombination@ for (groupCombination in groupCombinations) {
+					// loop over unsolved cells to find a group
+					val cellsFound = arrayListOf<Cell>()
+					// loop over unsolved cells in the house
+					for (cell in houseCells.cells) {
+						// cell solved?
+						if (cell.value != 0) continue
+						// more candidates as needed for this naked group?
+						if (cell.centralMarks.marksValues.count() > groupSize) continue
+						// not only group candidates for this cell?
+						if (cell.centralMarks.marksValues.filterNot { it in groupCombination }.isNotEmpty()) continue
+						// candidate from the group present?
+						if (cell.centralMarks.marksValues.filter { it in groupCombination }.isEmpty()) continue
+						cellsFound.add(cell)
+					}
+					// needed count of cells for the group found?
+					if (cellsFound.count() != groupSize) continue@forGroupCombination
+
+					// add cells from house which must be checked for remove of group candidates
+					val cellsToCheck = arrayListOf<Cell>()
+					houseCells.cells
+						.filter { it.value == 0 }
+						.filter { it !in cellsFound }
+						.forEach { cellsToCheck.add(it) }
+
+					if (groupSize < 4) {
+						// check for LOCKED only for pairs and triples
+						when (houseType) {
+
+							HouseTypes.ROW , HouseTypes.COL -> {
+								val cellsFoundInBoxList =
+									cellsFound.map { ((it.rowIndex / 3 * 3) + (it.columnIndex / 3)) }
+										.toSet()
+								if (cellsFoundInBoxList.count() == 1) {
+									groupTypeName = "Locked"
+									val boxCells = mCells.getHousesSectors()[cellsFoundInBoxList.elementAt(0)].cells
+									boxCells
+										.filter { it.value == 0 }
+										.filter { it !in cellsFound }
+										.filter { it !in cellsToCheck }
+										.forEach { cellsToCheck.add(it) }
+									houseAdr = "($houseAdr,${HouseTypes.BOX.houseAdr(boxCells[0])})"
+								}
+
+							}
+
+							HouseTypes.BOX -> {
+								val cellsFoundInRowList = cellsFound.map { it.rowIndex }.toSet()
+								if (cellsFoundInRowList.count() == 1) {
+									groupTypeName = "Locked"
+									val rowCells = mCells.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
+									rowCells
+										.filter { it.value == 0 }
+										.filter { it !in cellsFound }
+										.filter { it !in cellsToCheck }
+										.forEach { cellsToCheck.add(it) }
+									houseAdr = "($houseAdr,${HouseTypes.ROW.houseAdr(rowCells[0])})"
+								}
+
+								val cellsFoundInColList = cellsFound.map { it.columnIndex }.toSet()
+								if (cellsFoundInColList.count() == 1) {
+									groupTypeName = "Locked"
+									val colCells = mCells.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
+									colCells
+										.filter { it.value == 0 }
+										.filter { it !in cellsFound }
+										.filter { it !in cellsToCheck }
+										.forEach { cellsToCheck.add(it) }
+									houseAdr = "($houseAdr,${HouseTypes.COL.houseAdr(colCells[0])})"
+								}
+
+							}
 						}
-						// no third cell found :-) -> naked pair found
-						//println("Naked pair: FOUND -> check if actions are needed ...")
-						// var cellsToCheck = mutableSetOf<Cell>()
-						var cellsToCheck = setOf<Cell>()
-						if (houseCell2 in houseCell1.row!!.cells) {
-							cellsToCheck = cellsToCheck.union(houseCell1.row!!.cells.toSet())
+					}
+
+					// get actions
+					val removeCellsMap = mutableMapOf< Int, MutableList<Cell>>()
+					for (cell in cellsToCheck) {
+						val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
+						for (candidate in candidates) {
+							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf<Cell>())
+							removeCells.add(cell)
+							removeCellsMap[candidate] = removeCells
 						}
-						if (houseCell2 in houseCell1.column!!.cells) {
-							cellsToCheck = cellsToCheck.union(houseCell1.column!!.cells.toSet())
-						}
-						if (houseCell2 in houseCell1.sector!!.cells) {
-							cellsToCheck = cellsToCheck.union(houseCell1.sector!!.cells.toSet())
-						}
-						// remove the pair cells from the list
-						cellsToCheck = cellsToCheck.filter { it != houseCell1 }.toSet()
-						cellsToCheck = cellsToCheck.filter { it != houseCell2 }.toSet()
-						// remove all solved cells from the list
-						cellsToCheck = cellsToCheck.filter { it.value == 0 }.toSet()
-						if (cellsToCheck.isEmpty()) continue@forCellInHouse // no action needed
-						// filter cells for pair candidates (pair A and pair B)
-						val markPairA = marks1[0]
-						val markPairB = marks1[1]
-						val cellsWithMarkPairA = cellsToCheck.filter { markPairA in it.centralMarks.marksValues }.toSet()
-						val cellsWithMarkPairB = cellsToCheck.filter { markPairB in it.centralMarks.marksValues }.toSet()
-						if ( (cellsWithMarkPairA.isEmpty()) && (cellsWithMarkPairB.isEmpty()) ) continue@forCellInHouse // no action needed
-						var msg = "Naked pair: found ($markPairA,$markPairB) in cells (" +
-						          buildCellAddress(houseCell1.rowIndex,houseCell1.columnIndex) + "," +
-								  buildCellAddress(houseCell2.rowIndex,houseCell2.columnIndex) + ")\n"
-						if (cellsWithMarkPairA.isNotEmpty()) {
-							msg += "Remove candidate $markPairA from cells "
-							for (c in cellsWithMarkPairA) { msg += buildCellAddress(c.rowIndex,c.columnIndex) + " " }
-							msg += "\n"
-						}
-						if (cellsWithMarkPairB.isNotEmpty()) {
-							msg += "Remove candidate $markPairB from cells "
-							for (c in cellsWithMarkPairB) { msg += buildCellAddress(c.rowIndex,c.columnIndex) + " " }
+					}
+					// user action needed?
+					if (removeCellsMap.isNotEmpty()) {
+						var msg = ""
+						msg += "$groupTypeName ${groupSizeNames[groupSize]}: "
+						msg += groupCombination.joinToString(",","{","}")
+						msg += " in $houseAdr / "
+						msg += getCellAdrList(cellsFound)
+						msg += "\n"
+						for (action in removeCellsMap.toSortedMap()) {
+							msg += "-> remove ${action.key} from "
+							msg += getCellAdrList(action.value)
 							msg += "\n"
 						}
 						mMsgList.add(msg)
@@ -447,149 +577,199 @@ class SudokuNextStep(cellCollection: CellCollection) {
 			}
 		}
 
-		if (!stepFound) mMsgList.add("Check for naked pairs done")
+		if (!stepFound) mMsgList.add("Check for naked/locked ${groupSizeNames[groupSize]}s done")
+		return stepFound
+
+	}
+
+	private fun checkForHiddenPair(): Boolean {
+		return checkForHiddenGroup(2)
+	}
+	private fun checkForHiddenTriple(): Boolean {
+		return checkForHiddenGroup(3)
+	}
+	private fun checkForHiddenQuad(): Boolean {
+		return checkForHiddenGroup(4)
+	}
+
+	private fun checkForHiddenGroup(groupSize: Int): Boolean {
+
+		/** Hidden pair / triple / quad
+		 * If there are 2/3/4 cells in a house (in a row, column, or box) in which 2/3/4 candidates
+		 * do not appear anywhere outside of those cells in the same house, those candidates
+		 * must be inserted into those 2/3/4 cells. These cell should contain also other candidates.
+		 * These other candidates can therefore be deleted from these two cells.
+		 *
+		 *  groupSize ... 2 = pair | 3 = triple | 4 = quad
+		 */
+
+		val groupName = "Hidden ${groupSizeNames[groupSize]}"
+		var stepFound = false
+
+		// loop over all house types
+		forAll@ for (houseType in HouseTypes.entries) {
+
+			// get all houses for the house types
+			val houseCellsArray = when (houseType) {
+				HouseTypes.ROW -> { mCells.getHousesRows() }
+				HouseTypes.COL -> { mCells.getHousesColumns() }
+				HouseTypes.BOX -> { mCells.getHousesSectors() }
+			}
+
+			// loop over all houses
+			forHouse@ for (houseCells in houseCellsArray){
+
+				// create a list with needed solution values (= allowed candidates)
+				var allowedCandidates = setOf(1,2,3,4,5,6,7,8,9)
+				houseCells.cells
+					.filter { it.value != 0 }
+					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
+
+				// enough candidates to have a hidden group ?
+				if (allowedCandidates.count() <= groupSize) continue@forHouse
+
+				// create a list with all group combinations
+				val groupCombinations = combinations(allowedCandidates.toList(),groupSize).toList()
+
+				// loop over group combinations to find a hidden group
+				forGroupCombination@ for (groupCombination in groupCombinations) {
+					// loop over unsolved cells in a house
+					// search for each number in the group the cells with such a candidate
+					val numberCellsMap = mutableMapOf< Int, MutableList<Cell>>()
+					for (cell in houseCells.cells){
+						if (cell.value !=0) continue // cell solved
+						for (number in groupCombination) {
+							if (cell.centralMarks.hasNumber(number)) {
+								val numberCells = numberCellsMap.getOrDefault(number, mutableListOf<Cell>())
+								numberCells.add(cell)
+								numberCellsMap[number] = numberCells
+								// a number should not be in more cells than group size
+								if (numberCells.count() > groupSize) continue@forGroupCombination
+							}
+						}
+					}
+
+					// create a list of the cells found
+					val cellsFound = numberCellsMap.values.flatten().toSet().toList()
+
+					// the count of cells found must be equal to the group size
+					if (cellsFound.count() != groupSize) continue@forGroupCombination
+
+					// get actions
+					var removeCellsMap = mutableMapOf< Int, MutableList<Cell>>()
+					for (cell in cellsFound) {
+						val candidates = cell.centralMarks.marksValues.filter { it !in groupCombination }
+						for (candidate in candidates) {
+							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf<Cell>())
+							removeCells.add(cell)
+							removeCellsMap[candidate] = removeCells
+						}
+					}
+
+					removeCellsMap = removeCellsMap.toSortedMap()
+
+					if (removeCellsMap.isNotEmpty()) {
+						// User can remove candidates
+						var msg = ""
+						msg += "$groupName: {${groupCombination.joinToString(",")}}" +
+							   " in ${houseType.houseAdr(houseCells.cells[0])}" +
+							   " / ${getCellAdrList(cellsFound)}\n"
+						removeCellsMap.forEach { (number, cells) ->
+								msg += "-> remove $number" +
+									" from ${getCellAdrList(cells)}\n"
+						}
+						mMsgList.add(msg)
+						stepFound = true
+						break@forAll
+					}
+				}
+			}
+		}
+
+		if (!stepFound) mMsgList.add("Check for ${groupName}s done")
 		return stepFound
 
 	}
 
 	private fun checkForPointingPairsTriples(): Boolean {
 
-		/** Intersection Removal - Pointing Pairs / Triples
-		 *  Check if in a box a number exists only in a row or column.
-		 *  That means that this number will block the row or column
-		 *  outside of the box.
+		/** Intersection Removal - Pointing Pair/Triple (BOX->LINE Interaction)
+		 *  Check if an candidate number exits in a box only in one row or column.
+		 *  If this is the case, these means that this candidate number will
+		 *  block the row or column outside of the box.
 		 *  You can delete all candidate with this number from the cells of
 		 *  the row or column outside of the box.
 		 */
 
+		val groupTypeName = "Pointing" // ...Pair/Triple
 		var stepFound = false
 
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
 		val houseCellsArray =  mCells.getHousesSectors()
 
-		// loop over all houses
-		forHouseInArray@ for (houseCells in houseCellsArray){
-			// loop over all cells in the house
-			val markValueCellsMap = mutableMapOf< Int, MutableList<Cell>>()
-			forCellInHouse@ for (houseCell in houseCells.cells) {
-				if (houseCell.value > 0) continue // already solved
-				val marksValues = houseCell.centralMarks.marksValues
-				for (markValue in marksValues) {
-					val markValueCells =
-						markValueCellsMap.getOrDefault(markValue, mutableListOf<Cell>())
-					markValueCells.add(houseCell)
-					markValueCellsMap[markValue] = markValueCells
+		// loop over all houses in the house type
+		forHouse@ for (houseCells in houseCellsArray) {
+
+			// loop over all cells in the house and create a number-cell-map
+			var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+			forCellInHouse@ for (cell in houseCells.cells) {
+				if (cell.value > 0) continue // already solved
+				val marksValues = cell.centralMarks.marksValues
+				for (number in marksValues) {
+					val numberCells =
+						numberCellsMap.getOrDefault(number, mutableListOf<Cell>())
+					numberCells.add(cell)
+					numberCellsMap[number] = numberCells
 				}
 			}
-			if (markValueCellsMap.isEmpty()) continue@forHouseInArray // box already solved
-
-			val markValueCellsMapToCheck = markValueCellsMap
-				.filter { it.value.count() <= 3 }
+			if ( numberCellsMap.isEmpty() ) continue@forHouse // all cells are solved
+			// filter list by count < 4 and sort to make it easier for the user ...
+			numberCellsMap = numberCellsMap
+				.filter { it.value.count() in listOf(2,3) } as MutableMap<Int, MutableList<Cell>>
+			if ( numberCellsMap.isEmpty() ) continue@forHouse // no cells found
+			numberCellsMap = numberCellsMap
+				.toSortedMap()
 				.toList()
 				.sortedBy { (_, value) -> value.count() }
-				.toMap()
+				.toMap() as MutableMap<Int, MutableList<Cell>>
 
-			for (mapItem in markValueCellsMapToCheck) {
-				val markValue = mapItem.key
-				val cells = mapItem.value
-				// special case: SINGLE
-				if (cells.count() == 1) {
-					val cell = cells[0]
-					mMsgList.add(
-						"Pointed pairs/triples: SINGLE found in ${houseType.houseAddress(cell)} !!!"
-							+ "\n"
-							+ "cell = " + buildCellAddress(cell.rowIndex, cell.columnIndex)
-							+ "  value = " + markValue
-							+ "\n"
-							+ "Please inform the developer, "
-							+ "because a single should be found before by another function!"
-					)
-					stepFound = true
-					break@forHouseInArray
-				}
-
-				// all cells in one row?
-				val markValueInRows = cells.map { it.rowIndex }.toSet()
-				if (markValueInRows.count()==1){
-					val rowCellsToCheck = cells[0].row!!.cells
+			// loop over number sorted by count (single,pair,triple)
+			forCount@ for ((number,cells) in numberCellsMap){
+				// all cells in the same row?
+				if (cells.map { it.rowIndex }.toSet().count() == 1) {
+					val cellsToWorkOn = cells[0].row!!.cells
 						.filter{ it !in cells }
 						.filter{ it.value == 0 }
-						.filter{ it.centralMarks.hasNumber(markValue) }
-					if (rowCellsToCheck.isNotEmpty()) {
+						.filter{ it.centralMarks.hasNumber(number) }
+					if (cellsToWorkOn.isNotEmpty()) {
 						var msg = ""
-						if (cells.count() == 2){
-							msg += "Pointed Pair: "
-							msg += "box = ${houseType.houseAddress(houseCells.cells[0])}  "
-							msg += "row = ${markValueInRows.elementAt(0)+1}  "
-							msg += "candidate = $markValue  "
-							msg += "cells = " +
-								buildCellAddress(cells[0].rowIndex,cells[0].columnIndex) +
-								" " +
-								buildCellAddress(cells[1].rowIndex,cells[1].columnIndex)
-							msg += "\n"
-							msg += "Remove candidate $markValue from "
-							for (c in rowCellsToCheck) { msg += buildCellAddress(c.rowIndex, c.columnIndex) + " " }
-						} else {
-							msg += "Pointed Triple:"
-							msg += "box = ${houseType.houseAddress(houseCells.cells[0])}  "
-							msg += "row = ${markValueInRows.elementAt(0)+1}  "
-							msg += "candidate = $markValue  "
-							msg += "cells = " +
-								buildCellAddress(cells[0].rowIndex,cells[0].columnIndex) +
-								" " +
-								buildCellAddress(cells[1].rowIndex,cells[1].columnIndex) +
-								" " +
-								buildCellAddress(cells[2].rowIndex,cells[2].columnIndex)
-							msg += "\n"
-							msg += "Remove candidate $markValue from "
-							for (c in rowCellsToCheck) { msg += buildCellAddress(c.rowIndex, c.columnIndex) + " " }
-						}
+						msg += "$groupTypeName ${groupSizeNames[cells.count()]}:"
+						msg += " $number in ${houseType.houseAdr(cells[0])}"
+						msg += " / ${HouseTypes.ROW.houseAdr(cells[0])}"
+						msg += " / ${getCellAdrList(cells)}\n"
+						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
 						mMsgList.add(msg)
 						stepFound = true
-						break@forHouseInArray
+						break@forHouse
 					}
 				}
-
-				// all cells in one column?
-				val markValueInCols = cells.map { it.columnIndex }.toSet()
-				if (markValueInCols.count()==1){
-					val colCellsToCheck = cells[0].column!!.cells
+				// all cells in the same column?
+				if (cells.map { it.columnIndex }.toSet().count() == 1) {
+					val cellsToWorkOn = cells[0].column!!.cells
 						.filter{ it !in cells }
 						.filter{ it.value == 0 }
-						.filter{ it.centralMarks.hasNumber(markValue) }
-					if (colCellsToCheck.isNotEmpty()) {
+						.filter{ it.centralMarks.hasNumber(number) }
+					if (cellsToWorkOn.isNotEmpty()) {
 						var msg = ""
-						if (cells.count() == 2){
-							msg += "Pointed Pair: "
-							msg += "box = ${houseType.houseAddress(houseCells.cells[0])}  "
-							msg += "column = ${markValueInCols.elementAt(0)+1}  "
-							msg += "candidate = $markValue  "
-							msg += "cells = " +
-								buildCellAddress(cells[0].rowIndex,cells[0].columnIndex) +
-								" " +
-								buildCellAddress(cells[1].rowIndex,cells[1].columnIndex)
-							msg += "\n"
-							msg += "Remove candidate $markValue from "
-							for (c in colCellsToCheck) { msg += buildCellAddress(c.rowIndex, c.columnIndex) + " " }
-						} else {
-							msg += "Pointed Triple:"
-							msg += "box = ${houseType.houseAddress(houseCells.cells[0])}  "
-							msg += "column = ${markValueInCols.elementAt(0)+1}  "
-							msg += "candidate = $markValue  "
-							msg += "cells = " +
-								buildCellAddress(cells[0].rowIndex,cells[0].columnIndex) +
-								" " +
-								buildCellAddress(cells[1].rowIndex,cells[1].columnIndex) +
-								" " +
-								buildCellAddress(cells[2].rowIndex,cells[2].columnIndex)
-							msg += "\n"
-							msg += "Remove candidate $markValue from "
-							for (c in colCellsToCheck) { msg += buildCellAddress(c.rowIndex, c.columnIndex) + " " }
-						}
+						msg += "$groupTypeName ${groupSizeNames[cells.count()]}:"
+						msg += " $number in ${houseType.houseAdr(cells[0])}"
+						msg += " / ${HouseTypes.COL.houseAdr(cells[0])}"
+						msg += " / ${getCellAdrList(cells)}\n"
+						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
 						mMsgList.add(msg)
 						stepFound = true
-						break@forHouseInArray
+						break@forHouse
 					}
 				}
 			}
@@ -600,10 +780,193 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	}
 
+	private fun checkForClaimingPairsTriples(): Boolean {
+
+		/** Intersection Removal - Claiming Pair/Triple (LINE->BOX Interaction)
+		 *
+		 * Check if an candidate number exits in a box only in one row or column.
+		 * If this is the case, these means that this candidate number will
+		 * in this box only in this row or column.
+		 * You can delete all candidate with this number from the cells
+		 * from all other rows or columns inside of the box.
+		 *
+		 */
+
+		val groupTypeName = "Claiming" // ...Pair/Triple
+		var stepFound = false
+
+		// loop over all house types , not BOX
+		forHouseType@ for (houseType in HouseTypes.entries) {
+
+			// get all houses for the house types
+			val houseCellsArray = when (houseType) {
+				HouseTypes.ROW -> { mCells.getHousesRows() }
+				HouseTypes.COL -> { mCells.getHousesColumns() }
+				HouseTypes.BOX -> {
+					//mCells.getHousesSectors()
+					continue@forHouseType
+				 }
+			}
+
+			// loop over all houses in the house type
+			forHouse@ for (houseCells in houseCellsArray) {
+
+				// loop over all cells in the house and create a number-cell-map
+				var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+				forCellInHouse@ for (cell in houseCells.cells) {
+					if (cell.value > 0) continue // already solved
+					val marksValues = cell.centralMarks.marksValues
+					for (number in marksValues) {
+						val numberCells =
+							numberCellsMap.getOrDefault(number, mutableListOf<Cell>())
+						numberCells.add(cell)
+						numberCellsMap[number] = numberCells
+					}
+				}
+				if (numberCellsMap.isEmpty()) continue@forHouse // all cells are solved
+
+				// filter list by count < 4 and sort to make it easier for the user ...
+				numberCellsMap = numberCellsMap
+					.filter {it.value.count() in listOf(2,3) } as MutableMap<Int, MutableList<Cell>>
+				if (numberCellsMap.isEmpty()) continue@forHouse // no cells found
+				numberCellsMap = numberCellsMap
+					.toSortedMap()
+					.toList()
+					.sortedBy { (_, value) -> value.count() }
+					.toMap() as MutableMap<Int, MutableList<Cell>>
+
+				// loop over number sorted by count (single,pair,triple)
+				forCount@ for ((number, cells) in numberCellsMap) {
+
+					// all cells in the same box?
+					val cellBoxes = cells.map { ((it.rowIndex / 3 * 3) + (it.columnIndex / 3)) }.toSet()
+					if (cellBoxes.count() == 1) {
+						val boxCells = cells[0].sector!!.cells.toList()
+						val cellsToWorkOn = boxCells
+							.filter { it !in cells }
+							.filter { it.value == 0 }
+							.filter { it.centralMarks.hasNumber(number) }
+
+						if (cellsToWorkOn.isNotEmpty()) {
+							var msg = ""
+							msg += "$groupTypeName ${groupSizeNames[cells.count()]}:"
+							msg += " $number in ${HouseTypes.BOX.houseAdr(cells[0])}"
+							msg += " / ${houseType.houseAdr(cells[0])}"
+							msg += " / ${getCellAdrList(cells)}\n"
+							msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
+							mMsgList.add(msg)
+							stepFound = true
+							break@forHouseType
+						}
+					}
+				}
+			}
+		}
+
+		if (!stepFound) mMsgList.add("Check for claiming pairs / triples done")
+		return stepFound
+
+	}
+
+	/**
+	 * Helper
+	 */
+
+	private fun getCellAdr(row: Int, column: Int): String {
+		return ("r" + (row+1) + "c" + (column+1))
+	}
+	private fun getCellAdr(cell: Cell): String {
+		return (getCellAdr(cell.rowIndex,cell.columnIndex))
+	}
+	private fun getCellAdrList(cells: List<Cell>): String {
+		val cellAdrList = ArrayList<String>()
+		for (cell in cells) {
+			cellAdrList.add(getCellAdr(cell))
+		}
+		return cellAdrList.joinToString(",","[","]")
+	}
+
+	/*
+	private fun getCellAdrList(cell: Cell): String {
+		return getCellAdrList(listOf(cell))
+	}
+	*/
+
+
+	//infix fun <T> List<T>.equalsIgnoreOrder(other: List<T>) = this.size == other.size && this.toSet() == other.toSet()
+
+	/*
+	private fun factorial(n: Int): Long {
+		var f: Long = 1
+		for (i in 1..n) { f *= i.toLong() }
+		return f
+	}
+	*/
+
+	/*
+	private fun combinationCount(n: Int,r:Int): Int {
+		// combination count =  n! / r! * (n-r)!
+		val nf = factorial(n)
+		val rf = factorial(r)
+		val nrf = factorial(n-r)
+		val c = (nf / (rf * nrf)).toInt()
+		return c
+	}
+	*/
+
+	private fun <T> combinations(pool: List<T>,length: Int): Sequence<List<T>> = sequence {
+
+		if (pool.count() < length) error("pool size must be >= length")
+		if (length !in listOf(2,3,4)) error("length must be 2, 3 or 4")
+
+		/*
+		if (length == 2) {
+			for (i in 0 until pool.size - 1)
+				for (j in i + 1 until pool.size)
+					yield(listOf(pool[i], pool[j]))
+		} else if (length == 3) {
+			for(i in 0 until pool.size-2)
+				for(j in i+1 until pool.size-1)
+					for(k in j+1 until pool.size)
+						yield( listOf( pool[i] ,pool[j],pool[k] ) )
+		} else if (length == 4) {
+			for(i in 0 until pool.size-3)
+				for(j in i+1 until pool.size-2)
+					for(k in j+1 until pool.size-1)
+						for(l in k+1 until pool.size)
+							yield( listOf( pool[i],pool[j],pool[k],pool[l] ) )
+		}
+ 		*/
+
+		when(length){
+			2-> {
+				for (i in 0 until pool.size - 1)
+					for (j in i + 1 until pool.size)
+						yield(listOf(pool[i], pool[j]))
+
+			}
+			3-> {
+				for(i in 0 until pool.size-2)
+					for(j in i+1 until pool.size-1)
+						for(k in j+1 until pool.size)
+							yield( listOf( pool[i] ,pool[j],pool[k] ) )
+			}
+			4->	{
+				for(i in 0 until pool.size-3)
+					for(j in i+1 until pool.size-2)
+						for(k in j+1 until pool.size-1)
+							for(l in k+1 until pool.size)
+								yield( listOf( pool[i],pool[j],pool[k],pool[l] ) )
+			}
+		}
+	}
+
+
 	/**
  	* Tests
  	*/
 
+	/*
 	fun testGroupCollection() {
 
 		val board = mCells.cells
@@ -614,7 +977,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 		for (cell in cells) {
 
-			println("cell = ${buildCellAddress(cell.rowIndex,cell.columnIndex)}")
+			println("cell = ${getCellAdr(cell.rowIndex,cell.columnIndex)}")
 
 			val rowCells = cell.row
 			var rowCellsTxt = "rowCells = "
@@ -653,13 +1016,15 @@ class SudokuNextStep(cellCollection: CellCollection) {
 			}
 			for (houseCells in houseCellsArray) {
 				val cell = houseCells.cells[0]
-				println("$houseType  ${houseType.houseAddress(cell)}")
+				println("$houseType  ${houseType.houseAdr(cell)}")
 			}
 		}
 
 		return
 	}
+	*/
 
+	/*
 	fun testHouseTypes() {
 		val cells = mutableListOf<Cell>()
 		cells.add(mCells.cells[0][0])
@@ -672,12 +1037,14 @@ class SudokuNextStep(cellCollection: CellCollection) {
 				    "$houseType  ${houseType.houseName()}")
 			for (c in cells) {
 				println("\t" +
-					"${buildCellAddress(c.rowIndex,c.columnIndex)}  " +
-					"${houseType.houseNumber(c)}  " +
-					"${houseType.houseAddress(c)}  "
+					"${getCellAdr(c.rowIndex,c.columnIndex)}  " +
+					"${houseType.houseNbr(c)}  " +
+					"${houseType.houseAdr(c)}  "
 				)
 			}
 		}
 	}
+	*/
 
 }
+//EOF
