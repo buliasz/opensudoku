@@ -83,11 +83,11 @@
     <string name="input_methods">Modes de saisie</string>
     <string name="popup">Popup</string>
     <string name="popup_summary">Éditer la valeur et les notes de la cellule dans une fenêtre contextuelle.</string>
-    <string name="insert_on_tap">Insert sur le robinet</string>
+    <string name="insert_on_tap">Toucher la cellule pour insérer</string>
     <string name="insert_on_tap_summary">Sélectionnez le chiffre, puis la cellule pour indiquer s\'il s\'agit du chiffre ou de la note.</string>
-    <string name="select_on_tap">Sélectionner au robinet</string>
-    <string name="select_on_tap_summary">Afficher le clavier numérique (agit comme un clavier numérique standard).</string>
-    <string name="move_right_on_insert">Déplacer vers la droite à l\'appui</string>
+    <string name="select_on_tap">Sélectionner au toucher</string>
+	<string name="select_on_tap_summary">Toucher la cellule pour la sélectionner. Utiliser le clavier tactile pour modifier la cellule sélectionnée.</string>
+	<string name="move_right_on_insert">Déplacer vers la droite à l\'appui</string>
     <string name="move_right_on_insert_summary">Déplace la sélection de céllule d\'une case vers la droite lorsque le bouton du chiffre est appuyé.
 	</string>
     <string name="select_on_tap_abbr">Sélectionner au robinet</string>
@@ -280,4 +280,12 @@
     <string name="cell_value">valeur de cellule</string>
     <string name="user_note_value">Valeur de la note de l’utilisateur</string>
     <string name="scan_puzzle">Puzzle de numérisation</string>
+	<string name="copy_to_clp">Copier dans le presse-papiers</string>
+	<string name="puzzle_value_initial">Valeurs initiales</string>
+	<string name="puzzle_value_current">Valeurs actuelles</string>
+	<string name="sound">Son</string>
+	<string name="next_step">Prochain coup</string>
+	<string name="whole_cells">Cellules entières</string>
+	<string name="off">Désactivé</string>
+	<string name="values_only">Valeurs uniquement</string>
 </resources>
