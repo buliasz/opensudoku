@@ -181,14 +181,8 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	fun getNextStep(): List<String> {
 
-		//testHouseTypes()
-		//testGroupCollection()
-
-		// TEST
-		//if (checkForClaimingPairsTriples()) break
-		// TEST
-
 		if (!checkCellsForWrongValue()
+
 			&& !checkCandidatesForMissingSolutionValue()
 			&& !checkCandidatesForObsoleteValue()
 
@@ -208,6 +202,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 			&& !checkForNakedQuad()
 			&& !checkForHiddenQuad()
+
 		) {
 			mMsgList.add("No step found using the implemented strategies :-(")
 		}
@@ -850,6 +845,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	}
 
+
 	/**
 	 * Helper
 	 */
@@ -898,25 +894,6 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 		if (pool.size < length) error("pool size must be >= length")
 		if (length !in listOf(2, 3, 4)) error("length must be 2, 3 or 4")
-
-		/*
-		if (length == 2) {
-			for (i in 0 until pool.size - 1)
-				for (j in i + 1 until pool.size)
-					yield(listOf(pool[i], pool[j]))
-		} else if (length == 3) {
-			for(i in 0 until pool.size-2)
-				for(j in i+1 until pool.size-1)
-					for(k in j+1 until pool.size)
-						yield( listOf( pool[i] ,pool[j],pool[k] ) )
-		} else if (length == 4) {
-			for(i in 0 until pool.size-3)
-				for(j in i+1 until pool.size-2)
-					for(k in j+1 until pool.size-1)
-						for(l in k+1 until pool.size)
-							yield( listOf( pool[i],pool[j],pool[k],pool[l] ) )
-		}
- 		*/
 
 		when (length) {
 			2 -> {

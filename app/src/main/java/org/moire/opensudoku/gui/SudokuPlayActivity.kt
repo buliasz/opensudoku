@@ -31,6 +31,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AlertDialog
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
@@ -39,6 +40,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuNextStep
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
+import org.moire.opensudoku.gui.fragments.NextStepDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister
@@ -443,7 +445,8 @@ class SudokuPlayActivity : ThemedActivity() {
 			OptionsMenuItems.NEXT_STEP.id -> {
 				val nextStep = SudokuNextStep(mSudokuGame.mCells)
 				val nextStepMsgList = nextStep.getNextStep()
-				SimpleDialog(supportFragmentManager).show(nextStepMsgList[0])
+				//SimpleDialog(supportFragmentManager).show(nextStepMsgList[0])
+				NextStepDialogFragment(supportFragmentManager).show(nextStepMsgList[0])
 				return true
 			}
 
