@@ -215,7 +215,6 @@ class SudokuNextStep(cellCollection: CellCollection) {
 		 * Check all cells in the grid for a wrong value
 		 */
 		val board = mCells.cells
-		var problemFound = false
 		// check all cells in the grid
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
@@ -227,13 +226,12 @@ class SudokuNextStep(cellCollection: CellCollection) {
 						"Wrong value: ${cell.value} in ${getCellAdr(row, col)}\n"
 							+ "-> enter value ${cell.solution} into ${getCellAdr(row, col)}"
 					)
-					problemFound = true
-					break@forCells
+					return true
 				}
 			}
 		}
-		if (!problemFound) mMsgList.add("Check for wrong cell value done")
-		return problemFound
+		mMsgList.add("Check for wrong cell value done")
+		return false
 	}
 
 	private fun checkCandidatesForMissingSolutionValue(): Boolean {

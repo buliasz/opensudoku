@@ -123,14 +123,25 @@ abstract class AbstractImportTask {
 	@Throws(SudokuInvalidFormatException::class)
 	protected abstract suspend fun processImport(context: Context)
 
+	class ImportFolderInfo(val name: String, val createdEpoch: Long = 0) {
+		var id: Long = 0
+		var isCreated = false
+	}
+
 	/**
-	 * Creates new folder to append later puzzles to this folder.
+	 * Gets or creates folder to append new puzzles to it.
 	 *
 	 * @return folder ID
 	 */
-	protected fun importFolder(name: String, created: Long = 0): Long {
-		mFolder = mDatabase.insertFolder(name, if (created > 0) created else Instant.now().toEpochMilli())
+	protected fun ensureFolder(folderInfo: ImportFolderInfo): Long {
+		if (folderInfo.isCreated) {
+			return folderInfo.id
+		}
+		mFolder = mDatabase.insertFolder(folderInfo.name, if (folderInfo.createdEpoch > 0) folderInfo.createdEpoch else Instant.now().toEpochMilli())
 		mFoldersUsed.add(mFolder.name)
-		return mFolder.id
+		folderInfo.id = mFolder.id
+		folderInfo.isCreated = true
+
+		return folderInfo.id
 	}
 }

@@ -20,7 +20,11 @@ package org.moire.opensudoku.gui.importing
 
 import android.content.Context
 import android.net.Uri
+import android.text.format.DateFormat
 import androidx.core.text.isDigitsOnly
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuInvalidFormatException
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.db.originalValues
@@ -28,27 +32,26 @@ import org.moire.opensudoku.utils.getFileName
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.URL
+import java.util.Date
 
 /**
  * Handles import of .sdm files (see http://sudocue.net/download.php).
  */
 class SdmImportTask(private val mUri: Uri) : AbstractImportTask() {
-	private lateinit var folderName: String
-	var folderId: Long = 0L
-		get() {
-			if (field == 0L) field = importFolder(folderName)
-			return field
-		}
 
 @Throws(SudokuInvalidFormatException::class)
 	override suspend fun processImport(context: Context) {
-		folderName = mUri.getFileName(context.contentResolver) ?: "Imported Puzzles"
+		val folderName = mUri.getFileName(context.contentResolver)
+			?: "${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"
+		val folderInfo = ImportFolderInfo(folderName)
 		val isr = if (mUri.scheme == "content") {
 			val contentResolver = context.contentResolver
 			InputStreamReader(contentResolver.openInputStream(mUri))
 		} else {
 			val url = URL("$mUri")
-			InputStreamReader(url.openStream())
+			InputStreamReader(withContext(Dispatchers.IO) {
+				url.openStream()
+			})
 		}
 
 		val newPuzzles = HashSet<String>()
@@ -69,7 +72,7 @@ class SdmImportTask(private val mUri: Uri) : AbstractImportTask() {
 		mProgressUpdate.maxValue = newPuzzles.size
 		for (values in newPuzzles) {
 			mProgressUpdate.currentValue += 1
-			mDatabase.insertPuzzle(values, folderId)
+			mDatabase.insertPuzzle(values, ensureFolder(folderInfo))
 			importedCount += 1
 		}
 	}
