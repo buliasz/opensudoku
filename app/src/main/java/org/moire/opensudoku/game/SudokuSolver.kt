@@ -68,7 +68,7 @@ class SudokuSolver(cellCollection: CellCollection) {
 
 	private fun saveSolution() {
 		if (solutionCounter == 1) {
-			for (node in mSolution) {
+			mSolution.forEach { node ->
 				val rowColVal = matrixRowToRowColumnValue(node.rowID)
 				validSolution.add(rowColVal)
 			}

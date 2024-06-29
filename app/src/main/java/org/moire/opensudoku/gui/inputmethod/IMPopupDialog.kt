@@ -25,6 +25,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.CellCollection.Companion.SUDOKU_SIZE
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
 
@@ -56,7 +57,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	 */
 	internal lateinit var cellUpdateCallback: ((value: Int, centralMarks: Array<Int>, cornerMarks: Array<Int>) -> Unit)
 
-	private val mValueCount: MutableMap<Int, Int> = HashMap()
+	private val mValueCount: Array<Int> = Array(SUDOKU_SIZE + 1) { 0 }
 
 	private val mNumberButtonClicked = View.OnClickListener { v: View ->
 		val number = v.tag as Int
@@ -213,7 +214,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 
 			// Update the count of numbers placed
 			if (mValueCount.isNotEmpty()) {
-				button.setNumbersPlaced(mValueCount[tag] ?: 0)
+				button.setNumbersPlaced(mValueCount[tag])
 			}
 		}
 	}
@@ -249,7 +250,7 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 		mSelectedNumber = 0
 		mCentralMarksSelectedNumbers.clear()
 		mCornerMarksSelectedNumbers.clear()
-		mValueCount.clear()
+		mValueCount.fill(0)
 		update()
 	}
 
@@ -270,9 +271,9 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 		update()
 	}
 
-	fun setValueCount(count: Map<Int, Int>) {
-		mValueCount.clear()
-		mValueCount.putAll(count)
+	fun setValueCount(count: Array<Int>) {
+		mValueCount.fill(0)
+		count.copyInto(mValueCount)
 		update()
 	}
 }

@@ -220,7 +220,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			button.isChecked = buttonsToCheck.contains(tag)
 
 			// Update the count of numbers placed
-			val valueCount = valuesUseCount[tag] ?: 0
+			val valueCount = valuesUseCount[tag]
 			button.setNumbersPlaced(valueCount)
 		}
 	}

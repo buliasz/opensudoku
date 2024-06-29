@@ -271,7 +271,6 @@
 	<string name="reset_all_puzzles">Berrezarri guztiak</string>
 	<string name="reset_all_puzzles_confirm">Ziur karpeta honetako sudoku guztiak berrezarri nahi dituzula?</string>
 	<string name="fill_all_marks">Bete oharrak balio guztiekin</string>
-	<string name="press_color_to_apply">Presione Color aplikatzeko</string>
 	<string name="dark_mode_light">Argi-modua</string>
 	<string name="dark_mode_dark">Modu iluna</string>
 	<string name="dark_mode_system">Sistemaren modu argi/ iluna erabili</string>
@@ -289,7 +288,6 @@
 	<string name="pref_error_summary">Balio ez-baliozkoak dituzten zendak</string>
 	<string name="pref_even_title">Zelula uniformeak</string>
 	<string name="pref_even_summary">Zeilak 3x3-ko kaxa bikoietan</string>
-	<string name="processing_input_file">Sarrerako artxiboaren prozesamendua</string>
 	<string name="do_you_want_to_save_anyway">Presione OK, dena dela, gorde nahi baduzu.</string>
 	<string name="press_ok_to_save">Presione OK buru-hauskagailua gordetzeko.</string>
 	<string name="import_puzzles_found">Aurkituta %d rompecabezas…</string>

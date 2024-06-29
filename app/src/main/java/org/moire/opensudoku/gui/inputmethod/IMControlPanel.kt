@@ -228,7 +228,7 @@ class IMControlPanel : LinearLayout {
 	}
 
 	fun onImEnabledChange() {
-		isSwitchModeButtonEnabled = mInputMethods.any { it.isEnabled }
+		isSwitchModeButtonEnabled = mInputMethods.any(InputMethod::isEnabled)
 	}
 
 	companion object {

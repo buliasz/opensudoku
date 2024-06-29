@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.game
 
 import org.moire.opensudoku.utils.forEachForEach
@@ -114,13 +116,9 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 */
 	fun getHousesRows(): Array<CellGroup> = mRows
 
-	fun getHousesColumns(): Array<CellGroup> {
-		return mColumns
-	}
+	fun getHousesColumns(): Array<CellGroup> = mColumns
 
-	fun getHousesSectors(): Array<CellGroup> {
-		return mSectors
-	}
+	fun getHousesSectors(): Array<CellGroup> = mSectors
 
 	private fun markAllCellsAsValid() {
 		mOnChangeEnabled = false
@@ -137,26 +135,19 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * @return True if validation is successful.
 	 */
 	fun validate(): Boolean {
-		var valid = true
-
 		// first set all cells as valid
 		markAllCellsAsValid()
 		mOnChangeEnabled = false
 		// run validation in groups
-		for (row in mRows) {
-			if (!row.validate()) {
-				valid = false
-			}
+		var valid = true
+		mRows.forEach { row ->
+			valid = row.validate() && valid
 		}
-		for (column in mColumns) {
-			if (!column.validate()) {
-				valid = false
-			}
+		mColumns.forEach { column ->
+			valid = column.validate() && valid
 		}
-		for (sector in mSectors) {
-			if (!sector.validate()) {
-				valid = false
-			}
+		mSectors.forEach { sector ->
+			valid = sector.validate() && valid
 		}
 		mOnChangeEnabled = true
 		onChange()
@@ -200,7 +191,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 			with(cell) {
 				centralMarks = CellMarks()
 				for (i in 1..SUDOKU_SIZE) {
-					if (!row!!.contains(i) && !column!!.contains(i) && !sector!!.contains(i)) {
+					if (!(row ?: continue).contains(i) && !(column ?: continue).contains(i) && !(sector ?: continue).contains(i)) {
 						centralMarks = centralMarks.addNumber(i)
 					}
 				}
@@ -225,30 +216,25 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		if (number < 1 || number > 9) {
 			return
 		}
-		val cells: MutableList<Cell?> = ArrayList()
-		cells.addAll(listOf(*cell.row!!.cells))
-		cells.addAll(listOf(*cell.column!!.cells))
-		cells.addAll(listOf(*cell.sector!!.cells))
+		val cells: MutableList<Cell> = ArrayList()
+		cells.addAll(listOf(*(cell.row ?: return).cells))
+		cells.addAll(listOf(*(cell.column ?: return).cells))
+		cells.addAll(listOf(*(cell.sector ?: return).cells))
 		for (c in cells) {
-			c!!.centralMarks = c.centralMarks.removeNumber(number)
+			c.centralMarks = c.centralMarks.removeNumber(number)
 			c.cornerMarks = c.cornerMarks.removeNumber(number)
 		}
 	}
 
-	val valuesUseCount: Map<Int, Int>
-		/**
-		 * Returns how many times each value is used in `CellCollection`.
-		 * Returns map with entry for each value.
-		 */
+	/**
+	 * Returns how many times each value is used in `CellCollection`.
+	 * Returns map with entry for each value.
+	 */
+	val valuesUseCount: Array<Int>
 		get() {
-			val valuesUseCount: MutableMap<Int, Int> = HashMap()
-			for (value in 1..SUDOKU_SIZE) {
-				valuesUseCount[value] = 0
-			}
+			val valuesUseCount = Array(SUDOKU_SIZE + 1) { 0 }
 			cells.forEachForEach { cell ->
-				if (cell.value != 0) {
-					valuesUseCount[cell.value] = valuesUseCount[cell.value]!! + 1
-				}
+				valuesUseCount[cell.value] += 1
 			}
 			return valuesUseCount
 		}

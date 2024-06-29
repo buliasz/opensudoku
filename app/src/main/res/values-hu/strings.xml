@@ -270,7 +270,6 @@
 	<string name="reset_all_puzzles">Az összes visszaállítása</string>
 	<string name="reset_all_puzzles_confirm">Biztos benne, hogy vissza akarja állítani az összes rejtvényt ebben a mappában?</string>
 	<string name="fill_all_marks">Jegyzetek kitöltése az összes értékkel</string>
-	<string name="press_color_to_apply">Nyomja meg a Színes gombot az alkalmazáshoz</string>
 	<string name="dark_mode_light">Világítás mód</string>
 	<string name="dark_mode_dark">Sötét mód</string>
 	<string name="dark_mode_system">A rendszer világos/sötét módjának használata</string>
@@ -288,7 +287,6 @@
 	<string name="pref_error_summary">Érvénytelen értékeket tartalmazó cellák</string>
 	<string name="pref_even_title">Páros sejtek</string>
 	<string name="pref_even_summary">Páros számú 3x3-as dobozok cellái</string>
-	<string name="processing_input_file">A bemeneti fájl feldolgozása</string>
 	<string name="do_you_want_to_save_anyway">Nyomja meg az OK gombot, ha mindenképpen el szeretné menteni.</string>
 	<string name="press_ok_to_save">Nyomja meg az OK gombot a puzzle mentéséhez.</string>
 	<string name="import_puzzles_found">Talált %d rejtvények …</string>

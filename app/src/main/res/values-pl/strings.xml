@@ -212,7 +212,6 @@
 	<string name="reset_all_puzzles">Zresetuj wszystkie</string>
 	<string name="reset_all_puzzles_confirm">Czy na pewno chcesz zresetować wszystkie łamigłówki w tym katalogu?</string>
 	<string name="fill_all_marks">Wypełnij adnotacje wartościami 1..9</string>
-	<string name="press_color_to_apply">Naciśnij kolor aby wybrać</string>
 	<string name="dark_mode_title">Tryb interfejsu</string>
 	<string name="dark_mode_light">Tryb jasny</string>
 	<string name="dark_mode_dark">Tryb ciemny</string>
@@ -232,7 +231,6 @@
 	<string name="pref_even_title">Pola parzyste</string>
 	<string name="pref_even_summary">Pola parzystej w bloku 3x3</string>
 	<string name="theme_emerald">Szmaragd</string>
-	<string name="processing_input_file">Przetwarzam plik wejściowy</string>
 	<string name="folder_already_exists">Katalog o tej nazwie już istnieje. Użyj unikalnej nazwy folderu.</string>
 	<string name="sudoku_board_widget">Widżet tablicy Sudoku</string>
 	<string name="folder_name">Nazwa katalogu</string>

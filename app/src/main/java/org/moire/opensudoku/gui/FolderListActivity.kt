@@ -93,9 +93,7 @@ class FolderListActivity : ThemedActivity() {
 	private fun openWebpage(url: String) {
 		val webpage = Uri.parse(url)
 		try {
-			Intent(Intent.ACTION_VIEW, webpage).apply {
-				startActivity(this)
-			}
+			startActivity(Intent(Intent.ACTION_VIEW, webpage))
 		} catch (_: ActivityNotFoundException) {
 			val mHintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }
 			AlertDialog.Builder(this)

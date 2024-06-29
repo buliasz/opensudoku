@@ -260,7 +260,6 @@
 	<string name="reset_all_puzzles">全部重置</string>
 	<string name="reset_all_puzzles_confirm">您确定要重置此文件夹中的所有谜题吗？</string>
 	<string name="fill_all_marks">用所有值填写注释</string>
-	<string name="press_color_to_apply">按颜色应用</string>
 	<string name="dark_mode_light">灯光模式</string>
 	<string name="dark_mode_dark">深色模式</string>
 	<string name="dark_mode_system">使用系统浅色/深色模式</string>
@@ -278,7 +277,6 @@
 	<string name="pref_error_summary">包含无效值的单元格</string>
 	<string name="pref_even_title">偶数细胞</string>
 	<string name="pref_even_summary">偶数 3x3 框中的单元格</string>
-	<string name="processing_input_file">处理输入文件</string>
 	<string name="do_you_want_to_save_anyway">如果您仍然想保存它，请按 OK。</string>
 	<string name="press_ok_to_save">按 OK 保存拼图。</string>
 	<string name="import_puzzles_found">找到 %d 谜题</string>

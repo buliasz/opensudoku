@@ -209,6 +209,7 @@ GROUP BY p.${Column.STATE}
 	 *
 	 * @param gameID Primary key of folder.
 	 */
+	@Suppress("SameReturnValue")
 	internal fun getPuzzle(gameID: Long): SudokuGame? {
 		with(SQLiteQueryBuilder()) {
 			tables = PUZZLES_TABLE_NAME

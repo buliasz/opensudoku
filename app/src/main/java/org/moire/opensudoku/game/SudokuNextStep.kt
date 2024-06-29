@@ -486,7 +486,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 					houseCells.cells
 						.filter { it.value == 0 }
 						.filter { it !in cellsFound }
-						.forEach { cellsToCheck.add(it) }
+						.forEach(cellsToCheck::add)
 
 					if (groupSize < 4) {
 						// check for LOCKED only for pairs and triples
@@ -503,14 +503,14 @@ class SudokuNextStep(cellCollection: CellCollection) {
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
 										.filter { it !in cellsToCheck }
-										.forEach { cellsToCheck.add(it) }
+										.forEach(cellsToCheck::add)
 									houseAdr = "($houseAdr,${HouseTypes.BOX.houseAdr(boxCells[0])})"
 								}
 
 							}
 
 							HouseTypes.BOX -> {
-								val cellsFoundInRowList = cellsFound.map { it.rowIndex }.toSet()
+								val cellsFoundInRowList = cellsFound.map(Cell::rowIndex).toSet()
 								if (cellsFoundInRowList.size == 1) {
 									groupTypeName = "Locked"
 									val rowCells = mCells.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
@@ -518,11 +518,11 @@ class SudokuNextStep(cellCollection: CellCollection) {
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
 										.filter { it !in cellsToCheck }
-										.forEach { cellsToCheck.add(it) }
+										.forEach(cellsToCheck::add)
 									houseAdr = "($houseAdr,${HouseTypes.ROW.houseAdr(rowCells[0])})"
 								}
 
-								val cellsFoundInColList = cellsFound.map { it.columnIndex }.toSet()
+								val cellsFoundInColList = cellsFound.map(Cell::columnIndex).toSet()
 								if (cellsFoundInColList.size == 1) {
 									groupTypeName = "Locked"
 									val colCells = mCells.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
@@ -530,7 +530,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
 										.filter { it !in cellsToCheck }
-										.forEach { cellsToCheck.add(it) }
+										.forEach(cellsToCheck::add)
 									houseAdr = "($houseAdr,${HouseTypes.COL.houseAdr(colCells[0])})"
 								}
 
@@ -716,7 +716,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 			// loop over number sorted by count (single,pair,triple)
 			forCount@ for ((number, cells) in numberCellsMap) {
 				// all cells in the same row?
-				if (cells.map { it.rowIndex }.toSet().size == 1) {
+				if (cells.map(Cell::rowIndex).toSet().size == 1) {
 					val cellsToWorkOn = cells[0].row!!.cells
 						.filter { it !in cells }
 						.filter { it.value == 0 }
@@ -731,7 +731,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 					}
 				}
 				// all cells in the same column?
-				if (cells.map { it.columnIndex }.toSet().size == 1) {
+				if (cells.map(Cell::columnIndex).toSet().size == 1) {
 					val cellsToWorkOn = cells[0].column!!.cells
 						.filter { it !in cells }
 						.filter { it.value == 0 }
@@ -854,9 +854,7 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	private fun getCellAdrList(cells: List<Cell>): String {
 		val cellAdrList = ArrayList<String>()
-		for (cell in cells) {
-			cellAdrList.add(getCellAdr(cell))
-		}
+		cells.forEach { cellAdrList.add(getCellAdr(it)) }
 		return cellAdrList.joinToString(",", "[", "]")
 	}
 

@@ -23,7 +23,7 @@ import java.util.StringTokenizer
 /**
  * Sudoku cell. Every cell has a value, set of marks attached to it and a basic state (whether it is editable and valid).
  */
-class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: CellMarks, editable: Boolean, valid: Boolean) {
+class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: CellMarks) {
 	// final solution of this cell
 	var solution: Int = 0
 
@@ -75,20 +75,20 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	/**
 	 * Creates empty editable cell.
 	 */
-	constructor() : this(0, CellMarks(), CellMarks(), true, true)
+	constructor() : this(0, CellMarks(), CellMarks())
 
 	/**
 	 * Creates empty editable cell containing given value.
 	 */
-	constructor(value: Int) : this(value, CellMarks(), CellMarks(), true, true)
+	constructor(value: Int) : this(value, CellMarks(), CellMarks())
 
 	init {
 		require(!(value < 0 || value > 9)) { "Value must be between 0-9." }
 		mValue = value
 		mCentralMarks = centralMark
 		mCornerMarks = cornerMark
-		mEditable = editable
-		mValid = valid
+		mEditable = true
+		mValid = true
 	}
 
 	/**
@@ -226,9 +226,7 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 */
 	private fun onChange() {
 		synchronized(mCellCollectionLock) {
-			if (mCellCollection != null) {
-				mCellCollection!!.onChange()
-			}
+			mCellCollection?.onChange()
 		}
 	}
 
