@@ -23,14 +23,19 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:gravity="center_horizontal"
-	android:orientation="horizontal">
+	android:orientation="horizontal"
+	>
 
-	<org.moire.opensudoku.gui.SudokuBoardView android:id="@+id/board_view"
+	<org.moire.opensudoku.gui.SudokuBoardView
+		android:id="@+id/board_view"
 		android:layout_width="wrap_content"
-		android:layout_height="match_parent" />
+		android:layout_height="match_parent"
+		/>
 
-	<org.moire.opensudoku.gui.inputmethod.IMControlPanel android:id="@+id/input_methods"
+	<org.moire.opensudoku.gui.inputmethod.IMControlPanel
+		android:id="@+id/input_methods"
 		android:layout_width="match_parent"
-		android:layout_height="match_parent" />
+		android:layout_height="match_parent"
+		/>
 
 </LinearLayout>

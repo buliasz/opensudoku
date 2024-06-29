@@ -22,21 +22,28 @@
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
-	android:padding="16dp">
+	android:padding="16dp"
+	>
 
-	<TextView android:id="@+id/progress_introduction"
+	<TextView
+		android:id="@+id/progress_introduction"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text=""/>
+		android:text=""
+		/>
 
-	<ProgressBar android:id="@+id/progress_bar"
+	<ProgressBar
+		android:id="@+id/progress_bar"
 		style="@android:style/Widget.DeviceDefault.Light.ProgressBar.Horizontal"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:indeterminate="true"/>
+		android:indeterminate="true"
+		/>
 
-	<TextView android:id="@+id/progress_status_text"
+	<TextView
+		android:id="@+id/progress_status_text"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text=""/>
+		android:text=""
+		/>
 </LinearLayout>

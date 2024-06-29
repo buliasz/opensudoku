@@ -330,8 +330,6 @@
 	<string name="sort_order_descending" translatable="false">DESC
 	</string>
 
-	<string name="press_color_to_apply">Press on Color to apply</string>
-
 	<string name="dark_mode_key" translatable="false">ui_mode</string>
 	<string name="dark_mode_title">Interface Mode</string>
 
@@ -361,7 +359,6 @@
 	<string name="pref_even_title">Even cells</string>
 	<string name="pref_even_summary">Cells in even-numbered 3x3 boxes</string>
 	<string name="theme_emerald">Emerald</string>
-	<string name="processing_input_file">Processing the input file</string>
 	<string name="sudocue" translatable="false">SudoCue</string>
 	<string name="sudoku_exchange_puzzle_bank" translatable="false">Sudoku Exchange \"Puzzle Bank\"</string>
 	<string name="open_sudoku_1" translatable="false">Open Sudoku</string>
@@ -379,5 +376,5 @@
 	<string name="puzzle_value_current">Current values</string>
 	<string name="sound">Sound</string>
 	<string name="scan_puzzle">Scan puzzle</string>
-    <string name="next_step">Next step</string>
+	<string name="next_step">Next step</string>
 </resources>

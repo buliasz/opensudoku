@@ -51,7 +51,7 @@ object AndroidUtils {
 	 */
 	fun getAppVersionName(context: Context): String {
 		return try {
-			context.packageManager.getPackageInfo(context.packageName, 0).versionName
+			context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
 		} catch (e: PackageManager.NameNotFoundException) {
 			throw RuntimeException(e)
 		}

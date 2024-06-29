@@ -42,9 +42,6 @@
 	<color name="Sunrise_md_theme_light_surfaceVariant">#ffffff</color>
 	<color name="Sunrise_md_theme_light_onSurfaceVariant">#000000</color>
 	<color name="Sunrise_md_theme_light_outline">#ff9800</color>
-	<color name="Sunrise_md_theme_light_outlineVariant">#d6c2c4</color>
-	<color name="Sunrise_md_theme_light_shadow">#000000</color>
-	<color name="Sunrise_md_theme_light_scrim">#000000</color>
 	<color name="Sunrise_md_theme_light_inverseSurface">#352f30</color>
 	<color name="Sunrise_md_theme_light_inverseOnSurface">#faeeef</color>
 	<color name="Sunrise_md_theme_light_inversePrimary">#ffb1c2</color>
@@ -73,9 +70,6 @@
 	<color name="Sunrise_md_theme_dark_surfaceVariant">#000000</color>
 	<color name="Sunrise_md_theme_dark_onSurfaceVariant">#ffffff</color>
 	<color name="Sunrise_md_theme_dark_outline">#ff8a65</color>
-	<color name="Sunrise_md_theme_dark_outlineVariant">#4b4739</color>
-	<color name="Sunrise_md_theme_dark_shadow">#000000</color>
-	<color name="Sunrise_md_theme_dark_scrim">#000000</color>
 	<color name="Sunrise_md_theme_dark_inverseSurface">#e8e2d9</color>
 	<color name="Sunrise_md_theme_dark_inverseOnSurface">#33302a</color>
 	<color name="Sunrise_md_theme_dark_inversePrimary">#705d00</color>

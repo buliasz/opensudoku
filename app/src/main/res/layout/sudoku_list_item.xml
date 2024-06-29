@@ -23,22 +23,28 @@
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
-	android:padding="6dp">
+	android:padding="6dp"
+	>
 
-	<org.moire.opensudoku.gui.SudokuBoardView android:id="@+id/board_view"
+	<org.moire.opensudoku.gui.SudokuBoardView
+		android:id="@+id/board_view"
 		android:layout_width="100sp"
 		android:layout_height="100sp"
-		android:layout_marginEnd="6dp"/>
+		android:layout_marginEnd="6dp"
+		/>
 
-	<TextView android:id="@+id/state"
+	<TextView
+		android:id="@+id/state"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_toEndOf="@+id/board_view"
 		android:text="State"
 		android:textAppearance="?android:attr/textAppearanceMedium"
-		tools:ignore="HardcodedText"/>
+		tools:ignore="HardcodedText"
+		/>
 
-	<TextView android:id="@+id/mistakes_and_time"
+	<TextView
+		android:id="@+id/mistakes_and_time"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:layout_marginStart="8sp"
@@ -46,33 +52,40 @@
 		android:gravity="end"
 		android:text="00:00"
 		android:textAppearance="?android:attr/textAppearanceMedium"
-		tools:ignore="HardcodedText"/>
+		tools:ignore="HardcodedText"
+		/>
 
-	<TextView android:id="@+id/last_played"
+	<TextView
+		android:id="@+id/last_played"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/state"
 		android:layout_marginTop="4sp"
 		android:layout_toEndOf="@+id/board_view"
 		android:text="last_played"
-		tools:ignore="HardcodedText"/>
+		tools:ignore="HardcodedText"
+		/>
 
-	<TextView android:id="@+id/created"
+	<TextView
+		android:id="@+id/created"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/last_played"
 		android:layout_marginTop="4sp"
 		android:layout_toEndOf="@+id/board_view"
 		android:text="created"
-		tools:ignore="HardcodedText"/>
+		tools:ignore="HardcodedText"
+		/>
 
-	<TextView android:id="@+id/user_note"
+	<TextView
+		android:id="@+id/user_note"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/created"
 		android:layout_marginTop="4sp"
 		android:layout_toEndOf="@+id/board_view"
 		android:text="note"
-		tools:ignore="HardcodedText"/>
+		tools:ignore="HardcodedText"
+		/>
 
 </RelativeLayout>
