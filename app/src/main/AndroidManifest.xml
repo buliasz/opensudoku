@@ -110,10 +110,6 @@
 		<activity android:name=".gui.PuzzleExportActivity"/>
 		<activity android:name=".gui.SudokuPlayActivity"/>
 		<activity
-			android:name=".gui.SudokuScanActivity"
-			android:label="@string/scan_puzzle"
-			android:screenOrientation="landscape"/>
-		<activity
 			android:name=".gui.GameSettingsActivity"
 			android:label="@string/game_settings"
 		/>
