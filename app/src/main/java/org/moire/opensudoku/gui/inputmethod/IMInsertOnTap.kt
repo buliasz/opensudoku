@@ -188,7 +188,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			}
 
 			// Update the count of numbers placed
-			button.setNumbersPlaced(valuesUseCount[tag] ?: 0)
+			button.setNumbersPlaced(valuesUseCount[tag])
 		}
 		mClearButton.isChecked = mSelectedNumber == 0
 		mBoard.mHighlightedValue = if (mBoard.isReadOnly) 0 else mSelectedNumber

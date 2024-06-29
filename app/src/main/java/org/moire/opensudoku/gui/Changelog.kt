@@ -62,8 +62,7 @@ class Changelog(private val mContext: Context) {
 				inputStream = mContext.resources.openRawResource(R.raw.changelog)
 				val buffer = CharArray(0x10000)
 				val out = StringBuilder()
-				val reader: Reader
-				reader = InputStreamReader(inputStream, StandardCharsets.UTF_8)
+				val reader: Reader = InputStreamReader(inputStream, StandardCharsets.UTF_8)
 				var read: Int
 				do {
 					read = reader.read(buffer, 0, buffer.size)

@@ -81,9 +81,7 @@ class CommandStack(private val mCells: CellCollection) {
 		push(CheckpointCommand())
 	}
 
-	fun hasCheckpoint(): Boolean {
-		return mCommandStack.any { it is CheckpointCommand }
-	}
+	fun hasCheckpoint(): Boolean = mCommandStack.any { it is CheckpointCommand }
 
 	fun undoToCheckpoint() {
 		var c: AbstractCommand

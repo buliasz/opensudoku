@@ -1,3 +1,4 @@
+//file:noinspection HardCodedStringLiteral
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
 
@@ -49,9 +50,6 @@ android {
 		encoding 'UTF-8'
 		sourceCompatibility JavaVersion.VERSION_17
 		targetCompatibility JavaVersion.VERSION_17
-	}
-	kotlinOptions {
-		jvmTarget = '17'
 	}
 	packagingOptions {
 		jniLibs {

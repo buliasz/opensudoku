@@ -245,7 +245,6 @@
 	<string name="reset_all_puzzles">Reiniciar todo</string>
 	<string name="reset_all_puzzles_confirm">¿Estas seguro de querer reiniciar todos los puzzles de esta carpeta?</string>
 	<string name="fill_all_marks">Rellenar notas con todos los valores</string>
-	<string name="press_color_to_apply">Presiona el color para aplicar</string>
 	<string name="dark_mode_light">Modo de luz</string>
 	<string name="dark_mode_dark">Modo oscuro</string>
 	<string name="dark_mode_system">Usar el modo claro/oscuro del sistema</string>
@@ -263,7 +262,6 @@
 	<string name="pref_error_summary">Celdas que contienen valores no válidos</string>
 	<string name="pref_even_title">Células uniformes</string>
 	<string name="pref_even_summary">Celdas en cajas pares de 3x3</string>
-	<string name="processing_input_file">Procesamiento del archivo de entrada</string>
 	<string name="do_you_want_to_save_anyway">Presione OK si desea guardarlo de todos modos.</string>
 	<string name="press_ok_to_save">Presione OK para guardar el puzzle.</string>
 	<string name="import_puzzles_found">Encontrados %d puzzles…</string>

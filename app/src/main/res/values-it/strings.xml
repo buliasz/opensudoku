@@ -257,7 +257,6 @@
 	<string name="reset_all_puzzles">Azzera tutto</string>
 	<string name="reset_all_puzzles_confirm">Sei sicuro di voler azzerare tutti i rompicapo di questa cartella?</string>
 	<string name="fill_all_marks">Compila le note con tutti i valori</string>
-	<string name="press_color_to_apply">Premi sul colore per applicare</string>
 	<string name="dark_mode_light">Modalità luce</string>
 	<string name="dark_mode_dark">Modalità scura</string>
 	<string name="dark_mode_system">Usa la modalità luce/buio del sistema</string>
@@ -275,7 +274,6 @@
 	<string name="pref_error_summary">Celle contenenti valori non validi</string>
 	<string name="pref_even_title">Cellule uniformi</string>
 	<string name="pref_even_summary">Celle in caselle 3x3 pari</string>
-	<string name="processing_input_file">Elaborazione del file di input</string>
 	<string name="do_you_want_to_save_anyway">Premere OK se si desidera salvarlo comunque.</string>
 	<string name="press_ok_to_save">Premere OK per salvare il puzzle.</string>
 	<string name="import_puzzles_found">Trovati %d puzzle…</string>

@@ -52,7 +52,5 @@ class CellGroup {
 		return isAllValid
 	}
 
-	operator fun contains(value: Int): Boolean {
-		return cells.any { it.value == value }
-	}
+	operator fun contains(value: Int): Boolean = cells.any { it.value == value }
 }

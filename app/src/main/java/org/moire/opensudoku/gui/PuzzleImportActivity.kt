@@ -62,7 +62,6 @@ class PuzzleImportActivity : ThemedActivity() {
 	}
 
 	private fun startImportFromFileTask(dataUri: Uri) {
-		Log.v(javaClass.simpleName, "$dataUri")
 		var streamReader: InputStreamReader? = null
 		if (dataUri.scheme == "content") {
 			try {

@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.utils
 
 import android.annotation.SuppressLint
@@ -34,27 +36,27 @@ import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
 
 object CustomTheme {
-	const val colorEvenMarksText = "custom_theme_colorEvenMarksText"
-	const val colorBackground = "custom_theme_colorBackground"
-	const val colorLine = "custom_theme_colorLine"
-	const val colorSectorLine = "custom_theme_colorSectorLine"
-	const val colorText = "custom_theme_colorText"
-	const val colorMarksText = "custom_theme_colorMarksText"
-	const val colorReadOnlyText = "custom_theme_colorReadOnlyText"
-	const val colorReadOnlyBackground = "custom_theme_colorReadOnlyBackground"
-	const val colorTouchedText = "custom_theme_colorTouchedText"
-	const val colorTouchedMarksText = "custom_theme_colorTouchedMarksText"
-	const val colorTouchedBackground = "custom_theme_colorTouchedBackground"
-	const val colorSelectedBackground = "custom_theme_colorSelectedBackground"
-	const val colorHighlightedText = "custom_theme_colorHighlightedText"
-	const val colorHighlightedMarksText = "custom_theme_colorHighlightedMarksText"
-	const val colorHighlightedBackground = "custom_theme_colorHighlightedBackground"
-	const val colorEvenText = "custom_theme_colorEvenText"
-	const val colorEvenBackground = "custom_theme_colorEvenBackground"
-	const val colorTextError = "custom_theme_colorTextError"
-	const val colorBackgroundError = "custom_theme_colorBackgroundError"
-	const val colorPrimary = "custom_theme_colorPrimary"
-	const val colorAccent = "custom_theme_colorAccent"
+	const val COLOR_ACCENT = "custom_theme_colorAccent"
+	const val COLOR_BACKGROUND = "custom_theme_colorBackground"
+	const val COLOR_BACKGROUND_ERROR = "custom_theme_colorBackgroundError"
+	const val COLOR_EVEN_BACKGROUND = "custom_theme_colorEvenBackground"
+	const val COLOR_EVEN_MARKS_TEXT = "custom_theme_colorEvenMarksText"
+	const val COLOR_EVEN_TEXT = "custom_theme_colorEvenText"
+	const val COLOR_HIGHLIGHTED_BACKGROUND = "custom_theme_colorHighlightedBackground"
+	const val COLOR_HIGHLIGHTED_MARKS_TEXT = "custom_theme_colorHighlightedMarksText"
+	const val COLOR_HIGHLIGHTED_TEXT = "custom_theme_colorHighlightedText"
+	const val COLOR_LINE = "custom_theme_colorLine"
+	const val COLOR_MARKS_TEXT = "custom_theme_colorMarksText"
+	const val COLOR_PRIMARY = "custom_theme_colorPrimary"
+	const val COLOR_READ_ONLY_BACKGROUND = "custom_theme_colorReadOnlyBackground"
+	const val COLOR_READ_ONLY_TEXT = "custom_theme_colorReadOnlyText"
+	const val COLOR_SECTOR_LINE = "custom_theme_colorSectorLine"
+	const val COLOR_SELECTED_BACKGROUND = "custom_theme_colorSelectedBackground"
+	const val COLOR_TEXT = "custom_theme_colorText"
+	const val COLOR_TEXT_ERROR = "custom_theme_colorTextError"
+	const val COLOR_TOUCHED_BACKGROUND = "custom_theme_colorTouchedBackground"
+	const val COLOR_TOUCHED_MARKS_TEXT = "custom_theme_colorTouchedMarksText"
+	const val COLOR_TOUCHED_TEXT = "custom_theme_colorTouchedText"
 }
 
 object ThemeUtils {
@@ -417,11 +419,11 @@ object ThemeUtils {
 		if (customTheme) {
 			val themeResource = activity.theme
 			val colorPrimaryResourceId = getColorPrimaryResourceId(
-				activity, findClosestMaterialColor(sharedPreferences.getInt(CustomTheme.colorPrimary, -0xb24954))
+				activity, findClosestMaterialColor(sharedPreferences.getInt(CustomTheme.COLOR_PRIMARY, -0xb24954))
 			)
 			themeResource.applyStyle(colorPrimaryResourceId, true)
 			val colorAccentResourceId = getColorAccentResourceId(
-				activity, findClosestMaterialColor(sharedPreferences.getInt(CustomTheme.colorAccent, -0x9a9a9b))
+				activity, findClosestMaterialColor(sharedPreferences.getInt(CustomTheme.COLOR_ACCENT, -0x9a9a9b))
 			)
 			themeResource.applyStyle(colorAccentResourceId, true)
 		}
@@ -439,97 +441,97 @@ object ThemeUtils {
 	fun applyCustomThemeToSudokuBoardViewFromSharedPreferences(context: Context?, board: SudokuBoardView) {
 		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context!!)
 		board.setLineColor(
-			sharedPreferences.getInt(CustomTheme.colorLine, ContextCompat.getColor(context, R.color.default_colorLine))
+			sharedPreferences.getInt(CustomTheme.COLOR_LINE, ContextCompat.getColor(context, R.color.default_colorLine))
 		)
 		board.setSectorLineColor(
-			sharedPreferences.getInt(CustomTheme.colorSectorLine, ContextCompat.getColor(context, R.color.default_colorSectorLine))
+			sharedPreferences.getInt(CustomTheme.COLOR_SECTOR_LINE, ContextCompat.getColor(context, R.color.default_colorSectorLine))
 		)
 		board.setTextColor(
-			sharedPreferences.getInt(CustomTheme.colorText, ContextCompat.getColor(context, R.color.default_colorText))
+			sharedPreferences.getInt(CustomTheme.COLOR_TEXT, ContextCompat.getColor(context, R.color.default_colorText))
 		)
 		board.setTextColorMarks(
-			sharedPreferences.getInt(CustomTheme.colorMarksText, ContextCompat.getColor(context, R.color.default_colorMarksText))
+			sharedPreferences.getInt(CustomTheme.COLOR_MARKS_TEXT, ContextCompat.getColor(context, R.color.default_colorMarksText))
 		)
 		board.setBackgroundColor(
 			sharedPreferences.getInt(
-				CustomTheme.colorBackground,
+				CustomTheme.COLOR_BACKGROUND,
 				ContextCompat.getColor(context, R.color.default_colorBackground)
 			)
 		)
 		board.colorReadOnlyText =
-			sharedPreferences.getInt(CustomTheme.colorReadOnlyText, ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
+			sharedPreferences.getInt(CustomTheme.COLOR_READ_ONLY_TEXT, ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
 		board.colorReadOnlyBackground =
 			sharedPreferences.getInt(
-				CustomTheme.colorReadOnlyBackground,
+				CustomTheme.COLOR_READ_ONLY_BACKGROUND,
 				ContextCompat.getColor(context, R.color.default_colorReadOnlyBackground)
 			)
 		board.setTextColorTouched(
 			sharedPreferences.getInt(
-				CustomTheme.colorTouchedText,
+				CustomTheme.COLOR_TOUCHED_TEXT,
 				ContextCompat.getColor(context, R.color.default_colorTouchedText)
 			)
 		)
 		board.setTextColorMarksTouched(
 			sharedPreferences.getInt(
-				CustomTheme.colorTouchedMarksText,
+				CustomTheme.COLOR_TOUCHED_MARKS_TEXT,
 				ContextCompat.getColor(context, R.color.default_colorTouchedMarksText)
 			)
 		)
 		board.setBackgroundColorTouched(
 			sharedPreferences.getInt(
-				CustomTheme.colorTouchedBackground,
+				CustomTheme.COLOR_TOUCHED_BACKGROUND,
 				ContextCompat.getColor(context, R.color.default_colorTouchedBackground)
 			)
 		)
 		board.setBackgroundColorSelected(
 			sharedPreferences.getInt(
-				CustomTheme.colorSelectedBackground,
+				CustomTheme.COLOR_SELECTED_BACKGROUND,
 				ContextCompat.getColor(context, R.color.default_colorSelectedBackground)
 			)
 		)
 		board.colorHighlightedText =
 			sharedPreferences.getInt(
-				CustomTheme.colorHighlightedText,
+				CustomTheme.COLOR_HIGHLIGHTED_TEXT,
 				ContextCompat.getColor(context, R.color.default_colorHighlightedText)
 			)
 		board.setTextColorMarksHighlighted(
 			sharedPreferences.getInt(
-				CustomTheme.colorHighlightedMarksText,
+				CustomTheme.COLOR_HIGHLIGHTED_MARKS_TEXT,
 				ContextCompat.getColor(context, R.color.default_colorHighlightedMarksText)
 			)
 		)
 		board.colorHighlightedBackground =
 			sharedPreferences.getInt(
-				CustomTheme.colorHighlightedBackground,
+				CustomTheme.COLOR_HIGHLIGHTED_BACKGROUND,
 				ContextCompat.getColor(context, R.color.default_colorHighlightedBackground)
 			)
 		board.setTextColorEven(
 			sharedPreferences.getInt(
-				CustomTheme.colorEvenText,
+				CustomTheme.COLOR_EVEN_TEXT,
 				ContextCompat.getColor(context, R.color.default_colorText)
 			)
 		)
 		board.setTextColorMarksEven(
 			sharedPreferences.getInt(
-				CustomTheme.colorEvenMarksText,
+				CustomTheme.COLOR_EVEN_MARKS_TEXT,
 				ContextCompat.getColor(context, R.color.default_colorText)
 			)
 		)
 		board.setBackgroundColorEven(
 			sharedPreferences.getInt(
-				CustomTheme.colorEvenBackground,
+				CustomTheme.COLOR_EVEN_BACKGROUND,
 				ContextCompat.getColor(context, R.color.default_colorBackground)
 			)
 		)
 		board.setTextColorError(
 			sharedPreferences.getInt(
-				CustomTheme.colorTextError,
+				CustomTheme.COLOR_TEXT_ERROR,
 				ContextCompat.getColor(context, R.color.default_colorTextError)
 			)
 		)
 		board.setBackgroundColorError(
 			sharedPreferences.getInt(
-				CustomTheme.colorBackgroundError,
+				CustomTheme.COLOR_BACKGROUND_ERROR,
 				ContextCompat.getColor(context, R.color.default_colorBackgroundError)
 			)
 		)

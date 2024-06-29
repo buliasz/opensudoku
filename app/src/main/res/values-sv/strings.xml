@@ -251,7 +251,6 @@
 	<string name="reset_all_puzzles">Återställ allt</string>
 	<string name="reset_all_puzzles_confirm">Är du säker på att du vill återställa alla pussel i den här mappen?</string>
 	<string name="fill_all_marks">Fyll i anteckningar med alla värden</string>
-	<string name="press_color_to_apply">Tryck på Färg för att tillämpa</string>
 	<string name="dark_mode_light">Ljust läge</string>
 	<string name="dark_mode_dark">Mörkt läge</string>
 	<string name="dark_mode_system">Använd systemets ljusa/mörka läge</string>
@@ -269,7 +268,6 @@
 	<string name="pref_error_summary">Celler som innehåller ogiltiga värden</string>
 	<string name="pref_even_title">Jämna celler</string>
 	<string name="pref_even_summary">Celler i jämna 3x3-rutor</string>
-	<string name="processing_input_file">Bearbeta indatafilen</string>
 	<string name="do_you_want_to_save_anyway">Tryck på OK om du vill spara den ändå.</string>
 	<string name="press_ok_to_save">Tryck på OK för att spara pusslet.</string>
 	<string name="import_puzzles_found">Hittade %d pussel…</string>
