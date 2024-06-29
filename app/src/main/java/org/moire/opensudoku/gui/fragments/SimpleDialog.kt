@@ -42,7 +42,7 @@ class SimpleDialog(private val fragmentManager: FragmentManager) : DialogFragmen
 	@StringRes var negativeButtonString: Int = android.R.string.cancel
 	@StringRes var neutralButtonString: Int = android.R.string.cancel
 	var onDismiss: (() -> Unit)? = null
-	var dialogView: View? = null
+	private var dialogView: View? = null
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())

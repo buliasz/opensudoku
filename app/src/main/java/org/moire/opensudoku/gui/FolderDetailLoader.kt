@@ -31,12 +31,8 @@ import java.util.concurrent.Executors
  * Please note that instance of this class has to be created on GUI thread!
  */
 class FolderDetailLoader(context: Context) : Closeable {
-	private val mDatabase: SudokuDatabase
+	private val mDatabase: SudokuDatabase = SudokuDatabase(context, true)
 	private val executorService = Executors.newSingleThreadExecutor()
-
-	init {
-		mDatabase = SudokuDatabase(context, true)
-	}
 
 	fun loadDetailAsync(folderId: Long, loadedCallback: (FolderInfo) -> Unit) {
 		executorService.execute {

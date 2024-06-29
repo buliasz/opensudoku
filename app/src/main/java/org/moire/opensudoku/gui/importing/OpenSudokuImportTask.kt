@@ -25,7 +25,6 @@ import androidx.core.text.isDigitsOnly
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuInvalidFormatException
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.db.id
 import org.moire.opensudoku.db.originalValues
@@ -46,7 +45,6 @@ import java.util.Date
  * Handles import of .opensudoku files.
  */
 class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
-	@Throws(SudokuInvalidFormatException::class)
 	override suspend fun processImport(context: Context) {
 		val streamReader: InputStreamReader = if (mUri.scheme == "content") {
 			val contentResolver = context.contentResolver
@@ -60,7 +58,6 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		streamReader.use { importXml(context, it) }
 	}
 
-	@Throws(SudokuInvalidFormatException::class)
 	private fun importXml(context: Context, reader: Reader) {
 		val inBR = BufferedReader(reader)
 		val parserFactory: XmlPullParserFactory = XmlPullParserFactory.newInstance()
@@ -100,7 +97,7 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		}
 	}
 
-	@Throws(XmlPullParserException::class, IOException::class, SudokuInvalidFormatException::class)
+	@Throws(XmlPullParserException::class, IOException::class)
 	private fun importOpenSudokuV3Puzzles(context: Context, parser: XmlPullParser) {
 		var eventType = parser.eventType
 		var lastTag: String
@@ -149,7 +146,7 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		}
 	}
 
-	@Throws(XmlPullParserException::class, IOException::class, SudokuInvalidFormatException::class)
+	@Throws(XmlPullParserException::class, IOException::class)
 	private fun importOpenSudokuV2Puzzles(context: Context, parser: XmlPullParser) {
 		var eventType = parser.eventType
 		var lastTag: String
@@ -198,7 +195,7 @@ class OpenSudokuImportTask(private val mUri: Uri) : AbstractImportTask() {
 		}
 	}
 
-	@Throws(XmlPullParserException::class, IOException::class, SudokuInvalidFormatException::class)
+	@Throws(XmlPullParserException::class, IOException::class)
 	private fun importOpenSudokuV1Puzzles(context: Context, parser: XmlPullParser) {
 		var eventType = parser.eventType
 		var lastTag = ""

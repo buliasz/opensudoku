@@ -53,11 +53,6 @@ class CellGroup {
 	}
 
 	operator fun contains(value: Int): Boolean {
-		for (mCell in cells) {
-			if (mCell.value == value) {
-				return true
-			}
-		}
-		return false
+		return cells.any { it.value == value }
 	}
 }

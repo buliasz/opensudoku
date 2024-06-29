@@ -267,7 +267,6 @@
 	<string name="reset_all_puzzles">Resetovat vše</string>
 	<string name="reset_all_puzzles_confirm">Opravdu si přejete resetovat všechna sudoku v této složce?</string>
 	<string name="fill_all_marks">Vyplnit poznámky všemi hodnotami</string>
-	<string name="press_color_to_apply">Stiskněte tlačítko Barva pro použití</string>
 	<string name="dark_mode_light">Světelný režim</string>
 	<string name="dark_mode_dark">Tmavý režim</string>
 	<string name="dark_mode_system">Použijte systémový režim světlý/tmavý</string>
@@ -285,7 +284,6 @@
 	<string name="pref_error_summary">Buňky obsahující neplatné hodnoty</string>
 	<string name="pref_even_title">Rovnoměrné buňky</string>
 	<string name="pref_even_summary">Buňky v sudých polích 3x3</string>
-	<string name="processing_input_file">Zpracování vstupního souboru</string>
 	<string name="do_you_want_to_save_anyway">Stiskněte OK, pokud jej přesto chcete uložit.</string>
 	<string name="press_ok_to_save">Stisknutím tlačítka OK křížovku uložte.</string>
 	<string name="import_puzzles_found">Nalezeno %d hádanky…</string>

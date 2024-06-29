@@ -22,7 +22,6 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.util.Log
 import org.moire.opensudoku.db.Column
-import org.moire.opensudoku.game.CellCollection.Companion.SUDOKU_SIZE
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
 import org.moire.opensudoku.game.command.CommandStack
@@ -256,12 +255,7 @@ class SudokuGame(initialCells: CellCollection) {
 		if (mCells.solutionCount != 1) {
 			return mCells.solutionCount
 		}
-		for (row in 0..<SUDOKU_SIZE) {
-			for (col in 0..<SUDOKU_SIZE) {
-				val cell = mCells.getCell(row, col)
-				setCellValue(cell, cell.solution, false)
-			}
-		}
+		mCells.cells.forEachForEach { setCellValue(it, it.solution, false) }
 		commandStack.clean()
 		return 1
 	}

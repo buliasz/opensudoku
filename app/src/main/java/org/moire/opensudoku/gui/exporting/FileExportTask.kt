@@ -129,6 +129,6 @@ class FileExportTask {
 	}
 
 	companion object {
-		val FILE_EXPORT_VERSION: String get() = "3"
+		const val FILE_EXPORT_VERSION = "3"
 	}
 }

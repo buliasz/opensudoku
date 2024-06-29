@@ -69,12 +69,15 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 				// Add up the time since the last step.
 				time += now - mLastLogTime
 				mLastLogTime = now
-				if (!step(mTickCount++, time)) {
+				mTickCount++
+				if (!step()) {
 					// Schedule the next.  If we've got behind, schedule
 					// it for a tick after now.  (Otherwise we'd end
 					// up with a zillion events queued.)
 					mNextTime += mTickInterval
-					if (mNextTime <= now) mNextTime += mTickInterval
+					if (mNextTime <= now) {
+						mNextTime += mTickInterval
+					}
 					postAtTime(this, mNextTime)
 				} else {
 					isRunning = false
@@ -127,14 +130,11 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 	/**
 	 * Subclasses override this to handle a timer tick.
 	 *
-	 * @param count The call count; 0 on the first call.
-	 * @param time  The total time for which this timer has been
-	 * running, in ms.  Reset by reset().
 	 * @return true if the timer should stop; this will
 	 * trigger a call to done().  false otherwise;
 	 * we will continue calling step().
 	 */
-	protected abstract fun step(count: Int, time: Long): Boolean
+	protected abstract fun step(): Boolean
 
 	/**
 	 * Subclasses may override this to handle completion of a run.
