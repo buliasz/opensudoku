@@ -228,13 +228,7 @@ class IMControlPanel : LinearLayout {
 	}
 
 	fun onImEnabledChange() {
-		var enabledCount = 0
-		for (im in mInputMethods) {
-			if (im.isEnabled) {
-				enabledCount += 1
-			}
-		}
-		isSwitchModeButtonEnabled = enabledCount > 1
+		isSwitchModeButtonEnabled = mInputMethods.any { it.isEnabled }
 	}
 
 	companion object {

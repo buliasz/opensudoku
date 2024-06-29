@@ -112,9 +112,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	/**
 	 * Get houses for rows, columns and sectors
 	 */
-	fun getHousesRows(): Array<CellGroup> {
-		return mRows
-	}
+	fun getHousesRows(): Array<CellGroup> = mRows
 
 	fun getHousesColumns(): Array<CellGroup> {
 		return mColumns

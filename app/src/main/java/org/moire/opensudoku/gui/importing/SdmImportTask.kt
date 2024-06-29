@@ -25,7 +25,6 @@ import androidx.core.text.isDigitsOnly
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuInvalidFormatException
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.db.originalValues
 import org.moire.opensudoku.utils.getFileName
@@ -39,7 +38,6 @@ import java.util.Date
  */
 class SdmImportTask(private val mUri: Uri) : AbstractImportTask() {
 
-@Throws(SudokuInvalidFormatException::class)
 	override suspend fun processImport(context: Context) {
 		val folderName = mUri.getFileName(context.contentResolver)
 			?: "${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"

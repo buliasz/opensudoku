@@ -31,7 +31,6 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
@@ -524,7 +523,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		// This class implements the game clock.  All it does is update the status each tick.
 		private class GameTimer(private val sudokuPlayActivity: SudokuPlayActivity) : Timer(1000, Looper.getMainLooper()) {
-			override fun step(count: Int, time: Long): Boolean {
+			override fun step(): Boolean {
 				sudokuPlayActivity.updateTime()
 				return false // Run until explicitly stopped.
 			}

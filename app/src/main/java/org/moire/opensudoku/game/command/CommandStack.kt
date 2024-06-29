@@ -43,10 +43,7 @@ class CommandStack(private val mCells: CellCollection) {
 
 	fun serialize(data: StringBuilder) {
 		data.append(mCommandStack.size).append("|")
-		for (i in mCommandStack.indices) {
-			val command = mCommandStack[i]
-			command.serialize(data)
-		}
+		mCommandStack.forEach { it.serialize(data) }
 	}
 
 	fun execute(command: AbstractCommand, isManual: Boolean) {
@@ -85,10 +82,7 @@ class CommandStack(private val mCells: CellCollection) {
 	}
 
 	fun hasCheckpoint(): Boolean {
-		for (c in mCommandStack) {
-			if (c is CheckpointCommand) return true
-		}
-		return false
+		return mCommandStack.any { it is CheckpointCommand }
 	}
 
 	fun undoToCheckpoint() {

@@ -25,7 +25,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.db.SudokuInvalidFormatException
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.gui.ProgressUpdater
 import org.moire.opensudoku.gui.fragments.SimpleDialog
@@ -120,7 +119,6 @@ abstract class AbstractImportTask {
 	/**
 	 * Subclasses should do all import work in this method.
 	 */
-	@Throws(SudokuInvalidFormatException::class)
 	protected abstract suspend fun processImport(context: Context)
 
 	class ImportFolderInfo(val name: String, val createdEpoch: Long = 0) {

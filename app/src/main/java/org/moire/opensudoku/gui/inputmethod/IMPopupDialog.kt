@@ -36,7 +36,7 @@ import org.moire.opensudoku.gui.SudokuBoardView
  * When entering a mark the dialog remains open, to allow multiple marks to be entered at once.
  */
 class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoardView, val mControlPanel: IMControlPanel) : Dialog(mContext) {
-	private val mInflater: LayoutInflater
+	private val mInflater: LayoutInflater = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 	val mNumberButtons: MutableMap<Int, NumberButton> = HashMap()
 
 	// selected number on "Select number" tab (0 if nothing is selected).
@@ -112,7 +112,6 @@ class IMPopupDialog(val parent: ViewGroup, mContext: Context, mBoard: SudokuBoar
 	}
 
 	init {
-		mInflater = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 		val keypad = mInflater.inflate(R.layout.im_popup_edit_value, parent, false)
 
 		mNumberButtons[1] = keypad.findViewById(R.id.button_1)

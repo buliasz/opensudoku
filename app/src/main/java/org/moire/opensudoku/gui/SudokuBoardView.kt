@@ -803,7 +803,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				start()
 			}
 
-			override fun step(count: Int, time: Long): Boolean {
+			override fun step(): Boolean {
 				if (sudokuBoard.blinkingDigit == 0) {
 					sudokuBoard.blinkingDigit = blinkingDigit
 					blinkCount += 1

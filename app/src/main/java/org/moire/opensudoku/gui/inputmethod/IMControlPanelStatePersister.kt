@@ -26,11 +26,7 @@ import androidx.preference.PreferenceManager
  * This class is responsible for persisting of control panel's state.
  */
 class IMControlPanelStatePersister(context: Context) {
-	private val mPreferences: SharedPreferences
-
-	init {
-		mPreferences = PreferenceManager.getDefaultSharedPreferences(context)
-	}
+	private val mPreferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
 	fun saveState(controlPanel: IMControlPanel) {
 		// save state of control panel itself
@@ -76,8 +72,6 @@ class IMControlPanelStatePersister(context: Context) {
 				null
 			}
 		}
-
-		fun getBoolean(key: String, defValue: Boolean): Boolean = mPreferences.getBoolean(mPrefix + key, defValue)
 
 		fun getInt(key: String, defValue: Int): Int = mPreferences.getInt(mPrefix + key, defValue)
 
