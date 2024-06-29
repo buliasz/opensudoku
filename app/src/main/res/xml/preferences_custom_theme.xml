@@ -37,6 +37,7 @@
 		app:iconSpaceReserved="false"/>
 
 	<net.margaritov.preference.colorpicker.ColorPickerPreference
+		alphaSlider="true"
 		android:defaultValue="@color/opensudoku_colorAccent"
 		android:key="custom_theme_colorAccent"
 		android:summary="@string/app_color_accent_summary"
@@ -48,12 +49,14 @@
 		android:summary="@string/pref_border_summary"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorLine"
 			android:key="custom_theme_colorLine"
 			android:title="@string/default_colorLine"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorSectorLine"
 			android:key="custom_theme_colorSectorLine"
 			android:title="@string/default_colorSectorLine"
@@ -64,18 +67,21 @@
 		android:title="Editable cells"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorText"
 			android:key="custom_theme_colorText"
 			android:title="@string/default_colorText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorMarksText"
 			android:key="custom_theme_colorMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorBackground"
 			android:key="custom_theme_colorBackground"
 			android:title="@string/default_colorBackground"
@@ -86,12 +92,14 @@
 		android:title="Given digits"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorReadOnlyText"
 			android:key="custom_theme_colorReadOnlyText"
 			android:title="@string/default_colorText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorReadOnlyBackground"
 			android:key="custom_theme_colorReadOnlyBackground"
 			android:title="@string/default_colorBackground"
@@ -104,18 +112,21 @@
 		android:summary="@string/pref_touched_summary"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedText"
 			android:key="custom_theme_colorTouchedText"
 			android:title="@string/default_colorText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedMarksText"
 			android:key="custom_theme_colorTouchedMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedBackground"
 			android:key="custom_theme_colorTouchedBackground"
 			android:title="@string/default_colorBackground"
@@ -127,6 +138,7 @@
 		android:summary="@string/pref_selected_summary"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorSelectedBackground"
 			android:key="custom_theme_colorSelectedBackground"
 			android:title="@string/default_colorBackground"
@@ -138,18 +150,21 @@
 		android:summary="@string/pref_highlighted_summary"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedText"
 			android:key="custom_theme_colorHighlightedText"
 			android:title="@string/default_colorText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedMarksText"
 			android:key="custom_theme_colorHighlightedMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedBackground"
 			android:key="custom_theme_colorHighlightedBackground"
 			android:title="@string/default_colorBackground"
@@ -162,12 +177,14 @@
 		app:iconSpaceReserved="false">
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorTextError"
 			android:key="custom_theme_colorTextError"
 			android:title="@string/default_colorText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorBackgroundError"
 			android:key="custom_theme_colorBackgroundError"
 			android:title="@string/default_colorBackground"
@@ -179,18 +196,21 @@
 		android:summary="@string/pref_even_summary"
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorText"
 			android:key="custom_theme_colorEvenText"
 			android:title="@string/default_colorText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorText"
 			android:key="custom_theme_colorEvenMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
+			alphaSlider="true"
 			android:defaultValue="@color/default_colorBackground"
 			android:key="custom_theme_colorEvenBackground"
 			android:title="@string/default_colorBackground"
