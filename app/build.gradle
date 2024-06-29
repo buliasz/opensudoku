@@ -5,7 +5,7 @@ android {
 	defaultConfig {
 		applicationId 'org.moire.opensudoku'
 		minSdk 26
-		targetSdk 34
+		targetSdk 35
 		versionCode 20240414
 		versionName '4.1.0'
 
@@ -69,7 +69,7 @@ android {
 	buildFeatures {
 		buildConfig true
 	}
-	compileSdk 34
+	compileSdk 35
 }
 
 // See https://stackoverflow.com/questions/69817925/problem-duplicate-class-androidx-lifecycle-viewmodel-found-in-modules

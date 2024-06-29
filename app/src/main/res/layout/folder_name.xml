@@ -22,15 +22,19 @@
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
-	android:padding="16dp">
+	android:padding="16dp"
+	>
 
-	<TextView android:layout_width="wrap_content"
+	<TextView
+		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:gravity="start"
 		android:text="@string/name"
-		android:textAppearance="?android:attr/textAppearanceMedium"/>
+		android:textAppearance="?android:attr/textAppearanceMedium"
+		/>
 
-	<EditText android:id="@+id/name"
+	<EditText
+		android:id="@+id/name"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:minHeight="48dp"
@@ -38,6 +42,7 @@
 		android:singleLine="true"
 		android:textAppearance="?android:attr/textAppearanceMedium"
 		android:autofillHints="folderName"
-		android:hint="@string/folder_name"/>
+		android:hint="@string/folder_name"
+		/>
 
 </LinearLayout>

@@ -42,9 +42,6 @@
 	<color name="GraphPaper_md_theme_light_surfaceVariant">#fdfdfd</color>
 	<color name="GraphPaper_md_theme_light_onSurfaceVariant">#000000</color>
 	<color name="GraphPaper_md_theme_light_outline">#8a8a8a</color>
-	<color name="GraphPaper_md_theme_light_outlineVariant">#c6c6c7</color>
-	<color name="GraphPaper_md_theme_light_shadow">#000000</color>
-	<color name="GraphPaper_md_theme_light_scrim">#000000</color>
 	<color name="GraphPaper_md_theme_light_inverseSurface">#303031</color>
 	<color name="GraphPaper_md_theme_light_inverseOnSurface">#f3f0f0</color>
 	<color name="GraphPaper_md_theme_light_inversePrimary">#b4cad6</color>
@@ -73,9 +70,6 @@
 	<color name="GraphPaper_md_theme_dark_surfaceVariant">#424242</color>
 	<color name="GraphPaper_md_theme_dark_onSurfaceVariant">#ffffff</color>
 	<color name="GraphPaper_md_theme_dark_outline">#757575</color>
-	<color name="GraphPaper_md_theme_dark_outlineVariant">#464747</color>
-	<color name="GraphPaper_md_theme_dark_shadow">#000000</color>
-	<color name="GraphPaper_md_theme_dark_scrim">#000000</color>
 	<color name="GraphPaper_md_theme_dark_inverseSurface">#e5e2e2</color>
 	<color name="GraphPaper_md_theme_dark_inverseOnSurface">#303030</color>
 	<color name="GraphPaper_md_theme_dark_inversePrimary">#536067</color>

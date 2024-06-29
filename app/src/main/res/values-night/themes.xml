@@ -17,6 +17,7 @@
   -->
 
 <resources>
+
 	<style name="AppTheme" parent="Theme.Material3.DayNight">
 		<item name="colorLine">?attr/colorOutline</item>
 		<item name="colorSectorLine">?attr/colorOutline</item>

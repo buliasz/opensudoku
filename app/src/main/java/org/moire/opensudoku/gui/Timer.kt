@@ -171,7 +171,7 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 	 * if the saved state was incompatible with the
 	 * current configuration.
 	 */
-	fun restoreState(map: Bundle, run: Boolean = true): Boolean {
+	fun restoreState(map: Bundle, run: Boolean = true) {
 		mTickInterval = map.getLong("tickInterval")
 		isRunning = map.getBoolean("isRunning")
 		mTickCount = map.getInt("tickCount")
@@ -182,6 +182,5 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 		if (isRunning) {
 			if (run) start() else isRunning = false
 		}
-		return true
 	}
 }

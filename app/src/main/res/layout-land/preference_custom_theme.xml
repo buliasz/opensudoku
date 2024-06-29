@@ -23,13 +23,16 @@
 	android:layout_height="match_parent"
 	android:orientation="horizontal"
 	android:weightSum="2"
-	android:padding="16dp">
+	android:padding="16dp"
+	>
 
-	<org.moire.opensudoku.gui.SudokuBoardView android:id="@+id/board_view"
+	<org.moire.opensudoku.gui.SudokuBoardView
+		android:id="@+id/board_view"
 		android:layout_weight="1"
 		android:layout_width="0dp"
 		android:layout_height="match_parent"
-		android:layout_marginEnd="6dp" />
+		android:layout_marginEnd="6dp"
+		/>
 
 	<!-- The widgets for the list are added in the code -->
 </LinearLayout>

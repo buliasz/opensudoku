@@ -42,9 +42,6 @@
 	<color name="MidnightBlue_md_theme_light_surfaceVariant">#ffffff</color>
 	<color name="MidnightBlue_md_theme_light_onSurfaceVariant">#000000</color>
 	<color name="MidnightBlue_md_theme_light_outline">#03a9f4</color>
-	<color name="MidnightBlue_md_theme_light_outlineVariant">#bfc8cb</color>
-	<color name="MidnightBlue_md_theme_light_shadow">#000000</color>
-	<color name="MidnightBlue_md_theme_light_scrim">#000000</color>
 	<color name="MidnightBlue_md_theme_light_inverseSurface">#2e3132</color>
 	<color name="MidnightBlue_md_theme_light_inverseOnSurface">#eff1f2</color>
 	<color name="MidnightBlue_md_theme_light_inversePrimary">#49d7f4</color>
@@ -73,9 +70,6 @@
 	<color name="MidnightBlue_md_theme_dark_surfaceVariant">#000000</color>
 	<color name="MidnightBlue_md_theme_dark_onSurfaceVariant">#ffffff</color>
 	<color name="MidnightBlue_md_theme_dark_outline">#7986cb</color>
-	<color name="MidnightBlue_md_theme_dark_outlineVariant">#41474d</color>
-	<color name="MidnightBlue_md_theme_dark_shadow">#000000</color>
-	<color name="MidnightBlue_md_theme_dark_scrim">#000000</color>
 	<color name="MidnightBlue_md_theme_dark_inverseSurface">#e2e2e5</color>
 	<color name="MidnightBlue_md_theme_dark_inverseOnSurface">#2e3133</color>
 	<color name="MidnightBlue_md_theme_dark_inversePrimary">#006493</color>

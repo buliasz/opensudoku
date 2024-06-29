@@ -22,16 +22,21 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:orientation="horizontal"
-	android:padding="16dp">
+	android:padding="16dp"
+	>
 
-	<org.moire.opensudoku.gui.SudokuBoardView android:id="@+id/preference_board_view"
+	<org.moire.opensudoku.gui.SudokuBoardView
+		android:id="@+id/preference_board_view"
 		android:layout_weight="1"
 		android:layout_width="0dp"
 		android:layout_height="match_parent"
-		android:layout_marginEnd="6dp" />
+		android:layout_marginEnd="6dp"
+		/>
 
-	<androidx.recyclerview.widget.RecyclerView android:id="@+id/theme_list"
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/theme_list"
 		android:layout_weight="1"
 		android:layout_width="0dp"
-		android:layout_height="match_parent" />
+		android:layout_height="match_parent"
+		/>
 </LinearLayout>

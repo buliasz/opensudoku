@@ -42,9 +42,6 @@
 	<color name="Espresso_md_theme_light_surfaceVariant">#ffffff</color>
 	<color name="Espresso_md_theme_light_onSurfaceVariant">#000000</color>
 	<color name="Espresso_md_theme_light_outline">#d7ccc8</color>
-	<color name="Espresso_md_theme_light_outlineVariant">#cec4c2</color>
-	<color name="Espresso_md_theme_light_shadow">#000000</color>
-	<color name="Espresso_md_theme_light_scrim">#000000</color>
 	<color name="Espresso_md_theme_light_inverseSurface">#33302f</color>
 	<color name="Espresso_md_theme_light_inverseOnSurface">#f6efed</color>
 	<color name="Espresso_md_theme_light_inversePrimary">#e9bdae</color>
@@ -73,9 +70,6 @@
 	<color name="Espresso_md_theme_dark_surfaceVariant">#000000</color>
 	<color name="Espresso_md_theme_dark_onSurfaceVariant">#ffffff</color>
 	<color name="Espresso_md_theme_dark_outline">#d7ccc8</color>
-	<color name="Espresso_md_theme_dark_outlineVariant">#49473d</color>
-	<color name="Espresso_md_theme_dark_shadow">#000000</color>
-	<color name="Espresso_md_theme_dark_scrim">#000000</color>
 	<color name="Espresso_md_theme_dark_inverseSurface">#e6e2db</color>
 	<color name="Espresso_md_theme_dark_inverseOnSurface">#32302c</color>
 	<color name="Espresso_md_theme_dark_inversePrimary">#666018</color>
