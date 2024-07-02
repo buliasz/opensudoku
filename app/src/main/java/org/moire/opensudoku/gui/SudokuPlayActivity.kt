@@ -442,7 +442,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.NEXT_STEP.id -> {
-				val nextStep = SudokuNextStep(mSudokuGame.mCells)
+				val nextStep = SudokuNextStep(applicationContext, mSudokuGame.mCells)
 				val nextStepMsgList = nextStep.getNextStep()
 				//SimpleDialog(supportFragmentManager).show(nextStepMsgList[0])
 				NextStepDialogFragment(supportFragmentManager).show(nextStepMsgList[0])
