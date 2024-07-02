@@ -103,6 +103,14 @@
  * 			|-> remove 3 from [r7c5 ]
  * 			|-> remove 6 from [r7c5,r8c5]
  *
+ * 	- Check for x-wings, row (R) and column (C)
+ *          |X-Wing_R: 5 in [r2c1,r2c5,r5c1,r5c5]
+ *          |-> remove 1 from [r3c1]
+ *          |-> remove 1 from [r4c5,r7c5]
+ *          |X-Wing_C: 1 in [r2c1,r5c1,r2c5,r5c5]
+ *          |-> remove 1 from [r2c4,r2c8]
+ *          |-> remove 1 from [r5c3,r5c7,r5c9]
+ *
  *  - ...
  *
  *  - implemented:
@@ -117,9 +125,9 @@
  *  	- hidden triples
  *  	- naked quads
  *  	- hidden quads
+ *  	- x-wings
  *
  *  - not yet implemented:
- *  	- x-wings
  *  	- y-wings
  *  	- swordfish
  *  	- xyz-wings
@@ -130,6 +138,8 @@
  */
 
 package org.moire.opensudoku.game
+import android.content.Context
+import org.moire.opensudoku.R
 
 
 /**
@@ -171,9 +181,11 @@ enum class HouseTypes(val value: Int) {
 
 private const val numRows = CellCollection.SUDOKU_SIZE
 private const val numCols = CellCollection.SUDOKU_SIZE
+private const val boardSize = CellCollection.SUDOKU_SIZE
 
-class SudokuNextStep(cellCollection: CellCollection) {
+class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
+	private val mContext = context
 	private val mCells = cellCollection
 	private val mMsgList = mutableListOf<String>()
 	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
@@ -203,8 +215,10 @@ class SudokuNextStep(cellCollection: CellCollection) {
 			&& !checkForNakedQuad()
 			&& !checkForHiddenQuad()
 
+			&& !checkForXWing()
+
 		) {
-			mMsgList.add("No step found using the implemented strategies :-(")
+			mMsgList.add(mContext.getString(R.string.next_step_not_found))
 		}
 
 		return mMsgList.reversed()
@@ -240,28 +254,28 @@ class SudokuNextStep(cellCollection: CellCollection) {
 		 * The marks should contain the in the grid for a wrong value.
 		 */
 		val board = mCells.cells
-		var problemFound = false
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
 				val cell = board[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				if (!cell.centralMarks.hasNumber(cell.solution)) {
 					mMsgList.add(
-						"Missing candidate: ${cell.solution} in ${getCellAdr(row, col)}\n"
-							+ "-> add candidate ${cell.solution} into ${getCellAdr(row, col)}"
+						mContext.getString(R.string.next_step_missing_candidate_1,cell.solution,getCellAdr(row, col))
+							+ "\n"
+							+ mContext.getString(R.string.next_step_missing_candidate_2,cell.solution,getCellAdr(row, col))
+							+ "\n"
+							+ mContext.getString(R.string.next_step_missing_candidate_3)
 					)
-					problemFound = true
-					break@forCells
+					return true
 				}
 			}
 		}
-		if (!problemFound) mMsgList.add("Check for missing candidates done")
-		return problemFound
+		mMsgList.add("Check for missing candidates done")
+		return false
 	}
 
 	private fun checkCandidatesForObsoleteValue(): Boolean {
 		val board = mCells.cells
-		var problemFound = false
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
 				val cell = board[row][col]
@@ -275,14 +289,13 @@ class SudokuNextStep(cellCollection: CellCollection) {
 							"Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
 								+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
 						)
-						problemFound = true
-						break@forCells
+						return true
 					}
 				}
 			}
 		}
-		if (!problemFound) mMsgList.add("Check candidates for obsolete value done")
-		return problemFound
+		mMsgList.add("Check candidates for obsolete value done")
+		return false
 	}
 
 	private fun checkForFullHouse(): Boolean {
@@ -843,6 +856,116 @@ class SudokuNextStep(cellCollection: CellCollection) {
 
 	}
 
+	private fun checkForXWing(): Boolean {
+
+		/** X-Wing
+		 *
+		 * We have an X-Wing:
+		 *   - one candidate
+		 *     - are on two rows (columns)
+		 *       - in two cells
+		 *         - and the cells are on the same columns (rows) in both rows (columns)
+		 * In this case all the candidate can be removed from the other cells in both columns (rows).
+		 *
+		 * For the implementation I use baseSet for the lines with the two cells and
+		 * coverSet for the lines were extra value can be removed. A switch will control if we
+		 * are working on a row_x-wing or column_x-wing. So we need only one set of code for both
+		 * x-wing orientations.
+		 */
+
+		val groupTypeNameBase = "X-Wing" // ... _R/_C  ... row / column
+		val board = mCells.cells
+		var rowWing = true // rowWing vs. colWing
+		var groupTypeName = ""
+
+		fun getCell(baseSetLine: Int, coverSetLine: Int): Cell {
+			return if (rowWing)
+				board[baseSetLine][coverSetLine]
+			else
+				board[coverSetLine][baseSetLine]
+		}
+
+		forLineWing@ for( lineWing in listOf("ROW","COL")) {
+			if (lineWing == "ROW") {
+				rowWing = true
+				groupTypeName = "${groupTypeNameBase}_R"
+			} else {
+				rowWing = false
+				groupTypeName = "${groupTypeNameBase}_C"
+			}
+
+			forCandidate@ for (candidate in 1..9) {
+				//println("$groupTypeName c=$candidate")
+
+				forBaseSetLineOne@ for (baseSetLineOne in 0 until boardSize) {
+					// search in baseSetLineOne for cells with the candidate
+					//println("$groupTypeName $candidate $baseSetLineOne")
+					val coverSetLineList = mutableListOf<Int>()
+					for (coverSetLine in 0 until boardSize) {
+						val cell = getCell(baseSetLineOne, coverSetLine)
+						if (cell.value > 0) continue // cell has already a value -> next coverSetLine
+						if (cell.centralMarks.hasNumber(candidate)) coverSetLineList.add(coverSetLine)
+					}
+					//println("$groupTypeName $candidate $baseSetLineOne $coverSetLineList")
+					if (coverSetLineList.size != 2) continue@forBaseSetLineOne
+					// baseSetLineOne has only two cells with this candidate
+					//println("$groupTypeName c=$candidate ml1=$baseSetLineOne clx=$coverSetLineList")
+					forBaseSetLineTwo@ for (baseSetLineTwo in (baseSetLineOne + 1) until boardSize) {
+						//println("$groupTypeName c=$candidate bl1=$baseSetLineOne bl2=$baseSetLineTwo cll=$coverSetLineList")
+						// check if the candidate is present in the right coverSetLine position
+						for (coverSetLine in coverSetLineList) {
+							val cell = getCell(baseSetLineTwo, coverSetLine)
+							if (cell.value > 0) continue@forBaseSetLineTwo // cell has already a value -> next baseSetLineTwo
+							if (!cell.centralMarks.hasNumber(candidate)) continue@forBaseSetLineTwo
+						}
+						// check if there a additional candidates in the baseSetLineTwo
+						for (coverSetLine in 0 until boardSize) {
+							if (coverSetLine in coverSetLineList) continue
+							val cell = getCell(baseSetLineTwo, coverSetLine)
+							if (cell.value > 0) continue // cell has already a value -> next coverSetLine
+							if (cell.centralMarks.hasNumber(candidate)) continue@forBaseSetLineTwo
+						}
+						// baseSetLineTwo found
+						//println("$groupTypeName c=$candidate bl1=$baseSetLineOne bl2=$baseSetLineTwo  cll=$coverSetLineList -> baseSetLineTwo found")
+						val wingCells = mutableListOf<Cell>()
+						wingCells.add(getCell(baseSetLineOne, coverSetLineList[0]))
+						wingCells.add(getCell(baseSetLineOne, coverSetLineList[1]))
+						wingCells.add(getCell(baseSetLineTwo, coverSetLineList[0]))
+						wingCells.add(getCell(baseSetLineTwo, coverSetLineList[1]))
+						//println("$groupTypeName $candidate cells: ${getCellAdrList(wingCells)}")
+						// baseSetLineOne and baseSetLineTwo = x-wing found -> check if action is needed
+						val cellsToWorkOn = mutableMapOf<Int, MutableList<Cell>>()
+						for (coverSetLine in coverSetLineList) {
+							for (baseSetLine in 0 until boardSize) {
+								if (baseSetLine == baseSetLineOne) continue
+								if (baseSetLine == baseSetLineTwo) continue
+								val cell = getCell(baseSetLine, coverSetLine)
+								if (cell.value > 0) continue
+								if (!cell.centralMarks.hasNumber(candidate)) continue
+								val coverSetLineCells =
+									cellsToWorkOn.getOrDefault(coverSetLine, mutableListOf())
+								coverSetLineCells.add(cell)
+								cellsToWorkOn[coverSetLine] = coverSetLineCells
+								//println("$groupTypeName $candidate cellsToWorkOn: ${getCellAdr(cell)}")
+								//println("$groupTypeName $candidate cellsToWorkOn: ${getCellAdrList(cellsToWorkOn)}")
+							}
+						}
+						if (cellsToWorkOn.isEmpty()) continue@forBaseSetLineTwo
+						var msg = ""
+						msg += "$groupTypeName: $candidate in ${getCellAdrList(wingCells)}\n"
+						cellsToWorkOn.forEach { entry ->
+							msg += "-> remove $candidate from ${getCellAdrList(entry.value)}\n"
+						}
+						mMsgList.add(msg)
+						//println(msg)
+						return true
+					}
+				}
+			}
+		}
+		mMsgList.add("Check for $groupTypeName done")
+		return false
+	}
 
 	/**
 	 * Helper

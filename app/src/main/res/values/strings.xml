@@ -377,4 +377,8 @@
 	<string name="sound">Sound</string>
 	<string name="scan_puzzle">Scan puzzle</string>
 	<string name="next_step">Next step</string>
+	<string name="next_step_not_found">No step found using the implemented strategies :-(</string>
+    <string name="next_step_missing_candidate_1">Missing candidate: %1$d in %2$s</string>
+	<string name="next_step_missing_candidate_2">-> add candidate %1$d into %2$s</string>
+	<string name="next_step_missing_candidate_3">Are your pencil marks ok?</string>
 </resources>
