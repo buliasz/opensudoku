@@ -48,7 +48,7 @@
 	<string name="not_started">Ej påbörjad</string>
 	<string name="last_played_at">Senast spelad %s</string>
 	<string name="created_at">Skapad %s</string>
-	<string name="at_time">klockan %s</string>
+	<string name="today_at_time">klockan %s</string>
 	<string name="yesterday_at_time">igår, klockan %s</string>
 	<string name="on_date">%s</string>
 	<string name="add_puzzle">Lägg till pussel</string>

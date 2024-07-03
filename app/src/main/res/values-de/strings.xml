@@ -49,7 +49,7 @@
 	<string name="not_started">Neu</string>
 	<string name="last_played_at">Zuletzt gespielt %s</string>
 	<string name="created_at">Erstellt %s</string>
-	<string name="at_time">um %s</string>
+	<string name="today_at_time">um %s</string>
 	<string name="yesterday_at_time">gestern um %s</string>
 	<string name="on_date">am %s</string>
 	<string name="add_puzzle">Rätsel hinzufügen</string>

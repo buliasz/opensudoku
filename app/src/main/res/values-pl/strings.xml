@@ -48,7 +48,7 @@
     <string name="not_started">Nie rozpoczęte</string>
     <string name="last_played_at">Ostatnio grane %s</string>
     <string name="created_at">Utworzone %s</string>
-    <string name="at_time">o %s</string>
+    <string name="today_at_time">dziś o %s</string>
     <string name="yesterday_at_time">wczoraj o %s</string>
     <string name="on_date">%s</string>
     <string name="add_puzzle">Dodaj łamigłówkę</string>

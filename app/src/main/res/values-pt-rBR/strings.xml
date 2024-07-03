@@ -54,7 +54,7 @@
 	<string name="not_started">Não iniciados</string>
 	<string name="last_played_at">Último jogo: %s</string>
 	<string name="created_at">Criado %s</string>
-	<string name="at_time">às %s</string>
+	<string name="today_at_time">às %s</string>
 	<string name="yesterday_at_time">ontem às %s</string>
 	<string name="on_date">em %s</string>
 	<string name="add_puzzle">Adicionar sudoku</string>

@@ -54,7 +54,7 @@
 	<string name="not_started">Nehrané</string>
 	<string name="last_played_at">Naposledy hráno %s</string>
 	<string name="created_at">Vytvořeno %s</string>
-	<string name="at_time">v %s</string>
+	<string name="today_at_time">v %s</string>
 	<string name="yesterday_at_time">včera v %s</string>
 	<string name="on_date">%s</string>
 	<string name="add_puzzle">Přidat sudoku</string>

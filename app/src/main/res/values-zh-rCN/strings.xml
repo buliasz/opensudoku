@@ -53,7 +53,7 @@
 	<string name="not_started">未开始</string>
 	<string name="created_at">创建于 %s</string>
 	<string name="last_played_at">最后解决在 %s</string>
-	<string name="at_time">"%s"</string>
+	<string name="today_at_time">"%s"</string>
 	<string name="yesterday_at_time">昨天 %s</string>
 	<string name="on_date">"%s"</string>
 	<string name="add_puzzle">添加数独</string>

@@ -54,7 +54,7 @@
 	<string name="not_started">Hasi gabe</string>
 	<string name="last_played_at">Azkenengoz %s jolastuta</string>
 	<string name="created_at">%s(e)an sortua</string>
-	<string name="at_time">%s(e)tan</string>
+	<string name="today_at_time">%s(e)tan</string>
 	<string name="yesterday_at_time">atzo %s(e)tan</string>
 	<string name="on_date">%s(e)an</string>
 	<string name="add_puzzle">Gehitu sudokua</string>

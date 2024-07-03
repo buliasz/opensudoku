@@ -53,7 +53,7 @@
 	<string name="not_started">Başlamadı</string>
 	<string name="last_played_at">Son oynanma %s</string>
 	<string name="created_at">Oluşturuldu %s</string>
-	<string name="at_time">%s</string>
+	<string name="today_at_time">%s</string>
 	<string name="yesterday_at_time">Dün %s</string>
 	<string name="on_date">%s</string>
 	<string name="add_puzzle">Sudoku Ekle</string>
