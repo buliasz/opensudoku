@@ -308,5 +308,4 @@
     <string name="next_step_missing_candidate_1">Missing candidate: %1$d in %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; add candidate %1$d into %2$s</string>
     <string name="next_step_missing_candidate_3">Are your pencil marks ok?</string>
-    <string name="one_puzzle">%d puzzle</string>
 </resources>
