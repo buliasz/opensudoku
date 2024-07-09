@@ -117,34 +117,23 @@
     <string name="first_run_hint">There are several input modes which you can use to fill in the puzzle. In order to help you get familiar with these modes,
 		there will be several hints displayed as you go through them. You can disable these hints in the game settings.
 	</string>
-    <string name="im_popup_hint">You\'re now in the <i>Pop-up</i> input mode. Choose any cell with tap to edit its content. Notice the button in the lower right
-		corner. You can use this button to switch to another input mode.
-	</string>
-    <string name="im_insert_on_tap_hint">You\'re now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on
-		cells in which you want to have the selected key applied. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s
-		pencil marks editing.
-	</string>
-    <string name="im_select_on_tap_hint">You\'re now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select
-		cell by tapping it, then press button to modify the selected cell. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the
-		cell\'s pencil marks editing.
-	</string>
+    <string name="im_popup_hint">You\'re now in the <i>Pop-up</i> input mode. Choose any cell with tap to edit its content. Notice the button in the lower right corner. You can use this button to switch to another input mode.</string>
+    <string name="im_insert_on_tap_hint">You\'re now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing.</string>
+    <string name="im_select_on_tap_hint">You\'re now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing.</string>
     <string name="im_disable_modes_hint">Please remember that you don\'t have to use all input modes. You can disable any of them in the game settings. You can
 		also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt or shift.
 	</string>
-    <string name="help_text">" <b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the
-		value. If you want to edit the cell\'s pencil mark, press number with shift or alt.\n
-		<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input
-		mode in the game settings, it will become then hidden during game.\n
-		<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog.\n
-		<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap ona cell in which you want to have the selected number inserted.\n
-		<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard.\n
-		In any mode press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing."
-	</string>
+    <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell\'s pencil mark, press number with shift or alt.
+\n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game.
+\n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog.
+\n<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap on a cell in which you want to have the selected number inserted.
+\n<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard.
+\nIn any mode press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing.</string>
     <string name="game">Game</string>
     <string name="show_hints">First launch hints</string>
     <string name="show_hints_summary">Show hints that guide you through application controls.</string>
     <string name="show_time">Show time</string>
-    <string name="show_time_summary">Show time during a gameplay.</string>
+    <string name="show_time_summary">Show time during a game-play.</string>
     <string name="puzzle_inserted">New puzzle has been saved</string>
     <string name="puzzle_updated">Puzzle has been updated</string>
     <string name="import_title">Import</string>
@@ -174,7 +163,7 @@
     <string name="difficulty_hard">Hard</string>
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_easy">Easy</string>
-    <string name="what_is_new">What\’s new?</string>
+    <string name="what_is_new">What\'s new?</string>
     <string name="show_number_totals">Show Number Totals</string>
     <string name="show_number_totals_summary">Displays count of each number placed.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
@@ -319,4 +308,5 @@
     <string name="next_step_missing_candidate_1">Missing candidate: %1$d in %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; add candidate %1$d into %2$s</string>
     <string name="next_step_missing_candidate_3">Are your pencil marks ok?</string>
+    <string name="one_puzzle">%d puzzle</string>
 </resources>
