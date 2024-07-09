@@ -95,14 +95,37 @@
 		mit diesen Modi vertraut zu machen, sehen Sie nun eine kurze Einführung.\n\nSie können diesen Hilfe-Text in den
 		Spiel-Einstellungen deaktivieren.\n
 	</string>
-    <string name="im_popup_hint">Sie befinden sich nun im<i>Popup</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um
-		diese zu bearbeiten\n\nBeachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit
-		den Eingabe-Modus wechseln.\n
-	</string>
-    <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.  Drücken Sie die <i>Stift</i>-Schaltfläche, um Kandidaten zu bearbeiten.  \t</string>
-    <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die<i>Stift</i>-Schaltfläche, um Kandidaten zu bearbeiten.\n\n\t</string>
+    <string name="im_popup_hint">Sie befinden sich nun im<i>Popup</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um \u0020diese zu bearbeiten
+\n
+\nBeachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit \u0020den Eingabe-Modus wechseln.
+\n \u0020</string>
+    <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten. Drücken Sie die <i>Stift</i>-Schaltfläche, um Kandidaten zu bearbeiten. \t</string>
+    <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die<i>Stift</i>-Schaltfläche, um Kandidaten zu bearbeiten.
+\n
+\n\t</string>
     <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie\n\t\tkönnen einzelnen Eingabe-Modi in den Einstellungen deaktivieren.\n\nSie können auch den Trackball oder die\n\t\tTastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Alt\n\t\toder Umschalt + Zahl.\n\n\t</string>
-    <string name="help_text"><b>Tastatur-Steuerung</b>\n\nVerwenden Sie den Trackball, um zur gewünschten Zelle zu navigieren und drücken Sie dann eine Zahl auf der Tastatur. \nUm eine Kandidatenliste zu bearbeiten, drücken Sie <i>Shift-</i> oder <i>Alt-</i>Schaltfläche und die entsprechende Zahl.\n\n<b>Eingabe-Modi</b>\n\nÜber die Schaltfläche in der rechten unteren Ecke können Sie zwischen verschiedenen Eingabe-Modi wechseln. \nSie können jeden der Eingabe-Modi in den Einstellungen deaktivieren.\n\n<b>Popup-Modus</b>\n\nTippen Sie mit dem Finger auf eine Zelle, um diese in einem Dialogfeld zu bearbeiten.\n\n<b>Zuerst Zahl auswählen</b>\n\nWählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.\n\n<b>Zuerst Zelle auswählen</b>\n\nWählen Sie zunächst die Zelle aus. Dann tippen Sie auf die Zahl. welche Sie in die Zelle eintragen möchten.\n\t</string>
+    <string name="help_text"><b>Tastatur-Steuerung</b>
+\n
+\nVerwenden Sie den Trackball, um zur gewünschten Zelle zu navigieren und drücken Sie dann eine Zahl auf der Tastatur.
+\nUm eine Kandidatenliste zu bearbeiten, drücken Sie <i>Shift-</i> oder <i>Alt-</i>Schaltfläche und die entsprechende Zahl.
+\n
+\n<b>Eingabe-Modi</b>
+\n
+\nÜber die Schaltfläche in der rechten unteren Ecke können Sie zwischen verschiedenen Eingabe-Modi wechseln.
+\nSie können jeden der Eingabe-Modi in den Einstellungen deaktivieren.
+\n
+\n<b>Popup-Modus</b>
+\n
+\nTippen Sie mit dem Finger auf eine Zelle, um diese in einem Dialogfeld zu bearbeiten.
+\n
+\n<b>Zuerst Zahl auswählen</b>
+\n
+\nWählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.
+\n
+\n<b>Zuerst Zelle auswählen</b>
+\n
+\nWählen Sie zunächst die Zelle aus. Dann tippen Sie auf die Zahl. welche Sie in die Zelle eintragen möchten.
+\n\t</string>
     <string name="game">Spiel</string>
     <string name="show_hints">Zeige Bedienungsanleitung</string>
     <string name="show_hints_summary">Zeige Bedienungsanleitung beim ersten Start</string>
