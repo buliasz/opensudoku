@@ -102,38 +102,46 @@
     <string name="first_run_hint">Plusieurs modes de saisie sont proposés pour remplir une grille. Divers conseils sont fournis pour vous familiariser avec
 		ceux-ci lorsque vous les parcourez.\n\nVous pouvez désactiver ces conseils dans les paramètres du jeu.\n
 	</string>
-    <string name="im_popup_hint">Vous êtes actuellement en mode saisie <i>Popup</i>. Appuyez sur une cellule pour en éditer le contenu.\n\nNotez le bouton dans
-		le coin en bas à droite. Celui-ci vous permet de changer de mode de saisie.\n
-	</string>
-    <string name="im_insert_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Simple Numéro</i>. Commencez par sélectionner le chiffre en le touchant,
-		puis tapez simplement la cellule où vous voulez placer ce chiffre.\n\nAppuyez sur le bouton <i>Crayon</i> pour basculer en édition de note.\n
-	</string>
-    <string name="im_select_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Numpad</i>. Les boutons agissent comme un clavier numérique.\n\nAppuyez sur le
-		bouton <i>Crayon</i> pour basculer en édition de note.\n
-	</string>
+    <string name="im_popup_hint">Vous êtes actuellement en mode saisie <i>Popup</i>. Appuyez sur une cellule pour en éditer le contenu.
+\n
+\nNotez le bouton dans \u0020le coin en bas à droite. Celui-ci vous permet de changer de mode de saisie.
+\n \u0020</string>
+    <string name="im_insert_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Simple Numéro</i>. Commencez par sélectionner le chiffre en le touchant, \u0020puis tapez simplement la cellule où vous voulez placer ce chiffre.
+\n
+\nAppuyez sur le bouton <i>Crayon</i> pour basculer en édition de note.
+\n \u0020</string>
+    <string name="im_select_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Numpad</i>. Les boutons agissent comme un clavier numérique.
+\n
+\nAppuyez sur le \u0020bouton <i>Crayon</i> pour basculer en édition de note.
+\n \u0020</string>
     <string name="im_disable_modes_hint">Veuillez noter que vous n\'êtes pas obligé d\'utiliser tous les modes de saisie. Vous pouvez en désactiver dans les
 		paramètres du jeu.\n\nVous pouvez également utiliser le clavier et la trackball pour jouer. Si vous voulez entrer les notes au clavier, appuyez le
 		chiffre avec Alt ou Maj.\n
 	</string>
-    <string name="help_text">
-		<b>Contrôles clavier</b>
-		\n\nUtilisez le trackball pour naviguer vers la cellule souhaitée, puis saisissez le chiffre au clavier pour remplir la valeur. Pour éditer la note de
-		la cellule, appuyez le chiffre avec Alt ou Maj.\n\n
-
-		<b>Modes de saisie</b>
-		\n\nVous pouvez basculer d\'un mode de saisie à l\'autre en appuyant le bouton en bas à droite de l\'écran. Vous pouvez également désactiver chacun
-		d\'eux dans les paramètres de jeu, ils seront ainsi complètement cachés.\n\n
-
-		<b>Mode de saise Popup</b>
-		\n\nLorsque vous touchez une cellule, une fenêtre contextuelle s\'affiche vous permettant d\'éditer le contenu de la cellule.\n\n
-
-		<b>Mode de saisie Simple Numéro</b>
-		\n\nCommencez par sélectionner le chiffre en le touchant, puis tapez la cellule dans laquelle vous voulez placer ce chiffre.\n\nUtilisez le bouton <i>
-		Crayon</i>pour basculer entre l\'édtion de la valeur ou de la note.\n\n
-
-		<b>Mode de saisie Numpad</b>
-		\n\nLes boutons fonctionnent comme un clavier numérique.\n\nUtilisez le bouton <i>Crayon</i> pour basculer entre l\'édtion de la valeur ou de la note.\n
-	</string>
+    <string name="help_text"> \u0020<b>Contrôles clavier</b> 
+\n
+\nUtilisez le trackball pour naviguer vers la cellule souhaitée, puis saisissez le chiffre au clavier pour remplir la valeur. Pour éditer la note de \u0020la cellule, appuyez le chiffre avec Alt ou Maj.
+\n
+\n \u0020 <b>Modes de saisie</b> 
+\n
+\nVous pouvez basculer d\'un mode de saisie à l\'autre en appuyant le bouton en bas à droite de l\'écran. Vous pouvez également désactiver chacun \u0020d\'eux dans les paramètres de jeu, ils seront ainsi complètement cachés.
+\n
+\n \u0020 <b>Mode de saise Popup</b> 
+\n
+\nLorsque vous touchez une cellule, une fenêtre contextuelle s\'affiche vous permettant d\'éditer le contenu de la cellule.
+\n
+\n \u0020 <b>Mode de saisie Simple Numéro</b> 
+\n
+\nCommencez par sélectionner le chiffre en le touchant, puis tapez la cellule dans laquelle vous voulez placer ce chiffre.
+\n
+\nUtilisez le bouton <i> \u0020Crayon</i>pour basculer entre l\'édtion de la valeur ou de la note.
+\n
+\n \u0020 <b>Mode de saisie Numpad</b> 
+\n
+\nLes boutons fonctionnent comme un clavier numérique.
+\n
+\nUtilisez le bouton <i>Crayon</i> pour basculer entre l\'édtion de la valeur ou de la note.
+\n \u0020</string>
     <string name="game">Jeu</string>
     <string name="show_hints">Conseils premier démarrage</string>
     <string name="show_hints_summary">Afficher les conseils qui vous guideront à travers les contrôles de l\'application.</string>
