@@ -97,38 +97,47 @@
     <string name="first_run_hint">Det finns fler sätt att mata in nummer, för att hjälpa dig komma igång kommer vi visa
 		hjälptexter medans du går igenom alla sätten.\n\nDu kan stänga av dessa hjälptexter i spelinställningarna.\n
 	</string>
-    <string name="im_popup_hint">Du är nu i läget<i>Popup</i>. Klicka på en av rutorna för att välja nummer.\n\nNotera
-		knappen nere i högra hörnet, den används för att växla till nästa inmatningssätt.\n
-	</string>
-    <string name="im_insert_on_tap_hint">Du är nu i läget<i>Enkelt nummer</i>. Först väljer du nummer genom att klicka
-		på respektive knapp nedan, sen klickar du på den ruta du vill använda nummret.\n\nTryck på
-		<i>Penn-knappen</i>
-		för att växla mellan anteckningsläge och skrivläge.\n
-	</string>
-    <string name="im_select_on_tap_hint">Du är nu i läget<i>Numeriskt tangentbord</i>. Knapparna fungerar som ett vanligt
-		numeriskt tangentbord. \n\nTryck på
-		<i>Penn-knappen</i>
-		för att växla mellan anteckningsläge och skrivläge.\n
-	</string>
+    <string name="im_popup_hint">Du är nu i läget<i>Popup</i>. Klicka på en av rutorna för att välja nummer.
+\n
+\nNotera \u0020knappen nere i högra hörnet, den används för att växla till nästa inmatningssätt.
+\n \u0020</string>
+    <string name="im_insert_on_tap_hint">Du är nu i läget<i>Enkelt nummer</i>. Först väljer du nummer genom att klicka \u0020på respektive knapp nedan, sen klickar du på den ruta du vill använda nummret.
+\n
+\nTryck på \u0020<i>Penn-knappen</i> \u0020för att växla mellan anteckningsläge och skrivläge.
+\n \u0020</string>
+    <string name="im_select_on_tap_hint">Du är nu i läget<i>Numeriskt tangentbord</i>. Knapparna fungerar som ett vanligt \u0020numeriskt tangentbord.
+\n
+\nTryck på \u0020<i>Penn-knappen</i> \u0020för att växla mellan anteckningsläge och skrivläge.
+\n \u0020</string>
     <string name="im_disable_modes_hint">Kom ihåg att du inte behöver använda alla inmatningssätt, du kan stänga av de
 		du inte vill använda i spelinställningarna.\n\nDu kan också använda tangentbordet och rullhjulet för att styra
 		spelet, om du vill anteckna nummer håller du nere shift- eller alt-knappen samtidigt som du trycker på
 		nummerknappen.\n
 	</string>
-    <string name="help_text"><b>Tangentbordsinmatning</b>\n\nAnvänd rull-hjulet för att navigera till den önskade rutan
-		och klicka på nummret på tangentbordet för att fylla i värdet. Om du vill anteckna ett nummer håller du nere
-		shift eller alt samtidigt som du matar in nummret.\n\n<b>Inmatningssätt</b>\n\nDu kan välja mellan fler olika
-		inmatningssätt genom att klicka på knappen längst ner till höger på skärmen. Du kan också stänga av de
-		inmatningssätt du inte vill använda i spelinställningarna.\n\n<b>Popupläge</b>\n\nÖppnar en ruta när du klickar
-		på en ruta där du kan välja nummer och anteckningar.\n\n<b>Enkelt nummer</b>\n\nFörst väljer du nummer genom att
-		klicka på respektive sifferknapp, efter det klickar du direkt på den ruta du vill sätta eller anteckna nummret
-		i.\n\nAnvänd
-		<i>Penn-knappen</i>
-		för att växla mellan anteckningsläge och skrivläge.\n\n<b>Numeriskt tangentbord</b>\n\nKnapparna fungerar precis
-		som på ett vanligt numeriskt tangentbord.\n\nAnvänd
-		<i>Penn-knappen</i>
-		för att växla mellan anteckningsläge och skrivläge.\n
-	</string>
+    <string name="help_text"><b>Tangentbordsinmatning</b>
+\n
+\nAnvänd rull-hjulet för att navigera till den önskade rutan \u0020och klicka på nummret på tangentbordet för att fylla i värdet. Om du vill anteckna ett nummer håller du nere \u0020shift eller alt samtidigt som du matar in nummret.
+\n
+\n<b>Inmatningssätt</b>
+\n
+\nDu kan välja mellan fler olika \u0020inmatningssätt genom att klicka på knappen längst ner till höger på skärmen. Du kan också stänga av de \u0020inmatningssätt du inte vill använda i spelinställningarna.
+\n
+\n<b>Popupläge</b>
+\n
+\nÖppnar en ruta när du klickar \u0020på en ruta där du kan välja nummer och anteckningar.
+\n
+\n<b>Enkelt nummer</b>
+\n
+\nFörst väljer du nummer genom att \u0020klicka på respektive sifferknapp, efter det klickar du direkt på den ruta du vill sätta eller anteckna nummret \u0020i.
+\n
+\nAnvänd \u0020<i>Penn-knappen</i> \u0020för att växla mellan anteckningsläge och skrivläge.
+\n
+\n<b>Numeriskt tangentbord</b>
+\n
+\nKnapparna fungerar precis \u0020som på ett vanligt numeriskt tangentbord.
+\n
+\nAnvänd \u0020<i>Penn-knappen</i> \u0020för att växla mellan anteckningsläge och skrivläge.
+\n \u0020</string>
     <string name="game">Spelomgång</string>
     <string name="show_hints">Kom igång</string>
     <string name="show_hints_summary">Visa hjälp som guidar dig igenom spelet.</string>
