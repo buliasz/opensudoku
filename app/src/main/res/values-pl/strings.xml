@@ -79,10 +79,10 @@
     <string name="popup">Pop-up</string>
     <string name="popup_summary">Modyfikuj wartości pól poprzez wyskakujące okienko wprowadzania.</string>
     <string name="insert_on_tap">Wstaw przez kliknięcie pola</string>
-    <string name="insert_on_tap_summary">Wstaw wybraną wartość poprzez kliknięcie pola docelowego</string>
+    <string name="insert_on_tap_summary">Wstaw wybraną wartość poprzez kliknięcie pola docelowego.</string>
     <string name="select_on_tap">Wybierz przez kliknięcie pola</string>
     <string name="select_on_tap_summary">Kliknięcie pola zaznacza je. Użyj pokazanej klawiatury aby zmodyfikować wartość tego pola.</string>
-    <string name="move_right_on_insert">Zaznacz kolejne pole po wprowadzeniu wartości.</string>
+    <string name="move_right_on_insert">Zaznacz kolejne pole po wprowadzeniu wartości</string>
     <string name="move_right_on_insert_summary">Przesuwa wybrane pole o jeden w prawo po wprowadzeniu wartości do bieżacego pola.</string>
     <string name="select_on_tap_abbr">Wybierz przy dotknięciu pola</string>
     <string name="popup_abbr">Pokaż okno przy dotknięciu pola</string>
@@ -247,4 +247,8 @@
     <string name="whole_cells">Całe pola</string>
     <string name="off">Wyłączone</string>
     <string name="values_only">Tylko wartości</string>
+    <string name="next_step_not_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku :-(</string>
+    <string name="next_step_missing_candidate_1">Brakujący kandydat: %1$d w %2$s</string>
+    <string name="next_step_missing_candidate_2">-&gt; dodaj kandydata %1$d do %2$s</string>
+    <string name="next_step_missing_candidate_3">Czy twoje adnotacje są poprawne?</string>
 </resources>
