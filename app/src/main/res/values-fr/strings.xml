@@ -27,7 +27,7 @@
     <string name="close">Fermer</string>
     <string name="clear">Effacer</string>
     <string name="save">Sauver</string>
-    <string name="discard">Jeter</string>
+    <string name="discard">Annuler</string>
     <string name="get_more_puzzles_online">Obtenir plus de grilles en ligne</string>
     <string name="name">Nom :</string>
     <string name="note">Note :</string>
@@ -90,8 +90,7 @@
     <string name="select_on_tap">Sélectionner au toucher</string>
     <string name="select_on_tap_summary">Toucher la cellule pour la sélectionner. Utiliser le clavier tactile pour modifier la cellule sélectionnée.</string>
     <string name="move_right_on_insert">Déplacer à droite après la saisie</string>
-    <string name="move_right_on_insert_summary">Déplace la sélection de céllule d\'une case vers la droite lorsque le bouton du chiffre est appuyé.
-	</string>
+    <string name="move_right_on_insert_summary">Déplace la sélection d\'une case vers la droite lorsqu\'un chiffre est sélectionné.</string>
     <string name="select_on_tap_abbr">Sélection au touché</string>
     <string name="popup_abbr">Popup</string>
     <string name="insert_on_tap_abbr">Saisie au touché</string>
@@ -106,45 +105,37 @@
 \n
 \nNotez le bouton dans \u0020le coin en bas à droite. Celui-ci vous permet de changer de mode de saisie.
 \n \u0020</string>
-    <string name="im_insert_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Simple Numéro</i>. Commencez par sélectionner le chiffre en le touchant, \u0020puis tapez simplement la cellule où vous voulez placer ce chiffre.
-\n
-\nAppuyez sur le bouton <i>Crayon</i> pour basculer en édition de note.
-\n \u0020</string>
-    <string name="im_select_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Numpad</i>. Les boutons agissent comme un clavier numérique.
-\n
-\nAppuyez sur le \u0020bouton <i>Crayon</i> pour basculer en édition de note.
-\n \u0020</string>
+    <string name="im_insert_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Saisie au touché</i>. Commencez par choisir le chiffre en le touchant, puis tapez la cellule dans laquelle le placer. Appuyez sur un des boutons <i>Notes centrées</i> ou <i>Notes dans les coins</i> pour basculer en édition de note.</string>
+    <string name="im_select_on_tap_hint">Vous êtes actuellement en mode de saisie <i>Sélection au touché</i>. Les chiffres agissent comme un clavier numérique. Sélectionnez d\'abord la cellule, puis le chiffre. Les boutons <i>Notes centrées</i> et <i>Notes dans les coins</i> basculent en mode édition de notes.</string>
     <string name="im_disable_modes_hint">Veuillez noter que vous n\'êtes pas obligé d\'utiliser tous les modes de saisie. Vous pouvez en désactiver dans les
 		paramètres du jeu.\n\nVous pouvez également utiliser le clavier et la trackball pour jouer. Si vous voulez entrer les notes au clavier, appuyez le
 		chiffre avec Alt ou Maj.\n
 	</string>
-    <string name="help_text"> \u0020<b>Contrôles clavier</b> 
-\n
-\nUtilisez le trackball pour naviguer vers la cellule souhaitée, puis saisissez le chiffre au clavier pour remplir la valeur. Pour éditer la note de \u0020la cellule, appuyez le chiffre avec Alt ou Maj.
-\n
-\n \u0020 <b>Modes de saisie</b> 
-\n
-\nVous pouvez basculer d\'un mode de saisie à l\'autre en appuyant le bouton en bas à droite de l\'écran. Vous pouvez également désactiver chacun \u0020d\'eux dans les paramètres de jeu, ils seront ainsi complètement cachés.
-\n
-\n \u0020 <b>Mode de saise Popup</b> 
-\n
-\nLorsque vous touchez une cellule, une fenêtre contextuelle s\'affiche vous permettant d\'éditer le contenu de la cellule.
-\n
-\n \u0020 <b>Mode de saisie Simple Numéro</b> 
-\n
-\nCommencez par sélectionner le chiffre en le touchant, puis tapez la cellule dans laquelle vous voulez placer ce chiffre.
-\n
-\nUtilisez le bouton <i> \u0020Crayon</i>pour basculer entre l\'édtion de la valeur ou de la note.
-\n
-\n \u0020 <b>Mode de saisie Numpad</b> 
-\n
-\nLes boutons fonctionnent comme un clavier numérique.
-\n
-\nUtilisez le bouton <i>Crayon</i> pour basculer entre l\'édtion de la valeur ou de la note.
-\n \u0020</string>
+    <string name="help_text"><b>Contrôles clavier</b> 
+\n 
+\nUtilisez le trackball pour naviguer vers la cellule souhaitée, puis saisissez le chiffre au clavier pour remplir la valeur. Pour éditer la note de la cellule, appuyez le chiffre avec Alt ou Maj. 
+\n 
+\n <b>Modes de saisie</b> 
+\n 
+\nVous pouvez basculer d\'un mode de saisie à l\'autre en appuyant le bouton en bas à droite de l\'écran. Vous pouvez également désactiver chacun d\'eux dans les paramètres de jeu, ils seront ainsi complètement cachés. 
+\n 
+\n \u0020<b>Mode de saisie Popup</b> 
+\n 
+\nLorsque vous touchez une cellule, une fenêtre contextuelle s\'affiche vous permettant d\'éditer le contenu de la cellule. 
+\n 
+\n \u0020<b>Mode de saisie Saisie au touché</b> 
+\n 
+\nCommencez par sélectionner le chiffre en le touchant, puis tapez la cellule dans laquelle vous voulez placer ce chiffre. 
+\n 
+\n \u0020<b>Mode de saisie Sélection au touché</b> 
+\n 
+\nLes boutons fonctionnent comme un clavier numérique. 
+\n 
+\n<b>Notes</b>
+\nLes boutons <i>Notes centrées</i> et <i> Notes dans les coins</i> passe le mode de saisie en prise de notes.</string>
     <string name="game">Jeu</string>
     <string name="show_hints">Conseils premier démarrage</string>
-    <string name="show_hints_summary">Afficher les conseils qui vous guideront à travers les contrôles de l\'application.</string>
+    <string name="show_hints_summary">Afficher les conseils qui vous guideront à contrôler l\'application.</string>
     <string name="show_time">Afficher le temps</string>
     <string name="show_time_summary">Afficher le temps durant la partie.</string>
     <string name="puzzle_inserted">Nouvelle grille sauvegardée.</string>
@@ -161,7 +152,7 @@
     <string name="export">Exporter</string>
     <string name="export_folder">Exporter le dossier</string>
     <string name="export_all_folders">Exporter tous les dossiers</string>
-    <string name="importing_status">Importation des grilles %1$d/%2$d…</string>
+    <string name="importing_status">Import en cours %1$d/%2$d…</string>
     <string name="exporting">À partir du dossier \'%s\'…</string>
     <string name="exported_num">Puzzles %1$d/%2$d exportés…</string>
     <string name="unknown_export_error">Erreur inconnue lors de l\'exportation des grilles.</string>
@@ -176,12 +167,12 @@
     <string name="difficulty_easy">Facile</string>
     <string name="show_number_totals">Afficher les totaux par nombre</string>
     <string name="show_number_totals_summary">Affiche le compte des chiffres placés.</string>
-    <string name="what_is_new">Quoi de neuf ?</string>
-    <string name="enable_double_marks">Activer les notes centrées</string>
-    <string name="enable_double_marks_summary">Active l’option Centrer les notes en tant que deuxième type de notes. Si cette option est activée, toutes les notes d’angle seront affichées en haut et en bas d’une cellule, et les notes centrales au milieu.</string>
+    <string name="what_is_new">Quoi de neuf ?</string>
+    <string name="enable_double_marks">Activer \"Notes centrées\"</string>
+    <string name="enable_double_marks_summary">Active l’option \"Notes centrées\" en alternative aux \"notes dans les coins\". Quand cette option est activée, toutes les notes d’angle seront affichées dans les coins de la cellule et les notes centrales au milieu.</string>
     <string name="fill_in_marks_summary">Activer l\'élément de menu "Remplir des notes"</string>
     <string name="set_checkpoint">Établir un point de contrôle</string>
-    <string name="undo_to_checkpoint">Annuler jusq\'au point de contrôle</string>
+    <string name="undo_to_checkpoint">Annuler jusqu\'au point de contrôle</string>
     <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment annuler toutes les actions depuis le dernier point de contrôle ?</string>
     <string name="highlight_similar_cells">Surligner les cellules similaires</string>
     <string name="highlight_similar_cells_summary">Surligne les cellules ayant des valeurs similaires.</string>
@@ -296,4 +287,5 @@
     <string name="whole_cells">Cellules entières</string>
     <string name="off">Désactivé</string>
     <string name="values_only">Valeurs uniquement</string>
+    <string name="next_step_not_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
 </resources>
