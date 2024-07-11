@@ -177,9 +177,7 @@
     <string name="highlight_similar_cells">Surligner les cellules similaires</string>
     <string name="highlight_similar_cells_summary">Surligne les cellules ayant des valeurs similaires.</string>
     <string name="bidirectional_selection">Sélection bidirectionnelle</string>
-    <string name="bidirectional_selection_summary">Dans le mode de saisie Simple Numéro, la sélection d\'une cellule non modifiable sélectionne automatiquement
-		le bouton de numéro correspondante.
-	</string>
+    <string name="bidirectional_selection_summary">Dans le mode \"saisie au touché\", la sélection d\'une cellule non modifiable sélectionne automatiquement le bouton de numéro correspondant.</string>
     <string name="contributors_label">Contributeurs</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_graph_paper">Papier quadrillé</string>
@@ -192,11 +190,11 @@
     <string name="screen_custom_theme">Couleurs du thème personnalisé</string>
     <string name="screen_custom_theme_summary_disabled">Choisir \"Thème personnalisé\" dans le paramètre \"Thème\" ci-dessus pour activer cette section.
 	</string>
-    <string name="default_colorLine">Contour de la cellule</string>
-    <string name="default_colorSectorLine">Contour du bloc</string>
-    <string name="default_colorText">Texte</string>
-    <string name="default_colorMarksText">Texte de note</string>
-    <string name="default_colorBackground">Fond primaire</string>
+    <string name="default_colorLine">Bordure de la cellule</string>
+    <string name="default_colorSectorLine">Bordure du bloc</string>
+    <string name="default_colorText">Couleur du texte</string>
+    <string name="default_colorMarksText">Couleur des notes</string>
+    <string name="default_colorBackground">Arrière-plan</string>
     <string name="solve_puzzle">Résoudre la grille</string>
     <string name="solve_puzzle_confirm">Voulez-vous vraiment voir la solution ?</string>
     <string name="used_solver">Vous avez utilisé le solveur pour voir la solution !</string>
@@ -220,9 +218,9 @@
     <string name="theme_forest">Forest</string>
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_ruby">Ruby</string>
-    <string name="app_color_primary_title">Couleur primaire de l\'application</string>
+    <string name="app_color_primary_title">Couleur principale</string>
     <string name="app_color_primary_summary">Cette couleur est utilisée pour l\'arrière-plan de la barre de titre.</string>
-    <string name="app_color_accent_title">Couleur d\'accentuation de l\'application</string>
+    <string name="app_color_accent_title">Couleur d\'accentuation</string>
     <string name="app_color_accent_summary">Cette couleur est utilisée pour accentuer les différents contrôles de l\'interface utilisateur.</string>
     <string name="highlight_similar_marks">Mettre en évidence les notes similaires</string>
     <string name="highlight_similar_marks_summary">Mettre en évidence les cellules ayant des valeurs de note similaires</string>
@@ -242,7 +240,7 @@
     <string name="sort_puzzles_by">Trier les grilles par</string>
     <string name="sort_creation_date">Date de création</string>
     <string name="sort_play_time">Temps de jeu</string>
-    <string name="sort_last_played">Dernière jouée</string>
+    <string name="sort_last_played">Dernière partie</string>
     <string name="pasted_from_clipboard">Collé à partir du presse-papiers</string>
     <string name="copied_to_clipboard">Copié dans le presse-papiers</string>
     <string name="invalid_puzzle_format">Format de puzzle non valide</string>
@@ -250,7 +248,7 @@
     <string name="reset_all_puzzles">Tout réinitialiser</string>
     <string name="reset_all_puzzles_confirm">Êtes-vous sûr de vouloir réinitialiser toutes les énigmes de ce dossier ?</string>
     <string name="fill_all_marks">Remplir les notes avec toutes les valeurs</string>
-    <string name="dark_mode_light">Mode d’éclairage</string>
+    <string name="dark_mode_light">Mode clair</string>
     <string name="dark_mode_dark">Mode sombre</string>
     <string name="dark_mode_system">Utiliser le mode clair/sombre du système</string>
     <string name="disabled_by_theme">Le thème sélectionné définit le mode</string>
@@ -288,4 +286,5 @@
     <string name="off">Désactivé</string>
     <string name="values_only">Valeurs uniquement</string>
     <string name="next_step_not_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
+    <string name="next_step_missing_candidate_3">Vos notes sont-elles valides ?</string>
 </resources>
