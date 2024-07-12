@@ -111,6 +111,12 @@
  *          |-> remove 1 from [r2c4,r2c8]
  *          |-> remove 1 from [r5c3,r5c7,r5c9]
  *
+ * 	- Check for y-wings
+ *          |Y-Wing: pivot = r1c2 with {3,8}
+ *          |    wing = r9c2 with {3,4}
+ *          |    wing = r2c3 with {8,4}
+ *          |-> remove 4 from [r8c3]
+ *
  *  - ...
  *
  *  - implemented:
@@ -126,9 +132,9 @@
  *  	- naked quads
  *  	- hidden quads
  *  	- x-wings
+ *  	- y-wings (xy-wings)
  *
  *  - not yet implemented:
- *  	- y-wings
  *  	- swordfish
  *  	- xyz-wings
  *  	- rectangle elimination
@@ -216,6 +222,8 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			&& !checkForHiddenQuad()
 
 			&& !checkForXWing()
+
+			&& !checkForYWing()
 
 		) {
 			mMsgList.add(mContext.getString(R.string.next_step_not_found))
@@ -964,6 +972,119 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			}
 		}
 		mMsgList.add("Check for $groupTypeName done")
+		return false
+	}
+
+	private fun checkForYWing(): Boolean {
+
+		/** Y-Wing
+		 *
+		 * the central cell is named 'pivot' or 'hinge'
+		 * thw wing cells are named 'pincer' or 'wing'
+		 *
+		 * all cell must have two candidate
+		 *
+		 * the pivot cell contains the candidates A and B
+		 *
+		 * the wing cells contains the candidates
+		 * 		- wingA: A and C
+		 * 		- wingB: B and C
+		 *
+		 * Steps:
+		 * 	- create a list with all cells with two candidates
+		 * 	- loop over the list for the pivot cell
+		 * 	- search in the list the wing cell A with candidate A
+		 * 	- get candidate C from wing cell A
+		 * 	- search in the list the wing cell B with candidate B and C
+		 * 	- create a list with cells which are seen by wing cell A and B
+		 * 	- filter the list, not pivot, not wings, must contain candidate `false`
+		 * 	- if list is not empty then we have found an y-wing with work to do
+		 *
+		 */
+
+		val board = mCells.cells
+
+		// create a list with all cells with two candidates
+		val cellsWithTwoCandidates = mutableListOf<Cell>()
+		for (row in 0..<numRows) {
+			for (col in 0..<numCols) {
+				val cell = board[row][col]
+				if (cell.value > 0) continue // cell has already a value
+				if (cell.centralMarks.marksValues.size == 2) {
+					cellsWithTwoCandidates.add(cell)
+				}
+			}
+		}
+
+		// if more then 2 cell found start with search for an y-wing
+		var candidateA: Int
+		var candidateB: Int
+		var candidateC: Int
+		if (cellsWithTwoCandidates.size > 2) {
+			for(pivotCell in cellsWithTwoCandidates) {
+				candidateA = pivotCell.centralMarks.marksValues[0]
+				candidateB = pivotCell.centralMarks.marksValues[1]
+				// search for first pincer cell with A
+				forWingCellA@ for(wingCellA in cellsWithTwoCandidates) {
+					if( wingCellA == pivotCell ) continue@forWingCellA
+					if( !(wingCellA.centralMarks.hasNumber(candidateA)) ) continue@forWingCellA
+					if( wingCellA.centralMarks.hasNumber(candidateB) ) continue@forWingCellA
+					// check if wing A is visible for pivot
+					if( !((pivotCell.rowIndex == wingCellA.rowIndex) ||
+						  (pivotCell.columnIndex == wingCellA.columnIndex) ||
+						  (pivotCell.sectorIndex == wingCellA.sectorIndex)) ) continue@forWingCellA
+					candidateC = (wingCellA.centralMarks.marksValues.filter { it != candidateA })[0]
+					// search for the second wing cell with B and C
+					forWingCellB@ for(wingCellB in cellsWithTwoCandidates) {
+						if( wingCellB == pivotCell ) continue@forWingCellB
+						if( wingCellB == wingCellA ) continue@forWingCellB
+						if( !(wingCellB.centralMarks.hasNumber(candidateB)) ) continue@forWingCellB
+						if( !(wingCellB.centralMarks.hasNumber(candidateC)) ) continue@forWingCellB
+						// check if wing B is visible for pivot
+						if( !((pivotCell.rowIndex == wingCellB.rowIndex) ||
+							  (pivotCell.columnIndex == wingCellB.columnIndex) ||
+							  (pivotCell.sectorIndex == wingCellB.sectorIndex)) ) continue@forWingCellA
+						// Y-Wing found
+						// search for cells to work on for C witch can be removed
+						var visibleCellsWingA = mutableListOf<Cell>()
+						visibleCellsWingA.addAll(wingCellA.row!!.cells.toList())
+						visibleCellsWingA.addAll(wingCellA.column!!.cells.toList())
+						visibleCellsWingA.addAll(wingCellA.sector!!.cells.toList())
+						visibleCellsWingA = visibleCellsWingA
+							.filterNot { it in listOf(wingCellA,wingCellB) }
+							.filter { it.value < 1 }
+							.filter { it.centralMarks.hasNumber(candidateC) }
+							.toSet()
+							.toMutableList()
+						var visibleCellsWingB = mutableListOf<Cell>()
+						visibleCellsWingB.addAll(wingCellB.row!!.cells.toList())
+						visibleCellsWingB.addAll(wingCellB.column!!.cells.toList())
+						visibleCellsWingB.addAll(wingCellB.sector!!.cells.toList())
+						visibleCellsWingB = visibleCellsWingB
+							.filterNot { it in listOf(wingCellA,wingCellB) }
+							.filter { it.value < 1 }
+							.filter { it.centralMarks.hasNumber(candidateC) }
+							.toSet()
+							.toMutableList()
+						// create one list from visibleCellsWingA and visibleCellsWingB
+						val cellsToWorkOn = visibleCellsWingA.intersect(visibleCellsWingB).toList()
+						if ( cellsToWorkOn.isEmpty() ) continue@forWingCellB
+						// we have found an y-wing with work to do
+						val candidatesPivot = "{$candidateA,$candidateB}"
+						val candidatesWingA = "{$candidateA,$candidateC}"
+						val candidatesWingB = "{$candidateB,$candidateC}"
+						var msg = ""
+						msg += "Y-Wing: pivot = ${getCellAdr(pivotCell)} with $candidatesPivot\n"
+						msg += "     wing = ${getCellAdr(wingCellA)} with $candidatesWingA\n"
+						msg += "     wing = ${getCellAdr(wingCellB)} with $candidatesWingB\n"
+						msg += "-> remove $candidateC from ${getCellAdrList(cellsToWorkOn)}\n"
+						mMsgList.add(msg)
+						return true
+					}
+				}
+			}
+		}
+		mMsgList.add("Check for Y-Wing done")
 		return false
 	}
 
