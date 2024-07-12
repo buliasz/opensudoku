@@ -6,9 +6,9 @@ android {
 	defaultConfig {
 		applicationId 'org.moire.opensudoku'
 		minSdk 26
-		targetSdk 34
-		versionCode 20240630
-		versionName '4.0.1'
+		targetSdk 35
+		versionCode 20240712
+		versionName '4.0.2'
 
 		vectorDrawables.useSupportLibrary true
 	}
@@ -19,14 +19,15 @@ android {
 			minifyEnabled true
 			shrinkResources true
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+			ndk.debugSymbolLevel 'FULL'
 		}
 		debug {
 			// This is a debug version
 			// - it will not override a release version
 			// - it can be installed in parallel to a release version on a device
 			// - it use the release applicationId, but with an suffix '-DEBUG'
-			minifyEnabled true
-			shrinkResources true
+			minifyEnabled false
+			shrinkResources false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 			versionNameSuffix '-DEBUG'
 			applicationIdSuffix '.debug'

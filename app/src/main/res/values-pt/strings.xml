@@ -54,7 +54,7 @@
 	<string name="not_started">Não Inicializados</string>
 	<string name="last_played_at">Último jogo: %s</string>
 	<string name="created_at">Criado %s</string>
-	<string name="at_time">às %s</string>
+    <string name="today_at_time">às %s</string>
 	<string name="yesterday_at_time">ontem às %s</string>
 	<string name="on_date">em %s</string>
 	<string name="add_puzzle">Adicionar sudoku</string>
@@ -100,40 +100,46 @@
 	<string name="first_run_hint">Existem vários modos de entrada no jogo. A fim de ajudar a se familiarizar com
 		isso, várias dicas serão mostradas ao entrar no jogo.\n\nVocê pode desabilitar estas dicas nas configurações.\n
 	</string>
-	<string name="im_popup_hint">Você está agora no modo de entrada
-		<i>Popup</i>. Pressione qualquer célula para editar seu conteúdo.\n\nObserve o botão no canto inferior direito que alterna
-		entre os modos de entrada.\n
-	</string>
-	<string name="im_insert_on_tap_hint">Você está agora no modo de entrada
-		<i>Número Simples</i>. Pressione um botão numérico e escolha qualquer célula para preencher com o número selecionado.\n\n
-		Pressione o botão com um
-		<i>Lápis</i>
-		para editar a observação da célula.\n
-	</string>
-	<string name="im_select_on_tap_hint">Você está agora no modo de entrada
-		<i>Teclado</i>. Os botões agem como um teclado numérico padrão.\n\n
-		Pressione o botão com um
-		<i>Lápis</i>
-		para editar a observação da célula.\n
-	</string>
+    <string name="im_popup_hint">Você está agora no modo de entrada \u0020<i>Popup</i>. Pressione qualquer célula para editar seu conteúdo.
+\n
+\nObserve o botão no canto inferior direito que alterna \u0020entre os modos de entrada.
+\n \u0020</string>
+    <string name="im_insert_on_tap_hint">Você está agora no modo de entrada \u0020<i>Número Simples</i>. Pressione um botão numérico e escolha qualquer célula para preencher com o número selecionado.
+\n
+\n \u0020Pressione o botão com um \u0020<i>Lápis</i> \u0020para editar a observação da célula.
+\n \u0020</string>
+    <string name="im_select_on_tap_hint">Você está agora no modo de entrada \u0020<i>Teclado</i>. Os botões agem como um teclado numérico padrão.
+\n
+\n \u0020Pressione o botão com um \u0020<i>Lápis</i> \u0020para editar a observação da célula.
+\n \u0020</string>
 	<string name="im_disable_modes_hint">Lembre-se que você não precisa usar todos os modos de entrada. Você pode
 		desabilitá-los nas configurações.\n\nVocê pode também usar o teclado e o trackball no jogo. Querendo editar
 		as observações com o teclado, pressione o número com ALT ou SHIFT.\n
 	</string>
-	<string name="help_text"><b>Controle de teclado</b>\n\nUse o trackball para navegar para a célula desejada e
-		pressione o número no teclado para preencher com o valor. Para editar a observação da célula, pressione o
-		número com ALT ou SHIFT.\n\n<b>
-			Modos de entrada</b>\n\nVocê pode alternar entre os modos de entrada usando o botão no canto inferior
-		direito da tela. Você pode também desabilitar qualquer modo de entrada nas configurações do jogo - isso irá
-		escondê-los totalmente.\n\n
-		<b>Modo de entrada Popup</b>\n\nUma janela popup é mostrada ao pressionar uma célula. Você pode editar o valor
-		da célula ou da observação usando esta janela.\n\n
-		<b>Modo de entrada Número Simples</b>\n\nInicialmente selecione qualquer número pressionando-o. Então toque
-		na célula para ter o conteúdo preenchido com o número.\n\n
-		Use o botão com um <i>Lápis</i> para alternar entre a edição do valor ou da observação.\n\n
-		<b>Modo de entrada Teclado</b>\n\nOs botões agem como um teclado numérico padrão.\n\n
-		Use o botão com um <i>Lápis</i> para alternar entre a edição do valor ou da observação.\n
-	</string>
+    <string name="help_text"><b>Controle de teclado</b>
+\n
+\nUse o trackball para navegar para a célula desejada e \u0020pressione o número no teclado para preencher com o valor. Para editar a observação da célula, pressione o \u0020número com ALT ou SHIFT.
+\n
+\n<b> \u0020Modos de entrada</b>
+\n
+\nVocê pode alternar entre os modos de entrada usando o botão no canto inferior \u0020direito da tela. Você pode também desabilitar qualquer modo de entrada nas configurações do jogo - isso irá \u0020escondê-los totalmente.
+\n
+\n \u0020<b>Modo de entrada Popup</b>
+\n
+\nUma janela popup é mostrada ao pressionar uma célula. Você pode editar o valor \u0020da célula ou da observação usando esta janela.
+\n
+\n \u0020<b>Modo de entrada Número Simples</b>
+\n
+\nInicialmente selecione qualquer número pressionando-o. Então toque \u0020na célula para ter o conteúdo preenchido com o número.
+\n
+\n \u0020Use o botão com um <i>Lápis</i> para alternar entre a edição do valor ou da observação.
+\n
+\n \u0020<b>Modo de entrada Teclado</b>
+\n
+\nOs botões agem como um teclado numérico padrão.
+\n
+\n \u0020Use o botão com um <i>Lápis</i> para alternar entre a edição do valor ou da observação.
+\n \u0020</string>
 	<string name="game">Jogo</string>
 	<string name="show_hints">Mostra dicas ao iniciar</string>
 	<string name="show_hints_summary">Mostra dicas que ajudarão com os controles da aplicação.</string>

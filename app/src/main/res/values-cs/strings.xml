@@ -54,7 +54,7 @@
 	<string name="not_started">Nehrané</string>
 	<string name="last_played_at">Naposledy hráno %s</string>
 	<string name="created_at">Vytvořeno %s</string>
-	<string name="at_time">v %s</string>
+    <string name="today_at_time">v %s</string>
 	<string name="yesterday_at_time">včera v %s</string>
 	<string name="on_date">%s</string>
 	<string name="add_puzzle">Přidat sudoku</string>
@@ -105,53 +105,48 @@
 		jeho funkčnost.
 		\n\nTuto nápovědu je možné vypnout v nastavení hry.\n
 	</string>
-	<string name="im_popup_hint">
-		Nyní jste ve vstupním módu <i>Popup</i>.
-		K úpravě hodnoty pole se tohoto pole dotkněte prstem.
-		\n\nNVšimněte si tlačítka ve spodním pravém rohu.
-		Pomocí tohoto tlačítka se můžete přepnout do dalšího vstupního módu.\n
-	</string>
-	<string name="im_insert_on_tap_hint">
-		Nyní jste ve vstupním módu
-		<i>Vložit klepnutím</i>
-		Nejprve ve spodní části vyberte nějaké číslo.
-		TPak se už jen prstem dotýkejte polí, do kterých chcete vybranou hodnotu vyplnit.
-		\n\nStiskněte <i>tlačítko s tužkou</i> k přepnutí do módu, kdy budou vkládány poznámky.\n
-	</string>
-	<string name="im_select_on_tap_hint">
-		Nyní jste ve vstupním módu<i>Numpad</i>.
-		Tlačítka se chovají jako tlačítka na standardní numerické klávesnici.
-		\n\nStiskněte <i>tlačítko s tužkou</i> k přepnutí do módu, kdy budou vkládány poznámky.\n
-	</string>
+    <string name="im_popup_hint"> \u0020Nyní jste ve vstupním módu <i>Popup</i>. \u0020K úpravě hodnoty pole se tohoto pole dotkněte prstem.
+\n
+\nNVšimněte si tlačítka ve spodním pravém rohu. \u0020Pomocí tohoto tlačítka se můžete přepnout do dalšího vstupního módu.
+\n \u0020</string>
+    <string name="im_insert_on_tap_hint"> \u0020Nyní jste ve vstupním módu \u0020<i>Vložit klepnutím</i> \u0020Nejprve ve spodní části vyberte nějaké číslo. \u0020TPak se už jen prstem dotýkejte polí, do kterých chcete vybranou hodnotu vyplnit.
+\n
+\nStiskněte <i>tlačítko s tužkou</i> k přepnutí do módu, kdy budou vkládány poznámky.
+\n \u0020</string>
+    <string name="im_select_on_tap_hint"> \u0020Nyní jste ve vstupním módu<i>Numpad</i>. \u0020Tlačítka se chovají jako tlačítka na standardní numerické klávesnici.
+\n
+\nStiskněte <i>tlačítko s tužkou</i> k přepnutí do módu, kdy budou vkládány poznámky.
+\n \u0020</string>
 	<string name="im_disable_modes_hint">
 		Pokud nechcete, nemusíte používat všechny vstupní módy.
 		Jakýkoliv ze vstupních módu můžete zakázat v nastavení aplikace.
 		\n\nK ovládání hry také můžete používat klávesnici nebo trackball.
 		Pokud chcete zadat poznámku na klávesnici, stiskněte číslo spolu s klávesou alt nebo shift.\n
 	</string>
-	<string name="help_text">
-		<b>Klávesnice</b>
-		\n\nDostaňte se pomocí trackballu s ukazatelem na pole, které chcete upravit a stiskněte číslo
-		na klávesnici k vyplnění tohoto pole. Pokud chcete zadávat poznámku, stiskněte číslo
-		zároveň s klávesou alt nebo shift.\n\n
-
-		<b>Vstupní módy</b>
-		\n\nPomocí tlačítka v pravém spodním rohu se můžete přepínat mezi několika vstupními módy. Vstupní mód
-		můžete v nastavení hry zakázat, takový mód pak bude kompletně skryt.\n\n
-
-		<b>Vstupní mód Popup</b>
-		\n\nPo ťuknutí na pole je zobrazeno popup okno sloužící k výběru čísla, které
-		má být do pole vyplněno, nebo k úpravě poznámky v poli.\n\n
-
-		<b>Vstupní mód Vložit klepnutím</b>
-		\n\nejprve vyberete číslo ve spodní části obrazovky. Pak už jen ťukáte na pole, v kterých chcete
-		mít číslo vyplněné.
-		\n\nK přepnutí mezi úpravou hodnoty a poznámky pole můžete použít <i>tlačítko s tužkou</i>.\n\n
-
-		<b>Vstupní mód Vybrat klepnutím</b>
-		\n\nTlačítka se chovají jako klávesy na numerické klávesnici.
-		\n\nK přepnutí mezi úpravou hodnoty a poznámky pole můžete použít <i>tlačítko s tužkou</i>.\n
-	</string>
+    <string name="help_text"> \u0020<b>Klávesnice</b>
+\n
+\nDostaňte se pomocí trackballu s ukazatelem na pole, které chcete upravit a stiskněte číslo \u0020na klávesnici k vyplnění tohoto pole. Pokud chcete zadávat poznámku, stiskněte číslo \u0020zároveň s klávesou alt nebo shift.
+\n
+\n \u0020 <b>Vstupní módy</b>
+\n
+\nPomocí tlačítka v pravém spodním rohu se můžete přepínat mezi několika vstupními módy. Vstupní mód \u0020můžete v nastavení hry zakázat, takový mód pak bude kompletně skryt.
+\n
+\n \u0020 <b>Vstupní mód Popup</b>
+\n
+\nPo ťuknutí na pole je zobrazeno popup okno sloužící k výběru čísla, které \u0020má být do pole vyplněno, nebo k úpravě poznámky v poli.
+\n
+\n \u0020 <b>Vstupní mód Vložit klepnutím</b>
+\n
+\nejprve vyberete číslo ve spodní části obrazovky. Pak už jen ťukáte na pole, v kterých chcete \u0020mít číslo vyplněné.
+\n
+\nK přepnutí mezi úpravou hodnoty a poznámky pole můžete použít <i>tlačítko s tužkou</i>.
+\n
+\n \u0020 <b>Vstupní mód Vybrat klepnutím</b>
+\n
+\nTlačítka se chovají jako klávesy na numerické klávesnici.
+\n
+\nK přepnutí mezi úpravou hodnoty a poznámky pole můžete použít <i>tlačítko s tužkou</i>.
+\n \u0020</string>
 	<string name="game">Hra</string>
 	<string name="show_hints">Nápověda ve hře</string>
 	<string name="show_hints_summary">Zobrazuje nápovědu pro rychlé seznámení s ovladáním aplikace.</string>

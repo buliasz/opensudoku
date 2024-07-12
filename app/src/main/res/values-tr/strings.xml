@@ -53,7 +53,7 @@
 	<string name="not_started">Başlamadı</string>
 	<string name="last_played_at">Son oynanma %s</string>
 	<string name="created_at">Oluşturuldu %s</string>
-	<string name="at_time">%s</string>
+    <string name="today_at_time">%s</string>
 	<string name="yesterday_at_time">Dün %s</string>
 	<string name="on_date">%s</string>
 	<string name="add_puzzle">Sudoku Ekle</string>
@@ -96,29 +96,45 @@
 	<string name="welcome">Hoşgeldin</string>
 	<string name="hint">İpucu</string>
 	<string name="help">Yardım</string>
-	<string name="that_is_all">Hazırsın!</string>
+    <string name="that_is_all">Hazırsınız</string>
 	<string name="first_run_hint">Bulmacaları doldurmak için kullanabileceğin birkaç seçeneğin mevcut. Bunlara aşina olman için bazı ipuçları var. İstersen oyun ayarlarından ipuçlarını kapatabilirsin.</string>
-	<string name="im_popup_hint">Şuan <i>Açılır Pencere</i> seçeneğini kullanıyorsun. Bir kutu seç ve düzenle. Sağ altta bulunan butona tıklayarak farklı bir \u0020seçenek kullanabilirsin. \u0020</string>
-	<string name="im_insert_on_tap_hint">Şuan <i>Seçili Rakam</i> seçeneğini kullanıyorsun. Bir rakam seç ve yerleştirmek istediğin kutulara tıkla.\n\n<i>
-		Kalem
-	</i> butonuna tıklayarak seçili rakamı istediğin kutuya not olarak girebilirsin.\n
-	</string>
-	<string name="im_select_on_tap_hint">Şuan <i>Rakam Tablosu</i> seçeneğini kullanıyorsun. Rakam girmek istediğin kutuyu seç ve sonra istediğin rakamı seç.\n\n<i>
-		Kalem
-	</i> butonuna tıklayarak seçtiğin kutuya not olarak rakam ekleyebilirsin.\n
-	</string>
+    <string name="im_popup_hint">Şuan <i>Açılır Pencere</i> seçeneğini kullanıyorsun. Bir kutu seç ve düzenle. Sağ altta bulunan butona tıklayarak farklı bir seçenek kullanabilirsin.</string>
+    <string name="im_insert_on_tap_hint">Şuan <i>Seçili Rakam</i> seçeneğini kullanıyorsun. Bir rakam seç ve yerleştirmek istediğin kutulara tıkla.
+\n
+\n<i> \u0020Kalem \u0020</i> butonuna tıklayarak seçili rakamı istediğin kutuya not olarak girebilirsin.
+\n \u0020</string>
+    <string name="im_select_on_tap_hint">Şuan <i>Rakam Tablosu</i> seçeneğini kullanıyorsun. Rakam girmek istediğin kutuyu seç ve sonra istediğin rakamı seç.
+\n
+\n<i> \u0020Kalem \u0020</i> butonuna tıklayarak seçtiğin kutuya not olarak rakam ekleyebilirsin.
+\n \u0020</string>
 	<string name="im_disable_modes_hint">Bütün doldurma seçeneklerini kullanmak zorunda değilsin. İstediğin zaman oyun ayarlarından bunları açıp
 		kapatabileceğini unutma.\n\nAyrıca klavye ve trackball kullanarak rakam girebilirsin. Eğer klavye ile not ekleyeceksen alt veya shift tuşu ile birlikte
 		istediğin rakama bas.\n
 	</string>
-	<string name="help_text"><b>Klavye Kontrolü</b>\n\nTrackball yardımı ile değiştirmek istediğin kutunun üstüne gel ve klavyeden rakamı gir. Eğer not girmek
-		istersen kutunun üzerine gelip alt veya shift tuşuyla birlikte rakama basarak not girebilirsin.\n\n<b>Doldurma Seçenekleri</b>\n\nEkranın sağ alt
-		köşesinde bulunan buton yardımıyla kullanmak istediğin seçeneği seçebilirsin. Ayrıca oyun ayarlarından kullanmak istemedikleri kaldırabilirsin.\n\n<b>
-			Açılır Pencere Seçeneği</b>\n\nAçılır pencere yardımı ile kutuları doldurabilir, ayrıca bu pencere yardımı ile notlarını da girebilirsin.\n\n<b>
-			Seçili Rakam Seçeneği</b>\n\nBir rakam seç ve eklemek istediğin kutulara tıklayarak buralara rakamı ekle.\n\n<i>Kalem</i> butonunu kullanarak not
-		ekleme özelliğini açıp kapatabilirsin\n\n<b>Rakam Tablosu Seçeneği</b>\n\nKutuyu seç ve eklemek istediğin rakama tıkla.\n\n <i>Kalem</i> butonunu
-		kullanarak not ekleme özelliğini açıp kapatabilirsin.\n
-	</string>
+    <string name="help_text"><b>Klavye Kontrolü</b>
+\n
+\nTrackball yardımı ile değiştirmek istediğin kutunun üstüne gel ve klavyeden rakamı gir. Eğer not girmek \u0020istersen kutunun üzerine gelip alt veya shift tuşuyla birlikte rakama basarak not girebilirsin.
+\n
+\n<b>Doldurma Seçenekleri</b>
+\n
+\nEkranın sağ alt \u0020köşesinde bulunan buton yardımıyla kullanmak istediğin seçeneği seçebilirsin. Ayrıca oyun ayarlarından kullanmak istemedikleri kaldırabilirsin.
+\n
+\n<b> \u0020Açılır Pencere Seçeneği</b>
+\n
+\nAçılır pencere yardımı ile kutuları doldurabilir, ayrıca bu pencere yardımı ile notlarını da girebilirsin.
+\n
+\n<b> \u0020Seçili Rakam Seçeneği</b>
+\n
+\nBir rakam seç ve eklemek istediğin kutulara tıklayarak buralara rakamı ekle.
+\n
+\n<i>Kalem</i> butonunu kullanarak not \u0020ekleme özelliğini açıp kapatabilirsin
+\n
+\n<b>Rakam Tablosu Seçeneği</b>
+\n
+\nKutuyu seç ve eklemek istediğin rakama tıkla.
+\n
+\n <i>Kalem</i> butonunu \u0020kullanarak not ekleme özelliğini açıp kapatabilirsin.
+\n \u0020</string>
 	<string name="game">Oyun</string>
 	<string name="show_hints">İlk Başlangıç İpuçları</string>
 	<string name="show_hints_summary">Öğretici ipuçlarını gösterir.</string>
@@ -271,4 +287,8 @@
 	<string name="values_only">Yalnızca değerler</string>
 	<string name="whole_cells">Bütün hücreler</string>
 	<string name="next_step">Sonraki adım</string>
+    <string name="next_step_not_found">Uygulanan stratejiler kullanılarak hiçbir adım bulunamadı :-(</string>
+    <string name="next_step_missing_candidate_1">Eksik aday: %1$d (%2$s içinde)</string>
+    <string name="next_step_missing_candidate_2">-&gt; %1$d adayını %2$s içine ekle</string>
+    <string name="next_step_missing_candidate_3">Notlarınız tamam mı?</string>
 </resources>

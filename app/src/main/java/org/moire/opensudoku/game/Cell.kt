@@ -50,6 +50,12 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		private set
 
 	/**
+	 * Cell's sector (box) index within [CellCollection].
+	 */
+	var sectorIndex = -1
+		private set
+
+	/**
 	 * Sector containing this cell. Sector is 3x3 group of cells.
 	 */
 	var sector: CellGroup? = null // sector containing this cell
@@ -103,7 +109,8 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	fun initCollection(cellCollection: CellCollection, rowIndex: Int, colIndex: Int, sector: CellGroup, row: CellGroup, column: CellGroup) {
 		synchronized(mCellCollectionLock) { mCellCollection = cellCollection }
 		this.rowIndex = rowIndex
-		columnIndex = colIndex
+		this.columnIndex = colIndex
+		this.sectorIndex = ((this.rowIndex / 3 * 3) + (this.columnIndex / 3))
 		this.sector = sector
 		this.row = row
 		this.column = column

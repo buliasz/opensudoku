@@ -49,7 +49,7 @@ internal class PuzzleListRecyclerAdapter(
 	var selectedGameId: Long = 0
 	private val mPlayingDurationFormatter = PlayingDurationFormat()
 	private val mDateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
-	private val mTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
+	private val mTimeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 		val view = LayoutInflater.from(parent.context).inflate(R.layout.sudoku_list_item, parent, false)
@@ -143,9 +143,9 @@ internal class PuzzleListRecyclerAdapter(
 		val today = LocalDate.now()
 		val yesterday = today.minusDays(1)
 		return if (dateTime.isAfter(today.atStartOfDay())) {
-			mContext.getString(R.string.at_time, dateTime.format(mTimeFormatter))
+			mContext.getString(R.string.today_at_time, dateTime.toLocalTime().format(mTimeFormatter))
 		} else if (dateTime.isAfter(yesterday.atStartOfDay())) {
-			mContext.getString(R.string.yesterday_at_time, dateTime.format(mTimeFormatter))
+			mContext.getString(R.string.yesterday_at_time, dateTime.toLocalTime().format(mTimeFormatter))
 		} else {
 			mContext.getString(R.string.on_date, dateTime.format(mDateTimeFormatter))
 		}

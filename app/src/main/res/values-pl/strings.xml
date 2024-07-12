@@ -49,7 +49,7 @@
 	<string name="not_started">Nie rozpoczęte</string>
 	<string name="last_played_at">Ostatnio grane %s</string>
 	<string name="created_at">Utworzone %s</string>
-	<string name="at_time">o %s</string>
+    <string name="today_at_time">dziś o %s</string>
 	<string name="yesterday_at_time">wczoraj o %s</string>
 	<string name="on_date">%s</string>
 	<string name="add_puzzle">Dodaj łamigłówkę</string>
@@ -80,10 +80,10 @@
 	<string name="popup">Pop-up</string>
 	<string name="popup_summary">Modyfikuj wartości pól poprzez wyskakujące okienko wprowadzania.</string>
 	<string name="insert_on_tap">Wstaw przez kliknięcie pola</string>
-	<string name="insert_on_tap_summary">Wstaw wybraną wartość poprzez kliknięcie pola docelowego</string>
+    <string name="insert_on_tap_summary">Wstaw wybraną wartość poprzez kliknięcie pola docelowego.</string>
 	<string name="select_on_tap">Wybierz przez kliknięcie pola</string>
 	<string name="select_on_tap_summary">Kliknięcie pola zaznacza je. Użyj pokazanej klawiatury aby zmodyfikować wartość tego pola.</string>
-	<string name="move_right_on_insert">Zaznacz kolejne pole po wprowadzeniu wartości.</string>
+    <string name="move_right_on_insert">Zaznacz kolejne pole po wprowadzeniu wartości</string>
 	<string name="move_right_on_insert_summary">Przesuwa wybrane pole o jeden w prawo po wprowadzeniu wartości do bieżacego pola.</string>
 	<string name="select_on_tap_abbr">Wybierz przy dotknięciu pola</string>
 	<string name="popup_abbr">Pokaż okno przy dotknięciu pola</string>
@@ -93,7 +93,7 @@
 	<string name="help">Pomoc</string>
 	<string name="that_is_all">To wszystko</string>
 	<string name="first_run_hint">Jest kilka trybów wprowadzania, których możesz użyć aby rozwiązać łamigłówkę. W celu zapoznania cię z tymi trybami pojawią się wskazówki w trakcie gry. Możesz wyłączyć te wskazówki w ustawieniach gry.</string>
-	<string name="im_popup_hint">Jesteś teraz w trybie <i>Pop-up</i>. Dotkij dowolnego pola aby zmodyfikować jego zawartość. Zwróć uwagę na przycisk w prawym-dolnym rogu, użyj go aby przełączyć na inny tryb wprowadzania. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
+    <string name="im_popup_hint">Jesteś teraz w trybie <i>Pop-up</i>. Dotknij dowolnego pola aby zmodyfikować jego zawartość. Zwróć uwagę na przycisk w prawym-dolnym rogu, użyj go aby przełączyć na inny tryb wprowadzania.</string>
 	<string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
 	<string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
 	<string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z alt (adnotacje środkowe) lub shift (adnotacje narożne).</string>
@@ -128,21 +128,21 @@
 	<string name="highlight_completed_values_summary">Podświetl przyciski dla cyfr które zostały wprowadzone jako wartości dziewięciu pól.</string>
 	<string name="theme">Motyw</string>
 	<string name="select_theme">Wybierz motyw kolorów</string>
-	<string name="puzzles_have_been_exported">Eksport łamigłówek do pliku \'%s\' zakończył się powodzeniem.</string>
+    <string name="puzzles_have_been_exported">Eksport łamigłówek do pliku \'%s\' zakończył się powodzeniem</string>
 	<string name="difficulty_hard">Trudne</string>
 	<string name="difficulty_medium">Średnie</string>
 	<string name="difficulty_easy">Łatwe</string>
 	<string name="show_number_totals">Pokaż ilość wprowadzonych</string>
-	<string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry</string>
+    <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry.</string>
 	<string name="what_is_new">Co nowego?</string>
 	<string name="enable_double_marks">Podwójny zapis ołówka</string>
 	<string name="enable_double_marks_summary">Włącza środkowe adnotacje jako drugi typ adnotacji. Jeśli ta opcja jest włączona, wszystkie narożne adnotacje będą wyświetlane na górze i na dole komórki, a adnotacje środkowe pośrodku.</string>
-	<string name="fill_in_marks_summary">Włącz opcję \"Wypełnij adnotacje\"</string>
+    <string name="fill_in_marks_summary">Włącz opcję \"Wypełnij adnotacje\".</string>
 	<string name="set_checkpoint">Zapisz punkt kontrolny</string>
 	<string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
 	<string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>
 	<string name="highlight_similar_cells">Podświetl podobne pola</string>
-	<string name="highlight_similar_cells_summary">Podświetl pola z podobnymi wartościami</string>
+    <string name="highlight_similar_cells_summary">Podświetl pola z podobnymi wartościami.</string>
 	<string name="bidirectional_selection">Dwukierunkowy wybór</string>
 	<string name="bidirectional_selection_summary">W trybie \'Wprowadź przy dotknięciu\' dotknięcie nie-modyfikowalnego pola automatycznie wybiera jego wartość jako aktualną.</string>
 	<string name="contributors_label">Współpracownicy</string>
@@ -155,7 +155,7 @@
 	<string name="theme_inverted_high_contrast">Odwrócony Wysoki Kontrast</string>
 	<string name="theme_custom">Motyw użytkownika</string>
 	<string name="screen_custom_theme">Kolory użytkownika</string>
-	<string name="screen_custom_theme_summary_disabled">Wybierz \"Kolory użytkownika\" w sekcji \"Motyw\" ustawień aby włączyć tę opcję</string>
+    <string name="screen_custom_theme_summary_disabled">Wybierz \"Kolory użytkownika\" w sekcji \"Motyw\" ustawień aby włączyć tę opcję.</string>
 	<string name="default_colorLine">Brzegi pól</string>
 	<string name="default_colorSectorLine">Obramowanie bloku 3x3</string>
 	<string name="default_colorText">Kolor tekstu</string>
@@ -248,4 +248,8 @@
 	<string name="whole_cells">Całe pola</string>
 	<string name="off">Wyłączone</string>
 	<string name="values_only">Tylko wartości</string>
+    <string name="next_step_not_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku :-(</string>
+    <string name="next_step_missing_candidate_1">Brakujący kandydat: %1$d w %2$s</string>
+    <string name="next_step_missing_candidate_2">-&gt; dodaj kandydata %1$d do %2$s</string>
+    <string name="next_step_missing_candidate_3">Czy twoje adnotacje są poprawne?</string>
 </resources>
