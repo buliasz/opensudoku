@@ -26,8 +26,8 @@ android {
 			// - it will not override a release version
 			// - it can be installed in parallel to a release version on a device
 			// - it use the release applicationId, but with an suffix '-DEBUG'
-			minifyEnabled true
-			shrinkResources true
+			minifyEnabled false
+			shrinkResources false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 			versionNameSuffix '-DEBUG'
 			applicationIdSuffix '.debug'
