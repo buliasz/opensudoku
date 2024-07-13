@@ -82,8 +82,6 @@ configurations {
 }
 
 dependencies {
-	implementation 'androidx.appcompat:appcompat:1.7.0'
-	implementation 'androidx.fragment:fragment:1.8.1'
 	implementation 'androidx.preference:preference:1.2.1'
 	implementation 'com.google.android.material:material:1.12.0'
 
@@ -94,9 +92,7 @@ dependencies {
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
 	implementation 'com.github.attenzione:android-ColorPickerPreference:1.2.1'
 
-	implementation 'androidx.core:core-ktx:1.13.1'
-	implementation 'org.opencv:opencv:4.10.0'
-
-	// Text recognition
-	implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.0'
+	// dependencies needed for Sudoku scanning
+	implementation 'org.opencv:opencv:4.10.0' // camera view
+	implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.0' // text recognition
 }
