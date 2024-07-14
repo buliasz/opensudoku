@@ -458,7 +458,9 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun enableHighlightAndSelectFirst(cellsToHighlight: List<Cell>) {
-		selectCell(cellsToHighlight[0])
+		if (cellsToHighlight.isNotEmpty()) {
+			selectCell(cellsToHighlight[0])
+		}
 		cellsToHighlight.forEach { it.isHighlightedHint = true }
 	}
 
