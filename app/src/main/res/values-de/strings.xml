@@ -276,7 +276,6 @@
     <string name="puzzle_value_current">Aktuelle Werte</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Rätsel scannen</string>
-    <string name="next_step">Nächster Schritt</string>
     <string name="next_step_not_found">Keinen nächsten Schritt mit Hilfe der implementierten Strategien gefunden :-(</string>
     <string name="next_step_missing_candidate_1">Fehlender Kandidat: %1$d in %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; füge Kandidat %1$d zu %2$s hinzu</string>

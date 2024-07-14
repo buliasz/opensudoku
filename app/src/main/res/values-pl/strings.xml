@@ -160,6 +160,7 @@
     <string name="default_colorText">Kolor tekstu</string>
     <string name="default_colorMarksText">Kolor adnotacji</string>
     <string name="default_colorBackground">Tło</string>
+    <string name="solve_cell">Rozwiąż aktualną komórkę</string>
     <string name="solve_puzzle">Rozwiąż łamigłówkę</string>
     <string name="solve_puzzle_confirm">Czy na pewno chcesz zobaczyć rozwiązanie?</string>
     <string name="used_solver">Użyłeś automatycznego rozwiązania łamigłówki.</string>
@@ -243,7 +244,6 @@
     <string name="puzzle_value_current">Aktualne wartości</string>
     <string name="sound">Dźwięk</string>
     <string name="scan_puzzle">Skanuj sudoku</string>
-    <string name="next_step">Następny krok</string>
     <string name="whole_cells">Całe pola</string>
     <string name="off">Wyłączone</string>
     <string name="values_only">Tylko wartości</string>

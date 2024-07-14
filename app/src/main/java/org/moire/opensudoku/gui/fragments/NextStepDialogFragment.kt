@@ -38,7 +38,7 @@ class NextStepDialogFragment(private val fragmentManager: FragmentManager) : Dia
 		//val nextStepView = factory.inflate(R.layout.next_step, null)
 
 		val builder = AlertDialog.Builder(requireActivity())
-		builder.setTitle(R.string.next_step)
+		builder.setTitle(R.string.hint)
 		//builder.setView(nextStepView)
 		if (message != null) {
 			builder.setMessage(message)

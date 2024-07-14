@@ -78,7 +78,6 @@ class HintsQueue(private val context: Context) {
 		val hint = Message()
 		hint.titleResID = titleResID
 		hint.messageResID = messageResID
-		//hint.args = args;
 		addHint(hint)
 	}
 

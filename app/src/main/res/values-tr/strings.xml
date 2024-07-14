@@ -285,7 +285,6 @@
     <string name="off">Devre dışı</string>
     <string name="values_only">Yalnızca değerler</string>
     <string name="whole_cells">Bütün hücreler</string>
-    <string name="next_step">Sonraki adım</string>
     <string name="next_step_not_found">Uygulanan stratejiler kullanılarak hiçbir adım bulunamadı :-(</string>
     <string name="next_step_missing_candidate_1">Eksik aday: %1$d (%2$s içinde)</string>
     <string name="next_step_missing_candidate_2">-&gt; %1$d adayını %2$s içine ekle</string>

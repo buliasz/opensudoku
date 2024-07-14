@@ -197,6 +197,7 @@
     <string name="default_colorText">Text</string>
     <string name="default_colorMarksText">Pencil mark text</string>
     <string name="default_colorBackground">Background</string>
+	<string name="solve_cell">Solve current cell</string>
     <string name="solve_puzzle">Solve puzzle</string>
     <string name="solve_puzzle_confirm">Are you sure you want to see the solution?</string>
     <string name="used_solver">You have used the solver to see the solution!</string>
@@ -303,7 +304,6 @@
     <string name="puzzle_value_current">Current values</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Scan puzzle</string>
-    <string name="next_step">Next step</string>
     <string name="next_step_not_found">No step found using the implemented strategies :-(</string>
     <string name="next_step_missing_candidate_1">Missing candidate: %1$d in %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; add candidate %1$d into %2$s</string>

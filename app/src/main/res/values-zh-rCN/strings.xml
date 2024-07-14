@@ -100,40 +100,40 @@
     <string name="first_run_hint">这是你能够用来填写数独的几种输入模式。 为了帮你熟悉这些种模式，在你使用它们的时候会显示几个提示。
 \n
 \n你可以在游戏设置中关闭这些提示。</string>
-    <string name="im_popup_hint">你现在在<i>弹框</i>输入模式。 \u0020用手指点击任何单元格编辑其内容。 
+    <string name="im_popup_hint">你现在在<i>弹框</i>输入模式。 \u0020用手指点击任何单元格编辑其内容。
 \n
 \n注意右下角的按钮。 \u0020你可以使用这个按钮切换到另一种输入模式。
 \n \u0020</string>
-    <string name="im_insert_on_tap_hint">你现在在<i>单数字</i>输入模式。 \u0020首先按下任意数字按钮。 \u0020然后只需点击想用所选数字填充的格子即可。 
+    <string name="im_insert_on_tap_hint">你现在在<i>单数字</i>输入模式。 \u0020首先按下任意数字按钮。 \u0020然后只需点击想用所选数字填充的格子即可。
 \n
 \n按<i>笔</i>按钮可切换单元格的笔记编辑。 \u0020</string>
-    <string name="im_select_on_tap_hint">你现在在<i>数字键盘</i>输入模式。 \u0020按钮作为标准的数字键盘。 
+    <string name="im_select_on_tap_hint">你现在在<i>数字键盘</i>输入模式。 \u0020按钮作为标准的数字键盘。
 \n
 \n按<i>笔</i>按钮切换单元格的笔记编辑。 \u0020</string>
     <string name="im_disable_modes_hint">请记住，你不必用所有的输入模式。 你能够在游戏设置中禁用它们中的一些。
 \n
 \n你也能用键盘和鼠标控制游戏。 假如你想用键盘输入笔记，按住alt或shift，再同时按下数字键。</string>
-    <string name="help_text"> <b>键盘控制</b> 
+    <string name="help_text"> <b>键盘控制</b>
 \n
 \n使用轨迹球导航到所需的格子，然后按键盘上数字键的填写值。 \u0020如果你想编辑格子笔记，按住shift或alt的同时按数字键。
 \n
-\n<b>输入模式</b> 
+\n<b>输入模式</b>
 \n
 \n你可以用屏幕右下角的按钮在几种输入法间切换。 \u0020你也可以在游戏设置中禁用任何输入模式 - 它会被完全隐藏。
 \n
-\n<b>弹框输入模式</b> 
+\n<b>弹框输入模式</b>
 \n
 \n当你点击格子，会显示弹出对话框。 \u0020你可以用这个对话框编辑格子的内容。
 \n
-\n<b>单数字输入模式</b> 
+\n<b>单数字输入模式</b>
 \n
-\n首先按下任意数字按钮。 \u0020然后点击你想用选择的数字填充的格子。 
+\n首先按下任意数字按钮。 \u0020然后点击你想用选择的数字填充的格子。
 \n
 \n使用<i>笔</i>按钮在编辑单元格的值和笔记之间切换。
 \n
-\n<b>数字键盘输入模式</b> 
+\n<b>数字键盘输入模式</b>
 \n
-\n按钮作为标准的数字键盘。 
+\n按钮作为标准的数字键盘。
 \n
 \n用<i>笔</i>按钮在编辑格子的值和笔记之间切换。 \u0020</string>
     <string name="game">游戏</string>
@@ -287,7 +287,6 @@
     <string name="off">关闭</string>
     <string name="puzzle_value_initial">初始值</string>
     <string name="puzzle_value_current">当前值</string>
-    <string name="next_step">下一步</string>
     <string name="copy_to_clp">复制到剪贴板</string>
     <string name="sound">声音</string>
 </resources>

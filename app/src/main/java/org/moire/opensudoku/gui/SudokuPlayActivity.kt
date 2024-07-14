@@ -15,6 +15,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.gui
 
 import android.content.ComponentName
@@ -302,9 +304,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.findItem(OptionsMenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && sudokuGame.hasUndoCheckpoint()
 		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && sudokuGame.board.hasMistakes
-		menu.findItem(OptionsMenuItems.SOLVE.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = isPlaying
-		menu.findItem(OptionsMenuItems.NEXT_STEP.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.SOLVE_PUZZLE.id)?.isEnabled = isPlaying
 		return true
 	}
 
@@ -403,7 +405,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			OptionsMenuItems.SOLVE.id -> {
+			OptionsMenuItems.SOLVE_PUZZLE.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					messageId = R.string.solve_puzzle_confirm
 					positiveButtonCallback = {
@@ -419,7 +421,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			OptionsMenuItems.HINT.id -> {
+			OptionsMenuItems.SOLVE_CELL.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					messageId = R.string.hint_confirm
 					positiveButtonCallback = {
@@ -441,10 +443,9 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			OptionsMenuItems.NEXT_STEP.id -> {
+			OptionsMenuItems.HINT.id -> {
 				val nextStep = SudokuNextStep(applicationContext, sudokuGame.board)
 				val nextStepMsgList = nextStep.getNextStep()
-				//SimpleDialog(supportFragmentManager).show(nextStepMsgList[0])
 				NextStepDialogFragment(supportFragmentManager).show(nextStepMsgList[0])
 				return true
 			}
@@ -461,9 +462,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (isShowTime) {
 			gameTimer.start()
 		}
-		optionsMenu.findItem(OptionsMenuItems.SOLVE.id)?.isEnabled = true
+		optionsMenu.findItem(OptionsMenuItems.SOLVE_PUZZLE.id)?.isEnabled = true
+		optionsMenu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = true
 		optionsMenu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = true
-		optionsMenu.findItem(OptionsMenuItems.NEXT_STEP.id)?.isEnabled = true
 		updateUndoButtonState()
 	}
 
@@ -512,8 +513,8 @@ class SudokuPlayActivity : ThemedActivity() {
 			UNDO_TO_CHECKPOINT(R.string.undo_to_checkpoint),
 			UNDO_TO_BEFORE_MISTAKE(R.string.undo_to_before_mistake),
 			HINT(R.string.hint),
-			NEXT_STEP(R.string.next_step),
-			SOLVE(R.string.solve_puzzle),
+			SOLVE_CELL(R.string.solve_cell),
+			SOLVE_PUZZLE(R.string.solve_puzzle),
 			RESTART(R.string.restart, R.drawable.ic_restore, 'r'),
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
 			HELP(R.string.help, R.drawable.ic_help, 'h');
