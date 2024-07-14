@@ -27,7 +27,7 @@ import androidx.fragment.app.DialogFragment
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 
-class DeletePuzzleDialogFragment(val mDatabase: SudokuDatabase, val settings: SharedPreferences, val updateList: () -> Unit) :
+class DeletePuzzleDialogFragment(val database: SudokuDatabase, val settings: SharedPreferences, val updateList: () -> Unit) :
 	DialogFragment() {
 	var puzzleID: Long = 0
 
@@ -40,7 +40,7 @@ class DeletePuzzleDialogFragment(val mDatabase: SudokuDatabase, val settings: Sh
 				if (puzzleID == mostRecentId) {
 					settings.edit().remove("most_recently_played_puzzle_id").apply()
 				}
-				mDatabase.deletePuzzle(puzzleID)
+				database.deletePuzzle(puzzleID)
 				updateList()
 			}
 			.setNegativeButton(android.R.string.cancel, null)

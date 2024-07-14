@@ -38,16 +38,16 @@ import org.moire.opensudoku.gui.inputmethod.InputMethod
  */
 class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(context, attrs) {
 	/** Paint when entering main numbers  */
-	private val mEnterNumberPaint: Paint = Paint()
+	private val enterNumberPaint: Paint = Paint()
 
 	/** Paint when entering central marks  */
-	private val mCentralMarksPaint: Paint = Paint()
+	private val centralMarksPaint: Paint = Paint()
 
 	/** Paint when entering corner marks  */
-	private val mCornerMarksPaint: Paint = Paint()
+	private val cornerMarksPaint: Paint = Paint()
 
 	/** Paint for "numbers placed" count  */
-	private val mNumbersPlacedPaint: Paint = Paint()
+	private val numbersPlacedPaint: Paint = Paint()
 
 	/** Mode used for displaying numbers  */
 	internal var mode: Int = InputMethod.MODE_EDIT_VALUE
@@ -68,19 +68,19 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 		}
 
 	/** Count of the number of times this number is placed in the puzzle  */
-	private var mNumbersPlaced = 0
+	private var numbersPlaced = 0
 
 	/** True if the all_numbers_placed attribute is enabled  */
 	internal var enableAllNumbersPlaced = false
 
 	/** Bounds of the text to display  */
-	private val mTextBounds = Rect()
+	private val textBounds = Rect()
 
 	init {
-		mEnterNumberPaint.isAntiAlias = true
-		mCentralMarksPaint.isAntiAlias = true
-		mCornerMarksPaint.isAntiAlias = true
-		mNumbersPlacedPaint.isAntiAlias = true
+		enterNumberPaint.isAntiAlias = true
+		centralMarksPaint.isAntiAlias = true
+		cornerMarksPaint.isAntiAlias = true
+		numbersPlacedPaint.isAntiAlias = true
 	}
 
 	override fun onSizeChanged(w: Int, h: Int, oldWidth: Int, oldHeight: Int) {
@@ -88,10 +88,10 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 
 		// Adjust key text sizes
 		val third = h / 3f
-		mEnterNumberPaint.textSize = third * 2
-		mCentralMarksPaint.textSize = third * 1.5f
-		mCornerMarksPaint.textSize = third * 1.5f
-		mNumbersPlacedPaint.textSize = third / 1.5f
+		enterNumberPaint.textSize = third * 2
+		centralMarksPaint.textSize = third * 1.5f
+		cornerMarksPaint.textSize = third * 1.5f
+		numbersPlacedPaint.textSize = third / 1.5f
 	}
 
 	override fun onDraw(canvas: Canvas) {
@@ -108,11 +108,11 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 			InputMethod.MODE_EDIT_VALUE -> {
 				// Large numbers, vertically/horizontally centered, with optional small number at
 				// the right showing the placed count.
-				mEnterNumberPaint.color = currentTextColor
-				mEnterNumberPaint.getTextBounds(number, 0, 1, mTextBounds)
-				textHeight = mTextBounds.height().toFloat()
-				textWidth = mEnterNumberPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mEnterNumberPaint)
+				enterNumberPaint.color = currentTextColor
+				enterNumberPaint.getTextBounds(number, 0, 1, textBounds)
+				textHeight = textBounds.height().toFloat()
+				textWidth = enterNumberPaint.measureText(number, 0, 1)
+				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, enterNumberPaint)
 				if (showNumbersPlaced) {
 					// Initial offset is immediately to the right of the large number
 					val initialXOffset = midX + textWidth / 2
@@ -120,40 +120,40 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 					// It's possible to enter more than 9 copies of a number in to the grid. Rather
 					// than try and scale a 2 digit string, set it to "X", to both indicate an
 					// error, and because "X" is the Roman numeral for 10.
-					number = if (mNumbersPlaced <= 9) {
-						"$mNumbersPlaced"
+					number = if (numbersPlaced <= 9) {
+						"$numbersPlaced"
 					} else {
 						"X"
 					}
-					mNumbersPlacedPaint.color = currentTextColor
+					numbersPlacedPaint.color = currentTextColor
 					if (isEnabled) {
-						mNumbersPlacedPaint.alpha = (255 * 0.68).toInt()
+						numbersPlacedPaint.alpha = (255 * 0.68).toInt()
 					}
-					mNumbersPlacedPaint.getTextBounds(number, 0, 1, mTextBounds)
-					textHeight = mTextBounds.height().toFloat()
-					textWidth = mNumbersPlacedPaint.measureText(number, 0, 1)
+					numbersPlacedPaint.getTextBounds(number, 0, 1, textBounds)
+					textHeight = textBounds.height().toFloat()
+					textWidth = numbersPlacedPaint.measureText(number, 0, 1)
 
 					// Draw the smaller number 1/4 of its width to the right of the large number
-					canvas.drawText(number, initialXOffset + textWidth / 4, midY + textHeight / 2, mNumbersPlacedPaint)
+					canvas.drawText(number, initialXOffset + textWidth / 4, midY + textHeight / 2, numbersPlacedPaint)
 				}
 			}
 
 			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
-				mCentralMarksPaint.color = currentTextColor
+				centralMarksPaint.color = currentTextColor
 				// Small numbers, vertically/horizontally centered.
-				mCentralMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
-				textHeight = mTextBounds.height().toFloat()
-				textWidth = mCentralMarksPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCentralMarksPaint)
+				centralMarksPaint.getTextBounds(number, 0, 1, textBounds)
+				textHeight = textBounds.height().toFloat()
+				textWidth = centralMarksPaint.measureText(number, 0, 1)
+				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, centralMarksPaint)
 			}
 
 			InputMethod.MODE_EDIT_CORNER_MARKS -> {
-				mCornerMarksPaint.color = currentTextColor
+				cornerMarksPaint.color = currentTextColor
 				// Small numbers, vertically/horizontally centered
-				mCornerMarksPaint.getTextBounds(number, 0, 1, mTextBounds)
-				textHeight = mTextBounds.height().toFloat()
-				textWidth = mCornerMarksPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, mCornerMarksPaint)
+				cornerMarksPaint.getTextBounds(number, 0, 1, textBounds)
+				textHeight = textBounds.height().toFloat()
+				textWidth = cornerMarksPaint.measureText(number, 0, 1)
+				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, cornerMarksPaint)
 			}
 
 		}
@@ -161,7 +161,7 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 
 	override fun onCreateDrawableState(extraSpace: Int): IntArray {
 		val state = super.onCreateDrawableState(extraSpace + 1)
-		if (mNumbersPlaced == 9 && enableAllNumbersPlaced) {
+		if (numbersPlaced == 9 && enableAllNumbersPlaced) {
 			mergeDrawableStates(state, ALL_NUMBERS_PLACED_STATE)
 		}
 		return state
@@ -169,8 +169,8 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 
 	/** Sets the value to use for the count of placed numbers  */
 	fun setNumbersPlaced(numbersPlaced: Int) {
-		if (mNumbersPlaced != numbersPlaced) {
-			mNumbersPlaced = numbersPlaced
+		if (this.numbersPlaced != numbersPlaced) {
+			this.numbersPlaced = numbersPlaced
 			if (enableAllNumbersPlaced) {
 				refreshDrawableState()
 			}

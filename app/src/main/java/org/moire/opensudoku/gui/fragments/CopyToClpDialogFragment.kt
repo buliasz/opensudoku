@@ -28,9 +28,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 
-class CopyToClpDialogFragment(private val mDatabase: SudokuDatabase, private val mClipboard: ClipboardManager) : DialogFragment() {
+class CopyToClpDialogFragment(private val database: SudokuDatabase, private val clipboard: ClipboardManager) : DialogFragment() {
 	var puzzleID: Long = 0
 	private var checkedItemIndex: Int = 0
 
@@ -42,15 +42,15 @@ class CopyToClpDialogFragment(private val mDatabase: SudokuDatabase, private val
 			}
 			.setPositiveButton(android.R.string.copy) { _: DialogInterface?, _: Int ->
 				val serializedValues: String
-				val puzzle = mDatabase.getPuzzle(puzzleID)!!
+				val puzzle = database.getPuzzle(puzzleID)!!
 				val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
 				serializedValues = if (selectedItem == getString(R.string.puzzle_value_initial)) {
-					puzzle.mCells.originalValues
+					puzzle.board.originalValues
 				} else {
-					puzzle.mCells.serialize(CellCollection.DATA_VERSION_PLAIN)
+					puzzle.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
 				}
 				val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedValues)
-				mClipboard.setPrimaryClip(clipData)
+				clipboard.setPrimaryClip(clipData)
 				Toast.makeText(activity, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 			}
 			.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }

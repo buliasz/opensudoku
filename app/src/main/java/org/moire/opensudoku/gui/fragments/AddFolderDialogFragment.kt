@@ -31,7 +31,7 @@ import java.time.Instant
 
 class AddFolderDialogFragment(
 	private val factory: LayoutInflater,
-	private val mDatabase: SudokuDatabase,
+	private val database: SudokuDatabase,
 	val updateList: () -> Unit
 ) : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -42,7 +42,7 @@ class AddFolderDialogFragment(
 			.setTitle(R.string.add_folder)
 			.setView(addFolderView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				mDatabase.insertFolder(
+				database.insertFolder(
 					addFolderNameInput.text.toString().trim { it <= ' ' },
 					Instant.now().toEpochMilli()
 				)

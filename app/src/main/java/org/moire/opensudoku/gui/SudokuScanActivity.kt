@@ -33,9 +33,9 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.CellCollection
-import org.moire.opensudoku.game.CellCollection.Companion.SUDOKU_SIZE
-import org.moire.opensudoku.game.CellCollection.Companion.fromArray
+import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.game.SudokuBoard.Companion.SUDOKU_SIZE
+import org.moire.opensudoku.game.SudokuBoard.Companion.fromArray
 import org.moire.opensudoku.game.SudokuSolver
 import org.opencv.android.CameraActivity
 import org.opencv.android.CameraBridgeViewBase
@@ -74,41 +74,41 @@ const val NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS = 3
  * it is returned to the calling activity.
  */
 class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
-	private lateinit var mOpenCvCameraView: CameraBridgeViewBase
+	private lateinit var openCvCameraView: CameraBridgeViewBase
 
 	// Text recognition engine
-	private lateinit var mTextRecognizer: TextRecognizer
+	private lateinit var textRecognizer: TextRecognizer
 
 	// The original camera image
-	private lateinit var mImageRGBA: Mat
+	private lateinit var imageRGBA: Mat
 
 	// Grey scale version of the camera image
-	private lateinit var mImageRGBAG: Mat
+	private lateinit var imageRGBAG: Mat
 
 	// An image to overlay over the video feed, highlighting the centre of the screen
-	private lateinit var mImageViewFinder: Mat
+	private lateinit var imageViewFinder: Mat
 
 	// Warped / transformed version of the image to analyse
-	private var mImageCorrected: Mat? = null
+	private var imageCorrected: Mat? = null
 
 	// Edge contours discovered in the camera image
-	private val mContours: MutableList<MatOfPoint> = ArrayList()
+	private val contours: MutableList<MatOfPoint> = ArrayList()
 
 	// True if image analysis is in progress
-	private var mIsDuringOCR = false
+	private var isDuringOCR = false
 
 	// The last board recognized (can be invalid)
-	private var mLastRecognizedBoard: Array<IntArray>? = null
+	private var lastRecognizedBoard: Array<IntArray>? = null
 
 	// Successful recognition counter
-	private var mSuccessfulRecognitionCount = 0
+	private var successfulRecognitionCount = 0
 
 	// Best recognized CellCollection so far
-	private var mBestCollection: CellCollection? = null
+	private var bestCollection: SudokuBoard? = null
 
 	// Debug counters
-	private var mOcrCount = 0
-	private var mFrameCount = 0
+	private var ocrCount = 0
+	private var frameCount = 0
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -126,100 +126,100 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		with(findViewById<CameraBridgeViewBase>(R.id.camera_view)) {
 			visibility = View.VISIBLE
 			setCvCameraViewListener(this@SudokuScanActivity)
-			mOpenCvCameraView = this
+			openCvCameraView = this
 		}
-		mTextRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+		textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 	}
 
 	public override fun onPause() {
 		super.onPause()
-		mOpenCvCameraView.disableView()
+		openCvCameraView.disableView()
 	}
 
 	public override fun onResume() {
 		super.onResume()
-		mOpenCvCameraView.enableView()
+		openCvCameraView.enableView()
 	}
 
 	override fun getCameraViewList(): List<CameraBridgeViewBase> {
-		return listOf(mOpenCvCameraView)
+		return listOf(openCvCameraView)
 	}
 
 	public override fun onDestroy() {
 		super.onDestroy()
-		mOpenCvCameraView.disableView()
+		openCvCameraView.disableView()
 	}
 
 	override fun onCameraViewStarted(width: Int, height: Int) {
-		mImageRGBA = Mat(height, width, CvType.CV_8UC4)
-		mImageRGBAG = Mat(height, width, CvType.CV_8UC4)
+		imageRGBA = Mat(height, width, CvType.CV_8UC4)
+		imageRGBAG = Mat(height, width, CvType.CV_8UC4)
 
 		// Create viewfinder overlay. Viewfinder leaves a rectangle that is 80% of the image height (i.e., a 10% margin top/bottom) in the middle of the screen,
 		// everything outside the square is darkened.
 		// The viewfinder dimensions aren't used when searching for the Sudoku board on the image, it's just an aid to the user to maximise the chance
 		// of getting a clean scan.
-		mImageViewFinder = Mat.zeros(mImageRGBA.size(), mImageRGBA.type())
+		imageViewFinder = Mat.zeros(imageRGBA.size(), imageRGBA.type())
 		val margin = height * 0.1
 		val topLeft = Point(width / 2.0 - height / 2.0, margin)
 		val bottomRight = Point(width / 2.0 + height / 2.0, height - margin)
-		Imgproc.rectangle(mImageViewFinder, topLeft, bottomRight, WHITE, Imgproc.FILLED)
+		Imgproc.rectangle(imageViewFinder, topLeft, bottomRight, WHITE, Imgproc.FILLED)
 	}
 
 	override fun onCameraViewStopped() {
-		mImageRGBA.release()
-		mImageRGBAG.release()
-		mImageViewFinder.release()
-		mImageCorrected?.release()
+		imageRGBA.release()
+		imageRGBAG.release()
+		imageViewFinder.release()
+		imageCorrected?.release()
 	}
 
 	override fun onCameraFrame(inputFrame: CvCameraViewFrame): Mat {
-		mFrameCount += 1
-		mImageRGBA = inputFrame.rgba()
+		frameCount += 1
+		imageRGBA = inputFrame.rgba()
 
 		// Don't analyse the frame if we're still analysing a prior frame
-		if (mIsDuringOCR) {
-			compositeViewFinder(mImageRGBA, mImageViewFinder)
+		if (isDuringOCR) {
+			compositeViewFinder(imageRGBA, imageViewFinder)
 			compositeDebugInfo()
-			return mImageRGBA
+			return imageRGBA
 		}
-		mIsDuringOCR = true
+		isDuringOCR = true
 
 		// Find the board
-		mImageRGBAG = inputFrame.gray()
-		val boardContour = findSudokuBoardContour(mImageRGBAG)
+		imageRGBAG = inputFrame.gray()
+		val boardContour = findSudokuBoardContour(imageRGBAG)
 		if (boardContour == null) {
-			compositeViewFinder(mImageRGBA, mImageViewFinder)
+			compositeViewFinder(imageRGBA, imageViewFinder)
 			compositeDebugInfo()
-			mIsDuringOCR = false
-			return mImageRGBA
+			isDuringOCR = false
+			return imageRGBA
 		}
 
 		// Draw the detected board contour as a green line around the board. As more successful scans are made the line gets thicker and greener.
 		val pts = MatOfPoint()
 		boardContour.convertTo(pts, CvType.CV_32S)
-		Imgproc.drawContours(mImageRGBA, listOf(pts), 0, DARK_GREEN, 3 * 2)
+		Imgproc.drawContours(imageRGBA, listOf(pts), 0, DARK_GREEN, 3 * 2)
 
 		// Extract the sudoku grid from the grey-scale image and remove the perspective so it appears planar.
-		val imageToCorrect = mImageRGBAG.clone()
-		removePerspective(mImageRGBAG, imageToCorrect, boardContour)
+		val imageToCorrect = imageRGBAG.clone()
+		removePerspective(imageRGBAG, imageToCorrect, boardContour)
 
 		// If analysis found something other than a roughly-square grid that's at least 100px by 100px then the corrected image will be too small, and/or have
 		// odd dimensions. No sense in analysing it further.
 		val grid = imageToCorrect.getGridInfo()
 		if (grid.gridWidth < 100 || grid.gridHeight < 100) {
 			Log.d(TAG, "Skip frame, grid image is too small ${grid.gridWidth} x ${grid.gridHeight}")
-			compositeViewFinder(mImageRGBA, mImageViewFinder)
+			compositeViewFinder(imageRGBA, imageViewFinder)
 			compositeDebugInfo()
-			mIsDuringOCR = false
-			return mImageRGBA
+			isDuringOCR = false
+			return imageRGBA
 		}
 
 		if (grid.gridWidth < grid.gridHeight * 0.85 || grid.gridWidth > grid.gridHeight * 1.15) {
-			Log.d(TAG, "Skip frame, mCorrectedImage is too far from square: ${grid.gridWidth} x ${grid.gridHeight}")
-			compositeViewFinder(mImageRGBA, mImageViewFinder)
+			Log.d(TAG, "Skip frame, corrected image is too far from square: ${grid.gridWidth} x ${grid.gridHeight}")
+			compositeViewFinder(imageRGBA, imageViewFinder)
 			compositeDebugInfo()
-			mIsDuringOCR = false
-			return mImageRGBA
+			isDuringOCR = false
+			return imageRGBA
 		}
 
 		// Threshold and invert the image ahead of further analysis
@@ -236,18 +236,18 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 		// Find the horizontal lines
 		val hKernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(50.0, 1.0))
-		Imgproc.morphologyEx(mImageCorrected, lines, Imgproc.MORPH_OPEN, hKernel)
+		Imgproc.morphologyEx(imageCorrected, lines, Imgproc.MORPH_OPEN, hKernel)
 		Imgproc.findContours(lines, horizontalLines, Mat(), Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
 
 		// Find the vertical lines
 		val vKernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(1.0, 40.0))
-		Imgproc.morphologyEx(mImageCorrected, lines, Imgproc.MORPH_OPEN, vKernel)
+		Imgproc.morphologyEx(imageCorrected, lines, Imgproc.MORPH_OPEN, vKernel)
 		Imgproc.findContours(lines, verticalLines, Mat(), Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
 
 		// Remove the found lines. This seems more effective than first removing the horizontal lines and then trying to detect the vertical lines, as removing
 		// the horizontal lines before finding the vertical lines leaves gaps in the image.
-		Imgproc.drawContours(mImageCorrected, horizontalLines, -1, BLACK, 20)
-		Imgproc.drawContours(mImageCorrected, verticalLines, -1, BLACK, 20)
+		Imgproc.drawContours(imageCorrected, horizontalLines, -1, BLACK, 20)
+		Imgproc.drawContours(imageCorrected, verticalLines, -1, BLACK, 20)
 		 */
 
 		imageToCorrect.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, BLACK, 70)
@@ -258,18 +258,18 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		val inputImage = InputImage.fromBitmap(bitmap, 0)
 
 		// Run the text recognizer
-		mTextRecognizer.process(inputImage).addOnCompleteListener(::deferredAnalyzeOcrResult)
-		compositeViewFinder(mImageRGBA, mImageViewFinder)
-		mImageCorrected = imageToCorrect
+		textRecognizer.process(inputImage).addOnCompleteListener(::deferredAnalyzeOcrResult)
+		compositeViewFinder(imageRGBA, imageViewFinder)
+		imageCorrected = imageToCorrect
 		compositeDebugInfo()
-		return mImageRGBA
+		return imageRGBA
 	}
 
 	private fun deferredAnalyzeOcrResult(ocrTask: Task<Text>) {
 		try {
 			analyzeOcrResult(ocrTask)
 		} finally {
-			mIsDuringOCR = false
+			isDuringOCR = false
 		}
 	}
 
@@ -278,11 +278,11 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 			return
 		}
 
-		mOcrCount += 1
+		ocrCount += 1
 		val text = ocrTask.result
-		val board = Array(SUDOKU_SIZE) { IntArray(SUDOKU_SIZE) }
+		val values = Array(SUDOKU_SIZE) { IntArray(SUDOKU_SIZE) }
 		var numbersRecognized = 0
-		val grid = mImageCorrected!!.getGridInfo()
+		val grid = imageCorrected!!.getGridInfo()
 
 		for (block in text.textBlocks) {
 			for (line in block.lines) {
@@ -306,7 +306,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 					// Work around an issue with MLKit -- very occasionally it seems to return the same element twice, which throws off
 					// the count of numbersRecognized. Skip this element if the board already contains a number here.
-					if (board[row][col] != 0) {
+					if (values[row][col] != 0) {
 						Log.d(TAG, "Skip element, seen entry at row=$row, col=$col")
 						continue
 					}
@@ -322,7 +322,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 							continue
 						}
 						numbersRecognized++
-						board[row][col] = number
+						values[row][col] = number
 						col += 1
 						if (col >= SUDOKU_SIZE) {
 							break
@@ -332,7 +332,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 			}
 		}
 
-		mLastRecognizedBoard = board
+		lastRecognizedBoard = values
 
 		// A solvable Sudoku board must have at least 17 given digits.
 		if (numbersRecognized < 17) {
@@ -342,28 +342,28 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 		// Cells must be in a valid state. An invalid state (e.g., two of the same
 		// number in a row, column, or box) indicates failed text recognition.
-		val cellCollection = fromArray(board)
-		if (!cellCollection.validate()) {
+		val board = fromArray(values)
+		if (!board.validate()) {
 			Log.d(TAG, "Skip frame, invalid board")
 			return
 		}
 
 		// The board must have unique solution. If it doesn't then recognition failed.
-		cellCollection.markCellsWithValuesAsNotEditable()
+		board.markCellsWithValuesAsNotEditable()
 
-		if (SudokuSolver(cellCollection).solve() != 1) {
+		if (SudokuSolver(board).solve() != 1) {
 			Log.d(TAG, "Skip frame, not a valid puzzle")
 			return
 		}
 
 		// Valid board with a unique solution has been recognised.
 		Log.d(TAG, "Valid board recognized")
-		mSuccessfulRecognitionCount += 1
-		if (cellCollection.valuesCount > (mBestCollection?.valuesCount ?: 0)) {
-			mBestCollection = cellCollection
+		successfulRecognitionCount += 1
+		if (board.valuesCount > (bestCollection?.valuesCount ?: 0)) {
+			bestCollection = board
 		}
-		if (mSuccessfulRecognitionCount >= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
-			this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, mBestCollection!!.serialize()))
+		if (successfulRecognitionCount >= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
+			this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, bestCollection!!.serialize()))
 			finish()
 		}
 	}
@@ -385,7 +385,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		var x = background.width() / 2 - (NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS - 1) * markerSize * 2 / 2
 		var i = 1
 		while (i <= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
-			val color = if (i < mSuccessfulRecognitionCount) GREEN else RED
+			val color = if (i < successfulRecognitionCount) GREEN else RED
 			Imgproc.drawMarker(background, Point(x.toDouble(), y.toDouble()), color, Imgproc.MARKER_SQUARE, markerSize)
 			x += markerSize * 2
 			i++
@@ -397,12 +397,12 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	 */
 	private fun compositeDebugInfo() {
 		if (SHOW_ADDITIONAL_DEBUG_COUNTERS_INFO) {
-			@SuppressLint("DefaultLocale") val text = "Debug info enabled, frame count:$mFrameCount, OCR count: $mOcrCount"
-			val textPosition = Point(0.0, (mImageRGBA.height() - 40).toDouble())
-			Imgproc.putText(mImageRGBA, text, textPosition, Imgproc.FONT_HERSHEY_DUPLEX, 2.0, RED)
+			@SuppressLint("DefaultLocale") val text = "Debug info enabled, frame count:$frameCount, OCR count: $ocrCount"
+			val textPosition = Point(0.0, (imageRGBA.height() - 40).toDouble())
+			Imgproc.putText(imageRGBA, text, textPosition, Imgproc.FONT_HERSHEY_DUPLEX, 2.0, RED)
 		}
 
-		val imageToShow = mImageCorrected?.clone() ?: return
+		val imageToShow = imageCorrected?.clone() ?: return
 
 		if (imageToShow.type() == CvType.CV_8UC1) {
 			Imgproc.cvtColor(imageToShow, imageToShow, Imgproc.COLOR_GRAY2BGRA)
@@ -411,17 +411,17 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		imageToShow.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 70)
 
 		// The transformation that created debugImage may have made it too wide or tall. Scale it appropriately.
-		val maxHeight = mImageRGBA.height()
-		val maxWidth = mImageRGBA.width() / 2
+		val maxHeight = imageRGBA.height()
+		val maxWidth = imageRGBA.width() / 2
 		val scaleX = maxWidth.toDouble() / imageToShow.width()
 		val scaleY = maxHeight.toDouble() / imageToShow.height()
 		val scale = max(scaleX, scaleY)
 		if (scale < 1) {
 			Imgproc.resize(imageToShow, imageToShow, Size(imageToShow.width() * scale, imageToShow.height() * scale))
 		}
-		mLastRecognizedBoard?.let { imageToShow.printInValues(it) }
+		lastRecognizedBoard?.let { imageToShow.printInValues(it) }
 
-		val sub = mImageRGBA.submat(0, imageToShow.rows(), 0, imageToShow.cols())
+		val sub = imageRGBA.submat(0, imageToShow.rows(), 0, imageToShow.cols())
 		Core.addWeighted(sub, 0.0, imageToShow, 1.0, 1.0, sub)
 
 		imageToShow.release()
@@ -553,17 +553,17 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		Imgproc.Canny(image, edges, 200.0, 255.0)
 
 		// Get the contours. If no contours are detectable then there's no board.
-		mContours.clear()
-		Imgproc.findContours(edges, mContours, Mat(), Imgproc.RETR_TREE, Imgproc.CHAIN_APPROX_SIMPLE)
-		if (mContours.isEmpty()) {
+		contours.clear()
+		Imgproc.findContours(edges, contours, Mat(), Imgproc.RETR_TREE, Imgproc.CHAIN_APPROX_SIMPLE)
+		if (contours.isEmpty()) {
 			return null
 		}
 
 		// Find the contour with the largest area.
 		var maxA = 0.0
 		var imax = 0
-		for (i in mContours.indices) {
-			val contour: Mat = mContours[i]
+		for (i in contours.indices) {
+			val contour: Mat = contours[i]
 			if (Imgproc.contourArea(contour) > maxA) {
 				maxA = Imgproc.contourArea(contour)
 				imax = i
@@ -571,7 +571,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		}
 
 		// Approximate the contour to an equilateral
-		val c2f = MatOfPoint2f(*mContours[imax].toArray())
+		val c2f = MatOfPoint2f(*contours[imax].toArray())
 		val approx = MatOfPoint2f()
 		val perimeter = Imgproc.arcLength(c2f, true)
 		Imgproc.approxPolyDP(c2f, approx, 0.01 * perimeter, true)
@@ -596,10 +596,10 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	}
 }
 
-internal fun Mat.printInValues(mLastRecognizedBoard: Array<IntArray>) {
+internal fun Mat.printInValues(lastRecognizedBoard: Array<IntArray>) {
 	val grid = getGridInfo()
 	val textLocation = Point()
-	mLastRecognizedBoard.forEachIndexed { row, cols ->
+	lastRecognizedBoard.forEachIndexed { row, cols ->
 		cols.forEachIndexed { col, value ->
 			if (value != 0) {
 				val textSize = Imgproc.getTextSize("$value", Imgproc.FONT_HERSHEY_DUPLEX, 1.5, 2, null)

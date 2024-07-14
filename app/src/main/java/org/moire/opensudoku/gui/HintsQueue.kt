@@ -26,51 +26,51 @@ import org.moire.opensudoku.R
 import java.util.LinkedList
 import java.util.Queue
 
-class HintsQueue(private val mContext: Context) {
-	private val mMessages: Queue<Message>
-	private val mHintDialog: AlertDialog
-	private val mPrefs: SharedPreferences = mContext.getSharedPreferences(PREF_FILE_NAME, Context.MODE_PRIVATE)
-	private var mOneTimeHintsEnabled: Boolean
+class HintsQueue(private val context: Context) {
+	private val messages: Queue<Message>
+	private val hintDialog: AlertDialog
+	private val prefs: SharedPreferences = context.getSharedPreferences(PREF_FILE_NAME, Context.MODE_PRIVATE)
+	private var oneTimeHintsEnabled: Boolean
 
 	init {
-		val gameSettings = PreferenceManager.getDefaultSharedPreferences(mContext)
+		val gameSettings = PreferenceManager.getDefaultSharedPreferences(context)
 		gameSettings.registerOnSharedPreferenceChangeListener { sharedPreferences: SharedPreferences, key: String? ->
 			if (key == "show_hints") {
-				mOneTimeHintsEnabled = sharedPreferences.getBoolean("show_hints", true)
+				oneTimeHintsEnabled = sharedPreferences.getBoolean("show_hints", true)
 			}
 		}
-		mOneTimeHintsEnabled = gameSettings.getBoolean("show_hints", true)
+		oneTimeHintsEnabled = gameSettings.getBoolean("show_hints", true)
 
 		//processQueue();
-		val mHintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }
-		mHintDialog = AlertDialog.Builder(mContext)
+		val hintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }
+		hintDialog = AlertDialog.Builder(context)
 			.setIcon(R.drawable.ic_info)
 			.setTitle(R.string.hint)
 			.setMessage("")
-			.setPositiveButton(R.string.close, mHintClosed)
+			.setPositiveButton(R.string.close, hintClosed)
 			.create()
-		mHintDialog.setOnDismissListener { processQueue() }
-		mMessages = LinkedList()
+		hintDialog.setOnDismissListener { processQueue() }
+		messages = LinkedList()
 	}
 
 	private fun addHint(hint: Message) {
-		synchronized(mMessages) { mMessages.add(hint) }
-		synchronized(mHintDialog) {
-			if (!mHintDialog.isShowing) {
+		synchronized(messages) { messages.add(hint) }
+		synchronized(hintDialog) {
+			if (!hintDialog.isShowing) {
 				processQueue()
 			}
 		}
 	}
 
 	private fun processQueue() {
-		showHintDialog(synchronized(mMessages) { mMessages.poll() ?: return@processQueue })
+		showHintDialog(synchronized(messages) { messages.poll() ?: return@processQueue })
 	}
 
 	private fun showHintDialog(hint: Message) {
-		synchronized(mHintDialog) {
-			mHintDialog.setTitle(mContext.getString(hint.titleResID))
-			mHintDialog.setMessage(mContext.getText(hint.messageResID))
-			mHintDialog.show()
+		synchronized(hintDialog) {
+			hintDialog.setTitle(context.getString(hint.titleResID))
+			hintDialog.setMessage(context.getText(hint.messageResID))
+			hintDialog.show()
 		}
 	}
 
@@ -83,12 +83,12 @@ class HintsQueue(private val mContext: Context) {
 	}
 
 	fun showOneTimeHint(key: String, titleResID: Int, messageResID: Int) {
-		if (mOneTimeHintsEnabled) {
+		if (oneTimeHintsEnabled) {
 
 			val hintKey = "hint_$key"
-			if (!mPrefs.getBoolean(hintKey, false)) {
+			if (!prefs.getBoolean(hintKey, false)) {
 				showHint(titleResID, messageResID)
-				val editor = mPrefs.edit()
+				val editor = prefs.edit()
 				editor.putBoolean(hintKey, true)
 				editor.apply()
 			}

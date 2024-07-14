@@ -31,7 +31,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
 
@@ -573,30 +573,30 @@ object ThemeUtils {
 		board.invalidate()
 	}
 
-	fun prepareBoardPreviewView(board: SudokuBoardView) {
-		board.isFocusable = false
+	fun prepareBoardPreviewView(boardView: SudokuBoardView) {
+		boardView.isFocusable = false
 
 		// Create a sample game by starting with the debug game, removing an extra box (sector),
 		// adding in marks, and filling in the first 3 clues, an an invalid digit. This provides a
 		// sample of an in-progress game that will demonstrate all of the possible scenarios that
 		// have different theme colors applied to them.
-		val cells: CellCollection = CellCollection.createDebugGame()
-		cells.getCell(0, 3).value = 0
-		cells.getCell(0, 4).value = 0
-		cells.getCell(1, 3).value = 0
-		cells.getCell(1, 5).value = 0
-		cells.getCell(2, 4).value = 0
-		cells.getCell(2, 5).value = 0
-		cells.getCell(2, 2).value = 2
-		cells.markAllCellsAsEditable()
-		cells.markCellsWithValuesAsNotEditable()
-		cells.getCell(0, 0).value = 1
-		cells.getCell(0, 1).value = 2 // Invalid value
-		cells.getCell(0, 2).value = 3
-		cells.fillInCentralMarks()
-		cells.validate()
-		board.cells = cells
-		board.highlightDirectlyWrongValues = true
+		val board: SudokuBoard = SudokuBoard.createDebugGame()
+		board.getCell(0, 3).value = 0
+		board.getCell(0, 4).value = 0
+		board.getCell(1, 3).value = 0
+		board.getCell(1, 5).value = 0
+		board.getCell(2, 4).value = 0
+		board.getCell(2, 5).value = 0
+		board.getCell(2, 2).value = 2
+		board.markAllCellsAsEditable()
+		board.markCellsWithValuesAsNotEditable()
+		board.getCell(0, 0).value = 1
+		board.getCell(0, 1).value = 2 // Invalid value
+		board.getCell(0, 2).value = 3
+		board.fillInCentralMarks()
+		board.validate()
+		boardView.board = board
+		boardView.highlightDirectlyWrongValues = true
 	}
 
 	fun findClosestMaterialColor(color: Int): Int {

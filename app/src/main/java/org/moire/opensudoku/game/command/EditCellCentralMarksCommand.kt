@@ -22,34 +22,34 @@ import org.moire.opensudoku.game.CellMarks
 import java.util.StringTokenizer
 
 class EditCellCentralMarksCommand : AbstractSingleCellCommand {
-	private lateinit var mMarks: CellMarks
-	private lateinit var mOldMarks: CellMarks
+	private lateinit var marks: CellMarks
+	private lateinit var oldMarks: CellMarks
 
 	constructor(cell: Cell, marks: CellMarks) : super(cell) {
-		mMarks = marks
+		this.marks = marks
 	}
 
 	internal constructor()
 
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		mMarks.serialize(data)
-		mOldMarks.serialize(data)
+		marks.serialize(data)
+		oldMarks.serialize(data)
 	}
 
 	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
 		super.deserialize(data, dataVersion)
-		mMarks = CellMarks.deserialize(data.nextToken())
-		mOldMarks = CellMarks.deserialize(data.nextToken())
+		marks = CellMarks.deserialize(data.nextToken())
+		oldMarks = CellMarks.deserialize(data.nextToken())
 	}
 
 	override fun execute() {
-		mOldMarks = cell.centralMarks
-		cell.centralMarks = mMarks
+		oldMarks = cell.centralMarks
+		cell.centralMarks = marks
 	}
 
 	override fun undo(): Cell {
-		cell.centralMarks = mOldMarks
+		cell.centralMarks = oldMarks
 		return cell
 	}
 }

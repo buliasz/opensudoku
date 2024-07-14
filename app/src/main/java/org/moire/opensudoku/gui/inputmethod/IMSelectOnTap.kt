@@ -27,8 +27,8 @@ import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.HintsQueue
 import org.moire.opensudoku.gui.IconButton
@@ -41,68 +41,68 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	var isMoveCellSelectionOnPress = true
 
 	/**
-	 * If set to true, buttons for numbers, which occur in [CellCollection]
-	 * more than [CellCollection.SUDOKU_SIZE]-times, will be highlighted.
+	 * If set to true, buttons for numbers, which occur in [SudokuBoard]
+	 * more than [SudokuBoard.SUDOKU_SIZE]-times, will be highlighted.
 	 */
-	private var mSelectedCell: Cell? = null
-	private lateinit var mClearButton: IconButton
+	private var selectedCell: Cell? = null
+	private lateinit var clearButton: IconButton
 
 	// Conceptually these behave like RadioButtons. However, it's difficult to style a RadioButton
 	// without re-implementing all the drawables, and they would require a custom parent layout
 	// to work properly in a ConstraintLayout, so it's simpler and more consistent in the UI to
 	// handle the toggle logic in the code here.
-	private lateinit var mEnterNumberButton: MaterialButton
-	private lateinit var mCentralMarksButton: MaterialButton
-	override var mCornerMarksButton: MaterialButton? = null
-	override var mSwitchModeButton: Button? = null
+	private lateinit var enterNumberButton: MaterialButton
+	private lateinit var centralMarksButton: MaterialButton
+	override var cornerMarksButton: MaterialButton? = null
+	override var switchModeButton: Button? = null
 
 	override val nameResID: Int
 		get() = R.string.select_on_tap
 	override val helpResID: Int
 		get() = R.string.im_select_on_tap_hint
 	override val abbrName: String
-		get() = mContext.getString(R.string.select_on_tap_abbr)
+		get() = context.getString(R.string.select_on_tap_abbr)
 
-	private val mNumberButtonClicked = View.OnClickListener { v: View ->
+	private val numberButtonClicked = View.OnClickListener { v: View ->
 		val selectedDigit = v.tag as Int
-		val selCell = mSelectedCell
+		val selCell = selectedCell
 		if (selCell != null) {
-			when (mControlPanel.mEditMode) {
+			when (controlPanel.editMode) {
 				MODE_EDIT_VALUE -> if (selectedDigit in 0..9) {
-					mGame.setCellValue(selCell, selectedDigit, true)
-					mBoard.mHighlightedValue = selectedDigit
+					game.setCellValue(selCell, selectedDigit, true)
+					boardView.highlightedValue = selectedDigit
 					if (isMoveCellSelectionOnPress) {
-						mBoard.moveCellSelectionRight()
+						boardView.moveCellSelectionRight()
 					}
 				}
 
 				MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
-					mGame.setCellCentralMarks(selCell, CellMarks.EMPTY, true)
+					game.setCellCentralMarks(selCell, CellMarks.EMPTY, true)
 				} else if (selectedDigit in 1..9) {
-					mGame.setCellCentralMarks(selCell, selCell.centralMarks.toggleNumber(selectedDigit), true)
+					game.setCellCentralMarks(selCell, selCell.centralMarks.toggleNumber(selectedDigit), true)
 				}
 
 				MODE_EDIT_CORNER_MARKS -> if (selectedDigit == 0) {
-					mGame.setCellCornerMarks(selCell, CellMarks.EMPTY, true)
+					game.setCellCornerMarks(selCell, CellMarks.EMPTY, true)
 				} else if (selectedDigit in 1..9) {
-					mGame.setCellCornerMarks(selCell, selCell.cornerMarks.toggleNumber(selectedDigit), true)
+					game.setCellCornerMarks(selCell, selCell.cornerMarks.toggleNumber(selectedDigit), true)
 				}
 			}
 		}
 	}
-	private val mModeButtonClicked = View.OnClickListener { v: View ->
-		mControlPanel.mEditMode = v.tag as Int
+	private val modeButtonClicked = View.OnClickListener { v: View ->
+		controlPanel.editMode = v.tag as Int
 		update()
 	}
-	private val mOnCellsChangeListener = { if (mActive) update() }
+	private val onCellsChangeListener = { if (isActive) update() }
 
 	override fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {
 		super.initialize(context, controlPanel, game, board, hintsQueue)
-		game.mCells.ensureOnChangeListener(mOnCellsChangeListener)
+		game.board.ensureOnChangeListener(onCellsChangeListener)
 	}
 
 	override fun createControlPanelView(abbrName: String): View {
-		val inflater = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 		val controlPanel = inflater.inflate(R.layout.im_select_on_tap, parent, false)
 
 		val numberButtons = HashMap<Int, NumberButton>()
@@ -115,52 +115,52 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		numberButtons[7] = controlPanel.findViewById(R.id.button_7)
 		numberButtons[8] = controlPanel.findViewById(R.id.button_8)
 		numberButtons[9] = controlPanel.findViewById(R.id.button_9)
-		val colorText: ColorStateList = makeTextColorStateList(mBoard)
-		val colorBackground: ColorStateList = makeBackgroundColorStateList(mBoard)
+		val colorText: ColorStateList = makeTextColorStateList(boardView)
+		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
 		for (num in numberButtons.keys) {
 			val button = numberButtons[num]!!
 			button.tag = num
-			button.setOnClickListener(mNumberButtonClicked)
-			button.showNumbersPlaced = mControlPanel.showDigitCount
-			button.enableAllNumbersPlaced = mControlPanel.highlightCompletedValues
+			button.setOnClickListener(numberButtonClicked)
+			button.showNumbersPlaced = this.controlPanel.showDigitCount
+			button.enableAllNumbersPlaced = this.controlPanel.highlightCompletedValues
 			button.backgroundTintList = colorBackground
 			button.setTextColor(colorText)
 		}
-		mDigitButtons = numberButtons
+		digitButtons = numberButtons
 
 		val clearButton = controlPanel.findViewById<IconButton>(R.id.button_clear)
 		clearButton.tag = 0
-		clearButton.setOnClickListener(mNumberButtonClicked)
+		clearButton.setOnClickListener(numberButtonClicked)
 		clearButton.backgroundTintList = colorBackground
 		clearButton.iconTint = colorText
-		mClearButton = clearButton
+		this.clearButton = clearButton
 
-		mEnterNumberButton = with(controlPanel.findViewById<MaterialButton>(R.id.enter_number)) {
+		enterNumberButton = with(controlPanel.findViewById<MaterialButton>(R.id.enter_number)) {
 			tag = MODE_EDIT_VALUE
-			setOnClickListener(mModeButtonClicked)
+			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			this
 		}
 
-		mCentralMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
+		centralMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
 			tag = MODE_EDIT_CENTRAL_MARKS
-			setOnClickListener(mModeButtonClicked)
+			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			this
 		}
 
-		mCornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
+		cornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
 			tag = MODE_EDIT_CORNER_MARKS
-			setOnClickListener(mModeButtonClicked)
+			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			isVisible = mControlPanel.isDoubleMarksEnabled
+			isVisible = this@IMSelectOnTap.controlPanel.isDoubleMarksEnabled
 			this
 		}
 
-		mSwitchModeButton = with(controlPanel.findViewById<Button>(R.id.sot_switch_input_mode)) {
+		switchModeButton = with(controlPanel.findViewById<Button>(R.id.sot_switch_input_mode)) {
 			text = abbrName
 			this
 		}
@@ -169,52 +169,52 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	override fun onActivated() {
-		onCellSelected(if (mBoard.isReadOnly) null else mBoard.mSelectedCell)
+		onCellSelected(if (boardView.isReadOnly) null else boardView.selectedCell)
 	}
 
 	override fun onCellSelected(cell: Cell?) {
-		mBoard.mHighlightedValue = cell?.value ?: 0
-		mSelectedCell = cell
+		boardView.highlightedValue = cell?.value ?: 0
+		selectedCell = cell
 		update()
 	}
 
 	private fun update() {
-		val editable = mSelectedCell?.isEditable ?: false
-		mClearButton.isEnabled = editable
+		val editable = selectedCell?.isEditable ?: false
+		clearButton.isEnabled = editable
 
 		// Determine which buttons to check, based on the value / marks in the selected cell
 		var buttonsToCheck: MutableList<Int> = ArrayList()
-		when (mControlPanel.mEditMode) {
+		when (controlPanel.editMode) {
 			MODE_EDIT_VALUE -> {
-				mEnterNumberButton.isChecked = true
-				mCentralMarksButton.isChecked = false
-				mCornerMarksButton?.isChecked = false
-				mSelectedCell?.let { buttonsToCheck.add(it.value) }
+				enterNumberButton.isChecked = true
+				centralMarksButton.isChecked = false
+				cornerMarksButton?.isChecked = false
+				selectedCell?.let { buttonsToCheck.add(it.value) }
 			}
 
 			MODE_EDIT_CENTRAL_MARKS -> {
-				mEnterNumberButton.isChecked = false
-				mCentralMarksButton.isChecked = true
-				mCornerMarksButton?.isChecked = false
-				mSelectedCell?.let { buttonsToCheck = it.centralMarks.marksValues }
+				enterNumberButton.isChecked = false
+				centralMarksButton.isChecked = true
+				cornerMarksButton?.isChecked = false
+				selectedCell?.let { buttonsToCheck = it.centralMarks.marksValues }
 			}
 
 			MODE_EDIT_CORNER_MARKS -> {
-				mEnterNumberButton.isChecked = false
-				mCentralMarksButton.isChecked = false
-				mCornerMarksButton?.isChecked = true
-				mSelectedCell?.let { buttonsToCheck = it.cornerMarks.marksValues }
+				enterNumberButton.isChecked = false
+				centralMarksButton.isChecked = false
+				cornerMarksButton?.isChecked = true
+				selectedCell?.let { buttonsToCheck = it.cornerMarks.marksValues }
 			}
 		}
-		val valuesUseCount = mGame.mCells.valuesUseCount
-		mDigitButtons?.values?.forEach { button ->
+		val valuesUseCount = game.board.valuesUseCount
+		digitButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
 
 			// Enable / disable the button, depending on the editable state of the selected cell
 			// This has to come first, calling setChecked() later doesn't work if the button is
 			// not editable when setChecked() is called.
 			button.isEnabled = editable
-			button.mode = mControlPanel.mEditMode
+			button.mode = controlPanel.editMode
 
 			// Check the button if necessary
 			button.isChecked = buttonsToCheck.contains(tag)
@@ -226,12 +226,12 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	override fun onSaveState(outState: StateBundle) {
-		outState.putInt("editMode", mControlPanel.mEditMode)
+		outState.putInt("editMode", controlPanel.editMode)
 	}
 
 	override fun onRestoreState(savedState: StateBundle) {
-		mControlPanel.mEditMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
-		if (isInputMethodViewCreated) {
+		controlPanel.editMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
+		if (inputMethodView != null) {
 			update()
 		}
 	}

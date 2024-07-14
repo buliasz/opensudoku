@@ -26,12 +26,12 @@ import androidx.fragment.app.DialogFragment
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 
-class DeleteFolderDialogFragment(private val mDatabase: SudokuDatabase, val updateList: () -> Unit) : DialogFragment() {
+class DeleteFolderDialogFragment(private val database: SudokuDatabase, val updateList: () -> Unit) : DialogFragment() {
 
-	var mDeleteFolderID: Long = 0
+	var deleteFolderID: Long = 0
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val folderInfo = mDatabase.getFolderInfo(mDeleteFolderID)
+		val folderInfo = database.getFolderInfo(deleteFolderID)
 		val folderName = folderInfo?.name ?: ""
 
 		val builder = AlertDialog.Builder(requireActivity())
@@ -39,7 +39,7 @@ class DeleteFolderDialogFragment(private val mDatabase: SudokuDatabase, val upda
 			.setTitle(getString(R.string.delete_folder_title, folderName))
 			.setMessage(R.string.delete_folder_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				mDatabase.deleteFolder(mDeleteFolderID)
+				database.deleteFolder(deleteFolderID)
 				updateList()
 			}
 			.setNegativeButton(android.R.string.cancel, null)

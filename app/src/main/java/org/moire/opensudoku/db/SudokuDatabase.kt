@@ -25,8 +25,8 @@ import android.database.SQLException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteQueryBuilder
 import android.util.Log
-import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.PuzzleListFilter
 import java.io.Closeable
@@ -38,8 +38,8 @@ import java.util.LinkedList
  * You have to close connection when you're done with the database.
  */
 class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
-	private val mOpenHelper: DatabaseHelper = DatabaseHelper(context)
-	private val db: SQLiteDatabase = if (readOnly) mOpenHelper.readableDatabase else mOpenHelper.writableDatabase
+	private val openHelper: DatabaseHelper = DatabaseHelper(context)
+	private val db: SQLiteDatabase = if (readOnly) openHelper.readableDatabase else openHelper.writableDatabase
 
 	// FOLDER METHODS
 
@@ -192,7 +192,7 @@ GROUP BY p.${Column.STATE}
 		db.delete(PUZZLES_TABLE_NAME, Column.ID + "=" + puzzleID, null)
 	}
 
-	fun findPuzzle(cells: CellCollection): SudokuGame? {
+	fun findPuzzle(cells: SudokuBoard): SudokuGame? {
 		with(SQLiteQueryBuilder()) {
 			tables = PUZZLES_TABLE_NAME
 			query(
@@ -294,7 +294,7 @@ GROUP BY p.${Column.STATE}
 	fun folderExists(folderName: String): Boolean = getFolderInfo(folderName) != null
 
 	override fun close() {
-		mOpenHelper.close()
+		openHelper.close()
 	}
 }
 
@@ -302,12 +302,12 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 	val game: SudokuGame
 	try {
 		val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
-		val (cells, dataVersion) = CellCollection.deserialize(
+		val (board, dataVersion) = SudokuBoard.deserialize(
 			cursor.getString(
 				if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
 			),
 		)
-		game = SudokuGame(cells)
+		game = SudokuGame(board)
 		with(game) {
 			id = cursor.id
 			created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))

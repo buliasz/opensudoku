@@ -39,8 +39,8 @@ import java.io.FileNotFoundException
 import java.util.Date
 
 class PuzzleExportActivity : ThemedActivity() {
-	private lateinit var mFileExportTask: FileExportTask
-	private lateinit var mExportParams: FileExportTaskParams
+	private lateinit var fileExportTask: FileExportTask
+	private lateinit var exportParams: FileExportTaskParams
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -48,17 +48,17 @@ class PuzzleExportActivity : ThemedActivity() {
 		setContentView(R.layout.progress)
 		setTitle(R.string.export)
 
-		mFileExportTask = FileExportTask()
-		mExportParams = FileExportTaskParams()
+		fileExportTask = FileExportTask()
+		exportParams = FileExportTaskParams()
 		if (!intent.hasExtra(Tag.FOLDER_ID)) {
 			Log.d(javaClass.simpleName, "No 'FOLDER_ID' extra provided, exiting.")
 			finish()
 			return
 		}
 		val folderId = intent.getLongExtra(Tag.FOLDER_ID, ALL_IDS)
-		mExportParams.folderId = folderId
+		exportParams.folderId = folderId
 		val puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, ALL_IDS)
-		mExportParams.puzzleId = puzzleId
+		exportParams.puzzleId = puzzleId
 		val timestamp = DateFormat.format("yyyy-MM-dd-HH-mm-ss", Date()).toString()
 
 		val fileName = if (folderId == ALL_IDS) {
@@ -93,7 +93,7 @@ class PuzzleExportActivity : ThemedActivity() {
 	private fun startExportToFileTask(uri: Uri) {
 		val finishDialog = SimpleDialog(supportFragmentManager)
 		finishDialog.onDismiss = ::finish
-		mFileExportTask.onExportFinishedListener = { result ->
+		fileExportTask.onExportFinishedListener = { result ->
 			withContext(Dispatchers.Main) {
 				if (result?.isSuccess == true) {
 					finishDialog.show(getString(R.string.puzzles_have_been_exported, result.filename))
@@ -103,8 +103,8 @@ class PuzzleExportActivity : ThemedActivity() {
 			}
 		}
 		try {
-			mExportParams.fileOutputStream = contentResolver.openOutputStream(uri)
-			mExportParams.filename = uri.getFileName(contentResolver)
+			exportParams.fileOutputStream = contentResolver.openOutputStream(uri)
+			exportParams.filename = uri.getFileName(contentResolver)
 		} catch (e: FileNotFoundException) {
 			finishDialog.show(R.string.unknown_export_error)
 		}
@@ -118,7 +118,7 @@ class PuzzleExportActivity : ThemedActivity() {
 			this
 		}.use { progressUpdater ->
 			CoroutineScope(Dispatchers.IO).launch {
-				mFileExportTask.exportToFile(this@PuzzleExportActivity, mExportParams, progressUpdater)
+				fileExportTask.exportToFile(this@PuzzleExportActivity, exportParams, progressUpdater)
 			}
 		}
 	}

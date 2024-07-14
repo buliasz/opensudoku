@@ -19,23 +19,23 @@
 package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.CellMarks
 import java.util.StringTokenizer
 
 abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
-	protected var mCentralMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
-	protected var mCornerMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
+	protected var centralMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
+	protected var cornerMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		data.append(mCentralMarksBeforeCommandEntries.size).append("|")
-		for (marksEntry in mCentralMarksBeforeCommandEntries) {
+		data.append(centralMarksBeforeCommandEntries.size).append("|")
+		for (marksEntry in centralMarksBeforeCommandEntries) {
 			data.append(marksEntry.rowIndex).append("|")
 			data.append(marksEntry.colIndex).append("|")
 			marksEntry.marks.serialize(data)
 		}
-		data.append(mCornerMarksBeforeCommandEntries.size).append("|")
-		for (marksEntry in mCornerMarksBeforeCommandEntries) {
+		data.append(cornerMarksBeforeCommandEntries.size).append("|")
+		for (marksEntry in cornerMarksBeforeCommandEntries) {
 			data.append(marksEntry.rowIndex).append("|")
 			data.append(marksEntry.colIndex).append("|")
 			marksEntry.marks.serialize(data)
@@ -48,36 +48,36 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 		for (i in 0..<marksSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
-			mCentralMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+			centralMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
 		}
 
 		// There are no tokens for secondary marks if deserializing data from before double marks existed.
-		if (dataVersion < CellCollection.DATA_VERSION_4 || !data.hasMoreTokens()) {
+		if (dataVersion < SudokuBoard.DATA_VERSION_4 || !data.hasMoreTokens()) {
 			return
 		}
 		marksSize = data.nextToken().toInt()
 		for (i in 0..<marksSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
-			mCornerMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+			cornerMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
 		}
 	}
 
 	override fun undo(): Cell? {
-		for (marksEntry in mCentralMarksBeforeCommandEntries) {
+		for (marksEntry in centralMarksBeforeCommandEntries) {
 			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).centralMarks = marksEntry.marks
 		}
-		for (marksEntry in mCornerMarksBeforeCommandEntries) {
+		for (marksEntry in cornerMarksBeforeCommandEntries) {
 			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).cornerMarks = marksEntry.marks
 		}
 		return null
 	}
 
 	protected fun saveOldMarks() {
-		for (row in 0..<CellCollection.SUDOKU_SIZE) {
-			for (col in 0..<CellCollection.SUDOKU_SIZE) {
-				mCentralMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).centralMarks))
-				mCornerMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).cornerMarks))
+		for (row in 0..<SudokuBoard.SUDOKU_SIZE) {
+			for (col in 0..<SudokuBoard.SUDOKU_SIZE) {
+				centralMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).centralMarks))
+				cornerMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).cornerMarks))
 			}
 		}
 	}

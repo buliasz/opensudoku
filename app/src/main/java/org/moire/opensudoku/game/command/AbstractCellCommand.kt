@@ -18,11 +18,11 @@
 
 package org.moire.opensudoku.game.command
 
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 
 /**
  * Generic command acting on one or more cells.
  */
 abstract class AbstractCellCommand : AbstractCommand() {
-	lateinit var cells: CellCollection
+	lateinit var cells: SudokuBoard
 }

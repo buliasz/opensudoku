@@ -99,10 +99,10 @@ class CellMarks(private val binaryValue: Int = 0) {
 		 * created by [.serialize] or [.serialize] method).
 		 * earlier.
 		 */
-		fun deserialize(pencilMarks: String, version: Int = CellCollection.CURRENT_DATA_VERSION): CellMarks {
+		fun deserialize(pencilMarks: String, version: Int = SudokuBoard.CURRENT_DATA_VERSION): CellMarks {
 			var markValue = 0
 			if (pencilMarks != "" && pencilMarks != "-") {
-				if (version == CellCollection.DATA_VERSION_1) {
+				if (version == SudokuBoard.DATA_VERSION_1) {
 					val tokenizer = StringTokenizer(pencilMarks, ",")
 					while (tokenizer.hasMoreTokens()) {
 						val value = tokenizer.nextToken()

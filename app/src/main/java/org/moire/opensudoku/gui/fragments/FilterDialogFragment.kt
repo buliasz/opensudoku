@@ -28,7 +28,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.PuzzleListActivity
 import org.moire.opensudoku.gui.PuzzleListFilter
 
-class FilterDialogFragment(private val mListFilter: PuzzleListFilter, val settings: SharedPreferences, val updateList: () -> Unit) :
+class FilterDialogFragment(private val listFilter: PuzzleListFilter, val settings: SharedPreferences, val updateList: () -> Unit) :
 	DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
@@ -36,22 +36,22 @@ class FilterDialogFragment(private val mListFilter: PuzzleListFilter, val settin
 			.setTitle(R.string.filter_by_game_state)
 			.setMultiChoiceItems(
 				R.array.game_states, booleanArrayOf(
-					mListFilter.showStateNotStarted,
-					mListFilter.showStatePlaying,
-					mListFilter.showStateCompleted
+					listFilter.showStateNotStarted,
+					listFilter.showStatePlaying,
+					listFilter.showStateCompleted
 				)
 			) { _: DialogInterface?, whichButton: Int, isChecked: Boolean ->
 				when (whichButton) {
-					0 -> mListFilter.showStateNotStarted = isChecked
-					1 -> mListFilter.showStatePlaying = isChecked
-					2 -> mListFilter.showStateCompleted = isChecked
+					0 -> listFilter.showStateNotStarted = isChecked
+					1 -> listFilter.showStatePlaying = isChecked
+					2 -> listFilter.showStateCompleted = isChecked
 				}
 			}
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
 				settings.edit()
-					.putBoolean(PuzzleListActivity.FILTER_STATE_NOT_STARTED, mListFilter.showStateNotStarted)
-					.putBoolean(PuzzleListActivity.FILTER_STATE_PLAYING, mListFilter.showStatePlaying)
-					.putBoolean(PuzzleListActivity.FILTER_STATE_SOLVED, mListFilter.showStateCompleted)
+					.putBoolean(PuzzleListActivity.FILTER_STATE_NOT_STARTED, listFilter.showStateNotStarted)
+					.putBoolean(PuzzleListActivity.FILTER_STATE_PLAYING, listFilter.showStatePlaying)
+					.putBoolean(PuzzleListActivity.FILTER_STATE_SOLVED, listFilter.showStateCompleted)
 					.apply()
 				updateList()
 			}

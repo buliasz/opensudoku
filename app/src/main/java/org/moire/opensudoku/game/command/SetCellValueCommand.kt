@@ -21,34 +21,34 @@ import org.moire.opensudoku.game.Cell
 import java.util.StringTokenizer
 
 class SetCellValueCommand : AbstractSingleCellCommand {
-	private var mValue = 0
-	private var mOldValue = 0
+	private var value = 0
+	private var oldValue = 0
 
 	constructor(cell: Cell, value: Int) : super(cell) {
-		mValue = value
+		this.value = value
 	}
 
 	internal constructor()
 
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		data.append(mValue).append("|")
-		data.append(mOldValue).append("|")
+		data.append(value).append("|")
+		data.append(oldValue).append("|")
 	}
 
 	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
 		super.deserialize(data, dataVersion)
-		mValue = data.nextToken().toInt()
-		mOldValue = data.nextToken().toInt()
+		value = data.nextToken().toInt()
+		oldValue = data.nextToken().toInt()
 	}
 
 	override fun execute() {
-		mOldValue = cell.value
-		cell.value = mValue
+		oldValue = cell.value
+		cell.value = value
 	}
 
 	override fun undo(): Cell {
-		cell.value = mOldValue
+		cell.value = oldValue
 		return cell
 	}
 }

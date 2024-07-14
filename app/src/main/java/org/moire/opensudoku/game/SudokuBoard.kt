@@ -27,29 +27,28 @@ import java.util.regex.Pattern
 /**
  * Collection of Sudoku cells. This class in fact represents one Sudoku board (9x9).
  */
-class CellCollection private constructor(val cells: Array<Array<Cell>>) {
-	private var mOriginalValues: String? = null
-	val originalValues: String
+class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
+	var originalValues: String = ""
 		get() {
-			if (mOriginalValues == null) {
-				mOriginalValues = serialize(DATA_VERSION_ORIGINAL)
+			if (field == "") {
+				field = serialize(DATA_VERSION_ORIGINAL)
 			}
-			return mOriginalValues!!
+			return field
 		}
-	private val mChangeListeners: MutableList<() -> Unit> = ArrayList()
+	private val changeListeners: MutableList<() -> Unit> = ArrayList()
 
 	// Helper arrays, contains references to the groups of cells, which should contain unique
 	// numbers.
-	private lateinit var mSectors: Array<CellGroup>
-	private lateinit var mRows: Array<CellGroup>
-	private lateinit var mColumns: Array<CellGroup>
-	private var mOnChangeEnabled = true
+	private lateinit var sectors: Array<CellGroup>
+	private lateinit var rows: Array<CellGroup>
+	private lateinit var columns: Array<CellGroup>
+	private var onChangeEnabled = true
 
 
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				with(SudokuSolver(this@CellCollection)) {
+				with(SudokuSolver(this@SudokuBoard)) {
 					field = solve()
 					if (field == 1) {
 						setSolution(validSolution)
@@ -61,7 +60,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		private set
 
 	private fun regenerateOriginalValues() {
-		mOriginalValues = null
+		originalValues = ""
 	}
 
 	private fun setSolution(validSolution: java.util.ArrayList<Array<Int>>) {
@@ -114,16 +113,16 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	/**
 	 * Get houses for rows, columns and sectors
 	 */
-	fun getHousesRows(): Array<CellGroup> = mRows
+	fun getHousesRows(): Array<CellGroup> = rows
 
-	fun getHousesColumns(): Array<CellGroup> = mColumns
+	fun getHousesColumns(): Array<CellGroup> = columns
 
-	fun getHousesSectors(): Array<CellGroup> = mSectors
+	fun getHousesSectors(): Array<CellGroup> = sectors
 
 	private fun markAllCellsAsValid() {
-		mOnChangeEnabled = false
+		onChangeEnabled = false
 		cells.forEachForEach { it.isValid = true }
-		mOnChangeEnabled = true
+		onChangeEnabled = true
 		onChange()
 	}
 
@@ -137,19 +136,19 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	fun validate(): Boolean {
 		// first set all cells as valid
 		markAllCellsAsValid()
-		mOnChangeEnabled = false
+		onChangeEnabled = false
 		// run validation in groups
 		var valid = true
-		mRows.forEach { row ->
+		rows.forEach { row ->
 			valid = row.validate() && valid
 		}
-		mColumns.forEach { column ->
+		columns.forEach { column ->
 			valid = column.validate() && valid
 		}
-		mSectors.forEach { sector ->
+		sectors.forEach { sector ->
 			valid = sector.validate() && valid
 		}
-		mOnChangeEnabled = true
+		onChangeEnabled = true
 		onChange()
 		return valid
 	}
@@ -259,16 +258,16 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * 2) Row and column index for each cell is set.
 	 */
 	private fun initCollection() {
-		mRows = Array(SUDOKU_SIZE) { CellGroup() }
-		mColumns = Array(SUDOKU_SIZE) { CellGroup() }
-		mSectors = Array(SUDOKU_SIZE) { CellGroup() }
+		rows = Array(SUDOKU_SIZE) { CellGroup() }
+		columns = Array(SUDOKU_SIZE) { CellGroup() }
+		sectors = Array(SUDOKU_SIZE) { CellGroup() }
 		cells.forEachIndexed { rowIndex, row ->
 			row.forEachIndexed { columnIndex, cell ->
 				cell.initCollection(
 					this, rowIndex, columnIndex,
-					mSectors[rowIndex / 3 * 3 + columnIndex / 3],
-					mRows[rowIndex],
-					mColumns[columnIndex]
+					sectors[rowIndex / 3 * 3 + columnIndex / 3],
+					rows[rowIndex],
+					columns[columnIndex]
 				)
 			}
 		}
@@ -310,9 +309,9 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 
 	fun ensureOnChangeListener(listener: (() -> Unit)?) {
 		requireNotNull(listener) { "The listener is null." }
-		synchronized(mChangeListeners) {
-			if (!mChangeListeners.contains(listener)) {
-				mChangeListeners.add(listener)
+		synchronized(changeListeners) {
+			if (!changeListeners.contains(listener)) {
+				changeListeners.add(listener)
 			}
 		}
 	}
@@ -321,9 +320,9 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 	 * Notify all registered listeners that something has changed.
 	 */
 	fun onChange() {
-		if (mOnChangeEnabled) {
-			synchronized(mChangeListeners) {
-				for (listener in mChangeListeners) {
+		if (onChangeEnabled) {
+			synchronized(changeListeners) {
+				for (listener in changeListeners) {
 					listener()
 				}
 			}
@@ -379,15 +378,15 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		/**
 		 * Creates empty Sudoku board cell collection.
 		 */
-		fun createEmpty(): CellCollection {
+		fun createEmpty(): SudokuBoard {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
-			return CellCollection(cells)
+			return SudokuBoard(cells)
 		}
 
 		/**
 		 * Generates debug game.
 		 */
-		fun createDebugGame(): CellCollection {
+		fun createDebugGame(): SudokuBoard {
 			val debugGame = fromString(
 				"" +
 					" . . . 4 5 6 7 8 9 " +
@@ -408,7 +407,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 * Creates instance from given string created by [serialize] method or simple 81 digit string.
 		 * earlier.
 		 */
-		fun deserialize(data: String): Pair<CellCollection, Int> {
+		fun deserialize(data: String): Pair<SudokuBoard, Int> {
 			val lines = data.split("\n".toRegex())
 				.dropLastWhile(String::isEmpty)
 				.toTypedArray()
@@ -430,7 +429,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 		 * Creates collection instance from given string. String is expected to contain (81 digits or dots), where each digit represents a cell value.
 		 * Dots and 0s are converted to an empty cell.
 		 */
-		private fun fromString(inputData: String): CellCollection {
+		private fun fromString(inputData: String): SudokuBoard {
 			val normalized = inputData.replace(".", "0")
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var pos = 0
@@ -443,23 +442,23 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 				cell.isEditable = newValue == 0
 				pos++
 			}
-			return CellCollection(cells)
+			return SudokuBoard(cells)
 		}
 
-		fun fromArray(numbers: Array<IntArray>): CellCollection {
+		fun fromArray(numbers: Array<IntArray>): SudokuBoard {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			cells.forEachIndexed { rowIndex, row ->
 				row.forEachIndexed { columnIndex, cell ->
 					cell.value = numbers[rowIndex][columnIndex]
 				}
 			}
-			return CellCollection(cells)
+			return SudokuBoard(cells)
 		}
 
 		/**
 		 * Creates instance from given `StringTokenizer`.
 		 */
-		fun deserialize(tokenizer: StringTokenizer, version: Int): CellCollection {
+		fun deserialize(tokenizer: StringTokenizer, version: Int): SudokuBoard {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var r = 0
 			var c = 0
@@ -471,7 +470,7 @@ class CellCollection private constructor(val cells: Array<Array<Cell>>) {
 					c = 0
 				}
 			}
-			return CellCollection(cells)
+			return SudokuBoard(cells)
 		}
 
 		/**

@@ -30,7 +30,7 @@ import org.moire.opensudoku.db.SudokuDatabase
 
 class EditUserNoteDialogFragment(
 	private val factory: LayoutInflater,
-	private val mDatabase: SudokuDatabase,
+	private val database: SudokuDatabase,
 	val updateList: () -> Unit
 ) :
 	DialogFragment() {
@@ -39,17 +39,17 @@ class EditUserNoteDialogFragment(
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val userNoteView = factory.inflate(R.layout.sudoku_list_item_user_note, null)
-		val mEditUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
-		mEditUserNoteInput.text = currentValue
+		val editUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
+		editUserNoteInput.text = currentValue
 
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_add)
 			.setTitle(R.string.edit_note)
 			.setView(userNoteView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				val game = mDatabase.getPuzzle(puzzleId)!!
-				game.userNote = mEditUserNoteInput.text.toString()
-				mDatabase.updatePuzzle(game)
+				val game = database.getPuzzle(puzzleId)!!
+				game.userNote = editUserNoteInput.text.toString()
+				database.updatePuzzle(game)
 				updateList()
 			}
 			.setNegativeButton(android.R.string.cancel, null)

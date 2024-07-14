@@ -40,15 +40,15 @@ import kotlin.reflect.KFunction2
  * 3) Add code to [org.moire.opensudoku.gui.PuzzleImportActivity] which creates instance of your new class and passes it input parameters.
  */
 abstract class AbstractImportTask {
-	private lateinit var mContext: Context
-	protected lateinit var mDatabase: SudokuDatabase
-	private lateinit var mFolder: FolderInfo // currently processed folder
-	private var mFoldersUsed = HashSet<String>() // count of processed folders
+	private lateinit var context: Context
+	protected lateinit var database: SudokuDatabase
+	private lateinit var folder: FolderInfo // currently processed folder
+	private var foldersUsed = HashSet<String>() // count of processed folders
 	protected lateinit var importError: String
 	protected var importedCount = 0
 	protected var duplicatesCount = 0
 	protected var updatedCount = 0
-	lateinit var mProgressUpdate: ProgressUpdater
+	lateinit var progressUpdate: ProgressUpdater
 		private set
 
 	suspend fun importFromFile(
@@ -57,8 +57,8 @@ abstract class AbstractImportTask {
 		supportFragmentManager: FragmentManager,
 		progressUpdate: ProgressUpdater
 	) {
-		mContext = context
-		mProgressUpdate = progressUpdate
+		this.context = context
+		this.progressUpdate = progressUpdate
 		var isSuccess = false
 		withContext(Dispatchers.IO) {
 			try {
@@ -80,7 +80,7 @@ abstract class AbstractImportTask {
 	) {
 		var resultMessage = ""
 		if (isSuccess) {
-			if (mFoldersUsed.size > 0) resultMessage += mContext.getString(R.string.puzzles_saved, mFoldersUsed.joinToString(", "))
+			if (foldersUsed.size > 0) resultMessage += context.getString(R.string.puzzles_saved, foldersUsed.joinToString(", "))
 			if (importedCount > 0) resultMessage += "\nImported $importedCount new puzzles."
 			if (duplicatesCount > 0) resultMessage += "\nSkipped $duplicatesCount already existing puzzles."
 			if (updatedCount > 0) resultMessage += "\nUpdated $updatedCount existing puzzles with saved in-progress games."
@@ -88,7 +88,7 @@ abstract class AbstractImportTask {
 			resultMessage = importError
 		}
 
-		val folderId = if (mFoldersUsed.size == 1) mFolder.id else -1
+		val folderId = if (foldersUsed.size == 1) folder.id else -1
 		with(SimpleDialog(supportFragmentManager)) {
 			titleId = R.string.import_title
 			message = resultMessage
@@ -98,18 +98,18 @@ abstract class AbstractImportTask {
 	}
 
 	private suspend fun processImportInternal(): Boolean {
-		SudokuDatabase(mContext, false).use { database ->
+		SudokuDatabase(context, false).use { database ->
 			try {
-				mDatabase = database
-				processImport(mContext)  // let subclass handle the import
+				this.database = database
+				processImport(context)  // let subclass handle the import
 			} catch (e: Exception) {
 				Log.e(javaClass.simpleName, "Invalid format", e)
-				importError = mContext.getString(R.string.invalid_format)
+				importError = context.getString(R.string.invalid_format)
 			}
 		}
 
 		if (importedCount + duplicatesCount + updatedCount == 0) {
-			importError = mContext.getString(R.string.no_puzzles_found)
+			importError = context.getString(R.string.no_puzzles_found)
 			return false
 		}
 
@@ -135,9 +135,9 @@ abstract class AbstractImportTask {
 		if (folderInfo.isCreated) {
 			return folderInfo.id
 		}
-		mFolder = mDatabase.insertFolder(folderInfo.name, if (folderInfo.createdEpoch > 0) folderInfo.createdEpoch else Instant.now().toEpochMilli())
-		mFoldersUsed.add(mFolder.name)
-		folderInfo.id = mFolder.id
+		folder = database.insertFolder(folderInfo.name, if (folderInfo.createdEpoch > 0) folderInfo.createdEpoch else Instant.now().toEpochMilli())
+		foldersUsed.add(folder.name)
+		folderInfo.id = folder.id
 		folderInfo.isCreated = true
 
 		return folderInfo.id

@@ -60,15 +60,15 @@ import org.moire.opensudoku.utils.ThemeUtils
  */
 @Keep
 class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeListener, MenuProvider {
-	private lateinit var mBoard: SudokuBoardView
-	private var mCopyFromExistingThemeDialog: Dialog? = null
-	private var mSharedPreferences: SharedPreferences? = null
+	private lateinit var board: SudokuBoardView
+	private var copyFromExistingThemeDialog: Dialog? = null
+	private var sharedPreferences: SharedPreferences? = null
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(R.xml.preferences_custom_theme, rootKey)
 		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
 		val themeCode = sharedPreferences.getString("theme", "custom")
-		mSharedPreferences = sharedPreferences
+		this.sharedPreferences = sharedPreferences
 
 		val uiModePref = findPreference<ListPreference>("custom_theme_ui_mode")
 		if (themeCode == "custom") {
@@ -104,15 +104,15 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-		mBoard = view.findViewById(R.id.board_view)
-		prepareGamePreviewView(mBoard)
+		board = view.findViewById(R.id.board_view)
+		prepareGamePreviewView(board)
 		val menuHost: MenuHost = requireActivity()
 		menuHost.addMenuProvider(this, viewLifecycleOwner, Lifecycle.State.RESUMED)
 	}
 
 	private fun prepareGamePreviewView(board: SudokuBoardView) {
-		val highlightSimilarCells = mSharedPreferences!!.getBoolean("highlight_similar_cells", true)
-		val highlightSimilarMarks = mSharedPreferences!!.getString("highlight_similar_marks_mode", "values")
+		val highlightSimilarCells = sharedPreferences!!.getBoolean("highlight_similar_cells", true)
+		val highlightSimilarMarks = sharedPreferences!!.getString("highlight_similar_marks_mode", "values")
 		if (highlightSimilarCells) {
 			board.highlightSimilarCells = when (highlightSimilarMarks) {
 				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
@@ -120,14 +120,14 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 				else -> HighlightMode.NUMBERS
 			}
 		}
-		board.onCellSelectedListener = { cell: Cell? -> board.mHighlightedValue = cell?.value ?: 0 }
+		board.onCellSelectedListener = { cell: Cell? -> board.highlightedValue = cell?.value ?: 0 }
 		ThemeUtils.prepareBoardPreviewView(board)
 		updateThemePreview()
 	}
 
 	private fun updateThemePreview() {
-		val themeName = mSharedPreferences!!.getString("theme", "opensudoku")
-		ThemeUtils.applyThemeToSudokuBoardViewFromContext(themeName!!, mBoard, requireContext())
+		val themeName = sharedPreferences!!.getString("theme", "opensudoku")
+		ThemeUtils.applyThemeToSudokuBoardViewFromContext(themeName!!, board, requireContext())
 	}
 
 	override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
@@ -158,16 +158,16 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 		val themeNamesWithoutCustomTheme = themeNames.copyOfRange(0, themeNames.size - 1)
 		builder.setItems(themeNamesWithoutCustomTheme) { _: DialogInterface?, which: Int ->
 			copyFromExistingThemeIndex(which)
-			mCopyFromExistingThemeDialog?.dismiss()
+			copyFromExistingThemeDialog?.dismiss()
 		}
 		val copyFromExistingThemeDialog = builder.create()
-		copyFromExistingThemeDialog.setOnDismissListener { mCopyFromExistingThemeDialog = null }
+		copyFromExistingThemeDialog.setOnDismissListener { this.copyFromExistingThemeDialog = null }
 		copyFromExistingThemeDialog.show()
-		mCopyFromExistingThemeDialog = copyFromExistingThemeDialog
+		this.copyFromExistingThemeDialog = copyFromExistingThemeDialog
 	}
 
 	private fun showCreateFromSingleColorDialog() {
-		val colorDialog = ColorPickerDialog(context, mSharedPreferences!!.getInt(CustomTheme.COLOR_PRIMARY, Color.WHITE), "XXX")
+		val colorDialog = ColorPickerDialog(context, sharedPreferences!!.getInt(CustomTheme.COLOR_PRIMARY, Color.WHITE), "XXX")
 		colorDialog.alphaSliderVisible = false
 		colorDialog.hexValueEnabled = true
 		colorDialog.setOnColorChangedListener(::createCustomThemeFromSingleColor)
@@ -363,23 +363,23 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 	}
 
 	private fun quantizeCustomAppColorPreferences() {
-		val settingsEditor = mSharedPreferences!!.edit()
+		val settingsEditor = sharedPreferences!!.edit()
 		settingsEditor.putInt(
-			CustomTheme.COLOR_PRIMARY, ThemeUtils.findClosestMaterialColor(mSharedPreferences!!.getInt(CustomTheme.COLOR_PRIMARY, Color.GRAY))
+			CustomTheme.COLOR_PRIMARY, ThemeUtils.findClosestMaterialColor(sharedPreferences!!.getInt(CustomTheme.COLOR_PRIMARY, Color.GRAY))
 		)
 		settingsEditor.putInt(
-			CustomTheme.COLOR_ACCENT, ThemeUtils.findClosestMaterialColor(mSharedPreferences!!.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE))
+			CustomTheme.COLOR_ACCENT, ThemeUtils.findClosestMaterialColor(sharedPreferences!!.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE))
 		)
 		settingsEditor.apply()
 	}
 
 	override fun onResume() {
 		super.onResume()
-		mSharedPreferences!!.registerOnSharedPreferenceChangeListener(this)
+		sharedPreferences!!.registerOnSharedPreferenceChangeListener(this)
 	}
 
 	override fun onPause() {
 		super.onPause()
-		mSharedPreferences!!.unregisterOnSharedPreferenceChangeListener(this)
+		sharedPreferences!!.unregisterOnSharedPreferenceChangeListener(this)
 	}
 }

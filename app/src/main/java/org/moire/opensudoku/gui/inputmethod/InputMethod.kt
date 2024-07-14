@@ -37,17 +37,17 @@ import kotlin.math.ceil
  * Base class for several input methods used to edit puzzle contents.
  */
 abstract class InputMethod {
-	abstract var mSwitchModeButton: Button?
-	abstract var mCornerMarksButton: MaterialButton?
+	abstract var switchModeButton: Button?
+	abstract var cornerMarksButton: MaterialButton?
 
-	protected lateinit var mContext: Context
-	protected lateinit var mControlPanel: IMControlPanel
-	protected lateinit var mGame: SudokuGame
-	protected lateinit var mBoard: SudokuBoardView
-	protected var mActive = false
-	private var mHintsQueue: HintsQueue? = null
-	private var mInputMethodView: View? = null
-	internal var mDigitButtons: MutableMap<Int, NumberButton>? = null
+	protected lateinit var context: Context
+	protected lateinit var controlPanel: IMControlPanel
+	protected lateinit var game: SudokuGame
+	protected lateinit var boardView: SudokuBoardView
+	protected var isActive = false
+	private var hintsQueue: HintsQueue? = null
+	var inputMethodView: View? = null
+	internal var digitButtons: MutableMap<Int, NumberButton>? = null
 
 	/**
 	 * This should be unique name of input method.
@@ -56,22 +56,17 @@ abstract class InputMethod {
 		private set
 
 	open fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {
-		mContext = context
-		mControlPanel = controlPanel
-		mGame = game
-		mBoard = board
-		mHintsQueue = hintsQueue
+		this.context = context
+		this.controlPanel = controlPanel
+		this.game = game
+		boardView = board
+		this.hintsQueue = hintsQueue
 		inputMethodName = this.javaClass.simpleName
 	}
 
-	val isInputMethodViewCreated: Boolean
-		get() = mInputMethodView != null
-	val inputMethodView: View
-		get() = mInputMethodView!!
-
 	fun createInputMethodView(): View {
 		val inputMethodView = createControlPanelView(abbrName)
-		mInputMethodView = inputMethodView
+		this.inputMethodView = inputMethodView
 		onControlPanelCreated()
 		return inputMethodView
 	}
@@ -96,18 +91,18 @@ abstract class InputMethod {
 		set(enabled) {
 			field = enabled
 			if (!enabled) {
-				mControlPanel.activateNextInputMethod()
+				controlPanel.activateNextInputMethod()
 			}
-			mControlPanel.onImEnabledChange()
+			controlPanel.onImEnabledChange()
 		}
 
 	fun activate() {
-		mActive = true
+		isActive = true
 		onActivated()
 	}
 
 	fun deactivate() {
-		mActive = false
+		isActive = false
 		onDeactivated()
 	}
 

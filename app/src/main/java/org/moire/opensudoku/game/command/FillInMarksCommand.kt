@@ -21,7 +21,7 @@ package org.moire.opensudoku.game.command
 class FillInMarksCommand : AbstractMultiMarksCommand() {
 	override fun execute() {
 		val cells = cells
-		mCentralMarksBeforeCommandEntries.clear()
+		centralMarksBeforeCommandEntries.clear()
 		saveOldMarks()
 		cells.fillInCentralMarks()
 	}

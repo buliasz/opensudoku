@@ -41,15 +41,15 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 internal class PuzzleListRecyclerAdapter(
-	private val mContext: Context,
+	private val context: Context,
 	private var puzzlesCursor: Cursor,
 	private val onClickListener: (Long) -> Unit
 ) : RecyclerView.Adapter<PuzzleListRecyclerAdapter.ViewHolder?>(), Closeable {
-	private val LocalZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
+	private val localZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
 	var selectedGameId: Long = 0
-	private val mPlayingDurationFormatter = PlayingDurationFormat()
-	private val mDateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
-	private val mTimeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+	private val playingDurationFormatter = PlayingDurationFormat()
+	private val dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
+	private val timeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 		val view = LayoutInflater.from(parent.context).inflate(R.layout.sudoku_list_item, parent, false)
@@ -68,7 +68,7 @@ internal class PuzzleListRecyclerAdapter(
 	override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 		puzzlesCursor.moveToPosition(position)
 		val game: SudokuGame = extractSudokuGameFromCursorRow(puzzlesCursor)
-		holder.itemView.contentDescription = mContext.getString(R.string.puzzle_selection_position, position)
+		holder.itemView.contentDescription = context.getString(R.string.puzzle_selection_position, position)
 		holder.itemView.setOnClickListener { onClickListener(game.id) }
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
 			selectedGameId = game.id
@@ -80,14 +80,14 @@ internal class PuzzleListRecyclerAdapter(
 		//          R.id.board_view
 		holder.boardView.isReadOnly = true
 		holder.boardView.isFocusable = false
-		holder.boardView.cells = game.mCells
-		ThemeUtils.applyThemeToSudokuBoardViewFromContext(ThemeUtils.getCurrentThemeFromPreferences(mContext), holder.boardView, mContext)
+		holder.boardView.board = game.board
+		ThemeUtils.applyThemeToSudokuBoardViewFromContext(ThemeUtils.getCurrentThemeFromPreferences(context), holder.boardView, context)
 
 		//          R.id.state
 		var stateString: String? = null
 		when (game.state) {
-			SudokuGame.GAME_STATE_COMPLETED -> stateString = mContext.getString(R.string.solved)
-			SudokuGame.GAME_STATE_PLAYING -> stateString = mContext.getString(R.string.playing)
+			SudokuGame.GAME_STATE_COMPLETED -> stateString = context.getString(R.string.solved)
+			SudokuGame.GAME_STATE_PLAYING -> stateString = context.getString(R.string.playing)
 		}
 		holder.state.visibility = if (stateString == null) View.GONE else View.VISIBLE
 		holder.state.text = stateString
@@ -99,8 +99,8 @@ internal class PuzzleListRecyclerAdapter(
 
 		//            R.id.time
 		if (game.playingDuration != 0L) {
-			val durationText = mPlayingDurationFormatter.format(game.playingDuration)
-			holder.mistakesAndDuration.text = mContext.getString(R.string.mistakes_and_duration, game.mistakeCounter, durationText)
+			val durationText = playingDurationFormatter.format(game.playingDuration)
+			holder.mistakesAndDuration.text = context.getString(R.string.mistakes_and_duration, game.mistakeCounter, durationText)
 			holder.mistakesAndDuration.visibility = View.VISIBLE
 		} else {
 			holder.mistakesAndDuration.visibility = View.GONE
@@ -115,7 +115,7 @@ internal class PuzzleListRecyclerAdapter(
 		//            R.id.last_played
 		var lastPlayedString: String? = null
 		if (game.lastPlayed != 0L) {
-			lastPlayedString = mContext.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed))
+			lastPlayedString = context.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed))
 		}
 		holder.lastPlayed.visibility = if (lastPlayedString == null) View.GONE else View.VISIBLE
 		holder.lastPlayed.text = lastPlayedString
@@ -123,7 +123,7 @@ internal class PuzzleListRecyclerAdapter(
 		//          R.id.created
 		var createdString: String? = null
 		if (game.created != 0L) {
-			createdString = mContext.getString(R.string.created_at, getDateAndTimeForHumans(game.created))
+			createdString = context.getString(R.string.created_at, getDateAndTimeForHumans(game.created))
 		}
 		holder.created.visibility = if (createdString == null) View.GONE else View.VISIBLE
 		holder.created.text = createdString
@@ -139,15 +139,15 @@ internal class PuzzleListRecyclerAdapter(
 	}
 
 	private fun getDateAndTimeForHumans(epochMilliseconds: Long): String {
-		val dateTime = LocalDateTime.ofEpochSecond(epochMilliseconds / 1000, 0, LocalZoneOffset)
+		val dateTime = LocalDateTime.ofEpochSecond(epochMilliseconds / 1000, 0, localZoneOffset)
 		val today = LocalDate.now()
 		val yesterday = today.minusDays(1)
 		return if (dateTime.isAfter(today.atStartOfDay())) {
-			mContext.getString(R.string.today_at_time, dateTime.toLocalTime().format(mTimeFormatter))
+			context.getString(R.string.today_at_time, dateTime.toLocalTime().format(timeFormatter))
 		} else if (dateTime.isAfter(yesterday.atStartOfDay())) {
-			mContext.getString(R.string.yesterday_at_time, dateTime.toLocalTime().format(mTimeFormatter))
+			context.getString(R.string.yesterday_at_time, dateTime.toLocalTime().format(timeFormatter))
 		} else {
-			mContext.getString(R.string.on_date, dateTime.format(mDateTimeFormatter))
+			context.getString(R.string.on_date, dateTime.format(dateTimeFormatter))
 		}
 	}
 

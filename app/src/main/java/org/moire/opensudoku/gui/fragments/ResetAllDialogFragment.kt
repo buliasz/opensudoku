@@ -27,8 +27,8 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 
 class ResetAllDialogFragment(
-	private val mDatabase: SudokuDatabase,
-	private val mFolderID: Long,
+	private val database: SudokuDatabase,
+	private val folderID: Long,
 	val updateList: () -> Unit
 ) : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -36,7 +36,7 @@ class ResetAllDialogFragment(
 			.setIcon(R.drawable.ic_restore)
 			.setTitle(R.string.reset_all_puzzles_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				mDatabase.resetAllPuzzles(mFolderID)
+				database.resetAllPuzzles(folderID)
 				updateList()
 			}
 			.setNegativeButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }

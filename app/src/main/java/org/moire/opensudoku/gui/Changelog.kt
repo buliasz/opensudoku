@@ -31,14 +31,14 @@ import java.io.InputStreamReader
 import java.io.Reader
 import java.nio.charset.StandardCharsets
 
-class Changelog(private val mContext: Context) {
-	private val mPrefs: SharedPreferences = mContext.getSharedPreferences(PREF_FILE_CHANGELOG, Context.MODE_PRIVATE)
+class Changelog(private val context: Context) {
+	private val prefs: SharedPreferences = context.getSharedPreferences(PREF_FILE_CHANGELOG, Context.MODE_PRIVATE)
 
 	fun showOnFirstRun() {
-		val versionKey = "changelog_" + AndroidUtils.getAppVersionCode(mContext)
-		if (!mPrefs.getBoolean(versionKey, false)) {
+		val versionKey = "changelog_" + AndroidUtils.getAppVersionCode(context)
+		if (!prefs.getBoolean(versionKey, false)) {
 			showChangelogDialog()
-			val editor = mPrefs.edit()
+			val editor = prefs.edit()
 			editor.putBoolean(versionKey, true)
 			editor.apply()
 		}
@@ -46,7 +46,7 @@ class Changelog(private val mContext: Context) {
 
 	private fun showChangelogDialog() {
 		val changelog = changelogFromResources
-		AlertDialog.Builder(mContext)
+		AlertDialog.Builder(context)
 			.setIcon(R.drawable.ic_info)
 			.setTitle(R.string.what_is_new)
 			.setMessage(HtmlCompat.fromHtml(changelog, HtmlCompat.FROM_HTML_MODE_COMPACT))
@@ -59,7 +59,7 @@ class Changelog(private val mContext: Context) {
 		get() {
 			var inputStream: InputStream? = null
 			try {
-				inputStream = mContext.resources.openRawResource(R.raw.changelog)
+				inputStream = context.resources.openRawResource(R.raw.changelog)
 				val buffer = CharArray(0x10000)
 				val out = StringBuilder()
 				val reader: Reader = InputStreamReader(inputStream, StandardCharsets.UTF_8)

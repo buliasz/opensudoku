@@ -39,18 +39,18 @@ import org.moire.opensudoku.utils.addAll
 private var firstOnCreate: Boolean = true
 
 class TitleScreenActivity : ThemedActivity() {
-	private lateinit var mResumeButton: Button
+	private lateinit var resumeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.activity_title_screen)
-		mResumeButton = findViewById(R.id.resume_button)
-		val mPuzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
-		val mSettingsButton = findViewById<Button>(R.id.settings_button)
+		resumeButton = findViewById(R.id.resume_button)
+		val puzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
+		val settingsButton = findViewById<Button>(R.id.settings_button)
 		setupResumeButton()
-		mPuzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
-		mSettingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
+		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
+		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
 		val factory = LayoutInflater.from(this)
 		aboutDialog = AboutDialogFragment(factory)
 
@@ -67,25 +67,25 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 	}
 
-	private fun canResume(mSudokuGameID: Long): Boolean {
-		val mSudokuGame = SudokuDatabase(applicationContext, true).use { db ->
-			db.getPuzzle(mSudokuGameID) ?: return@canResume false
+	private fun canResume(sudokuGameID: Long): Boolean {
+		val sudokuGame = SudokuDatabase(applicationContext, true).use { db ->
+			db.getPuzzle(sudokuGameID) ?: return@canResume false
 		}
-		return mSudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
+		return sudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
 	}
 
 	private fun setupResumeButton() {
 		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
 		val puzzleID = gameSettings.getLong("most_recently_played_puzzle_id", 0)
 		if (canResume(puzzleID)) {
-			mResumeButton.visibility = View.VISIBLE
-			mResumeButton.setOnClickListener {
+			resumeButton.visibility = View.VISIBLE
+			resumeButton.setOnClickListener {
 				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
 				intentToPlay.putExtra(PUZZLE_ID, puzzleID)
 				startActivity(intentToPlay)
 			}
 		} else {
-			mResumeButton.visibility = View.GONE
+			resumeButton.visibility = View.GONE
 		}
 	}
 

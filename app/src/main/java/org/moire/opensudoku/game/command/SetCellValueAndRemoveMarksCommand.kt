@@ -22,49 +22,49 @@ import org.moire.opensudoku.game.Cell
 import java.util.StringTokenizer
 
 class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
-	private var mCellRow = 0
-	private var mCellColumn = 0
-	private var mValue = 0
-	private var mOldValue = 0
+	private var cellRow = 0
+	private var cellColumn = 0
+	private var value = 0
+	private var oldValue = 0
 
 	constructor(cell: Cell, value: Int) {
-		mCellRow = cell.rowIndex
-		mCellColumn = cell.columnIndex
-		mValue = value
+		cellRow = cell.rowIndex
+		cellColumn = cell.columnIndex
+		this.value = value
 	}
 
 	internal constructor()
 
 	val cell: Cell
-		get() = cells.getCell(mCellRow, mCellColumn)
+		get() = cells.getCell(cellRow, cellColumn)
 
 	override fun serialize(data: StringBuilder) {
 		super.serialize(data)
-		data.append(mCellRow).append("|")
-		data.append(mCellColumn).append("|")
-		data.append(mValue).append("|")
-		data.append(mOldValue).append("|")
+		data.append(cellRow).append("|")
+		data.append(cellColumn).append("|")
+		data.append(value).append("|")
+		data.append(oldValue).append("|")
 	}
 
 	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
 		super.deserialize(data, dataVersion)
-		mCellRow = data.nextToken().toInt()
-		mCellColumn = data.nextToken().toInt()
-		mValue = data.nextToken().toInt()
-		mOldValue = data.nextToken().toInt()
+		cellRow = data.nextToken().toInt()
+		cellColumn = data.nextToken().toInt()
+		value = data.nextToken().toInt()
+		oldValue = data.nextToken().toInt()
 	}
 
 	override fun execute() {
-		mCentralMarksBeforeCommandEntries.clear()
+		centralMarksBeforeCommandEntries.clear()
 		saveOldMarks()
-		cells.removeMarksForChangedCell(cell, mValue)
-		mOldValue = cell.value
-		cell.value = mValue
+		cells.removeMarksForChangedCell(cell, value)
+		oldValue = cell.value
+		cell.value = value
 	}
 
 	override fun undo(): Cell {
 		super.undo()
-		cell.value = mOldValue
+		cell.value = oldValue
 		return cell
 	}
 }

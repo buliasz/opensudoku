@@ -24,9 +24,9 @@ import android.os.SystemClock
 
 /**
  * This class implements a simple periodic timer. Construct a periodic timer with a given tick interval.
- * @param mTickInterval The tick interval in ms.
+ * @param tickInterval The tick interval in ms.
  */
-internal abstract class Timer(private var mTickInterval: Long, looper: Looper) : Handler(looper) {
+internal abstract class Timer(private var tickInterval: Long, looper: Looper) : Handler(looper) {
 	/**
 	 * Query whether this Timer is running.
 	 *
@@ -36,11 +36,11 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 		private set
 
 	// Number of times step() has been called.
-	private var mTickCount = 0
+	private var tickCount = 0
 
 	// Time at which to execute the next step.  We schedule each
 	// step at this plus x ms; this gives us an even execution rate.
-	private var mNextTime: Long = 0
+	private var nextStepTime: Long = 0
 
 	/**
 	 * Get the accumulated time of this Timer.
@@ -53,7 +53,7 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 		private set
 
 	// The time at which we last added to accumTime.
-	private var mLastLogTime: Long = 0
+	private var lastLogTime: Long = 0
 
 	// ******************************************************************** //
 	// Handlers.
@@ -67,18 +67,18 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 				val now = SystemClock.uptimeMillis()
 
 				// Add up the time since the last step.
-				time += now - mLastLogTime
-				mLastLogTime = now
-				mTickCount++
+				time += now - lastLogTime
+				lastLogTime = now
+				tickCount++
 				if (!step()) {
 					// Schedule the next.  If we've got behind, schedule
 					// it for a tick after now.  (Otherwise we'd end
 					// up with a zillion events queued.)
-					mNextTime += mTickInterval
-					if (mNextTime <= now) {
-						mNextTime += mTickInterval
+					nextStepTime += tickInterval
+					if (nextStepTime <= now) {
+						nextStepTime += tickInterval
 					}
-					postAtTime(this, mNextTime)
+					postAtTime(this, nextStepTime)
 				} else {
 					isRunning = false
 					done()
@@ -102,11 +102,11 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 		val now = SystemClock.uptimeMillis()
 
 		// Start accumulating time again.
-		mLastLogTime = now
+		lastLogTime = now
 
 		// Schedule the first event at once.
-		mNextTime = now
-		postAtTime(runner, mNextTime)
+		nextStepTime = now
+		postAtTime(runner, nextStepTime)
 	}
 	// ******************************************************************** //
 	// State Save/Restore.
@@ -122,8 +122,8 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 		if (isRunning) {
 			isRunning = false
 			val now = SystemClock.uptimeMillis()
-			time += now - mLastLogTime
-			mLastLogTime = now
+			time += now - lastLogTime
+			lastLogTime = now
 		}
 	}
 
@@ -153,12 +153,12 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 		// Accumulate all time up to now, so we know where we're saving.
 		if (isRunning) {
 			val now = SystemClock.uptimeMillis()
-			time += now - mLastLogTime
-			mLastLogTime = now
+			time += now - lastLogTime
+			lastLogTime = now
 		}
-		outState.putLong("tickInterval", mTickInterval)
+		outState.putLong("tickInterval", tickInterval)
 		outState.putBoolean("isRunning", isRunning)
-		outState.putInt("tickCount", mTickCount)
+		outState.putInt("tickCount", tickCount)
 		outState.putLong("accumTime", time)
 	}
 
@@ -172,11 +172,11 @@ internal abstract class Timer(private var mTickInterval: Long, looper: Looper) :
 	 * current configuration.
 	 */
 	fun restoreState(map: Bundle, run: Boolean = true) {
-		mTickInterval = map.getLong("tickInterval")
+		tickInterval = map.getLong("tickInterval")
 		isRunning = map.getBoolean("isRunning")
-		mTickCount = map.getInt("tickCount")
+		tickCount = map.getInt("tickCount")
 		time = map.getLong("accumTime")
-		mLastLogTime = SystemClock.uptimeMillis()
+		lastLogTime = SystemClock.uptimeMillis()
 
 		// If we were running, restart if requested, else stop.
 		if (isRunning) {

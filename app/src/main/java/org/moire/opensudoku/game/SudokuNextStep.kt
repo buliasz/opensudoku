@@ -144,6 +144,7 @@
  */
 
 package org.moire.opensudoku.game
+
 import android.content.Context
 import org.moire.opensudoku.R
 
@@ -185,15 +186,13 @@ enum class HouseTypes(val value: Int) {
 	fun houseAdr(cell: Cell): String = "${houseShortcut()}${houseNumber(cell)}"
 }
 
-private const val numRows = CellCollection.SUDOKU_SIZE
-private const val numCols = CellCollection.SUDOKU_SIZE
-private const val boardSize = CellCollection.SUDOKU_SIZE
+private const val numRows = SudokuBoard.SUDOKU_SIZE
+private const val numCols = SudokuBoard.SUDOKU_SIZE
+private const val boardSize = SudokuBoard.SUDOKU_SIZE
 
-class SudokuNextStep(context: Context, cellCollection: CellCollection) {
+class SudokuNextStep(private val context: Context, private val board: SudokuBoard) {
 
-	private val mContext = context
-	private val mCells = cellCollection
-	private val mMsgList = mutableListOf<String>()
+	private val msgList = mutableListOf<String>()
 	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
 
 
@@ -226,25 +225,25 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			&& !checkForYWing()
 
 		) {
-			mMsgList.add(mContext.getString(R.string.next_step_not_found))
+			msgList.add(context.getString(R.string.next_step_not_found))
 		}
 
-		return mMsgList.reversed()
+		return msgList.reversed()
 	}
 
 	private fun checkCellsForWrongValue(): Boolean {
 		/**
 		 * Check all cells in the grid for a wrong value
 		 */
-		val board = mCells.cells
+		val cells = board.cells
 		// check all cells in the grid
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
-				val cell = board[row][col]
+				val cell = cells[row][col]
 				if (!cell.isEditable) continue // cell was given
 				if (cell.value == 0) continue // cell is empty
 				if (cell.value != cell.solution) {
-					mMsgList.add(
+					msgList.add(
 						"Wrong value: ${cell.value} in ${getCellAdr(row, col)}\n"
 							+ "-> enter value ${cell.solution} into ${getCellAdr(row, col)}"
 					)
@@ -252,7 +251,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				}
 			}
 		}
-		mMsgList.add("Check for wrong cell value done")
+		msgList.add("Check for wrong cell value done")
 		return false
 	}
 
@@ -261,39 +260,39 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 		 * Check the candidates for all empty cells.
 		 * The marks should contain the in the grid for a wrong value.
 		 */
-		val board = mCells.cells
+		val cells = board.cells
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
-				val cell = board[row][col]
+				val cell = cells[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				if (!cell.centralMarks.hasNumber(cell.solution)) {
-					mMsgList.add(
-						mContext.getString(R.string.next_step_missing_candidate_1,cell.solution,getCellAdr(row, col))
+					msgList.add(
+						context.getString(R.string.next_step_missing_candidate_1, cell.solution, getCellAdr(row, col))
 							+ "\n"
-							+ mContext.getString(R.string.next_step_missing_candidate_2,cell.solution,getCellAdr(row, col))
+							+ context.getString(R.string.next_step_missing_candidate_2, cell.solution, getCellAdr(row, col))
 							+ "\n"
-							+ mContext.getString(R.string.next_step_missing_candidate_3)
+							+ context.getString(R.string.next_step_missing_candidate_3)
 					)
 					return true
 				}
 			}
 		}
-		mMsgList.add("Check for missing candidates done")
+		msgList.add("Check for missing candidates done")
 		return false
 	}
 
 	private fun checkCandidatesForObsoleteValue(): Boolean {
-		val board = mCells.cells
+		val cells = board.cells
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
-				val cell = board[row][col]
+				val cell = cells[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				val rowCells = cell.row
 				val colCells = cell.column
 				val boxCells = cell.sector
 				for (candidate in cell.centralMarks.marksValues) {
 					if (rowCells!!.contains(candidate) || colCells!!.contains(candidate) || boxCells!!.contains(candidate)) {
-						mMsgList.add(
+						msgList.add(
 							"Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
 								+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
 						)
@@ -302,7 +301,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				}
 			}
 		}
-		mMsgList.add("Check candidates for obsolete value done")
+		msgList.add("Check candidates for obsolete value done")
 		return false
 	}
 
@@ -320,9 +319,9 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 			// get all houses for the house type
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> mCells.getHousesRows()
-				HouseTypes.COL -> mCells.getHousesColumns()
-				HouseTypes.BOX -> mCells.getHousesSectors()
+				HouseTypes.ROW -> board.getHousesRows()
+				HouseTypes.COL -> board.getHousesColumns()
+				HouseTypes.BOX -> board.getHousesSectors()
 			}
 
 			// loop over all houses
@@ -330,7 +329,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				val cellsToCheck = houseCells.cells.filter { it.value == 0 }
 				if (cellsToCheck.size != 1) continue@forHouse
 				val emptyCell = cellsToCheck.elementAt(0)
-				mMsgList.add(
+				msgList.add(
 					"Full House: ${houseType.houseAdr(emptyCell)}\n" +
 						"-> place value ${emptyCell.solution} into ${getCellAdr(emptyCell)}"
 				)
@@ -338,7 +337,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				break@forAll
 			}
 		}
-		if (!stepFound) mMsgList.add("Check for full house done")
+		if (!stepFound) msgList.add("Check for full house done")
 		return stepFound
 	}
 
@@ -349,16 +348,16 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 		 * find a cell with only one candidate
 		 */
 
-		val board = mCells.cells
+		val cells = board.cells
 		var stepFound = false
 
 		forCells@ for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
-				val cell = board[row][col]
+				val cell = cells[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				val candidates = cell.centralMarks.marksValues
 				if (candidates.size == 1) {
-					mMsgList.add(
+					msgList.add(
 						"Naked Single: ${candidates[0]} in ${getCellAdr(cell)}\n"
 							+ "-> enter value ${candidates[0]} into ${getCellAdr(cell)}"
 					)
@@ -367,7 +366,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				}
 			}
 		}
-		if (!stepFound) mMsgList.add("Check for naked single done")
+		if (!stepFound) msgList.add("Check for naked single done")
 		return stepFound
 	}
 
@@ -387,9 +386,9 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 			// get all houses for the house type
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> mCells.getHousesRows()
-				HouseTypes.COL -> mCells.getHousesColumns()
-				HouseTypes.BOX -> mCells.getHousesSectors()
+				HouseTypes.ROW -> board.getHousesRows()
+				HouseTypes.COL -> board.getHousesColumns()
+				HouseTypes.BOX -> board.getHousesSectors()
 			}
 
 			// loop over all houses
@@ -409,7 +408,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				if (numberCountMapSingle.isNotEmpty()) {
 					val candidate = numberCountMapSingle.keys.toIntArray()[0]
 					val cell = numberCellMap[candidate]!!
-					mMsgList.add(
+					msgList.add(
 						"Hidden Single: $candidate"
 							+ " in ${houseType.houseAdr(cell)} / ${getCellAdr(cell)}\n"
 							+ "-> enter value $candidate into ${getCellAdr(cell)}"
@@ -419,7 +418,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 				}
 			}
 		}
-		if (!stepFound) mMsgList.add("Check for hidden single done")
+		if (!stepFound) msgList.add("Check for hidden single done")
 		return stepFound
 	}
 
@@ -461,9 +460,9 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> mCells.getHousesRows()
-				HouseTypes.COL -> mCells.getHousesColumns()
-				HouseTypes.BOX -> mCells.getHousesSectors()
+				HouseTypes.ROW -> board.getHousesRows()
+				HouseTypes.COL -> board.getHousesColumns()
+				HouseTypes.BOX -> board.getHousesSectors()
 			}
 
 			// loop over all houses
@@ -519,7 +518,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 										.toSet()
 								if (cellsFoundInBoxList.size == 1) {
 									groupTypeName = "Locked"
-									val boxCells = mCells.getHousesSectors()[cellsFoundInBoxList.elementAt(0)].cells
+									val boxCells = board.getHousesSectors()[cellsFoundInBoxList.elementAt(0)].cells
 									boxCells
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
@@ -534,7 +533,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 								val cellsFoundInRowList = cellsFound.map(Cell::rowIndex).toSet()
 								if (cellsFoundInRowList.size == 1) {
 									groupTypeName = "Locked"
-									val rowCells = mCells.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
+									val rowCells = board.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
 									rowCells
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
@@ -546,7 +545,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 								val cellsFoundInColList = cellsFound.map(Cell::columnIndex).toSet()
 								if (cellsFoundInColList.size == 1) {
 									groupTypeName = "Locked"
-									val colCells = mCells.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
+									val colCells = board.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
 									colCells
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
@@ -576,7 +575,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						for ((key, value) in removeCellsMap.toSortedMap()) {
 							msg += "-> remove $key from ${getCellAdrList(value)}\n"
 						}
-						mMsgList.add(msg)
+						msgList.add(msg)
 						stepFound = true
 						break@forAll
 					}
@@ -584,7 +583,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			}
 		}
 
-		if (!stepFound) mMsgList.add("Check for naked/locked ${groupSizeNames[groupSize]}s done")
+		if (!stepFound) msgList.add("Check for naked/locked ${groupSizeNames[groupSize]}s done")
 		return stepFound
 
 	}
@@ -614,9 +613,9 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> mCells.getHousesRows()
-				HouseTypes.COL -> mCells.getHousesColumns()
-				HouseTypes.BOX -> mCells.getHousesSectors()
+				HouseTypes.ROW -> board.getHousesRows()
+				HouseTypes.COL -> board.getHousesColumns()
+				HouseTypes.BOX -> board.getHousesSectors()
 			}
 
 			// loop over all houses
@@ -678,7 +677,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						removeCellsMap.forEach { (number, cells) ->
 							msg += "-> remove $number from ${getCellAdrList(cells)}\n"
 						}
-						mMsgList.add(msg)
+						msgList.add(msg)
 						stepFound = true
 						break@forAll
 					}
@@ -686,7 +685,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			}
 		}
 
-		if (!stepFound) mMsgList.add("Check for ${groupName}s done")
+		if (!stepFound) msgList.add("Check for ${groupName}s done")
 		return stepFound
 
 	}
@@ -706,7 +705,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
-		val houseCellsArray = mCells.getHousesSectors()
+		val houseCellsArray = board.getHousesSectors()
 
 		// loop over all houses in the house type
 		forHouse@ for (houseCells in houseCellsArray) {
@@ -746,7 +745,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						val msg = "$groupTypeName ${groupSizeNames[cells.size]}: " +
 							"$number in ${houseType.houseAdr(cells[0])} / ${HouseTypes.ROW.houseAdr(cells[0])} / ${getCellAdrList(cells)}\n" +
 							"-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
-						mMsgList.add(msg)
+						msgList.add(msg)
 						stepFound = true
 						break@forHouse
 					}
@@ -764,7 +763,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						msg += " / ${HouseTypes.COL.houseAdr(cells[0])}"
 						msg += " / ${getCellAdrList(cells)}\n"
 						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
-						mMsgList.add(msg)
+						msgList.add(msg)
 						stepFound = true
 						break@forHouse
 					}
@@ -772,7 +771,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			}
 		}
 
-		if (!stepFound) mMsgList.add("Check for pointed pairs / triples done")
+		if (!stepFound) msgList.add("Check for pointed pairs / triples done")
 		return stepFound
 
 	}
@@ -797,8 +796,8 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> mCells.getHousesRows()
-				HouseTypes.COL -> mCells.getHousesColumns()
+				HouseTypes.ROW -> board.getHousesRows()
+				HouseTypes.COL -> board.getHousesColumns()
 				HouseTypes.BOX ->
 					//mCells.getHousesSectors()
 					continue@forHouseType
@@ -850,7 +849,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 							msg += " / ${houseType.houseAdr(cells[0])}"
 							msg += " / ${getCellAdrList(cells)}\n"
 							msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
-							mMsgList.add(msg)
+							msgList.add(msg)
 							stepFound = true
 							break@forHouseType
 						}
@@ -859,7 +858,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			}
 		}
 
-		if (!stepFound) mMsgList.add("Check for claiming pairs / triples done")
+		if (!stepFound) msgList.add("Check for claiming pairs / triples done")
 		return stepFound
 
 	}
@@ -882,18 +881,18 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 		 */
 
 		val groupTypeNameBase = "X-Wing" // ... _R/_C  ... row / column
-		val board = mCells.cells
+		val cells = board.cells
 		var rowWing = true // rowWing vs. colWing
 		var groupTypeName = ""
 
 		fun getCell(baseSetLine: Int, coverSetLine: Int): Cell {
 			return if (rowWing)
-				board[baseSetLine][coverSetLine]
+				cells[baseSetLine][coverSetLine]
 			else
-				board[coverSetLine][baseSetLine]
+				cells[coverSetLine][baseSetLine]
 		}
 
-		forLineWing@ for( lineWing in listOf("ROW","COL")) {
+		forLineWing@ for (lineWing in listOf("ROW", "COL")) {
 			if (lineWing == "ROW") {
 				rowWing = true
 				groupTypeName = "${groupTypeNameBase}_R"
@@ -964,14 +963,14 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						cellsToWorkOn.forEach { entry ->
 							msg += "-> remove $candidate from ${getCellAdrList(entry.value)}\n"
 						}
-						mMsgList.add(msg)
+						msgList.add(msg)
 						//println(msg)
 						return true
 					}
 				}
 			}
 		}
-		mMsgList.add("Check for $groupTypeName done")
+		msgList.add("Check for $groupTypeName done")
 		return false
 	}
 
@@ -1002,13 +1001,13 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 		 *
 		 */
 
-		val board = mCells.cells
+		val cells = board.cells
 
 		// create a list with all cells with two candidates
 		val cellsWithTwoCandidates = mutableListOf<Cell>()
 		for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
-				val cell = board[row][col]
+				val cell = cells[row][col]
 				if (cell.value > 0) continue // cell has already a value
 				if (cell.centralMarks.marksValues.size == 2) {
 					cellsWithTwoCandidates.add(cell)
@@ -1021,29 +1020,31 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 		var candidateB: Int
 		var candidateC: Int
 		if (cellsWithTwoCandidates.size > 2) {
-			for(pivotCell in cellsWithTwoCandidates) {
+			for (pivotCell in cellsWithTwoCandidates) {
 				candidateA = pivotCell.centralMarks.marksValues[0]
 				candidateB = pivotCell.centralMarks.marksValues[1]
 				// search for first pincer cell with A
-				forWingCellA@ for(wingCellA in cellsWithTwoCandidates) {
-					if( wingCellA == pivotCell ) continue@forWingCellA
-					if( !(wingCellA.centralMarks.hasNumber(candidateA)) ) continue@forWingCellA
-					if( wingCellA.centralMarks.hasNumber(candidateB) ) continue@forWingCellA
+				forWingCellA@ for (wingCellA in cellsWithTwoCandidates) {
+					if (wingCellA == pivotCell) continue@forWingCellA
+					if (!(wingCellA.centralMarks.hasNumber(candidateA))) continue@forWingCellA
+					if (wingCellA.centralMarks.hasNumber(candidateB)) continue@forWingCellA
 					// check if wing A is visible for pivot
-					if( !((pivotCell.rowIndex == wingCellA.rowIndex) ||
-						  (pivotCell.columnIndex == wingCellA.columnIndex) ||
-						  (pivotCell.sectorIndex == wingCellA.sectorIndex)) ) continue@forWingCellA
+					if (!((pivotCell.rowIndex == wingCellA.rowIndex) ||
+							(pivotCell.columnIndex == wingCellA.columnIndex) ||
+							(pivotCell.sectorIndex == wingCellA.sectorIndex))
+					) continue@forWingCellA
 					candidateC = (wingCellA.centralMarks.marksValues.filter { it != candidateA })[0]
 					// search for the second wing cell with B and C
-					forWingCellB@ for(wingCellB in cellsWithTwoCandidates) {
-						if( wingCellB == pivotCell ) continue@forWingCellB
-						if( wingCellB == wingCellA ) continue@forWingCellB
-						if( !(wingCellB.centralMarks.hasNumber(candidateB)) ) continue@forWingCellB
-						if( !(wingCellB.centralMarks.hasNumber(candidateC)) ) continue@forWingCellB
+					forWingCellB@ for (wingCellB in cellsWithTwoCandidates) {
+						if (wingCellB == pivotCell) continue@forWingCellB
+						if (wingCellB == wingCellA) continue@forWingCellB
+						if (!(wingCellB.centralMarks.hasNumber(candidateB))) continue@forWingCellB
+						if (!(wingCellB.centralMarks.hasNumber(candidateC))) continue@forWingCellB
 						// check if wing B is visible for pivot
-						if( !((pivotCell.rowIndex == wingCellB.rowIndex) ||
-							  (pivotCell.columnIndex == wingCellB.columnIndex) ||
-							  (pivotCell.sectorIndex == wingCellB.sectorIndex)) ) continue@forWingCellA
+						if (!((pivotCell.rowIndex == wingCellB.rowIndex) ||
+								(pivotCell.columnIndex == wingCellB.columnIndex) ||
+								(pivotCell.sectorIndex == wingCellB.sectorIndex))
+						) continue@forWingCellA
 						// Y-Wing found
 						// search for cells to work on for C witch can be removed
 						var visibleCellsWingA = mutableListOf<Cell>()
@@ -1051,7 +1052,7 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						visibleCellsWingA.addAll(wingCellA.column!!.cells.toList())
 						visibleCellsWingA.addAll(wingCellA.sector!!.cells.toList())
 						visibleCellsWingA = visibleCellsWingA
-							.filterNot { it in listOf(wingCellA,wingCellB) }
+							.filterNot { it in listOf(wingCellA, wingCellB) }
 							.filter { it.value < 1 }
 							.filter { it.centralMarks.hasNumber(candidateC) }
 							.toSet()
@@ -1061,14 +1062,14 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						visibleCellsWingB.addAll(wingCellB.column!!.cells.toList())
 						visibleCellsWingB.addAll(wingCellB.sector!!.cells.toList())
 						visibleCellsWingB = visibleCellsWingB
-							.filterNot { it in listOf(wingCellA,wingCellB) }
+							.filterNot { it in listOf(wingCellA, wingCellB) }
 							.filter { it.value < 1 }
 							.filter { it.centralMarks.hasNumber(candidateC) }
 							.toSet()
 							.toMutableList()
 						// create one list from visibleCellsWingA and visibleCellsWingB
 						val cellsToWorkOn = visibleCellsWingA.intersect(visibleCellsWingB).toList()
-						if ( cellsToWorkOn.isEmpty() ) continue@forWingCellB
+						if (cellsToWorkOn.isEmpty()) continue@forWingCellB
 						// we have found an y-wing with work to do
 						val candidatesPivot = "{$candidateA,$candidateB}"
 						val candidatesWingA = "{$candidateA,$candidateC}"
@@ -1078,13 +1079,13 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 						msg += "     wing = ${getCellAdr(wingCellA)} with $candidatesWingA\n"
 						msg += "     wing = ${getCellAdr(wingCellB)} with $candidatesWingB\n"
 						msg += "-> remove $candidateC from ${getCellAdrList(cellsToWorkOn)}\n"
-						mMsgList.add(msg)
+						msgList.add(msg)
 						return true
 					}
 				}
 			}
 		}
-		mMsgList.add("Check for Y-Wing done")
+		msgList.add("Check for Y-Wing done")
 		return false
 	}
 
@@ -1165,16 +1166,16 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 	 * Tests
 	 */
 
-	/*
+/*
 	fun testGroupCollection() {
 
-		val board = mCells.cells
+		val cells = board.cells
 
-		//val cell = board[row][col]
+		//val cell = cells[row][col]
 
-		val cells = listOf<Cell>(board[0][0],board[4][4],board[8][8])
+		val sCells = listOf<Cell>(cells[0][0],cells[4][4],cells[8][8])
 
-		for (cell in cells) {
+		for (cell in sCells) {
 
 			println("cell = ${getCellAdr(cell.rowIndex,cell.columnIndex)}")
 
@@ -1209,9 +1210,9 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 		for (houseType in HouseTypes.entries){
 			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> { mCells.getHousesRows() }
-				HouseTypes.COL -> { mCells.getHousesColumns() }
-				HouseTypes.BOX -> { mCells.getHousesSectors() }
+				HouseTypes.ROW -> { board.getHousesRows() }
+				HouseTypes.COL -> { board.getHousesColumns() }
+				HouseTypes.BOX -> { board.getHousesSectors() }
 			}
 			for (houseCells in houseCellsArray) {
 				val cell = houseCells.cells[0]
@@ -1221,15 +1222,15 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 
 		return
 	}
-	*/
+*/
 
-	/*
+/*
 	fun testHouseTypes() {
 		val cells = mutableListOf<Cell>()
-		cells.add(mCells.cells[0][0])
-		cells.add(mCells.cells[4][1])
-		cells.add(mCells.cells[8][2])
-		cells.add(mCells.cells[8][8])
+		cells.add(board.cells[0][0])
+		cells.add(board.cells[4][1])
+		cells.add(board.cells[8][2])
+		cells.add(board.cells[8][8])
 
 		for (houseType in HouseTypes.entries) {
 			println("$houseType  ${houseType.value}  ${houseType.ordinal}  "+
@@ -1243,6 +1244,6 @@ class SudokuNextStep(context: Context, cellCollection: CellCollection) {
 			}
 		}
 	}
-	*/
+*/
 
 }

@@ -30,16 +30,16 @@ import org.moire.opensudoku.db.SudokuDatabase
 
 class RenameFolderDialogFragment(
 	private val factory: LayoutInflater,
-	private val mDatabase: SudokuDatabase,
+	private val database: SudokuDatabase,
 	val updateList: () -> Unit,
 ) : DialogFragment() {
 
-	var mRenameFolderID: Long = 0
+	var renameFolderID: Long = 0
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val renameFolderView = factory.inflate(R.layout.folder_name, null)
 		val renameFolderNameInput = renameFolderView.findViewById<TextView>(R.id.name)
-		val folder = mDatabase.getFolderInfo(mRenameFolderID)
+		val folder = database.getFolderInfo(renameFolderID)
 		val folderName = folder?.name ?: ""
 		renameFolderNameInput.text = folderName
 		val builder = AlertDialog.Builder(requireActivity())
@@ -48,10 +48,10 @@ class RenameFolderDialogFragment(
 			.setView(renameFolderView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
 				val newName = renameFolderNameInput.text.toString().trim { it <= ' ' }
-				if (mDatabase.folderExists(newName)) {
+				if (database.folderExists(newName)) {
 					SimpleDialog(requireActivity().supportFragmentManager).show(R.string.folder_already_exists)
 				} else {
-					mDatabase.renameFolder(mRenameFolderID, newName)
+					database.renameFolder(renameFolderID, newName)
 					updateList()
 				}
 			}
