@@ -169,7 +169,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	override fun onActivated() {
-		onCellSelected(if (boardView.isReadOnly) null else boardView.selectedCell)
+		onCellSelected(if (boardView.isReadOnlyPreview) null else boardView.selectedCell)
 	}
 
 	override fun onCellSelected(cell: Cell?) {

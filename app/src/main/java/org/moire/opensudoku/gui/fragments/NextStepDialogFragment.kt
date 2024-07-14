@@ -31,6 +31,7 @@ import org.moire.opensudoku.R
 
 class NextStepDialogFragment(private val fragmentManager: FragmentManager) : DialogFragment() {
 
+	var onDismissCallback: (() -> Unit)? = null
 	private var message: String? = null
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -65,5 +66,10 @@ class NextStepDialogFragment(private val fragmentManager: FragmentManager) : Dia
 	fun show(message: String) {
 		this.message = message
 		show()
+	}
+
+	override fun onDismiss(dialog: DialogInterface) {
+		super.onDismiss(dialog)
+		onDismissCallback?.invoke()
 	}
 }

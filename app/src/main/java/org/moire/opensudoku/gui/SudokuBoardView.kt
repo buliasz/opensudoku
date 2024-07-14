@@ -226,10 +226,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 						paints[row][col][2] = textMarkTouched
 					}
 				}
-				cellLeft = (col * cellWidth + paddingLeft).roundToInt()
-				cellTop = (row * cellHeight + paddingTop).roundToInt()
 
 				// Draw the cell background
+				cellLeft = (col * cellWidth + paddingLeft).roundToInt()
+				cellTop = (row * cellHeight + paddingTop).roundToInt()
 				canvas.drawRect(cellLeft.toFloat(), cellTop.toFloat(), cellLeft + cellWidth, cellTop + cellHeight, paints[row][col][0])
 
 				// Draw cell contents
@@ -309,7 +309,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 		// highlight selected cell
 		val selectedCell = selectedCell
-		if (!isReadOnly && selectedCell != null) {
+		if (!isReadOnlyPreview && selectedCell != null) {
 			cellLeft = (selectedCell.columnIndex * cellWidth).roundToInt() + paddingLeft
 			cellTop = (selectedCell.rowIndex * cellHeight).roundToInt() + paddingTop
 
@@ -328,7 +328,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	private fun shouldHighlightCell(cell: Cell): Boolean {
-		if (selectedCell === cell || highlightedValue == 0) {
+		if (cell.isHighlightedHint) {
+			return true
+		}
+		if (highlightedValue == 0) {
 			return false
 		}
 		return when (highlightSimilarCells) {
@@ -534,7 +537,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			postInvalidate()
 		}
 
-	var isReadOnly: Boolean = false
+	var isReadOnlyPreview: Boolean = false
 		set(newValue) {
 			if (field != newValue) {
 				field = newValue
@@ -632,7 +635,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	override fun onTouchEvent(event: MotionEvent): Boolean {
-		if (isReadOnly) return false
+		if (isReadOnlyPreview) return false
 
 		val x = event.x.toInt()
 		val y = event.y.toInt()
@@ -659,7 +662,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-		if (isReadOnly) return false
+		if (isReadOnlyPreview) return false
 
 		val selectedCell = selectedCell
 

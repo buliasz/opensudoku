@@ -85,7 +85,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (isShowTime) {
 			gameTimer.stop()
 		}
-		sudokuBoard.isReadOnly = (true)
+		sudokuBoard.isReadOnlyPreview = (true)
 		if (sudokuGame.usedSolver()) {
 			sudokuGame.playingDuration = 0
 			SimpleDialog(supportFragmentManager).show(R.string.used_solver)
@@ -163,7 +163,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			sudokuGame.resume()
 		}
 		if (sudokuGame.state == SudokuGame.GAME_STATE_COMPLETED) {
-			sudokuBoard.isReadOnly = true
+			sudokuBoard.isReadOnlyPreview = true
 		}
 		sudokuBoard.setGame(sudokuGame)
 		sudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
@@ -178,13 +178,13 @@ class SudokuPlayActivity : ThemedActivity() {
 		imPopup = imControlPanel.imPopup
 		imInsertOnTap = imControlPanel.imInsertOnTap
 		imSelectOnTap = imControlPanel.imSelectOnTap
-		if (!sudokuBoard.isReadOnly) selectCell(sudokuGame.lastCommandCell)
+		if (!sudokuBoard.isReadOnlyPreview) selectCell(sudokuGame.lastCommandCell)
 
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }
 	}
 
 	private fun updateUndoButtonState() {
-		optionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !sudokuBoard.isReadOnly && sudokuGame.hasSomethingToUndo()
+		optionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !sudokuBoard.isReadOnlyPreview && sudokuGame.hasSomethingToUndo()
 	}
 
 	override fun onResume() {
@@ -243,7 +243,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		imControlPanel.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		imControlPanelStatePersister.restoreState(imControlPanel)
-		if (!sudokuBoard.isReadOnly) {
+		if (!sudokuBoard.isReadOnlyPreview) {
 			sudokuBoard.invokeOnCellSelected()
 		}
 		updateTime()
@@ -445,8 +445,11 @@ class SudokuPlayActivity : ThemedActivity() {
 
 			OptionsMenuItems.HINT.id -> {
 				val nextStep = SudokuNextStep(applicationContext, sudokuGame.board)
-				val nextStepMsgList = nextStep.getNextStep()
-				NextStepDialogFragment(supportFragmentManager).show(nextStepMsgList[0])
+				val (nextStepMsgList, cellsToHighlight) = nextStep.getNextStep()
+				enableHighlightAndSelectFirst(cellsToHighlight)
+				val dialog = NextStepDialogFragment(supportFragmentManager)
+				dialog.show(nextStepMsgList[0])
+				dialog.onDismissCallback = { disableHighlight(cellsToHighlight) }
 				return true
 			}
 
@@ -454,11 +457,20 @@ class SudokuPlayActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
+	private fun enableHighlightAndSelectFirst(cellsToHighlight: List<Cell>) {
+		selectCell(cellsToHighlight[0])
+		cellsToHighlight.forEach { it.isHighlightedHint = true }
+	}
+
+	private fun disableHighlight(cellsToHighlight: List<Cell>) {
+		cellsToHighlight.forEach { it.isHighlightedHint = false }
+	}
+
 	private fun restartGame() {
 		// Restart game
 		sudokuGame.reset()
 		sudokuGame.start()
-		sudokuBoard.isReadOnly = false
+		sudokuBoard.isReadOnlyPreview = false
 		if (isShowTime) {
 			gameTimer.start()
 		}

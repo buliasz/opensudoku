@@ -143,10 +143,13 @@
  *
  */
 
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.game
 
 import android.content.Context
 import org.moire.opensudoku.R
+import org.moire.opensudoku.utils.forEachForEach
 
 
 /**
@@ -193,10 +196,11 @@ private const val boardSize = SudokuBoard.SUDOKU_SIZE
 class SudokuNextStep(private val context: Context, private val board: SudokuBoard) {
 
 	private val msgList = mutableListOf<String>()
+	private val cellsToHighlight = mutableListOf<Cell>()
 	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
 
 
-	fun getNextStep(): List<String> {
+	fun getNextStep(): Pair<List<String>, MutableList<Cell>> {
 
 		if (!checkCellsForWrongValue()
 
@@ -228,7 +232,7 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 			msgList.add(context.getString(R.string.next_step_not_found))
 		}
 
-		return msgList.reversed()
+		return msgList.reversed() to cellsToHighlight
 	}
 
 	private fun checkCellsForWrongValue(): Boolean {
@@ -247,6 +251,7 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 						"Wrong value: ${cell.value} in ${getCellAdr(row, col)}\n"
 							+ "-> enter value ${cell.solution} into ${getCellAdr(row, col)}"
 					)
+					cellsToHighlight.add(cell)
 					return true
 				}
 			}
@@ -273,6 +278,7 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 							+ "\n"
 							+ context.getString(R.string.next_step_missing_candidate_3)
 					)
+					cellsToHighlight.add(cell)
 					return true
 				}
 			}
@@ -296,6 +302,7 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 							"Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
 								+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
 						)
+						cellsToHighlight.add(cell)
 						return true
 					}
 				}
@@ -312,10 +319,8 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 		 * last cell in a house (row, column or box) without a value
 		 */
 
-		var stepFound = false
-
 		// loop over all house types
-		forAll@ for (houseType in HouseTypes.entries) {
+		for (houseType in HouseTypes.entries) {
 
 			// get all houses for the house type
 			val houseCellsArray = when (houseType) {
@@ -333,12 +338,13 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 					"Full House: ${houseType.houseAdr(emptyCell)}\n" +
 						"-> place value ${emptyCell.solution} into ${getCellAdr(emptyCell)}"
 				)
-				stepFound = true
-				break@forAll
+				cellsToHighlight.add(emptyCell)
+				return true
 			}
 		}
-		if (!stepFound) msgList.add("Check for full house done")
-		return stepFound
+
+		msgList.add("Check for full house done")
+		return false
 	}
 
 	private fun checkForNakedSingle(): Boolean {
@@ -349,9 +355,8 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 		 */
 
 		val cells = board.cells
-		var stepFound = false
 
-		forCells@ for (row in 0..<numRows) {
+		for (row in 0..<numRows) {
 			for (col in 0..<numCols) {
 				val cell = cells[row][col]
 				if (cell.value > 0) continue // cell has already a value
@@ -361,13 +366,14 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 						"Naked Single: ${candidates[0]} in ${getCellAdr(cell)}\n"
 							+ "-> enter value ${candidates[0]} into ${getCellAdr(cell)}"
 					)
-					stepFound = true
-					break@forCells
+					cellsToHighlight.add(cell)
+					return true
 				}
 			}
 		}
-		if (!stepFound) msgList.add("Check for naked single done")
-		return stepFound
+
+		msgList.add("Check for naked single done")
+		return false
 	}
 
 	private fun checkForHiddenSingle(): Boolean {
@@ -379,10 +385,9 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 		 * It could be that there are more than one hidden single in a house.
 		 * We take the first one ...
 		 */
-		var stepFound = false
 
 		// loop over all house types
-		forAll@ for (houseType in HouseTypes.entries) {
+		for (houseType in HouseTypes.entries) {
 
 			// get all houses for the house type
 			val houseCellsArray = when (houseType) {
@@ -392,7 +397,7 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 			}
 
 			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray) {
+			for (houseCells in houseCellsArray) {
 				val numberCountMap = mutableMapOf<Int, Int>()
 				val numberCellMap = mutableMapOf<Int, Cell>()
 				for (cell in houseCells.cells) {
@@ -413,13 +418,14 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 							+ " in ${houseType.houseAdr(cell)} / ${getCellAdr(cell)}\n"
 							+ "-> enter value $candidate into ${getCellAdr(cell)}"
 					)
-					stepFound = true
-					break@forAll
+					cellsToHighlight.add(cell)
+					return true
 				}
 			}
 		}
-		if (!stepFound) msgList.add("Check for hidden single done")
-		return stepFound
+
+		msgList.add("Check for hidden single done")
+		return false
 	}
 
 	private fun checkForNakedPair(): Boolean = checkForNakedGroup(2)
@@ -453,10 +459,8 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 		 *     -> in this case the candidates can also removed from the other house type
 		 */
 
-		var stepFound = false
-
 		// loop over all house types
-		forAll@ for (houseType in HouseTypes.entries) {
+		for (houseType in HouseTypes.entries) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
@@ -576,16 +580,15 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 							msg += "-> remove $key from ${getCellAdrList(value)}\n"
 						}
 						msgList.add(msg)
-						stepFound = true
-						break@forAll
+						cellsToHighlight.addAll(removeCellsMap.values.flatten())
+						return true
 					}
 				}
 			}
 		}
 
-		if (!stepFound) msgList.add("Check for naked/locked ${groupSizeNames[groupSize]}s done")
-		return stepFound
-
+		msgList.add("Check for naked/locked ${groupSizeNames[groupSize]}s done")
+		return false
 	}
 
 	private fun checkForHiddenPair(): Boolean = checkForHiddenGroup(2)
@@ -606,10 +609,9 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 		 */
 
 		val groupName = "Hidden ${groupSizeNames[groupSize]}"
-		var stepFound = false
 
 		// loop over all house types
-		forAll@ for (houseType in HouseTypes.entries) {
+		for (houseType in HouseTypes.entries) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
@@ -678,15 +680,15 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 							msg += "-> remove $number from ${getCellAdrList(cells)}\n"
 						}
 						msgList.add(msg)
-						stepFound = true
-						break@forAll
+						cellsToHighlight.addAll(removeCellsMap.values.flatten())
+						return true
 					}
 				}
 			}
 		}
 
-		if (!stepFound) msgList.add("Check for ${groupName}s done")
-		return stepFound
+		msgList.add("Check for ${groupName}s done")
+		return false
 
 	}
 
@@ -964,12 +966,14 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 							msg += "-> remove $candidate from ${getCellAdrList(entry.value)}\n"
 						}
 						msgList.add(msg)
-						//println(msg)
+						cellsToHighlight.addAll(cellsToWorkOn.values.flatten())
+						cellsToHighlight.addAll(wingCells)
 						return true
 					}
 				}
 			}
 		}
+
 		msgList.add("Check for $groupTypeName done")
 		return false
 	}
@@ -1005,13 +1009,9 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 
 		// create a list with all cells with two candidates
 		val cellsWithTwoCandidates = mutableListOf<Cell>()
-		for (row in 0..<numRows) {
-			for (col in 0..<numCols) {
-				val cell = cells[row][col]
-				if (cell.value > 0) continue // cell has already a value
-				if (cell.centralMarks.marksValues.size == 2) {
-					cellsWithTwoCandidates.add(cell)
-				}
+		cells.forEachForEach { cell ->
+			if (cell.value == 0 && cell.centralMarks.marksValues.size == 2) {
+				cellsWithTwoCandidates.add(cell)
 			}
 		}
 
@@ -1080,6 +1080,8 @@ class SudokuNextStep(private val context: Context, private val board: SudokuBoar
 						msg += "     wing = ${getCellAdr(wingCellB)} with $candidatesWingB\n"
 						msg += "-> remove $candidateC from ${getCellAdrList(cellsToWorkOn)}\n"
 						msgList.add(msg)
+						cellsToHighlight.addAll(cellsToWorkOn)
+						cellsToHighlight.addAll(listOf(wingCellB, wingCellA, pivotCell))
 						return true
 					}
 				}

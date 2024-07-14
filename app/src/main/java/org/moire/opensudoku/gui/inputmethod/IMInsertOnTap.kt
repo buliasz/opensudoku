@@ -191,7 +191,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			button.setNumbersPlaced(valuesUseCount[tag])
 		}
 		clearButton.isChecked = selectedNumber == 0
-		boardView.highlightedValue = if (boardView.isReadOnly) 0 else selectedNumber
+		boardView.highlightedValue = if (boardView.isReadOnlyPreview) 0 else selectedNumber
 	}
 
 	override fun onActivated() {
@@ -211,7 +211,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	private fun onSelectedNumberChanged() {
-		if (highlightSimilar && !boardView.isReadOnly) {
+		if (highlightSimilar && !boardView.isReadOnlyPreview) {
 			onSelectedNumberChangedListener?.invoke(selectedNumber)
 			boardView.highlightedValue = selectedNumber
 		}

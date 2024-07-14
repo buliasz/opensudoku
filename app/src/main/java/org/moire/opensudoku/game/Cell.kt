@@ -27,15 +27,13 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	// final solution of this cell
 	var solution: Int = 0
 
-	// true if current value matches final solution (if exists)
-	val matchesSolution: Boolean
-		get() = solution == 0 || value == solution
-
 	private val cellCollectionLock = Any()
 
 	// if cell is included in collection, here are some additional information
 	// about collection and cell's position in it
 	private var cellCollection: SudokuBoard? = null
+
+	var isHighlightedHint: Boolean = false
 
 	/**
 	 * Cell's row index within [SudokuBoard].
@@ -73,6 +71,10 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	var column: CellGroup? = null // column containing this cell
 		private set
 
+	// true if current value matches final solution (if exists)
+	val matchesSolution: Boolean
+		get() = solution == 0 || value == solution
+
 	/**
 	 * Creates empty editable cell.
 	 */
@@ -92,16 +94,16 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 * Called when `Cell` is added to [SudokuBoard].
 	 *
 	 * @param rowIndex Cell's row index within collection.
-	 * @param colIndex Cell's column index within collection.
+	 * @param columnIndex Cell's column index within collection.
 	 * @param sector   Reference to sector group in which cell is included.
 	 * @param row      Reference to row group in which cell is included.
 	 * @param column   Reference to column group in which cell is included.
 	 */
-	fun initCollection(cellCollection: SudokuBoard, rowIndex: Int, colIndex: Int, sector: CellGroup, row: CellGroup, column: CellGroup) {
+	fun initCollection(cellCollection: SudokuBoard, rowIndex: Int, columnIndex: Int, sector: CellGroup, row: CellGroup, column: CellGroup) {
 		synchronized(cellCollectionLock) { this.cellCollection = cellCollection }
 		this.rowIndex = rowIndex
-		this.columnIndex = colIndex
-		this.sectorIndex = ((this.rowIndex / 3 * 3) + (this.columnIndex / 3))
+		this.columnIndex = columnIndex
+		sectorIndex = ((this.rowIndex / 3 * 3) + (this.columnIndex / 3))
 		this.sector = sector
 		this.row = row
 		this.column = column
