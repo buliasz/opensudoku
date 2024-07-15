@@ -38,10 +38,10 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.SudokuNextStep
+import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
-import org.moire.opensudoku.gui.fragments.NextStepDialogFragment
+import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister
@@ -444,10 +444,10 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.HINT.id -> {
-				val nextStep = SudokuNextStep(applicationContext, sudokuGame.board)
-				val (nextStepMsgList, cellsToHighlight) = nextStep.getNextStep()
+				val nextStepHint = NextStepHint(applicationContext, sudokuGame.board)
+				val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
 				enableHighlightAndSelectFirst(cellsToHighlight)
-				val dialog = NextStepDialogFragment(supportFragmentManager)
+				val dialog = NextStepHintDialogFragment(supportFragmentManager)
 				dialog.show(nextStepMsgList[0])
 				dialog.onDismissCallback = { disableHighlight(cellsToHighlight) }
 				return true

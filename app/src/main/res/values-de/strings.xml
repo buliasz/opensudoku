@@ -195,7 +195,8 @@
     <string name="resume">Fortsetzen</string>
     <string name="show_puzzle_lists_on_startup_summary">Rätsellisten zum Start anzeigen und Titelbildschirm überspringen.</string>
     <string name="show_puzzle_lists_on_startup_title">Rätsellisten zum Start anzeigen</string>
-    <string name="solve_puzzle">Rätsel lösen</string>
+	<string name="solve_cell">Löse aktuelle Zelle</string>
+	<string name="solve_puzzle">Rätsel lösen</string>
     <string name="solve_puzzle_confirm">Möchten Sie die Lösung wirklich sehen?</string>
     <string name="sort">Sortieren</string>
     <string name="sort_creation_date">Erstellungsdatum</string>

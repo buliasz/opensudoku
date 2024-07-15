@@ -193,14 +193,14 @@ private const val numRows = SudokuBoard.SUDOKU_SIZE
 private const val numCols = SudokuBoard.SUDOKU_SIZE
 private const val boardSize = SudokuBoard.SUDOKU_SIZE
 
-class SudokuNextStep(private val context: Context, private val board: SudokuBoard) {
+class NextStepHint(private val context: Context, private val board: SudokuBoard) {
 
 	private val msgList = mutableListOf<String>()
 	private val cellsToHighlight = mutableListOf<Cell>()
 	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
 
 
-	fun getNextStep(): Pair<List<String>, MutableList<Cell>> {
+	fun getNextStepHint(): Pair<List<String>, MutableList<Cell>> {
 
 		if (!checkCellsForWrongValue()
 
