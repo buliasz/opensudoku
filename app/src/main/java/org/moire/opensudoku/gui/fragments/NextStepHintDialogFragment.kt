@@ -29,7 +29,7 @@ import androidx.fragment.app.FragmentManager
 import org.moire.opensudoku.R
 
 
-class NextStepDialogFragment(private val fragmentManager: FragmentManager) : DialogFragment() {
+class NextStepHintDialogFragment(private val fragmentManager: FragmentManager) : DialogFragment() {
 
 	var onDismissCallback: (() -> Unit)? = null
 	private var message: String? = null
