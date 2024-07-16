@@ -210,13 +210,13 @@ class SudokuPlayActivity : ThemedActivity() {
 		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
 		val highlightSimilarMarks = gameSettings.getString("highlight_similar_marks_mode", "values")
 		if (highlightSimilarCells) {
-			sudokuBoard.highlightSimilarCells = when (highlightSimilarMarks) {
+			sudokuBoard.highlightMode = when (highlightSimilarMarks) {
 				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
 				"cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
 				else -> HighlightMode.NUMBERS
 			}
 		} else {
-			sudokuBoard.highlightSimilarCells = HighlightMode.NONE
+			sudokuBoard.highlightMode = HighlightMode.NONE
 		}
 		sudokuGame.isRemoveMarksOnEntry = gameSettings.getBoolean("remove_marks_on_input", true)
 		sudokuGame.isCheckIndirectErrors = checkIndirectErrors
@@ -446,10 +446,10 @@ class SudokuPlayActivity : ThemedActivity() {
 			OptionsMenuItems.HINT.id -> {
 				val nextStepHint = NextStepHint(applicationContext, sudokuGame.board)
 				val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
-				enableHighlightAndSelectFirst(cellsToHighlight)
+				val savedHighlightMode = enableHighlightAndSelectFirst(cellsToHighlight)
 				val dialog = NextStepHintDialogFragment(supportFragmentManager)
 				dialog.show(nextStepMsgList[0])
-				dialog.onDismissCallback = { disableHighlight(cellsToHighlight) }
+				dialog.onDismissCallback = { disableHighlight(cellsToHighlight, savedHighlightMode) }
 				return true
 			}
 
@@ -457,15 +457,20 @@ class SudokuPlayActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
-	private fun enableHighlightAndSelectFirst(cellsToHighlight: List<Cell>) {
-		if (cellsToHighlight.isNotEmpty()) {
-			selectCell(cellsToHighlight[0])
+	private fun enableHighlightAndSelectFirst(cellsToHighlight: List<Cell>): HighlightMode {
+		if (cellsToHighlight.isEmpty()) {
+			return sudokuBoard.highlightMode
 		}
+		selectCell(cellsToHighlight[0])
+		val savedHighlightMode = sudokuBoard.highlightMode
+		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
 		cellsToHighlight.forEach { it.isHighlightedHint = true }
+		return savedHighlightMode
 	}
 
-	private fun disableHighlight(cellsToHighlight: List<Cell>) {
+	private fun disableHighlight(cellsToHighlight: List<Cell>, newHighlightMode: HighlightMode) {
 		cellsToHighlight.forEach { it.isHighlightedHint = false }
+		sudokuBoard.highlightMode = newHighlightMode
 	}
 
 	private fun restartGame() {

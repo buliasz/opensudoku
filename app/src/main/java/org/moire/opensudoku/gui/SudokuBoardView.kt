@@ -58,6 +58,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private var cellHeight = 0f
 	private var touchedCell: Cell? = null
 	internal var highlightedValue = 0
+		set(value) {
+			field = value
+			postInvalidate()
+		}
 	internal var highlightDirectlyWrongValues = true
 		set(value) {
 			field = value
@@ -70,7 +74,11 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
-	internal var highlightSimilarCells = HighlightMode.NONE
+	internal var highlightMode = HighlightMode.NONE
+		set(value) {
+			field = value
+			postInvalidate()
+		}
 	internal var isDoubleMarksEnabled: Boolean = true
 
 	private lateinit var game: SudokuGame
@@ -251,7 +259,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 							val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
 							val posY = cellTop + marksTop - marksAscent + markRow * paints[row][col][2].textSize
 
-							if (number == highlightedValue && highlightSimilarCells == HighlightMode.NUMBERS_AND_MARK_VALUES) {
+							if (number == highlightedValue && highlightMode == HighlightMode.NUMBERS_AND_MARK_VALUES) {
 								canvas.drawCircle(
 									posX + charWidth / 2f,
 									posY - paints[row][col][2].textSize * 0.38f,
@@ -328,15 +336,9 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	private fun shouldHighlightCell(cell: Cell): Boolean {
-		if (cell.isHighlightedHint) {
-			return true
-		}
-		if (highlightedValue == 0) {
-			return false
-		}
-		return when (highlightSimilarCells) {
+		return when (highlightMode) {
 			HighlightMode.NUMBERS, HighlightMode.NUMBERS_AND_MARK_VALUES -> {
-				cell.value == highlightedValue
+				highlightedValue != 0 && cell.value == highlightedValue
 			}
 
 			HighlightMode.NUMBERS_AND_MARK_CELLS -> {
@@ -345,6 +347,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				} else {
 					cell.centralMarks.hasNumber(highlightedValue) || cell.cornerMarks.hasNumber(highlightedValue)
 				}
+			}
+
+			HighlightMode.HINTS_ONLY -> {
+				cell.isHighlightedHint
 			}
 
 			else -> {
@@ -375,7 +381,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// Vertically align the central marks
 		val offsetY = bounds.height() + placement.ym * (cellHeight - bounds.height())
 
-		if (highlightSimilarCells == HighlightMode.NUMBERS_AND_MARK_VALUES) {
+		if (highlightMode == HighlightMode.NUMBERS_AND_MARK_VALUES) {
 			marks.forEachIndexed { index, value ->
 				if (value == highlightedValue) {
 					var valueXOffset = bounds.width().toFloat() / marks.size.toFloat() * (index.toFloat() + 0.5f)
@@ -792,6 +798,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		NUMBERS,
 		NUMBERS_AND_MARK_VALUES,
 		NUMBERS_AND_MARK_CELLS,
+		HINTS_ONLY,
 	}
 
 	companion object {

@@ -114,7 +114,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 		val highlightSimilarCells = sharedPreferences!!.getBoolean("highlight_similar_cells", true)
 		val highlightSimilarMarks = sharedPreferences!!.getString("highlight_similar_marks_mode", "values")
 		if (highlightSimilarCells) {
-			board.highlightSimilarCells = when (highlightSimilarMarks) {
+			board.highlightMode = when (highlightSimilarMarks) {
 				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
 				"cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
 				else -> HighlightMode.NUMBERS
