@@ -37,8 +37,9 @@ import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.NextStepHint
+import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment
@@ -457,19 +458,18 @@ class SudokuPlayActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
-	private fun enableHighlightAndSelectFirst(cellsToHighlight: List<Cell>): HighlightMode {
-		if (cellsToHighlight.isEmpty()) {
-			return sudokuBoard.highlightMode
-		}
-		selectCell(cellsToHighlight[0])
+	private fun enableHighlightAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Cell>>): HighlightMode {
 		val savedHighlightMode = sudokuBoard.highlightMode
 		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
-		cellsToHighlight.forEach { it.isHighlightedHint = true }
+
+		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let(::selectCell)
+		cellsToHighlight.forEach { (highlight, cellList) -> cellList.forEach { it.hintHighlight = highlight } }
+
 		return savedHighlightMode
 	}
 
-	private fun disableHighlight(cellsToHighlight: List<Cell>, newHighlightMode: HighlightMode) {
-		cellsToHighlight.forEach { it.isHighlightedHint = false }
+	private fun disableHighlight(cellsToHighlight: Map<HintHighlight, List<Cell>>, newHighlightMode: HighlightMode) {
+		cellsToHighlight.forEach { (_, cellList) -> cellList.forEach { it.hintHighlight = HintHighlight.NONE } }
 		sudokuBoard.highlightMode = newHighlightMode
 	}
 

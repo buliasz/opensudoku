@@ -34,6 +34,7 @@ import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.utils.splitToN
@@ -224,15 +225,12 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				}
 
 				// Highlight this cell if (a) we're highlighting cells in the same row/column as the touched cell, and (b) this cell is in that row or column.
-				val touchedCell = touchedCell
-				if (highlightTouchedCell && touchedCell != null) {
-					val touchedRow = touchedCell.rowIndex
-					val touchedCol = touchedCell.columnIndex
-					if (row == touchedRow || col == touchedCol) {
-						paints[row][col][0] = backgroundTouched
-						paints[row][col][1] = textTouched
-						paints[row][col][2] = textMarkTouched
-					}
+				if ((highlightTouchedCell && (row == touchedCell?.rowIndex || col == touchedCell?.columnIndex))
+					|| (highlightMode == HighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.WING)
+				) {
+					paints[row][col][0] = backgroundTouched
+					paints[row][col][1] = textTouched
+					paints[row][col][2] = textMarkTouched
 				}
 
 				// Draw the cell background
@@ -284,6 +282,26 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 						}
 					}
 				}
+
+				// highlight selected cell
+				if ((!isReadOnlyPreview && cell == selectedCell)
+					|| (highlightMode == HighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.TARGET)
+				) {
+					cellLeft = (col * cellWidth).roundToInt() + paddingLeft
+					cellTop = (row * cellHeight).roundToInt() + paddingTop
+
+					// The stroke is drawn half inside and half outside the given cell. Compensate by adjusting the cell's bounds by half the
+					// stroke width to move it entirely inside the cell.
+					val halfStrokeWidth = backgroundFocused.strokeWidth / 2
+					backgroundFocused.alpha = 128
+					canvas.drawRect(
+						cellLeft + halfStrokeWidth,
+						cellTop + halfStrokeWidth,
+						cellLeft + cellWidth - halfStrokeWidth,
+						cellTop + cellHeight - halfStrokeWidth,
+						backgroundFocused
+					)
+				}
 			}
 		}
 
@@ -314,25 +332,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			canvas.drawRect(paddingLeft.toFloat(), y - sectorLineWidth1, width.toFloat(), y + sectorLineWidth2, sectorLinePaint)
 			r += 3
 		}
-
-		// highlight selected cell
-		val selectedCell = selectedCell
-		if (!isReadOnlyPreview && selectedCell != null) {
-			cellLeft = (selectedCell.columnIndex * cellWidth).roundToInt() + paddingLeft
-			cellTop = (selectedCell.rowIndex * cellHeight).roundToInt() + paddingTop
-
-			// The stroke is drawn half inside and half outside the given cell. Compensate by adjusting the cell's bounds by half the
-			// stroke width to move it entirely inside the cell.
-			val halfStrokeWidth = backgroundFocused.strokeWidth / 2
-			backgroundFocused.alpha = 128
-			canvas.drawRect(
-				cellLeft + halfStrokeWidth,
-				cellTop + halfStrokeWidth,
-				cellLeft + cellWidth - halfStrokeWidth,
-				cellTop + cellHeight - halfStrokeWidth,
-				backgroundFocused
-			)
-		}
 	}
 
 	private fun shouldHighlightCell(cell: Cell): Boolean {
@@ -350,7 +349,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			}
 
 			HighlightMode.HINTS_ONLY -> {
-				cell.isHighlightedHint
+				cell.hintHighlight == HintHighlight.BASE
 			}
 
 			else -> {

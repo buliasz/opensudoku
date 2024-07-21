@@ -20,6 +20,13 @@ package org.moire.opensudoku.game
 
 import java.util.StringTokenizer
 
+enum class HintHighlight {
+	NONE,
+	BASE,
+	WING,
+	TARGET,
+}
+
 /**
  * Sudoku cell. Every cell has a value, set of marks attached to it and a basic state (whether it is editable and valid).
  */
@@ -33,7 +40,7 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	// about collection and cell's position in it
 	private var cellCollection: SudokuBoard? = null
 
-	var isHighlightedHint: Boolean = false
+	var hintHighlight: HintHighlight = HintHighlight.NONE
 
 	/**
 	 * Cell's row index within [SudokuBoard].
