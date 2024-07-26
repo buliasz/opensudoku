@@ -20,7 +20,6 @@ package org.moire.opensudoku.gui
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -51,8 +50,7 @@ class TitleScreenActivity : ThemedActivity() {
 		setupResumeButton()
 		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
 		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
-		val factory = LayoutInflater.from(this)
-		aboutDialog = AboutDialogFragment(factory)
+		aboutDialog = AboutDialogFragment()
 
 		// check the preference to skip the title screen and launch the folder list activity directly
 		if (firstOnCreate) {

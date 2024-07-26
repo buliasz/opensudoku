@@ -24,7 +24,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -80,11 +79,10 @@ class FolderListActivity : ThemedActivity() {
 		recyclerView.layoutManager = LinearLayoutManager(this)
 		registerForContextMenu(recyclerView)
 
-		val factory = LayoutInflater.from(this)
-		aboutDialog = AboutDialogFragment(factory)
-		addFolderDialog = AddFolderDialogFragment(factory, database, ::updateList)
+		aboutDialog = AboutDialogFragment()
+		addFolderDialog = AddFolderDialogFragment(database, ::updateList)
 		deleteFolderDialog = DeleteFolderDialogFragment(database, ::updateList)
-		renameFolderDialog = RenameFolderDialogFragment(factory, database, ::updateList)
+		renameFolderDialog = RenameFolderDialogFragment(database, ::updateList)
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog(this).showOnFirstRun()

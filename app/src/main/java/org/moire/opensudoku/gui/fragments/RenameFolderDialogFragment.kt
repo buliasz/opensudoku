@@ -21,7 +21,6 @@ package org.moire.opensudoku.gui.fragments
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
@@ -29,7 +28,6 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 
 class RenameFolderDialogFragment(
-	private val factory: LayoutInflater,
 	private val database: SudokuDatabase,
 	val updateList: () -> Unit,
 ) : DialogFragment() {
@@ -37,7 +35,7 @@ class RenameFolderDialogFragment(
 	var renameFolderID: Long = 0
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val renameFolderView = factory.inflate(R.layout.folder_name, null)
+		val renameFolderView = layoutInflater.inflate(R.layout.folder_name, null)
 		val renameFolderNameInput = renameFolderView.findViewById<TextView>(R.id.name)
 		val folder = database.getFolderInfo(renameFolderID)
 		val folderName = folder?.name ?: ""

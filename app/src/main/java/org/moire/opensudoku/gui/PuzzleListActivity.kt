@@ -23,7 +23,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -126,9 +125,7 @@ class PuzzleListActivity : ThemedActivity() {
 		sortDialog = SortDialogFragment(listSorter, settings, ::updateList)
 		resetAllDialog = ResetAllDialogFragment(database, folderID, ::updateList)
 		copyToClpDialog = CopyToClpDialogFragment(database, clipboard)
-
-		val factory = LayoutInflater.from(this)
-		editUserNoteDialog = EditUserNoteDialogFragment(factory, database, ::updateList)
+		editUserNoteDialog = EditUserNoteDialogFragment(database, ::updateList)
 
 		scanActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
 			if (result.resultCode == RESULT_OK && result.data?.getStringExtra(Tag.CELL_COLLECTION) != null) {

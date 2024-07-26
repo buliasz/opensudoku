@@ -21,7 +21,6 @@ package org.moire.opensudoku.gui.fragments
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
@@ -29,7 +28,6 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 
 class EditUserNoteDialogFragment(
-	private val factory: LayoutInflater,
 	private val database: SudokuDatabase,
 	val updateList: () -> Unit
 ) :
@@ -38,7 +36,7 @@ class EditUserNoteDialogFragment(
 	lateinit var currentValue: String
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val userNoteView = factory.inflate(R.layout.sudoku_list_item_user_note, null)
+		val userNoteView = layoutInflater.inflate(R.layout.sudoku_list_item_user_note, null)
 		val editUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
 		editUserNoteInput.text = currentValue
 

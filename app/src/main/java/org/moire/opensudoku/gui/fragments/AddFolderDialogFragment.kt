@@ -21,7 +21,6 @@ package org.moire.opensudoku.gui.fragments
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
@@ -30,12 +29,11 @@ import org.moire.opensudoku.db.SudokuDatabase
 import java.time.Instant
 
 class AddFolderDialogFragment(
-	private val factory: LayoutInflater,
 	private val database: SudokuDatabase,
 	val updateList: () -> Unit
 ) : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val addFolderView = factory.inflate(R.layout.folder_name, null)
+		val addFolderView = layoutInflater.inflate(R.layout.folder_name, null)
 		val addFolderNameInput = addFolderView.findViewById<TextView>(R.id.name)
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_add)
