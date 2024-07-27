@@ -17,12 +17,16 @@
  */
 
 /**
- * This calls tries to find teh next step to solve the puzzle.
+ * This function getNextStepHint() tries to find the next step to solve the puzzle.
  * Data used to find the next step:
  * 	- value of the cells
  * 		- given and entered
  * 	- the central marks, the corner marks are not used
  *  - solutions value for the cell
+ *
+ * The output to user is on one hand a message with the main details to understand the
+ * used strategy and on the other highlighted cells to see the region, the cause and the target
+ * of the used strategy.
  *
  * Check to be done up front:
  *
@@ -119,18 +123,26 @@
  *
  *  - ...
  *
+ *
+ *  - checks done before:
+ *  	- check cell for wrong value
+ *  	- check central marks for missing of the solution value for the cell
+ *  	- check central marks for obsolete value
+ *
  *  - implemented:
  *  	- full house
  *  	- naked single
  *  	- hidden single
- *  	- naked pair / locked pair
- *  	- hidden pair
- *  	- pointing pairs and triples
- *  	- claiming pairs and triples  (box line reduction)
- *  	- naked triples / locked triples
- *  	- hidden triples
- *  	- naked quads
- *  	- hidden quads
+ *  	- naked group
+ *  		- naked pair / locked pair
+ *  		- naked triples / locked triples
+ *  		- naked quads
+ *  	- hidden group
+ * 	 		- hidden pair
+ *  		- hidden triples
+ *  		- hidden quads
+ *  	- pointing pairs and triples  (line -> box reduction) Locked Candidates Type 1
+ *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings
  *  	- y-wings (xy-wings)
  *
@@ -194,7 +206,16 @@ private const val boardSize = SudokuBoard.SUDOKU_SIZE
 class NextStepHint(private val context: Context, private val board: SudokuBoard) {
 
 	private val msgList = mutableListOf<String>()
+	/* 	cellsToHighlight
+		cellsToHighlight contains for each map all cells even if they are also in another map
+	    Example for "hidden pairs":
+		- the REGION-map contains all cells including the CAUSE-cells and the TARGET-cells
+		- the CAUSE-map contains the TARGET-cells too
+		- the TARGET-map contains only the TARGET-cells
+		The program logic to highlight the cells must take care of this.
+	*/
 	private val cellsToHighlight = mutableMapOf<HintHighlight, List<Cell>>()
+
 	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
 
 
@@ -246,7 +267,6 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						"Wrong value: ${cell.value} in ${getCellAdr(cell)}\n"
 							+ "-> enter value ${cell.solution} into ${getCellAdr(cell)}"
 					)
-
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return@checkCellsForWrongValue true
 				}
@@ -272,7 +292,6 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 							+ "\n"
 							+ context.getString(R.string.next_step_missing_candidate_3)
 					)
-
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return@checkCandidatesForMissingSolutionValue true
 				}
@@ -296,9 +315,10 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 								"Obsolete candidate: $candidate in ${getCellAdr(cell)}\n"
 									+ "-> remove candidate $candidate from ${getCellAdr(cell)}"
 							)
-
-							cellsToHighlight[HintHighlight.BASE] = group.cells.toList()
-							cellsToHighlight[HintHighlight.WING] = group.cells.filter { it.value == candidate }
+							cellsToHighlight[HintHighlight.REGION] = group.cells.toList()
+							cellsToHighlight[HintHighlight.CAUSE] = group.cells
+								.filter { it.value == candidate }
+								.toList()
 							cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 							return@checkCandidatesForObsoleteValue true
 						}
@@ -336,8 +356,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 					"Full House: ${houseType.houseAdr(emptyCell)}\n" +
 						"-> place value ${emptyCell.solution} into ${getCellAdr(emptyCell)}"
 				)
-
-				cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
+				cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
+				cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell)
 				cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell)
 				return true
 			}
@@ -363,7 +383,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						"Naked Single: ${candidates[0]} in ${getCellAdr(cell)}\n"
 							+ "-> enter value ${candidates[0]} into ${getCellAdr(cell)}"
 					)
-
+					cellsToHighlight[HintHighlight.REGION] = listOf(cell)
+					cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return@checkForNakedSingle true
 				}
@@ -378,7 +399,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 
 		/*
 		 * hidden single
-		 * Create a list with the count of all candidate numbers.
+		 * Create a list with the count of all candidate numbers for a house.
 		 * Filter the counts for all numbers with the count 1.
 		 * It could be that there are more than one hidden single in a house.
 		 * We take the first one ...
@@ -416,8 +437,9 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 							+ " in ${houseType.houseAdr(cell)} / ${getCellAdr(cell)}\n"
 							+ "-> enter value $candidate into ${getCellAdr(cell)}"
 					)
-
-					cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
+					cellsToHighlight[HintHighlight.REGION] = houseCells.cells
+						.filterNot { it == cell }.toList()
+					cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return true
 				}
@@ -473,6 +495,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 			forHouse@ for (houseCells in houseCellsArray) {
 				var groupTypeName = "Naked"
 				var houseAdr = houseType.houseAdr(houseCells.cells[0])
+				val regionCells = arrayListOf<Cell>()
+				regionCells.addAll(houseCells.cells)
 
 				// create a list with needed solution values (= allowed candidates)
 				var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
@@ -520,6 +544,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 								if (cellsFoundInBoxList.size == 1) {
 									groupTypeName = "Locked"
 									val boxCells = board.getHousesSectors()[cellsFoundInBoxList.elementAt(0)].cells
+									regionCells.addAll(boxCells)
 									boxCells
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
@@ -535,6 +560,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 								if (cellsFoundInRowList.size == 1) {
 									groupTypeName = "Locked"
 									val rowCells = board.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
+									regionCells.addAll(rowCells)
 									rowCells
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
@@ -547,6 +573,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 								if (cellsFoundInColList.size == 1) {
 									groupTypeName = "Locked"
 									val colCells = board.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
+									regionCells.addAll(colCells)
 									colCells
 										.filter { it.value == 0 }
 										.filter { it !in cellsFound }
@@ -577,9 +604,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 							msg += "-> remove $key from ${getCellAdrList(value)}\n"
 						}
 						msgList.add(msg)
-
-						cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.WING] = cellsToCheck.toList()
+						cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+						cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
 						cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
 						return true
 					}
@@ -681,8 +707,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						}
 						msgList.add(msg)
 
-						cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.WING] = cellsFound.toList()
+						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
+						cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
 						cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
 						return true
 					}
@@ -713,6 +739,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 
 		// loop over all houses in the house type
 		forHouse@ for (houseCells in houseCellsArray) {
+			val regionCells = arrayListOf<Cell>()
+			regionCells.addAll(houseCells.cells)
 
 			// loop over all cells in the house and create a number-cell-map
 			var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
@@ -746,13 +774,16 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						.filter { it.value == 0 }
 						.filter { it.centralMarks.hasNumber(number) }
 					if (cellsToWorkOn.isNotEmpty()) {
-						val msg = "$groupTypeName ${groupSizeNames[cells.size]}: " +
-							"$number in ${houseType.houseAdr(cells[0])} / ${HouseTypes.ROW.houseAdr(cells[0])} / ${getCellAdrList(cells)}\n" +
-							"-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
+						regionCells.addAll(cells[0].row!!.cells)
+						var msg = ""
+						msg += "$groupTypeName ${groupSizeNames[cells.size]}: "
+						msg += "$number in ${houseType.houseAdr(cells[0])}"
+						msg += "/ ${HouseTypes.ROW.houseAdr(cells[0])}"
+						msg += "/ ${getCellAdrList(cells)}\n"
+						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
 						msgList.add(msg)
-
-						cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.WING] = cells
+						cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+						cellsToHighlight[HintHighlight.CAUSE] = cells
 						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
 						return true
 					}
@@ -764,6 +795,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						.filter { it.value == 0 }
 						.filter { it.centralMarks.hasNumber(number) }
 					if (cellsToWorkOn.isNotEmpty()) {
+						regionCells.addAll(cells[0].column!!.cells)
 						var msg = ""
 						msg += "$groupTypeName ${groupSizeNames[cells.size]}:"
 						msg += " $number in ${houseType.houseAdr(cells[0])}"
@@ -771,9 +803,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						msg += " / ${getCellAdrList(cells)}\n"
 						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
 						msgList.add(msg)
-
-						cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.WING] = cells
+						cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+						cellsToHighlight[HintHighlight.CAUSE] = cells
 						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
 						return true
 					}
@@ -789,9 +820,9 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 
 		/** Intersection Removal - Claiming Pair/Triple (LINE->BOX Interaction)
 		 *
-		 * Check if an candidate number exits in a box only in one row or column.
+		 * Check if an candidate number exits in an row or column only in one box.
 		 * If this is the case, these means that this candidate number will
-		 * in this box only in this row or column.
+		 * at the end in this box only in this row or column.
 		 * You can delete all candidate with this number from the cells
 		 * from all other rows or columns inside of the box.
 		 *
@@ -813,6 +844,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 
 			// loop over all houses in the house type
 			forHouse@ for (houseCells in houseCellsArray) {
+				val regionCells = arrayListOf<Cell>()
+				regionCells.addAll(houseCells.cells)
 
 				// loop over all cells in the house and create a number-cell-map
 				var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
@@ -842,7 +875,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 				forCount@ for ((number, cells) in numberCellsMap) {
 
 					// all cells in the same box?
-					val cellBoxes = cells.map { ((it.rowIndex / 3 * 3) + (it.columnIndex / 3)) }.toSet()
+					val cellBoxes = cells.map { it.sectorIndex }.toSet()
 					if (cellBoxes.size == 1) {
 						val boxCells = cells[0].sector!!.cells.toList()
 						val cellsToWorkOn = boxCells
@@ -851,6 +884,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 							.filter { it.centralMarks.hasNumber(number) }
 
 						if (cellsToWorkOn.isNotEmpty()) {
+							regionCells.addAll(cells[0].sector!!.cells)
 							var msg = ""
 							msg += "$groupTypeName ${groupSizeNames[cells.size]}:"
 							msg += " $number in ${HouseTypes.BOX.houseAdr(cells[0])}"
@@ -858,9 +892,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 							msg += " / ${getCellAdrList(cells)}\n"
 							msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
 							msgList.add(msg)
-
-							cellsToHighlight[HintHighlight.BASE] = houseCells.cells.toList()
-							cellsToHighlight[HintHighlight.WING] = boxCells
+							cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+							cellsToHighlight[HintHighlight.CAUSE] = cells
 							cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
 							return true
 						}
@@ -981,8 +1014,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 							baseCells.addAll(it.row?.cells.orEmpty())
 							baseCells.addAll(it.column?.cells.orEmpty())
 						}
-						cellsToHighlight[HintHighlight.BASE] = baseCells.toList()
-						cellsToHighlight[HintHighlight.WING] = wingCells
+						cellsToHighlight[HintHighlight.REGION] = baseCells.toList()
+						cellsToHighlight[HintHighlight.CAUSE] = wingCells
 						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten()
 						return true
 					}
@@ -1063,10 +1096,12 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						) continue@forWingCellA
 						// Y-Wing found
 						// search for cells to work on for C witch can be removed
+						var visibleCells = mutableListOf<Cell>()
 						var visibleCellsWingA = mutableListOf<Cell>()
 						visibleCellsWingA.addAll(wingCellA.row!!.cells.toList())
 						visibleCellsWingA.addAll(wingCellA.column!!.cells.toList())
 						visibleCellsWingA.addAll(wingCellA.sector!!.cells.toList())
+						visibleCells.addAll(visibleCellsWingA)
 						visibleCellsWingA = visibleCellsWingA
 							.filterNot { it in listOf(wingCellA, wingCellB) }
 							.filter { it.value < 1 }
@@ -1077,6 +1112,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						visibleCellsWingB.addAll(wingCellB.row!!.cells.toList())
 						visibleCellsWingB.addAll(wingCellB.column!!.cells.toList())
 						visibleCellsWingB.addAll(wingCellB.sector!!.cells.toList())
+						visibleCells = visibleCells.intersect(visibleCellsWingB).toMutableList()
 						visibleCellsWingB = visibleCellsWingB
 							.filterNot { it in listOf(wingCellA, wingCellB) }
 							.filter { it.value < 1 }
@@ -1097,8 +1133,8 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 						msg += "-> remove $candidateC from ${getCellAdrList(cellsToWorkOn)}\n"
 						msgList.add(msg)
 
-						cellsToHighlight[HintHighlight.BASE] = visibleCellsWingA.union(visibleCellsWingB).toList()
-						cellsToHighlight[HintHighlight.WING] = listOf(wingCellB, wingCellA, pivotCell)
+						cellsToHighlight[HintHighlight.REGION] = visibleCells
+						cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellB, wingCellA, pivotCell)
 						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
 						return true
 					}

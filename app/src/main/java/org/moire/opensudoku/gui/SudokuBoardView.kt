@@ -226,7 +226,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 				// Highlight this cell if (a) we're highlighting cells in the same row/column as the touched cell, and (b) this cell is in that row or column.
 				if ((highlightTouchedCell && (row == touchedCell?.rowIndex || col == touchedCell?.columnIndex))
-					|| (highlightMode == HighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.WING)
+					|| (highlightMode == HighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.CAUSE)
 				) {
 					paints[row][col][0] = backgroundTouched
 					paints[row][col][1] = textTouched
@@ -349,7 +349,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			}
 
 			HighlightMode.HINTS_ONLY -> {
-				cell.hintHighlight == HintHighlight.BASE
+				cell.hintHighlight == HintHighlight.REGION
 			}
 
 			else -> {
