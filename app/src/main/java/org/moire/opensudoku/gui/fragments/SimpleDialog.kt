@@ -31,7 +31,7 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import org.moire.opensudoku.R
 
-class SimpleDialog(private val fragmentManager: FragmentManager) : DialogFragment(), DialogInterface.OnClickListener {
+class SimpleDialog : DialogFragment(), DialogInterface.OnClickListener {
 	@StringRes var messageId: Int = 0
 	var message: String? = null
 	@DrawableRes var iconId: Int = 0
@@ -71,18 +71,18 @@ class SimpleDialog(private val fragmentManager: FragmentManager) : DialogFragmen
 		return builder.create()
 	}
 
-	fun show() {
-		show(fragmentManager, this.javaClass.simpleName)
+	fun show(manager: FragmentManager) {
+		super.show(manager, null)
 	}
 
-	fun show(@StringRes messageId: Int) {
+	fun show(manager: FragmentManager, @StringRes messageId: Int) {
 		this.messageId = messageId
-		show()
+		super.show(manager, null)
 	}
 
-	fun show(message: String) {
+	override fun show(manager: FragmentManager, message: String?) {
 		this.message = message
-		show()
+		super.show(manager, null)
 	}
 
 	override fun onClick(dialog: DialogInterface?, whichButton: Int) {

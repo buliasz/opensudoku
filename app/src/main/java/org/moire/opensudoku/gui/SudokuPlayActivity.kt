@@ -91,10 +91,10 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuBoard.isReadOnlyPreview = (true)
 		if (sudokuGame.usedSolver()) {
 			sudokuGame.playingDuration = 0
-			SimpleDialog(supportFragmentManager).show(R.string.used_solver)
+			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
 
 		} else {
-			with(SimpleDialog(supportFragmentManager)) {
+			with(SimpleDialog()) {
 				iconId = R.drawable.ic_info
 				titleId = R.string.well_done
 				message = this@SudokuPlayActivity.getString(
@@ -103,7 +103,7 @@ class SudokuPlayActivity : ThemedActivity() {
 					sudokuGame.mistakeCounter
 				)
 				positiveButtonCallback = ::finish
-				show()
+				show(supportFragmentManager)
 			}
 		}
 	}
@@ -316,21 +316,21 @@ class SudokuPlayActivity : ThemedActivity() {
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
 			OptionsMenuItems.RESET.id -> {
-				with(SimpleDialog(supportFragmentManager)) {
+				with(SimpleDialog()) {
 					iconId = R.drawable.ic_restore
 					messageId = R.string.restart_confirm
 					positiveButtonCallback = ::restartGame
-					show()
+					show(supportFragmentManager)
 				}
 				return true
 			}
 
 			OptionsMenuItems.CLEAR_ALL_MARKS.id -> {
-				with(SimpleDialog(supportFragmentManager)) {
+				with(SimpleDialog()) {
 					iconId = R.drawable.ic_delete
 					messageId = R.string.clear_all_marks_confirm
 					positiveButtonCallback = sudokuGame::clearAllMarksManual
-					show()
+					show(supportFragmentManager)
 				}
 				return true
 			}
@@ -377,71 +377,71 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.UNDO_TO_CHECKPOINT.id -> {
-				with(SimpleDialog(supportFragmentManager)) {
+				with(SimpleDialog()) {
 					iconId = R.drawable.ic_undo
 					messageId = R.string.undo_to_checkpoint_confirm
 					positiveButtonCallback = {
 						sudokuGame.undoToCheckpoint()
 						selectLastCommandCell()
 					}
-					show()
+					show(supportFragmentManager)
 				}
 				return true
 			}
 
 			OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id -> {
 				if (sudokuGame.solutionCount > 1) {
-					SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_multiple_solutions)
+					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 				} else if (sudokuGame.solutionCount < 1) {
-					SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_no_solution)
+					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 				} else {
-					with(SimpleDialog(supportFragmentManager)) {
+					with(SimpleDialog()) {
 						iconId = R.drawable.ic_undo
 						messageId = R.string.undo_to_before_mistake_confirm
 						positiveButtonCallback = {
 							sudokuGame.undoToBeforeMistake()
 							selectLastCommandCell()
 						}
-						show()
+						show(supportFragmentManager)
 					}
 				}
 				return true
 			}
 
 			OptionsMenuItems.SOLVE_PUZZLE.id -> {
-				with(SimpleDialog(supportFragmentManager)) {
+				with(SimpleDialog()) {
 					messageId = R.string.solve_puzzle_confirm
 					positiveButtonCallback = {
 						val numberOfSolutions = sudokuGame.solve()
 						if (numberOfSolutions == 0) {
-							SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_no_solution)
+							SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 						} else if (numberOfSolutions > 1) {
-							SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_multiple_solutions)
+							SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 						}
 					}
-					show()
+					show(supportFragmentManager)
 				}
 				return true
 			}
 
 			OptionsMenuItems.SOLVE_CELL.id -> {
-				with(SimpleDialog(supportFragmentManager)) {
+				with(SimpleDialog()) {
 					messageId = R.string.hint_confirm
 					positiveButtonCallback = {
 						val cell = sudokuBoard.selectedCell
 						if (cell != null && cell.isEditable) {
 							if (sudokuGame.solutionCount > 1) {
-								SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_multiple_solutions)
+								SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 							} else if (sudokuGame.solutionCount < 1) {
-								SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_no_solution)
+								SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 							} else {
 								sudokuGame.solveCell(cell)
 							}
 						} else {
-							SimpleDialog(supportFragmentManager).show(R.string.cannot_give_hint)
+							SimpleDialog().show(supportFragmentManager, R.string.cannot_give_hint)
 						}
 					}
-					show()
+					show(supportFragmentManager)
 				}
 				return true
 			}

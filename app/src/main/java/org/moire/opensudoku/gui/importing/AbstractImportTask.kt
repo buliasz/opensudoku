@@ -87,11 +87,11 @@ abstract class AbstractImportTask {
 		}
 
 		val folderId = if (foldersUsed.size == 1) folder.id else -1
-		with(SimpleDialog(supportFragmentManager)) {
+		with(SimpleDialog()) {
 			titleId = R.string.import_title
 			message = resultMessage
 			onDismiss = { onImportFinished(isSuccess, folderId) }
-			show()
+			show(supportFragmentManager)
 		}
 	}
 

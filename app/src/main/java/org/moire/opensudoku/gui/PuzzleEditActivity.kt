@@ -175,15 +175,15 @@ class PuzzleEditActivity : ThemedActivity() {
 			OptionsMenuItems.CHECK_VALIDITY.id -> {
 				when (getNumberOfSolutions()) {
 					1 -> {
-						SimpleDialog(supportFragmentManager).show(R.string.puzzle_solvable)
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_solvable)
 					}
 
 					0 -> {
-						SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_no_solution)
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 					}
 
 					else -> {
-						SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_multiple_solutions)
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 					}
 				}
 				return true
@@ -238,7 +238,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
-		val dialog = with(SimpleDialog(supportFragmentManager)) {
+		val dialog = with(SimpleDialog()) {
 			positiveButtonString = R.string.save
 			positiveButtonCallback = {
 				savePuzzle()
@@ -259,11 +259,13 @@ class PuzzleEditActivity : ThemedActivity() {
 		val numberOfSolutions = getNumberOfSolutions()
 		if (numberOfSolutions == 0) {
 			dialog.show(
+				supportFragmentManager,
 				applicationContext.getString(R.string.puzzle_has_no_solution) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		} else if (numberOfSolutions > 1) {
 			dialog.show(
+				supportFragmentManager,
 				applicationContext.getString(R.string.puzzle_has_multiple_solutions) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
@@ -273,16 +275,15 @@ class PuzzleEditActivity : ThemedActivity() {
 		val existingPuzzle = database.findPuzzle(newPuzzle.board)
 		if (existingPuzzle != null) {
 			dialog.show(
-				applicationContext.getString(
-					R.string.puzzle_already_exists,
-					database.getFolderInfo(existingPuzzle.folderId)?.name
-				) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
+				supportFragmentManager,
+				applicationContext.getString(R.string.puzzle_already_exists, database.getFolderInfo(existingPuzzle.folderId)?.name)
+					+ "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		}
 
 		if (askAndFinish) {
-			dialog.show(applicationContext.getString(R.string.press_ok_to_save))
+			dialog.show(supportFragmentManager, R.string.press_ok_to_save)
 			return
 		}
 

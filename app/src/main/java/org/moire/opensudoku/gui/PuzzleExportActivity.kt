@@ -84,14 +84,14 @@ class PuzzleExportActivity : ThemedActivity() {
 	}
 
 	private fun startExportToFileTask(uri: Uri) {
-		val finishDialog = SimpleDialog(supportFragmentManager)
+		val finishDialog = SimpleDialog()
 		finishDialog.onDismiss = ::finish
 		fileExportTask.onExportFinishedListener = { result ->
 			withContext(Dispatchers.Main) {
 				if (result?.isSuccess == true) {
-					finishDialog.show(getString(R.string.puzzles_have_been_exported, result.filename))
+					finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported, result.filename))
 				} else {
-					finishDialog.show(getString(R.string.unknown_export_error))
+					finishDialog.show(supportFragmentManager, R.string.unknown_export_error)
 				}
 			}
 		}
@@ -99,7 +99,7 @@ class PuzzleExportActivity : ThemedActivity() {
 			exportParams.fileOutputStream = contentResolver.openOutputStream(uri)
 			exportParams.filename = uri.getFileName(contentResolver)
 		} catch (e: FileNotFoundException) {
-			finishDialog.show(R.string.unknown_export_error)
+			finishDialog.show(supportFragmentManager, R.string.unknown_export_error)
 		}
 
 

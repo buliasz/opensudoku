@@ -91,7 +91,7 @@ class FolderListActivity : ThemedActivity() {
 		}
 		RenameFolderDialogFragment.setListener(this) { newName ->
 			if (database.folderExists(newName)) {
-				SimpleDialog(supportFragmentManager).show(R.string.folder_already_exists)
+				SimpleDialog().show(supportFragmentManager, R.string.folder_already_exists)
 			} else {
 				database.renameFolder(renameFolderID, newName)
 				updateList()
