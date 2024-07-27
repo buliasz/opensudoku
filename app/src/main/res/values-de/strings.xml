@@ -90,7 +90,7 @@
     <string name="welcome">Willkommen</string>
     <string name="hint">Hinweis</string>
     <string name="help">Hilfe</string>
-    <string name="that_is_all">Das ist alles!</string>
+    <string name="that_is_all">Das ist alles</string>
     <string name="first_run_hint">Es stehen verschiedene Eingabe-Modi zum Lösen der Sudoku-Rätsel zur Verfügung. Um Sie
 		mit diesen Modi vertraut zu machen, sehen Sie nun eine kurze Einführung.\n\nSie können diesen Hilfe-Text in den
 		Spiel-Einstellungen deaktivieren.\n
@@ -130,7 +130,7 @@
     <string name="show_hints">Zeige Bedienungsanleitung</string>
     <string name="show_hints_summary">Zeige Bedienungsanleitung beim ersten Start</string>
     <string name="show_time">Zeige Spielzeit</string>
-    <string name="show_time_summary">Zeige die Spielzeit, während das Spiel läuft.</string>
+    <string name="show_time_summary">Zeit während eines Spieles anzeigen.</string>
     <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert.</string>
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert.</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
@@ -171,7 +171,7 @@
     <string name="show_number_totals_summary">Zeigt auf der Tastatur, wie oft die jeweilige Zahl schon gesetzt wurde.</string>
     <string name="undo_to_checkpoint">Zurück zu Sicherungspunkt</string>
     <string name="undo_to_checkpoint_confirm">Sind Sie sicher, alle Eingaben bis zum letzten Sicherungspunkt zu verwerfen?</string>
-    <string name="what_is_new">Neues</string>
+    <string name="what_is_new">Was ist neu?</string>
     <string name="highlight_similar_cells">Hervorhebung ähnlicher Zellen</string>
     <string name="highlight_similar_cells_summary">Hebe Zellen mit gleichen Zahlen hervor.</string>
     <string name="contributors_label">Mitwirkende</string>
@@ -195,8 +195,8 @@
     <string name="resume">Fortsetzen</string>
     <string name="show_puzzle_lists_on_startup_summary">Rätsellisten zum Start anzeigen und Titelbildschirm überspringen.</string>
     <string name="show_puzzle_lists_on_startup_title">Rätsellisten zum Start anzeigen</string>
-	<string name="solve_cell">Löse aktuelle Zelle</string>
-	<string name="solve_puzzle">Rätsel lösen</string>
+    <string name="solve_cell">Löse aktuelle Zelle</string>
+    <string name="solve_puzzle">Rätsel lösen</string>
     <string name="solve_puzzle_confirm">Möchten Sie die Lösung wirklich sehen?</string>
     <string name="sort">Sortieren</string>
     <string name="sort_creation_date">Erstellungsdatum</string>
@@ -281,4 +281,7 @@
     <string name="next_step_missing_candidate_1">Fehlender Kandidat: %1$d in %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; füge Kandidat %1$d zu %2$s hinzu</string>
     <string name="next_step_missing_candidate_3">Sind ihre Kandiatenlisten korrekt?</string>
+    <string name="values_only">Nur Werte</string>
+    <string name="whole_cells">Ganze Zellen</string>
+    <string name="off">Deaktiviert</string>
 </resources>
