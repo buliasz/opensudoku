@@ -39,9 +39,13 @@ import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.gui.fragments.AddFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.DeleteFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment
+import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment.Companion.renameFolderID
+import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment.Companion.renameFolderName
+import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
+import java.time.Instant
 
 const val storagePermissionCode = 1
 
@@ -50,10 +54,7 @@ const val storagePermissionCode = 1
  */
 class FolderListActivity : ThemedActivity() {
 
-	private lateinit var addFolderDialog: AddFolderDialogFragment
-	private lateinit var renameFolderDialog: RenameFolderDialogFragment
 	private lateinit var aboutDialog: AboutDialogFragment
-	private lateinit var deleteFolderDialog: DeleteFolderDialogFragment
 	private lateinit var adapter: FolderListRecyclerAdapter
 	private lateinit var database: SudokuDatabase
 	private lateinit var recyclerView: RecyclerView
@@ -80,9 +81,22 @@ class FolderListActivity : ThemedActivity() {
 		registerForContextMenu(recyclerView)
 
 		aboutDialog = AboutDialogFragment()
-		addFolderDialog = AddFolderDialogFragment(database, ::updateList)
-		deleteFolderDialog = DeleteFolderDialogFragment(database, ::updateList)
-		renameFolderDialog = RenameFolderDialogFragment(database, ::updateList)
+		AddFolderDialogFragment.setListener(this) { newFolderName ->
+			database.insertFolder(newFolderName, Instant.now().toEpochMilli())
+			updateList()
+		}
+		DeleteFolderDialogFragment.setListener(this) {
+			database.deleteFolder(DeleteFolderDialogFragment.deleteFolderID)
+			updateList()
+		}
+		RenameFolderDialogFragment.setListener(this) { newName ->
+			if (database.folderExists(newName)) {
+				SimpleDialog(supportFragmentManager).show(R.string.folder_already_exists)
+			} else {
+				database.renameFolder(renameFolderID, newName)
+				updateList()
+			}
+		}
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog(this).showOnFirstRun()
@@ -97,7 +111,7 @@ class FolderListActivity : ThemedActivity() {
 			AlertDialog.Builder(this)
 				.setIcon(R.drawable.ic_error)
 				.setTitle(R.string.error)
-				.setMessage("Cannot start Web activity. Please open the webpage manually: $webpage")
+				.setMessage(getString(R.string.cannot_start_web_activity_please_open_the_webpage_manually, webpage))
 				.setPositiveButton(R.string.close, hintClosed)
 				.create()
 				.show()
@@ -148,14 +162,16 @@ class FolderListActivity : ThemedActivity() {
 			}
 
 			ContextMenuItems.RENAME.id -> {
-				renameFolderDialog.renameFolderID = adapter.selectedFolderId
-				renameFolderDialog.show(supportFragmentManager, "RenameFolderDialog")
+				renameFolderID = adapter.selectedFolderId
+				renameFolderName = database.getFolderInfo(renameFolderID)?.name ?: return false
+				RenameFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 
 			ContextMenuItems.DELETE.id -> {
-				deleteFolderDialog.deleteFolderID = adapter.selectedFolderId
-				deleteFolderDialog.show(supportFragmentManager, "DeleteFolderDialog")
+				DeleteFolderDialogFragment.deleteFolderID = adapter.selectedFolderId
+				DeleteFolderDialogFragment.folderName = database.getFolderInfo(adapter.selectedFolderId)?.name ?: return false
+				DeleteFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 		}
@@ -165,7 +181,7 @@ class FolderListActivity : ThemedActivity() {
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
 			OptionsMenuItems.ADD.id -> {
-				addFolderDialog.show(supportFragmentManager, "AddFolderDialog")
+				AddFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 
@@ -199,7 +215,7 @@ class FolderListActivity : ThemedActivity() {
 			if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
 				onOptionsItemSelected(menu.findItem(OptionsMenuItems.IMPORT.id))
 			} else {
-				Toast.makeText(this, "Permission DENIED", Toast.LENGTH_SHORT).show()
+				Toast.makeText(this, getString(R.string.permission_denied), Toast.LENGTH_SHORT).show()
 			}
 		}
 		super.onRequestPermissionsResult(requestCode, permissions, grantResults)

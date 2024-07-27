@@ -23,7 +23,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateFormat
-import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -50,27 +49,20 @@ class PuzzleExportActivity : ThemedActivity() {
 
 		fileExportTask = FileExportTask()
 		exportParams = FileExportTaskParams()
-		if (!intent.hasExtra(Tag.FOLDER_ID)) {
-			Log.d(javaClass.simpleName, "No 'FOLDER_ID' extra provided, exiting.")
-			finish()
-			return
-		}
+		@Suppress("HardCodedStringLiteral") require(intent.hasExtra(Tag.FOLDER_ID)) { "No 'FOLDER_ID' extra provided, exiting." }
 		val folderId = intent.getLongExtra(Tag.FOLDER_ID, ALL_IDS)
 		exportParams.folderId = folderId
 		val puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, ALL_IDS)
 		exportParams.puzzleId = puzzleId
-		val timestamp = DateFormat.format("yyyy-MM-dd-HH-mm-ss", Date()).toString()
+		@Suppress("HardCodedStringLiteral")
+		val timestamp = DateFormat.format("yyyy-MM-dd_HH-mm-ss", Date()).toString()
 
 		val fileName = if (folderId == ALL_IDS) {
-			"all-folders-$timestamp"
+			@Suppress("HardCodedStringLiteral") "all-folders-$timestamp"
 		} else {
 			val folderName = SudokuDatabase(applicationContext, true).use { database ->
 				val folder = database.getFolderInfo(folderId)
-				if (folder == null) {
-					Log.e(javaClass.simpleName, "Folder with id $folderId not found, exiting.")
-					finish()
-					return@onCreate
-				}
+				@Suppress("HardCodedStringLiteral") require(folder != null) { "Folder with id $folderId not found, exiting." }
 				folder.name
 			}
 			if (puzzleId != ALL_IDS) "$folderName-$puzzleId-$timestamp" else "$folderName-$timestamp"
@@ -83,6 +75,7 @@ class PuzzleExportActivity : ThemedActivity() {
 				finish()
 			}
 		}.launch(
+			@Suppress("HardCodedStringLiteral")
 			Intent(Intent.ACTION_CREATE_DOCUMENT)
 				.addCategory(Intent.CATEGORY_OPENABLE)
 				.setType("application/x-opensudoku")

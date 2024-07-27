@@ -17,16 +17,17 @@
  */
 package org.moire.opensudoku.gui
 
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
@@ -36,6 +37,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.fragments.CopyToClpDialogFragment
 import org.moire.opensudoku.gui.fragments.DeletePuzzleDialogFragment
@@ -55,13 +57,7 @@ private const val CopyToClpPuzzleID = "CopyToClpPuzzleID"
 
 class PuzzleListActivity : ThemedActivity() {
 	private lateinit var scanActivityResult: ActivityResultLauncher<Intent>
-	private lateinit var editUserNoteDialog: EditUserNoteDialogFragment
-	private lateinit var resetPuzzleDialog: ResetPuzzleDialogFragment
-	private lateinit var deletePuzzleDialog: DeletePuzzleDialogFragment
-	private lateinit var filterDialog: FilterDialogFragment
 	private lateinit var sortDialog: SortDialogFragment
-	private lateinit var resetAllDialog: ResetAllDialogFragment
-	private lateinit var copyToClpDialog: CopyToClpDialogFragment
 	private var folderID: Long = 0
 
 	// input parameters for dialogs
@@ -85,16 +81,12 @@ class PuzzleListActivity : ThemedActivity() {
 		folderDetailLoader = FolderDetailLoader(applicationContext)
 		val intent = intent
 
-		folderID = if (intent.hasExtra(Tag.FOLDER_ID)) {
-			intent.getLongExtra(Tag.FOLDER_ID, 0)
-		} else {
-			Log.d(javaClass.simpleName, "No '${Tag.FOLDER_ID}' extra provided, exiting.")
-			finish()
-			return
-		}
+		@Suppress("HardCodedStringLiteral")
+		require(intent.hasExtra(Tag.FOLDER_ID)) { "No '${Tag.FOLDER_ID}' extra provided, exiting." }
+		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
 		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		with(PuzzleListFilter(applicationContext)) {
+		with(PuzzleListFilter()) {
 			showStateNotStarted = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
 			showStatePlaying = settings.getBoolean(FILTER_STATE_PLAYING, true)
 			showStateCompleted = settings.getBoolean(FILTER_STATE_SOLVED, true)
@@ -119,13 +111,52 @@ class PuzzleListActivity : ThemedActivity() {
 		recyclerView.layoutManager = LinearLayoutManager(this)
 		registerForContextMenu(recyclerView)
 
-		resetPuzzleDialog = ResetPuzzleDialogFragment(database, ::updateList)
-		deletePuzzleDialog = DeletePuzzleDialogFragment(database, settings, ::updateList)
-		filterDialog = FilterDialogFragment(listFilter, settings, ::updateList)
+		ResetPuzzleDialogFragment.setListener(this) {
+			val puzzle = database.getPuzzle(ResetPuzzleDialogFragment.puzzleID)!!
+			puzzle.reset()
+			database.updatePuzzle(puzzle)
+			updateList()
+		}
+		DeletePuzzleDialogFragment.setListener(this) {
+			val mostRecentId = settings.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
+			if (DeletePuzzleDialogFragment.puzzleId == mostRecentId) {
+				settings.edit().remove(MOST_RECENTLY_PLAYED_PUZZLE_ID).apply()
+			}
+			database.deletePuzzle(DeletePuzzleDialogFragment.puzzleId)
+			updateList()
+		}
+		FilterDialogFragment.setListener(this) {
+			settings.edit()
+				.putBoolean(FILTER_STATE_NOT_STARTED, FilterDialogFragment.listFilter.showStateNotStarted)
+				.putBoolean(FILTER_STATE_PLAYING, FilterDialogFragment.listFilter.showStatePlaying)
+				.putBoolean(FILTER_STATE_SOLVED, FilterDialogFragment.listFilter.showStateCompleted)
+				.apply()
+			updateList()
+		}
 		sortDialog = SortDialogFragment(listSorter, settings, ::updateList)
-		resetAllDialog = ResetAllDialogFragment(database, folderID, ::updateList)
-		copyToClpDialog = CopyToClpDialogFragment(database, clipboard)
-		editUserNoteDialog = EditUserNoteDialogFragment(database, ::updateList)
+		ResetAllDialogFragment.setListener(this) {
+			database.resetAllPuzzles(folderID)
+			updateList()
+		}
+		CopyToClpDialogFragment.setListener(this) { checkedItemIndex ->
+			val serializedValues: String
+			val puzzle = database.getPuzzle(CopyToClpDialogFragment.puzzleID)!!
+			val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
+			serializedValues = if (selectedItem == getString(R.string.puzzle_value_initial)) {
+				puzzle.board.originalValues
+			} else {
+				puzzle.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
+			}
+			val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), serializedValues)
+			clipboard.setPrimaryClip(clipData)
+			Toast.makeText(this, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
+		}
+		EditUserNoteDialogFragment.setListener(this) { newNote ->
+			val game = database.getPuzzle(EditUserNoteDialogFragment.puzzleId)!!
+			game.userNote = newNote
+			database.updatePuzzle(game)
+			updateList()
+		}
 
 		scanActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
 			if (result.resultCode == RESULT_OK && result.data?.getStringExtra(Tag.CELL_COLLECTION) != null) {
@@ -148,18 +179,18 @@ class PuzzleListActivity : ThemedActivity() {
 
 	override fun onSaveInstanceState(outState: Bundle) {
 		super.onSaveInstanceState(outState)
-		outState.putLong(DeletePuzzleID, deletePuzzleDialog.puzzleID)
-		outState.putLong(ResetPuzzleID, resetPuzzleDialog.puzzleID)
-		outState.putLong(EditUserNotePuzzleID, editUserNoteDialog.puzzleId)
-		outState.putLong(CopyToClpPuzzleID, copyToClpDialog.puzzleID)
+		outState.putLong(DeletePuzzleID, DeletePuzzleDialogFragment.puzzleId)
+		outState.putLong(ResetPuzzleID, ResetPuzzleDialogFragment.puzzleID)
+		outState.putLong(EditUserNotePuzzleID, EditUserNoteDialogFragment.puzzleId)
+		outState.putLong(CopyToClpPuzzleID, CopyToClpDialogFragment.puzzleID)
 	}
 
 	override fun onRestoreInstanceState(state: Bundle) {
 		super.onRestoreInstanceState(state)
-		deletePuzzleDialog.puzzleID = state.getLong(DeletePuzzleID)
-		resetPuzzleDialog.puzzleID = state.getLong(ResetPuzzleID)
-		editUserNoteDialog.puzzleId = state.getLong(EditUserNotePuzzleID)
-		copyToClpDialog.puzzleID = state.getLong(CopyToClpPuzzleID)
+		DeletePuzzleDialogFragment.puzzleId = state.getLong(DeletePuzzleID)
+		ResetPuzzleDialogFragment.puzzleID = state.getLong(ResetPuzzleID)
+		EditUserNoteDialogFragment.puzzleId = state.getLong(EditUserNotePuzzleID)
+		CopyToClpDialogFragment.puzzleID = state.getLong(CopyToClpPuzzleID)
 	}
 
 	override fun onResume() {
@@ -209,21 +240,21 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			ContextMenuItems.DELETE.id -> {
-				deletePuzzleDialog.puzzleID = adapter.selectedGameId
-				deletePuzzleDialog.show(supportFragmentManager, ContextMenuItems.DELETE.name)
+				DeletePuzzleDialogFragment.puzzleId = adapter.selectedGameId
+				DeletePuzzleDialogFragment().show(supportFragmentManager, ContextMenuItems.DELETE.name)
 				return true
 			}
 
 			ContextMenuItems.EDIT_USER_NOTE.id -> {
-				editUserNoteDialog.puzzleId = adapter.selectedGameId
-				editUserNoteDialog.currentValue = database.getPuzzle(editUserNoteDialog.puzzleId)!!.userNote
-				editUserNoteDialog.show(supportFragmentManager, ContextMenuItems.EDIT_USER_NOTE.name)
+				EditUserNoteDialogFragment.puzzleId = adapter.selectedGameId
+				EditUserNoteDialogFragment.currentValue = database.getPuzzle(EditUserNoteDialogFragment.puzzleId)!!.userNote
+				EditUserNoteDialogFragment().show(supportFragmentManager, ContextMenuItems.EDIT_USER_NOTE.name)
 				return true
 			}
 
 			ContextMenuItems.RESET.id -> {
-				resetPuzzleDialog.puzzleID = adapter.selectedGameId
-				resetPuzzleDialog.show(supportFragmentManager, ContextMenuItems.RESET.name)
+				ResetPuzzleDialogFragment.puzzleID = adapter.selectedGameId
+				ResetPuzzleDialogFragment().show(supportFragmentManager, null)
 				return true
 			}
 
@@ -237,8 +268,8 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			ContextMenuItems.COPY_TO_CLP.id -> {
-				copyToClpDialog.puzzleID = adapter.selectedGameId
-				copyToClpDialog.show(supportFragmentManager, ContextMenuItems.COPY_TO_CLP.name)
+				CopyToClpDialogFragment.puzzleID = adapter.selectedGameId
+				CopyToClpDialogFragment().show(supportFragmentManager, ContextMenuItems.COPY_TO_CLP.name)
 				return true
 			}
 		}
@@ -271,7 +302,8 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.FILTER.id -> {
-				filterDialog.show(supportFragmentManager, "FilterDialog")
+				FilterDialogFragment.listFilter = listFilter
+				FilterDialogFragment().show(supportFragmentManager, "FilterDialog")
 				return true
 			}
 
@@ -281,7 +313,7 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.RESET_ALL.id -> {
-				resetAllDialog.show(supportFragmentManager, "ResetAllDialog")
+				ResetAllDialogFragment().show(supportFragmentManager, null)
 				return true
 			}
 
@@ -328,6 +360,7 @@ class PuzzleListActivity : ThemedActivity() {
 		startActivity(i)
 	}
 
+	@Suppress("HardCodedStringLiteral")
 	companion object {
 		const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
 		const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING

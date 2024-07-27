@@ -23,18 +23,13 @@ import android.content.DialogInterface
 import android.os.Bundle
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
 
-class EditUserNoteDialogFragment(
-	private val database: SudokuDatabase,
-	val updateList: () -> Unit
-) :
-	DialogFragment() {
-	var puzzleId: Long = 0
-	lateinit var currentValue: String
-
+class EditUserNoteDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val userNoteView = layoutInflater.inflate(R.layout.sudoku_list_item_user_note, null)
 		val editUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
@@ -45,13 +40,26 @@ class EditUserNoteDialogFragment(
 			.setTitle(R.string.edit_note)
 			.setView(userNoteView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				val game = database.getPuzzle(puzzleId)!!
-				game.userNote = editUserNoteInput.text.toString()
-				database.updatePuzzle(game)
-				updateList()
+				setFragmentResult(
+					this::class.java.simpleName,
+					bundleOf(NEW_USER_NOTE_KEY to editUserNoteInput.text.toString().trim { it <= ' ' })
+				)
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
 		return builder.create()
+	}
+
+	companion object {
+		const val NEW_USER_NOTE_KEY = "userNote"
+
+		var currentValue: String = ""
+		var puzzleId: Long = 0
+
+		fun setListener(parent: FragmentActivity, callback: (String) -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, bundle ->
+				callback(bundle.getString(NEW_USER_NOTE_KEY)!!)
+			}
+		}
 	}
 }

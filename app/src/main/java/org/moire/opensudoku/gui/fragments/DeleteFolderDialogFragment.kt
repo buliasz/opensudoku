@@ -22,28 +22,34 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
 
-class DeleteFolderDialogFragment(private val database: SudokuDatabase, val updateList: () -> Unit) : DialogFragment() {
-
-	var deleteFolderID: Long = 0
-
+class DeleteFolderDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val folderInfo = database.getFolderInfo(deleteFolderID)
-		val folderName = folderInfo?.name ?: ""
-
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_delete)
 			.setTitle(getString(R.string.delete_folder_title, folderName))
 			.setMessage(R.string.delete_folder_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				database.deleteFolder(deleteFolderID)
-				updateList()
+				setFragmentResult(this::class.java.simpleName, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
 		return builder.create()
+	}
+
+	companion object {
+		var deleteFolderID: Long = 0
+		var folderName = ""
+
+		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+				callback()
+			}
+		}
 	}
 }

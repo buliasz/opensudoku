@@ -19,7 +19,6 @@
 package org.moire.opensudoku.gui.importing
 
 import android.content.Context
-import android.util.Log
 import androidx.fragment.app.FragmentManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -64,7 +63,6 @@ abstract class AbstractImportTask {
 			try {
 				isSuccess = processImportInternal()
 			} catch (e: Exception) {
-				Log.e(javaClass.simpleName, "Exception occurred during import.", e)
 				importError = context.getString(R.string.unknown_import_error)
 			}
 			withContext(Dispatchers.Main) {
@@ -81,9 +79,9 @@ abstract class AbstractImportTask {
 		var resultMessage = ""
 		if (isSuccess) {
 			if (foldersUsed.size > 0) resultMessage += context.getString(R.string.puzzles_saved, foldersUsed.joinToString(", "))
-			if (importedCount > 0) resultMessage += "\nImported $importedCount new puzzles."
-			if (duplicatesCount > 0) resultMessage += "\nSkipped $duplicatesCount already existing puzzles."
-			if (updatedCount > 0) resultMessage += "\nUpdated $updatedCount existing puzzles with saved in-progress games."
+			if (importedCount > 0) resultMessage += context.getString(R.string.imported_new_puzzles_count, importedCount)
+			if (duplicatesCount > 0) resultMessage += context.getString(R.string.skipped_already_existing_puzzles_count, duplicatesCount)
+			if (updatedCount > 0) resultMessage += context.getString(R.string.updated_existing_puzzles_with_saved_in_progress_games_count, updatedCount)
 		} else {
 			resultMessage = importError
 		}
@@ -103,7 +101,6 @@ abstract class AbstractImportTask {
 				this.database = database
 				processImport(context)  // let subclass handle the import
 			} catch (e: Exception) {
-				Log.e(javaClass.simpleName, "Invalid format", e)
 				importError = context.getString(R.string.invalid_format)
 			}
 		}

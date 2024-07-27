@@ -308,4 +308,10 @@
     <string name="next_step_missing_candidate_1">Missing candidate: %1$d in %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; add candidate %1$d into %2$s</string>
     <string name="next_step_missing_candidate_3">Are your pencil marks ok?</string>
+    <string name="permission_denied">Permission DENIED</string>
+    <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
+    <string name="sudoku_puzzle">Sudoku Puzzle</string>
+    <string name="imported_new_puzzles_count">\nImported %1$d new puzzles.</string>
+    <string name="skipped_already_existing_puzzles_count">\nSkipped %1$d already existing puzzles.</string>
+    <string name="updated_existing_puzzles_with_saved_in_progress_games_count">\nUpdated %1$d existing puzzles with saved in-progress games.</string>
 </resources>

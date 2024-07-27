@@ -29,47 +29,34 @@ import androidx.fragment.app.FragmentManager
 import org.moire.opensudoku.R
 
 
-class NextStepHintDialogFragment(private val fragmentManager: FragmentManager) : DialogFragment() {
-
-	var onDismissCallback: (() -> Unit)? = null
-	private var message: String? = null
-
+class NextStepHintDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-
-		//val nextStepView = factory.inflate(R.layout.next_step, null)
-
 		val builder = AlertDialog.Builder(requireActivity())
 		builder.setTitle(R.string.hint)
-		//builder.setView(nextStepView)
 		if (message != null) {
 			builder.setMessage(message)
 		}
-		builder.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int -> }
-		//.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
+		builder.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int -> onOkCallback?.invoke() }
 		return builder.create()
 	}
 
 	override fun onStart() {
 		super.onStart()
 		val window = dialog!!.window
-		val wlp = window!!.attributes
-		wlp.gravity = Gravity.BOTTOM
-		wlp.flags = wlp.flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND.inv()
-		window.attributes = wlp
-
+		val layoutParams = window!!.attributes
+		layoutParams.gravity = Gravity.BOTTOM
+		layoutParams.flags = layoutParams.flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND.inv()
+		window.attributes = layoutParams
 	}
 
-	fun show() {
-		show(fragmentManager, this.javaClass.simpleName)
+	fun show(manager: FragmentManager, newMessage: String, onDismiss: (() -> Unit)) {
+		message = newMessage
+		onOkCallback = onDismiss
+		show(manager, this.javaClass.simpleName)
 	}
 
-	fun show(message: String) {
-		this.message = message
-		show()
-	}
-
-	override fun onDismiss(dialog: DialogInterface) {
-		super.onDismiss(dialog)
-		onDismissCallback?.invoke()
+	companion object {
+		var onOkCallback: (() -> Unit)? = null
+		var message: String? = null
 	}
 }

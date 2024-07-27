@@ -19,21 +19,16 @@
 package org.moire.opensudoku.gui.fragments
 
 import android.app.Dialog
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.DialogInterface
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.game.SudokuBoard
 
-class CopyToClpDialogFragment(private val database: SudokuDatabase, private val clipboard: ClipboardManager) : DialogFragment() {
-	var puzzleID: Long = 0
-	private var checkedItemIndex: Int = 0
-
+class CopyToClpDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
 			.setTitle(R.string.copy_to_clp)
@@ -41,20 +36,21 @@ class CopyToClpDialogFragment(private val database: SudokuDatabase, private val 
 				checkedItemIndex = whichButton
 			}
 			.setPositiveButton(android.R.string.copy) { _: DialogInterface?, _: Int ->
-				val serializedValues: String
-				val puzzle = database.getPuzzle(puzzleID)!!
-				val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
-				serializedValues = if (selectedItem == getString(R.string.puzzle_value_initial)) {
-					puzzle.board.originalValues
-				} else {
-					puzzle.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
-				}
-				val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedValues)
-				clipboard.setPrimaryClip(clipData)
-				Toast.makeText(activity, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
+				setFragmentResult(this::class.java.simpleName, bundleOf())
 			}
 			.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 
 		return builder.create()
+	}
+
+	companion object {
+		var puzzleID: Long = 0
+		var checkedItemIndex: Int = 0
+
+		fun setListener(parent: FragmentActivity, callback: (whichButton: Int) -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+				callback(checkedItemIndex)
+			}
+		}
 	}
 }

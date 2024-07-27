@@ -60,6 +60,8 @@ private const val highlight_touched_cell = "highlight_touched_cell"
 private const val highlight_completed_values = "highlight_completed_values"
 private const val show_number_totals = "show_number_totals"
 
+const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
+
 class SudokuPlayActivity : ThemedActivity() {
 	private var bellEnabled: Boolean = true
 	private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
@@ -156,7 +158,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		// save our most recently played puzzle
 		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
 		val editor = gameSettings.edit()
-		editor.putLong("most_recently_played_puzzle_id", sudokuGame.id)
+		editor.putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, sudokuGame.id)
 		editor.apply()
 		if (sudokuGame.state == SudokuGame.GAME_STATE_NOT_STARTED) {
 			sudokuGame.start()
@@ -313,7 +315,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
-			OptionsMenuItems.RESTART.id -> {
+			OptionsMenuItems.RESET.id -> {
 				with(SimpleDialog(supportFragmentManager)) {
 					iconId = R.drawable.ic_restore
 					messageId = R.string.restart_confirm
@@ -448,9 +450,8 @@ class SudokuPlayActivity : ThemedActivity() {
 				val nextStepHint = NextStepHint(applicationContext, sudokuGame.board)
 				val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
 				val savedHighlightMode = enableHighlightAndSelectFirst(cellsToHighlight)
-				val dialog = NextStepHintDialogFragment(supportFragmentManager)
-				dialog.show(nextStepMsgList[0])
-				dialog.onDismissCallback = { disableHighlight(cellsToHighlight, savedHighlightMode) }
+				val dialog = NextStepHintDialogFragment()
+				dialog.show(supportFragmentManager, nextStepMsgList[0]) { disableHighlight(cellsToHighlight, savedHighlightMode) }
 				return true
 			}
 
@@ -534,7 +535,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			HINT(R.string.hint),
 			SOLVE_CELL(R.string.solve_cell),
 			SOLVE_PUZZLE(R.string.solve_puzzle),
-			RESTART(R.string.restart, R.drawable.ic_restore, 'r'),
+			RESET(R.string.restart, R.drawable.ic_restore, 'r'),
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
 			HELP(R.string.help, R.drawable.ic_help, 'h');
 

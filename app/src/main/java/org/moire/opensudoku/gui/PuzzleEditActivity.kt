@@ -65,7 +65,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			Intent.ACTION_EDIT -> {
 				// Requested to edit: set that state, and the data being edited.
 				puzzleID = intent.getLongExtra(Tag.PUZZLE_ID, -1L)
-				require(puzzleID >= 0L) { "Extra with key PUZZLE_ID is required." }
+				@Suppress("HardCodedStringLiteral") require(puzzleID >= 0L) { "Extra with key PUZZLE_ID is required." }
 			}
 
 			Intent.ACTION_INSERT -> {
@@ -77,8 +77,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			}
 
 			else -> {
-				// Whoops, unknown action!  Bail.
-				Log.e(javaClass.simpleName, "Unknown action, exiting.")
+				@Suppress("HardCodedStringLiteral") Log.e(javaClass.simpleName, "Unknown action, exiting.")
 				finish()
 				return
 			}
@@ -95,7 +94,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			} else {
 				newPuzzle = SudokuGame.createEmptyGame()
 				newPuzzle.folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
-				require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
+				@Suppress("HardCodedStringLiteral") require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
 				board?.let { newPuzzle.board = it }
 			}
 		}
@@ -299,7 +298,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	private fun copyToClipboard() {
 		val cells = newPuzzle.board
 		val serializedCells: String = cells.serialize(SudokuBoard.DATA_VERSION_PLAIN)
-		val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedCells)
+		val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), serializedCells)
 		clipboard.setPrimaryClip(clipData)
 		Toast.makeText(applicationContext, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 	}

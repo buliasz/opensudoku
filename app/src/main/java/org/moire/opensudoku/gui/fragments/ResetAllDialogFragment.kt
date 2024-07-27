@@ -22,25 +22,30 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
 
-class ResetAllDialogFragment(
-	private val database: SudokuDatabase,
-	private val folderID: Long,
-	val updateList: () -> Unit
-) : DialogFragment() {
+class ResetAllDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_restore)
 			.setTitle(R.string.reset_all_puzzles_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				database.resetAllPuzzles(folderID)
-				updateList()
+				setFragmentResult(this::class.java.simpleName, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 
 		return builder.create()
+	}
+
+	companion object {
+		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+				callback()
+			}
+		}
 	}
 }
