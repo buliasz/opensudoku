@@ -57,7 +57,6 @@ private const val CopyToClpPuzzleID = "CopyToClpPuzzleID"
 
 class PuzzleListActivity : ThemedActivity() {
 	private lateinit var scanActivityResult: ActivityResultLauncher<Intent>
-	private lateinit var sortDialog: SortDialogFragment
 	private var folderID: Long = 0
 
 	// input parameters for dialogs
@@ -133,7 +132,10 @@ class PuzzleListActivity : ThemedActivity() {
 				.apply()
 			updateList()
 		}
-		sortDialog = SortDialogFragment(listSorter, settings, ::updateList)
+		SortDialogFragment.setListener(this) { sortType, isAscending ->
+			settings.edit().putInt(SORT_TYPE, sortType).putBoolean(SORT_ORDER, isAscending).apply()
+			updateList()
+		}
 		ResetAllDialogFragment.setListener(this) {
 			database.resetAllPuzzles(folderID)
 			updateList()
@@ -308,7 +310,8 @@ class PuzzleListActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.SORT.id -> {
-				sortDialog.show(supportFragmentManager, "SortDialog")
+				SortDialogFragment.listSorter = listSorter
+				SortDialogFragment().show(supportFragmentManager, "SortDialog")
 				return true
 			}
 

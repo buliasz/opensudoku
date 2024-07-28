@@ -48,7 +48,7 @@ class FilterDialogFragment : DialogFragment() {
 				}
 			}
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				setFragmentResult(this::class.java.simpleName, bundleOf())
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 		return builder.create()
@@ -56,9 +56,10 @@ class FilterDialogFragment : DialogFragment() {
 
 	companion object {
 		lateinit var listFilter: PuzzleListFilter
+		private val requestKey: String = this::class.java.declaringClass.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
 				callback()
 			}
 		}

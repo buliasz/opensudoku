@@ -74,7 +74,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		if (savedInstanceState == null) {
 			val preference = listPreference
 			check(!(preference.entries == null || preference.entryValues == null)) {
-				"ListPreference requires an entries array and an entryValues array."
+				@Suppress("HardCodedStringLiteral") "ListPreference requires an entries array and an entryValues array."
 			}
 			val themeCode = preference.value
 			clickedDialogEntryIndex = preference.findIndexOfValue(themeCode)
