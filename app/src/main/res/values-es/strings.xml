@@ -30,13 +30,13 @@
     <string name="clear">Borrar</string>
     <string name="save">Guardar</string>
     <string name="discard">Descartar</string>
-    <string name="get_more_puzzles_online">Obtener mas puzzles en línea</string>
+    <string name="get_more_puzzles_online">Obtener mas puzles en línea</string>
     <string name="name">Nombre:</string>
     <string name="note">Notas:</string>
     <string name="edit_note">Editar notas</string>
     <string name="add_folder">Añadir carpeta</string>
     <string name="import_title">Importar</string>
-    <string name="importing_from">Importar puzzles desde %s</string>
+    <string name="importing_from">Importar puzles desde %s</string>
     <string name="about">Sobre</string>
     <string name="error">Error</string>
     <string name="rename_folder">Renombrar carpeta</string>
@@ -60,16 +60,16 @@
     <string name="filter">Filtrar</string>
     <string name="filter_by_game_state">Filtrar por estado</string>
     <string name="folders">Carpetas</string>
-    <string name="delete_puzzle_confirm">¿Estás seguro de que quieres borrar este puzzle?</string>
-    <string name="reset_puzzle_confirm">¿Estás seguro de que quieres reiniciar este puzzle?</string>
-    <string name="reset_puzzle">Reiniciar puzzle</string>
-    <string name="delete_puzzle">Eliminar puzzle</string>
+    <string name="delete_puzzle_confirm">¿Estás seguro de que quieres borrar este puzle?</string>
+    <string name="reset_puzzle_confirm">¿Estás seguro de que quieres reiniciar este puzle?</string>
+    <string name="reset_puzzle">Reiniciar puzle</string>
+    <string name="delete_puzzle">Eliminar puzle</string>
     <string name="filter_active">Filtrando: %s</string>
     <string name="undo">Deshacer</string>
     <string name="clear_all_marks">Eliminar todas las anotaciones</string>
     <string name="fill_in_marks">Autorellenar anotaciones</string>
     <string name="restart">Reiniciar</string>
-    <string name="congrats">Felicidades, has resuelto el puzzle!\nDuración: %1$s\nRecuento de errores: %2$d</string>
+    <string name="congrats">Felicidades, has resuelto el puzle!\nDuración: %1$s\nRecuento de errores: %2$d</string>
     <string name="restart_confirm">¿Estas seguro de querer reiniciar el juego?</string>
     <string name="well_done">¡Bien hecho!</string>
     <string name="clear_all_marks_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>
@@ -79,7 +79,7 @@
     <string name="highlight_directly_wrong_values">Resaltar valores erroneos</string>
     <string name="highlight_directly_wrong_values_summary">Resalta los valores que rompen las reglas del sudoku.</string>
     <string name="highlight_indirectly_wrong_values">Resaltar valores indirectamente erróneos</string>
-    <string name="highlight_indirectly_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzzle (se ignoran las notas).</string>
+    <string name="highlight_indirectly_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas).</string>
     <string name="input_methods">Métodos de entrada</string>
     <string name="popup">Ventana emergente</string>
     <string name="popup_summary">Editar el valor y las anotaciones de cada celda en una ventana emergente.</string>
@@ -96,7 +96,7 @@
     <string name="hint">Sugerencias</string>
     <string name="help">Ayuda</string>
     <string name="that_is_all">Eso es todo</string>
-    <string name="first_run_hint">Existen varios modos de entrada que puedes utilizar para rellenar los puzzles. Con el fin de ayudar a que te familiarices con estos modos habrá varios consejos que aparecerán a medida que avanzas a través de ellos.
+    <string name="first_run_hint">Existen varios modos de entrada que puedes utilizar para rellenar los puzles. Con el fin de ayudar a que te familiarices con estos modos habrá varios consejos que aparecerán a medida que avanzas a través de ellos.
 \n
 \nPuedes desactivar estas sugerencias en la configuración del juego.</string>
     <string name="im_popup_hint">Ahora te encuentras en el modo de entrada de <i>ventana emergente</i>. Toca en cualquier celda con el dedo para editar su contenido.
@@ -139,12 +139,12 @@
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
     <string name="show_time_summary">Mostrar el tiempo durante una partida.</string>
-    <string name="puzzle_inserted">Nuevo puzzle guardado</string>
-    <string name="puzzle_updated">Puzzle actualizado</string>
-    <string name="checking_duplicates">Revisando los puzzles de Sudoku existentes…</string>
-    <string name="puzzles_saved">Puzzles guardados en la carpeta %s.</string>
-    <string name="no_puzzles_found">No se han encontrado puzzles</string>
-    <string name="unknown_import_error">Error desconocido importando puzzles, la importación se ha cancelado.</string>
+    <string name="puzzle_inserted">Nuevo puzle guardado</string>
+    <string name="puzzle_updated">Puzle actualizado</string>
+    <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
+    <string name="puzzles_saved">Puzles guardados en la carpeta %s.</string>
+    <string name="no_puzzles_found">No se han encontrado puzles</string>
+    <string name="unknown_import_error">Error desconocido importando puzles, la importación se ha cancelado.</string>
     <string name="invalid_format">Formato no válido, la importación se ha cancelado</string>
     <string name="screen_border_size">Tamaño del borde de la pantalla</string>
     <string name="screen_border_size_summary">Algunas pantallas no reaccionan a los toques en los bordes de las mismas.
@@ -155,16 +155,16 @@
     <string name="export">Exportar</string>
     <string name="export_folder">Exportar carpeta</string>
     <string name="export_all_folders">Exportar todas las carpetas</string>
-    <string name="importing_status">Importando puzzles %1$d/%2$d…</string>
+    <string name="importing_status">Importando puzles %1$d/%2$d…</string>
     <string name="exporting">Desde la carpeta \'%s\'…</string>
-    <string name="exported_num">Puzzles exportados %1$d/%2$d…</string>
-    <string name="unknown_export_error">Error desconocido exportando puzzles</string>
+    <string name="exported_num">Puzles exportados %1$d/%2$d…</string>
+    <string name="unknown_export_error">Error desconocido exportando puzles</string>
     <string name="highlight_completed_values">Resaltar completados</string>
     <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces.
 	</string>
     <string name="theme">Tema</string>
     <string name="select_theme">Seleccionar tema</string>
-    <string name="puzzles_have_been_exported">Los puzzles se han exportado en %s</string>
+    <string name="puzzles_have_been_exported">Los puzles se han exportado en %s</string>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Difícil</string>
     <string name="difficulty_medium">Medio</string>
@@ -202,16 +202,16 @@
     <string name="default_colorText">Texto</string>
     <string name="default_colorMarksText">Texto de las notas</string>
     <string name="default_colorBackground">Fondo primario</string>
-    <string name="solve_puzzle">Resolver puzzle</string>
+    <string name="solve_puzzle">Resolver puzle</string>
     <string name="solve_puzzle_confirm">¿Estás seguro de que quieres ver la solución?</string>
-    <string name="used_solver">¡Has usado el solucionador para resolver el puzzle!</string>
-    <string name="puzzle_has_no_solution">Este puzzle no tiene solución.</string>
-    <string name="puzzle_has_multiple_solutions">Este es un puzzle no válido porque tiene múltiples soluciones.</string>
-    <string name="puzzle_already_exists">Este puzzle es válido pero ya existe en la carpeta %s.</string>
+    <string name="used_solver">¡Has usado el solucionador para resolver el puzle!</string>
+    <string name="puzzle_has_no_solution">Este puzle no tiene solución.</string>
+    <string name="puzzle_has_multiple_solutions">Este es un puzle no válido porque tiene múltiples soluciones.</string>
+    <string name="puzzle_already_exists">Este puzle es válido pero ya existe en la carpeta %s.</string>
     <string name="hint_confirm">Esto introducirá el valor correcto en la celda seleccionada. ¿Quieres continuar?</string>
     <string name="cannot_give_hint">No puedes obtener una pista para esa celda.</string>
     <string name="check_validity">Comprobar si tiene solución</string>
-    <string name="puzzle_solvable">Este puzzle tiene solución.</string>
+    <string name="puzzle_solvable">Este puzle tiene solución.</string>
     <string name="copy_from_existing_theme">Copiar del tema existente</string>
     <string name="theme_default">Oscuro</string>
     <string name="theme_latte">Latte de caramelo</string>
@@ -242,16 +242,16 @@
     <string name="show_puzzle_lists_on_startup_summary">Mostrar la lista de Sudokus al inicio y omitir la pantalla de título.</string>
     <string name="app_startup_category">Inicio de la aplicación</string>
     <string name="sort">Ordenar</string>
-    <string name="sort_puzzles_by">Ordenar puzzles por</string>
+    <string name="sort_puzzles_by">Ordenar puzles por</string>
     <string name="sort_creation_date">Fecha de creación</string>
     <string name="sort_play_time">Tiempo de juego</string>
     <string name="sort_last_played">Último jugado</string>
     <string name="pasted_from_clipboard">Pegado del portapapeles</string>
     <string name="copied_to_clipboard">Copiado al portapapeles</string>
-    <string name="invalid_puzzle_format">Formato de puzzle no válido</string>
+    <string name="invalid_puzzle_format">Formato de puzle no válido</string>
     <string name="invalid_mime_type">Tipo MIME no válido, comprueba el contenido del portapapeles</string>
     <string name="reset_all_puzzles">Reiniciar todo</string>
-    <string name="reset_all_puzzles_confirm">¿Estas seguro de querer reiniciar todos los puzzles de esta carpeta?</string>
+    <string name="reset_all_puzzles_confirm">¿Estas seguro de querer reiniciar todos los puzles de esta carpeta?</string>
     <string name="fill_all_marks">Rellenar notas con todos los valores</string>
     <string name="dark_mode_light">Modo de luz</string>
     <string name="dark_mode_dark">Modo oscuro</string>
@@ -271,13 +271,13 @@
     <string name="pref_even_title">Células uniformes</string>
     <string name="pref_even_summary">Celdas en cajas pares de 3x3</string>
     <string name="do_you_want_to_save_anyway">Presione OK si desea guardarlo de todos modos.</string>
-    <string name="press_ok_to_save">Presione OK para guardar el puzzle.</string>
-    <string name="import_puzzles_found">Encontrados %d puzzles…</string>
+    <string name="press_ok_to_save">Presione OK para guardar el puzle.</string>
+    <string name="import_puzzles_found">Encontrados %d puzles…</string>
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
     <string name="folder_name">Nombre de la carpeta</string>
     <string name="corner_mark">Nota en la esquina</string>
-    <string name="puzzle_selection_position">Posición de selección del puzzle %d</string>
+    <string name="puzzle_selection_position">Posición de selección del puzle %d</string>
     <string name="central_marks">Nota en el centro</string>
     <string name="cell_value">Valor de celda</string>
     <string name="user_note_value">Valor de nota de usuario</string>
@@ -285,7 +285,7 @@
     <string name="copy_to_clp">Copiar al portapapeles</string>
     <string name="puzzle_value_initial">Valores iniciales</string>
     <string name="sound">Sonido</string>
-    <string name="scan_puzzle">Escanear puzzle</string>
+    <string name="scan_puzzle">Escanear puzle</string>
     <string name="whole_cells">Celdas enteras</string>
     <string name="off">Desactivar</string>
     <string name="values_only">Solo valores</string>
@@ -294,13 +294,10 @@
     <string name="next_step_not_found">No se ha encontrado ningún paso utilizando las estrategias aplicadas :-(</string>
     <string name="next_step_missing_candidate_1">Falta candidato: %1$d en %2$s</string>
     <string name="solve_cell">Resolver la celda actual</string>
-    <string name="sudoku_puzzle">Sudoku Puzzle</string>
-    <string name="skipped_already_existing_puzzles_count">"
-\nOmitido(s) %1$d rompecabezas ya existentes."</string>
+    <string name="sudoku_puzzle">Puzle sudoku </string>
+    <string name="skipped_already_existing_puzzles_count">\nSe ha(n) omitido %1$d puzle(s) ya existente(s).</string>
     <string name="permission_denied">Permiso denegado</string>
-    <string name="cannot_start_web_activity_please_open_the_webpage_manually">No puede iniciar la página web. Por favor, abre la página web manualmente: %1$s</string>
-    <string name="imported_new_puzzles_count">"
-\nImportado %1$d nuevos puzzles."</string>
-    <string name="updated_existing_puzzles_with_saved_in_progress_games_count">"
-\nActualizado(s) %1$d rompecabezas existentes con juegos en curso guardados."</string>
+    <string name="cannot_start_web_activity_please_open_the_webpage_manually">No puede iniciar la actividad web. Por favor, abre la página web manualmente: %1$s</string>
+    <string name="imported_new_puzzles_count">\nSe ha(n) importado %1$d nuevo(s) puzle(s).</string>
+    <string name="updated_existing_puzzles_with_saved_in_progress_games_count">\nSe ha(n) actualizado %1$d puzle(s) existente(s) con partidas guardadas en curso.</string>
 </resources>
