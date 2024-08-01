@@ -32,7 +32,6 @@ import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.gui.Tag
-import org.moire.opensudoku.utils.forEachForEach
 import java.time.Instant
 
 class SudokuGame(board: SudokuBoard) {
@@ -154,19 +153,21 @@ class SudokuGame(board: SudokuBoard) {
 			executeCommand(SetCellValueCommand(cell, value), isManual)
 		}
 
-		if (isSolved) {
-			markGameAsCompletedAndPause()
-			onPuzzleSolvedListener?.invoke()
-		}
+		board.validate()
 
 		if (isManual && value > 0) {
-			val isValid = if (isCheckIndirectErrors) cell.matchesSolution else board.validate()
-			if (!isValid) {
+			val isCorrect = if (isCheckIndirectErrors) cell.isCorrect else cell.isValid
+			if (!isCorrect) {
 				onInvalidDigitEnteredListener?.invoke()
 				mistakeCounter += 1
 			} else if (board.valuesUseCount[value] == 9 && !board.hasMistakes) {
 				onDigitFinishedManuallyListener?.invoke(value)
 			}
+		}
+
+		if (isSolved) {
+			markGameAsCompletedAndPause()
+			onPuzzleSolvedListener?.invoke()
 		}
 	}
 
@@ -256,7 +257,11 @@ class SudokuGame(board: SudokuBoard) {
 		if (board.solutionCount != 1) {
 			return board.solutionCount
 		}
-		board.cells.forEachForEach { setCellValue(it, it.solution, false) }
+		board.cells.forEach { row ->
+			row.forEach { cell ->
+				setCellValue(cell, cell.solution, false)
+			}
+		}
 		commandStack.clean()
 		return 1
 	}
@@ -283,12 +288,14 @@ class SudokuGame(board: SudokuBoard) {
 	 * Resets game.
 	 */
 	fun reset() {
-		board.cells.forEachForEach { cell ->
-			if (cell.isEditable) {
-				cell.value = 0
+		board.cells.forEach { row ->
+			row.forEach { cell ->
+				if (cell.isEditable) {
+					cell.value = 0
+				}
+				cell.centralMarks = CellMarks()
+				cell.cornerMarks = CellMarks()
 			}
-			cell.centralMarks = CellMarks()
-			cell.cornerMarks = CellMarks()
 		}
 		commandStack = CommandStack(board)
 		board.validate()

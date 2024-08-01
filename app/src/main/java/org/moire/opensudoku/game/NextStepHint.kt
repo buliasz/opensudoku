@@ -161,7 +161,6 @@ package org.moire.opensudoku.game
 
 import android.content.Context
 import org.moire.opensudoku.R
-import org.moire.opensudoku.utils.forEachForEach
 
 
 /**
@@ -1058,9 +1057,11 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 
 		// create a list with all cells with two candidates
 		val cellsWithTwoCandidates = mutableListOf<Cell>()
-		cells.forEachForEach { cell ->
-			if (cell.value == 0 && cell.centralMarks.marksValues.size == 2) {
-				cellsWithTwoCandidates.add(cell)
+		cells.forEach { row ->
+			row.forEach { cell ->
+				if (cell.value == 0 && cell.centralMarks.marksValues.size == 2) {
+					cellsWithTwoCandidates.add(cell)
+				}
 			}
 		}
 

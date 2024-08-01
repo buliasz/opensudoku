@@ -20,7 +20,6 @@
 
 package org.moire.opensudoku.game
 
-import org.moire.opensudoku.utils.forEachForEach
 import java.util.StringTokenizer
 import java.util.regex.Pattern
 
@@ -97,7 +96,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 			for (row in 0..<SUDOKU_SIZE) {
 				for (col in 0..<SUDOKU_SIZE) {
 					val cell = cells[row][col]
-					if (cell.value != 0 && !cell.matchesSolution) return true
+					if (cell.value != 0 && !cell.isCorrect) return true
 				}
 			}
 			return false
@@ -119,7 +118,11 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 
 	private fun markAllCellsAsValid() {
 		onChangeEnabled = false
-		cells.forEachForEach { it.isValid = true }
+		cells.forEach { row ->
+			row.forEach { cell ->
+				cell.isValid = true
+			}
+		}
 		onChangeEnabled = true
 		onChange()
 	}
@@ -153,28 +156,36 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 
 	val isSolved: Boolean
 		get() {
-			var ret = true
-			cells.forEachForEach { cell ->
-				if (cell.value == 0 || !cell.isValid) {
-					ret = false
-					return@forEachForEach
+			cells.forEach { row ->
+				row.forEach { cell ->
+					if (cell.value == 0 || !cell.isValid) {
+						return false
+					}
 				}
 			}
-			return ret
+			return true
 		}
 
 	/**
 	 * Marks all cells as editable.
 	 */
 	fun markAllCellsAsEditable() {
-		cells.forEachForEach { it.isEditable = true }
+		cells.forEach { row ->
+			row.forEach { cell ->
+				cell.isEditable = true
+			}
+		}
 	}
 
 	/**
 	 * Marks all filled cells (cells with value other than 0) as not editable.
 	 */
 	fun markCellsWithValuesAsNotEditable() {
-		cells.forEachForEach { it.isEditable = it.value == 0 }
+		cells.forEach { row ->
+			row.forEach { cell ->
+				cell.isEditable = cell.value == 0
+			}
+		}
 		solutionCount = -1 // find new solution on next get
 		regenerateOriginalValues()
 	}
@@ -184,12 +195,14 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	 * and sector. This is a destructive operation in that the existing marks are overwritten.
 	 */
 	fun fillInCentralMarks() {
-		cells.forEachForEach { cell ->
-			cell.run {
-				centralMarks = CellMarks()
-				for (i in 1..SUDOKU_SIZE) {
-					if (!(row ?: continue).contains(i) && !(column ?: continue).contains(i) && !(sector ?: continue).contains(i)) {
-						centralMarks = centralMarks.addNumber(i)
+		cells.forEach { row ->
+			row.forEach { cell ->
+				cell.run {
+					centralMarks = CellMarks()
+					for (i in 1..SUDOKU_SIZE) {
+						if (!(this.row ?: continue).contains(i) && !(column ?: continue).contains(i) && !(sector ?: continue).contains(i)) {
+							centralMarks = centralMarks.addNumber(i)
+						}
 					}
 				}
 			}
@@ -201,10 +214,12 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	 * This is a destructive operation in that the existing main marks are overwritten.
 	 */
 	fun fillInCentralMarksWithAllValues() {
-		cells.forEachForEach { cell ->
-			cell.centralMarks = CellMarks()
-			for (i in 1..SUDOKU_SIZE) {
-				cell.centralMarks = cell.centralMarks.addNumber(i)
+		cells.forEach { row ->
+			row.forEach { cell ->
+				cell.centralMarks = CellMarks()
+				for (i in 1..SUDOKU_SIZE) {
+					cell.centralMarks = cell.centralMarks.addNumber(i)
+				}
 			}
 		}
 	}
@@ -230,8 +245,10 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	val valuesUseCount: Array<Int>
 		get() {
 			val valuesUseCount = Array(SUDOKU_SIZE + 1) { 0 }
-			cells.forEachForEach { cell ->
-				valuesUseCount[cell.value] += 1
+			cells.forEach { row ->
+				row.forEach { cell ->
+					valuesUseCount[cell.value] += 1
+				}
 			}
 			return valuesUseCount
 		}
@@ -242,9 +259,11 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	val valuesCount: Int
 		get() {
 			var valuesCount = 0
-			cells.forEachForEach { cell ->
-				if (cell.value != 0) {
-					valuesCount += 1
+			cells.forEach { row ->
+				row.forEach { cell ->
+					if (cell.value != 0) {
+						valuesCount += 1
+					}
 				}
 			}
 			return valuesCount
@@ -301,7 +320,11 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 			resultBuilder.append(dataVersion)
 			resultBuilder.append("\n")
 		}
-		cells.forEachForEach { it.serialize(resultBuilder, dataVersion) }
+		cells.forEach { row ->
+			row.forEach { cell ->
+				cell.serialize(resultBuilder, dataVersion)
+			}
+		}
 		return "$resultBuilder"
 	}
 
@@ -431,14 +454,16 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 			val normalized = inputData.replace(".", "0")
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var pos = 0
-			cells.forEachForEach { cell ->
-				while (pos < normalized.length && !normalized[pos].isDigit()) {
+			cells.forEach { row ->
+				row.forEach { cell ->
+					while (pos < normalized.length && !normalized[pos].isDigit()) {
+						pos++
+					}
+					val newValue = if (pos < normalized.length) normalized[pos].digitToInt() else 0
+					cell.value = newValue
+					cell.isEditable = newValue == 0
 					pos++
 				}
-				val newValue = if (pos < normalized.length) normalized[pos].digitToInt() else 0
-				cell.value = newValue
-				cell.isEditable = newValue == 0
-				pos++
 			}
 			return SudokuBoard(cells)
 		}

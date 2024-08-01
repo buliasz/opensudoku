@@ -218,7 +218,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					paints[row][col][1] = textInvalid
 					paints[row][col][2] = textMark // Not read, set to avoid risk of NPEs
 				}
-				if (highlightIndirectlyWrongValues && cell.value != 0 && !cell.matchesSolution) {
+				if (highlightIndirectlyWrongValues && cell.value != 0 && !cell.isCorrect) {
 					paints[row][col][0] = backgroundInvalid
 					paints[row][col][1] = textInvalid
 					paints[row][col][2] = textMark // Not read, set to avoid risk of NPEs

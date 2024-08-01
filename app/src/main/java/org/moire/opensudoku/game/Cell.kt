@@ -81,7 +81,7 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		private set
 
 	// true if current value matches final solution (if exists)
-	val matchesSolution: Boolean
+	val isCorrect: Boolean
 		get() = solution == 0 || value == solution
 
 	/**
