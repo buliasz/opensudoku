@@ -290,4 +290,13 @@
     <string name="next_step_missing_candidate_2">-&gt; %1$d adayını %2$s içine ekle</string>
     <string name="next_step_missing_candidate_3">Notlarınız tamam mı?</string>
     <string name="solve_cell">Geçerli hücreyi çöz</string>
+    <string name="sudoku_puzzle">Sudoku Bulmacası</string>
+    <string name="imported_new_puzzles_count">"
+\n%1$d yeni bulmaca içe aktarıldı."</string>
+    <string name="skipped_already_existing_puzzles_count">"
+\nZaten var olan %1$d bulmaca atlandı."</string>
+    <string name="permission_denied">İzin Reddedildi</string>
+    <string name="cannot_start_web_activity_please_open_the_webpage_manually">Web etkinliği başlatılamıyor. Lütfen web sayfasını elle açın: %1$s</string>
+    <string name="updated_existing_puzzles_with_saved_in_progress_games_count">"
+\nKayıtlı ilerlemesi olan %1$d var olan bulmaca güncellendi."</string>
 </resources>
