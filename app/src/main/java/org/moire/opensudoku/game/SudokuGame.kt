@@ -136,6 +136,7 @@ class SudokuGame(board: SudokuBoard) {
 			folderId = inState.getLong(Tag.FOLDER_ID)
 			board.validate()
 		} catch (e: Exception) {    // this shouldn't normally happen, stored state corrupted
+			@Suppress("HardCodedStringLiteral")
 			Log.e(javaClass.simpleName, "Error restoring Game state", e)
 		}
 	}
@@ -145,7 +146,10 @@ class SudokuGame(board: SudokuBoard) {
 	 */
 	fun setCellValue(cell: Cell, value: Int, isManual: Boolean) {
 		if (!cell.isEditable || cell.value == value) return
-		require(!(value < 0 || value > 9)) { "Value must be between 0-9." }
+		require(!(value < 0 || value > 9)) {
+			@Suppress("HardCodedStringLiteral")
+			"Value must be between 0-9."
+		}
 
 		if (isRemoveMarksOnEntry) {
 			executeCommand(SetCellValueAndRemoveMarksCommand(cell, value), isManual)
@@ -272,7 +276,10 @@ class SudokuGame(board: SudokuBoard) {
 	 * Solves puzzle and fills in correct value for selected cell
 	 */
 	fun solveCell(cell: Cell) {
-		require(board.solutionCount == 1) { "This puzzle has " + board.solutionCount + " solutions" }
+		require(board.solutionCount == 1) {
+			@Suppress("HardCodedStringLiteral")
+			"This puzzle has " + board.solutionCount + " solutions"
+		}
 		setCellValue(cell, cell.solution, true)
 	}
 
