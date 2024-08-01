@@ -42,6 +42,7 @@ import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
+import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
@@ -80,6 +81,13 @@ class SudokuPlayActivity : ThemedActivity() {
 	private val playingDurationFormatter = PlayingDurationFormat()
 	private var fillInMarksEnabled = false
 	private lateinit var hintsQueue: HintsQueue
+	private lateinit var resetGameDialog: SimpleDialog
+	private lateinit var clearAllMarksDialog: SimpleDialog
+	private lateinit var undoToCheckpointDialog: SimpleDialog
+	private lateinit var undoToBeforeMistakeDialog: SimpleDialog
+	private lateinit var solvePuzzleDialog: SimpleDialog
+	private lateinit var solveOneCellValue: SimpleDialog
+	private lateinit var puzzleSolvedDialog: SimpleDialog
 
 	/**
 	 * Occurs when puzzle is solved.
@@ -94,17 +102,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
 
 		} else {
-			with(SimpleDialog()) {
-				iconId = R.drawable.ic_info
-				titleId = R.string.well_done
-				message = this@SudokuPlayActivity.getString(
-					R.string.congrats,
-					playingDurationFormatter.format(sudokuGame.playingDuration),
-					sudokuGame.mistakeCounter
-				)
-				positiveButtonCallback = ::finish
-				show(supportFragmentManager)
-			}
+			puzzleSolvedDialog.show(supportFragmentManager)
 		}
 	}
 
@@ -184,6 +182,89 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (!sudokuBoard.isReadOnlyPreview) selectCell(sudokuGame.lastCommandCell)
 
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }
+
+		registerDialogsListeners()
+	}
+
+	private fun registerDialogsListeners() {
+		resetGameDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "ResetGame"
+			iconId = R.drawable.ic_restore
+			messageId = R.string.restart_confirm
+		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, ::restartGame) }
+
+		clearAllMarksDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "ClearAllMarks"
+			iconId = R.drawable.ic_delete
+			messageId = R.string.clear_all_marks_confirm
+		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, sudokuGame::clearAllMarksManual) }
+
+		undoToCheckpointDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "UndoToCheckpoint"
+			iconId = R.drawable.ic_undo
+			messageId = R.string.undo_to_checkpoint_confirm
+		}).apply {
+			registerPositiveButtonCallback(this@SudokuPlayActivity) {
+				sudokuGame.undoToCheckpoint()
+				selectLastCommandCell()
+			}
+		}
+
+		undoToBeforeMistakeDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "UndoToBeforeMistake"
+			iconId = R.drawable.ic_undo
+			messageId = R.string.undo_to_before_mistake_confirm
+		}).apply {
+			registerPositiveButtonCallback(this@SudokuPlayActivity) {
+				sudokuGame.undoToBeforeMistake()
+				selectLastCommandCell()
+			}
+		}
+
+		solvePuzzleDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "SolvePuzzle"
+			messageId = R.string.solve_puzzle_confirm
+		}).apply {
+			registerPositiveButtonCallback(this@SudokuPlayActivity) {
+				val numberOfSolutions = sudokuGame.solve()
+				if (numberOfSolutions == 0) {
+					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
+				} else if (numberOfSolutions > 1) {
+					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
+				}
+			}
+		}
+
+		solveOneCellValue = SimpleDialog(DialogParams().apply {
+			resultKey = "SolveCell"
+			messageId = R.string.hint_confirm
+		}).apply {
+			registerPositiveButtonCallback(this@SudokuPlayActivity) {
+				val cell = sudokuBoard.selectedCell
+				if (cell != null && cell.isEditable) {
+					if (sudokuGame.solutionCount > 1) {
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
+					} else if (sudokuGame.solutionCount < 1) {
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
+					} else {
+						sudokuGame.solveCell(cell)
+					}
+				} else {
+					SimpleDialog().show(supportFragmentManager, R.string.cannot_give_hint)
+				}
+			}
+		}
+
+		puzzleSolvedDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "PuzzleSolved"
+			iconId = R.drawable.ic_info
+			titleId = R.string.well_done
+			message = this@SudokuPlayActivity.getString(
+				R.string.congrats,
+				playingDurationFormatter.format(sudokuGame.playingDuration),
+				sudokuGame.mistakeCounter
+			)
+		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, ::finish) }
 	}
 
 	private fun updateUndoButtonState() {
@@ -316,22 +397,12 @@ class SudokuPlayActivity : ThemedActivity() {
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
 			OptionsMenuItems.RESET.id -> {
-				with(SimpleDialog()) {
-					iconId = R.drawable.ic_restore
-					messageId = R.string.restart_confirm
-					positiveButtonCallback = ::restartGame
-					show(supportFragmentManager)
-				}
+				resetGameDialog.show(supportFragmentManager)
 				return true
 			}
 
 			OptionsMenuItems.CLEAR_ALL_MARKS.id -> {
-				with(SimpleDialog()) {
-					iconId = R.drawable.ic_delete
-					messageId = R.string.clear_all_marks_confirm
-					positiveButtonCallback = sudokuGame::clearAllMarksManual
-					show(supportFragmentManager)
-				}
+				clearAllMarksDialog.show(supportFragmentManager)
 				return true
 			}
 
@@ -377,15 +448,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.UNDO_TO_CHECKPOINT.id -> {
-				with(SimpleDialog()) {
-					iconId = R.drawable.ic_undo
-					messageId = R.string.undo_to_checkpoint_confirm
-					positiveButtonCallback = {
-						sudokuGame.undoToCheckpoint()
-						selectLastCommandCell()
-					}
-					show(supportFragmentManager)
-				}
+				undoToCheckpointDialog.show(supportFragmentManager)
 				return true
 			}
 
@@ -395,54 +458,18 @@ class SudokuPlayActivity : ThemedActivity() {
 				} else if (sudokuGame.solutionCount < 1) {
 					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 				} else {
-					with(SimpleDialog()) {
-						iconId = R.drawable.ic_undo
-						messageId = R.string.undo_to_before_mistake_confirm
-						positiveButtonCallback = {
-							sudokuGame.undoToBeforeMistake()
-							selectLastCommandCell()
-						}
-						show(supportFragmentManager)
-					}
+					undoToBeforeMistakeDialog.show(supportFragmentManager)
 				}
 				return true
 			}
 
 			OptionsMenuItems.SOLVE_PUZZLE.id -> {
-				with(SimpleDialog()) {
-					messageId = R.string.solve_puzzle_confirm
-					positiveButtonCallback = {
-						val numberOfSolutions = sudokuGame.solve()
-						if (numberOfSolutions == 0) {
-							SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
-						} else if (numberOfSolutions > 1) {
-							SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
-						}
-					}
-					show(supportFragmentManager)
-				}
+				solvePuzzleDialog.show(supportFragmentManager)
 				return true
 			}
 
 			OptionsMenuItems.SOLVE_CELL.id -> {
-				with(SimpleDialog()) {
-					messageId = R.string.hint_confirm
-					positiveButtonCallback = {
-						val cell = sudokuBoard.selectedCell
-						if (cell != null && cell.isEditable) {
-							if (sudokuGame.solutionCount > 1) {
-								SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
-							} else if (sudokuGame.solutionCount < 1) {
-								SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
-							} else {
-								sudokuGame.solveCell(cell)
-							}
-						} else {
-							SimpleDialog().show(supportFragmentManager, R.string.cannot_give_hint)
-						}
-					}
-					show(supportFragmentManager)
-				}
+				solveOneCellValue.show(supportFragmentManager)
 				return true
 			}
 

@@ -38,7 +38,7 @@ class AddFolderDialogFragment : DialogFragment() {
 			.setTitle(R.string.add_folder)
 			.setView(addFolderView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				setFragmentResult(TAG, bundleOf(FOLDER_NAME_KEY to addFolderNameInput.text.toString().trim { it <= ' ' }))
+				setFragmentResult(requestKey, bundleOf(FOLDER_NAME_KEY to addFolderNameInput.text.toString().trim { it <= ' ' }))
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
@@ -47,10 +47,10 @@ class AddFolderDialogFragment : DialogFragment() {
 
 	companion object {
 		const val FOLDER_NAME_KEY = "folderName"
-		private val TAG = this::class.java.declaringClass.simpleName
+		private val requestKey = this::class.java.declaringClass.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: (String) -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(TAG, parent) { _, bundle ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, bundle ->
 				callback(bundle.getString(FOLDER_NAME_KEY)!!)
 			}
 		}

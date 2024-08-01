@@ -32,6 +32,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.gui.exporting.FileExportTask
 import org.moire.opensudoku.gui.exporting.FileExportTaskParams
+import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.getFileName
 import java.io.FileNotFoundException
@@ -40,6 +41,7 @@ import java.util.Date
 class PuzzleExportActivity : ThemedActivity() {
 	private lateinit var fileExportTask: FileExportTask
 	private lateinit var exportParams: FileExportTaskParams
+	private lateinit var finishDialog: SimpleDialog
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -81,11 +83,16 @@ class PuzzleExportActivity : ThemedActivity() {
 				.setType("application/x-opensudoku")
 				.putExtra(Intent.EXTRA_TITLE, "$fileName.opensudoku")
 		)
+
+		registerDialogsListeners()
+	}
+
+	private fun registerDialogsListeners() {
+		finishDialog = SimpleDialog(DialogParams().apply { resultKey = "PuzzleExportResult" })
+		finishDialog.registerOnDismissCallback(this) { finish() }
 	}
 
 	private fun startExportToFileTask(uri: Uri) {
-		val finishDialog = SimpleDialog()
-		finishDialog.onDismiss = ::finish
 		fileExportTask.onExportFinishedListener = { result ->
 			withContext(Dispatchers.Main) {
 				if (result?.isSuccess == true) {
@@ -103,12 +110,11 @@ class PuzzleExportActivity : ThemedActivity() {
 		}
 
 
-		with(ProgressUpdater(applicationContext, findViewById(R.id.progress_bar))) {
+		ProgressUpdater(applicationContext, findViewById(R.id.progress_bar)).apply {
 			titleTextView = findViewById(R.id.progress_introduction)
 			titleStringRes = R.string.exporting
 			progressTextView = findViewById(R.id.progress_status_text)
 			progressStringRes = R.string.exported_num
-			this
 		}.use { progressUpdater ->
 			CoroutineScope(Dispatchers.IO).launch {
 				fileExportTask.exportToFile(this@PuzzleExportActivity, exportParams, progressUpdater)

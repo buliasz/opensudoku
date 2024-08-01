@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.db
 
 import android.content.ContentValues
@@ -193,7 +195,7 @@ class DatabaseHelper internal constructor(private val context: Context) :
 		val qb = SQLiteQueryBuilder()
 		qb.tables = "sudoku"
 		qb.query(db, oldColumns, null, null, null, null, null).forEach { cursor ->
-			with(ContentValues()) {
+			db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
 				put(Column.ID, cursor.getLong(0))
 				put(Column.FOLDER_ID, cursor.getLong(1))
 				put(Column.CREATED, cursor.getLong(2))
@@ -210,9 +212,7 @@ class DatabaseHelper internal constructor(private val context: Context) :
 					val (board, _) = SudokuBoard.deserialize(cellsData)
 					put(Column.ORIGINAL_VALUES, board.originalValues)
 				}
-
-				db.insert(PUZZLES_TABLE_NAME, null, this)
-			}
+			})
 		}
 		createOriginalValuesIndex(db)
 		db.execSQL("DROP TABLE sudoku;")
@@ -224,7 +224,7 @@ class DatabaseHelper internal constructor(private val context: Context) :
 	}
 
 	private fun insertPuzzle(db: SQLiteDatabase, folderId: Long, puzzleID: Long, originalValues: String) {
-		with(ContentValues()) {
+		db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
 			put(Column.ID, puzzleID)
 			put(Column.FOLDER_ID, folderId)
 			put(Column.CREATED, 0)
@@ -234,8 +234,7 @@ class DatabaseHelper internal constructor(private val context: Context) :
 			put(Column.ORIGINAL_VALUES, originalValues)
 			put(Column.USER_NOTE, "")
 			put(Column.COMMAND_STACK, "")
-			db.insert(PUZZLES_TABLE_NAME, null, this)
-		}
+		})
 	}
 
 	private fun createIndexes(db: SQLiteDatabase) {

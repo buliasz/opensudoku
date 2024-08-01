@@ -35,7 +35,7 @@ class DeleteFolderDialogFragment : DialogFragment() {
 			.setTitle(getString(R.string.delete_folder_title, folderName))
 			.setMessage(R.string.delete_folder_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				setFragmentResult(this::class.java.simpleName, bundleOf())
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
@@ -43,11 +43,12 @@ class DeleteFolderDialogFragment : DialogFragment() {
 	}
 
 	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
 		var deleteFolderID: Long = 0
 		var folderName = ""
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
 				callback()
 			}
 		}

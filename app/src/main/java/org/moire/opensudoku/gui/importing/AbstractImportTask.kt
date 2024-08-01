@@ -19,16 +19,14 @@
 package org.moire.opensudoku.gui.importing
 
 import android.content.Context
-import androidx.fragment.app.FragmentManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.gui.ProgressUpdater
-import org.moire.opensudoku.gui.fragments.SimpleDialog
 import java.time.Instant
-import kotlin.reflect.KFunction2
+import kotlin.reflect.KFunction3
 
 /**
  * To add support for new import source, do following:
@@ -50,12 +48,7 @@ abstract class AbstractImportTask {
 	lateinit var progressUpdate: ProgressUpdater
 		private set
 
-	suspend fun importFromFile(
-		context: Context,
-		onImportFinished: KFunction2<Boolean, Long, Unit>,
-		supportFragmentManager: FragmentManager,
-		progressUpdate: ProgressUpdater
-	) {
+	suspend fun importFromFile(context: Context, onImportFinished: KFunction3<Long, Boolean, String, Unit>, progressUpdate: ProgressUpdater) {
 		this.context = context
 		this.progressUpdate = progressUpdate
 		var isSuccess = false
@@ -66,16 +59,12 @@ abstract class AbstractImportTask {
 				importError = context.getString(R.string.unknown_import_error)
 			}
 			withContext(Dispatchers.Main) {
-				onPostExecute(isSuccess, onImportFinished, supportFragmentManager)
+				onPostExecute(isSuccess, onImportFinished)
 			}
 		}
 	}
 
-	private fun onPostExecute(
-		isSuccess: Boolean,
-		onImportFinished: KFunction2<Boolean, Long, Unit>,
-		supportFragmentManager: FragmentManager
-	) {
+	private fun onPostExecute(isSuccess: Boolean, onImportFinished: KFunction3<Long, Boolean, String, Unit>) {
 		var resultMessage = ""
 		if (isSuccess) {
 			if (foldersUsed.size > 0) resultMessage += context.getString(R.string.puzzles_saved, foldersUsed.joinToString(", "))
@@ -87,12 +76,7 @@ abstract class AbstractImportTask {
 		}
 
 		val folderId = if (foldersUsed.size == 1) folder.id else -1
-		with(SimpleDialog()) {
-			titleId = R.string.import_title
-			message = resultMessage
-			onDismiss = { onImportFinished(isSuccess, folderId) }
-			show(supportFragmentManager)
-		}
+		onImportFinished(folderId, isSuccess, resultMessage)
 	}
 
 	private suspend fun processImportInternal(): Boolean {

@@ -72,9 +72,7 @@ internal class PuzzleListRecyclerAdapter(
 		holder.itemView.setOnClickListener { onClickListener(game.id) }
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
 			selectedGameId = game.id
-			with(menu ?: return@setOnCreateContextMenuListener) {
-				addAll(PuzzleListActivity.ContextMenuItems.entries)
-			}
+			menu?.run { addAll(PuzzleListActivity.ContextMenuItems.entries) }
 		}
 
 		//          R.id.board_view

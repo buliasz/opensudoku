@@ -22,53 +22,98 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.content.DialogInterface.BUTTON_NEGATIVE
 import android.content.DialogInterface.BUTTON_POSITIVE
+import android.os.Build
 import android.os.Bundle
-import android.view.View
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
+import java.io.Serial
+import java.io.Serializable
 
-class SimpleDialog : DialogFragment(), DialogInterface.OnClickListener {
+class DialogParams : Serializable {
+	var resultKey: String? = null
 	@StringRes var messageId: Int = 0
 	var message: String? = null
 	@DrawableRes var iconId: Int = 0
 	@StringRes var titleId: Int = R.string.app_name
-	var positiveButtonCallback: (() -> Unit)? = null
 	@StringRes var positiveButtonString: Int = android.R.string.ok
-	var negativeButtonCallback: (() -> Unit)? = null
 	@StringRes var negativeButtonString: Int = android.R.string.cancel
 	@StringRes var neutralButtonString: Int = android.R.string.cancel
-	var onDismiss: (() -> Unit)? = null
-	private var dialogView: View? = null
+	var isPositiveButtonCallback: Boolean = false
+	var isNegativeButtonCallback: Boolean = false
+	var isOnDismissCallback: Boolean = false
+
+	companion object {
+		@Suppress("ConstPropertyName")
+		@Serial private const val serialVersionUID: Long = 6849659877554238507L
+	}
+}
+
+class SimpleDialog(params: DialogParams? = null) : DialogFragment(), DialogInterface.OnClickListener {
+	private var params: DialogParams
+
+	@Suppress("HardCodedStringLiteral") private val onPositiveButtonResultKey
+		get() = "${params.resultKey}:POSITIVE"
+	@Suppress("HardCodedStringLiteral") private val onNegativeButtonResultKey
+		get() = "${params.resultKey}:NEGATIVE"
+	@Suppress("HardCodedStringLiteral") private val onDismissResultKey
+		get() = "${params.resultKey}:DISMISS"
+
+	init {
+		arguments = arguments ?: Bundle()
+		this.params = params ?: DialogParams()
+	}
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		if (savedInstanceState != null) {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+				@Suppress("HardCodedStringLiteral")
+				params = savedInstanceState.getSerializable("params", DialogParams::class.java)!!
+			} else {
+				@Suppress("HardCodedStringLiteral", "DEPRECATION")
+				params = savedInstanceState.getSerializable("params") as DialogParams
+			}
+		}
+	}
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
-			.setIcon(iconId)
-			.setTitle(titleId)
+		with(params) {
+			builder.setIcon(iconId)
+				.setTitle(titleId)
 
-		if (dialogView != null) {
-			builder.setView(dialogView)
-		} else if (message != null) {
-			builder.setMessage(message)
-		} else {
-			builder.setMessage(messageId)
-		}
+			if (message != null) {
+				builder.setMessage(message)
+			} else {
+				builder.setMessage(messageId)
+			}
 
-		if (negativeButtonCallback != null) {
-			builder.setPositiveButton(positiveButtonString, this)
-				.setNegativeButton(negativeButtonString, this)
-				.setNeutralButton(neutralButtonString, null)
-		} else if (positiveButtonCallback != null) {
-			builder.setPositiveButton(positiveButtonString, this)
-				.setNegativeButton(negativeButtonString, null)
-		} else {
-			builder.setPositiveButton(positiveButtonString, null)
+			if (params.isNegativeButtonCallback) {
+				builder.setPositiveButton(positiveButtonString, this@SimpleDialog)
+					.setNegativeButton(negativeButtonString, this@SimpleDialog)
+					.setNeutralButton(neutralButtonString, null)
+			} else if (params.isPositiveButtonCallback) {
+				builder.setPositiveButton(positiveButtonString, this@SimpleDialog)
+					.setNegativeButton(negativeButtonString, null)
+			} else {
+				builder.setPositiveButton(positiveButtonString, null)
+			}
 		}
 
 		return builder.create()
+	}
+
+	override fun onSaveInstanceState(outState: Bundle) {
+		super.onSaveInstanceState(outState)
+		@Suppress("HardCodedStringLiteral")
+		outState.putSerializable("params", params)
 	}
 
 	fun show(manager: FragmentManager) {
@@ -76,25 +121,48 @@ class SimpleDialog : DialogFragment(), DialogInterface.OnClickListener {
 	}
 
 	fun show(manager: FragmentManager, @StringRes messageId: Int) {
-		this.messageId = messageId
-		super.show(manager, null)
+		params.messageId = messageId
+		show(manager)
 	}
 
 	override fun show(manager: FragmentManager, message: String?) {
-		this.message = message
-		super.show(manager, null)
+		params.message = message
+		show(manager)
 	}
 
 	override fun onClick(dialog: DialogInterface?, whichButton: Int) {
-		if (whichButton == BUTTON_POSITIVE) {
-			positiveButtonCallback?.invoke()
-		} else if (whichButton == BUTTON_NEGATIVE) {
-			negativeButtonCallback?.invoke()
+		if (whichButton == BUTTON_POSITIVE && params.isPositiveButtonCallback) {
+			setFragmentResult(onPositiveButtonResultKey, bundleOf())
+		} else if (whichButton == BUTTON_NEGATIVE && params.isNegativeButtonCallback) {
+			setFragmentResult(onNegativeButtonResultKey, bundleOf())
 		}
 	}
 
 	override fun onDismiss(dialog: DialogInterface) {
 		super.onDismiss(dialog)
-		onDismiss?.invoke()
+		if (params.isOnDismissCallback) {
+			setFragmentResult(onDismissResultKey, bundleOf())
+		}
+	}
+
+	// should only be called from onCreate of an activity
+	fun registerPositiveButtonCallback(activity: FragmentActivity, callback: () -> Unit) {
+		require(params.resultKey != null)
+		activity.supportFragmentManager.setFragmentResultListener(onPositiveButtonResultKey, activity) { _, _ -> callback() }
+		params.isPositiveButtonCallback = true
+	}
+
+	// should only be called from onCreate of an activity
+	fun registerNegativeButtonCallback(activity: FragmentActivity, callback: () -> Unit) {
+		require(params.resultKey != null)
+		activity.supportFragmentManager.setFragmentResultListener(onNegativeButtonResultKey, activity) { _, _ -> callback() }
+		params.isNegativeButtonCallback = true
+	}
+
+	// should only be called from onCreate of an activity
+	fun registerOnDismissCallback(activity: FragmentActivity, callback: (Bundle?) -> Unit) {
+		require(params.resultKey != null)
+		activity.supportFragmentManager.setFragmentResultListener(onDismissResultKey, activity) { _, _ -> callback(arguments) }
+		params.isOnDismissCallback = true
 	}
 }

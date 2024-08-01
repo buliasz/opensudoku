@@ -60,6 +60,9 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 	private lateinit var entryValues: Array<CharSequence>
 	private lateinit var adapter: ThemeAdapter
 
+	private val listPreference: ListPreference
+		get() = preference as ListPreference
+
 	private val onItemClickListener = View.OnClickListener { v ->
 		val viewHolder = v.tag as ViewHolder
 		val prevSelectedPosition = clickedDialogEntryIndex
@@ -93,9 +96,6 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		outState.putCharSequenceArray(SAVE_STATE_ENTRIES, entries)
 		outState.putCharSequenceArray(SAVE_STATE_ENTRY_VALUES, entryValues)
 	}
-
-	private val listPreference: ListPreference
-		get() = preference as ListPreference
 
 	override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
 		val inflater = LayoutInflater.from(context)
@@ -176,9 +176,9 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		private const val SAVE_STATE_ENTRY_VALUES = "ThemePreferenceDialogFragment.entryValues"
 		fun newInstance(key: String?): ThemePreferenceDialogFragment {
 			val fragment = ThemePreferenceDialogFragment()
-			val b = Bundle(1)
-			b.putString(ARG_KEY, key)
-			fragment.arguments = b
+			val bundle = Bundle(1)
+			bundle.putString(ARG_KEY, key)
+			fragment.arguments = bundle
 			return fragment
 		}
 	}

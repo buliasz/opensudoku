@@ -54,7 +54,7 @@ class SortDialogFragment : DialogFragment() {
 		private val requestKey: String = this::class.java.declaringClass.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: (Int, Boolean) -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
 				callback(listSorter.sortType, listSorter.isAscending)
 			}
 		}

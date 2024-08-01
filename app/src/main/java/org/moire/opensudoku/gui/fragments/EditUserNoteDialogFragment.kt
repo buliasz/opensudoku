@@ -40,10 +40,7 @@ class EditUserNoteDialogFragment : DialogFragment() {
 			.setTitle(R.string.edit_note)
 			.setView(userNoteView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				setFragmentResult(
-					this::class.java.simpleName,
-					bundleOf(NEW_USER_NOTE_KEY to editUserNoteInput.text.toString().trim { it <= ' ' })
-				)
+				setFragmentResult(requestKey, bundleOf(NEW_USER_NOTE_KEY to editUserNoteInput.text.toString().trim { it <= ' ' }))
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
@@ -51,13 +48,14 @@ class EditUserNoteDialogFragment : DialogFragment() {
 	}
 
 	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
 		const val NEW_USER_NOTE_KEY = "userNote"
 
 		var currentValue: String = ""
 		var puzzleId: Long = 0
 
 		fun setListener(parent: FragmentActivity, callback: (String) -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, bundle ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, bundle ->
 				callback(bundle.getString(NEW_USER_NOTE_KEY)!!)
 			}
 		}

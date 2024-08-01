@@ -35,6 +35,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.utils.OptionsMenuItem
@@ -50,6 +51,8 @@ class PuzzleEditActivity : ThemedActivity() {
 	private lateinit var newPuzzle: SudokuGame
 	private lateinit var rootLayout: ViewGroup
 	private lateinit var clipboard: ClipboardManager
+	private lateinit var saveAndFinishDialog: SimpleDialog
+	private lateinit var saveDialog: SimpleDialog
 	private var board: SudokuBoard? = null
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -114,6 +117,8 @@ class PuzzleEditActivity : ThemedActivity() {
 				if (isModified()) showSaveDialogAndOrFinish(true) else finish()
 			}
 		})
+
+		registerDialogsListeners()
 	}
 
 	override fun onDestroy() {
@@ -237,23 +242,30 @@ class PuzzleEditActivity : ThemedActivity() {
 		originalValues = newPuzzle.board.originalValues
 	}
 
-	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
-		val dialog = with(SimpleDialog()) {
+	private fun registerDialogsListeners() {
+		saveDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "PuzzleEditSaveDialog"
 			positiveButtonString = R.string.save
-			positiveButtonCallback = {
-				savePuzzle()
-				if (askAndFinish) {
-					finish()
-				} else {
-					newPuzzle.board.markAllCellsAsEditable()
-				}
-			}
-			if (askAndFinish) {
-				negativeButtonString = R.string.discard
-				negativeButtonCallback = ::finish
-			}
-			this
+		})
+		saveDialog.registerPositiveButtonCallback(this) {
+			savePuzzle()
+			newPuzzle.board.markAllCellsAsEditable()
 		}
+
+		saveAndFinishDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "PuzzleEditSaveAndFinish"
+			positiveButtonString = R.string.save
+			negativeButtonString = R.string.discard
+		})
+		saveAndFinishDialog.registerPositiveButtonCallback(this) {
+			savePuzzle()
+			finish()
+		}
+		saveAndFinishDialog.registerNegativeButtonCallback(this, ::finish)
+	}
+
+	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
+		val dialog = if (askAndFinish) saveAndFinishDialog else saveDialog
 
 		// check number of solutions
 		val numberOfSolutions = getNumberOfSolutions()
@@ -287,8 +299,9 @@ class PuzzleEditActivity : ThemedActivity() {
 			return
 		}
 
-		// no dialog necessary, save and finish is invoked
-		dialog.positiveButtonCallback?.invoke()
+		// no dialog necessary, save and finish
+		savePuzzle()
+		finish()
 	}
 
 	/**

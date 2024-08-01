@@ -104,7 +104,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		val colorText: ColorStateList = makeTextColorStateList(boardView)
 		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
 		for ((key, button) in numberButtons) {
-			with(button) {
+			button.run {
 				tag = key
 				setOnClickListener(numberButtonClicked)
 				showNumbersPlaced = this@IMInsertOnTap.controlPanel.showDigitCount
@@ -115,42 +115,37 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		}
 		digitButtons = numberButtons
 
-		clearButton = with(controlPanel.findViewById<MaterialButton>(R.id.button_clear)) {
+		clearButton = controlPanel.findViewById<MaterialButton>(R.id.button_clear).apply {
 			tag = 0
 			setOnClickListener(numberButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			this
 		}
 
-		with(controlPanel.findViewById<MaterialButton>(R.id.enter_number)) {
+		enterNumberButton = controlPanel.findViewById<MaterialButton>(R.id.enter_number).apply {
 			tag = MODE_EDIT_VALUE
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			enterNumberButton = this
 		}
 
-		with(controlPanel.findViewById<MaterialButton>(R.id.central_mark)) {
+		centralMarksButton = controlPanel.findViewById<MaterialButton>(R.id.central_mark).apply {
 			tag = MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			centralMarksButton = this
 		}
 
-		cornerMarksButton = with(controlPanel.findViewById<MaterialButton>(R.id.corner_mark)) {
+		cornerMarksButton = controlPanel.findViewById<MaterialButton>(R.id.corner_mark).apply {
 			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 			isVisible = this@IMInsertOnTap.controlPanel.isDoubleMarksEnabled
-			this
 		}
 
-		switchModeButton = with(controlPanel.findViewById<Button>(R.id.single_number_switch_input_mode)) {
+		switchModeButton = controlPanel.findViewById<Button>(R.id.single_number_switch_input_mode).apply {
 			text = abbrName
-			this
 		}
 
 		return controlPanel

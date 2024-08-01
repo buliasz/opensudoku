@@ -28,6 +28,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -54,6 +55,7 @@ const val storagePermissionCode = 1
  */
 class FolderListActivity : ThemedActivity() {
 
+	private lateinit var importLauncher: ActivityResultLauncher<Intent>
 	private lateinit var aboutDialog: AboutDialogFragment
 	private lateinit var adapter: FolderListRecyclerAdapter
 	private lateinit var database: SudokuDatabase
@@ -97,6 +99,7 @@ class FolderListActivity : ThemedActivity() {
 				updateList()
 			}
 		}
+		importLauncher = PuzzleImportActivity.register(this)
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog(this).showOnFirstRun()
@@ -186,7 +189,7 @@ class FolderListActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.IMPORT.id -> {
-				startActivity(Intent(this, PuzzleImportActivity::class.java))
+				importLauncher.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"))
 				return true
 			}
 

@@ -36,7 +36,7 @@ class CopyToClpDialogFragment : DialogFragment() {
 				checkedItemIndex = whichButton
 			}
 			.setPositiveButton(android.R.string.copy) { _: DialogInterface?, _: Int ->
-				setFragmentResult(this::class.java.simpleName, bundleOf())
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 
@@ -44,11 +44,12 @@ class CopyToClpDialogFragment : DialogFragment() {
 	}
 
 	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
 		var puzzleID: Long = 0
 		var checkedItemIndex: Int = 0
 
 		fun setListener(parent: FragmentActivity, callback: (whichButton: Int) -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
 				callback(checkedItemIndex)
 			}
 		}

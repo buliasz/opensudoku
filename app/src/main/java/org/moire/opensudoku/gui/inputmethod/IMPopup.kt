@@ -64,14 +64,13 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	private fun ensureEditCellDialog() {
 		if (editCellDialog == null) {
-			editCellDialog = with(IMPopupDialog(parent, context, boardView, controlPanel)) {
+			editCellDialog = IMPopupDialog(parent, context, boardView, controlPanel).apply {
 				cellUpdateCallback = ::onCellUpdate
 				setOnDismissListener(onPopupDismissedListener)
 				setShowNumberTotals(controlPanel.showDigitCount)
 				setHighlightCompletedValues(controlPanel.highlightCompletedValues)
 				digitButtons = numberButtons
 				cornerMarksButton.isVisible = controlPanel.isDoubleMarksEnabled
-				this
 			}
 		}
 	}
@@ -123,9 +122,8 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 		val controlPanel = inflater.inflate(R.layout.im_popup, parent, false)
 
-		switchModeButton = with(controlPanel.findViewById<Button>(R.id.popup_switch_input_mode)) {
+		switchModeButton = controlPanel.findViewById<Button>(R.id.popup_switch_input_mode).apply {
 			text = abbrName
-			this
 		}
 
 		return controlPanel

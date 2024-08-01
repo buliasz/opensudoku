@@ -21,6 +21,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.Menu
@@ -85,17 +86,15 @@ class PuzzleListActivity : ThemedActivity() {
 		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
 		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		with(PuzzleListFilter()) {
+		listFilter = PuzzleListFilter().apply {
 			showStateNotStarted = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
 			showStatePlaying = settings.getBoolean(FILTER_STATE_PLAYING, true)
 			showStateCompleted = settings.getBoolean(FILTER_STATE_SOLVED, true)
-			listFilter = this
 		}
 
-		with(PuzzleListSorter()) {
+		listSorter = PuzzleListSorter().apply {
 			sortType = settings.getInt(SORT_TYPE, PuzzleListSorter.SORT_BY_CREATED)
 			isAscending = (settings.getBoolean(SORT_ORDER, false))
-			listSorter = this
 		}
 
 		updateTitle()
@@ -110,6 +109,21 @@ class PuzzleListActivity : ThemedActivity() {
 		recyclerView.layoutManager = LinearLayoutManager(this)
 		registerForContextMenu(recyclerView)
 
+		registerDialogs(settings)
+
+		scanActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+			if (result.resultCode == RESULT_OK && result.data?.getStringExtra(Tag.CELL_COLLECTION) != null) {
+				startActivity(
+					Intent(this, PuzzleEditActivity::class.java)
+						.setAction(Intent.ACTION_INSERT)
+						.putExtra(Tag.FOLDER_ID, folderID)
+						.putExtra(Tag.CELL_COLLECTION, result.data?.getStringExtra(Tag.CELL_COLLECTION))
+				)
+			}
+		}
+	}
+
+	private fun registerDialogs(settings: SharedPreferences) {
 		ResetPuzzleDialogFragment.setListener(this) {
 			val puzzle = database.getPuzzle(ResetPuzzleDialogFragment.puzzleID)!!
 			puzzle.reset()
@@ -130,10 +144,13 @@ class PuzzleListActivity : ThemedActivity() {
 				.putBoolean(FILTER_STATE_PLAYING, FilterDialogFragment.listFilter.showStatePlaying)
 				.putBoolean(FILTER_STATE_SOLVED, FilterDialogFragment.listFilter.showStateCompleted)
 				.apply()
+			listFilter = FilterDialogFragment.listFilter
 			updateList()
 		}
 		SortDialogFragment.setListener(this) { sortType, isAscending ->
 			settings.edit().putInt(SORT_TYPE, sortType).putBoolean(SORT_ORDER, isAscending).apply()
+			listSorter.sortType = sortType
+			listSorter.isAscending = isAscending
 			updateList()
 		}
 		ResetAllDialogFragment.setListener(this) {
@@ -158,17 +175,6 @@ class PuzzleListActivity : ThemedActivity() {
 			game.userNote = newNote
 			database.updatePuzzle(game)
 			updateList()
-		}
-
-		scanActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-			if (result.resultCode == RESULT_OK && result.data?.getStringExtra(Tag.CELL_COLLECTION) != null) {
-				startActivity(
-					Intent(this, PuzzleEditActivity::class.java)
-						.setAction(Intent.ACTION_INSERT)
-						.putExtra(Tag.FOLDER_ID, folderID)
-						.putExtra(Tag.CELL_COLLECTION, result.data?.getStringExtra(Tag.CELL_COLLECTION))
-				)
-			}
 		}
 	}
 

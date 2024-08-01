@@ -34,7 +34,7 @@ class DeletePuzzleDialogFragment : DialogFragment() {
 			.setIcon(R.drawable.ic_delete)
 			.setMessage(R.string.delete_puzzle_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				setFragmentResult(this::class.java.simpleName, bundleOf())
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
@@ -42,10 +42,11 @@ class DeletePuzzleDialogFragment : DialogFragment() {
 	}
 
 	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
 		var puzzleId: Long = 0
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
 				callback()
 			}
 		}

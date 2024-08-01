@@ -123,10 +123,9 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		this.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 		this.setContentView(R.layout.puzzle_scan)
 
-		with(findViewById<CameraBridgeViewBase>(R.id.camera_view)) {
+		openCvCameraView = findViewById<CameraBridgeViewBase>(R.id.camera_view).apply {
 			visibility = View.VISIBLE
 			setCvCameraViewListener(this@SudokuScanActivity)
-			openCvCameraView = this
 		}
 		textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 	}
@@ -637,7 +636,7 @@ internal fun Mat.drawGrid(rows: Int, cols: Int, color: Scalar, thicknessDivisor:
 }
 
 internal fun Mat.getGridInfo(): GridParams {
-	with(GridParams()) {
+	return GridParams().apply {
 		xPadding = width().toDouble() / 60
 		yPadding = height().toDouble() / 60
 		minX = xPadding
@@ -648,7 +647,6 @@ internal fun Mat.getGridInfo(): GridParams {
 		gridHeight = maxY - minY
 		cellWidth = gridWidth / SUDOKU_SIZE
 		cellHeight = gridWidth / SUDOKU_SIZE
-		return@getGridInfo this
 	}
 }
 

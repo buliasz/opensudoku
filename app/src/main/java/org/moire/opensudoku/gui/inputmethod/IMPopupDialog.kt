@@ -148,28 +148,25 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			update()
 		}
 
-		enterNumberButton = with(keypad.findViewById<MaterialButton>(R.id.enter_number)) {
+		enterNumberButton = keypad.findViewById<MaterialButton>(R.id.enter_number).apply {
 			tag = InputMethod.MODE_EDIT_VALUE
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			this
 		}
 
-		centralMarksButton = with(keypad.findViewById<MaterialButton>(R.id.central_mark)) {
+		centralMarksButton = keypad.findViewById<MaterialButton>(R.id.central_mark).apply {
 			tag = InputMethod.MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			this
 		}
 
-		cornerMarksButton = with(keypad.findViewById<MaterialButton>(R.id.corner_mark)) {
+		cornerMarksButton = keypad.findViewById<MaterialButton>(R.id.corner_mark).apply {
 			tag = InputMethod.MODE_EDIT_CORNER_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
-			this
 		}
 
 		val closeButton = keypad.findViewById<View>(R.id.button_close)

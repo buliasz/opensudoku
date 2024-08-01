@@ -48,11 +48,9 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				with(SudokuSolver(this@SudokuBoard)) {
+				SudokuSolver(this@SudokuBoard).run {
 					field = solve()
-					if (field == 1) {
-						setSolution(validSolution)
-					}
+					if (field == 1) setSolution(validSolution)
 				}
 			}
 			return field
@@ -187,7 +185,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	 */
 	fun fillInCentralMarks() {
 		cells.forEachForEach { cell ->
-			with(cell) {
+			cell.run {
 				centralMarks = CellMarks()
 				for (i in 1..SUDOKU_SIZE) {
 					if (!(row ?: continue).contains(i) && !(column ?: continue).contains(i) && !(sector ?: continue).contains(i)) {

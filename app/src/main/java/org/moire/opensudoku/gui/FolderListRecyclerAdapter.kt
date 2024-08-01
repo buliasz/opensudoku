@@ -55,9 +55,7 @@ internal class FolderListRecyclerAdapter(
 		holder.itemView.setOnClickListener { onClickListener(folder.id) }
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
 			selectedFolderId = folder.id
-			with(menu ?: return@setOnCreateContextMenuListener) {
-				addAll(FolderListActivity.Companion.ContextMenuItems.entries)
-			}
+			menu?.run { addAll(FolderListActivity.Companion.ContextMenuItems.entries) }
 		}
 
 		holder.name.text = folder.name

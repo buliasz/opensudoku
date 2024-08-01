@@ -40,10 +40,7 @@ class RenameFolderDialogFragment : DialogFragment() {
 			.setTitle(getString(R.string.rename_folder_title, renameFolderName))
 			.setView(renameFolderView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				setFragmentResult(
-					this::class.java.simpleName,
-					bundleOf(FOLDER_NAME_KEY to renameFolderNameInput.text.toString().trim { it <= ' ' })
-				)
+				setFragmentResult(requestKey, bundleOf(FOLDER_NAME_KEY to renameFolderNameInput.text.toString().trim { it <= ' ' }))
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
@@ -51,11 +48,12 @@ class RenameFolderDialogFragment : DialogFragment() {
 	}
 
 	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
 		var renameFolderID: Long = 0
 		lateinit var renameFolderName: String
 
 		fun setListener(parent: FragmentActivity, callback: (String) -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, bundle ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, bundle ->
 				callback(bundle.getString(FOLDER_NAME_KEY)!!)
 			}
 		}

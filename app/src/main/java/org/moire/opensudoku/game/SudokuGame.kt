@@ -89,7 +89,7 @@ class SudokuGame(board: SudokuBoard) {
 
 	val contentValues: ContentValues
 		get() {
-			with(ContentValues()) {
+			return ContentValues().apply {
 				put(Column.ORIGINAL_VALUES, board.originalValues)
 				put(Column.CELLS_DATA, board.serialize())
 				put(Column.CREATED, created)
@@ -100,7 +100,6 @@ class SudokuGame(board: SudokuBoard) {
 				put(Column.USER_NOTE, userNote)
 				put(Column.COMMAND_STACK, commandStack.serialize())
 				put(Column.FOLDER_ID, folderId)
-				return this
 			}
 		}
 
@@ -109,7 +108,7 @@ class SudokuGame(board: SudokuBoard) {
 	}
 
 	fun saveState(outState: Bundle) {
-		with(outState) {
+		outState.apply {
 			putLong(Tag.PUZZLE_ID, id)
 			putLong(Tag.CREATED, created)
 			putInt(Tag.STATE, state)

@@ -115,7 +115,7 @@ class OpenSudokuImportTask(private val uri: Uri) : AbstractImportTask() {
 					)
 				} else if (lastTag == Tag.GAME) {
 					val (newBoard, dataVersion) = SudokuBoard.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA))
-					with(SudokuGame(newBoard)) {
+					SudokuGame(newBoard).run {
 						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
@@ -164,7 +164,7 @@ class OpenSudokuImportTask(private val uri: Uri) : AbstractImportTask() {
 				} else if (lastTag == Tag.GAME) {
 					parser.getAttributeValue(null, "data")?.run {
 						val (newBoard, dataVersion) = SudokuBoard.deserialize(this)
-						with(SudokuGame(newBoard)) {
+						SudokuGame(newBoard).run {
 							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
 							playingDuration = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
 							created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0

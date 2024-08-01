@@ -33,17 +33,17 @@ class ResetAllDialogFragment : DialogFragment() {
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_restore)
 			.setTitle(R.string.reset_all_puzzles_confirm)
-			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				setFragmentResult(this::class.java.simpleName, bundleOf())
-			}
+			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int -> setFragmentResult(requestKey, bundleOf()) }
 			.setNegativeButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 
 		return builder.create()
 	}
 
 	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
+
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
-			parent.supportFragmentManager.setFragmentResultListener(this::class.java.declaringClass.simpleName, parent) { _, _ ->
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
 				callback()
 			}
 		}
