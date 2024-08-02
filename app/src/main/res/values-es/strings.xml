@@ -46,6 +46,7 @@
     <string name="delete_folder_confirm">¿Estás completamente seguro de que quieres borrar esta carpeta?</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzle</item>
+        <item quantity="many">%d de puzles</item>
         <item quantity="other">%d puzles</item>
     </plurals>
     <string name="all_solved">todos resueltos</string>
@@ -302,17 +303,17 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">No puede iniciar la actividad web. Por favor, abre la página web manualmente: %1$s</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Importado un nuevo puzle.</item>
-        <item quantity="many">Importados %d nuevos puzles.</item>
+        <item quantity="many">Importados %d de nuevos puzles.</item>
         <item quantity="other">Importados %d nuevos puzles.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Omitido un puzle ya existente.</item>
-        <item quantity="many">Omitidos %d puzles ya existentes.</item>
-        <item quantity="other">Omitidos %d puzles ya existentes</item>
+        <item quantity="many">Omitidos %d de puzles ya existentes.</item>
+        <item quantity="other">Omitidos %d puzles ya existentes.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Actualizado un puzle existente con una partida guardada en curso.</item>
-        <item quantity="many">Actualizados %d puzles existentes con partidas guardadas en curso.</item>
+        <item quantity="many">Actualizados %d de puzles existentes con partidas guardadas en curso.</item>
         <item quantity="other">Actualizados %d puzles existentes con partidas guardadas en curso.</item>
     </plurals>
 </resources>
