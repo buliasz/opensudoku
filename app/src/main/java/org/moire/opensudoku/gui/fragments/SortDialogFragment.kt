@@ -20,41 +20,43 @@ package org.moire.opensudoku.gui.fragments
 
 import android.app.Dialog
 import android.content.DialogInterface
-import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.gui.PuzzleListActivity
 import org.moire.opensudoku.gui.PuzzleListSorter
 
-class SortDialogFragment(
-	private var mListSorter: PuzzleListSorter, private val settings: SharedPreferences, private val updateList: () -> Unit
-) : DialogFragment() {
+class SortDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_sort)
 			.setTitle(R.string.sort_puzzles_by)
-			.setSingleChoiceItems(R.array.game_sort, mListSorter.sortType) { _: DialogInterface?, whichButton: Int ->
-				mListSorter.sortType = whichButton
+			.setSingleChoiceItems(R.array.game_sort, listSorter.sortType) { _: DialogInterface?, whichButton: Int ->
+				listSorter.sortType = whichButton
 			}
 			.setPositiveButton(R.string.sort_order_ascending) { _: DialogInterface?, _: Int ->
-				mListSorter.isAscending = (true)
-				settings.edit()
-					.putInt(PuzzleListActivity.SORT_TYPE, mListSorter.sortType)
-					.putBoolean(PuzzleListActivity.SORT_ORDER, true)
-					.apply()
-				updateList()
+				listSorter.isAscending = true
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNegativeButton(R.string.sort_order_descending) { _: DialogInterface?, _: Int ->
-				mListSorter.isAscending = (false)
-				settings.edit()
-					.putInt(PuzzleListActivity.SORT_TYPE, mListSorter.sortType)
-					.putBoolean(PuzzleListActivity.SORT_ORDER, false)
-					.apply()
-				updateList()
+				listSorter.isAscending = false
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNeutralButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 		return builder.create()
+	}
+
+	companion object {
+		var listSorter = PuzzleListSorter()
+		private val requestKey: String = this::class.java.declaringClass.simpleName
+
+		fun setListener(parent: FragmentActivity, callback: (Int, Boolean) -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
+				callback(listSorter.sortType, listSorter.isAscending)
+			}
+		}
 	}
 }

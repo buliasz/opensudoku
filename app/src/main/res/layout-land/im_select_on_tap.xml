@@ -22,19 +22,20 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="wrap_content"
-	android:layout_height="wrap_content"
+	android:layout_height="match_parent"
+	android:layout_gravity="end"
 	>
 
 	<org.moire.opensudoku.gui.NumberButton
 		android:id="@+id/button_1"
 		style="@style/keypadButton"
 		android:text="1"
-		app:layout_constraintBottom_toTopOf="@+id/button_4"
-		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toStartOf="@id/button_2"
 		app:layout_constraintHorizontal_chainStyle="packed"
+		app:layout_constraintDimensionRatio="h,1:1"
 		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toStartOf="@id/button_2"
 		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toTopOf="@+id/button_4"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -42,11 +43,11 @@
 		android:id="@+id/button_2"
 		style="@style/keypadButton"
 		android:text="2"
-		app:layout_constraintBottom_toTopOf="@+id/button_5"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toStartOf="@id/button_3"
 		app:layout_constraintStart_toEndOf="@+id/button_1"
-		app:layout_constraintTop_toTopOf="@id/button_1"
+		app:layout_constraintEnd_toStartOf="@id/button_3"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toTopOf="@+id/button_5"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -54,10 +55,11 @@
 		android:id="@+id/button_3"
 		style="@style/keypadButton"
 		android:text="3"
-		app:layout_constraintBottom_toTopOf="@+id/button_6"
 		app:layout_constraintDimensionRatio="h,1:1"
 		app:layout_constraintStart_toEndOf="@+id/button_2"
-		app:layout_constraintTop_toTopOf="@id/button_1"
+		app:layout_constraintEnd_toStartOf="@+id/button_clear"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toTopOf="@+id/button_6"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -65,11 +67,11 @@
 		android:id="@+id/button_4"
 		style="@style/keypadButton"
 		android:text="4"
-		app:layout_constraintBottom_toTopOf="@+id/button_7"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="@id/button_1"
 		app:layout_constraintStart_toStartOf="@id/button_1"
+		app:layout_constraintEnd_toEndOf="@id/button_1"
 		app:layout_constraintTop_toBottomOf="@+id/button_1"
+		app:layout_constraintBottom_toTopOf="@+id/button_7"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -77,13 +79,11 @@
 		android:id="@+id/button_5"
 		style="@style/keypadButton"
 		android:text="5"
-		app:layout_constraintBottom_toTopOf="@+id/button_8"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="@id/button_2"
-		app:layout_constraintStart_toEndOf="@+id/button_4"
 		app:layout_constraintStart_toStartOf="@id/button_2"
+		app:layout_constraintEnd_toEndOf="@id/button_2"
 		app:layout_constraintTop_toBottomOf="@+id/button_2"
-		app:layout_constraintTop_toTopOf="@id/button_4"
+		app:layout_constraintBottom_toTopOf="@+id/button_8"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -91,13 +91,11 @@
 		android:id="@+id/button_6"
 		style="@style/keypadButton"
 		android:text="6"
-		app:layout_constraintBottom_toTopOf="@+id/button_9"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="@id/button_3"
-		app:layout_constraintStart_toEndOf="@+id/button_5"
 		app:layout_constraintStart_toStartOf="@id/button_3"
+		app:layout_constraintEnd_toEndOf="@id/button_3"
 		app:layout_constraintTop_toBottomOf="@+id/button_3"
-		app:layout_constraintTop_toTopOf="@id/button_5"
+		app:layout_constraintBottom_toTopOf="@+id/button_9"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -106,9 +104,10 @@
 		style="@style/keypadButton"
 		android:text="7"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="@id/button_4"
 		app:layout_constraintStart_toStartOf="@id/button_4"
+		app:layout_constraintEnd_toEndOf="@id/button_4"
 		app:layout_constraintTop_toBottomOf="@+id/button_4"
+		app:layout_constraintBottom_toTopOf="@id/enter_number"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -117,11 +116,10 @@
 		style="@style/keypadButton"
 		android:text="8"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="@id/button_5"
-		app:layout_constraintStart_toEndOf="@+id/button_7"
 		app:layout_constraintStart_toStartOf="@id/button_5"
+		app:layout_constraintEnd_toEndOf="@id/button_5"
 		app:layout_constraintTop_toBottomOf="@+id/button_5"
-		app:layout_constraintTop_toTopOf="@id/button_7"
+		app:layout_constraintBottom_toTopOf="@id/central_mark"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -130,8 +128,10 @@
 		style="@style/keypadButton"
 		android:text="9"
 		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintStart_toEndOf="@+id/button_8"
+		app:layout_constraintStart_toStartOf="@+id/button_6"
+		app:layout_constraintEnd_toEndOf="@+id/button_6"
 		app:layout_constraintTop_toBottomOf="@+id/button_6"
+		app:layout_constraintBottom_toTopOf="@id/corner_mark"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -142,11 +142,12 @@
 		app:icon="@drawable/ic_enter_number"
 		app:iconGravity="textStart"
 		app:iconPadding="0dp"
-		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintHorizontal_bias="0.5"
 		app:layout_constraintDimensionRatio="1:1"
+		app:layout_constraintStart_toStartOf="@id/button_7"
 		app:layout_constraintEnd_toEndOf="@id/button_7"
-		app:layout_constraintStart_toStartOf="@id/button_1"
 		app:layout_constraintTop_toBottomOf="@+id/button_7"
+		app:layout_constraintBottom_toBottomOf="parent"
 		/>
 
 	<org.moire.opensudoku.gui.IconButton
@@ -156,12 +157,12 @@
 		app:icon="@drawable/ic_central_mark"
 		app:iconGravity="textStart"
 		app:iconPadding="0dp"
-		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintDimensionRatio="1:1"
+		app:layout_constraintHorizontal_bias="0.5"
 		app:layout_constraintEnd_toEndOf="@id/button_8"
 		app:layout_constraintStart_toStartOf="@id/button_8"
 		app:layout_constraintTop_toBottomOf="@+id/button_8"
-		app:layout_constraintTop_toTopOf="@id/enter_number"
+		app:layout_constraintBottom_toBottomOf="parent"
 		/>
 
 	<org.moire.opensudoku.gui.IconButton
@@ -171,10 +172,12 @@
 		app:icon="@drawable/ic_corner_mark"
 		app:iconGravity="textStart"
 		app:iconPadding="0dp"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="@id/button_9"
+		app:layout_constraintDimensionRatio="1:1"
+		app:layout_constraintHorizontal_bias="0.5"
 		app:layout_constraintStart_toStartOf="@id/button_9"
+		app:layout_constraintEnd_toEndOf="@id/button_9"
 		app:layout_constraintTop_toBottomOf="@+id/button_9"
+		app:layout_constraintBottom_toBottomOf="parent"
 		/>
 
 	<org.moire.opensudoku.gui.IconButton
@@ -183,12 +186,14 @@
 		app:icon="@drawable/ic_eraser"
 		app:iconGravity="textStart"
 		app:iconTint="?attr/colorOnSurface"
+		app:iconPadding="0dp"
 		android:checkable="false"
-		app:layout_constraintBottom_toBottomOf="@id/button_9"
-		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintDimensionRatio="1:1"
+		app:layout_constraintHorizontal_bias="0.5"
 		app:layout_constraintStart_toEndOf="@+id/button_3"
-		app:layout_constraintTop_toTopOf="@id/button_9"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintTop_toTopOf="@id/button_3"
+		app:layout_constraintBottom_toBottomOf="@id/button_3"
 		/>
 
 	<Button
@@ -197,13 +202,14 @@
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		app:cornerRadius="4dp"
+		android:textSize="16sp"
 		android:padding="0dp"
 		android:insetLeft="4dp"
 		android:insetRight="4dp"
-		app:layout_constraintBottom_toBottomOf="@id/corner_mark"
-		app:layout_constraintDimensionRatio="h,1:1"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toEndOf="@id/corner_mark"
-		app:layout_constraintTop_toTopOf="@id/corner_mark"
+		app:layout_constraintDimensionRatio="1:3"
+		app:layout_constraintStart_toStartOf="@+id/button_clear"
+		app:layout_constraintEnd_toEndOf="@id/button_clear"
+		app:layout_constraintTop_toBottomOf="@id/button_3"
+		app:layout_constraintBottom_toBottomOf="parent"
 		/>
 </androidx.constraintlayout.widget.ConstraintLayout>

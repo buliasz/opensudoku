@@ -20,42 +20,48 @@ package org.moire.opensudoku.gui.fragments
 
 import android.app.Dialog
 import android.content.DialogInterface
-import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.gui.PuzzleListActivity
 import org.moire.opensudoku.gui.PuzzleListFilter
 
-class FilterDialogFragment(private val mListFilter: PuzzleListFilter, val settings: SharedPreferences, val updateList: () -> Unit) :
-	DialogFragment() {
+class FilterDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_view)
 			.setTitle(R.string.filter_by_game_state)
 			.setMultiChoiceItems(
 				R.array.game_states, booleanArrayOf(
-					mListFilter.showStateNotStarted,
-					mListFilter.showStatePlaying,
-					mListFilter.showStateCompleted
+					listFilter.showStateNotStarted,
+					listFilter.showStatePlaying,
+					listFilter.showStateCompleted
 				)
 			) { _: DialogInterface?, whichButton: Int, isChecked: Boolean ->
 				when (whichButton) {
-					0 -> mListFilter.showStateNotStarted = isChecked
-					1 -> mListFilter.showStatePlaying = isChecked
-					2 -> mListFilter.showStateCompleted = isChecked
+					0 -> listFilter.showStateNotStarted = isChecked
+					1 -> listFilter.showStatePlaying = isChecked
+					2 -> listFilter.showStateCompleted = isChecked
 				}
 			}
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				settings.edit()
-					.putBoolean(PuzzleListActivity.FILTER_STATE_NOT_STARTED, mListFilter.showStateNotStarted)
-					.putBoolean(PuzzleListActivity.FILTER_STATE_PLAYING, mListFilter.showStatePlaying)
-					.putBoolean(PuzzleListActivity.FILTER_STATE_SOLVED, mListFilter.showStateCompleted)
-					.apply()
-				updateList()
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel) { _: DialogInterface?, _: Int -> }
 		return builder.create()
+	}
+
+	companion object {
+		lateinit var listFilter: PuzzleListFilter
+		private val requestKey: String = this::class.java.declaringClass.simpleName
+
+		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
+				callback()
+			}
+		}
 	}
 }

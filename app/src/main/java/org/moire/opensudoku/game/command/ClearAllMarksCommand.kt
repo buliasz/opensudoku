@@ -23,16 +23,16 @@ import org.moire.opensudoku.game.CellMarks
 class ClearAllMarksCommand : AbstractMultiMarksCommand() {
 	override fun execute() {
 		val cells = cells
-		mCentralMarksBeforeCommandEntries.clear()
-		mCornerMarksBeforeCommandEntries.clear()
+		centralMarksBeforeCommandEntries.clear()
+		cornerMarksBeforeCommandEntries.clear()
 		cells.cells.forEachIndexed { rowIndex, row ->
 			row.forEachIndexed { columnIndex, cell ->
 				if (!cell.centralMarks.isEmpty) {
-					mCentralMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.centralMarks))
+					centralMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.centralMarks))
 					cell.centralMarks = CellMarks()
 				}
 				if (!cell.cornerMarks.isEmpty) {
-					mCornerMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.cornerMarks))
+					cornerMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.cornerMarks))
 					cell.cornerMarks = CellMarks()
 				}
 			}

@@ -22,16 +22,16 @@ package org.moire.opensudoku.game
  * Typical examples of instances are Sudoku row, column or sector (3x3 group of cells).
  */
 class CellGroup {
-	val cells = Array(CellCollection.SUDOKU_SIZE) { Cell() }
-	private var mPos = 0
+	val cells = Array(SudokuBoard.SUDOKU_SIZE) { Cell() }
+	private var position = 0
 	fun addCell(cell: Cell) {
-		cells[mPos] = cell
-		mPos++
+		cells[position] = cell
+		position++
 	}
 
 	/**
 	 * Validates numbers in given Sudoku group - numbers must be unique. Cells with invalid numbers are marked (see [Cell.isValid]).
-	 * Method expects that cell's invalid properties has been set to false ([CellCollection.validate] does this).
+	 * Method expects that cell's invalid properties has been set to false ([SudokuBoard.validate] does this).
 	 *
 	 * @return True if validation is successful.
 	 */

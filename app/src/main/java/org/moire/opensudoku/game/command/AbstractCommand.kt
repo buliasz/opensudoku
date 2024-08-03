@@ -53,8 +53,8 @@ abstract class AbstractCommand {
 		fun create(): AbstractCommand
 	}
 
-	private class CommandDef(var longName: String, var shortName: String, var mCreator: CommandCreatorFunction) {
-		fun create(): AbstractCommand = mCreator.create()
+	private class CommandDef(var longName: String, var shortName: String, var creator: CommandCreatorFunction) {
+		fun create(): AbstractCommand = creator.create()
 	}
 
 	companion object {

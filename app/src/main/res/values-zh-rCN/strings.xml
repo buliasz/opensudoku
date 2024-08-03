@@ -288,7 +288,6 @@
     <string name="off">关闭</string>
     <string name="puzzle_value_initial">初始值</string>
     <string name="puzzle_value_current">当前值</string>
-    <string name="next_step">下一步</string>
     <string name="copy_to_clp">复制到剪贴板</string>
     <string name="sound">声音</string>
 </resources>

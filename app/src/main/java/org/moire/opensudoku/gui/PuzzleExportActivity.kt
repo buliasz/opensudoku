@@ -23,7 +23,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateFormat
-import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,14 +32,16 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.gui.exporting.FileExportTask
 import org.moire.opensudoku.gui.exporting.FileExportTaskParams
+import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.getFileName
 import java.io.FileNotFoundException
 import java.util.Date
 
 class PuzzleExportActivity : ThemedActivity() {
-	private lateinit var mFileExportTask: FileExportTask
-	private lateinit var mExportParams: FileExportTaskParams
+	private lateinit var fileExportTask: FileExportTask
+	private lateinit var exportParams: FileExportTaskParams
+	private lateinit var finishDialog: SimpleDialog
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -48,29 +49,22 @@ class PuzzleExportActivity : ThemedActivity() {
 		setContentView(R.layout.progress)
 		setTitle(R.string.export)
 
-		mFileExportTask = FileExportTask()
-		mExportParams = FileExportTaskParams()
-		if (!intent.hasExtra(Tag.FOLDER_ID)) {
-			Log.d(javaClass.simpleName, "No 'FOLDER_ID' extra provided, exiting.")
-			finish()
-			return
-		}
+		fileExportTask = FileExportTask()
+		exportParams = FileExportTaskParams()
+		@Suppress("HardCodedStringLiteral") require(intent.hasExtra(Tag.FOLDER_ID)) { "No 'FOLDER_ID' extra provided, exiting." }
 		val folderId = intent.getLongExtra(Tag.FOLDER_ID, ALL_IDS)
-		mExportParams.folderId = folderId
+		exportParams.folderId = folderId
 		val puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, ALL_IDS)
-		mExportParams.puzzleId = puzzleId
-		val timestamp = DateFormat.format("yyyy-MM-dd-HH-mm-ss", Date()).toString()
+		exportParams.puzzleId = puzzleId
+		@Suppress("HardCodedStringLiteral")
+		val timestamp = DateFormat.format("yyyy-MM-dd_HH-mm-ss", Date()).toString()
 
 		val fileName = if (folderId == ALL_IDS) {
-			"all-folders-$timestamp"
+			@Suppress("HardCodedStringLiteral") "all-folders-$timestamp"
 		} else {
 			val folderName = SudokuDatabase(applicationContext, true).use { database ->
 				val folder = database.getFolderInfo(folderId)
-				if (folder == null) {
-					Log.e(javaClass.simpleName, "Folder with id $folderId not found, exiting.")
-					finish()
-					return@onCreate
-				}
+				@Suppress("HardCodedStringLiteral") require(folder != null) { "Folder with id $folderId not found, exiting." }
 				folder.name
 			}
 			if (puzzleId != ALL_IDS) "$folderName-$puzzleId-$timestamp" else "$folderName-$timestamp"
@@ -83,42 +77,47 @@ class PuzzleExportActivity : ThemedActivity() {
 				finish()
 			}
 		}.launch(
+			@Suppress("HardCodedStringLiteral")
 			Intent(Intent.ACTION_CREATE_DOCUMENT)
 				.addCategory(Intent.CATEGORY_OPENABLE)
 				.setType("application/x-opensudoku")
 				.putExtra(Intent.EXTRA_TITLE, "$fileName.opensudoku")
 		)
+
+		registerDialogsListeners()
+	}
+
+	private fun registerDialogsListeners() {
+		finishDialog = SimpleDialog(DialogParams().apply { resultKey = "PuzzleExportResult" })
+		finishDialog.registerOnDismissCallback(this) { finish() }
 	}
 
 	private fun startExportToFileTask(uri: Uri) {
-		val finishDialog = SimpleDialog(supportFragmentManager)
-		finishDialog.onDismiss = ::finish
-		mFileExportTask.onExportFinishedListener = { result ->
+		fileExportTask.onExportFinishedListener = { result ->
 			withContext(Dispatchers.Main) {
 				if (result?.isSuccess == true) {
-					finishDialog.show(getString(R.string.puzzles_have_been_exported, result.filename))
+					finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported, result.filename))
 				} else {
-					finishDialog.show(getString(R.string.unknown_export_error))
+					finishDialog.show(supportFragmentManager, R.string.unknown_export_error)
 				}
 			}
 		}
 		try {
-			mExportParams.fileOutputStream = contentResolver.openOutputStream(uri)
-			mExportParams.filename = uri.getFileName(contentResolver)
+			exportParams.fileOutputStream = contentResolver.openOutputStream(uri)
+			exportParams.filename = uri.getFileName(contentResolver)
 		} catch (e: FileNotFoundException) {
-			finishDialog.show(R.string.unknown_export_error)
+			finishDialog.show(supportFragmentManager, R.string.unknown_export_error)
 		}
 
 
-		with(ProgressUpdater(applicationContext, findViewById(R.id.progress_bar))) {
+		ProgressUpdater(applicationContext, findViewById(R.id.progress_bar)).apply {
 			titleTextView = findViewById(R.id.progress_introduction)
 			titleStringRes = R.string.exporting
 			progressTextView = findViewById(R.id.progress_status_text)
 			progressStringRes = R.string.exported_num
-			this
 		}.use { progressUpdater ->
 			CoroutineScope(Dispatchers.IO).launch {
-				mFileExportTask.exportToFile(this@PuzzleExportActivity, mExportParams, progressUpdater)
+				fileExportTask.exportToFile(this@PuzzleExportActivity, exportParams, progressUpdater)
 			}
 		}
 	}

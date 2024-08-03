@@ -33,8 +33,9 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.utils.OptionsMenuItem
@@ -46,39 +47,40 @@ import java.time.Instant
  */
 class PuzzleEditActivity : ThemedActivity() {
 	private var originalValues: String = ""
-	private lateinit var mDatabase: SudokuDatabase
+	private lateinit var database: SudokuDatabase
 	private lateinit var newPuzzle: SudokuGame
-	private lateinit var mRootLayout: ViewGroup
-	private lateinit var mClipboard: ClipboardManager
-	private var cellCollection: CellCollection? = null
+	private lateinit var rootLayout: ViewGroup
+	private lateinit var clipboard: ClipboardManager
+	private lateinit var saveAndFinishDialog: SimpleDialog
+	private lateinit var saveDialog: SimpleDialog
+	private var board: SudokuBoard? = null
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 
 		setContentView(R.layout.sudoku_edit)
-		mRootLayout = findViewById(R.id.root_layout)
-		val mBoard = findViewById<SudokuBoardView>(R.id.board_view)
-		mDatabase = SudokuDatabase(applicationContext, false)
+		rootLayout = findViewById(R.id.root_layout)
+		val boardView = findViewById<SudokuBoardView>(R.id.board_view)
+		database = SudokuDatabase(applicationContext, false)
 		val intent = intent
 		val action = intent.action
-		val mPuzzleID: Long
+		val puzzleID: Long
 		when (action) {
 			Intent.ACTION_EDIT -> {
 				// Requested to edit: set that state, and the data being edited.
-				mPuzzleID = intent.getLongExtra(Tag.PUZZLE_ID, -1L)
-				require(mPuzzleID >= 0L) { "Extra with key PUZZLE_ID is required." }
+				puzzleID = intent.getLongExtra(Tag.PUZZLE_ID, -1L)
+				@Suppress("HardCodedStringLiteral") require(puzzleID >= 0L) { "Extra with key PUZZLE_ID is required." }
 			}
 
 			Intent.ACTION_INSERT -> {
-				mPuzzleID = -1L
+				puzzleID = -1L
 				intent.getStringExtra(Tag.CELL_COLLECTION)?.let { collectionStr ->
-					val (newCellCollection, _) = CellCollection.deserialize(collectionStr)
-					cellCollection = newCellCollection
+					val (newBoard, _) = SudokuBoard.deserialize(collectionStr)
+					board = newBoard
 				}
 			}
 
 			else -> {
-				// Whoops, unknown action!  Bail.
-				Log.e(javaClass.simpleName, "Unknown action, exiting.")
+				@Suppress("HardCodedStringLiteral") Log.e(javaClass.simpleName, "Unknown action, exiting.")
 				finish()
 				return
 			}
@@ -87,39 +89,41 @@ class PuzzleEditActivity : ThemedActivity() {
 			newPuzzle = SudokuGame.createEmptyGame()
 			newPuzzle.restoreState(savedInstanceState)
 		} else {
-			if (mPuzzleID != -1L) { // existing puzzle, read it from database
-				newPuzzle = mDatabase.getPuzzle(mPuzzleID)!!
-				originalValues = newPuzzle.mCells.originalValues
+			if (puzzleID != -1L) { // existing puzzle, read it from database
+				newPuzzle = database.getPuzzle(puzzleID)!!
+				originalValues = newPuzzle.board.originalValues
 				newPuzzle.reset()
-				newPuzzle.mCells.markAllCellsAsEditable()
+				newPuzzle.board.markAllCellsAsEditable()
 			} else {
 				newPuzzle = SudokuGame.createEmptyGame()
 				newPuzzle.folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
-				require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
-				cellCollection?.let { newPuzzle.mCells = it }
+				@Suppress("HardCodedStringLiteral") require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
+				board?.let { newPuzzle.board = it }
 			}
 		}
-		mBoard.setGame(newPuzzle)
-		val mInputMethods = findViewById<IMControlPanel>(R.id.input_methods)
-		mInputMethods.initialize(mBoard, newPuzzle, null)
+		boardView.setGame(newPuzzle)
+		val inputMethodsView = findViewById<IMControlPanel>(R.id.input_methods)
+		inputMethodsView.initialize(boardView, newPuzzle, null)
 
 		// only SelectOnTap input method will be enabled
-		for (im in mInputMethods.inputMethods) {
+		for (im in inputMethodsView.inputMethods) {
 			im.isEnabled = false
 		}
-		mInputMethods.imSelectOnTap.isEnabled = true
-		mInputMethods.activateInputMethod(IMControlPanel.INPUT_METHOD_SELECT_ON_TAP)
-		mClipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+		inputMethodsView.imSelectOnTap.isEnabled = true
+		inputMethodsView.activateInputMethod(IMControlPanel.INPUT_METHOD_SELECT_ON_TAP)
+		clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
 		onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
 			override fun handleOnBackPressed() {
 				if (isModified()) showSaveDialogAndOrFinish(true) else finish()
 			}
 		})
+
+		registerDialogsListeners()
 	}
 
 	override fun onDestroy() {
 		super.onDestroy()
-		mDatabase.close()
+		database.close()
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -144,15 +148,15 @@ class PuzzleEditActivity : ThemedActivity() {
 
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		super.onPrepareOptionsMenu(menu)
-		if (!mClipboard.hasPrimaryClip()) {
+		if (!clipboard.hasPrimaryClip()) {
 			// If the clipboard doesn't contain data, disable the paste menu item.
 			menu.findItem(OptionsMenuItems.PASTE.id)?.isEnabled = false
-		} else if (!(mClipboard.primaryClipDescription!!.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) || mClipboard.primaryClipDescription!!.hasMimeType(
+		} else if (!(clipboard.primaryClipDescription!!.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) || clipboard.primaryClipDescription!!.hasMimeType(
 				ClipDescription.MIMETYPE_TEXT_HTML
 			))
 		) {
 			// This disables the paste menu item, since the clipboard has data but it is not plain text
-			Toast.makeText(applicationContext, mClipboard.primaryClipDescription!!.getMimeType(0), Toast.LENGTH_SHORT).show()
+			Toast.makeText(applicationContext, clipboard.primaryClipDescription!!.getMimeType(0), Toast.LENGTH_SHORT).show()
 			menu.findItem(OptionsMenuItems.PASTE.id)?.isEnabled = false
 		} else {
 			// This enables the paste menu item, since the clipboard contains plain text.
@@ -176,15 +180,15 @@ class PuzzleEditActivity : ThemedActivity() {
 			OptionsMenuItems.CHECK_VALIDITY.id -> {
 				when (getNumberOfSolutions()) {
 					1 -> {
-						SimpleDialog(supportFragmentManager).show(R.string.puzzle_solvable)
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_solvable)
 					}
 
 					0 -> {
-						SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_no_solution)
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 					}
 
 					else -> {
-						SimpleDialog(supportFragmentManager).show(R.string.puzzle_has_multiple_solutions)
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 					}
 				}
 				return true
@@ -204,135 +208,144 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	private fun getNumberOfSolutions(): Int {
-		newPuzzle.mCells.markCellsWithValuesAsNotEditable()
+		newPuzzle.board.markCellsWithValuesAsNotEditable()
 		val numberOfSolutions = newPuzzle.solutionCount
-		newPuzzle.mCells.markAllCellsAsEditable()
+		newPuzzle.board.markAllCellsAsEditable()
 		return numberOfSolutions
 	}
 
 	fun isModified(): Boolean {
-		if (newPuzzle.mCells.isEmpty) {
+		if (newPuzzle.board.isEmpty) {
 			return false
 		}
 		if (newPuzzle.id < 0) {
 			return true
 		}
-		newPuzzle.mCells.markCellsWithValuesAsNotEditable()
-		val isOriginalModified = newPuzzle.mCells.originalValues != originalValues
-		newPuzzle.mCells.markAllCellsAsEditable()
+		newPuzzle.board.markCellsWithValuesAsNotEditable()
+		val isOriginalModified = newPuzzle.board.originalValues != originalValues
+		newPuzzle.board.markAllCellsAsEditable()
 		return isOriginalModified
 	}
 
 	private fun savePuzzle() {
-		newPuzzle.mCells.markCellsWithValuesAsNotEditable()
+		newPuzzle.board.markCellsWithValuesAsNotEditable()
 		newPuzzle.reset()
 		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
-			mDatabase.insertPuzzle(newPuzzle)
+			database.insertPuzzle(newPuzzle)
 			Toast.makeText(applicationContext, R.string.puzzle_inserted, Toast.LENGTH_SHORT).show()
 		} else {
-			mDatabase.updatePuzzle(newPuzzle)
+			database.updatePuzzle(newPuzzle)
 			Toast.makeText(applicationContext, R.string.puzzle_updated, Toast.LENGTH_SHORT).show()
 		}
 
-		originalValues = newPuzzle.mCells.originalValues
+		originalValues = newPuzzle.board.originalValues
+	}
+
+	private fun registerDialogsListeners() {
+		saveDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "PuzzleEditSaveDialog"
+			positiveButtonString = R.string.save
+		})
+		saveDialog.registerPositiveButtonCallback(this) {
+			savePuzzle()
+			newPuzzle.board.markAllCellsAsEditable()
+		}
+
+		saveAndFinishDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "PuzzleEditSaveAndFinish"
+			positiveButtonString = R.string.save
+			negativeButtonString = R.string.discard
+		})
+		saveAndFinishDialog.registerPositiveButtonCallback(this) {
+			savePuzzle()
+			finish()
+		}
+		saveAndFinishDialog.registerNegativeButtonCallback(this, ::finish)
 	}
 
 	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
-		val dialog = with(SimpleDialog(supportFragmentManager)) {
-			positiveButtonString = R.string.save
-			positiveButtonCallback = {
-				savePuzzle()
-				if (askAndFinish) {
-					finish()
-				} else {
-					newPuzzle.mCells.markAllCellsAsEditable()
-				}
-			}
-			if (askAndFinish) {
-				negativeButtonString = R.string.discard
-				negativeButtonCallback = ::finish
-			}
-			this
-		}
+		val dialog = if (askAndFinish) saveAndFinishDialog else saveDialog
 
 		// check number of solutions
 		val numberOfSolutions = getNumberOfSolutions()
 		if (numberOfSolutions == 0) {
 			dialog.show(
+				supportFragmentManager,
 				applicationContext.getString(R.string.puzzle_has_no_solution) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		} else if (numberOfSolutions > 1) {
 			dialog.show(
+				supportFragmentManager,
 				applicationContext.getString(R.string.puzzle_has_multiple_solutions) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		}
 
 		// check already existing puzzles
-		val existingPuzzle = mDatabase.findPuzzle(newPuzzle.mCells)
+		val existingPuzzle = database.findPuzzle(newPuzzle.board)
 		if (existingPuzzle != null) {
 			dialog.show(
-				applicationContext.getString(
-					R.string.puzzle_already_exists,
-					mDatabase.getFolderInfo(existingPuzzle.folderId)?.name
-				) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
+				supportFragmentManager,
+				applicationContext.getString(R.string.puzzle_already_exists, database.getFolderInfo(existingPuzzle.folderId)?.name)
+					+ "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		}
 
 		if (askAndFinish) {
-			dialog.show(applicationContext.getString(R.string.press_ok_to_save))
+			dialog.show(supportFragmentManager, R.string.press_ok_to_save)
 			return
 		}
 
-		// no dialog necessary, save and finish is invoked
-		dialog.positiveButtonCallback?.invoke()
+		// no dialog necessary, save and finish
+		savePuzzle()
+		finish()
 	}
 
 	/**
 	 * Copies puzzle to primary clipboard in a plain text format (81 character string).
 	 *
-	 * @see CellCollection.serialize
+	 * @see SudokuBoard.serialize
 	 */
 	private fun copyToClipboard() {
-		val cells = newPuzzle.mCells
-		val serializedCells: String = cells.serialize(CellCollection.DATA_VERSION_PLAIN)
-		val clipData = ClipData.newPlainText("Sudoku Puzzle", serializedCells)
-		mClipboard.setPrimaryClip(clipData)
+		val cells = newPuzzle.board
+		val serializedCells: String = cells.serialize(SudokuBoard.DATA_VERSION_PLAIN)
+		val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), serializedCells)
+		clipboard.setPrimaryClip(clipData)
 		Toast.makeText(applicationContext, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 	}
 
 	/**
 	 * Pastes puzzle from primary clipboard in any of the supported formats.
 	 *
-	 * @see CellCollection.serialize
+	 * @see SudokuBoard.serialize
 	 */
 	private fun pasteFromClipboard() {
-		if (!mClipboard.hasPrimaryClip() || (
-				mClipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) != true &&
-					mClipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML) != true
+		if (!clipboard.hasPrimaryClip() || (
+				clipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) != true &&
+					clipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML) != true
 				)
 		) {
 			Toast.makeText(applicationContext, R.string.invalid_mime_type, Toast.LENGTH_LONG).show()
 			return
 		}
 
-		val clipDataItem = mClipboard.primaryClip!!.getItemAt(0)
+		val clipDataItem = clipboard.primaryClip!!.getItemAt(0)
 		val clipDataText = clipDataItem.text.toString()
-		val clipDataVersion = CellCollection.getDataVersion(clipDataText)
-		if (clipDataVersion >= CellCollection.DATA_VERSION_PLAIN) {
-			val cells: CellCollection = try {
-				val (cells, _) = CellCollection.deserialize(clipDataText)
-				cells
+		val clipDataVersion = SudokuBoard.getDataVersion(clipDataText)
+		if (clipDataVersion >= SudokuBoard.DATA_VERSION_PLAIN) {
+			val board: SudokuBoard = try {
+				val (board, _) = SudokuBoard.deserialize(clipDataText)
+				board
 			} catch (e: Exception) {
 				Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()
 				return
 			}
 
-			newPuzzle.mCells = cells
-			(mRootLayout.getChildAt(0) as SudokuBoardView).cells = cells
+			newPuzzle.board = board
+			(rootLayout.getChildAt(0) as SudokuBoardView).board = board
 			Toast.makeText(applicationContext, R.string.pasted_from_clipboard, Toast.LENGTH_SHORT).show()
 		} else {
 			Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()

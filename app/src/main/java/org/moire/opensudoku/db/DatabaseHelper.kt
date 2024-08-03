@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.db
 
 import android.content.ContentValues
@@ -26,15 +28,15 @@ import android.database.sqlite.SQLiteQueryBuilder
 import android.util.Log
 import org.moire.opensudoku.BuildConfig
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import java.time.Instant
 
 /**
  * This class helps open, create, and upgrade the database file.
  */
-class DatabaseHelper internal constructor(private val mContext: Context) :
-	SQLiteOpenHelper(mContext, DATABASE_NAME, null, DATABASE_VERSION) {
+class DatabaseHelper internal constructor(private val context: Context) :
+	SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 	override fun onCreate(db: SQLiteDatabase) {
 		createPuzzlesTable(db)
 		db.execSQL(
@@ -43,7 +45,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 				"${Column.CREATED} INTEGER," +
 				"${Column.NAME} TEXT UNIQUE NOT NULL);"
 		)
-		insertFolder(db, 1, mContext.getString(R.string.difficulty_easy))
+		insertFolder(db, 1, context.getString(R.string.difficulty_easy))
 		insertPuzzle(db, 1, 1, "052006000160900004049803620400000800083201590001000002097305240200009056000100970")
 		insertPuzzle(db, 1, 2, "052400100100002030000813025400007010683000597070500002890365000010700006006004970")
 		insertPuzzle(db, 1, 3, "302000089068052734009000000400007000083201590000500002000000200214780350530000908")
@@ -74,7 +76,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 		insertPuzzle(db, 1, 28, "085100400000950007073684001010070080067203940090040070700465310600098000008001650")
 		insertPuzzle(db, 1, 29, "085100460146000807070004001300009080067000940090800003700400010601000724038001650")
 		insertPuzzle(db, 1, 30, "085130462006000007270680090000009200060213040002800000020065018600000700438021650")
-		insertFolder(db, 2, mContext.getString(R.string.difficulty_medium))
+		insertFolder(db, 2, context.getString(R.string.difficulty_medium))
 		insertPuzzle(db, 2, 31, "916004072800620050500008930060000200000207000005000090097800003080076009450100687")
 		insertPuzzle(db, 2, 32, "000900082063001409908000000000670300046050290007023000000000701704300620630007000")
 		insertPuzzle(db, 2, 33, "035670000400829500080003060020005807800206005301700020040900070002487006000052490")
@@ -105,7 +107,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 		insertPuzzle(db, 2, 58, "080000030400368000350409700000003650003000900078100000004201076000856009060000020")
 		insertPuzzle(db, 2, 59, "000500748589000001700086900302010580000000000067050204004760002200000867876005000")
 		insertPuzzle(db, 2, 60, "021009008000004031740100025000007086058000170160800000910008052230900000800300410")
-		insertFolder(db, 3, mContext.getString(R.string.difficulty_hard))
+		insertFolder(db, 3, context.getString(R.string.difficulty_hard))
 		insertPuzzle(db, 3, 61, "600300100071620000805001000500870901009000600407069008000200807000086410008003002")
 		insertPuzzle(db, 3, 62, "906013008058000090030000010060800920003409100049006030090000080010000670400960301")
 		insertPuzzle(db, 3, 63, "300060250000500103005210486000380500030000040002045000413052700807004000056070004")
@@ -193,7 +195,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 		val qb = SQLiteQueryBuilder()
 		qb.tables = "sudoku"
 		qb.query(db, oldColumns, null, null, null, null, null).forEach { cursor ->
-			with(ContentValues()) {
+			db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
 				put(Column.ID, cursor.getLong(0))
 				put(Column.FOLDER_ID, cursor.getLong(1))
 				put(Column.CREATED, cursor.getLong(2))
@@ -207,12 +209,10 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 				if (cellsData.length == 81) {
 					put(Column.ORIGINAL_VALUES, cellsData)
 				} else {
-					val (cells, _) = CellCollection.deserialize(cellsData)
-					put(Column.ORIGINAL_VALUES, cells.originalValues)
+					val (board, _) = SudokuBoard.deserialize(cellsData)
+					put(Column.ORIGINAL_VALUES, board.originalValues)
 				}
-
-				db.insert(PUZZLES_TABLE_NAME, null, this)
-			}
+			})
 		}
 		createOriginalValuesIndex(db)
 		db.execSQL("DROP TABLE sudoku;")
@@ -224,7 +224,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 	}
 
 	private fun insertPuzzle(db: SQLiteDatabase, folderId: Long, puzzleID: Long, originalValues: String) {
-		with(ContentValues()) {
+		db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
 			put(Column.ID, puzzleID)
 			put(Column.FOLDER_ID, folderId)
 			put(Column.CREATED, 0)
@@ -234,8 +234,7 @@ class DatabaseHelper internal constructor(private val mContext: Context) :
 			put(Column.ORIGINAL_VALUES, originalValues)
 			put(Column.USER_NOTE, "")
 			put(Column.COMMAND_STACK, "")
-			db.insert(PUZZLES_TABLE_NAME, null, this)
-		}
+		})
 	}
 
 	private fun createIndexes(db: SQLiteDatabase) {

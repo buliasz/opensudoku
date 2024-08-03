@@ -27,88 +27,87 @@ import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.SudokuBoard
 
 class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	/**
-	 * If set to true, buttons for numbers, which occur in [CellCollection]
-	 * more than [CellCollection.SUDOKU_SIZE]-times, will be highlighted.
+	 * If set to true, buttons for numbers, which occur in [SudokuBoard]
+	 * more than [SudokuBoard.SUDOKU_SIZE]-times, will be highlighted.
 	 */
-	private var mEditCellDialog: IMPopupDialog? = null
-	private lateinit var mSelectedCell: Cell
-	override var mSwitchModeButton: Button? = null
+	private var editCellDialog: IMPopupDialog? = null
+	private lateinit var selectedCell: Cell
+	override var switchModeButton: Button? = null
 
 	@Suppress("SuspiciousVarProperty")
-	override var mCornerMarksButton: MaterialButton? = null
-		get() = mEditCellDialog?.mCornerMarksButton
+	override var cornerMarksButton: MaterialButton? = null
+		get() = editCellDialog?.cornerMarksButton
 
 	/**
 	 * Occurs when user selects number in EditCellDialog.
 	 * Occurs when user edits marks in EditCellDialog
 	 */
-	private fun mOnCellUpdate(value: Int, centralMarks: Array<Int>, cornerMarks: Array<Int>) {
-		var manualRecorded = mGame.setCellCentralMarks(mSelectedCell, CellMarks.fromIntArray(centralMarks), true)
-		manualRecorded = mGame.setCellCornerMarks(mSelectedCell, CellMarks.fromIntArray(cornerMarks), !manualRecorded) || manualRecorded
+	private fun onCellUpdate(value: Int, centralMarks: Array<Int>, cornerMarks: Array<Int>) {
+		var manualRecorded = game.setCellCentralMarks(selectedCell, CellMarks.fromIntArray(centralMarks), true)
+		manualRecorded = game.setCellCornerMarks(selectedCell, CellMarks.fromIntArray(cornerMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
-			mGame.setCellValue(mSelectedCell, value, !manualRecorded)
-			mBoard.mHighlightedValue = value
+			game.setCellValue(selectedCell, value, !manualRecorded)
+			boardView.highlightedValue = value
 		}
 	}
 
 	/**
 	 * Occurs when popup dialog is closed.
 	 */
-	private val mOnPopupDismissedListener = DialogInterface.OnDismissListener { _: DialogInterface? -> mBoard.hideTouchedCellHint() }
+	private val onPopupDismissedListener = DialogInterface.OnDismissListener { _: DialogInterface? -> boardView.hideTouchedCellHint() }
 
 	private fun ensureEditCellDialog() {
-		if (mEditCellDialog == null) {
-			mEditCellDialog = with(IMPopupDialog(parent, mContext, mBoard, mControlPanel)) {
-				cellUpdateCallback = ::mOnCellUpdate
-				setOnDismissListener(mOnPopupDismissedListener)
-				setShowNumberTotals(mControlPanel.showDigitCount)
-				setHighlightCompletedValues(mControlPanel.highlightCompletedValues)
-				mDigitButtons = mNumberButtons
-				mCornerMarksButton.isVisible = mControlPanel.isDoubleMarksEnabled
-				this
+		if (editCellDialog == null) {
+			editCellDialog = IMPopupDialog(parent, context, boardView, controlPanel).apply {
+				cellUpdateCallback = ::onCellUpdate
+				setOnDismissListener(onPopupDismissedListener)
+				setShowNumberTotals(controlPanel.showDigitCount)
+				setHighlightCompletedValues(controlPanel.highlightCompletedValues)
+				digitButtons = numberButtons
+				cornerMarksButton.isVisible = controlPanel.isDoubleMarksEnabled
 			}
 		}
 	}
 
 	override fun onActivated() {
-		mBoard.autoHideTouchedCellHint = false
+		boardView.autoHideTouchedCellHint = false
 	}
 
 	override fun onDeactivated() {
-		mBoard.autoHideTouchedCellHint = true
+		boardView.autoHideTouchedCellHint = true
 	}
 
 	override fun onCellTapped(cell: Cell) {
-		mSelectedCell = cell
+		selectedCell = cell
 		if (cell.isEditable) {
 			ensureEditCellDialog()
-			mEditCellDialog!!.resetState()
-			mEditCellDialog!!.setNumber(cell.value)
-			mEditCellDialog!!.setCentralMarks(cell.centralMarks.marksValues)
-			mEditCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
-			val valuesUseCount = mGame.mCells.valuesUseCount
-			mEditCellDialog!!.setValueCount(valuesUseCount)
-			mEditCellDialog!!.show()
+			editCellDialog!!.resetState()
+			editCellDialog!!.setNumber(cell.value)
+			editCellDialog!!.setCentralMarks(cell.centralMarks.marksValues)
+			editCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
+			val valuesUseCount = game.board.valuesUseCount
+			editCellDialog!!.setValueCount(valuesUseCount)
+			editCellDialog!!.show()
 		} else {
-			mBoard.hideTouchedCellHint()
+			boardView.hideTouchedCellHint()
 		}
 	}
 
 	override fun onCellSelected(cell: Cell?) {
 		super.onCellSelected(cell)
-		mBoard.mHighlightedValue = cell?.value ?: 0
+		boardView.highlightedValue = cell?.value ?: 0
 	}
 
 	override fun onPause() {
 		// release dialog resource (otherwise WindowLeaked exception is logged)
-		if (mEditCellDialog != null) {
-			mEditCellDialog!!.cancel()
+		if (editCellDialog != null) {
+			editCellDialog!!.cancel()
 		}
 	}
 
@@ -117,15 +116,14 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 	override val helpResID: Int
 		get() = R.string.im_popup_hint
 	override val abbrName: String
-		get() = mContext.getString(R.string.popup_abbr)
+		get() = context.getString(R.string.popup_abbr)
 
 	override fun createControlPanelView(abbrName: String): View {
-		val inflater = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 		val controlPanel = inflater.inflate(R.layout.im_popup, parent, false)
 
-		mSwitchModeButton = with(controlPanel.findViewById<Button>(R.id.popup_switch_input_mode)) {
+		switchModeButton = controlPanel.findViewById<Button>(R.id.popup_switch_input_mode).apply {
 			text = abbrName
-			this
 		}
 
 		return controlPanel

@@ -24,12 +24,12 @@ private const val numValues = 9
 private const val numConstraints = 4
 private const val numCells = numRows * numCols
 
-class SudokuSolver(cellCollection: CellCollection) {
+class SudokuSolver(cellCollection: SudokuBoard) {
 	var validSolution = ArrayList<Array<Int>>()
 		private set
-	private lateinit var mLinkedList: Array<Array<Node?>>
-	private lateinit var mHead: Node
-	private var mSolution: ArrayList<Node> = ArrayList()
+	private lateinit var linkedList: Array<Array<Node?>>
+	private lateinit var head: Node
+	private var solution: ArrayList<Node> = ArrayList()
 	private var solutionCounter: Int = 0
 
 	init {
@@ -41,16 +41,16 @@ class SudokuSolver(cellCollection: CellCollection) {
 	/**
 	 * Modifies linked list based on the original state of the board
 	 */
-	private fun setPuzzle(mCells: CellCollection) {
-		val board = mCells.cells
+	private fun setPuzzle(board: SudokuBoard) {
+		val cells = board.cells
 		for (rowIndex in 0..8) {
 			for (columnIndex in 0..8) {
-				val cell = board[rowIndex][columnIndex]
+				val cell = cells[rowIndex][columnIndex]
 				if (cell.isEditable) continue
 
 				val matrixRow = cellToRow(rowIndex, columnIndex, cell.value - 1)
 				val matrixCol = 9 * rowIndex + columnIndex // calculates column of node based on cell constraint
-				val rowNode = mLinkedList[matrixRow][matrixCol] ?: continue // should not happen, only if imported sudoku has errors
+				val rowNode = linkedList[matrixRow][matrixCol] ?: continue // should not happen, only if imported sudoku has errors
 				var rightNode = rowNode
 				do {
 					cover(rightNode)
@@ -68,7 +68,7 @@ class SudokuSolver(cellCollection: CellCollection) {
 
 	private fun saveSolution() {
 		if (solutionCounter == 1) {
-			mSolution.forEach { node ->
+			solution.forEach { node ->
 				val rowColVal = matrixRowToRowColumnValue(node.rowID)
 				validSolution.add(rowColVal)
 			}
@@ -77,10 +77,10 @@ class SudokuSolver(cellCollection: CellCollection) {
 
 	/* ---------------FUNCTIONS TO IMPLEMENT SOLVER--------------- */
 	private fun initializeNodesMatrix() {
-		mLinkedList = Array(numRows * numCols * numValues + 1) { arrayOfNulls(numCells * numConstraints) }
+		linkedList = Array(numRows * numCols * numValues + 1) { arrayOfNulls(numCells * numConstraints) }
 
 		// add row of 1's for column headers
-		mLinkedList[0] = Array(numCells * numConstraints) { Node() }
+		linkedList[0] = Array(numCells * numConstraints) { Node() }
 
 		// calculate column where constraint will go
 		val rowShift = numCells
@@ -96,18 +96,18 @@ class SudokuSolver(cellCollection: CellCollection) {
 					val matrixRow = cellToRow(row, col, value)
 
 					// cell
-					mLinkedList[matrixRow][cellColumn] = Node()
+					linkedList[matrixRow][cellColumn] = Node()
 
 					// row
-					mLinkedList[matrixRow][rowColumn + rowShift] = Node()
+					linkedList[matrixRow][rowColumn + rowShift] = Node()
 					rowColumn++
 
 					// col
-					mLinkedList[matrixRow][colColumn + colShift] = Node()
+					linkedList[matrixRow][colColumn + colShift] = Node()
 					colColumn++
 
 					// block
-					mLinkedList[matrixRow][blockColumn + blockShift] = Node()
+					linkedList[matrixRow][blockColumn + blockShift] = Node()
 					blockColumn++
 				}
 				cellColumn++
@@ -124,14 +124,14 @@ class SudokuSolver(cellCollection: CellCollection) {
 	}
 
 	private fun initializeNodesLinks() {
-		mHead = Node()
-		val rows = mLinkedList.size
-		val cols = mLinkedList[0].size
+		head = Node()
+		val rows = linkedList.size
+		val cols = linkedList[0].size
 
-		// link nodes in mLinkedList
+		// link nodes in linkedList
 		for (i in 0..<rows) {
 			for (j in 0..<cols) {
-				if (mLinkedList[i][j] == null) continue
+				if (linkedList[i][j] == null) continue
 
 				var a: Int
 				var b: Int
@@ -141,52 +141,52 @@ class SudokuSolver(cellCollection: CellCollection) {
 				b = j
 				do {
 					b = moveLeft(b, cols)
-				} while (mLinkedList[a][b] == null)
-				mLinkedList[i][j]!!.left = mLinkedList[a][b]!!
+				} while (linkedList[a][b] == null)
+				linkedList[i][j]!!.left = linkedList[a][b]!!
 
 				// link right
 				a = i
 				b = j
 				do {
 					b = moveRight(b, cols)
-				} while (mLinkedList[a][b] == null)
-				mLinkedList[i][j]!!.right = mLinkedList[a][b]!!
+				} while (linkedList[a][b] == null)
+				linkedList[i][j]!!.right = linkedList[a][b]!!
 
 				// link up
 				a = i
 				b = j
 				do {
 					a = moveUp(a, rows)
-				} while (mLinkedList[a][b] == null)
-				mLinkedList[i][j]!!.up = mLinkedList[a][b]!!
+				} while (linkedList[a][b] == null)
+				linkedList[i][j]!!.up = linkedList[a][b]!!
 
 				// link up
 				a = i
 				b = j
 				do {
 					a = moveDown(a, rows)
-				} while (mLinkedList[a][b] == null)
-				mLinkedList[i][j]!!.down = mLinkedList[a][b]!!
+				} while (linkedList[a][b] == null)
+				linkedList[i][j]!!.down = linkedList[a][b]!!
 
 				// initialize remaining node info
-				mLinkedList[i][j]!!.columnHeader = mLinkedList[0][j]!!
-				mLinkedList[i][j]!!.rowID = i
-				mLinkedList[i][j]!!.colID = j
+				linkedList[i][j]!!.columnHeader = linkedList[0][j]!!
+				linkedList[i][j]!!.rowID = i
+				linkedList[i][j]!!.colID = j
 			}
 		}
 
 		// link head node
-		mHead.right = mLinkedList[0][0]!!
-		mHead.left = mLinkedList[0][cols - 1]!!
-		mLinkedList[0][0]!!.left = mHead
-		mLinkedList[0][cols - 1]!!.right = mHead
+		head.right = linkedList[0][0]!!
+		head.left = linkedList[0][cols - 1]!!
+		linkedList[0][0]!!.left = head
+		linkedList[0][cols - 1]!!.right = head
 	}
 
 	/**
 	 * Dancing links algorithm
 	 */
 	private fun dlx() {
-		if (mHead.right === mHead) { // all nodes covered
+		if (head.right === head) { // all nodes covered
 			solutionCounter += 1
 			saveSolution()
 			return
@@ -197,7 +197,7 @@ class SudokuSolver(cellCollection: CellCollection) {
 
 		var rowNode = colNode.down
 		while (rowNode !== colNode) {
-			mSolution.add(rowNode)
+			solution.add(rowNode)
 			var rightNode = rowNode.right
 			while (rightNode !== rowNode) {
 				cover(rightNode)
@@ -210,7 +210,7 @@ class SudokuSolver(cellCollection: CellCollection) {
 			}
 
 			// undo operations and try the next row
-			mSolution.removeAt(mSolution.size - 1)
+			solution.removeAt(solution.size - 1)
 			colNode = rowNode.columnHeader
 			var leftNode = rowNode.left
 			while (leftNode !== rowNode) {
@@ -230,7 +230,7 @@ class SudokuSolver(cellCollection: CellCollection) {
 	 * @param row             0-8 index
 	 * @param col             0-8 index
 	 * @param value           0-8 index (representing values 1-9)
-	 * @return row in mConstraintMatrix corresponding to cell indices and value
+	 * @return row in constraintMatrix corresponding to cell indices and value
 	 */
 	private fun cellToRow(row: Int, col: Int, value: Int): Int = 81 * row + 9 * col + value + 1
 
@@ -291,9 +291,9 @@ class SudokuSolver(cellCollection: CellCollection) {
 	 * Returns column node with lowest # of nodes
 	 */
 	private fun chooseLeastCountNode(): Node {
-		var bestNode = mHead.right
+		var bestNode = head.right
 		var currentNode = bestNode.right
-		while (currentNode !== mHead) {
+		while (currentNode !== head) {
 			if (currentNode.count < bestNode.count) {
 				bestNode = currentNode
 			}

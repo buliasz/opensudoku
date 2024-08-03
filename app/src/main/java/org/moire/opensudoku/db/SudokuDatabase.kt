@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+@file:Suppress("HardCodedStringLiteral")
+
 package org.moire.opensudoku.db
 
 import android.content.ContentValues
@@ -25,8 +27,8 @@ import android.database.SQLException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteQueryBuilder
 import android.util.Log
-import org.moire.opensudoku.game.CellCollection
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.PuzzleListFilter
 import java.io.Closeable
@@ -34,12 +36,12 @@ import java.time.Instant
 import java.util.LinkedList
 
 /**
- * Wrapper around opensudoku's database.
+ * Wrapper around OpenSudoku's database.
  * You have to close connection when you're done with the database.
  */
 class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
-	private val mOpenHelper: DatabaseHelper = DatabaseHelper(context)
-	private val db: SQLiteDatabase = if (readOnly) mOpenHelper.readableDatabase else mOpenHelper.writableDatabase
+	private val openHelper: DatabaseHelper = DatabaseHelper(context)
+	private val db: SQLiteDatabase = if (readOnly) openHelper.readableDatabase else openHelper.writableDatabase
 
 	// FOLDER METHODS
 
@@ -192,14 +194,11 @@ GROUP BY p.${Column.STATE}
 		db.delete(PUZZLES_TABLE_NAME, Column.ID + "=" + puzzleID, null)
 	}
 
-	fun findPuzzle(cells: CellCollection): SudokuGame? {
-		with(SQLiteQueryBuilder()) {
+	fun findPuzzle(cells: SudokuBoard): SudokuGame? {
+		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
-			query(
-				db, null, Column.ORIGINAL_VALUES + "=?", arrayOf(cells.originalValues), null, null, null
-			).use { cursor ->
-				if (cursor.moveToFirst()) return@findPuzzle extractSudokuGameFromCursorRow(cursor)
-			}
+			query(db, null, Column.ORIGINAL_VALUES + "=?", arrayOf(cells.originalValues), null, null, null)
+				.use { cursor -> if (cursor.moveToFirst()) return@findPuzzle extractSudokuGameFromCursorRow(cursor) }
 		}
 		return null
 	}
@@ -211,19 +210,16 @@ GROUP BY p.${Column.STATE}
 	 */
 	@Suppress("SameReturnValue")
 	internal fun getPuzzle(gameID: Long): SudokuGame? {
-		with(SQLiteQueryBuilder()) {
+		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
-			query(db, null, Column.ID + "=" + gameID, null, null, null, null).use { cursor ->
-				if (cursor.moveToFirst()) {
-					return@getPuzzle extractSudokuGameFromCursorRow(cursor)
-				}
-			}
+			query(db, null, Column.ID + "=" + gameID, null, null, null, null)
+				.use { cursor -> if (cursor.moveToFirst()) return@getPuzzle extractSudokuGameFromCursorRow(cursor) }
 		}
 		return null
 	}
 
 	internal fun insertPuzzle(originalValues: String, folderId: Long) {
-		with(ContentValues()) {
+		val rowId = db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
 			put(Column.ORIGINAL_VALUES, originalValues)
 			put(Column.CREATED, Instant.now().toEpochMilli())
 			put(Column.LAST_PLAYED, 0)
@@ -233,10 +229,9 @@ GROUP BY p.${Column.STATE}
 			put(Column.USER_NOTE, "")
 			put(Column.COMMAND_STACK, "")
 			put(Column.FOLDER_ID, folderId)
-			val rowId = db.insert(PUZZLES_TABLE_NAME, null, this)
-			if (rowId < 0) {
-				throw SQLException("Failed to insert puzzle.")
-			}
+		})
+		if (rowId < 0) {
+			throw SQLException("Failed to insert puzzle.")
 		}
 	}
 
@@ -251,7 +246,7 @@ GROUP BY p.${Column.STATE}
 	internal fun updatePuzzle(game: SudokuGame): Int = db.update(PUZZLES_TABLE_NAME, game.contentValues, "${Column.ID}=${game.id}", null)
 
 	internal fun resetAllPuzzles(folderID: Long) {
-		with(ContentValues()) {
+		val rowsCount = db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
 			putNull(Column.CELLS_DATA)
 			put(Column.LAST_PLAYED, 0)
 			put(Column.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
@@ -259,10 +254,10 @@ GROUP BY p.${Column.STATE}
 			put(Column.TIME, 0)
 			put(Column.USER_NOTE, "")
 			put(Column.COMMAND_STACK, "")
-			val rowsCount = db.update(PUZZLES_TABLE_NAME, this, "${Column.FOLDER_ID}=$folderID", null)
-			if (rowsCount <= 0) {
-				throw SQLException("Failed to update puzzles.")
-			}
+		}, "${Column.FOLDER_ID}=$folderID", null)
+
+		if (rowsCount <= 0) {
+			throw SQLException("Failed to update puzzles.")
 		}
 	}
 
@@ -294,7 +289,7 @@ GROUP BY p.${Column.STATE}
 	fun folderExists(folderName: String): Boolean = getFolderInfo(folderName) != null
 
 	override fun close() {
-		mOpenHelper.close()
+		openHelper.close()
 	}
 }
 
@@ -302,13 +297,12 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 	val game: SudokuGame
 	try {
 		val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
-		val (cells, dataVersion) = CellCollection.deserialize(
+		val (board, dataVersion) = SudokuBoard.deserialize(
 			cursor.getString(
 				if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
 			),
 		)
-		game = SudokuGame(cells)
-		with(game) {
+		game = SudokuGame(board).apply {
 			id = cursor.id
 			created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
 			lastPlayed = cursor.getLong(cursor.getColumnIndexOrThrow(Column.LAST_PLAYED))

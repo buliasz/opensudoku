@@ -20,7 +20,6 @@ package org.moire.opensudoku.gui
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -38,26 +37,28 @@ import org.moire.opensudoku.utils.addAll
 
 private var firstOnCreate: Boolean = true
 
+@Suppress("HardCodedStringLiteral")
+private const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
+
 class TitleScreenActivity : ThemedActivity() {
-	private lateinit var mResumeButton: Button
+	private lateinit var resumeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.activity_title_screen)
-		mResumeButton = findViewById(R.id.resume_button)
-		val mPuzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
-		val mSettingsButton = findViewById<Button>(R.id.settings_button)
+		resumeButton = findViewById(R.id.resume_button)
+		val puzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
+		val settingsButton = findViewById<Button>(R.id.settings_button)
 		setupResumeButton()
-		mPuzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
-		mSettingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
-		val factory = LayoutInflater.from(this)
-		aboutDialog = AboutDialogFragment(factory)
+		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
+		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
+		aboutDialog = AboutDialogFragment()
 
 		// check the preference to skip the title screen and launch the folder list activity directly
 		if (firstOnCreate) {
 			val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-			val showPuzzleFolderListOnStartup = gameSettings.getBoolean("show_puzzle_lists_on_startup", false)
+			val showPuzzleFolderListOnStartup = gameSettings.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
 			if (showPuzzleFolderListOnStartup) {
 				startActivity(Intent(this, FolderListActivity::class.java))
 			} else { // show changelog on first run
@@ -67,25 +68,25 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 	}
 
-	private fun canResume(mSudokuGameID: Long): Boolean {
-		val mSudokuGame = SudokuDatabase(applicationContext, true).use { db ->
-			db.getPuzzle(mSudokuGameID) ?: return@canResume false
+	private fun canResume(sudokuGameID: Long): Boolean {
+		val sudokuGame = SudokuDatabase(applicationContext, true).use { db ->
+			db.getPuzzle(sudokuGameID) ?: return@canResume false
 		}
-		return mSudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
+		return sudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
 	}
 
 	private fun setupResumeButton() {
 		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val puzzleID = gameSettings.getLong("most_recently_played_puzzle_id", 0)
+		val puzzleID = gameSettings.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
 		if (canResume(puzzleID)) {
-			mResumeButton.visibility = View.VISIBLE
-			mResumeButton.setOnClickListener {
+			resumeButton.visibility = View.VISIBLE
+			resumeButton.setOnClickListener {
 				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
 				intentToPlay.putExtra(PUZZLE_ID, puzzleID)
 				startActivity(intentToPlay)
 			}
 		} else {
-			mResumeButton.visibility = View.GONE
+			resumeButton.visibility = View.GONE
 		}
 	}
 

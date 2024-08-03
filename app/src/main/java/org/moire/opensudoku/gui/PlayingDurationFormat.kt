@@ -23,8 +23,8 @@ import java.util.Formatter
  * Game time formatter.
  */
 class PlayingDurationFormat {
-	private val mTimeText = StringBuilder()
-	private val mGameTimeFormatter = Formatter(mTimeText)
+	private val timeText = StringBuilder()
+	private val gameTimeFormatter = Formatter(timeText)
 
 	/**
 	 * Formats time to format of mm:ss, hours are
@@ -33,15 +33,15 @@ class PlayingDurationFormat {
 	 * @param time Time in milliseconds.
 	 */
 	fun format(time: Long): String {
-		mTimeText.setLength(0)
+		timeText.setLength(0)
 		val seconds = time / 1000
 		val minutes = seconds / 60
 		val hours = minutes / 60
 		if (hours > 0) {
-			mGameTimeFormatter.format("%d:%02d:%02d", hours, minutes % 60, seconds % 60)
+			gameTimeFormatter.format("%d:%02d:%02d", hours, minutes % 60, seconds % 60)
 		} else {
-			mGameTimeFormatter.format("%02d:%02d", minutes, seconds % 60)
+			gameTimeFormatter.format("%02d:%02d", minutes, seconds % 60)
 		}
-		return "$mTimeText"
+		return "$timeText"
 	}
 }

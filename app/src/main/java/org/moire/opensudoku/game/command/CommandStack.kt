@@ -19,13 +19,13 @@
 package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.CellCollection
+import org.moire.opensudoku.game.SudokuBoard
 import java.util.Stack
 import java.util.StringTokenizer
 
-class CommandStack(private val mCells: CellCollection) {
+class CommandStack(private val board: SudokuBoard) {
 
-	private val mCommandStack = Stack<AbstractCommand>()
+	private val commandStack = Stack<AbstractCommand>()
 	var onEmptyChangeListener: (() -> Unit)? = null
 	var isEmpty = true // true if no commands are recorded on this CommandStack
 		set(value) {
@@ -42,8 +42,8 @@ class CommandStack(private val mCells: CellCollection) {
 	}
 
 	fun serialize(data: StringBuilder) {
-		data.append(mCommandStack.size).append("|")
-		mCommandStack.forEach { it.serialize(data) }
+		data.append(commandStack.size).append("|")
+		commandStack.forEach { it.serialize(data) }
 	}
 
 	fun execute(command: AbstractCommand, isManual: Boolean) {
@@ -69,19 +69,19 @@ class CommandStack(private val mCells: CellCollection) {
 			}
 		} while (!isEmpty && lastCommand !is ManualActionCommand)
 
-		mCells.validate()
+		board.validate()
 		return cellUndone
 	}
 
 	fun setCheckpoint() {
 		if (!isEmpty) {
-			val c = mCommandStack.peek()
+			val c = commandStack.peek()
 			if (c is CheckpointCommand) return
 		}
 		push(CheckpointCommand())
 	}
 
-	fun hasCheckpoint(): Boolean = mCommandStack.any { it is CheckpointCommand }
+	fun hasCheckpoint(): Boolean = commandStack.any { it is CheckpointCommand }
 
 	fun undoToCheckpoint() {
 		var c: AbstractCommand
@@ -90,20 +90,20 @@ class CommandStack(private val mCells: CellCollection) {
 			c.undo()
 			if (c is CheckpointCommand) break
 		}
-		mCells.validate()
+		board.validate()
 	}
 
 	fun undoToSolvableState() {
-		require(mCells.solutionCount == 1) { "This puzzle has " + mCells.solutionCount + " solutions" }
-		while (!isEmpty && mCells.hasMistakes) {
+		require(board.solutionCount == 1) { "This puzzle has " + board.solutionCount + " solutions" }
+		while (!isEmpty && board.hasMistakes) {
 			undo()
 		}
-		mCells.validate()
+		board.validate()
 	}
 
 	val lastCommandCell: Cell?
 		get() {
-			val iterator: ListIterator<AbstractCommand> = mCommandStack.listIterator(mCommandStack.size)
+			val iterator: ListIterator<AbstractCommand> = commandStack.listIterator(commandStack.size)
 			while (iterator.hasPrevious()) {
 				when (val o = iterator.previous()) {
 					is AbstractSingleCellCommand -> {
@@ -120,17 +120,17 @@ class CommandStack(private val mCells: CellCollection) {
 
 	private fun push(command: AbstractCommand) {
 		if (command is AbstractCellCommand) {
-			command.cells = mCells
+			command.cells = board
 		}
-		mCommandStack.push(command)
+		commandStack.push(command)
 		if (command !is CheckpointCommand) {
 			isEmpty = false
 		}
 	}
 
 	private fun pop(): AbstractCommand {
-		val lastCommand = mCommandStack.pop()
-		isEmpty = mCommandStack.isEmpty()
+		val lastCommand = commandStack.pop()
+		isEmpty = commandStack.isEmpty()
 		return lastCommand
 	}
 
@@ -143,7 +143,7 @@ class CommandStack(private val mCells: CellCollection) {
 		val stackSize = st.nextToken().toInt()
 		for (i in 0..<stackSize) {
 			val command: AbstractCommand = AbstractCommand.deserialize(st, dataVersion)
-			if (dataVersion < CellCollection.DATA_VERSION_4 && command !is ManualActionCommand) {
+			if (dataVersion < SudokuBoard.DATA_VERSION_4 && command !is ManualActionCommand) {
 				push(ManualActionCommand())
 			}
 			push(command)
@@ -151,7 +151,7 @@ class CommandStack(private val mCells: CellCollection) {
 	}
 
 	fun clean() {
-		mCommandStack.empty()
+		commandStack.empty()
 		isEmpty = true
 	}
 }

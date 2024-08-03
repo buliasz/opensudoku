@@ -282,7 +282,6 @@
     <string name="puzzle_value_initial">Valeurs initiales</string>
     <string name="puzzle_value_current">Valeurs actuelles</string>
     <string name="sound">Son</string>
-    <string name="next_step">Prochain coup</string>
     <string name="whole_cells">Cellules entières</string>
     <string name="off">Désactivé</string>
     <string name="values_only">Valeurs uniquement</string>

@@ -30,7 +30,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.utils.addAll
 
 internal class FolderListRecyclerAdapter(
-	private val mContext: Context,
+	private val context: Context,
 	private var folders: List<FolderInfo>,
 	private val onClickListener: (Long) -> Unit
 ) : RecyclerView.Adapter<FolderListRecyclerAdapter.ViewHolder?>() {
@@ -55,13 +55,11 @@ internal class FolderListRecyclerAdapter(
 		holder.itemView.setOnClickListener { onClickListener(folder.id) }
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
 			selectedFolderId = folder.id
-			with(menu ?: return@setOnCreateContextMenuListener) {
-				addAll(FolderListActivity.Companion.ContextMenuItems.entries)
-			}
+			menu?.run { addAll(FolderListActivity.Companion.ContextMenuItems.entries) }
 		}
 
 		holder.name.text = folder.name
-		holder.detail.text = folder.getDetail(mContext)
+		holder.detail.text = folder.getDetail(context)
 	}
 
 	internal class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

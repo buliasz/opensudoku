@@ -21,39 +21,43 @@ package org.moire.opensudoku.gui.fragments
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
 
-class EditUserNoteDialogFragment(
-	private val factory: LayoutInflater,
-	private val mDatabase: SudokuDatabase,
-	val updateList: () -> Unit
-) :
-	DialogFragment() {
-	var puzzleId: Long = 0
-	lateinit var currentValue: String
-
+class EditUserNoteDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-		val userNoteView = factory.inflate(R.layout.sudoku_list_item_user_note, null)
-		val mEditUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
-		mEditUserNoteInput.text = currentValue
+		val userNoteView = layoutInflater.inflate(R.layout.sudoku_list_item_user_note, null)
+		val editUserNoteInput = userNoteView.findViewById<TextView>(R.id.user_note)!!
+		editUserNoteInput.text = currentValue
 
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_add)
 			.setTitle(R.string.edit_note)
 			.setView(userNoteView)
 			.setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
-				val game = mDatabase.getPuzzle(puzzleId)!!
-				game.userNote = mEditUserNoteInput.text.toString()
-				mDatabase.updatePuzzle(game)
-				updateList()
+				setFragmentResult(requestKey, bundleOf(NEW_USER_NOTE_KEY to editUserNoteInput.text.toString().trim { it <= ' ' }))
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
 		return builder.create()
+	}
+
+	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
+		const val NEW_USER_NOTE_KEY = "userNote"
+
+		var currentValue: String = ""
+		var puzzleId: Long = 0
+
+		fun setListener(parent: FragmentActivity, callback: (String) -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, bundle ->
+				callback(bundle.getString(NEW_USER_NOTE_KEY)!!)
+			}
+		}
 	}
 }

@@ -91,7 +91,7 @@ class ProgressUpdater(private val context: Context, private val progressBar: Pro
 			progressBar.isIndeterminate = true
 			if (maxValue > 0) {
 				progressTextView?.text = context.getString(progressStringResMaxOnly, maxValue)
-			} else {
+			} else if (progressStringResNoValues != 0) {
 				progressTextView?.text = context.getString(progressStringResNoValues)
 			}
 		}

@@ -17,25 +17,8 @@
  */
 package org.moire.opensudoku.gui
 
-import android.content.Context
-import org.moire.opensudoku.R
-import org.moire.opensudoku.utils.StringUtils
-
-class PuzzleListFilter(private val mContext: Context) {
+class PuzzleListFilter {
 	var showStateNotStarted = true
 	var showStatePlaying = true
 	var showStateCompleted = true
-	override fun toString(): String {
-		val visibleStates: MutableList<String?> = ArrayList()
-		if (showStateNotStarted) {
-			visibleStates.add(mContext.getString(R.string.not_started))
-		}
-		if (showStatePlaying) {
-			visibleStates.add(mContext.getString(R.string.playing))
-		}
-		if (showStateCompleted) {
-			visibleStates.add(mContext.getString(R.string.solved))
-		}
-		return StringUtils.join(visibleStates, ",")
-	}
 }

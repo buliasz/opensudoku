@@ -36,17 +36,17 @@ import java.util.Date
 /**
  * Handles import of .sdm files (see http://sudocue.net/download.php).
  */
-class SdmImportTask(private val mUri: Uri) : AbstractImportTask() {
+class SdmImportTask(private val uri: Uri) : AbstractImportTask() {
 
 	override suspend fun processImport(context: Context) {
-		val folderName = mUri.getFileName(context.contentResolver)
+		val folderName = uri.getFileName(context.contentResolver)
 			?: "${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"
 		val folderInfo = ImportFolderInfo(folderName)
-		val isr = if (mUri.scheme == "content") {
+		val isr = if (uri.scheme == "content") {
 			val contentResolver = context.contentResolver
-			InputStreamReader(contentResolver.openInputStream(mUri))
+			InputStreamReader(contentResolver.openInputStream(uri))
 		} else {
-			val url = URL("$mUri")
+			val url = URL("$uri")
 			InputStreamReader(withContext(Dispatchers.IO) {
 				url.openStream()
 			})
@@ -58,19 +58,19 @@ class SdmImportTask(private val mUri: Uri) : AbstractImportTask() {
 				val cellsValues = inputLine.trim().replace(".", "0")
 				if (cellsValues.length == 81 && cellsValues.isDigitsOnly()) {
 					newPuzzles.add(cellsValues)
-					mProgressUpdate.maxValue = newPuzzles.size
+					progressUpdate.maxValue = newPuzzles.size
 				}
 			}
 		}
 
 		// skip existing puzzles and count duplicates
-		mDatabase.getPuzzleListCursor().forEach { c -> if (newPuzzles.remove(c.originalValues)) duplicatesCount += 1 }
+		database.getPuzzleListCursor().forEach { c -> if (newPuzzles.remove(c.originalValues)) duplicatesCount += 1 }
 
-		mProgressUpdate.currentValue = 0
-		mProgressUpdate.maxValue = newPuzzles.size
+		progressUpdate.currentValue = 0
+		progressUpdate.maxValue = newPuzzles.size
 		for (values in newPuzzles) {
-			mProgressUpdate.currentValue += 1
-			mDatabase.insertPuzzle(values, ensureFolder(folderInfo))
+			progressUpdate.currentValue += 1
+			database.insertPuzzle(values, ensureFolder(folderInfo))
 			importedCount += 1
 		}
 	}

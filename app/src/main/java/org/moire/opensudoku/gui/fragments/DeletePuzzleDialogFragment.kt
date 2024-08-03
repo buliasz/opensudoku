@@ -20,31 +20,35 @@ package org.moire.opensudoku.gui.fragments
 
 import android.app.Dialog
 import android.content.DialogInterface
-import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
 
-class DeletePuzzleDialogFragment(val mDatabase: SudokuDatabase, val settings: SharedPreferences, val updateList: () -> Unit) :
-	DialogFragment() {
-	var puzzleID: Long = 0
-
+class DeletePuzzleDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.drawable.ic_delete)
 			.setMessage(R.string.delete_puzzle_confirm)
 			.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-				val mostRecentId = settings.getLong("most_recently_played_puzzle_id", 0)
-				if (puzzleID == mostRecentId) {
-					settings.edit().remove("most_recently_played_puzzle_id").apply()
-				}
-				mDatabase.deletePuzzle(puzzleID)
-				updateList()
+				setFragmentResult(requestKey, bundleOf())
 			}
 			.setNegativeButton(android.R.string.cancel, null)
 
 		return builder.create()
+	}
+
+	companion object {
+		private val requestKey: String = this::class.java.declaringClass.simpleName
+		var puzzleId: Long = 0
+
+		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
+			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->
+				callback()
+			}
+		}
 	}
 }

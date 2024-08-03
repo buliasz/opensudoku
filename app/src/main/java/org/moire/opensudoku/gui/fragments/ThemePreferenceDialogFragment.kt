@@ -54,19 +54,22 @@ import org.moire.opensudoku.utils.ThemeUtils
  * view as well, instead of allowing the AlertDialog to do it.
  */
 class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
-	private lateinit var mBoard: SudokuBoardView
-	var mClickedDialogEntryIndex = 0
-	private lateinit var mEntries: Array<CharSequence?>
-	private lateinit var mEntryValues: Array<CharSequence>
-	private lateinit var mAdapter: ThemeAdapter
+	private lateinit var boardView: SudokuBoardView
+	var clickedDialogEntryIndex = 0
+	private lateinit var entries: Array<CharSequence?>
+	private lateinit var entryValues: Array<CharSequence>
+	private lateinit var adapter: ThemeAdapter
 
-	private val mOnItemClickListener = View.OnClickListener { v ->
+	private val listPreference: ListPreference
+		get() = preference as ListPreference
+
+	private val onItemClickListener = View.OnClickListener { v ->
 		val viewHolder = v.tag as ViewHolder
-		val prevSelectedPosition = mClickedDialogEntryIndex
-		mClickedDialogEntryIndex = viewHolder.adapterPosition
-		mAdapter.notifyItemChanged(prevSelectedPosition)
-		mAdapter.notifyItemChanged(mClickedDialogEntryIndex)
-		applyThemePreview(mEntryValues[mClickedDialogEntryIndex] as String)
+		val prevSelectedPosition = clickedDialogEntryIndex
+		clickedDialogEntryIndex = viewHolder.adapterPosition
+		adapter.notifyItemChanged(prevSelectedPosition)
+		adapter.notifyItemChanged(clickedDialogEntryIndex)
+		applyThemePreview(entryValues[clickedDialogEntryIndex] as String)
 	}
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,48 +77,45 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		if (savedInstanceState == null) {
 			val preference = listPreference
 			check(!(preference.entries == null || preference.entryValues == null)) {
-				"ListPreference requires an entries array and an entryValues array."
+				@Suppress("HardCodedStringLiteral") "ListPreference requires an entries array and an entryValues array."
 			}
 			val themeCode = preference.value
-			mClickedDialogEntryIndex = preference.findIndexOfValue(themeCode)
-			mEntries = preference.entries
-			mEntryValues = preference.entryValues
+			clickedDialogEntryIndex = preference.findIndexOfValue(themeCode)
+			entries = preference.entries
+			entryValues = preference.entryValues
 		} else {
-			mClickedDialogEntryIndex = savedInstanceState.getInt(SAVE_STATE_INDEX, 0)
-			mEntries = savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRIES)!!
-			mEntryValues = savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRY_VALUES)!!
+			clickedDialogEntryIndex = savedInstanceState.getInt(SAVE_STATE_INDEX, 0)
+			entries = savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRIES)!!
+			entryValues = savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRY_VALUES)!!
 		}
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
 		super.onSaveInstanceState(outState)
-		outState.putInt(SAVE_STATE_INDEX, mClickedDialogEntryIndex)
-		outState.putCharSequenceArray(SAVE_STATE_ENTRIES, mEntries)
-		outState.putCharSequenceArray(SAVE_STATE_ENTRY_VALUES, mEntryValues)
+		outState.putInt(SAVE_STATE_INDEX, clickedDialogEntryIndex)
+		outState.putCharSequenceArray(SAVE_STATE_ENTRIES, entries)
+		outState.putCharSequenceArray(SAVE_STATE_ENTRY_VALUES, entryValues)
 	}
-
-	private val listPreference: ListPreference
-		get() = preference as ListPreference
 
 	override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
 		val inflater = LayoutInflater.from(context)
 		val preferenceView = inflater.inflate(R.layout.preference_dialog_sudoku_board_theme, null)
-		mBoard = preferenceView.findViewById(R.id.preference_board_view)
+		boardView = preferenceView.findViewById(R.id.preference_board_view)
 		val recyclerView = preferenceView.findViewById<RecyclerView>(R.id.theme_list)
 		val layoutManager = LinearLayoutManager(requireContext())
 		recyclerView.layoutManager = layoutManager
-		layoutManager.scrollToPosition(mClickedDialogEntryIndex)
-		mAdapter = ThemeAdapter(mEntries)
-		recyclerView.adapter = mAdapter
-		mAdapter.onItemClickListener = mOnItemClickListener
-		prepareBoardPreviewView("${mEntryValues[mClickedDialogEntryIndex]}")
+		layoutManager.scrollToPosition(clickedDialogEntryIndex)
+		adapter = ThemeAdapter(entries)
+		recyclerView.adapter = adapter
+		adapter.onItemClickListener = onItemClickListener
+		prepareBoardPreviewView("${entryValues[clickedDialogEntryIndex]}")
 		builder.setView(preferenceView)
 		builder.setTitle("")
 	}
 
 	override fun onDialogClosed(positiveResult: Boolean) {
-		if (positiveResult && mClickedDialogEntryIndex >= 0) {
-			val value = "${mEntryValues[mClickedDialogEntryIndex]}"
+		if (positiveResult && clickedDialogEntryIndex >= 0) {
+			val value = "${entryValues[clickedDialogEntryIndex]}"
 
 			val preference = listPreference
 			if (preference.callChangeListener(value)) {
@@ -124,11 +124,11 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		}
 	}
 
-	internal inner class ThemeAdapter(private val mEntries: Array<CharSequence?>) : RecyclerView.Adapter<ViewHolder?>() {
+	internal inner class ThemeAdapter(private val entries: Array<CharSequence?>) : RecyclerView.Adapter<ViewHolder?>() {
 		internal var onItemClickListener: View.OnClickListener? = null
 
 		/** Drawable for icon that indicates this theme enforces dark mode  */
-		private val mDarkModeIcon: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.ic_baseline_dark_mode, requireContext().theme)
+		private val darkModeIcon: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.ic_baseline_dark_mode, requireContext().theme)
 
 		internal inner class ViewHolder(itemView: MaterialRadioButton) : RecyclerView.ViewHolder(itemView) {
 			val radioButton: MaterialRadioButton
@@ -148,26 +148,26 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 
 		override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 			val button = holder.radioButton
-			button.text = mEntries[position]
-			button.isChecked = position == mClickedDialogEntryIndex
-			if (ThemeUtils.isDarkTheme(mEntryValues[position] as String)) {
-				button.setCompoundDrawablesWithIntrinsicBounds(null, null, mDarkModeIcon, null)
+			button.text = entries[position]
+			button.isChecked = position == clickedDialogEntryIndex
+			if (ThemeUtils.isDarkTheme(entryValues[position] as String)) {
+				button.setCompoundDrawablesWithIntrinsicBounds(null, null, darkModeIcon, null)
 			} else {
 				button.setCompoundDrawables(null, null, null, null)
 			}
 		}
 
-		override fun getItemCount(): Int = mEntries.size
+		override fun getItemCount(): Int = entries.size
 	}
 
 	private fun prepareBoardPreviewView(initialTheme: String) {
-		mBoard.onCellSelectedListener = { cell: Cell? -> mBoard.mHighlightedValue = cell?.value ?: 0 }
-		ThemeUtils.prepareBoardPreviewView(mBoard)
+		boardView.onCellSelectedListener = { cell: Cell? -> boardView.highlightedValue = cell?.value ?: 0 }
+		ThemeUtils.prepareBoardPreviewView(boardView)
 		applyThemePreview(initialTheme)
 	}
 
 	private fun applyThemePreview(theme: String) {
-		ThemeUtils.applyThemeToSudokuBoardViewFromContext(theme, mBoard, requireContext())
+		ThemeUtils.applyThemeToSudokuBoardViewFromContext(theme, boardView, requireContext())
 	}
 
 	companion object {
@@ -176,9 +176,9 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		private const val SAVE_STATE_ENTRY_VALUES = "ThemePreferenceDialogFragment.entryValues"
 		fun newInstance(key: String?): ThemePreferenceDialogFragment {
 			val fragment = ThemePreferenceDialogFragment()
-			val b = Bundle(1)
-			b.putString(ARG_KEY, key)
-			fragment.arguments = b
+			val bundle = Bundle(1)
+			bundle.putString(ARG_KEY, key)
+			fragment.arguments = bundle
 			return fragment
 		}
 	}

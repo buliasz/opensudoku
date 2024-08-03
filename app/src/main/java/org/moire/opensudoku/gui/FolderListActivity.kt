@@ -24,11 +24,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -40,9 +40,13 @@ import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.gui.fragments.AddFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.DeleteFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment
+import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment.Companion.renameFolderID
+import org.moire.opensudoku.gui.fragments.RenameFolderDialogFragment.Companion.renameFolderName
+import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
+import java.time.Instant
 
 const val storagePermissionCode = 1
 
@@ -51,14 +55,12 @@ const val storagePermissionCode = 1
  */
 class FolderListActivity : ThemedActivity() {
 
-	private lateinit var addFolderDialog: AddFolderDialogFragment
-	private lateinit var renameFolderDialog: RenameFolderDialogFragment
+	private lateinit var importLauncher: ActivityResultLauncher<Intent>
 	private lateinit var aboutDialog: AboutDialogFragment
-	private lateinit var deleteFolderDialog: DeleteFolderDialogFragment
-	private lateinit var mAdapter: FolderListRecyclerAdapter
-	private lateinit var mDatabase: SudokuDatabase
+	private lateinit var adapter: FolderListRecyclerAdapter
+	private lateinit var database: SudokuDatabase
 	private lateinit var recyclerView: RecyclerView
-	private lateinit var mMenu: Menu
+	private lateinit var menu: Menu
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -68,23 +70,36 @@ class FolderListActivity : ThemedActivity() {
 		findViewById<View>(R.id.get_more_puzzles_from_os1).setOnClickListener { openWebpage("https://opensudoku.moire.org/") }
 		findViewById<View>(R.id.get_more_puzzles_from_sepb).setOnClickListener { openWebpage("https://github.com/grantm/sudoku-exchange-puzzle-bank") }
 		findViewById<View>(R.id.get_more_puzzles_from_sudocue).setOnClickListener { openWebpage("https://www.sudocue.net/download.php") }
-		mDatabase = SudokuDatabase(applicationContext, true)
-		mAdapter = FolderListRecyclerAdapter(this, mDatabase.getFolderList()) { id: Long ->
+		database = SudokuDatabase(applicationContext, true)
+		adapter = FolderListRecyclerAdapter(this, database.getFolderList()) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
 			i.putExtra(Tag.FOLDER_ID, id)
 			startActivity(i)
 		}
 
 		recyclerView = findViewById(R.id.folder_list_recycler)
-		recyclerView.adapter = mAdapter
+		recyclerView.adapter = adapter
 		recyclerView.layoutManager = LinearLayoutManager(this)
 		registerForContextMenu(recyclerView)
 
-		val factory = LayoutInflater.from(this)
-		aboutDialog = AboutDialogFragment(factory)
-		addFolderDialog = AddFolderDialogFragment(factory, mDatabase, ::updateList)
-		deleteFolderDialog = DeleteFolderDialogFragment(mDatabase, ::updateList)
-		renameFolderDialog = RenameFolderDialogFragment(factory, mDatabase, ::updateList)
+		aboutDialog = AboutDialogFragment()
+		AddFolderDialogFragment.setListener(this) { newFolderName ->
+			database.insertFolder(newFolderName, Instant.now().toEpochMilli())
+			updateList()
+		}
+		DeleteFolderDialogFragment.setListener(this) {
+			database.deleteFolder(DeleteFolderDialogFragment.deleteFolderID)
+			updateList()
+		}
+		RenameFolderDialogFragment.setListener(this) { newName ->
+			if (database.folderExists(newName)) {
+				SimpleDialog().show(supportFragmentManager, R.string.folder_already_exists)
+			} else {
+				database.renameFolder(renameFolderID, newName)
+				updateList()
+			}
+		}
+		importLauncher = PuzzleImportActivity.register(this)
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog(this).showOnFirstRun()
@@ -95,12 +110,12 @@ class FolderListActivity : ThemedActivity() {
 		try {
 			startActivity(Intent(Intent.ACTION_VIEW, webpage))
 		} catch (_: ActivityNotFoundException) {
-			val mHintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }
+			val hintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }
 			AlertDialog.Builder(this)
 				.setIcon(R.drawable.ic_error)
 				.setTitle(R.string.error)
-				.setMessage("Cannot start Web activity. Please open the webpage manually: $webpage")
-				.setPositiveButton(R.string.close, mHintClosed)
+				.setMessage(getString(R.string.cannot_start_web_activity_please_open_the_webpage_manually, webpage))
+				.setPositiveButton(R.string.close, hintClosed)
 				.create()
 				.show()
 		}
@@ -118,7 +133,7 @@ class FolderListActivity : ThemedActivity() {
 
 	override fun onDestroy() {
 		super.onDestroy()
-		mDatabase.close()
+		database.close()
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -135,7 +150,7 @@ class FolderListActivity : ThemedActivity() {
 		menu.addIntentOptions(
 			Menu.CATEGORY_ALTERNATIVE, 0, 0, ComponentName(this, FolderListActivity::class.java), null, intent, 0, null
 		)
-		mMenu = menu
+		this.menu = menu
 		return true
 	}
 
@@ -144,20 +159,22 @@ class FolderListActivity : ThemedActivity() {
 			ContextMenuItems.EXPORT.id -> {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java)
-						.putExtra(Tag.FOLDER_ID, mAdapter.selectedFolderId)
+						.putExtra(Tag.FOLDER_ID, adapter.selectedFolderId)
 				)
 				return true
 			}
 
 			ContextMenuItems.RENAME.id -> {
-				renameFolderDialog.mRenameFolderID = mAdapter.selectedFolderId
-				renameFolderDialog.show(supportFragmentManager, "RenameFolderDialog")
+				renameFolderID = adapter.selectedFolderId
+				renameFolderName = database.getFolderInfo(renameFolderID)?.name ?: return false
+				RenameFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 
 			ContextMenuItems.DELETE.id -> {
-				deleteFolderDialog.mDeleteFolderID = mAdapter.selectedFolderId
-				deleteFolderDialog.show(supportFragmentManager, "DeleteFolderDialog")
+				DeleteFolderDialogFragment.deleteFolderID = adapter.selectedFolderId
+				DeleteFolderDialogFragment.folderName = database.getFolderInfo(adapter.selectedFolderId)?.name ?: return false
+				DeleteFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 		}
@@ -167,12 +184,12 @@ class FolderListActivity : ThemedActivity() {
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		when (item.itemId) {
 			OptionsMenuItems.ADD.id -> {
-				addFolderDialog.show(supportFragmentManager, "AddFolderDialog")
+				AddFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 
 			OptionsMenuItems.IMPORT.id -> {
-				startActivity(Intent(this, PuzzleImportActivity::class.java))
+				importLauncher.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"))
 				return true
 			}
 
@@ -199,16 +216,16 @@ class FolderListActivity : ThemedActivity() {
 	override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
 		if (requestCode == storagePermissionCode) {
 			if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-				onOptionsItemSelected(mMenu.findItem(OptionsMenuItems.IMPORT.id))
+				onOptionsItemSelected(menu.findItem(OptionsMenuItems.IMPORT.id))
 			} else {
-				Toast.makeText(this, "Permission DENIED", Toast.LENGTH_SHORT).show()
+				Toast.makeText(this, getString(R.string.permission_denied), Toast.LENGTH_SHORT).show()
 			}
 		}
 		super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 	}
 
 	private fun updateList() {
-		mAdapter.updateFoldersList(mDatabase.getFolderList(true))
+		adapter.updateFoldersList(database.getFolderList(true))
 	}
 
 	companion object {

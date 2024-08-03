@@ -31,20 +31,20 @@ import org.moire.opensudoku.gui.SudokuBoardView
 import java.util.Collections
 
 class IMControlPanel : LinearLayout {
-	private var mContext: Context
-	private lateinit var mBoard: SudokuBoardView
-	private lateinit var mGame: SudokuGame
+	private var context: Context
+	private lateinit var boardView: SudokuBoardView
+	private lateinit var game: SudokuGame
 	val imPopup: IMPopup = IMPopup(this)
 	val imInsertOnTap: IMInsertOnTap = IMInsertOnTap(this)
 	val imSelectOnTap: IMSelectOnTap = IMSelectOnTap(this)
-	private val mInputMethods: MutableList<InputMethod> = ArrayList()
+	private val _inputMethods: MutableList<InputMethod> = ArrayList()
 	internal var highlightCompletedValues = true
-	private var mHintsQueue: HintsQueue? = null
+	private var hintsQueue: HintsQueue? = null
 
 	var activeMethodIndex = -1
 		private set
 
-	internal var mEditMode = InputMethod.MODE_EDIT_VALUE
+	internal var editMode = InputMethod.MODE_EDIT_VALUE
 		set(value) {
 			field = if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) {
 				InputMethod.MODE_EDIT_CENTRAL_MARKS
@@ -57,8 +57,8 @@ class IMControlPanel : LinearLayout {
 		set(value) {
 			if (field != value) {
 				field = value
-				mInputMethods.forEach {
-					it.mDigitButtons?.values?.forEach { button ->
+				_inputMethods.forEach {
+					it.digitButtons?.values?.forEach { button ->
 						button.showNumbersPlaced = value
 					}
 				}
@@ -69,8 +69,8 @@ class IMControlPanel : LinearLayout {
 		set(value) {
 			if (field != value) {
 				field = value
-				mInputMethods.forEach {
-					it.mSwitchModeButton?.isEnabled = value
+				_inputMethods.forEach {
+					it.switchModeButton?.isEnabled = value
 				}
 			}
 		}
@@ -78,40 +78,40 @@ class IMControlPanel : LinearLayout {
 		set(value) {
 			if (value != field) {
 				field = value
-				if (mEditMode == InputMethod.MODE_EDIT_CORNER_MARKS) {
-					mEditMode = InputMethod.MODE_EDIT_CENTRAL_MARKS
+				if (editMode == InputMethod.MODE_EDIT_CORNER_MARKS) {
+					editMode = InputMethod.MODE_EDIT_CENTRAL_MARKS
 				}
-				mInputMethods.forEach {
-					it.mCornerMarksButton?.isVisible = value
+				_inputMethods.forEach {
+					it.cornerMarksButton?.isVisible = value
 				}
 			}
 		}
-	private val mOnCellTapListener = { cell: Cell ->
+	private val onCellTapListener = { cell: Cell ->
 		if (activeMethodIndex != -1) {
-			mInputMethods[activeMethodIndex].onCellTapped(cell)
+			_inputMethods[activeMethodIndex].onCellTapped(cell)
 		}
 	}
-	private val mOnCellSelected = { cell: Cell? ->
+	private val onCellSelected = { cell: Cell? ->
 		if (activeMethodIndex != -1) {
-			mInputMethods[activeMethodIndex].onCellSelected(cell)
+			_inputMethods[activeMethodIndex].onCellSelected(cell)
 		}
 	}
-	private val mSwitchModeListener = OnClickListener { _: View? -> activateNextInputMethod() }
+	private val switchModeListener = OnClickListener { _: View? -> activateNextInputMethod() }
 
 	constructor(context: Context) : super(context) {
-		mContext = context
+		this.context = context
 	}
 
 	constructor(context: Context, attrs: AttributeSet?) : super(context, attrs) {
-		mContext = context
+		this.context = context
 	}
 
 	fun initialize(board: SudokuBoardView, game: SudokuGame, hintsQueue: HintsQueue?) {
-		board.onCellTappedListener = mOnCellTapListener
-		board.onCellSelectedListener = mOnCellSelected
-		mBoard = board
-		mGame = game
-		mHintsQueue = hintsQueue
+		board.onCellTappedListener = onCellTapListener
+		board.onCellSelectedListener = onCellSelected
+		boardView = board
+		this.game = game
+		this.hintsQueue = hintsQueue
 		createInputMethods()
 	}
 
@@ -121,7 +121,7 @@ class IMControlPanel : LinearLayout {
 	 */
 	fun activateFirstInputMethod() {
 		ensureInputMethods()
-		if (activeMethodIndex == -1 || !mInputMethods[activeMethodIndex].isEnabled) {
+		if (activeMethodIndex == -1 || !_inputMethods[activeMethodIndex].isEnabled) {
 			activateInputMethod(0)
 		}
 	}
@@ -133,23 +133,24 @@ class IMControlPanel : LinearLayout {
 	 * @param methodID ID of method input to activate.
 	 */
 	fun activateInputMethod(methodID: Int) {
-		require(!(methodID < -1 || methodID >= mInputMethods.size)) { "Invalid method id: $methodID." }
+		@Suppress("HardCodedStringLiteral")
+		require(!(methodID < -1 || methodID >= _inputMethods.size)) { "Invalid method id: $methodID." }
 		ensureInputMethods()
 		if (activeMethodIndex != -1) {
-			mInputMethods[activeMethodIndex].deactivate()
+			_inputMethods[activeMethodIndex].deactivate()
 		}
 		var idFound = false
 		var id = methodID
 		var numOfCycles = 0
 		if (id != -1) {
-			while (numOfCycles <= mInputMethods.size) {
-				if (mInputMethods[id].isEnabled) {
+			while (numOfCycles <= _inputMethods.size) {
+				if (_inputMethods[id].isEnabled) {
 					ensureInputMethod(id)
 					idFound = true
 					break
 				}
 				id++
-				if (id == mInputMethods.size) {
+				if (id == _inputMethods.size) {
 					id = 0
 				}
 				numOfCycles++
@@ -158,39 +159,36 @@ class IMControlPanel : LinearLayout {
 		if (!idFound) {
 			id = -1
 		}
-		for (i in mInputMethods.indices) {
-			val im = mInputMethods[i]
-			if (im.isInputMethodViewCreated) {
-				im.inputMethodView.visibility = if (i == id) VISIBLE else GONE
-			}
+		for (i in _inputMethods.indices) {
+			_inputMethods[i].inputMethodView?.visibility = if (i == id) VISIBLE else GONE
 		}
 		activeMethodIndex = id
 		if (activeMethodIndex != -1) {
-			val activeMethod = mInputMethods[activeMethodIndex]
+			val activeMethod = _inputMethods[activeMethodIndex]
 			activeMethod.activate()
-			mHintsQueue?.showOneTimeHint(activeMethod.inputMethodName!!, activeMethod.nameResID, activeMethod.helpResID)
+			hintsQueue?.showOneTimeHint(activeMethod.inputMethodName!!, activeMethod.nameResID, activeMethod.helpResID)
 		}
 	}
 
 	fun activateNextInputMethod() {
 		ensureInputMethods()
 		var id = activeMethodIndex + 1
-		if (id >= mInputMethods.size) {
-			mHintsQueue?.showOneTimeHint("thatIsAll", R.string.that_is_all, R.string.im_disable_modes_hint)
+		if (id >= _inputMethods.size) {
+			hintsQueue?.showOneTimeHint("thatIsAll", R.string.that_is_all, R.string.im_disable_modes_hint)
 			id = 0
 		}
 		activateInputMethod(id)
 	}
 
 	val inputMethods: List<InputMethod>
-		get() = Collections.unmodifiableList(mInputMethods)
+		get() = Collections.unmodifiableList(_inputMethods)
 
 	/**
 	 * This should be called when activity is paused (so Input Methods can do some cleanup,
 	 * for example properly dismiss dialogs because of WindowLeaked exception).
 	 */
 	fun pause() {
-		for (im in mInputMethods) {
+		for (im in _inputMethods) {
 			im.pause()
 		}
 	}
@@ -199,11 +197,12 @@ class IMControlPanel : LinearLayout {
 	 * Ensures that all input method objects are created.
 	 */
 	private fun ensureInputMethods() {
-		check(mInputMethods.size != 0) { "Input methods are not created yet. Call initialize() first." }
+		@Suppress("HardCodedStringLiteral")
+		check(_inputMethods.size != 0) { "Input methods are not created yet. Call initialize() first." }
 	}
 
 	private fun createInputMethods() {
-		if (mInputMethods.size == 0) {
+		if (_inputMethods.size == 0) {
 			addInputMethod(INPUT_METHOD_POPUP, imPopup)
 			addInputMethod(INPUT_METHOD_INSERT_ON_TAP, imInsertOnTap)
 			addInputMethod(INPUT_METHOD_SELECT_ON_TAP, imSelectOnTap)
@@ -211,24 +210,24 @@ class IMControlPanel : LinearLayout {
 	}
 
 	private fun addInputMethod(methodIndex: Int, im: InputMethod) {
-		im.initialize(mContext, this, mGame, mBoard, mHintsQueue)
-		mInputMethods.add(methodIndex, im)
+		im.initialize(context, this, game, boardView, hintsQueue)
+		_inputMethods.add(methodIndex, im)
 	}
 
 	/**
 	 * Ensures that control panel for given input method is created.
 	 */
 	private fun ensureInputMethod(methodID: Int) {
-		val im = mInputMethods[methodID]
-		if (!im.isInputMethodViewCreated) {
+		val im = _inputMethods[methodID]
+		if (im.inputMethodView == null) {
 			im.createInputMethodView()
-			im.mSwitchModeButton?.setOnClickListener(mSwitchModeListener)
+			im.switchModeButton?.setOnClickListener(switchModeListener)
 			this.addView(im.inputMethodView, LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
 		}
 	}
 
 	fun onImEnabledChange() {
-		isSwitchModeButtonEnabled = mInputMethods.any(InputMethod::isEnabled)
+		isSwitchModeButtonEnabled = _inputMethods.any(InputMethod::isEnabled)
 	}
 
 	companion object {

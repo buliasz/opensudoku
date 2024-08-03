@@ -26,17 +26,17 @@ import androidx.preference.PreferenceManager
  * This class is responsible for persisting of control panel's state.
  */
 class IMControlPanelStatePersister(context: Context) {
-	private val mPreferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
+	private val preferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
 	fun saveState(controlPanel: IMControlPanel) {
 		// save state of control panel itself
-		val cpState = StateBundle(mPreferences, PREFIX, true)
+		val cpState = StateBundle(preferences, PREFIX, true)
 		cpState.putInt("activeMethodIndex", controlPanel.activeMethodIndex)
 		cpState.commit()
 
 		// save state of all input methods
 		for (im in controlPanel.inputMethods) {
-			val outState = StateBundle(mPreferences, "$PREFIX${im.inputMethodName}", true)
+			val outState = StateBundle(preferences, "$PREFIX${im.inputMethodName}", true)
 			im.onSaveState(outState)
 			outState.commit()
 		}
@@ -44,7 +44,7 @@ class IMControlPanelStatePersister(context: Context) {
 
 	fun restoreState(controlPanel: IMControlPanel) {
 		// restore state of control panel itself
-		val cpState = StateBundle(mPreferences, PREFIX, false)
+		val cpState = StateBundle(preferences, PREFIX, false)
 		val methodId = cpState.getInt("activeMethodIndex", 0)
 		if (methodId != -1) {
 			controlPanel.activateInputMethod(methodId)
@@ -52,7 +52,7 @@ class IMControlPanelStatePersister(context: Context) {
 
 		// restore state of all input methods
 		for (im in controlPanel.inputMethods) {
-			val savedState = StateBundle(mPreferences, "$PREFIX${im.inputMethodName}", false)
+			val savedState = StateBundle(preferences, "$PREFIX${im.inputMethodName}", false)
 			im.onRestoreState(savedState)
 		}
 	}
@@ -62,35 +62,35 @@ class IMControlPanelStatePersister(context: Context) {
 	 * state. Instance of this object will be passed to concrete input method's
 	 * to store and retrieve their state.
 	 */
-	class StateBundle(private val mPreferences: SharedPreferences, private val mPrefix: String, private val mEditable: Boolean) {
-		private var mPrefEditor: SharedPreferences.Editor? = null
+	class StateBundle(private val preferences: SharedPreferences, private val prefix: String, private val isEditable: Boolean) {
+		private var preferenceEditor: SharedPreferences.Editor? = null
 
 		init {
-			mPrefEditor = if (mEditable) {
-				mPreferences.edit()
+			preferenceEditor = if (isEditable) {
+				preferences.edit()
 			} else {
 				null
 			}
 		}
 
-		fun getInt(key: String, defValue: Int): Int = mPreferences.getInt(mPrefix + key, defValue)
+		fun getInt(key: String, defValue: Int): Int = preferences.getInt(prefix + key, defValue)
 
-		fun getLong(key: String, defValue: Long): Long = mPreferences.getLong(mPrefix + key, defValue)
+		fun getLong(key: String, defValue: Long): Long = preferences.getLong(prefix + key, defValue)
 
-		fun getString(key: String, defValue: String?): String? = mPreferences.getString(mPrefix + key, defValue)
+		fun getString(key: String, defValue: String?): String? = preferences.getString(prefix + key, defValue)
 
 		fun putInt(key: String, value: Int) {
-			check(mEditable) { "StateBundle is not editable" }
-			mPrefEditor!!.putInt(mPrefix + key, value)
+			check(isEditable) { "StateBundle is not editable" }
+			preferenceEditor!!.putInt(prefix + key, value)
 		}
 
 		fun putLong(key: String, value: Long) {
-			mPrefEditor!!.putLong(mPrefix + key, value)
+			preferenceEditor!!.putLong(prefix + key, value)
 		}
 
 		fun commit() {
-			check(mEditable) { "StateBundle is not editable" }
-			mPrefEditor!!.commit()
+			check(isEditable) { "StateBundle is not editable" }
+			preferenceEditor!!.commit()
 		}
 	}
 

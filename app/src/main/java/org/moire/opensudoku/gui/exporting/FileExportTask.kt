@@ -122,7 +122,7 @@ class FileExportTask {
 		serializer.attribute("", Tag.MISTAKE_COUNTER, game.mistakeCounter.toString())
 		serializer.attribute("", Tag.TIME, game.playingDuration.toString())
 		serializer.attribute("", Tag.LAST_PLAYED, game.lastPlayed.toString())
-		serializer.attribute("", Tag.CELLS_DATA, game.mCells.serialize())
+		serializer.attribute("", Tag.CELLS_DATA, game.board.serialize())
 		serializer.attribute("", Tag.USER_NOTE, game.userNote)
 		serializer.attribute("", Tag.COMMAND_STACK, game.commandStack.serialize())
 		serializer.endTag("", Tag.GAME)

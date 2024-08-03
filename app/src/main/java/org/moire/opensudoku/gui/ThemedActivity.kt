@@ -25,15 +25,15 @@ import androidx.core.app.ActivityCompat
 import org.moire.opensudoku.utils.ThemeUtils
 
 abstract class ThemedActivity : AppCompatActivity() {
-	private var mTimestampWhenApplyingTheme: Long = 0
+	private var timestampWhenApplyingTheme: Long = 0
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		ThemeUtils.setThemeFromPreferences(this)
-		mTimestampWhenApplyingTheme = System.currentTimeMillis()
+		timestampWhenApplyingTheme = System.currentTimeMillis()
 	}
 
 	protected fun recreateActivityIfThemeChanged() {
-		if (ThemeUtils.sTimestampOfLastThemeUpdate > mTimestampWhenApplyingTheme) {
+		if (ThemeUtils.sTimestampOfLastThemeUpdate > timestampWhenApplyingTheme) {
 			Log.d(javaClass.simpleName, "Theme changed, recreating activity")
 			ActivityCompat.recreate(this)
 		}

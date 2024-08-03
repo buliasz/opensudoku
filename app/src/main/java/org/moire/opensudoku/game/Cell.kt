@@ -20,6 +20,15 @@ package org.moire.opensudoku.game
 
 import java.util.StringTokenizer
 
+enum class HintHighlight {
+	// possible level of highLighting of hint for a cell
+	// the program logic takes care that the highest level is visible for the user
+	NONE,
+	REGION, // HighLight level 1
+	CAUSE,  // HighLight level 2
+	TARGET, // HighLight level 3
+}
+
 /**
  * Sudoku cell. Every cell has a value, set of marks attached to it and a basic state (whether it is editable and valid).
  */
@@ -27,30 +36,28 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	// final solution of this cell
 	var solution: Int = 0
 
-	// true if current value matches final solution (if exists)
-	val matchesSolution: Boolean
-		get() = solution == 0 || value == solution
-
-	private val mCellCollectionLock = Any()
+	private val cellCollectionLock = Any()
 
 	// if cell is included in collection, here are some additional information
 	// about collection and cell's position in it
-	private var mCellCollection: CellCollection? = null
+	private var cellCollection: SudokuBoard? = null
+
+	var hintHighlight: HintHighlight = HintHighlight.NONE
 
 	/**
-	 * Cell's row index within [CellCollection].
+	 * Cell's row index within [SudokuBoard].
 	 */
 	var rowIndex = -1
 		private set
 
 	/**
-	 * Cell's column index within [CellCollection].
+	 * Cell's column index within [SudokuBoard].
 	 */
 	var columnIndex = -1
 		private set
 
 	/**
-	 * Cell's sector (box) index within [CellCollection].
+	 * Cell's sector (box) index within [SudokuBoard].
 	 */
 	var sectorIndex = -1
 		private set
@@ -72,11 +79,10 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 */
 	var column: CellGroup? = null // column containing this cell
 		private set
-	private var mValue: Int
-	private var mCentralMarks: CellMarks
-	private var mCornerMarks: CellMarks
-	private var mEditable: Boolean
-	private var mValid: Boolean
+
+	// true if current value matches final solution (if exists)
+	val isCorrect: Boolean
+		get() = solution == 0 || value == solution
 
 	/**
 	 * Creates empty editable cell.
@@ -89,28 +95,24 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	constructor(value: Int) : this(value, CellMarks(), CellMarks())
 
 	init {
-		require(!(value < 0 || value > 9)) { "Value must be between 0-9." }
-		mValue = value
-		mCentralMarks = centralMark
-		mCornerMarks = cornerMark
-		mEditable = true
-		mValid = true
+		@Suppress("HardCodedStringLiteral")
+		require(value in 0..9) { "Value must be between 0-9." }
 	}
 
 	/**
-	 * Called when `Cell` is added to [CellCollection].
+	 * Called when `Cell` is added to [SudokuBoard].
 	 *
 	 * @param rowIndex Cell's row index within collection.
-	 * @param colIndex Cell's column index within collection.
+	 * @param columnIndex Cell's column index within collection.
 	 * @param sector   Reference to sector group in which cell is included.
 	 * @param row      Reference to row group in which cell is included.
 	 * @param column   Reference to column group in which cell is included.
 	 */
-	fun initCollection(cellCollection: CellCollection, rowIndex: Int, colIndex: Int, sector: CellGroup, row: CellGroup, column: CellGroup) {
-		synchronized(mCellCollectionLock) { mCellCollection = cellCollection }
+	fun initCollection(cellCollection: SudokuBoard, rowIndex: Int, columnIndex: Int, sector: CellGroup, row: CellGroup, column: CellGroup) {
+		synchronized(cellCollectionLock) { this.cellCollection = cellCollection }
 		this.rowIndex = rowIndex
-		this.columnIndex = colIndex
-		this.sectorIndex = ((this.rowIndex / 3 * 3) + (this.columnIndex / 3))
+		this.columnIndex = columnIndex
+		sectorIndex = ((this.rowIndex / 3 * 3) + (this.columnIndex / 3))
 		this.sector = sector
 		this.row = row
 		this.column = column
@@ -122,51 +124,48 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	/**
 	 * Cell's value. Value can be 1-9 or 0 if cell is empty.
 	 */
-	var value: Int
-		get() = mValue
+	var value: Int = value
 		set(value) {
-			require(!(value < 0 || value > 9)) { "Value must be between 0-9." }
-			mValue = value
+			@Suppress("HardCodedStringLiteral")
+			require(value in 0..9) { "Value must be between 0-9." }
+			field = value
 			onChange()
 		}
 
 	/**
 	 * Central marks attached to the cell.
 	 */
-	var centralMarks: CellMarks
-		get() = mCentralMarks
+	var centralMarks: CellMarks = centralMark
 		set(newValue) {
-			mCentralMarks = newValue
+			field = newValue
 			onChange()
 		}
 
 	/**
 	 * Corner marks attached to the cell
 	 */
-	var cornerMarks: CellMarks
-		get() = mCornerMarks
+	var cornerMarks: CellMarks = cornerMark
 		set(newValue) {
-			mCornerMarks = newValue
+			field = newValue
 			onChange()
 		}
 
 	/**
 	 * True if cell can be edited.
 	 */
-	var isEditable: Boolean
-		get() = mEditable || mValue == 0 // buggy imported puzzle from OS1 may have 0 value with editable disabled
+	var isEditable: Boolean = true
+		get() = field || value == 0 // buggy imported puzzle from OS1 may have 0 value with editable disabled
 		set(editable) {
-			mEditable = editable
+			field = editable
 			onChange()
 		}
 
 	/**
 	 * Returns true, if cell contains valid value according to Sudoku rules.
 	 */
-	var isValid: Boolean
-		get() = mValid
+	var isValid: Boolean = true
 		set(valid) {
-			mValid = valid
+			field = valid
 			onChange()
 		}
 
@@ -179,29 +178,29 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 */
 	fun serialize(data: StringBuilder, dataVersion: Int) {
 		when (dataVersion) {
-			CellCollection.DATA_VERSION_ORIGINAL -> {
-				data.append(if (mEditable) "0" else mValue)
+			SudokuBoard.DATA_VERSION_ORIGINAL -> {
+				data.append(if (isEditable) "0" else value)
 			}
 
-			CellCollection.DATA_VERSION_PLAIN -> {
-				data.append(mValue)
+			SudokuBoard.DATA_VERSION_PLAIN -> {
+				data.append(value)
 			}
 
 			else -> {
-				data.append(mValue).append("|")
-				if (mCentralMarks.isEmpty) {
+				data.append(value).append("|")
+				if (centralMarks.isEmpty) {
 					data.append("0").append("|")
 				} else {
-					mCentralMarks.serialize(data)
+					centralMarks.serialize(data)
 				}
-				if (dataVersion >= CellCollection.DATA_VERSION_4) {
-					if (mCornerMarks.isEmpty) {
+				if (dataVersion >= SudokuBoard.DATA_VERSION_4) {
+					if (cornerMarks.isEmpty) {
 						data.append("0").append("|")
 					} else {
-						mCornerMarks.serialize(data)
+						cornerMarks.serialize(data)
 					}
 				}
-				data.append(if (mEditable) "1" else "0").append("|")
+				data.append(if (isEditable) "1" else "0").append("|")
 			}
 		}
 	}
@@ -211,7 +210,7 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 */
 	fun serialize(): String {
 		val sb = StringBuilder()
-		serialize(sb, CellCollection.CURRENT_DATA_VERSION)
+		serialize(sb, SudokuBoard.CURRENT_DATA_VERSION)
 		return "$sb"
 	}
 
@@ -232,8 +231,8 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 * Notify CellCollection that something has changed.
 	 */
 	private fun onChange() {
-		synchronized(mCellCollectionLock) {
-			mCellCollection?.onChange()
+		synchronized(cellCollectionLock) {
+			cellCollection?.onChange()
 		}
 	}
 
@@ -245,7 +244,7 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 			val cell = Cell()
 			cell.value = data.nextToken().toInt()
 			cell.centralMarks = CellMarks.deserialize(data.nextToken(), version)
-			if (version >= CellCollection.DATA_VERSION_4) {
+			if (version >= SudokuBoard.DATA_VERSION_4) {
 				cell.cornerMarks = CellMarks.deserialize(data.nextToken(), version)
 			}
 			cell.isEditable = data.nextToken() == "1"
@@ -257,7 +256,7 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		 */
 		fun deserialize(cellData: String?): Cell {
 			val data = StringTokenizer(cellData, "|")
-			return deserialize(data, CellCollection.CURRENT_DATA_VERSION)
+			return deserialize(data, SudokuBoard.CURRENT_DATA_VERSION)
 		}
 	}
 }

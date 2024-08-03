@@ -115,11 +115,3 @@ internal fun Menu.addAll(entries: List<OptionsMenuItem>) {
 		}
 	}
 }
-
-fun <T> Array<Array<T>>.forEachForEach(action: (T) -> Unit) {
-	for (outerElement in this) {
-		for (innerElement in outerElement) {
-			action(innerElement)
-		}
-	}
-}

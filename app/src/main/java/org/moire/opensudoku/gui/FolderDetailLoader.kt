@@ -31,13 +31,13 @@ import java.util.concurrent.Executors
  * Please note that instance of this class has to be created on GUI thread!
  */
 class FolderDetailLoader(context: Context) : Closeable {
-	private val mDatabase: SudokuDatabase = SudokuDatabase(context, true)
+	private val database: SudokuDatabase = SudokuDatabase(context, true)
 	private val executorService = Executors.newSingleThreadExecutor()
 
 	fun loadDetailAsync(folderId: Long, loadedCallback: (FolderInfo) -> Unit) {
 		executorService.execute {
 			try {
-				val folderInfo = mDatabase.getFolderInfoWithCounts(folderId)
+				val folderInfo = database.getFolderInfoWithCounts(folderId)
 				loadedCallback(folderInfo)
 			} catch (e: Exception) {    // this is unimportant, we can log an error and continue
 				Log.e(javaClass.simpleName, "Error occurred while loading full folder info.", e)
@@ -47,6 +47,6 @@ class FolderDetailLoader(context: Context) : Closeable {
 
 	override fun close() {
 		executorService.shutdownNow()
-		mDatabase.close()
+		database.close()
 	}
 }
