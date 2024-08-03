@@ -52,7 +52,7 @@
     <string name="not_started">Başlamadı</string>
     <string name="last_played_at">Son oynanma %s</string>
     <string name="created_at">Oluşturuldu %s</string>
-    <string name="today_at_time">%s</string>
+    <string name="today_at_time">bugün %s</string>
     <string name="yesterday_at_time">Dün %s</string>
     <string name="on_date">%s</string>
     <string name="add_puzzle">Sudoku Ekle</string>
@@ -139,13 +139,13 @@
     <string name="show_hints_summary">Öğretici ipuçlarını gösterir.</string>
     <string name="show_time">Oyun Süresi</string>
     <string name="show_time_summary">Oyun süresini göster.</string>
-    <string name="puzzle_inserted">Yeni bulmaca kaydedildi.</string>
-    <string name="puzzle_updated">Bulmaca güncellendi.</string>
+    <string name="puzzle_inserted">Yeni bulmaca kaydedildi</string>
+    <string name="puzzle_updated">Bulmaca güncellendi</string>
     <string name="checking_duplicates">Mevcut Sudoku bulmacalarını kontrol etmek…</string>
     <string name="puzzles_saved">Bulmacalar %s klasörüne kaydedildi.</string>
-    <string name="no_puzzles_found">Bulmaca bulunamadı.</string>
+    <string name="no_puzzles_found">Bulmaca bulunamadı</string>
     <string name="unknown_import_error">Bulmacalar içeri aktarılırken bilinmeyen bir hata oluştu. Aktarım iptal edildi.</string>
-    <string name="invalid_format">Bilinmeyen format. İçeri aktarma iptal edildi.</string>
+    <string name="invalid_format">Geçersiz biçim; içe aktarma iptal edildi</string>
     <string name="screen_border_size">Oyun Genişliği</string>
     <string name="screen_border_size_summary">Bazı ekranlarda kenarlar tepki vermeyebiliyor. Bu seçenek bu soruna yardımcı olabilir.
 	</string>
@@ -157,7 +157,7 @@
     <string name="importing_status">Bulmacalar içeri aktarılıyor %1$d/%2$d…</string>
     <string name="exporting">\'%s\' klasöründen…</string>
     <string name="exported_num">Dışa aktarılan %1$d/%2$d bulmacalar…</string>
-    <string name="unknown_export_error">Bulmacalar dışarı aktarılırken bilinmeyen bir hata oluştu.</string>
+    <string name="unknown_export_error">Bulmacalar dışa aktarılırken bilinmeyen bir hata oluştu</string>
     <string name="highlight_completed_values">Tamamlanan Rakamları Göster</string>
     <string name="highlight_completed_values_summary">9 defa kullanılan rakamları gösterir.</string>
     <string name="theme">Tema</string>
@@ -231,13 +231,13 @@
     <string name="undo_to_before_mistake">Hatadan önceki işlemi geri al</string>
     <string name="undo_to_before_mistake_confirm">Son çözülebilir durumdan bu yana yapılan tüm eylemleri geri almak istediğinizden emin misiniz?</string>
     <string name="remove_marks_title">Numara girişindeki notları kaldırın</string>
-    <string name="remove_marks_summary">Sayı girerken aynı sütun, satır ve kutudaki notları otomatik olarak kaldırın</string>
+    <string name="remove_marks_summary">Sayı girerken aynı sütun, satır ve kutudaki notları otomatik olarak kaldırın.</string>
     <string name="create_from_single_color">Tek renkten oluştur</string>
     <string name="show_puzzle_lists_on_startup_title">Başlangıçta sudoku listelerini göster</string>
     <string name="show_puzzle_lists_on_startup_summary">Başlangıçta sudoku listelerini gösterin ve başlık ekranını atlayın.</string>
     <string name="app_startup_category">Uygulama Başlatma</string>
     <string name="sort">Düzenlemek</string>
-    <string name="sort_puzzles_by">Bulmacaları şuna göre sırala:</string>
+    <string name="sort_puzzles_by">Bulmaca sıralama ölçütü</string>
     <string name="sort_creation_date">Oluşturulma tarihi</string>
     <string name="sort_play_time">Oyun zamanı</string>
     <string name="sort_last_played">Son çalınan</string>
