@@ -93,15 +93,16 @@
     <string name="that_is_all">To wszystko</string>
     <string name="first_run_hint">Jest kilka trybów wprowadzania, których możesz użyć aby rozwiązać łamigłówkę. W celu zapoznania cię z tymi trybami pojawią się wskazówki w trakcie gry. Możesz wyłączyć te wskazówki w ustawieniach gry.</string>
     <string name="im_popup_hint">Jesteś teraz w trybie <i>Pop-up</i>. Dotknij dowolnego pola aby zmodyfikować jego zawartość. Zwróć uwagę na przycisk w prawym-dolnym rogu, użyj go aby przełączyć na inny tryb wprowadzania.</string>
-    <string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
-    <string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji notatek.</string>
+    <string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji adnotacji.</string>
+    <string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji adnotacji.</string>
     <string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z alt (adnotacje środkowe) lub shift (adnotacje narożne).</string>
-    <string name="help_text"><b>Klawiatura</b> Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Shift lub Alt z wybraną cyfrą. <b>Tryby wprowadzania</b> Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.</string>
+    <string name="help_text"><b>Klawiatura</b> Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Shift lub Alt z wybraną cyfrą
+\n<b>Tryby wprowadzania</b> Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.</string>
     <string name="game">Gra</string>
     <string name="show_hints">Wskazówki przy pierwszym uruchomieniu</string>
-    <string name="show_hints_summary">Pokaż wskazówki które zaznajomią cię z obsługą aplikacji</string>
+    <string name="show_hints_summary">Pokaż wskazówki które zaznajomią cię z obsługą aplikacji.</string>
     <string name="show_time">Pokaż czas</string>
-    <string name="show_time_summary">Pokazuje czas trwania gry</string>
+    <string name="show_time_summary">Pokazuje czas trwania aktualnej gry.</string>
     <string name="puzzle_inserted">Zapisano nową łamigłówkę</string>
     <string name="puzzle_updated">Łamigłówka została zaktualizowana</string>
     <string name="import_title">Importuj</string>
@@ -251,4 +252,25 @@
     <string name="next_step_missing_candidate_1">Brakujący kandydat: %1$d w %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; dodaj kandydata %1$d do %2$s</string>
     <string name="next_step_missing_candidate_3">Czy twoje adnotacje są poprawne?</string>
+    <string name="cannot_start_web_activity_please_open_the_webpage_manually">Nie mogę otworzyć strony automatycznie. Wejdź na stronę: %1$s</string>
+    <string name="sudoku_puzzle">Sudoku</string>
+    <string name="permission_denied">Odmowa dostępu</string>
+    <plurals name="imported_new_puzzles_count">
+        <item quantity="one">Zaimportowano jedną łamigłówkę.</item>
+        <item quantity="few">Zaimportowano %d łamigłówki.</item>
+        <item quantity="many">Zaimportowano %d łamigłówek.</item>
+        <item quantity="other">Zaimportowano %d łamigłówek.</item>
+    </plurals>
+    <plurals name="skipped_already_existing_puzzles_count">
+        <item quantity="one">Pominięto jedną wcześniej istniejącą łamigłówkę.</item>
+        <item quantity="few">Pominięto %d wcześniej istniejące łamigłówki.</item>
+        <item quantity="many">Pominięto %d wcześniej istniejących łamigłówek.</item>
+        <item quantity="other">Pominięto %d wcześniej istniejących łamigłówek.</item>
+    </plurals>
+    <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
+        <item quantity="one">Zaktualizowano jedną łamigłówkę z zapisanym stanem gry.</item>
+        <item quantity="few">Zaktualizowano %d łamigłówki z zapisanym stanem gry.</item>
+        <item quantity="many">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
+        <item quantity="other">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
+    </plurals>
 </resources>
