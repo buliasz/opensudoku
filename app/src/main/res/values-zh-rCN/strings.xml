@@ -289,4 +289,16 @@
     <string name="puzzle_value_current">当前值</string>
     <string name="copy_to_clp">复制到剪贴板</string>
     <string name="sound">声音</string>
+    <string name="solve_cell">解决当前单元格</string>
+    <string name="permission_denied">权限受阻</string>
+    <string name="sudoku_puzzle">数独谜题</string>
+    <plurals name="imported_new_puzzles_count">
+        <item quantity="other">导入 %d 个新数独。</item>
+    </plurals>
+    <plurals name="skipped_already_existing_puzzles_count">
+        <item quantity="other">跳过 %d 个已存在的数独。</item>
+    </plurals>
+    <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
+        <item quantity="other">以已保存的游戏更新%d个进行中的数独</item>
+    </plurals>
 </resources>
