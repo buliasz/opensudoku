@@ -94,5 +94,5 @@ dependencies {
 
 	// dependencies needed for Sudoku scanning
 	implementation 'org.opencv:opencv:4.10.0' // camera view
-	implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.0' // text recognition
+	implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1' // text recognition
 }
