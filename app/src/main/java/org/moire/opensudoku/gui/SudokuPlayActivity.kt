@@ -102,7 +102,13 @@ class SudokuPlayActivity : ThemedActivity() {
 			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
 
 		} else {
-			puzzleSolvedDialog.show(supportFragmentManager)
+			puzzleSolvedDialog.show(
+				supportFragmentManager, this@SudokuPlayActivity.getString(
+					R.string.congrats,
+					playingDurationFormatter.format(sudokuGame.playingDuration),
+					sudokuGame.mistakeCounter
+				)
+			)
 		}
 	}
 
