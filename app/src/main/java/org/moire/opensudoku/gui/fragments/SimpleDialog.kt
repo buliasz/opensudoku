@@ -122,11 +122,13 @@ class SimpleDialog(params: DialogParams? = null) : DialogFragment(), DialogInter
 
 	fun show(manager: FragmentManager, @StringRes messageId: Int) {
 		params.messageId = messageId
+		params.message = null
 		show(manager)
 	}
 
 	override fun show(manager: FragmentManager, message: String?) {
 		params.message = message
+		params.messageId = 0
 		show(manager)
 	}
 

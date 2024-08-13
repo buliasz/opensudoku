@@ -21,79 +21,87 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:layout_gravity="bottom"
+	android:layout_height="match_parent"
 	>
 
 	<Space
 		android:id="@+id/space_1_1"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
+		app:layout_constraintHorizontal_bias="1.0"
 		app:layout_constraintVertical_bias="1.0"
 		app:layout_constraintVertical_chainStyle="packed"
+		app:layout_constraintHorizontal_chainStyle="packed"
 		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintBottom_toTopOf="@+id/space_2_1"
+		app:layout_constraintBottom_toTopOf="@id/space_2_1"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toStartOf="@+id/space_1_2"
+		app:layout_constraintEnd_toStartOf="@id/space_1_2"
 		/>
 
 	<Space
 		android:id="@+id/space_2_1"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintTop_toBottomOf="@+id/space_1_1"
-		app:layout_constraintBottom_toTopOf="@+id/space_3_1"
-		app:layout_constraintStart_toStartOf="@+id/space_1_1"
-		app:layout_constraintEnd_toEndOf="@+id/space_1_1"
+		app:layout_constraintTop_toBottomOf="@id/space_1_1"
+		app:layout_constraintBottom_toTopOf="@id/space_3_1"
+		app:layout_constraintStart_toStartOf="@id/space_1_1"
+		app:layout_constraintEnd_toEndOf="@id/space_1_1"
 		/>
 
 	<Space
 		android:id="@+id/space_3_1"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintTop_toBottomOf="@+id/space_2_1"
+		app:layout_constraintTop_toBottomOf="@id/space_2_1"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintStart_toStartOf="@id/space_2_1"
-		app:layout_constraintEnd_toEndOf="@+id/space_2_1"
+		app:layout_constraintEnd_toEndOf="@id/space_2_1"
 		/>
 
 	<Space
 		android:id="@+id/space_1_2"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintTop_toTopOf="@+id/space_1_1"
-		app:layout_constraintBottom_toBottomOf="@+id/space_1_1"
-		app:layout_constraintStart_toEndOf="@+id/space_1_1"
-		app:layout_constraintEnd_toStartOf="@+id/space_1_3"
+		app:layout_constraintTop_toTopOf="@id/space_1_1"
+		app:layout_constraintBottom_toBottomOf="@id/space_1_1"
+		app:layout_constraintStart_toEndOf="@id/space_1_1"
+		app:layout_constraintEnd_toStartOf="@id/space_1_3"
 		/>
 
 	<Space
 		android:id="@+id/space_1_3"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintTop_toTopOf="@+id/space_1_2"
-		app:layout_constraintBottom_toBottomOf="@+id/space_1_2"
-		app:layout_constraintStart_toEndOf="@+id/space_1_2"
-		app:layout_constraintEnd_toStartOf="@+id/space_1_4"
+		app:layout_constraintTop_toTopOf="@id/space_1_2"
+		app:layout_constraintBottom_toBottomOf="@id/space_1_2"
+		app:layout_constraintStart_toEndOf="@id/space_1_2"
+		app:layout_constraintEnd_toStartOf="@id/space_1_4"
 		/>
 
 	<Space
 		android:id="@+id/space_1_4"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
 		app:layout_constraintTop_toTopOf="@id/space_1_3"
 		app:layout_constraintBottom_toBottomOf="@id/space_1_3"
-		app:layout_constraintStart_toEndOf="@+id/space_1_3"
-		app:layout_constraintEnd_toStartOf="@+id/space_1_5"
+		app:layout_constraintStart_toEndOf="@id/space_1_3"
+		app:layout_constraintEnd_toStartOf="@id/space_1_5"
 		/>
 
 	<Space
 		android:id="@+id/space_1_5"
-		style="@style/keypadButton"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintTop_toTopOf="@+id/space_1_4"
-		app:layout_constraintBottom_toBottomOf="@+id/space_1_4"
-		app:layout_constraintStart_toEndOf="@+id/space_1_4"
+		app:layout_constraintTop_toTopOf="@id/space_1_4"
+		app:layout_constraintBottom_toBottomOf="@id/space_1_4"
+		app:layout_constraintStart_toEndOf="@id/space_1_4"
 		app:layout_constraintEnd_toEndOf="parent"
 		/>
 
@@ -108,9 +116,9 @@
 		android:insetRight="4dp"
 		android:textSize="16sp"
 		app:layout_constraintDimensionRatio="1:2"
-		app:layout_constraintTop_toBottomOf="@+id/space_1_5"
+		app:layout_constraintTop_toBottomOf="@id/space_1_5"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintStart_toStartOf="@+id/space_1_5"
+		app:layout_constraintStart_toStartOf="@id/space_1_5"
 		app:layout_constraintEnd_toEndOf="parent"
 		/>
 </androidx.constraintlayout.widget.ConstraintLayout>
