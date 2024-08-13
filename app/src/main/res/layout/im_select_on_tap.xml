@@ -30,14 +30,15 @@
 		style="@style/keypadButton"
 		android:text="1"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_chainStyle="spread"
-		app:layout_constraintVertical_bias="1.0"
+		app:layout_constraintHorizontal_chainStyle="packed"
 		app:layout_constraintVertical_chainStyle="packed"
+		app:layout_constraintVertical_bias="1.0"
+		app:layout_constraintHorizontal_bias="1.0"
 		tools:ignore="HardcodedText"
 		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintBottom_toTopOf="@+id/button_4"
+		app:layout_constraintBottom_toTopOf="@id/button_4"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toStartOf="@+id/button_2"
+		app:layout_constraintEnd_toStartOf="@id/button_2"
 		/>
 
 	<org.moire.opensudoku.gui.NumberButton
@@ -45,14 +46,11 @@
 		style="@style/keypadButton"
 		android:text="2"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintVertical_bias="1.0"
-		app:layout_constraintVertical_chainStyle="packed"
 		tools:ignore="HardcodedText"
-		app:layout_constraintTop_toTopOf="@+id/button_1"
-		app:layout_constraintBottom_toTopOf="@+id/button_5"
-		app:layout_constraintStart_toEndOf="@+id/button_1"
-		app:layout_constraintEnd_toStartOf="@+id/button_3"
+		app:layout_constraintTop_toTopOf="@id/button_1"
+		app:layout_constraintBottom_toBottomOf="@id/button_1"
+		app:layout_constraintStart_toEndOf="@id/button_1"
+		app:layout_constraintEnd_toStartOf="@id/button_3"
 		/>
 
 	<org.moire.opensudoku.gui.NumberButton
@@ -60,14 +58,11 @@
 		style="@style/keypadButton"
 		android:text="3"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintVertical_bias="1.0"
-		app:layout_constraintVertical_chainStyle="packed"
 		tools:ignore="HardcodedText"
 		app:layout_constraintTop_toTopOf="@id/button_2"
-		app:layout_constraintBottom_toTopOf="@+id/button_6"
-		app:layout_constraintStart_toEndOf="@+id/button_2"
-		app:layout_constraintEnd_toStartOf="@+id/enter_number"
+		app:layout_constraintBottom_toBottomOf="@id/button_2"
+		app:layout_constraintStart_toEndOf="@id/button_2"
+		app:layout_constraintEnd_toStartOf="@id/enter_number"
 		/>
 
 	<org.moire.opensudoku.gui.NumberButton
@@ -76,11 +71,10 @@
 		android:text="4"
 		tools:ignore="HardcodedText"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/button_1"
-		app:layout_constraintBottom_toTopOf="@+id/button_7"
-		app:layout_constraintStart_toStartOf="@+id/button_1"
-		app:layout_constraintEnd_toEndOf="@+id/button_1"
+		app:layout_constraintTop_toBottomOf="@id/button_1"
+		app:layout_constraintBottom_toTopOf="@id/button_7"
+		app:layout_constraintStart_toStartOf="@id/button_1"
+		app:layout_constraintEnd_toEndOf="@id/button_1"
 		/>
 
 	<org.moire.opensudoku.gui.NumberButton
@@ -88,11 +82,10 @@
 		style="@style/keypadButton"
 		android:text="5"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/button_2"
-		app:layout_constraintBottom_toTopOf="@+id/button_8"
+		app:layout_constraintTop_toBottomOf="@id/button_2"
+		app:layout_constraintBottom_toTopOf="@id/button_8"
 		app:layout_constraintStart_toStartOf="@id/button_2"
-		app:layout_constraintEnd_toEndOf="@+id/button_2"
+		app:layout_constraintEnd_toEndOf="@id/button_2"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -101,11 +94,10 @@
 		style="@style/keypadButton"
 		android:text="6"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/button_3"
-		app:layout_constraintBottom_toTopOf="@+id/button_9"
+		app:layout_constraintTop_toBottomOf="@id/button_3"
+		app:layout_constraintBottom_toTopOf="@id/button_9"
 		app:layout_constraintStart_toStartOf="@id/button_3"
-		app:layout_constraintEnd_toEndOf="@+id/button_3"
+		app:layout_constraintEnd_toEndOf="@id/button_3"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -116,9 +108,8 @@
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintDimensionRatio="1:1"
 		app:layout_constraintStart_toStartOf="@id/button_4"
-		app:layout_constraintEnd_toEndOf="@+id/button_4"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/button_4"
+		app:layout_constraintEnd_toEndOf="@id/button_4"
+		app:layout_constraintTop_toBottomOf="@id/button_4"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -129,9 +120,8 @@
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintDimensionRatio="1:1"
 		app:layout_constraintStart_toStartOf="@id/button_5"
-		app:layout_constraintEnd_toEndOf="@+id/button_5"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/button_5"
+		app:layout_constraintEnd_toEndOf="@id/button_5"
+		app:layout_constraintTop_toBottomOf="@id/button_5"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -142,9 +132,8 @@
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintDimensionRatio="1:1"
 		app:layout_constraintStart_toStartOf="@id/button_6"
-		app:layout_constraintEnd_toEndOf="@+id/button_6"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/button_6"
+		app:layout_constraintEnd_toEndOf="@id/button_6"
+		app:layout_constraintTop_toBottomOf="@id/button_6"
 		tools:ignore="HardcodedText"
 		/>
 
@@ -156,11 +145,10 @@
 		app:iconGravity="textStart"
 		app:iconPadding="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
 		app:layout_constraintTop_toTopOf="@id/button_3"
-		app:layout_constraintBottom_toTopOf="@id/central_mark"
-		app:layout_constraintStart_toEndOf="@+id/button_3"
-		app:layout_constraintEnd_toStartOf="@+id/button_clear"
+		app:layout_constraintBottom_toBottomOf="@id/button_3"
+		app:layout_constraintStart_toEndOf="@id/button_3"
+		app:layout_constraintEnd_toStartOf="@id/button_clear"
 		/>
 
 	<org.moire.opensudoku.gui.IconButton
@@ -170,10 +158,10 @@
 		app:icon="@drawable/ic_central_mark"
 		app:iconGravity="textStart"
 		app:iconPadding="0dp"
+		app:layout_constraintVertical_bias="0.0"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toBottomOf="@+id/enter_number"
-		app:layout_constraintBottom_toTopOf="@+id/corner_mark"
+		app:layout_constraintTop_toBottomOf="@id/enter_number"
+		app:layout_constraintBottom_toTopOf="@id/corner_mark"
 		app:layout_constraintStart_toStartOf="@id/enter_number"
 		app:layout_constraintEnd_toEndOf="@id/enter_number"
 		/>
@@ -186,11 +174,10 @@
 		app:iconGravity="textStart"
 		app:iconPadding="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintStart_toStartOf="@id/central_mark"
-		app:layout_constraintEnd_toEndOf="@+id/central_mark"
-		app:layout_constraintTop_toBottomOf="@+id/central_mark"
+		app:layout_constraintEnd_toEndOf="@id/central_mark"
+		app:layout_constraintTop_toBottomOf="@id/central_mark"
 		/>
 
 	<org.moire.opensudoku.gui.IconButton
@@ -203,10 +190,9 @@
 		app:iconTint="@color/grey_900"
 		app:iconPadding="0dp"
 		app:layout_constraintDimensionRatio="1:1"
-		app:layout_constraintHorizontal_bias="0.5"
-		app:layout_constraintTop_toTopOf="@+id/enter_number"
-		app:layout_constraintBottom_toTopOf="@+id/sot_switch_input_mode"
-		app:layout_constraintStart_toEndOf="@+id/enter_number"
+		app:layout_constraintTop_toTopOf="@id/enter_number"
+		app:layout_constraintBottom_toBottomOf="@id/enter_number"
+		app:layout_constraintStart_toEndOf="@id/enter_number"
 		app:layout_constraintEnd_toEndOf="parent"
 		/>
 
@@ -221,9 +207,9 @@
 		android:insetRight="4dp"
 		android:textSize="16sp"
 		app:layout_constraintDimensionRatio="1:2"
-		app:layout_constraintTop_toTopOf="@+id/central_mark"
+		app:layout_constraintTop_toBottomOf="@id/button_clear"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintStart_toEndOf="@+id/central_mark"
+		app:layout_constraintStart_toEndOf="@id/central_mark"
 		app:layout_constraintEnd_toEndOf="parent"
 		/>
 </androidx.constraintlayout.widget.ConstraintLayout>
