@@ -164,4 +164,6 @@
     <string name="pref_highlighted_title">Подсвеченные</string>
     <string name="theme_emerald">Изумруд</string>
     <string name="folder_already_exists">Папка с таким названием уже существует. Пожалуйста, выберите уникальное название.</string>
+    <string name="highlight_directly_wrong_values">Подсвечивать нарушающие значения</string>
+    <string name="highlight_directly_wrong_values_summary">Подсвечивать значения, которые прямо нарушают правила судоку (пометки игнорируются).</string>
 </resources>
