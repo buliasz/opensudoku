@@ -314,7 +314,8 @@
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
     <string name="sudoku_puzzle">Sudoku Puzzle</string>
-	<plurals name="imported_new_puzzles_count">
+    <string name="privacy_policy">Privacy Policy</string>
+    <plurals name="imported_new_puzzles_count">
 		<item quantity="one">Imported one new puzzle.</item>
 		<item quantity="other">Imported %d new puzzles.</item>
 	</plurals>
