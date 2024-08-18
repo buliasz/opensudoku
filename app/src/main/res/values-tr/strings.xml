@@ -299,4 +299,5 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Web etkinliği başlatılamıyor. Lütfen web sayfasını elle açın: %1$s</string>
     <string name="updated_existing_puzzles_with_saved_in_progress_games_count">"
 \nKayıtlı ilerlemesi olan %1$d var olan bulmaca güncellendi."</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
 </resources>
