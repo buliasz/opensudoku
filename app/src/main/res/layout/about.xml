@@ -82,7 +82,7 @@
 			android:layout_marginBottom="6dp"
 			android:autoLink="all"
 			android:gravity="center"
-			android:text="https://gitlab.com/opensudoku/opensudoku/-/raw/develop/PRIVACYPOLICY"
+			android:text="https://opensudoku.moire.org/privacy/"
 			tools:ignore="HardcodedText"
 			/>
 
