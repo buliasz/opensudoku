@@ -37,7 +37,7 @@ import java.util.Date
  */
 val SepbRegex = """\s*\w+\s+(?<cellValues>\d{81})\s+\d+.\d+\s*""".toRegex()
 
-class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
+class SepbImportTask(private val uri: Uri) : AbstractImportTask() {
 	override suspend fun processImport(context: Context) {
 		val folderName = uri.getFileName(context.contentResolver)
 			?: "${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"
@@ -51,8 +51,6 @@ class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) 
 				url.openStream()
 			})
 		}
-
-		//TODO RPO: implement ImportStrategy
 
 		val newPuzzles = HashSet<String>()
 		BufferedReader(isr).useLines { lineSequence ->

@@ -25,13 +25,11 @@ import androidx.core.text.isDigitsOnly
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.created
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.db.id
 import org.moire.opensudoku.db.originalValues
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
 import org.moire.opensudoku.gui.Tag
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserException
@@ -46,8 +44,7 @@ import java.util.Date
 /**
  * Handles import of .opensudoku files.
  */
-class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
-
+class OpenSudokuImportTask(private val uri: Uri) : AbstractImportTask() {
 	override suspend fun processImport(context: Context) {
 		val streamReader: InputStreamReader = if (uri.scheme == "content") {
 			val contentResolver = context.contentResolver
@@ -107,10 +104,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		val existingPuzzles = HashMap<String, Long>()
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 
-		if (importStrategy==ImportStrategyTypes.NoDup) {
-			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
-		}
-
+		database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
 		while (eventType != XmlPullParser.END_DOCUMENT) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
@@ -119,12 +113,6 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						parser.getAttributeValue(null, Tag.NAME),
 						parser.getAttributeValue(null, Tag.CREATED).toLong()
 					)
-					if (importStrategy != ImportStrategyTypes.NoDup) {
-						val folderId = ensureFolder(folderInfo)
-						existingPuzzles.clear()
-						database.getPuzzleListCursor(folderId).forEach { c ->
-								existingPuzzles[c.created + '#' + c.originalValues] = c.id }
-					}
 				} else if (lastTag == Tag.GAME) {
 					val (newBoard, dataVersion) = SudokuBoard.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA))
 					SudokuGame(newBoard).run {
@@ -135,14 +123,20 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						playingDuration = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
+						id = existingPuzzles[board.originalValues] ?: -1L
 
-						when(importStrategy){
-							ImportStrategyTypes.NoDup ->
-								updateDatabase4ImportStrategyNoDup(this,existingPuzzles,folderInfo)
-							ImportStrategyTypes.Clean ->
-								updateDatabase4ImportStrategyClean(this,existingPuzzles,folderInfo)
-							ImportStrategyTypes.Sync ->
-								updateDatabase4ImportStrategySync(this,existingPuzzles,folderInfo)
+						// update database
+						if (id == -1L) {
+							folderId = ensureFolder(folderInfo)
+							val newId = database.insertPuzzle(this)
+							existingPuzzles[board.originalValues] = newId
+							importedCount += 1
+						} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
+							folderId = ensureFolder(folderInfo)
+							database.updatePuzzle(this)    // update makes sense for started saved puzzles
+							updatedCount += 1
+						} else {
+							duplicatesCount += 1
 						}
 					}
 					progressUpdate.maxValue = importedCount + updatedCount + duplicatesCount
@@ -152,70 +146,6 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		}
 	}
 
-
-	private fun updateDatabase4ImportStrategyNoDup(game: SudokuGame,existingPuzzles: HashMap<String, Long>,folderInfo: ImportFolderInfo){
-		game.id = existingPuzzles[game.board.originalValues] ?: -1L
-		if (game.id == -1L) {
-			// no puzzle found -> insert
-			game.folderId = ensureFolder(folderInfo)
-			val newId = database.insertPuzzle(game)
-			importedCount += 1
-			existingPuzzles[game.board.originalValues] = newId
-		} else {
-			// puzzle found -> check if update is allowed
-			// Update only if puzzle to import is started -> overwrite existing puzzle
-			if (game.state != GAME_STATE_NOT_STARTED) {
-				game.folderId = ensureFolder(folderInfo)
-				database.updatePuzzle(game)
-				updatedCount += 1
-			} else {
-				duplicatesCount += 1
-			}
-		}
-	}
-
-	private fun updateDatabase4ImportStrategyClean(game: SudokuGame,existingPuzzles: HashMap<String, Long>,folderInfo: ImportFolderInfo){
-		game.reset() // prepare data for import strategy CLEAN - do not import progress and history information
-		game.id = existingPuzzles[game.created.toString() + '#' + game.board.originalValues] ?: -1L
-		if (game.id == -1L) {
-			// no puzzle found -> insert
-			game.folderId = ensureFolder(folderInfo)
-			val newId = database.insertPuzzle(game)
-			importedCount += 1
-			existingPuzzles[game.created.toString() + '#' + game.board.originalValues] = newId
-		} else {
-			// puzzle found -> check if update is allowed
-			// Update only if existing puzzle is not started -> update only untouched puzzles
-			val existingSudokuGame = database.getPuzzle(game.id)
-			if (existingSudokuGame?.state == GAME_STATE_NOT_STARTED) {
-				game.folderId = ensureFolder(folderInfo)
-				database.updatePuzzle(game)
-				updatedCount += 1
-			} else {
-				duplicatesCount += 1
-			}
-		}
-	}
-
-	private fun updateDatabase4ImportStrategySync(game: SudokuGame,existingPuzzles: HashMap<String, Long>,folderInfo: ImportFolderInfo){
-		game.id = existingPuzzles[game.created.toString() + '#' + game.board.originalValues] ?: -1L
-		println(existingPuzzles)
-		if (game.id == -1L) {
-			// no puzzle found -> insert
-			game.folderId = ensureFolder(folderInfo)
-			val newId = database.insertPuzzle(game)
-			importedCount += 1
-			existingPuzzles[game.created.toString() + '#' + game.board.originalValues] = newId
-		} else {
-			// puzzle found -> check if update is allowed
-			// Update every puzzle -> overwrite everything
-			game.folderId = ensureFolder(folderInfo)
-			database.updatePuzzle(game)
-			updatedCount += 1
-		}
-	}
-
-
 	@Throws(XmlPullParserException::class, IOException::class)
 	private fun importOpenSudokuV2Puzzles(context: Context, parser: XmlPullParser) {
 		var eventType = parser.eventType
@@ -223,10 +153,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		val existingPuzzles = HashMap<String, Long>()
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 
-		if (importStrategy==ImportStrategyTypes.NoDup) {
-			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
-		}
-
+		database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
 		while (eventType != XmlPullParser.END_DOCUMENT) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
@@ -234,32 +161,31 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 					val name = parser.getAttributeValue(null, Tag.NAME)
 					val created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 					folderInfo = ImportFolderInfo(name, created)
-					if (importStrategy != ImportStrategyTypes.NoDup) {
-						val folderId = ensureFolder(folderInfo)
-						existingPuzzles.clear()
-						database.getPuzzleListCursor(folderId).forEach { c ->
-								existingPuzzles[c.created + '#' + c.originalValues] = c.id }
-					}
 				} else if (lastTag == Tag.GAME) {
 					parser.getAttributeValue(null, "data")?.run {
 						val (newBoard, dataVersion) = SudokuBoard.deserialize(this)
 						SudokuGame(newBoard).run {
-							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: GAME_STATE_NOT_STARTED
+							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: SudokuGame.GAME_STATE_NOT_STARTED
 							playingDuration = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
 							created = parser.getAttributeValue(null, Tag.CREATED)?.toLong() ?: 0
 							lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED)?.toLong() ?: 0
 							userNote = parser.getAttributeValue(null, "note") ?: ""
 							commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
+							id = existingPuzzles[board.originalValues] ?: -1L
 
-							when(importStrategy){
-								ImportStrategyTypes.NoDup ->
-									updateDatabase4ImportStrategyNoDup(this,existingPuzzles,folderInfo)
-								ImportStrategyTypes.Clean ->
-									updateDatabase4ImportStrategyClean(this,existingPuzzles,folderInfo)
-								ImportStrategyTypes.Sync ->
-									updateDatabase4ImportStrategySync(this,existingPuzzles,folderInfo)
+							// update database
+							if (id == -1L) {
+								folderId = ensureFolder(folderInfo)
+								val newId = database.insertPuzzle(this)
+								existingPuzzles[board.originalValues] = newId
+								importedCount += 1
+							} else if (state != SudokuGame.GAME_STATE_NOT_STARTED) {
+								folderId = ensureFolder(folderInfo)
+								database.updatePuzzle(this)    // update makes sense only for started puzzles import
+								updatedCount += 1
+							} else {
+								duplicatesCount += 1
 							}
-
 						}
 					}
 					progressUpdate.maxValue = importedCount + updatedCount + duplicatesCount
@@ -275,7 +201,6 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		var lastTag = ""
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 
-		//TODO RPO: implement ImportStrategy
 		val newPuzzles = HashSet<String>()
 		while (eventType != XmlPullParser.END_DOCUMENT) {
 			if (eventType == XmlPullParser.START_TAG) {

@@ -28,7 +28,6 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.preference.PreferenceManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -36,7 +35,6 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.importing.AbstractImportTask
-import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import org.moire.opensudoku.gui.importing.OpenSudokuImportTask
 import org.moire.opensudoku.gui.importing.SdmImportTask
 import org.moire.opensudoku.gui.importing.SepbImportTask
@@ -53,8 +51,6 @@ private const val bundleKeyFolderId = "folderId"
  * This activity is responsible for importing puzzles from various sources
  * (web, file, .opensudoku, .sdm, extras).
  */
-
-
 class PuzzleImportActivity : ThemedActivity() {
 	private lateinit var importFinishedDialog: SimpleDialog
 
@@ -91,10 +87,6 @@ class PuzzleImportActivity : ThemedActivity() {
 		intent.removeExtra(uriExtraName)
 		val streamReader: InputStreamReader
 		@Suppress("HardCodedStringLiteral")
-
-		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val importStrategy = ImportStrategyTypes.valueOf(settings.getString(Tag.IMPORT_STRATEGY,ImportStrategyTypes.NoDup.name).toString())
-
 		if (dataUri.scheme == "content") {
 			try {
 				streamReader = InputStreamReader(contentResolver.openInputStream(dataUri))
@@ -147,11 +139,11 @@ class PuzzleImportActivity : ThemedActivity() {
 
 		@Suppress("RegExpSimplifiable", "HardCodedStringLiteral")
 		val importTask: AbstractImportTask = if (cBufferStr.contains("<opensudoku")) { // Recognized OpenSudoku file
-			OpenSudokuImportTask(dataUri,importStrategy)
+			OpenSudokuImportTask(dataUri)
 		} else if (cBufferStr.matches("""[.0-9\n\r]{$numberOfCharactersRead}""".toRegex())) { // Recognized Sudoku SDM file
-			SdmImportTask(dataUri, importStrategy)
+			SdmImportTask(dataUri)
 		} else if (SepbRegex.containsMatchIn(cBufferStr)) { // Recognized Sudoku Exchange "Puzzle Bank" file
-			SepbImportTask(dataUri,importStrategy)
+			SepbImportTask(dataUri)
 		} else {
 			Log.e(javaClass.simpleName, "Unknown type of data provided (mime-type=${intent.type}; uri=$dataUri), exiting.")
 			Toast.makeText(this, R.string.invalid_format, Toast.LENGTH_LONG).show()

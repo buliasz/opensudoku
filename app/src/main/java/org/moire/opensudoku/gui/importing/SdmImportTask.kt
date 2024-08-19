@@ -36,7 +36,7 @@ import java.util.Date
 /**
  * Handles import of .sdm files (see http://sudocue.net/download.php).
  */
-class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
+class SdmImportTask(private val uri: Uri) : AbstractImportTask() {
 
 	override suspend fun processImport(context: Context) {
 		val folderName = uri.getFileName(context.contentResolver)
@@ -51,8 +51,6 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 				url.openStream()
 			})
 		}
-
-		//TODO RPO: implement ImportStrategy
 
 		val newPuzzles = HashSet<String>()
 		BufferedReader(isr).useLines { lineSequence ->

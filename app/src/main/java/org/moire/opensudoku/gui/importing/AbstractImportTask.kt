@@ -28,93 +28,6 @@ import org.moire.opensudoku.gui.ProgressUpdater
 import java.time.Instant
 import kotlin.reflect.KFunction3
 
-/** IMPORT_STRATEGY
- *
- * !!! used currently only for importOpenSudokuV3Puzzles and importOpenSudokuV2Puzzles !!!
- *
- * The ImportStrategy controls following actions during the import process:
- * 	1. the creation of duplicate puzzles
- * 	2. the import of additional data like current playing status or historical data
- *
- * Following modes are available:
- *
- * 	- NoDup .. original behavior
- * 	          Create puzzle only if not exists in the database (in all folders) and update only
- * 	          if the puzzle to import is already started independent of the state of the existing puzzle.
- * 	 		- duplicate check
- * 			  - insert new puzzle only if it not exists in all folders
- * 			  - check is done by the original values of both puzzles
- * 	 	    - data
- * 	 		  - all data from the import will be used to insert / update the puzzle
- * 	 		- insert / update
- * 	 	      - insert if puzzle do not exists
- * 	 	      - update if the puzzle state of the puzzle to import is started
- * 	 	        - this will overwrite the existing puzzle independent of the state
- * 	 	    - uncleared
- *            - should the program check before update if the puzzle to import is relay "newer"
- *              than the existing puzzle using lastPlayed?
- *
- * 	- Clean .. import will takeover only the original values and set the state GAME_STATE_NOT_STARTED
- * 	           This import strategy should be used to have fresh puzzles from an export of puzzles
- * 	           with different state and history.
- * 	 		- duplicate check
- * 	 	      - create no duplicate puzzles inside a folder
- * 	 	      - a puzzle is duplicate when the original (given) values plus creation timestamp are
- * 	 	        equal to a puzzle in the folder
- * 	 	      - it is possible to more than one puzzle with the same original values but different
- * 	 	        creation timestamp
- * 	 	    - data
- * 	 		  - use method SudokuGame.reset() to clean data
- * 	 		  - only the creation timestamp and the original values will be imported
- * 	 		- insert / update
- * 	 	      - insert if puzzle do not exists
- * 	 	      - update if the puzzle state in the database is equal to GAME_STATE_NOT_STARTED
- * 	 	        - we will not overwrite (reset) playing activities of the user
- * 	 	    - limitations
- * 	 	      ...
- * 	 	    - uncleared
- * 	 	      ...
- *
- * 	- Sync .. import will takeover all data
- * 	          This import strategy should be used to sync / mirror puzzles from one source to another.
- * 	          All data in the destination app will be overwritten by the import data.
- * 	 		- duplicate check
- * 	 	      - create no duplicate puzzles inside a folder
- * 	 	      - a puzzle is duplicate when the original (given) values plus creation timestamp are
- * 	 	        equal to a puzzle in the folder
- * 	 	      - it is possible to more than one puzzle with the same original values but different
- * 	 	        creation timestamp
- * 	 	    - data
- * 	 		  - all data from the import will be used to insert / update the puzzle
- * 	 	    - limitations
- * 	 	      ...
- * 	 	    - uncleared
- * 	 	      ...
- *
- *
- * TODO RPO:
- * 	- show in menu item text "Import" the ImportStrategy -> "Import (NoDup)"
- * 	- show in title text of the processed dialog the ImportStrategy -> "Import (NoDup)"
- * 	- ? add a dialog before import to choose another ImportStrategy
- *  - NoDup: should the program check before updating that the puzzle to import is "newer"
- *           than the existing puzzle using lastPlayed?
- * 	- implement ImportStrategy in the remaining import methods
- * 		- importOpenSudokuV1Puzzles
- * 		- SdmImportTask
- * 		- SepbImportTask
- * 	- ? implement a fourth option "Always ask". This option would popup when it finds any duplicates,
- * 	  and give the choice with an additional checkbox to apply to all duplicates from the input file.
- *  - Can we changed the text updated_existing_puzzles_with_saved_in_progress_games_count
- *    to only update?
- *
- */
-
-enum class ImportStrategyTypes(val value: Int) {
-	NoDup(0),
-	Clean(1),
-	Sync(2);
-}
-
 /**
  * To add support for new import source, do following:
  *
@@ -123,7 +36,7 @@ enum class ImportStrategyTypes(val value: Int) {
  * and [.importGame] methods. Note that `importFolder` must be called first, otherwise `importGame` doesn't know where to put puzzles.
  * 3) Add code to [org.moire.opensudoku.gui.PuzzleImportActivity] which creates instance of your new class and passes it input parameters.
  */
-abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
+abstract class AbstractImportTask {
 	private lateinit var context: Context
 	protected lateinit var database: SudokuDatabase
 	private lateinit var folder: FolderInfo // currently processed folder
@@ -158,7 +71,6 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 			if (importedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.imported_new_puzzles_count, importedCount, importedCount)
 			if (duplicatesCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.skipped_already_existing_puzzles_count, duplicatesCount, duplicatesCount)
 			if (updatedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.updated_existing_puzzles_with_saved_in_progress_games_count, updatedCount, updatedCount)
-			resultMessage += "\n" + context.resources.getString(R.string.import_strategy_used,importStrategy.name)
 		} else {
 			resultMessage = importError
 		}
