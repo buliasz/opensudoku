@@ -327,4 +327,10 @@
 		<item quantity="one">Updated one existing puzzle with saved in-progress game.</item>
 		<item quantity="other">Updated %d existing puzzles with saved in-progress games.</item>
 	</plurals>
+	<string name="import_strategy_title">Import strategy</string>
+	<string name="import_strategy_summary">Define import strategy</string>
+	<string name="import_strategy_no_duplicates">NoDup - if the puzzle already exists in any folder it won\'t be imported</string>
+	<string name="import_strategy_clean">Clean - import puzzle without progress state and history</string>
+	<string name="import_strategy_sync">Sync - use to mirror puzzles, progress state and history</string>
+	<string name="import_strategy_used">Used import strategy: %1$s</string>
 </resources>

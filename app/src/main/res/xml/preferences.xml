@@ -27,6 +27,15 @@
 			android:key="show_puzzle_lists_on_startup"
 			android:summary="@string/show_puzzle_lists_on_startup_summary"
 			android:title="@string/show_puzzle_lists_on_startup_title"/>
+		<ListPreference
+			app:iconSpaceReserved="false"
+			android:defaultValue="NoDup"
+			android:dialogTitle="@string/import_strategy_summary"
+			android:entries="@array/import_strategy_names"
+			android:entryValues="@array/import_strategy_modes"
+			android:key="import_strategy"
+			app:useSimpleSummaryProvider="true"
+			android:title="@string/import_strategy_title"/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/game_helpers"
