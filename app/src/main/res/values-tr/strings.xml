@@ -283,8 +283,8 @@
     <string name="sound">Ses</string>
     <string name="scan_puzzle">Tarama bulmacası</string>
     <string name="off">Devre dışı</string>
-    <string name="values_only">Yalnızca değerler</string>
-    <string name="whole_cells">Bütün hücreler</string>
+    <string name="values_only">Değerler</string>
+    <string name="whole_cells">Hücreler</string>
     <string name="next_step_not_found">Uygulanan stratejiler kullanılarak hiçbir adım bulunamadı :-(</string>
     <string name="next_step_missing_candidate_1">Eksik aday: %1$d (%2$s içinde)</string>
     <string name="next_step_missing_candidate_2">-&gt; %1$d adayını %2$s içine ekle</string>
@@ -299,4 +299,5 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Web etkinliği başlatılamıyor. Lütfen web sayfasını elle açın: %1$s</string>
     <string name="updated_existing_puzzles_with_saved_in_progress_games_count">"
 \nKayıtlı ilerlemesi olan %1$d var olan bulmaca güncellendi."</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
 </resources>

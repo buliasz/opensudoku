@@ -339,4 +339,7 @@ internal val Cursor.id: Long
 internal val Cursor.name: String
 	get() = getString(getColumnIndexOrThrow(Column.NAME)) ?: ""
 
+internal val Cursor.created: String
+	get() = getString(getColumnIndexOrThrow(Column.CREATED)) ?: ""
+
 const val DB_TAG = "SudokuDatabase"

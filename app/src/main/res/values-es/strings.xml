@@ -100,44 +100,17 @@
     <string name="hint">Sugerencias</string>
     <string name="help">Ayuda</string>
     <string name="that_is_all">Eso es todo</string>
-    <string name="first_run_hint">Existen varios modos de entrada que puedes utilizar para rellenar los puzles. Con el fin de ayudar a que te familiarices con estos modos habrá varios consejos que aparecerán a medida que avanzas a través de ellos.
-\n
-\nPuedes desactivar estas sugerencias en la configuración del juego.</string>
-    <string name="im_popup_hint">Ahora te encuentras en el modo de entrada de <i>ventana emergente</i>. Toca en cualquier celda con el dedo para editar su contenido.
-\n
-\nObserva el botón de la esquina inferior derecha. Puedes utilizar este botón para cambiar a otro modo de entrada. \u0020</string>
-    <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada de <i>número simple</i>. Primero selecciona cualquier botón numérico presionándolo. A continuación, toca en las celdas en las que deseas poner el número seleccionado.
-\n
-\nPresiona el <i>botón del lápiz</i> para cambiar al modo de anotaciones. \u0020</string>
-    <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>teclado numérico</i>. Los botones funcionan como un teclado numérico estándar.
-\n
-\nPresiona el <i>botón del lápiz</i> para cambiar al modo de anotaciones. \u0020</string>
-    <string name="im_disable_modes_hint">Por favor, recuerda que no tienes porque utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego.
-\n
-\nTambién pueden usar el teclado y el <i>trackball</i> para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con <i>alt</i> o <i>shift</i>.</string>
-    <string name="help_text"><b>Controles de teclado</b>
-\n
-\nUsa el <i>trackball</i> para navegar \u0020hasta la celda deseada y pulsa número en el teclado para llenar el valor. Si quieres editar \u0020las anotaciones de la celda presiona el número junto con <i>alt</i> o <i>shift</i>.
-\n
-\n<b>Modos \u0020de entrada</b>
-\n
-\nPuedes cambiar ente los diferentes modos de entrada utilizando el botón \u0020de la esquina inferior derecha de la pantalla. También es posible desactivar cualquiera de \u0020estos modos en la configuración del juego.
-\n
-\n<b>Modo de ventana emergente</b>
-\n
-\nUn dialogo \u0020emergente se muestra cuando se toca la celda. Puedes editar el contenido de la misma usando \u0020este dialogo.
-\n
-\n<b>Modo de número simple</b>
-\n
-\nPrimero selecciona cualquier botón numérico \u0020presionandolo. A continuación, toca en las celdas en las que deseas poner el número \u0020seleccionado.
-\n
-\nUsa el <i>botón del lápiz</i> para alternar entre cubrir la celda o crear \u0020anotaciones.
-\n
-\n<b>Modo de teclado numérico</b>
-\n
-\nLos botones funcionan como un teclado \u0020numérico estándar.
-\n
-\nUsa el <i>botón del lápiz</i> para alternar entre cubrir la celda o crear \u0020anotaciones. \u0020</string>
+    <string name="first_run_hint">Hay varios modos de entrada que puedes utilizar para completar los puzles. Para ayudarte a familiarizarte con estos modos, se mostrarán varias consejos a medida que vayas avanzando por ellos. Puedes desactivar estas sugerencias en la configuración del juego.</string>
+    <string name="im_popup_hint">Ahora te encuentras en el modo de entrada <i>ventana emergente</i>. Elige cualquier celda con un toque para editar su contenido. Fíjate en el botón de la esquina inferior derecha. Puedes utilizar este botón para cambiar a otro modo de entrada.</string>
+    <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada <i>insertar en el toque de celda</i>. En primer lugar, selecciona cualquier botón pulsándolo. A continuación, sólo tienes que pulsar sobre las celdas en las que quieres que se aplique la clave seleccionada. Presiona uno de los botones de marcas de lápiz <i>central</i> o <i>esquina</i> para alternar la edición de anotaciones de la celda.</string>
+    <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>seleccionar al tocar la celda</i>. Los botones actúan como un teclado estándar. Primero debes seleccionar la celda tocándola y, a continuación, pulsar el botón para modificar la celda seleccionada. Presiona uno de los botones de marcas de lápiz <i>central</i> o <i>esquina</i> para alternar la edición de anotaciones de la celda.</string>
+    <string name="im_disable_modes_hint">Por favor, recuerda que no tienes que utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego. También puedes usar el teclado y el trackball para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con la tecla alt o mayúsculas.</string>
+    <string name="help_text"><b>Controles del teclado</b> Utiliza el trackball para navegar hasta la celda deseada y, a continuación, pulsa un número en el teclado para rellenar el valor. Si quieres editar la anotación de la celda, presiona el número junto con la tecla alt o mayúsculas. \u0020
+\n<b>Modos de entrada</b> Puedes cambiar entre los diferentes modos de entrada utilizando el botón situado en la esquina inferior derecha de la pantalla. También puedes desactivar cualquiera de estos modos en la configuración del juego y quedará oculto durante el mismo. \u0020
+\n<b>Modo de entrada de ventana emergente</b> Se muestra un cuadro de diálogo emergente al tocar la celda. Puedes editar el contenido de la misma mediante dicho cuadro. \u0020
+\n<b>Modo insertar en el toque de celda</b> Selecciona cualquier botón pulsándolo y, a continuación, pulsa la celda en la que quieres que se inserte el número seleccionado. \u0020
+\n<b>Modo seleccionar al tocar la celda</b> Los botones actúan como un teclado numérico estándar. \u0020
+\nEn cualquier modo, presiona uno de los botones de marcas de lápiz <i>central</i> o <i>esquina</i> para alternar la edición de anotaciones de la celda.</string>
     <string name="game">Juego</string>
     <string name="show_hints">Mostrar sugerencias</string>
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
@@ -290,9 +263,9 @@
     <string name="puzzle_value_initial">Valores iniciales</string>
     <string name="sound">Sonido</string>
     <string name="scan_puzzle">Escanear puzle</string>
-    <string name="whole_cells">Celdas enteras</string>
+    <string name="whole_cells">Celdas</string>
     <string name="off">Desactivar</string>
-    <string name="values_only">Solo valores</string>
+    <string name="values_only">Valores</string>
     <string name="next_step_missing_candidate_3">¿Están bien tus anotaciones?</string>
     <string name="next_step_missing_candidate_2">-&gt; añadir candidato %1$d en %2$s</string>
     <string name="next_step_not_found">No se ha encontrado ningún paso utilizando las estrategias aplicadas :-(</string>
@@ -316,4 +289,5 @@
         <item quantity="many">Actualizados %d de puzles existentes con partidas guardadas en curso.</item>
         <item quantity="other">Actualizados %d puzles existentes con partidas guardadas en curso.</item>
     </plurals>
+    <string name="privacy_policy">Política de privacidad</string>
 </resources>

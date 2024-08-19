@@ -245,9 +245,9 @@
     <string name="puzzle_value_current">Aktualne wartości</string>
     <string name="sound">Dźwięk</string>
     <string name="scan_puzzle">Skanuj sudoku</string>
-    <string name="whole_cells">Całe pola</string>
+    <string name="whole_cells">Pola</string>
     <string name="off">Wyłączone</string>
-    <string name="values_only">Tylko wartości</string>
+    <string name="values_only">Wartości</string>
     <string name="next_step_not_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku :-(</string>
     <string name="next_step_missing_candidate_1">Brakujący kandydat: %1$d w %2$s</string>
     <string name="next_step_missing_candidate_2">-&gt; dodaj kandydata %1$d do %2$s</string>
@@ -273,4 +273,5 @@
         <item quantity="many">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
         <item quantity="other">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
     </plurals>
+    <string name="privacy_policy">Polityka prywatności</string>
 </resources>
