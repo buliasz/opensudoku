@@ -19,10 +19,8 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edit puzzle</string>
     <string name="version">Version %s</string>
-    <string name="homepage" translatable="false">https://gitlab.com/opensudoku/opensudoku
-	</string>
-    <string name="send_me_bugs">Ideas, fixes etc. are welcome. If you run into a bug, don\'t hesitate to use the Issues / New issue
-		option on the project\'s homepage.
+    <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
+    <string name="send_me_bugs">Ideas, fixes etc. are welcome. If you run into a bug, don\'t hesitate to go to support and contact on the project\'s homepage.
 	</string>
     <string name="current_developers_label">Open Sudoku Author</string>
     <string name="current_developers" translatable="false">Bart Uliasz
@@ -315,6 +313,7 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
     <string name="sudoku_puzzle">Sudoku Puzzle</string>
     <string name="privacy_policy">Privacy Policy</string>
+	<string name="privacy_policy_url" translatable="false">https://opensudoku.moire.org/privacy/</string>
     <plurals name="imported_new_puzzles_count">
 		<item quantity="one">Imported one new puzzle.</item>
 		<item quantity="other">Imported %d new puzzles.</item>
