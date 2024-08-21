@@ -274,4 +274,10 @@
         <item quantity="other">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
     </plurals>
     <string name="privacy_policy">Polityka prywatności</string>
+    <string name="import_strategy_clean">Czyste - importuje łamigłówki pomijając stan i historię rozwiązywania każdej łamigłówki</string>
+    <string name="import_strategy_sync">Synchronizacja - używana aby zsynchronizować aktualny stan i historię każdej łamigłówki</string>
+    <string name="import_strategy_used">Użyta strategia importu: %1$s</string>
+    <string name="import_strategy_title">Strategia importu</string>
+    <string name="import_strategy_summary">Zachowanie w przypadku znalezienia tych samych łamigłówek w trakcie importu</string>
+    <string name="import_strategy_no_duplicates">Bez Duplikatów - jeśli łamigłówka już istnieje w którymkolwiek katalogu nie zostanie zaimportowana</string>
 </resources>
