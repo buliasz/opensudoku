@@ -19,10 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Upravit sudoku</string>
     <string name="version">Verze: %s</string>
-    <string name="send_me_bugs">
-		Pokud narazíte na chybu nebo máte nějaký návrh, nestyďte se mi
-		poslat e-mail nebo použijte issue tracker na stránkách projektu.
-	</string>
+    <string name="send_me_bugs">Pokud narazíte na chybu nebo máte nějaký návrh, nestyďte se mi poslat e-mail nebo použijte issue tracker na stránkách projektu.</string>
     <string name="current_developers_label">Současný vývojář</string>
     <string name="old_developers_label">Původní vývojáři</string>
     <string name="localization_contributors_label">Překladatelé</string>
