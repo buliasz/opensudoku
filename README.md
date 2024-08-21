@@ -13,6 +13,9 @@ More puzzles can be downloaded from the web, and it also allows you to enter you
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
 alt="Get it on F-Droid"
 height="80">](https://f-droid.org/packages/org.moire.opensudoku/)
+[<img src="https://opensudoku.moire.org/img/get-it-on-gitlab.png"
+alt="Get it on GitLab"
+height="80">](https://gitlab.com/opensudoku/opensudoku/-/releases)
 [<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
 alt="Get it on Google Play"
 height="80">](https://play.google.com/store/apps/details?id=org.moire.opensudoku)
