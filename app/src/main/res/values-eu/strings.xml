@@ -19,10 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editatu sudokua</string>
     <string name="version">%s bertsioa</string>
-    <string name="send_me_bugs">
-		Akatsik aurkitzen baduzu, jar zaitez nirekin harremanetan e-posta
-		bidez edo erabili proiektuaren webguneko arazo-bilatzailea.
-	</string>
+    <string name="send_me_bugs">Akatsik aurkitzen baduzu, jar zaitez nirekin harremanetan e-posta bidez edo erabili proiektuaren webguneko arazo-bilatzailea.</string>
     <string name="current_developers_label">Gaur egungo garatzailea</string>
     <string name="old_developers_label">Garatzaile zaharrak</string>
     <string name="localization_contributors_label">Itzulpenerako kolaboratzaileak</string>

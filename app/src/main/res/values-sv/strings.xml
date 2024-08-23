@@ -19,9 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Redigera sudoku</string>
     <string name="version">Version: %s</string>
-    <string name="send_me_bugs">Om du stöter på en bugg du vill ha fixad eller har några förslag, tveka inte att
-		kontakta oss via e-post eller använd ärendehanteringssystemet på projektets hemsida.
-	</string>
+    <string name="send_me_bugs">Om du stöter på en bugg du vill ha fixad eller har några förslag, tveka inte att kontakta oss via e-post eller använd ärendehanteringssystemet på projektets hemsida.</string>
     <string name="close">Stäng</string>
     <string name="clear">Töm</string>
     <string name="save">Spara</string>

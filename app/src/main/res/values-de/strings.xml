@@ -293,10 +293,10 @@
         <item quantity="one">Ein vorhandenes Rätsel aktualisiert.</item>
         <item quantity="other">%d vorhandene Rätsel aktualisiert.</item>
     </plurals>
-	<string name="import_strategy_title">Import Strategie</string>
-	<string name="import_strategy_summary">Import Strategie festlegen</string>
-	<string name="import_strategy_no_duplicates">NoDup - Rätsel wird importiert, wenn es in keinem Ordner existiert</string>
-	<string name="import_strategy_clean">Clean - importiere Rätsel ohne Progressstatus und History</string>
-	<string name="import_strategy_sync">Sync - synchronisiere Rätsel, einschließlich Progressstatus und History</string>
-	<string name="import_strategy_used">Benutzte Importstrategie: %1$s</string>
+    <string name="import_strategy_title">Import Strategie</string>
+    <string name="import_strategy_summary">Import Strategie festlegen</string>
+    <string name="import_strategy_no_duplicates">NoDup - Rätsel wird importiert, wenn es in keinem Ordner existiert</string>
+    <string name="import_strategy_clean">Clean - importiere Rätsel ohne Progressstatus und History</string>
+    <string name="import_strategy_sync">Sync - synchronisiere Rätsel, einschließlich Progressstatus und History</string>
+    <string name="import_strategy_used">Benutzte Importstrategie: %1$s</string>
 </resources>
