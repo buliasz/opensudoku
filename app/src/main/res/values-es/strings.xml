@@ -19,7 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar sudoku</string>
     <string name="version">Versión %s</string>
-    <string name="send_me_bugs">Si encuentras algún error y quieres solucionarlo, no dudes en contactarme vía correo electónico o en usar el resgistro de incidencias en la página del proyecto.</string>
+    <string name="send_me_bugs">Se aceptan ideas, correcciones, etc. Si te encuentras con un error, no dudes en ir a la sección soporte y contacto en la página principal del proyecto.</string>
     <string name="current_developers_label">Desarrollador principal</string>
     <string name="old_developers_label">Antiguos desarrolladores</string>
     <string name="localization_contributors_label">Traducciones</string>
@@ -287,4 +287,10 @@
         <item quantity="other">Actualizados %d puzles existentes con partidas guardadas en curso.</item>
     </plurals>
     <string name="privacy_policy">Política de privacidad</string>
+    <string name="import_strategy_title">Estrategia de importación</string>
+    <string name="import_strategy_summary">Define la estrategia de importación</string>
+    <string name="import_strategy_no_duplicates">NoDup - si el puzle ya existe en alguna carpeta no se importará</string>
+    <string name="import_strategy_clean">Clean - importar el puzle sin progreso ni historial</string>
+    <string name="import_strategy_sync">Sync - se utiliza para clonar los puzles, el progreso y el historial</string>
+    <string name="import_strategy_used">Estrategia de importación utilizada: %1$s</string>
 </resources>
