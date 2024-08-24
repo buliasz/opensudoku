@@ -92,8 +92,10 @@ class PuzzleImportActivity : ThemedActivity() {
 		val streamReader: InputStreamReader
 		@Suppress("HardCodedStringLiteral")
 
+		// Read the import strategy to use from the settings
 		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val importStrategy = ImportStrategyTypes.valueOf(settings.getString(Tag.IMPORT_STRATEGY,ImportStrategyTypes.NoDup.name).toString())
+		val importStrategyMode = settings.getString(Tag.IMPORT_STRATEGY,"").toString()
+		val importStrategy = ImportStrategyTypes.convertKey2Type(importStrategyMode)
 
 		if (dataUri.scheme == "content") {
 			try {

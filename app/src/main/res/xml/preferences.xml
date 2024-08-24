@@ -29,10 +29,10 @@
 			android:title="@string/show_puzzle_lists_on_startup_title"/>
 		<ListPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="NoDup"
+			android:defaultValue="nodup"
 			android:dialogTitle="@string/import_strategy_summary"
-			android:entries="@array/import_strategy_names"
-			android:entryValues="@array/import_strategy_modes"
+			android:entries="@array/import_strategy_list_texts"
+			android:entryValues="@array/import_strategy_list_keys"
 			android:key="import_strategy"
 			app:useSimpleSummaryProvider="true"
 			android:title="@string/import_strategy_title"/>
