@@ -110,9 +110,37 @@ import kotlin.reflect.KFunction3
  */
 
 enum class ImportStrategyTypes(val value: Int) {
+
 	NoDup(0),
 	Clean(1),
 	Sync(2);
+
+	/**
+	 * This function gets the name from resources for the current type.
+	 */
+	fun getName(context: Context): String {
+		val name = when (this) {
+			NoDup -> context.resources.getString(R.string.import_strategy_no_duplicates_name)
+			Clean -> context.resources.getString(R.string.import_strategy_clean_name)
+			Sync -> context.resources.getString(R.string.import_strategy_sync_name)
+		}
+		return name
+	}
+
+	companion object {
+
+		/**
+		 * This function convert the key from settings to a type.
+		 */
+		fun convertKey2Type(key: String): ImportStrategyTypes {
+			return when (key) {
+				"nodup" -> NoDup
+				"clean" -> Clean
+				"sync" -> Sync
+				else -> NoDup
+			}
+		}
+	}
 }
 
 /**
@@ -158,7 +186,7 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 			if (importedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.imported_new_puzzles_count, importedCount, importedCount)
 			if (duplicatesCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.skipped_already_existing_puzzles_count, duplicatesCount, duplicatesCount)
 			if (updatedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.updated_existing_puzzles_with_saved_in_progress_games_count, updatedCount, updatedCount)
-			resultMessage += "\n" + context.resources.getString(R.string.import_strategy_used,importStrategy.name)
+			resultMessage += "\n" + context.resources.getString(R.string.import_strategy_used,importStrategy.getName(context))
 		} else {
 			resultMessage = importError
 		}

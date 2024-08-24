@@ -328,8 +328,11 @@
 	</plurals>
 	<string name="import_strategy_title">Import strategy</string>
 	<string name="import_strategy_summary">Define import strategy</string>
-	<string name="import_strategy_no_duplicates">NoDup - if the puzzle already exists in any folder it won\'t be imported</string>
-	<string name="import_strategy_clean">Clean - import puzzle without progress state and history</string>
-	<string name="import_strategy_sync">Sync - use to mirror puzzles, progress state and history</string>
+	<string name="import_strategy_no_duplicates">No duplicates: if the puzzle already exists in any folder it won\'t be imported</string>
+	<string name="import_strategy_no_duplicates_name">No duplicates</string>
+	<string name="import_strategy_clean">Clean: import puzzle without progress state and history</string>
+	<string name="import_strategy_clean_name">Clean</string>
+	<string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
+	<string name="import_strategy_sync_name">Synchronize</string>
 	<string name="import_strategy_used">Used import strategy: %1$s</string>
 </resources>

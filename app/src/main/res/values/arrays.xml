@@ -113,15 +113,15 @@
 		<item>off</item>
 	</string-array>
 
-	<string-array name="import_strategy_names">
+	<string-array name="import_strategy_list_texts">
 		<item>@string/import_strategy_no_duplicates</item>
 		<item>@string/import_strategy_clean</item>
 		<item>@string/import_strategy_sync</item>
 	</string-array>
-	<string-array name="import_strategy_modes" translatable="false">
-		<item>NoDup</item>
-		<item>Clean</item>
-		<item>Sync</item>
+	<string-array name="import_strategy_list_keys" translatable="false">
+		<item>nodup</item>
+		<item>clean</item>
+		<item>sync</item>
 	</string-array>
 
 </resources>
