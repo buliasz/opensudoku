@@ -18,8 +18,8 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Rätsel bearbeiten</string>
-    <string name="version">Version: %s</string>
-    <string name="send_me_bugs">Falls Sie einen Fehler finden, den Sie gerne behoben haben möchten oder falls Sie Verbesserungsvorschläge haben, zögern Sie nicht uns per E-Mail zu kontaktieren oder nutzen Sie den Issue-Tracker auf der Projekt-Homepage. Alle Anfragen bitte nur in englischer Sprache.</string>
+    <string name="version">Version %s</string>
+    <string name="send_me_bugs">Falls Sie einen Fehler finden oder falls Sie Verbesserungsvorschläge haben, zögern Sie nicht uns über die Projekt-Homepage (support and contact) zu kontaktieren. Alle Anfragen bitte nur in englischer Sprache.</string>
     <string name="close">Schließen</string>
     <string name="clear">Löschen</string>
     <string name="save">Speichern</string>
@@ -90,11 +90,8 @@
     <string name="hint">Hinweis</string>
     <string name="help">Hilfe</string>
     <string name="that_is_all">Das ist alles</string>
-    <string name="first_run_hint">Es stehen verschiedene Eingabe-Modi zum Lösen der Sudoku-Rätsel zur Verfügung. Um Sie mit diesen Modi vertraut zu machen, sehen Sie nun eine kurze Einführung.
-\n
-\nSie können diesen Hilfe-Text in den Spiel-Einstellungen deaktivieren.</string>
-    <string name="im_popup_hint">Sie befinden sich nun im<i>Popup</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um diese zu bearbeiten
-\nBeachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit den Eingabe-Modus wechseln.</string>
+    <string name="first_run_hint">Es gibt mehrere Möglichkeiten der Eingabe, die Sie zum Ausfüllen des Puzzles verwenden können. Um Ihnen dabei zu helfen, sich mit diesen Eingabemöglichkeiten vertraut zu machen, werden Ihnen während der Nutzung Hinweise angezeigt. Sie können diese Hinweise in den Spieleinstellungen deaktivieren.</string>
+    <string name="im_popup_hint">Sie befinden sich nun im<i>Popup</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um diese zu bearbeiten. Beachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit den Eingabe-Modus wechseln.</string>
     <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten. Drücken Sie die <i>Central</i>- order <i>Corner</i>-Schaltfläche, um Kandidaten zu bearbeiten.</string>
     <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die <i>Central</i>- oder <i>Corner</i>-Schaltfläche, um Kandidaten zu bearbeiten.</string>
     <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie können einzelnen Eingabe-Modi in den Einstellungen deaktivieren. Sie können den Trackball oder die Tastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Zahl und gleichzeitig die Alt- oder Umschalt-Taste.</string>
@@ -125,13 +122,13 @@
     <string name="show_hints_summary">Zeige Hinweise zur Nutzung der Anwendungselemente.</string>
     <string name="show_time">Zeige Spielzeit</string>
     <string name="show_time_summary">Zeit während eines Spieles anzeigen.</string>
-    <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert.</string>
-    <string name="puzzle_updated">Das Rätsel wurde aktualisiert.</string>
+    <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert</string>
+    <string name="puzzle_updated">Das Rätsel wurde aktualisiert</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
     <string name="puzzles_saved">Die Rätsel wurden im Ordner %s gespeichert.</string>
-    <string name="no_puzzles_found">Keine Rätsel gefunden.</string>
+    <string name="no_puzzles_found">Keine Rätsel gefunden</string>
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
-    <string name="invalid_format">Unbekanntes Format, deshalb wurde der Import abgebrochen.</string>
+    <string name="invalid_format">Unbekanntes Format; der Import wurde abgebrochen</string>
     <string name="screen_border_size">Breite des Bildschirmrandes</string>
     <string name="screen_border_size_summary">Spielfeld verkleinern, falls Ihr Bildschirm nicht auf Berührungen am Bildschirmrand reagiert.</string>
     <string name="highlight_touched_cell">Berührte Zelle hervorheben</string>
@@ -142,12 +139,12 @@
     <string name="importing_status">Importiere Rätsel %1$d/%2$d…</string>
     <string name="exporting">Aus dem Ordner \'%s\'…</string>
     <string name="exported_num">%1$d/%2$d Rätsel exportiert…</string>
-    <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten.</string>
+    <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
     <string name="highlight_completed_values">Markiere vollständige Zahlen</string>
     <string name="highlight_completed_values_summary">Markiere Zahlen, die bereits vollständig eingegeben wurden.</string>
     <string name="theme">Farbschema</string>
     <string name="select_theme">Farbschema auswählen</string>
-    <string name="puzzles_have_been_exported">Rätsel wurden erfolgreich in die Datei %s exportiert.</string>
+    <string name="puzzles_have_been_exported">Rätsel wurden erfolgreich in die Datei %s exportiert</string>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Schwer</string>
     <string name="difficulty_medium">Mittel</string>
@@ -295,8 +292,12 @@
     </plurals>
     <string name="import_strategy_title">Import Strategie</string>
     <string name="import_strategy_summary">Import Strategie festlegen</string>
-    <string name="import_strategy_no_duplicates">NoDup - Rätsel wird importiert, wenn es in keinem Ordner existiert</string>
-    <string name="import_strategy_clean">Clean - importiere Rätsel ohne Progressstatus und History</string>
-    <string name="import_strategy_sync">Sync - synchronisiere Rätsel, einschließlich Progressstatus und History</string>
+    <string name="import_strategy_no_duplicates">keine Duplikate: Rätsel wird nur importiert, wenn es in keinem Ordner existiert</string>
+    <string name="import_strategy_clean">Säubern: Importiere Rätsel ohne Spielstatus und History</string>
+    <string name="import_strategy_sync">Synchronisieren: synchronisiere Rätsel, einschließlich Spielstatus und History</string>
     <string name="import_strategy_used">Benutzte Importstrategie: %1$s</string>
+    <string name="privacy_policy">Datenschutzrichtlinie</string>
+    <string name="import_strategy_sync_name">Synchronisieren</string>
+    <string name="import_strategy_clean_name">Säubern</string>
+    <string name="import_strategy_no_duplicates_name">keine Duplikate</string>
 </resources>

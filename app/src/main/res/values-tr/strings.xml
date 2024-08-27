@@ -299,9 +299,12 @@
 \nKayıtlı ilerlemesi olan %1$d var olan bulmaca güncellendi."</string>
     <string name="privacy_policy">Gizlilik Politikası</string>
     <string name="import_strategy_title">İçe aktarma yöntemi</string>
-    <string name="import_strategy_no_duplicates">NoDup - bulmaca herhangi bir klasörde zaten varsa içe aktarılmaz</string>
-    <string name="import_strategy_clean">Clean - bulmacayı ilerleme durumu ve geçmişi olmadan içe aktarın</string>
-    <string name="import_strategy_sync">Sync - bulmacaları, ilerleme durumunu ve geçmişi olduğu gibi yansıtmak için kullanın</string>
+    <string name="import_strategy_no_duplicates">Yinelenen olmasın: bulmaca herhangi bir klasörde zaten varsa içe aktarılmaz</string>
+    <string name="import_strategy_clean">Temiz: bulmacayı ilerleme durumu ve geçmişi olmadan içe aktarın</string>
+    <string name="import_strategy_sync">Eşitle: bulmacaları, ilerleme durumunu ve geçmişi olduğu gibi yansıtmak için kullanın</string>
     <string name="import_strategy_used">Kullanılan içe aktarma yöntemi: %1$s</string>
     <string name="import_strategy_summary">İçe aktarma yöntemini tanımlayın</string>
+    <string name="import_strategy_sync_name">Eşitle</string>
+    <string name="import_strategy_clean_name">Temiz</string>
+    <string name="import_strategy_no_duplicates_name">Yinelenen olmasın</string>
 </resources>
