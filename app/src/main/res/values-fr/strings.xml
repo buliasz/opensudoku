@@ -41,7 +41,6 @@
     <string name="rename_folder_title">Renommer %s</string>
     <string name="delete_folder_title">Supprimer %s</string>
     <string name="delete_folder_confirm">Voulez-vous vraiment supprimer ce dossier ?</string>
-    <string name="n_puzzles">%d Sudoku</string>
     <string name="all_solved">Entièrement résolue</string>
     <string name="n_unsolved">%d non résolues</string>
     <string name="n_playing">%d en cours</string>

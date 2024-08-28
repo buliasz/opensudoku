@@ -41,7 +41,6 @@
     <string name="rename_folder_title">Renomear %s</string>
     <string name="delete_folder_title">Excluir %s</string>
     <string name="delete_folder_confirm">Quer realmente excluir esta pasta?</string>
-    <string name="n_puzzles">%d Sudoku</string>
     <string name="all_solved">todos resolvidos</string>
     <string name="n_unsolved">%d não resolvidos</string>
     <string name="n_playing">jogando %d</string>
@@ -289,12 +288,12 @@
     <string name="next_step_missing_candidate_2">-&gt; adicionar candidato %1$d em %2$s</string>
     <string name="next_step_missing_candidate_3">As suas marcas de lápis estão ok?</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
-        <item quantity="one">Atualizado um quebra-cabeça já existente com um jogo em andamento salvo.</item>
+        <item quantity="one">Atualizado %d quebra-cabeça já existente com um jogo em andamento salvo.</item>
         <item quantity="many">Atualizando mais de %d quebra-cabeças já existentes com um jogo em andamento salvo.</item>
         <item quantity="other">Atualizando %d quebra-cabeças já existentes com um jogo em andamento salvo.</item>
     </plurals>
     <plurals name="imported_new_puzzles_count">
-        <item quantity="one">Um novo quebra-cabeça foi importado.</item>
+        <item quantity="one">%d novo quebra-cabeça foi importado.</item>
         <item quantity="many">Mais de %d quebra-cabeças foram importados.</item>
         <item quantity="other">%d novos quebra-cabeças foram importados.</item>
     </plurals>
@@ -312,7 +311,7 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Não é possível iniciar a atividade da Web. Por favor, abra a página da web manualmente: %1$s</string>
     <string name="sudoku_puzzle">Quebra-cabeça do Sudoku</string>
     <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">Pulando um quebra-cabeça já existente.</item>
+        <item quantity="one">Pulando %d quebra-cabeça já existente.</item>
         <item quantity="many">Pulando mais de %d quebra-cabeças já existentes.</item>
         <item quantity="other">Pulando %d quebra-cabeças ja existentes.</item>
     </plurals>

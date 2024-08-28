@@ -39,7 +39,6 @@
     <string name="rename_folder_title">Zmień nazwę %s</string>
     <string name="delete_folder_title">Usuń %s</string>
     <string name="delete_folder_confirm">Czy na pewno chcesz usunąć ten katalog?</string>
-    <string name="n_puzzles">%d łamigłówek</string>
     <string name="all_solved">wszystkie rozwiązane</string>
     <string name="n_unsolved">%d nierozwiązanych</string>
     <string name="n_playing">%d w trakcie</string>

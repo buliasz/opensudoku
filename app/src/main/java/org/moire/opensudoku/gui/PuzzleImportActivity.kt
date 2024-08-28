@@ -90,7 +90,6 @@ class PuzzleImportActivity : ThemedActivity() {
 	private fun startImportFromFileTask(dataUri: Uri) {
 		intent.removeExtra(uriExtraName)
 		val streamReader: InputStreamReader
-		@Suppress("HardCodedStringLiteral")
 
 		// Read the import strategy to use from the settings
 		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
