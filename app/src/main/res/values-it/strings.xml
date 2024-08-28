@@ -36,7 +36,6 @@
     <string name="rename_folder_title">Rinomina %s</string>
     <string name="delete_folder_title">Elimina %s</string>
     <string name="delete_folder_confirm">Sei sicuro di voler eliminare questa cartella?</string>
-    <string name="n_puzzles">%d Sudoku</string>
     <string name="all_solved">tutti risolti</string>
     <string name="n_unsolved">%d non risolti</string>
     <string name="n_playing">%d giocati</string>
@@ -131,7 +130,7 @@
 \n
 \nUsa il tasto \u0020<i>Pennello</i> \u0020per passare dal valore della cella alla modifica delle note.
 \n
-\n \u0020<b>Modalità inserimento Tastierino Numerico</b> 
+\n \u0020<b>Modalità inserimento Tastierino Numerico</b>
 \n
 \nI tasti funzionano come una normale tastiera numerica.
 \n

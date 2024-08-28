@@ -9,7 +9,6 @@
     <string name="error">Ошибка</string>
     <string name="rename_folder">Переименовать папку</string>
     <string name="delete_folder_title">Удалить %s</string>
-    <string name="n_puzzles">%d пазл(-ов)</string>
     <string name="all_solved">все решено</string>
     <string name="n_unsolved">%d не решено</string>
     <string name="created_at">Создано %s</string>

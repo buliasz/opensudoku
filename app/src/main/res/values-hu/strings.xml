@@ -41,7 +41,6 @@
     <string name="rename_folder_title">\"%s\" átnevezése</string>
     <string name="delete_folder_title">\"%s\" törlése</string>
     <string name="delete_folder_confirm">Biztosan törölni akarod a kiválaszott mappát?</string>
-    <string name="n_puzzles">%d Sudoku</string>
     <string name="all_solved">mind megoldott</string>
     <string name="n_unsolved">%d megoldatlan</string>
     <string name="n_playing">%d folyamatban</string>
@@ -101,15 +100,15 @@
 		A következőkben ezekkel segítünk megismerkedni.
 		\n\nEz az útmutató a beállításokban kikapcsolható.\n
 	</string>
-    <string name="im_popup_hint"> \u0020Most a <i>Felugró ablak</i> beviteli mód aktív. \u0020Érintsd meg bármely üres cellát, hogy szerkeszthesd az értékét. 
+    <string name="im_popup_hint"> \u0020Most a <i>Felugró ablak</i> beviteli mód aktív. \u0020Érintsd meg bármely üres cellát, hogy szerkeszthesd az értékét.
 \n
 \nA jobb alsó sarokban lévő gommbbal válthatsz a következő beviteli módra.
 \n \u0020</string>
-    <string name="im_insert_on_tap_hint"> \u0020Most a <i>Bevitel egyesével</i> üzemmód aktív. \u0020Ilyenkor előbb a beírandó számot kell kiválasztanod, \u0020majd meg kell érintened a cellát amelybe be szeretnéd írni. 
+    <string name="im_insert_on_tap_hint"> \u0020Most a <i>Bevitel egyesével</i> üzemmód aktív. \u0020Ilyenkor előbb a beírandó számot kell kiválasztanod, \u0020majd meg kell érintened a cellát amelybe be szeretnéd írni.
 \n
 \nA <i>Ceruza</i> gombbal válthatsz az érték és megjegyzés bevitele között.
 \n \u0020</string>
-    <string name="im_select_on_tap_hint"> \u0020Most a <i>Szám-billentyűzet</i> beviteli mód aktív. \u0020A gombok itt úgy működnek, mint egy hagyományos numerikus billentyűzeten. \u0020Előbb válaszd ki a cellát, majd írd be a kívánt értéket. 
+    <string name="im_select_on_tap_hint"> \u0020Most a <i>Szám-billentyűzet</i> beviteli mód aktív. \u0020A gombok itt úgy működnek, mint egy hagyományos numerikus billentyűzeten. \u0020Előbb válaszd ki a cellát, majd írd be a kívánt értéket.
 \n
 \nA <i>Ceruza</i> gombbal válthatsz az érték és megjegyzés bevitele között.
 \n \u0020</string>
@@ -119,27 +118,27 @@
 		\n\nBillentyűzettel és egérrel is irányíthatod a játékot.
 		Ha fizikai billentyűzetről szeretnél megjegyzéseket beírni, tartsd lenyomva az ALT vagy SHIFT billentyűt.\n
 	</string>
-    <string name="help_text"> \u0020<b>Irányítás billentyűzettel és egérrel</b> 
+    <string name="help_text"> \u0020<b>Irányítás billentyűzettel és egérrel</b>
 \n
 \nAz egérrel válaszd ki a kívánt cellát, majd a billentűzeten nyomd meg a megfelelő számbillentyűt. \u0020Ha a számot megjegyzésként szeretnéd beírni, azt az ALT vagy SHIFT + szám kombinációval teheted meg.
 \n
-\n \u0020 <b>Beviteli módok</b> 
+\n \u0020 <b>Beviteli módok</b>
 \n
 \nTöbbféle beviteli mód közül választhatsz a jobb alsó sarokban található gommbbal. \u0020Ezek közül bármelyiket le is tilthatod a beállításokban. Ilyenkor teljesen el lesz rejtve.
 \n
-\n \u0020 <b>Felugró ablak beviteli mód</b> 
+\n \u0020 <b>Felugró ablak beviteli mód</b>
 \n
 \nCella megérintésekor egy felugró ablak jelenik meg. \u0020A cella tartalmát ezen keresztül szerkesztheted.
 \n
-\n \u0020 <b>Bevitel egyesével üzemmód</b> 
+\n \u0020 <b>Bevitel egyesével üzemmód</b>
 \n
-\nElőször válassz ki egy számot a listából. \u0020Majd érintsd meg a cellát, ahová be szeretnéd írni. 
+\nElőször válassz ki egy számot a listából. \u0020Majd érintsd meg a cellát, ahová be szeretnéd írni.
 \n
 \nA <i>Ceruza</i> gombbal válthatsz az érték és megjegyzés bevitele között.
 \n
-\n \u0020 <b>Szám-billentyűzet beviteli mód</b> 
+\n \u0020 <b>Szám-billentyűzet beviteli mód</b>
 \n
-\nUgyanúgy működik, mint egy hagyományos numerikus billentyűzet. \u0020Előbb válaszd ki a cellát, majd írd be a kívánt értéket. 
+\nUgyanúgy működik, mint egy hagyományos numerikus billentyűzet. \u0020Előbb válaszd ki a cellát, majd írd be a kívánt értéket.
 \n
 \nA <i>Ceruza</i> gombbal válthatsz az érték és megjegyzés bevitele között.
 \n
