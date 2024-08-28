@@ -273,10 +273,19 @@
         <item quantity="other">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
     </plurals>
     <string name="privacy_policy">Polityka prywatności</string>
-    <string name="import_strategy_clean">Czyste - importuje łamigłówki pomijając stan i historię rozwiązywania każdej łamigłówki</string>
-    <string name="import_strategy_sync">Synchronizacja - używana aby zsynchronizować aktualny stan i historię każdej łamigłówki</string>
+    <string name="import_strategy_clean">Czysty: importuje łamigłówki pomijając stan i historię rozwiązywania każdej łamigłówki</string>
+    <string name="import_strategy_sync">Synchronizuj: używana aby zsynchronizować aktualny stan i historię każdej łamigłówki</string>
     <string name="import_strategy_used">Użyta strategia importu: %1$s</string>
     <string name="import_strategy_title">Strategia importu</string>
     <string name="import_strategy_summary">Zachowanie w przypadku znalezienia tych samych łamigłówek w trakcie importu</string>
-    <string name="import_strategy_no_duplicates">Bez Duplikatów - jeśli łamigłówka już istnieje w którymkolwiek katalogu nie zostanie zaimportowana</string>
+    <string name="import_strategy_no_duplicates">Bez duplikatów - jeśli łamigłówka już istnieje w którymkolwiek katalogu nie zostanie zaimportowana</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">Jedna łamigłówka</item>
+        <item quantity="few">%d łamigłówki</item>
+        <item quantity="many">%d łamigłówek</item>
+        <item quantity="other">%d łamigłówek</item>
+    </plurals>
+    <string name="import_strategy_no_duplicates_name">Bez duplikatów</string>
+    <string name="import_strategy_clean_name">Czysty</string>
+    <string name="import_strategy_sync_name">Synchronizuj</string>
 </resources>
