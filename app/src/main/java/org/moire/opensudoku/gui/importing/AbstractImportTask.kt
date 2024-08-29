@@ -30,8 +30,6 @@ import kotlin.reflect.KFunction3
 
 /** IMPORT_STRATEGY
  *
- * !!! used currently only for importOpenSudokuV3Puzzles and importOpenSudokuV2Puzzles !!!
- *
  * The ImportStrategy controls following actions during the import process:
  * 	1. the creation of duplicate puzzles
  * 	2. the import of additional data like current playing status or historical data
@@ -91,6 +89,10 @@ import kotlin.reflect.KFunction3
  * 	 	    - uncleared
  * 	 	      ...
  *
+ ** OpenSudokuImportTask.importOpenSudokuV1Puzzles
+ * Due to the fact that the import do not have any information regarding notes, progress state
+ * or history, the import will only insert (append) non existing puzzles.
+ *
  *
  * TODO RPO:
  * 	- show in menu item text "Import" the ImportStrategy -> "Import (NoDup)"
@@ -99,7 +101,6 @@ import kotlin.reflect.KFunction3
  *  - NoDup: should the program check before updating that the puzzle to import is "newer"
  *           than the existing puzzle using lastPlayed?
  * 	- implement ImportStrategy in the remaining import methods
- * 		- importOpenSudokuV1Puzzles
  * 		- SdmImportTask
  * 		- SepbImportTask
  * 	- ? implement a fourth option "Always ask". This option would popup when it finds any duplicates,
