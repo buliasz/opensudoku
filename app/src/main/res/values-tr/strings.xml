@@ -300,4 +300,20 @@
     <string name="import_strategy_sync_name">Eşitle</string>
     <string name="import_strategy_clean_name">Temiz</string>
     <string name="import_strategy_no_duplicates_name">Yinelenen olmasın</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">Bir bulmaca</item>
+        <item quantity="other">%d bulmaca</item>
+    </plurals>
+    <plurals name="imported_new_puzzles_count">
+        <item quantity="one">1 yeni bulmaca içe aktarıldı.</item>
+        <item quantity="other">%d yeni bulmaca içe aktarıldı.</item>
+    </plurals>
+    <plurals name="skipped_already_existing_puzzles_count">
+        <item quantity="one">Zaten var olan bir bulmaca atlandı.</item>
+        <item quantity="other">Zaten var olan %d bulmaca atlandı.</item>
+    </plurals>
+    <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
+        <item quantity="one">Kayıtlı ilerlemesi olan var olan bir bulmaca güncellendi.</item>
+        <item quantity="other">Kayıtlı ilerlemesi olan var olan %d bulmaca güncellendi.</item>
+    </plurals>
 </resources>
