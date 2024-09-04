@@ -144,7 +144,7 @@ class PuzzleImportActivity : ThemedActivity() {
 			return
 		}
 
-		val cBufferStr = String(cBuffer)
+		val cBufferStr = String(cBuffer, 0, numberOfCharactersRead)
 
 		@Suppress("RegExpSimplifiable", "HardCodedStringLiteral")
 		val importTask: AbstractImportTask = if (cBufferStr.contains("<opensudoku")) { // Recognized OpenSudoku file
