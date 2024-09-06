@@ -319,4 +319,12 @@
     <string name="copy_to_clp">Copiar para a área de transferência</string>
     <string name="puzzle_value_current">Valores atuais</string>
     <string name="sound">Som</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">Um quebra-cabeça</item>
+        <item quantity="many">%d de quebra-cabeças</item>
+        <item quantity="other">%d quebra-cabeças</item>
+    </plurals>
+    <string name="import_strategy_no_duplicates_name">Sem duplicados</string>
+    <string name="import_strategy_clean_name">Limpo</string>
+    <string name="import_strategy_sync_name">Sincronizar</string>
 </resources>
