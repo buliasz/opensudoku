@@ -280,7 +280,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		val existingPuzzles = HashMap<String, Long>()
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 		var fileCreated: Long
-		val newPuzzlesOriginalValues = HashSet<String>()
+		val newPuzzlesOriginalValues = LinkedHashSet<String>()
 
 		// the import file contains the following tags of interest:
 		//   - name = name of the folder
@@ -335,11 +335,13 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		}
 
 		// loop over puzzle list
-		for (originalValues in newPuzzlesOriginalValues) {
+		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
+		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
 			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
 				created = fileCreated
+				userNote = "#${(index+1).toString().padStart(numberOfDecimalPlaces, '0')}"
 
 				id = existingPuzzles[board.originalValues] ?: -1L
 				if (id == -1L) {
@@ -354,6 +356,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 					duplicatesCount += 1  // = skipped
 				}
 			}
+			progressUpdate.currentValue += 1
 		}
 	}
 
