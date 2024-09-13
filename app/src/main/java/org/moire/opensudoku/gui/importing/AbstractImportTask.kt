@@ -89,7 +89,7 @@ import kotlin.reflect.KFunction3
  * 	 	    - uncleared
  * 	 	      ...
  *
- ** OpenSudoku_V1 / SDM
+ ** OpenSudoku_V1 / SDM / SEP
  * Due to the fact that the import do not have any information regarding notes, progress state
  * or history, the import will only insert (append) non existing puzzles.
  * The user note will be filled with the index of the puzzle in the import file.
@@ -101,8 +101,6 @@ import kotlin.reflect.KFunction3
  * 	- ? add a dialog before import to choose another ImportStrategy
  *  - NoDup: should the program check before updating that the puzzle to import is "newer"
  *           than the existing puzzle using lastPlayed?
- * 	- implement ImportStrategy in the remaining import methods
- * 		- SepbImportTask
  * 	- ? implement a fourth option "Always ask". This option would popup when it finds any duplicates,
  * 	  and give the choice with an additional checkbox to apply to all duplicates from the input file.
  *  - Can we changed the text updated_existing_puzzles_with_saved_in_progress_games_count
