@@ -247,7 +247,7 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 			&& !checkForYWing()
 
 		) {
-			msgList.add(context.getString(R.string.next_step_not_found))
+			msgList.add(context.getString(R.string.hint_no_step_found))
 		}
 
 		return msgList.reversed() to cellsToHighlight
@@ -285,11 +285,11 @@ class NextStepHint(private val context: Context, private val board: SudokuBoard)
 				if (cell.value > 0) return@forCells // cell has already a value
 				if (!cell.centralMarks.hasNumber(cell.solution)) {
 					msgList.add(
-						context.getString(R.string.next_step_missing_candidate_1, cell.solution, getCellAdr(cell))
+						context.getString(R.string.hint_missing_candidate_1, cell.solution, getCellAdr(cell))
 							+ "\n"
-							+ context.getString(R.string.next_step_missing_candidate_2, cell.solution, getCellAdr(cell))
+							+ context.getString(R.string.hint_missing_candidate_2, cell.solution, getCellAdr(cell))
 							+ "\n"
-							+ context.getString(R.string.next_step_missing_candidate_3)
+							+ context.getString(R.string.hint_missing_candidate_3)
 					)
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return@checkCandidatesForMissingSolutionValue true

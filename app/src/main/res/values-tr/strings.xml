@@ -282,10 +282,10 @@
     <string name="off">Devre dışı</string>
     <string name="values_only">Değerler</string>
     <string name="whole_cells">Hücreler</string>
-    <string name="next_step_not_found">Uygulanan stratejiler kullanılarak hiçbir adım bulunamadı :-(</string>
-    <string name="next_step_missing_candidate_1">Eksik aday: %1$d (%2$s içinde)</string>
-    <string name="next_step_missing_candidate_2">-&gt; %1$d adayını %2$s içine ekle</string>
-    <string name="next_step_missing_candidate_3">Notlarınız tamam mı?</string>
+    <string name="hint_no_step_found">Uygulanan stratejiler kullanılarak hiçbir adım bulunamadı :-(</string>
+    <string name="hint_missing_candidate_1">Eksik aday: %1$d (%2$s içinde)</string>
+    <string name="hint_missing_candidate_2">-&gt; %1$d adayını %2$s içine ekle</string>
+    <string name="hint_missing_candidate_3">Notlarınız tamam mı?</string>
     <string name="solve_cell">Geçerli hücreyi çöz</string>
     <string name="sudoku_puzzle">Sudoku Bulmacası</string>
     <string name="permission_denied">İzin Reddedildi</string>
