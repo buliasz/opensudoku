@@ -38,11 +38,13 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
+import org.moire.opensudoku.game.HintLevels
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams
+import org.moire.opensudoku.gui.fragments.HintLevelDialogFragment
 import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
@@ -271,6 +273,25 @@ class SudokuPlayActivity : ThemedActivity() {
 				sudokuGame.mistakeCounter
 			)
 		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, ::finish) }
+
+		HintLevelDialogFragment.setListener(this) { checkedItemIndex ->
+			val hintLevelTitle = resources.getStringArray(R.array.hint_level_title_list)[checkedItemIndex]
+			val hintLevel = when(hintLevelTitle) {
+				getString(R.string.hint_level_1_title) -> HintLevels.LEVEL1
+				getString(R.string.hint_level_2_title) -> HintLevels.LEVEL2
+				getString(R.string.hint_level_3_title) -> HintLevels.LEVEL3
+				getString(R.string.hint_level_4_title) -> HintLevels.LEVEL4
+				else -> {HintLevels.LEVEL4}
+			}
+			val nextStepHint = NextStepHint(applicationContext, sudokuGame.board, hintLevel)
+			val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
+			val savedHighlightMode = enableHighlightAndSelectFirst(cellsToHighlight)
+			val dialog = NextStepHintDialogFragment()
+			val message = nextStepMsgList[0]
+			// if (hintLevel != HintLevels.LEVEL4) message += "\n\n($hintLevelTitle)"
+			dialog.show(supportFragmentManager, message) { disableHighlight(cellsToHighlight, savedHighlightMode) }
+		}
+
 	}
 
 	private fun updateUndoButtonState() {
@@ -480,11 +501,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.HINT.id -> {
-				val nextStepHint = NextStepHint(applicationContext, sudokuGame.board)
-				val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
-				val savedHighlightMode = enableHighlightAndSelectFirst(cellsToHighlight)
-				val dialog = NextStepHintDialogFragment()
-				dialog.show(supportFragmentManager, nextStepMsgList[0]) { disableHighlight(cellsToHighlight, savedHighlightMode) }
+				HintLevelDialogFragment().show(supportFragmentManager, OptionsMenuItems.HINT.name)
 				return true
 			}
 

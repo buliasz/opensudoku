@@ -256,9 +256,6 @@
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Rätsel scannen</string>
     <string name="hint_no_step_found">Keinen nächsten Schritt mit Hilfe der implementierten Strategien gefunden :-(</string>
-    <string name="hint_missing_candidate_1">Fehlender Kandidat: %1$d in %2$s</string>
-    <string name="hint_missing_candidate_2">-&gt; füge Kandidat %1$d zu %2$s hinzu</string>
-    <string name="hint_missing_candidate_3">Sind ihre Kandiatenlisten korrekt?</string>
     <string name="values_only">Werte</string>
     <string name="whole_cells">Zellen</string>
     <string name="off">Deaktiviert</string>

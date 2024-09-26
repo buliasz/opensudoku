@@ -27,6 +27,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.HintLevels
 
 
 class NextStepHintDialogFragment : DialogFragment() {
@@ -58,5 +59,6 @@ class NextStepHintDialogFragment : DialogFragment() {
 	companion object {
 		var onOkCallback: (() -> Unit)? = null
 		var message: String? = null
+		var hintLevelTitle: String? = null
 	}
 }
