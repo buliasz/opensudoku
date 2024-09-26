@@ -248,9 +248,6 @@
     <string name="off">Wyłączone</string>
     <string name="values_only">Wartości</string>
     <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku :-(</string>
-    <string name="hint_missing_candidate_1">Brakujący kandydat: %1$d w %2$s</string>
-    <string name="hint_missing_candidate_2">-&gt; dodaj kandydata %1$d do %2$s</string>
-    <string name="hint_missing_candidate_3">Czy twoje adnotacje są poprawne?</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Nie mogę otworzyć strony automatycznie. Wejdź na stronę: %1$s</string>
     <string name="sudoku_puzzle">Sudoku</string>
     <string name="permission_denied">Odmowa dostępu</string>

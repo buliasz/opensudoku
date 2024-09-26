@@ -124,4 +124,11 @@
 		<item>sync</item>
 	</string-array>
 
+	<string-array name="hint_level_title_list">
+		<item>@string/hint_level_1_title</item>
+		<item>@string/hint_level_2_title</item>
+		<item>@string/hint_level_3_title</item>
+		<item>@string/hint_level_4_title</item>
+	</string-array>
+
 </resources>

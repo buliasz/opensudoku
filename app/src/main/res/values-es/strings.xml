@@ -263,10 +263,7 @@
     <string name="whole_cells">Celdas</string>
     <string name="off">Desactivar</string>
     <string name="values_only">Valores</string>
-    <string name="hint_missing_candidate_3">¿Están bien tus anotaciones?</string>
-    <string name="hint_missing_candidate_2">-&gt; añadir candidato %1$d en %2$s</string>
     <string name="hint_no_step_found">No se ha encontrado ningún paso utilizando las estrategias aplicadas :-(</string>
-    <string name="hint_missing_candidate_1">Falta candidato: %1$d en %2$s</string>
     <string name="solve_cell">Resolver la celda actual</string>
     <string name="sudoku_puzzle">Puzle sudoku </string>
     <string name="permission_denied">Permiso denegado</string>

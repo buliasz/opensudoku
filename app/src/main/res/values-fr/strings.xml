@@ -283,5 +283,4 @@
     <string name="off">Désactivé</string>
     <string name="values_only">Valeurs uniquement</string>
     <string name="hint_no_step_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
-    <string name="hint_missing_candidate_3">Vos notes sont-elles valides ?</string>
 </resources>
