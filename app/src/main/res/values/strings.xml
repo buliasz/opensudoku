@@ -235,6 +235,7 @@
     <string name="resume">Resume</string>
     <string name="puzzle_lists">Puzzle Lists</string>
     <string name="undo_to_before_mistake">Undo to before mistake</string>
+	<string name="no_mistakes_found">The puzzle is still solvable, no mistakes found.</string>
     <string name="undo_to_before_mistake_confirm">Are you sure you want to undo all actions since
 		the last solvable state?
 	</string>
@@ -313,7 +314,7 @@
 	<string name="hint_level_4_title">strategy, values, cells and actions</string>
     <string name="hint_no_step_found">No step found using the implemented strategies :-(</string>
 	<string name="hint_wrong_value">Wrong value: %1$s &#x27A0; %2$s\n &#x270E; enter value %3$s into %2$s</string>
-	<string name="hint_missing_candidate">Missing candidate: %1$s &#x27A0; %2$s\n &#x270E; add candidate %1$s into %2$s\n Are your pencil marks ok?</string>
+	<string name="hint_missing_candidate">Missing candidate: %1$s &#x27A0; %2$s\n &#x270E; add candidate %1$s into %2$s\n Are your pencil marks OK?</string>
 	<string name="hint_obsolete_candidate">Obsolete candidate: %1$s &#x27A0; %2$s\n &#x270E; remove candidate %1$s from %2$s</string>
 	<string name="hint_enter_value_into"> &#x270E; enter value %1$s into %2$s</string>
 	<string name="hint_remove_from"> &#x270E; remove %1$s from %2$s</string>
