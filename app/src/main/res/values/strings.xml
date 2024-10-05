@@ -235,6 +235,7 @@
     <string name="resume">Resume</string>
     <string name="puzzle_lists">Puzzle Lists</string>
     <string name="undo_to_before_mistake">Undo to before mistake</string>
+	<string name="no_mistakes_found">The puzzle is still solvable, no mistakes found.</string>
     <string name="undo_to_before_mistake_confirm">Are you sure you want to undo all actions since
 		the last solvable state?
 	</string>
@@ -305,10 +306,27 @@
     <string name="puzzle_value_current">Current values</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Scan puzzle</string>
-    <string name="next_step_not_found">No step found using the implemented strategies :-(</string>
-    <string name="next_step_missing_candidate_1">Missing candidate: %1$d in %2$s</string>
-    <string name="next_step_missing_candidate_2">-&gt; add candidate %1$d into %2$s</string>
-    <string name="next_step_missing_candidate_3">Are your pencil marks ok?</string>
+	<!-- Start of resources for hint / next step -->
+	<string name="hint_level_dialog_title">Choose the hint level</string>
+	<string name="hint_level_1_title">strategy only</string>
+	<string name="hint_level_2_title">strategy and values</string>
+	<string name="hint_level_3_title">strategy, values and cells</string>
+	<string name="hint_level_4_title">strategy, values, cells and actions</string>
+    <string name="hint_no_step_found">No step found using the implemented strategies :-(</string>
+	<string name="hint_wrong_value">Wrong value: %1$s &#x27A0; %2$s\n &#x270E; enter value %3$s into %2$s</string>
+	<string name="hint_missing_candidate">Missing candidate: %1$s &#x27A0; %2$s\n &#x270E; add candidate %1$s into %2$s\n Are your pencil marks OK?</string>
+	<string name="hint_obsolete_candidate">Obsolete candidate: %1$s &#x27A0; %2$s\n &#x270E; remove candidate %1$s from %2$s</string>
+	<string name="hint_enter_value_into"> &#x270E; enter value %1$s into %2$s</string>
+	<string name="hint_remove_from"> &#x270E; remove %1$s from %2$s</string>
+	<string name="hint_strategy_full_house">Full House</string>
+	<string name="hint_strategy_naked_single">Naked Single</string>
+	<string name="hint_strategy_hidden_single">Hidden Single</string>
+	<string name="hint_strategy_naked_pair">Naked Pair</string>
+	<string name="hint_strategy_naked_triple">Naked Triple</string>
+	<string name="hint_strategy_naked_quad">Naked Quad</string>
+	<string name="hint_strategy_locked_pair">Locked Pair</string>
+	<string name="hint_strategy_locked_triple">Locked Triple</string>
+	<!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
     <string name="sudoku_puzzle">Sudoku Puzzle</string>
@@ -326,4 +344,13 @@
 		<item quantity="one">Updated one existing puzzle with saved in-progress game.</item>
 		<item quantity="other">Updated %d existing puzzles with saved in-progress games.</item>
 	</plurals>
+	<string name="import_strategy_title">Import strategy</string>
+	<string name="import_strategy_summary">Define import strategy</string>
+	<string name="import_strategy_no_duplicates">No duplicates: if the puzzle already exists in any folder it won\'t be imported</string>
+	<string name="import_strategy_no_duplicates_name">No duplicates</string>
+	<string name="import_strategy_clean">Clean: import puzzle without progress state and history</string>
+	<string name="import_strategy_clean_name">Clean</string>
+	<string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
+	<string name="import_strategy_sync_name">Synchronize</string>
+	<string name="import_strategy_used">Used import strategy: %1$s</string>
 </resources>

@@ -20,7 +20,6 @@
 package org.moire.opensudoku.gui
 
 import android.content.ComponentName
-import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.media.ToneGenerator
@@ -94,7 +93,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (isShowTime) {
 			gameTimer.stop()
 		}
-		sudokuBoard.isReadOnlyPreview = (true)
+		sudokuBoard.isReadOnlyPreview = true
 		if (sudokuGame.usedSolver()) {
 			sudokuGame.playingDuration = 0
 			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
@@ -123,7 +122,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun playTone(toneType: Int) {
-		val audioService = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+		val audioService = getSystemService(AUDIO_SERVICE) as AudioManager
 		if (bellEnabled && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
 			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
 			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
@@ -391,7 +390,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && fillInMarksEnabled
 		menu.findItem(OptionsMenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && sudokuGame.hasUndoCheckpoint()
-		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying && sudokuGame.board.hasMistakes
+		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.SOLVE_PUZZLE.id)?.isEnabled = isPlaying
 		return true
@@ -460,6 +459,8 @@ class SudokuPlayActivity : ThemedActivity() {
 					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 				} else if (sudokuGame.solutionCount < 1) {
 					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
+				} else if (!sudokuGame.board.hasMistakes) {
+					SimpleDialog().show(supportFragmentManager, R.string.no_mistakes_found)
 				} else {
 					undoToBeforeMistakeDialog.show(supportFragmentManager)
 				}
