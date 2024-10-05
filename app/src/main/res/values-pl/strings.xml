@@ -285,4 +285,23 @@
     <string name="import_strategy_no_duplicates_name">Bez duplikatów</string>
     <string name="import_strategy_clean_name">Czysty</string>
     <string name="import_strategy_sync_name">Synchronizuj</string>
+    <string name="hint_level_1_title">tylko strategia</string>
+    <string name="hint_level_2_title">strategia i wartości</string>
+    <string name="hint_level_dialog_title">Wybierz poziom podpowiedzi</string>
+    <string name="hint_level_3_title">strategia, wartości i pola</string>
+    <string name="hint_enter_value_into">✎ wprowadź wartość %1$s do %2$s</string>
+    <string name="hint_strategy_naked_single">Naked Single</string>
+    <string name="hint_strategy_hidden_single">Hidden Single</string>
+    <string name="hint_remove_from">✎ usuń %1$s z %2$s</string>
+    <string name="hint_strategy_full_house">Full House</string>
+    <string name="hint_strategy_naked_triple">Naked Triple</string>
+    <string name="hint_strategy_naked_pair">Naked Pair</string>
+    <string name="hint_strategy_naked_quad">Naked Quad</string>
+    <string name="hint_strategy_locked_pair">Locked Pair</string>
+    <string name="hint_strategy_locked_triple">Locked Triple</string>
+    <string name="no_mistakes_found">Łamigłówka jest wciąż możliwa do rozwiązania, nie znaleziono pomyłek.</string>
+    <string name="hint_level_4_title">strategia, wartości, pola i czynności</string>
+    <string name="hint_wrong_value">Błędna wartość: %1$s ➠ %2$s\n ✎ wprowadź wartość %3$s do %2$s</string>
+    <string name="hint_missing_candidate">Brakujący kandydat: %1$s ➠ %2$s\n ✎ dodaj kandydata %1$s do %2$s\n Czy twoje adnotacje są poprawne?</string>
+    <string name="hint_obsolete_candidate">Niepotrzebny kandydat: %1$s ➠ %2$s\n ✎ usuń kandydata %1$s z %2$s</string>
 </resources>
