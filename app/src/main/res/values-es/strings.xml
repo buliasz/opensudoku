@@ -293,4 +293,23 @@
     <string name="import_strategy_no_duplicates_name">Sin duplicados</string>
     <string name="import_strategy_clean_name">Limpio</string>
     <string name="import_strategy_sync_name">Sincronizado</string>
+    <string name="hint_level_2_title">estrategia y valores</string>
+    <string name="hint_obsolete_candidate">Candidato obsoleto: %1$s ➠ %2$s\n ✎ eliminar candidato %1$s de %2$s</string>
+    <string name="hint_wrong_value">Valor incorrecto: %1$s ➠ %2$s\n ✎ introduzca el valor %3$s en %2$s</string>
+    <string name="hint_enter_value_into">✎ introducir valor %1$s en %2$s</string>
+    <string name="hint_remove_from">✎ eliminar %1$s de %2$s</string>
+    <string name="hint_strategy_naked_single">Sencillo obvio</string>
+    <string name="hint_strategy_hidden_single">Sencillo oculto</string>
+    <string name="hint_strategy_naked_quad">Cuarteto obvio</string>
+    <string name="hint_strategy_locked_pair">Pareja bloqueada</string>
+    <string name="hint_strategy_locked_triple">Trío bloqueado</string>
+    <string name="hint_strategy_full_house">Último dígito</string>
+    <string name="no_mistakes_found">El puzle aún se puede resolver, no se han encontrado errores.</string>
+    <string name="hint_level_dialog_title">Elige el nivel de pistas</string>
+    <string name="hint_level_1_title">sólo estrategia</string>
+    <string name="hint_level_3_title">estrategia, valores y celdas</string>
+    <string name="hint_level_4_title">estrategia, valores, celdas y acciones</string>
+    <string name="hint_missing_candidate">Falta candidato: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones?</string>
+    <string name="hint_strategy_naked_pair">Pareja obvia</string>
+    <string name="hint_strategy_naked_triple">Trío obvio</string>
 </resources>
