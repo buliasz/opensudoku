@@ -27,7 +27,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.HintLevels
 
 
 class NextStepHintDialogFragment : DialogFragment() {
@@ -37,7 +36,7 @@ class NextStepHintDialogFragment : DialogFragment() {
 		if (message != null) {
 			builder.setMessage(message)
 		}
-		builder.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int -> onOkCallback?.invoke() }
+		builder.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int -> }
 		return builder.create()
 	}
 
@@ -50,15 +49,19 @@ class NextStepHintDialogFragment : DialogFragment() {
 		window.attributes = layoutParams
 	}
 
+	override fun onDismiss(dialog: DialogInterface) {
+		super.onDismiss(dialog)
+		onDismissCallback?.invoke()
+	}
+
 	fun show(manager: FragmentManager, newMessage: String, onDismiss: (() -> Unit)) {
 		message = newMessage
-		onOkCallback = onDismiss
+		onDismissCallback = onDismiss
 		show(manager, this.javaClass.simpleName)
 	}
 
 	companion object {
-		var onOkCallback: (() -> Unit)? = null
+		var onDismissCallback: (() -> Unit)? = null
 		var message: String? = null
-		var hintLevelTitle: String? = null
 	}
 }
