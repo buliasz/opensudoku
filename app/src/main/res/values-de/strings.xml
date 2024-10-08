@@ -255,10 +255,7 @@
     <string name="puzzle_value_current">Aktuelle Werte</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Rätsel scannen</string>
-    <string name="next_step_not_found">Keinen nächsten Schritt mit Hilfe der implementierten Strategien gefunden :-(</string>
-    <string name="next_step_missing_candidate_1">Fehlender Kandidat: %1$d in %2$s</string>
-    <string name="next_step_missing_candidate_2">-&gt; füge Kandidat %1$d zu %2$s hinzu</string>
-    <string name="next_step_missing_candidate_3">Sind ihre Kandiatenlisten korrekt?</string>
+    <string name="hint_no_step_found">Keinen nächsten Schritt mit Hilfe der implementierten Strategien gefunden :-(</string>
     <string name="values_only">Werte</string>
     <string name="whole_cells">Zellen</string>
     <string name="off">Deaktiviert</string>
@@ -291,4 +288,23 @@
         <item quantity="one">Ein Rätsel</item>
         <item quantity="other">%d Rätsel</item>
     </plurals>
+    <string name="hint_level_4_title">Strategie, Werte, Zellen und Aktionen</string>
+    <string name="hint_enter_value_into">✎ trage Wert %1$s in %2$s ein</string>
+    <string name="hint_obsolete_candidate">Überflüssiger Kandidat: %1$s ➠ %2$s\n ✎ entferne Kandidat %1$s aus %2$s</string>
+    <string name="hint_strategy_hidden_single">Hidden Single</string>
+    <string name="hint_strategy_naked_single">Naked Single</string>
+    <string name="hint_strategy_locked_pair">Locked Pair</string>
+    <string name="hint_level_1_title">nur Strategie</string>
+    <string name="hint_level_2_title">Strategie und Werte</string>
+    <string name="hint_level_dialog_title">Auswahl der Hinweisstufe</string>
+    <string name="hint_level_3_title">Strategie, Werte und Zellen</string>
+    <string name="hint_wrong_value">Falscher Wert: %1$s ➠ %2$s\n ✎ gebe Wert %3$s in %2$s ein</string>
+    <string name="hint_remove_from">✎ entferne %1$s aus %2$s</string>
+    <string name="hint_strategy_naked_pair">Naked Pair</string>
+    <string name="hint_strategy_naked_triple">Naked Triple</string>
+    <string name="hint_strategy_naked_quad">Naked Quad</string>
+    <string name="hint_strategy_locked_triple">Locked Triple</string>
+    <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
+    <string name="hint_strategy_full_house">Last Digit</string>
+    <string name="hint_missing_candidate">Fehlender Kandidat: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\n Ist die Kandidatenliste in Ordnung?</string>
 </resources>
