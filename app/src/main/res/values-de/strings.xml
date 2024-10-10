@@ -60,9 +60,7 @@
     <string name="clear_all_marks">Alle Kandidaten löschen</string>
     <string name="fill_in_marks">Kandidaten eintragen</string>
     <string name="restart">Spiel neu starten</string>
-    <string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst.
-\nDauer: %1$s
-\nAnzahl der Fehler: %2$d</string>
+    <string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst.\nDauer: %1$s\nAnzahl der Fehler: %2$d</string>
     <string name="restart_confirm">Möchten Sie dieses Spiel wirklich neu starten?</string>
     <string name="well_done">Gut gemacht!</string>
     <string name="clear_all_marks_confirm">Möchten Sie wirklich alle Kandidaten löschen?</string>
