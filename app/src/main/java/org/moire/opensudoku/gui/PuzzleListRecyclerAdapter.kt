@@ -43,7 +43,9 @@ import java.time.format.FormatStyle
 internal class PuzzleListRecyclerAdapter(
 	private val context: Context,
 	private var puzzlesCursor: Cursor,
-	private val onClickListener: (Long) -> Unit
+	private val onClickListener: (Long) -> Unit,
+	private var isShowTime: Boolean,
+	private var isShowMistakesCount: Boolean
 ) : RecyclerView.Adapter<PuzzleListRecyclerAdapter.ViewHolder?>(), Closeable {
 	private val localZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
 	var selectedGameId: Long = 0
@@ -59,7 +61,9 @@ internal class PuzzleListRecyclerAdapter(
 	override fun getItemCount(): Int = puzzlesCursor.count
 
 	@SuppressLint("NotifyDataSetChanged")
-	fun updateGameList(newGames: Cursor) {
+	fun updateGameList(newGames: Cursor, isShowTime: Boolean, isShowMistakesCount: Boolean) {
+		this.isShowTime = isShowTime
+		this.isShowMistakesCount = isShowMistakesCount
 		puzzlesCursor.close()
 		puzzlesCursor = newGames
 		notifyDataSetChanged()
@@ -95,10 +99,10 @@ internal class PuzzleListRecyclerAdapter(
 			holder.state.setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColorPrimary))
 		}
 
-		//            R.id.time
 		if (game.playingDuration != 0L) {
 			val durationText = playingDurationFormatter.format(game.playingDuration)
-			holder.mistakesAndDuration.text = context.getString(R.string.mistakes_and_duration, game.mistakeCounter, durationText)
+			@SuppressLint("SetTextI18n")
+			holder.mistakesAndDuration.text = (if (isShowMistakesCount) "\u2757${game.mistakeCounter}\t" else "") + (if (isShowTime) "\u231A${durationText}" else "")
 			holder.mistakesAndDuration.visibility = View.VISIBLE
 		} else {
 			holder.mistakesAndDuration.visibility = View.GONE
