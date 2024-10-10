@@ -168,8 +168,7 @@
     <string name="exported_num">Exportované %1$d/%2$d křížovky…</string>
     <string name="unknown_export_error">Při exportu sudoku došlo k neznámé chybě.</string>
     <string name="highlight_completed_values">Zvýrazni dokončená čísla</string>
-    <string name="highlight_completed_values_summary">Zvýrazní tlačítka čísel, která byla zadána víc než 9-krát.
-	</string>
+    <string name="highlight_completed_values_summary">Zvýrazní tlačítka čísel, která byla zadána víc než 9-krát.</string>
     <string name="theme">Motiv</string>
     <string name="select_theme">Vyberte téma</string>
     <string name="puzzles_have_been_exported">Sudoku byla exportována do %s.</string>
