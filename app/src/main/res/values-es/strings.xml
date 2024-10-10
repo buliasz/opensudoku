@@ -136,8 +136,7 @@
     <string name="exported_num">Puzles exportados %1$d/%2$d…</string>
     <string name="unknown_export_error">Error desconocido exportando puzles</string>
     <string name="highlight_completed_values">Resaltar completados</string>
-    <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces.
-	</string>
+    <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces.</string>
     <string name="theme">Tema</string>
     <string name="select_theme">Seleccionar tema</string>
     <string name="puzzles_have_been_exported">Los puzles se han exportado en %s</string>
