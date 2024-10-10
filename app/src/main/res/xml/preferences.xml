@@ -141,6 +141,12 @@
 		<SwitchPreference
 			app:iconSpaceReserved="false"
 			android:defaultValue="true"
+			android:key="show_mistake_counter"
+			android:summary="@string/show_mistake_counter_summary"
+			android:title="@string/show_mistake_counter"/>
+		<SwitchPreference
+			app:iconSpaceReserved="false"
+			android:defaultValue="true"
 			android:key="show_hints"
 			android:summary="@string/show_hints_summary"
 			android:title="@string/show_hints"/>

@@ -38,6 +38,8 @@ import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.PuzzleListActivity.Companion.SHOW_MISTAKE_COUNTER
+import org.moire.opensudoku.gui.PuzzleListActivity.Companion.SHOW_TIME
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams
@@ -74,6 +76,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var imInsertOnTap: IMInsertOnTap
 	private lateinit var imSelectOnTap: IMSelectOnTap
 	private var isShowTime = true
+	private var isShowMistakeCounter = true
 	private lateinit var gameTimer: GameTimer
 	private val playingDurationFormatter = PlayingDurationFormat()
 	private var fillInMarksEnabled = false
@@ -99,13 +102,17 @@ class SudokuPlayActivity : ThemedActivity() {
 			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
 
 		} else {
-			puzzleSolvedDialog.show(
-				supportFragmentManager, this@SudokuPlayActivity.getString(
-					R.string.congrats,
-					playingDurationFormatter.format(sudokuGame.playingDuration),
+			var message =  this@SudokuPlayActivity.getString(R.string.congrats)
+			if (isShowTime) {
+				message += this@SudokuPlayActivity.getString(R.string.congrats_duration, playingDurationFormatter.format(sudokuGame.playingDuration))
+			}
+			if (isShowMistakeCounter) {
+				message += this@SudokuPlayActivity.getString(
+					R.string.congrats_mistakes,
 					sudokuGame.mistakeCounter
 				)
-			)
+			}
+			puzzleSolvedDialog.show(supportFragmentManager, message)
 		}
 	}
 
@@ -262,11 +269,6 @@ class SudokuPlayActivity : ThemedActivity() {
 			resultKey = "PuzzleSolved"
 			iconId = R.drawable.ic_info
 			titleId = R.string.well_done
-			message = this@SudokuPlayActivity.getString(
-				R.string.congrats,
-				playingDurationFormatter.format(sudokuGame.playingDuration),
-				sudokuGame.mistakeCounter
-			)
 		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, ::finish) }
 	}
 
@@ -307,7 +309,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		sudokuGame.isRemoveMarksOnEntry = gameSettings.getBoolean("remove_marks_on_input", true)
 		sudokuGame.isCheckIndirectErrors = checkIndirectErrors
-		isShowTime = gameSettings.getBoolean("show_time", true)
+		isShowTime = gameSettings.getBoolean(SHOW_TIME, true)
+		isShowMistakeCounter = gameSettings.getBoolean(SHOW_MISTAKE_COUNTER, true)
+
 		if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
 			sudokuGame.resume()
 			if (isShowTime) gameTimer.start()

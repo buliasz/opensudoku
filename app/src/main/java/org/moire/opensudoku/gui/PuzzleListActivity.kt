@@ -100,8 +100,10 @@ class PuzzleListActivity : ThemedActivity() {
 		updateTitle()
 		updateFilterStatus()
 
+		val isShowTime = settings.getBoolean(SHOW_TIME, true)
+		val isShowMistakesCount = settings.getBoolean(SHOW_MISTAKE_COUNTER, true)
 		val puzzlesCursor = database.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder)
-		adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku)
+		adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount)
 		clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
 
 		recyclerView = findViewById(R.id.puzzle_list_recycler)
@@ -334,7 +336,10 @@ class PuzzleListActivity : ThemedActivity() {
 	private fun updateList() {
 		updateTitle()
 		updateFilterStatus()
-		adapter.updateGameList(database.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder))
+		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+		val isShowTime = settings.getBoolean(SHOW_TIME, true)
+		val isShowMistakesCount = settings.getBoolean(SHOW_MISTAKE_COUNTER, true)
+		adapter.updateGameList(database.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount)
 	}
 
 	private fun updateFilterStatus() {
@@ -367,6 +372,8 @@ class PuzzleListActivity : ThemedActivity() {
 		const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
 		const val SORT_TYPE = "sort_type"
 		const val SORT_ORDER = "sort_order"
+		const val SHOW_TIME = "show_time"
+		const val SHOW_MISTAKE_COUNTER = "show_mistake_counter"
 
 		enum class OptionsMenuItems(
 			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
