@@ -70,7 +70,9 @@
     <string name="clear_all_marks">Eliminar todas las anotaciones</string>
     <string name="fill_in_marks">Autorellenar anotaciones</string>
     <string name="restart">Reiniciar</string>
-    <string name="congrats">Felicidades, has resuelto el puzle!\nDuración: %1$s\nRecuento de errores: %2$d</string>
+    <string name="congrats">Felicidades, has resuelto el puzle!</string>
+    <string name="congrats_duration">\nDuración: %s</string>
+    <string name="congrats_mistakes">\nRecuento de errores: %d</string>
     <string name="restart_confirm">¿Estas seguro de querer reiniciar el juego?</string>
     <string name="well_done">¡Bien hecho!</string>
     <string name="clear_all_marks_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>

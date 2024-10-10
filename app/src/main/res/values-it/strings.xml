@@ -60,7 +60,9 @@
     <string name="clear_all_marks">Rimuovi tutte le note</string>
     <string name="fill_in_marks">Riempi le note</string>
     <string name="restart">Riavvia</string>
-    <string name="congrats">Congratulazioni, hai risolto il rompicapo!\nDurata: %1$s\nConteggio degli errori: %2$d</string>
+    <string name="congrats">Congratulazioni, hai risolto il rompicapo!</string>
+    <string name="congrats_duration">\nDurata: %s</string>
+    <string name="congrats_mistakes">\nConteggio degli errori: %d</string>
     <string name="restart_confirm">Sei sicuro di voler riavviare questo gioco?</string>
     <string name="well_done">Ben fatto!</string>
     <string name="clear_all_marks_confirm">Sei sicuro di voler rimuovere tutte le note?</string>

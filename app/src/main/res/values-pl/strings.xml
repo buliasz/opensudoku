@@ -63,7 +63,9 @@
     <string name="clear_all_marks">Wyczyść wszystkie adnotacje</string>
     <string name="fill_in_marks">Wypełnij adnotacje</string>
     <string name="restart">Zrestartuj</string>
-    <string name="congrats">Gratulacje, rozwiązałeś tę łamigłówkę!\nCałkowity czas: %1$s\nLicznik błedów: %2$d</string>
+    <string name="congrats">Gratulacje, rozwiązałeś tę łamigłówkę!</string>
+    <string name="congrats_duration">\nCałkowity czas: %s</string>
+    <string name="congrats_mistakes">\nLicznik pomyłek: %d</string>
     <string name="restart_confirm">Czy na pewno chcesz zrestartować tę grę?</string>
     <string name="well_done">Gratulacje!</string>
     <string name="clear_all_marks_confirm">Czy na pewno chcesz usunąć wszystkie adnotacje?</string>
