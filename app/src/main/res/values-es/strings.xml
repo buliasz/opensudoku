@@ -114,7 +114,7 @@
     <string name="show_hints">Mostrar sugerencias</string>
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
-    <string name="show_time_summary">Mostrar el tiempo durante una partida.</string>
+    <string name="show_time_summary">Muestra el tiempo durante la resolución del puzle.</string>
     <string name="puzzle_inserted">Nuevo puzle guardado</string>
     <string name="puzzle_updated">Puzle actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
@@ -136,7 +136,7 @@
     <string name="exported_num">Puzles exportados %1$d/%2$d…</string>
     <string name="unknown_export_error">Error desconocido exportando puzles</string>
     <string name="highlight_completed_values">Resaltar completados</string>
-    <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces.</string>
+    <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces. También parpadean los números en el tablero.</string>
     <string name="theme">Tema</string>
     <string name="select_theme">Seleccionar tema</string>
     <string name="puzzles_have_been_exported">Los puzles se han exportado en %s</string>
@@ -313,4 +313,6 @@
     <string name="hint_missing_candidate">Falta candidato: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones?</string>
     <string name="hint_strategy_naked_pair">Pareja obvia</string>
     <string name="hint_strategy_naked_triple">Trío obvio</string>
+    <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas realizadas durante la resolución del puzle.</string>
+    <string name="show_mistake_counter">Mostrar el contador de errores</string>
 </resources>
