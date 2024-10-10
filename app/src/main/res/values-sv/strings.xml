@@ -60,7 +60,9 @@
     <string name="clear_all_marks">Ta bort alla anteckningar</string>
     <string name="fill_in_marks">Fyll i anteckningar</string>
     <string name="restart">Starta om</string>
-    <string name="congrats">Grattis, du har löst pusslet!\nVaraktighet: %1$s\nAntal misstag: %2$d</string>
+    <string name="congrats">Grattis, du har löst pusslet!</string>
+    <string name="congrats_duration">\nVaraktighet: %s</string>
+    <string name="congrats_mistakes">\nAntal misstag: %d</string>
     <string name="restart_confirm">Är du säker på att du vill starta om det här spelet?</string>
     <string name="well_done">Bra gjort!</string>
     <string name="clear_all_marks_confirm">Är du säker på att du vill ta bort alla anteckningar?</string>

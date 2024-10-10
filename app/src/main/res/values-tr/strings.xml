@@ -65,7 +65,9 @@
     <string name="clear_all_marks">Tüm Notları Sil</string>
     <string name="fill_in_marks">Not İle Doldur</string>
     <string name="restart">Baştan Başla</string>
-    <string name="congrats">Tebrikler, bulmacayı çözdüğün!\nSüre: %1$s\nHata sayısı: %2$d</string>
+    <string name="congrats">Tebrikler, bulmacayı çözdüğün!</string>
+    <string name="congrats_duration">\nSüre: %s</string>
+    <string name="congrats_mistakes">\nHata sayısı: %d</string>
     <string name="restart_confirm">Bulmacayı sıfırlamak istediğine emin misin?</string>
     <string name="well_done">Tebrikler!</string>
     <string name="clear_all_marks_confirm">Tüm notları silmek istediğine emin misin?</string>

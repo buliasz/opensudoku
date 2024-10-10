@@ -65,7 +65,9 @@
     <string name="clear_all_marks">Limpar todas as anotações</string>
     <string name="fill_in_marks">Preencher anotação</string>
     <string name="restart">Reiniciar</string>
-    <string name="congrats">Parabéns, você resolveu o jogo!\nDuração: %1$s\nContagem de erros: %2$d</string>
+    <string name="congrats">Parabéns, você resolveu o jogo!</string>
+    <string name="congrats_duration">\nDuração: %s</string>
+    <string name="congrats_mistakes">\nContagem de erros: %d</string>
     <string name="restart_confirm">Quer realmente reiniciar este jogo?</string>
     <string name="well_done">Bom Trabalho!</string>
     <string name="clear_all_marks_confirm">Quer realmente limpar todas as anotações?</string>
