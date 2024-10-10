@@ -65,7 +65,9 @@
     <string name="clear_all_marks">Effacer toutes les notes</string>
     <string name="fill_in_marks">Remplir les notes</string>
     <string name="restart">Redémarrer</string>
-    <string name="congrats">Félicitations, vous avez résolu la grille !\nDurée: %1$s\nNombre d’erreurs: %2$d</string>
+    <string name="congrats">Félicitations, vous avez résolu la grille !</string>
+    <string name="congrats_duration">\nDurée: %s</string>
+    <string name="congrats_mistakes">\nNombre d’erreurs: %d</string>
     <string name="restart_confirm">Voulez-vous vraiment recommencer cette partie ?</string>
     <string name="well_done">Bien joué !</string>
     <string name="clear_all_marks_confirm">Voulez-vous vraiment effacer toutes les notes ?</string>

@@ -50,7 +50,9 @@
     <string name="not_started">Не начато</string>
     <string name="undo">Вернуть</string>
     <string name="restart">Начать заново</string>
-    <string name="congrats">Поздравляем, вы завершили пазл!\nПродолжительность: %1$s\nКоличество ошибок: %2$d</string>
+    <string name="congrats">Поздравляем, вы завершили пазл!</string>
+    <string name="congrats_duration">\nПродолжительность: %s</string>
+    <string name="congrats_mistakes">\nКоличество ошибок: %d</string>
     <string name="restart_confirm">Вы точно хотите начать заново эту игру?</string>
     <string name="welcome">Добро пожаловать</string>
     <string name="hint">Подсказка</string>
