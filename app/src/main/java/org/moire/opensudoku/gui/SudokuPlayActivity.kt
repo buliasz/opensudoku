@@ -57,12 +57,12 @@ import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
 
-private const val double_marks_enabled = "double_marks_enabled"
-private const val highlight_directly_wrong_values = "highlight_directly_wrong_values"
-private const val highlight_indirectly_wrong_values = "highlight_indirectly_wrong_values"
-private const val highlight_touched_cell = "highlight_touched_cell"
-private const val highlight_completed_values = "highlight_completed_values"
-private const val show_number_totals = "show_number_totals"
+private const val DOUBLE_MARKS_ENABLED = "double_marks_enabled"
+private const val HIGHLIGHT_DIRECTLY_WRONG_VALUES = "highlight_directly_wrong_values"
+private const val HIGHLIGHT_INDIRECTLY_WRONG_VALUES = "highlight_indirectly_wrong_values"
+private const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
+private const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
+private const val SHOW_NUMBER_TOTALS = "show_number_totals"
 
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 
@@ -81,6 +81,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var imSelectOnTap: IMSelectOnTap
 	private var isShowTime = true
 	private var isShowMistakeCounter = true
+	private var isHighlightCompletedValues = true
 	private lateinit var gameTimer: GameTimer
 	private val playingDurationFormatter = PlayingDurationFormat()
 	private var fillInMarksEnabled = false
@@ -124,7 +125,9 @@ class SudokuPlayActivity : ThemedActivity() {
 	 * Occurs when valid 9 entries of a digit are placed.
 	 */
 	private val onDigitFinishedListener: ((Int) -> Unit) = { digit ->
-		sudokuBoard.blinkValue(digit)
+		if (isHighlightCompletedValues) {
+			sudokuBoard.blinkValue(digit)
+		}
 		playTone(ToneGenerator.TONE_PROP_ACK)
 	}
 
@@ -314,11 +317,11 @@ class SudokuPlayActivity : ThemedActivity() {
 		} else {
 			sudokuBoard.setAllColorsFromThemedContext(this)
 		}
-		sudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean(highlight_directly_wrong_values, true)
-		val checkIndirectErrors = gameSettings.getBoolean(highlight_indirectly_wrong_values, true)
+		sudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean(HIGHLIGHT_DIRECTLY_WRONG_VALUES, true)
+		val checkIndirectErrors = gameSettings.getBoolean(HIGHLIGHT_INDIRECTLY_WRONG_VALUES, true)
 		sudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
-		sudokuBoard.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
-		sudokuBoard.highlightTouchedCell = gameSettings.getBoolean(highlight_touched_cell, true)
+		sudokuBoard.isDoubleMarksEnabled = gameSettings.getBoolean(DOUBLE_MARKS_ENABLED, true)
+		sudokuBoard.highlightTouchedCell = gameSettings.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
 		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
 		val highlightSimilarMarks = gameSettings.getString("highlight_similar_marks_mode", "values")
 		if (highlightSimilarCells) {
@@ -334,6 +337,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuGame.isCheckIndirectErrors = checkIndirectErrors
 		isShowTime = gameSettings.getBoolean(SHOW_TIME, true)
 		isShowMistakeCounter = gameSettings.getBoolean(SHOW_MISTAKE_COUNTER, true)
+		isHighlightCompletedValues = gameSettings.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
 
 		if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
 			sudokuGame.resume()
@@ -352,9 +356,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		imSelectOnTap.isEnabled = gameSettings.getBoolean("select_on_tap", true)
 		imSelectOnTap.isMoveCellSelectionOnPress = moveCellSelectionOnPress
 
-		imControlPanel.showDigitCount = gameSettings.getBoolean(show_number_totals, false)
-		imControlPanel.highlightCompletedValues = gameSettings.getBoolean(highlight_completed_values, true)
-		imControlPanel.isDoubleMarksEnabled = gameSettings.getBoolean(double_marks_enabled, true)
+		imControlPanel.showDigitCount = gameSettings.getBoolean(SHOW_NUMBER_TOTALS, false)
+		imControlPanel.highlightCompletedValues = isHighlightCompletedValues
+		imControlPanel.isDoubleMarksEnabled = gameSettings.getBoolean(DOUBLE_MARKS_ENABLED, true)
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		imControlPanelStatePersister.restoreState(imControlPanel)
 		if (!sudokuBoard.isReadOnlyPreview) {

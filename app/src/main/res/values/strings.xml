@@ -159,7 +159,7 @@
     <string name="exported_num">Exported %1$d/%2$d puzzles…</string>
     <string name="unknown_export_error">An unknown error occurred while exporting puzzles</string>
     <string name="highlight_completed_values">Highlight completed numbers</string>
-    <string name="highlight_completed_values_summary">Highlight buttons for numbers which have been entered 9 times.</string>
+    <string name="highlight_completed_values_summary">Highlight buttons for numbers which have been entered 9 times. Also blink the numbers on the board.</string>
     <string name="theme">Theme</string>
     <string name="select_theme">Select theme</string>
     <string name="puzzles_have_been_exported">Puzzles have been successfully exported to the \‘%s\’ file</string>
