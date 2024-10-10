@@ -354,6 +354,6 @@
     <string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
     <string name="import_strategy_sync_name">Synchronize</string>
     <string name="import_strategy_used">Used import strategy: %1$s</string>
-	<string name="show_mistake_counter_summary">Show number incorrect input made during solving the puzzle.</string>
+	<string name="show_mistake_counter_summary">Show number of incorrect inputs made during solving the puzzle.</string>
 	<string name="show_mistake_counter">Show mistake counter</string>
 </resources>
