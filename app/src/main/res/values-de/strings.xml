@@ -108,7 +108,7 @@
     <string name="show_hints">Zeige Bedienungsanleitung</string>
     <string name="show_hints_summary">Zeige Hinweise zur Nutzung der Anwendungselemente.</string>
     <string name="show_time">Zeige Spielzeit</string>
-    <string name="show_time_summary">Zeit während eines Spieles anzeigen.</string>
+    <string name="show_time_summary">Zeit während des Lösens des Rätsels anzeigen.</string>
     <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert</string>
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
@@ -128,7 +128,7 @@
     <string name="exported_num">%1$d/%2$d Rätsel exportiert…</string>
     <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
     <string name="highlight_completed_values">Markiere vollständige Zahlen</string>
-    <string name="highlight_completed_values_summary">Markiere Zahlen, die bereits vollständig eingegeben wurden.</string>
+    <string name="highlight_completed_values_summary">Hervorgehobene Schaltflächen für Zahlen, die 9 Mal eingegeben wurden. Außerdem blinken die Zahlen auf dem Brett.</string>
     <string name="theme">Farbschema</string>
     <string name="select_theme">Farbschema auswählen</string>
     <string name="puzzles_have_been_exported">Rätsel wurden erfolgreich in die Datei %s exportiert</string>
@@ -307,4 +307,6 @@
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
     <string name="hint_strategy_full_house">Last Digit</string>
     <string name="hint_missing_candidate">Fehlender Kandidat: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\n Ist die Kandidatenliste in Ordnung?</string>
+    <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
+    <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
 </resources>
