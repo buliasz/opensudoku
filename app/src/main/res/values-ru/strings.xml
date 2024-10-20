@@ -62,7 +62,7 @@
     <string name="show_hints">Подсказки первого запуска</string>
     <string name="show_hints_summary">Показывать подсказки, которые помогут вам сориентироваться в приложении.</string>
     <string name="show_time">Показывать время</string>
-    <string name="show_time_summary">Показывать время во время игры.</string>
+    <string name="show_time_summary">Показывать время во времяигры</string>
     <string name="puzzle_inserted">Новый пазл был сохранен</string>
     <string name="puzzle_updated">Пазл обновлен</string>
     <string name="import_title">Импорт</string>
