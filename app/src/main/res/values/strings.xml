@@ -20,8 +20,7 @@
     <string name="edit_puzzle">Edit puzzle</string>
     <string name="version">Version %s</string>
     <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
-    <string name="send_me_bugs">Ideas, fixes etc. are welcome. If you run into a bug, don\'t hesitate to go to support and contact on the project\'s homepage.
-	</string>
+    <string name="send_me_bugs">Ideas, fixes etc. are welcome. If you run into a bug, don\'t hesitate to report it on the project\'s homepage.</string>
     <string name="current_developers_label">Open Sudoku Author</string>
     <string name="current_developers" translatable="false">Bart Uliasz
 	</string>
@@ -354,6 +353,6 @@
     <string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
     <string name="import_strategy_sync_name">Synchronize</string>
     <string name="import_strategy_used">Used import strategy: %1$s</string>
-	<string name="show_mistake_counter_summary">Show number of incorrect inputs made during solving the puzzle.</string>
-	<string name="show_mistake_counter">Show mistake counter</string>
+    <string name="show_mistake_counter_summary">Show number of incorrect inputs made during solving the puzzle.</string>
+    <string name="show_mistake_counter">Show mistake counter</string>
 </resources>
