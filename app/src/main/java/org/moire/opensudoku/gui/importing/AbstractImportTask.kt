@@ -94,18 +94,6 @@ import kotlin.reflect.KFunction3
  * or history, the import will only insert (append) non existing puzzles.
  * The user note will be filled with the index of the puzzle in the import file.
  *
- *
- * TODO RPO:
- * 	- show in menu item text "Import" the ImportStrategy -> "Import (NoDup)"
- * 	- show in title text of the processed dialog the ImportStrategy -> "Import (NoDup)"
- * 	- ? add a dialog before import to choose another ImportStrategy
- *  - NoDup: should the program check before updating that the puzzle to import is "newer"
- *           than the existing puzzle using lastPlayed?
- * 	- ? implement a fourth option "Always ask". This option would popup when it finds any duplicates,
- * 	  and give the choice with an additional checkbox to apply to all duplicates from the input file.
- *  - Can we changed the text updated_existing_puzzles_with_saved_in_progress_games_count
- *    to only update?
- *
  */
 
 enum class ImportStrategyTypes(val value: Int) {
