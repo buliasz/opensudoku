@@ -19,7 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Rätsel bearbeiten</string>
     <string name="version">Version %s</string>
-    <string name="send_me_bugs">Falls Sie einen Fehler finden oder falls Sie Verbesserungsvorschläge haben, zögern Sie nicht uns über die Projekt-Homepage (support and contact) zu kontaktieren. Alle Anfragen bitte nur in englischer Sprache.</string>
+    <string name="send_me_bugs">Falls Sie einen Fehler finden oder Verbesserungsvorschläge haben, zögern Sie nicht uns über die Projekt-Homepage zu kontaktieren. Alle Anfragen bitte nur in englischer Sprache.</string>
     <string name="close">Schließen</string>
     <string name="clear">Löschen</string>
     <string name="save">Speichern</string>
