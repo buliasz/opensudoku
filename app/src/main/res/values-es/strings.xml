@@ -19,7 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar sudoku</string>
     <string name="version">Versión %s</string>
-    <string name="send_me_bugs">Se aceptan ideas, correcciones, etc. Si te encuentras con un error, no dudes en ir a la sección soporte y contacto en la página principal del proyecto.</string>
+    <string name="send_me_bugs">Se aceptan ideas, correcciones, etc. Si encuentras un error, no dudes en informar de él en la página principal del proyecto.</string>
     <string name="current_developers_label">Desarrollador principal</string>
     <string name="old_developers_label">Antiguos desarrolladores</string>
     <string name="localization_contributors_label">Traducciones</string>
