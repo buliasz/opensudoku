@@ -247,10 +247,7 @@
     <string name="user_note_value">valor da nota do usuário</string>
     <string name="scan_puzzle">Quebra-cabeça de varredura</string>
     <string name="values_only">Apenas valores</string>
-    <string name="next_step_not_found">Nenhuma etapa encontrada usando as estratégias implementadas :-(</string>
-    <string name="next_step_missing_candidate_1">Candidato desaparecido: %1$d em %2$s</string>
-    <string name="next_step_missing_candidate_2">-&gt; adicionar candidato %1$d em %2$s</string>
-    <string name="next_step_missing_candidate_3">As suas marcas de lápis estão ok?</string>
+    <string name="hint_no_step_found">Nenhuma etapa encontrada usando as estratégias implementadas :-(</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Atualizado %d quebra-cabeça já existente com um jogo em andamento salvo.</item>
         <item quantity="many">Atualizando mais de %d quebra-cabeças já existentes com um jogo em andamento salvo.</item>

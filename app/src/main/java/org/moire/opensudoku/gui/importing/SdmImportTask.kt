@@ -26,21 +26,37 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.forEach
+import org.moire.opensudoku.db.id
 import org.moire.opensudoku.db.originalValues
+import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
 import org.moire.opensudoku.utils.getFileName
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.URL
+import java.time.Instant
 import java.util.Date
 
 /**
  * Handles import of .sdm files (see http://sudocue.net/download.php).
+ *
+ * A file contains one or more puzzles.
+ * The puzzle has the format 9x9.
+ * A puzzle dataset contains only the original values 1 - 9. Missing values are mark with
+ * a 0 or decimal point. Each dataset has a lengths of 81 char and ends with a crlf.
+ *
  */
-class SdmImportTask(private val uri: Uri) : AbstractImportTask() {
+class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
 
 	override suspend fun processImport(context: Context) {
 		val folderName = uri.getFileName(context.contentResolver)
-			?: "${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"
+			?: "${context.getString(R.string.import_title)} ${
+				DateFormat.format(
+					"yyyy-MM-dd HH:mm:ss",
+					Date()
+				)
+			}"
 		val folderInfo = ImportFolderInfo(folderName)
 		val isr = if (uri.scheme == "content") {
 			val contentResolver = context.contentResolver
@@ -52,26 +68,61 @@ class SdmImportTask(private val uri: Uri) : AbstractImportTask() {
 			})
 		}
 
-		val newPuzzles = HashSet<String>()
+		// default value for the file created timestamp (not part of the import)
+		val fileCreated: Long = Instant.now().toEpochMilli()
+
+		progressUpdate.currentValue = 0
+		progressUpdate.maxValue = 0
+
+		// read all puzzles from import file
+		val newPuzzlesOriginalValues = LinkedHashSet<String>()
 		BufferedReader(isr).useLines { lineSequence ->
 			lineSequence.forEach { inputLine ->
 				val cellsValues = inputLine.trim().replace(".", "0")
 				if (cellsValues.length == 81 && cellsValues.isDigitsOnly()) {
-					newPuzzles.add(cellsValues)
-					progressUpdate.maxValue = newPuzzles.size
+					newPuzzlesOriginalValues.add(cellsValues)
+					progressUpdate.maxValue = newPuzzlesOriginalValues.size
 				}
 			}
 		}
 
-		// skip existing puzzles and count duplicates
-		database.getPuzzleListCursor().forEach { c -> if (newPuzzles.remove(c.originalValues)) duplicatesCount += 1 }
+		if (newPuzzlesOriginalValues.size < 1) return // nothing to do
 
-		progressUpdate.currentValue = 0
-		progressUpdate.maxValue = newPuzzles.size
-		for (values in newPuzzles) {
+		// read the existing puzzles
+		val existingPuzzles = HashMap<String, Long>()
+		if (importStrategy == ImportStrategyTypes.NoDup) {
+			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
+		} else {
+			val folderId = ensureFolder(folderInfo)
+			existingPuzzles.clear()
+			database.getPuzzleListCursor(folderId)
+				.forEach { c -> existingPuzzles[c.originalValues] = c.id }
+		}
+
+		// loop over puzzle list
+		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
+		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
+			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues)
+			SudokuGame(newBoard).run {
+				state = GAME_STATE_NOT_STARTED
+				created = fileCreated
+				userNote = "#${(index+1).toString().padStart(numberOfDecimalPlaces, '0')}"
+
+				id = existingPuzzles[board.originalValues] ?: -1L
+				if (id == -1L) {
+					// no puzzle found -> insert
+					folderId = ensureFolder(folderInfo)
+					val newId = database.insertPuzzle(this)
+					importedCount += 1
+					existingPuzzles[board.originalValues] = newId
+				} else {
+					// no update needed, due to the fact that no additional information
+					// like note, progress state or history are available.
+					duplicatesCount += 1  // = skipped
+				}
+			}
 			progressUpdate.currentValue += 1
-			database.insertPuzzle(values, ensureFolder(folderInfo))
-			importedCount += 1
 		}
 	}
+
 }

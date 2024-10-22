@@ -1,6 +1,12 @@
 <html>
 <head></head>
 <body>
+  <b>4.1</b>
+  <ul>
+    <li>New: import strategies for duplicates during import.</li>
+    <li>Translation updates.</li>
+    <li>Bugfixes.</li>
+  </ul>
   <b>4.0</b>
   <ul>
     <li>Code rewritten in Kotlin programming language.</li>
