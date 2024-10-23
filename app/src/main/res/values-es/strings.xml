@@ -113,7 +113,10 @@
     <string name="puzzle_inserted">Nuevo puzle guardado</string>
     <string name="puzzle_updated">Puzle actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
-    <string name="puzzles_saved">Puzles guardados en la carpeta %s.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Puzles guardados en la carpeta %s.</item>
+        <item quantity="many">Puzles guardados en la carpeta %s.</item>
+    </plurals>
     <string name="no_puzzles_found">No se han encontrado puzles</string>
     <string name="unknown_import_error">Error desconocido importando puzles, la importación se ha cancelado.</string>
     <string name="invalid_format">Formato no válido, la importación se ha cancelado</string>

@@ -107,7 +107,10 @@
     <string name="puzzle_inserted">Nya pussel har sparats.</string>
     <string name="puzzle_updated">Pusslet har uppdaterats.</string>
     <string name="checking_duplicates">Kollar befintliga Sudoku-pussel…</string>
-    <string name="puzzles_saved">Pusslen har sparats till mappen %s.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Pusslen har sparats till mappen %s.</item>
+        <item quantity="other">Pusslen har sparats till mappen %s.</item>
+    </plurals>
     <string name="no_puzzles_found">Inga pussel hittades.</string>
     <string name="unknown_import_error">Ett okänt fel inträffade under inläsningen av pussel, inläsningen avbröts.
 	</string>

@@ -110,7 +110,10 @@
     <string name="puzzle_inserted">Nouvelle grille sauvegardée.</string>
     <string name="puzzle_updated">Grille mise à jour.</string>
     <string name="checking_duplicates">Vérification des grilles de Sudoku existantes…</string>
-    <string name="puzzles_saved">Grilles sauvegardées dans le dossier %s.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Grilles sauvegardées dans le dossier %s.</item>
+        <item quantity="many">Grilles sauvegardées dans le dossier %s.</item>
+    </plurals>
     <string name="no_puzzles_found">Aucune grille trouvée.</string>
     <string name="unknown_import_error">Erreur inconnue lors de l\'importation des grilles. Importation annulée.</string>
     <string name="invalid_format">Format incorrect. Importation annulée.</string>

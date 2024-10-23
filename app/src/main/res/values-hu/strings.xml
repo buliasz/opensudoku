@@ -111,7 +111,10 @@
     <string name="puzzle_inserted">Új feladvány elmentve</string>
     <string name="puzzle_updated">Új feladvány frissítve</string>
     <string name="checking_duplicates">A meglévő Sudoku rejtvények ellenőrzése…</string>
-    <string name="puzzles_saved">Feladványok a(z) %s mappába mentve</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Feladványok a(z) %s mappába mentve</item>
+        <item quantity="other">Feladványok a(z) %s mappába mentve</item>
+    </plurals>
     <string name="no_puzzles_found">Nem találhatóak feladványok</string>
     <string name="unknown_import_error">Ismeretlen hiba importálás közben; az importálás megszakadt.</string>
     <string name="invalid_format">Érvénytlen formátum; importálás megszakítva.</string>

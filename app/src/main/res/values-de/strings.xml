@@ -103,7 +103,10 @@
     <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert</string>
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
-    <string name="puzzles_saved">Die Rätsel wurden im Ordner %s gespeichert.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Die Rätsel wurden im Ordner %s gespeichert.</item>
+        <item quantity="other">Die Rätsel wurden im Ordner %s gespeichert.</item>
+    </plurals>
     <string name="no_puzzles_found">Keine Rätsel gefunden</string>
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
     <string name="invalid_format">Unbekanntes Format; der Import wurde abgebrochen</string>

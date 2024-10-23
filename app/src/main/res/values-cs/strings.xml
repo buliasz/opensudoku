@@ -110,7 +110,11 @@
     <string name="puzzle_inserted">Nové sudoku bylo uloženo.</string>
     <string name="puzzle_updated">Sudoku bylu upraveno.</string>
     <string name="checking_duplicates">Kontrola existujících sudoku…</string>
-    <string name="puzzles_saved">Sudoku byla uložena do složky %s.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Sudoku byla uložena do složky %s.</item>
+        <item quantity="few">Sudoku byla uložena do složky %s.</item>
+        <item quantity="many">Sudoku byla uložena do složky %s.</item>
+    </plurals>
     <string name="no_puzzles_found">Žádné sudoku nenalezeno.</string>
     <string name="unknown_import_error">V průběhu importu došlo k neznáme chybě, import byl zrušen.</string>
     <string name="invalid_format">Neplatný formát, import byl zrušen.</string>

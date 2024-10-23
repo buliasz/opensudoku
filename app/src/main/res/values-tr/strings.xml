@@ -109,7 +109,10 @@
     <string name="puzzle_inserted">Yeni bulmaca kaydedildi</string>
     <string name="puzzle_updated">Bulmaca güncellendi</string>
     <string name="checking_duplicates">Mevcut Sudoku bulmacalarını kontrol etmek…</string>
-    <string name="puzzles_saved">Bulmacalar %s klasörüne kaydedildi.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Bulmacalar %s klasörüne kaydedildi.</item>
+        <item quantity="other">Bulmacalar %s klasörüne kaydedildi.</item>
+    </plurals>
     <string name="no_puzzles_found">Bulmaca bulunamadı</string>
     <string name="unknown_import_error">Bulmacalar içeri aktarılırken bilinmeyen bir hata oluştu. Aktarım iptal edildi.</string>
     <string name="invalid_format">Geçersiz biçim; içe aktarma iptal edildi</string>

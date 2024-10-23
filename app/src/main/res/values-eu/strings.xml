@@ -111,7 +111,10 @@
     <string name="puzzle_inserted">Sudoku berriak gorde dira</string>
     <string name="puzzle_updated">Sudokua eguneratu da</string>
     <string name="checking_duplicates">Sudokuren buru-hausgarriak aztertuz…</string>
-    <string name="puzzles_saved">Sudokuak %s karpetan gorde dira</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Sudokuak %s karpetan gorde dira</item>
+        <item quantity="other">Sudokuak %s karpetan gorde dira</item>
+    </plurals>
     <string name="no_puzzles_found">Ez da sudokurik aukitu</string>
     <string name="unknown_import_error">Errore ezezagun bat gertatu da sudokuak inportatzean; inportazioa bertan behera utzi da</string>
     <string name="invalid_format">Formatu baliogabea; inportazioa bertan behera utzi da</string>

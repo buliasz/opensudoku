@@ -157,7 +157,7 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 		withContext(Dispatchers.IO) {
 			try {
 				isSuccess = processImportInternal()
-			} catch (e: Exception) {
+			} catch (_: Exception) {
 				importError = context.getString(R.string.unknown_import_error)
 			}
 			withContext(Dispatchers.Main) {
@@ -169,7 +169,7 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 	private fun onPostExecute(isSuccess: Boolean, onImportFinished: KFunction3<Long, Boolean, String, Unit>) {
 		var resultMessage = ""
 		if (isSuccess) {
-			if (foldersUsed.size > 0) resultMessage += context.getString(R.string.puzzles_saved, foldersUsed.joinToString(", "))
+			if (foldersUsed.isNotEmpty()) resultMessage += context.resources.getQuantityString(R.plurals.puzzles_saved, foldersUsed.size, foldersUsed.joinToString(", "))
 			if (importedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.imported_new_puzzles_count, importedCount, importedCount)
 			if (duplicatesCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.skipped_already_existing_puzzles_count, duplicatesCount, duplicatesCount)
 			if (updatedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.updated_existing_puzzles_with_saved_in_progress_games_count, updatedCount, updatedCount)
@@ -187,7 +187,7 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 			try {
 				this.database = database
 				processImport(context)  // let subclass handle the import
-			} catch (e: Exception) {
+			} catch (_: Exception) {
 				importError = context.getString(R.string.invalid_format)
 			}
 		}
