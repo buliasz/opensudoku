@@ -108,7 +108,9 @@
     <string name="puzzle_inserted">新数独已保存</string>
     <string name="puzzle_updated">数独已更新</string>
     <string name="checking_duplicates">正在检查现有的数独谜题…</string>
-    <string name="puzzles_saved">更改已保存到%s分类。</string>
+    <plurals name="puzzles_saved">
+        <item quantity="other">更改已保存到%s分类。</item>
+    </plurals>
     <string name="no_puzzles_found">没有发现数独</string>
     <string name="unknown_import_error">导入数独时发生未知错误，导入已取消。</string>
     <string name="invalid_format">无效格式，导入取消</string>

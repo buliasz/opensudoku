@@ -108,7 +108,10 @@
     <string name="puzzle_inserted">Novos jogos foram salvos.</string>
     <string name="puzzle_updated">Jogos foram atualizados.</string>
     <string name="checking_duplicates">Verificando quebra-cabeças de Sudoku existentes…</string>
-    <string name="puzzles_saved">Jogos foram salvos na pasta %s.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Jogos foram salvos na pasta %s.</item>
+        <item quantity="many">Jogos foram salvos na pasta %s.</item>
+    </plurals>
     <string name="no_puzzles_found">Nenhum jogo encontrado.</string>
     <string name="unknown_import_error">Erro desconhecido ao importar jogos. A importação foi cancelada.</string>
     <string name="invalid_format">Formato inválido. A importação foi cancelada.</string>

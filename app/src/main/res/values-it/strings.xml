@@ -108,7 +108,10 @@
     <string name="puzzle_inserted">Nuovo rompicapo salvato.</string>
     <string name="puzzle_updated">Rompicapo aggiornato.</string>
     <string name="checking_duplicates">Controllare i puzzle di Sudoku esistenti…</string>
-    <string name="puzzles_saved">Rompicapi salvati nella cartella %s.</string>
+    <plurals name="puzzles_saved">
+        <item quantity="one">Rompicapi salvati nella cartella %s.</item>
+        <item quantity="many">Rompicapi salvati nella cartella %s.</item>
+    </plurals>
     <string name="no_puzzles_found">Nessun rompicapo trovato.</string>
     <string name="unknown_import_error">Errore sconosciuto durante importazione rompicapi, importazione annullata.
 	</string>
