@@ -29,19 +29,27 @@
 	</string>
     <string name="localization_contributors_label">Localization Contributors</string>
     <string name="localization_contributors" translatable="false">
-		Rainer Popella\n
-		Vit Hnilica\n
-		Martin Sobola\n
-		Martin Helff\n
+		Bart Uliasz\n
+		ceskyDJ\n
 		Diego Pierotto\n
+        Ettore Atalan\n
+		fabpolli\n
+        gallegonovato\n
 		Gokay Can Kayki\n
-		Paulo Schopf\n
 		Joaquim Pedroto Costa\n
-		@madcrow\n
-		@Tubix\n
-		@ceskyDJ\n
-		@fabpolli\n
-		Bart Uliasz
+        kaajjo\n
+		madcrow\n
+		Martin Helff\n
+		Martin Sobola\n
+        Oğuz Ersen\n
+        ONE\n
+        Óscar García Amor\n
+		Paulo Schopf\n
+		Rainer Popella\n
+        tetify\n
+		Tubix\n
+		Vit Hnilica\n
+        Xavier FORESTIER\n
 	</string>
     <string name="close">Close</string>
     <string name="clear">Clear</string>
