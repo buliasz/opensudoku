@@ -15,7 +15,8 @@
  ~
  ~ You should have received a copy of the GNU General Public License
  ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
- --><resources xmlns:tools="http://schemas.android.com/tools">
+ -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edit puzzle</string>
     <string name="version">Version %s</string>
@@ -23,34 +24,34 @@
     <string name="send_me_bugs">Ideas, fixes etc. are welcome. If you run into a bug, don\'t hesitate to report it on the project\'s homepage.</string>
     <string name="current_developers_label">Open Sudoku Author</string>
     <string name="current_developers" translatable="false">Bart Uliasz
-	</string>
+    </string>
     <string name="old_developers_label">Open Sudoku Authors</string>
     <string name="old_developers" translatable="false">Óscar García Amor, Roman Mašek
-	</string>
+    </string>
     <string name="localization_contributors_label">Localization Contributors</string>
     <string name="localization_contributors" translatable="false">
-		Bart Uliasz\n
-		ceskyDJ\n
-		Diego Pierotto\n
+        Bart Uliasz\n
+        ceskyDJ\n
+        Diego Pierotto\n
         Ettore Atalan\n
-		fabpolli\n
+        fabpolli\n
         gallegonovato\n
-		Gokay Can Kayki\n
-		Joaquim Pedroto Costa\n
+        Gokay Can Kayki\n
+        Joaquim Pedroto Costa\n
         kaajjo\n
-		madcrow\n
-		Martin Helff\n
-		Martin Sobola\n
+        madcrow\n
+        Martin Helff\n
+        Martin Sobola\n
         Oğuz Ersen\n
         ONE\n
         Óscar García Amor\n
-		Paulo Schopf\n
-		Rainer Popella\n
+        Paulo Schopf\n
+        Rainer Popella\n
         tetify\n
-		Tubix\n
-		Vit Hnilica\n
+        Tubix\n
+        Vit Hnilica\n
         Xavier FORESTIER\n
-	</string>
+    </string>
     <string name="close">Close</string>
     <string name="clear">Clear</string>
     <string name="save">Save</string>
@@ -125,14 +126,14 @@
     <string name="help">Help</string>
     <string name="that_is_all">That\'s all</string>
     <string name="first_run_hint">There are several input modes which you can use to fill in the puzzle. In order to help you get familiar with these modes,
-		there will be several hints displayed as you go through them. You can disable these hints in the game settings.
-	</string>
+        there will be several hints displayed as you go through them. You can disable these hints in the game settings.
+    </string>
     <string name="im_popup_hint">You\'re now in the <i>Pop-up</i> input mode. Choose any cell with tap to edit its content. Notice the button in the lower right corner. You can use this button to switch to another input mode.</string>
     <string name="im_insert_on_tap_hint">You\'re now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing.</string>
     <string name="im_select_on_tap_hint">You\'re now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell. Press one of the <i>Central</i> or <i>Corner</i> pencil marks button to toggle the cell\'s pencil marks editing.</string>
     <string name="im_disable_modes_hint">Please remember that you don\'t have to use all input modes. You can disable any of them in the game settings. You can
-		also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt or shift.
-	</string>
+        also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt or shift.
+    </string>
     <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell\'s pencil mark, press number with shift or alt.
 \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game.
 \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog.
@@ -185,14 +186,14 @@
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the
-		last checkpoint?
-	</string>
+        last checkpoint?
+    </string>
     <string name="highlight_similar_cells">Highlight similar cells</string>
     <string name="highlight_similar_cells_summary">Highlight cells with similar values.</string>
     <string name="bidirectional_selection">Bidirectional selection</string>
     <string name="bidirectional_selection_summary">In the \'Insert on cell tap\' input mode, tapping a non-editable cell automatically selects the cell\'s value
-		button.
-	</string>
+        button.
+    </string>
     <string name="contributors_label">Contributors</string>
     <string name="contributors" translatable="false">Sergey Pimanov\n@TacoTheDank\n@steve3424\nChris Lane\nJustin Nordin</string>
     <string name="theme_paper">Paper</string>
@@ -220,15 +221,15 @@
     <string name="do_you_want_to_save_anyway">Press OK if you want to save it anyway.</string>
     <string name="press_ok_to_save">Press OK to save the puzzle.</string>
     <string name="hint_confirm">This will fill in the correct value for the selected cell. Do you
-		want to continue?
-	</string>
+        want to continue?
+    </string>
     <string name="cannot_give_hint">You cannot get a hint for that cell.</string>
     <string name="check_validity">Check validity</string>
     <string name="puzzle_solvable">This puzzle is valid (has only one solution).</string>
     <string name="copy_from_existing_theme">Copy from existing theme</string>
     <string name="theme_default">Dark</string>
     <string name="theme_amoled" translatable="false">AMOLED
-	</string>
+    </string>
     <string name="theme_latte">Caramel Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Sunrise</string>
@@ -249,8 +250,8 @@
     <string name="undo_to_before_mistake">Undo to before mistake</string>
     <string name="no_mistakes_found">The puzzle is still solvable, no mistakes found.</string>
     <string name="undo_to_before_mistake_confirm">Are you sure you want to undo all actions since
-		the last solvable state?
-	</string>
+        the last solvable state?
+    </string>
     <string name="remove_marks_title">Remove pencil marks on number entry</string>
     <string name="remove_marks_summary">Automatically remove pencil marks of the entered value from the same column, row, and box.</string>
     <string name="create_from_single_color">Create from single color</string>
@@ -266,25 +267,25 @@
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="invalid_puzzle_format">Invalid puzzle format</string>
     <string name="invalid_mime_type">Invalid MIME type, please, check your clipboard contents
-	</string>
+    </string>
     <string name="reset_all_puzzles">Reset all</string>
     <string name="reset_all_puzzles_confirm">Are you sure you want to reset all puzzles in this
-		folder?
-	</string>
+        folder?
+    </string>
     <string name="fill_all_marks">Fill in pencil marks with all values</string>
     <string name="sort_order_ascending" translatable="false">ASC
-	</string>
+    </string>
     <string name="sort_order_descending" translatable="false">DESC
-	</string>
+    </string>
     <string name="dark_mode_key" translatable="false">ui_mode</string>
     <string name="dark_mode_title">Interface Mode</string>
     <!-- Options when selecting dark mode -->
-	<string name="dark_mode_light">Light mode</string>
+    <string name="dark_mode_light">Light mode</string>
     <string name="dark_mode_dark">Dark mode</string>
     <string name="dark_mode_system">Use system light/dark mode</string>
     <string name="disabled_by_theme">Selected theme sets the mode</string>
     <!-- Options when selecting similar cells highlighting mode -->
-	<string name="values_only">Values</string>
+    <string name="values_only">Values</string>
     <string name="whole_cells">Cells</string>
     <string name="off">Disabled</string>
     <string name="theme_custom_light">Custom Light Theme</string>
@@ -318,7 +319,7 @@
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Scan puzzle</string>
     <!-- Start of resources for hint / next step -->
-	<string name="hint_level_dialog_title">Choose the hint level</string>
+    <string name="hint_level_dialog_title">Choose the hint level</string>
     <string name="hint_level_1_title">strategy only</string>
     <string name="hint_level_2_title">strategy and values</string>
     <string name="hint_level_3_title">strategy, values and cells</string>
