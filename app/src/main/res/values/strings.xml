@@ -91,7 +91,7 @@
     <string name="reset_puzzle_confirm">Are you sure you want to reset selected puzzle?</string>
     <string name="reset_puzzle">Reset puzzle</string>
     <string name="delete_puzzle">Delete puzzle</string>
-    <string name="filter_active">Filtered: %s</string>
+    <string name="filter_active">Showing only: %s</string>
     <string name="undo">Undo</string>
     <string name="clear_all_marks">Clear all pencil marks</string>
     <string name="fill_in_marks">Fill in pencil marks</string>

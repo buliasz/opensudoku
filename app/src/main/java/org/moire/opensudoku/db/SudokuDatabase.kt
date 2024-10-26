@@ -32,7 +32,6 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.PuzzleListFilter
 import java.io.Closeable
-import java.time.Instant
 import java.util.LinkedList
 
 /**
@@ -216,23 +215,6 @@ GROUP BY p.${Column.STATE}
 				.use { cursor -> if (cursor.moveToFirst()) return@getPuzzle extractSudokuGameFromCursorRow(cursor) }
 		}
 		return null
-	}
-
-	internal fun insertPuzzle(originalValues: String, folderId: Long) {
-		val rowId = db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
-			put(Column.ORIGINAL_VALUES, originalValues)
-			put(Column.CREATED, Instant.now().toEpochMilli())
-			put(Column.LAST_PLAYED, 0)
-			put(Column.STATE, SudokuGame.GAME_STATE_NOT_STARTED)
-			put(Column.MISTAKE_COUNTER, 0)
-			put(Column.TIME, 0)
-			put(Column.USER_NOTE, "")
-			put(Column.COMMAND_STACK, "")
-			put(Column.FOLDER_ID, folderId)
-		})
-		if (rowId < 0) {
-			throw SQLException("Failed to insert puzzle.")
-		}
 	}
 
 	internal fun insertPuzzle(newGame: SudokuGame): Long {
