@@ -85,6 +85,7 @@ class IMControlPanelStatePersister(context: Context) {
 		}
 
 		fun putLong(key: String, value: Long) {
+			check(isEditable) { "StateBundle is not editable" }
 			preferenceEditor!!.putLong(prefix + key, value)
 		}
 

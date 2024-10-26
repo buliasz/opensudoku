@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.gui
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -28,15 +27,14 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.preference.PreferenceManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.importing.AbstractImportTask
-import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import org.moire.opensudoku.gui.importing.OpenSudokuImportTask
 import org.moire.opensudoku.gui.importing.SdmImportTask
 import org.moire.opensudoku.gui.importing.SepbImportTask
@@ -92,9 +90,7 @@ class PuzzleImportActivity : ThemedActivity() {
 		val streamReader: InputStreamReader
 
 		// Read the import strategy to use from the settings
-		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val importStrategyMode = settings.getString(Tag.IMPORT_STRATEGY,"").toString()
-		val importStrategy = ImportStrategyTypes.convertKey2Type(importStrategyMode)
+		val importStrategy = GameSettings(applicationContext).importStrategy
 
 		if (dataUri.scheme == "content") {
 			try {
@@ -207,7 +203,7 @@ class PuzzleImportActivity : ThemedActivity() {
 		val uriExtraName = PuzzleImportActivity::class.qualifiedName + "uri"
 		fun register(activity: ComponentActivity): ActivityResultLauncher<Intent> {
 			return activity.registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-				if (result.resultCode == Activity.RESULT_OK && result.data?.data != null) {
+				if (result.resultCode == RESULT_OK && result.data?.data != null) {
 					val uri = result.data?.data ?: return@registerForActivityResult
 					val importActivity = Intent(activity, PuzzleImportActivity::class.java)
 					importActivity.putExtra(uriExtraName, uri)

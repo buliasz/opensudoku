@@ -26,9 +26,9 @@ import android.view.View
 import android.widget.Button
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
@@ -36,9 +36,6 @@ import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 
 private var firstOnCreate: Boolean = true
-
-@Suppress("HardCodedStringLiteral")
-private const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
 
 class TitleScreenActivity : ThemedActivity() {
 	private lateinit var resumeButton: Button
@@ -57,8 +54,8 @@ class TitleScreenActivity : ThemedActivity() {
 
 		// check the preference to skip the title screen and launch the folder list activity directly
 		if (firstOnCreate) {
-			val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-			val showPuzzleFolderListOnStartup = gameSettings.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
+			val gameSettings = GameSettings(applicationContext)
+			val showPuzzleFolderListOnStartup = gameSettings.isShowPuzzleListOnStartup
 			if (showPuzzleFolderListOnStartup) {
 				startActivity(Intent(this, FolderListActivity::class.java))
 			} else { // show changelog on first run
@@ -76,8 +73,7 @@ class TitleScreenActivity : ThemedActivity() {
 	}
 
 	private fun setupResumeButton() {
-		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val puzzleID = gameSettings.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
+		val puzzleID = GameSettings(applicationContext).recentlyPlayedPuzzleId
 		if (canResume(puzzleID)) {
 			resumeButton.visibility = View.VISIBLE
 			resumeButton.setOnClickListener {

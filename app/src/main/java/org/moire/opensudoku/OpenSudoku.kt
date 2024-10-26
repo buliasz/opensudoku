@@ -19,11 +19,10 @@
 package org.moire.opensudoku
 
 import android.app.Application
-import android.content.SharedPreferences
 import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
 import android.util.Log
-import androidx.preference.PreferenceManager
+import org.moire.opensudoku.game.GameSettings
 
 class OpenSudoku : Application() {
 	init {
@@ -41,20 +40,12 @@ class OpenSudoku : Application() {
 		super.onCreate()
 
 		// Migrate shared preference keys from version to version.
-		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
-		val oldVersion = sharedPreferences.getInt("schema_version", 20240205)
+		val settings = GameSettings(this)
+		val oldVersion = settings.schemaVersion
 		val newVersion = BuildConfig.VERSION_CODE
 		if (oldVersion != newVersion) {
-			upgradeSharedPreferences(sharedPreferences, oldVersion, newVersion)
+			if (BuildConfig.DEBUG) Log.d(javaClass.simpleName, "Upgrading shared preferences: $oldVersion -> $newVersion")
+			settings.schemaVersion = newVersion
 		}
-	}
-
-	private fun upgradeSharedPreferences(
-		sharedPreferences: SharedPreferences, oldVersion: Int, @Suppress("SameParameterValue") newVersion: Int
-	) {
-		if (BuildConfig.DEBUG) Log.d(javaClass.simpleName, "Upgrading shared preferences: $oldVersion -> $newVersion")
-		val editor = sharedPreferences.edit()
-		editor.putInt("schema_version", newVersion)
-		editor.apply()
 	}
 }
