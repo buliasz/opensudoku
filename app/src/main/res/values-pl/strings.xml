@@ -58,7 +58,7 @@
     <string name="reset_puzzle_confirm">Czy na pewno chcesz zresetować wybraną łamigłówkę?</string>
     <string name="reset_puzzle">Zresetuj łamigłówkę</string>
     <string name="delete_puzzle">Usuń łamigłówkę</string>
-    <string name="filter_active">Filter: %s</string>
+    <string name="filter_active">Filtr widoku: %s</string>
     <string name="undo">Cofnij</string>
     <string name="clear_all_marks">Wyczyść wszystkie adnotacje</string>
     <string name="fill_in_marks">Wypełnij adnotacje</string>
