@@ -119,7 +119,7 @@ enum class ImportStrategyTypes(val value: Int) {
 		/**
 		 * This function convert the key from settings to a type.
 		 */
-		fun convertKey2Type(key: String): ImportStrategyTypes {
+		fun convertKey2Type(key: String?): ImportStrategyTypes {
 			return when (key) {
 				"nodup" -> NoDup
 				"clean" -> Clean

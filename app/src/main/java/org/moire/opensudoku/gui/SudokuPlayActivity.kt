@@ -32,14 +32,12 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.PuzzleListActivity.Companion.SHOW_MISTAKE_COUNTER
-import org.moire.opensudoku.gui.PuzzleListActivity.Companion.SHOW_TIME
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams
@@ -52,15 +50,6 @@ import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
-
-private const val DOUBLE_MARKS_ENABLED = "double_marks_enabled"
-private const val HIGHLIGHT_DIRECTLY_WRONG_VALUES = "highlight_directly_wrong_values"
-private const val HIGHLIGHT_INDIRECTLY_WRONG_VALUES = "highlight_indirectly_wrong_values"
-private const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
-private const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
-private const val SHOW_NUMBER_TOTALS = "show_number_totals"
-
-const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 
 class SudokuPlayActivity : ThemedActivity() {
 	private var bellEnabled: Boolean = true
@@ -167,10 +156,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 
 		// save our most recently played puzzle
-		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val editor = gameSettings.edit()
-		editor.putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, sudokuGame.id)
-		editor.apply()
+		GameSettings(applicationContext).recentlyPlayedPuzzleId = sudokuGame.id
 		if (sudokuGame.state == SudokuGame.GAME_STATE_NOT_STARTED) {
 			sudokuGame.start()
 		} else if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
@@ -273,6 +259,24 @@ class SudokuPlayActivity : ThemedActivity() {
 			iconId = R.drawable.ic_info
 			titleId = R.string.well_done
 		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, ::finish) }
+
+		HintLevelDialogFragment.setListener(this) { checkedItemIndex ->
+			val hintLevelTitle = resources.getStringArray(R.array.hint_level_title_list)[checkedItemIndex]
+			val hintLevel = when(hintLevelTitle) {
+				getString(R.string.hint_level_1_title) -> HintLevels.LEVEL1
+				getString(R.string.hint_level_2_title) -> HintLevels.LEVEL2
+				getString(R.string.hint_level_3_title) -> HintLevels.LEVEL3
+				getString(R.string.hint_level_4_title) -> HintLevels.LEVEL4
+				else -> {HintLevels.LEVEL4}
+			}
+			val nextStepHint = NextStepHint(applicationContext, sudokuGame.board, hintLevel)
+			val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
+			val savedHighlightMode = enableHighlightAndSelectFirst(cellsToHighlight)
+			val dialog = NextStepHintDialogFragment()
+			val message = nextStepMsgList[0]
+			// if (hintLevel != HintLevels.LEVEL4) message += "\n\n($hintLevelTitle)"
+			dialog.show(supportFragmentManager, message) { disableHighlight(cellsToHighlight, savedHighlightMode) }
+		}
 	}
 
 	private fun updateUndoButtonState() {
@@ -283,24 +287,24 @@ class SudokuPlayActivity : ThemedActivity() {
 		super.onResume()
 
 		// read game settings
-		val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val screenPadding = gameSettings.getInt("screen_border_size", 0)
+		val settings = GameSettings(applicationContext)
+		val screenPadding = settings.screenBorderSize
 		rootLayout.setPadding(screenPadding, screenPadding, screenPadding, screenPadding)
-		fillInMarksEnabled = gameSettings.getBoolean("fill_in_marks_enabled", false)
-		bellEnabled = gameSettings.getBoolean("bell_enabled", true)
-		val theme = gameSettings.getString("theme", "opensudoku")
+		fillInMarksEnabled = settings.fillInMarksEnabled
+		bellEnabled = settings.bellEnabled
+		val theme = settings.theme
 		if (theme == "custom" || theme == "custom_light") {
 			ThemeUtils.applyCustomThemeToSudokuBoardViewFromSharedPreferences(this, sudokuBoard)
 		} else {
 			sudokuBoard.setAllColorsFromThemedContext(this)
 		}
-		sudokuBoard.highlightDirectlyWrongValues = gameSettings.getBoolean(HIGHLIGHT_DIRECTLY_WRONG_VALUES, true)
-		val checkIndirectErrors = gameSettings.getBoolean(HIGHLIGHT_INDIRECTLY_WRONG_VALUES, true)
+		sudokuBoard.highlightDirectlyWrongValues = settings.highlightDirectlyWrongValues
+		val checkIndirectErrors = settings.highlightIndirectlyWrongValues
 		sudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
-		sudokuBoard.isDoubleMarksEnabled = gameSettings.getBoolean(DOUBLE_MARKS_ENABLED, true)
-		sudokuBoard.highlightTouchedCell = gameSettings.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
-		val highlightSimilarCells = gameSettings.getBoolean("highlight_similar_cells", true)
-		val highlightSimilarMarks = gameSettings.getString("highlight_similar_marks_mode", "values")
+		sudokuBoard.isDoubleMarksEnabled = settings.isDoubleMarksEnabled
+		sudokuBoard.highlightTouchedCell = settings.highlightTouchedCell
+		val highlightSimilarCells = settings.highlightSimilarCells
+		val highlightSimilarMarks = settings.highlightSimilarMarks
 		if (highlightSimilarCells) {
 			sudokuBoard.highlightMode = when (highlightSimilarMarks) {
 				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
@@ -310,32 +314,32 @@ class SudokuPlayActivity : ThemedActivity() {
 		} else {
 			sudokuBoard.highlightMode = HighlightMode.NONE
 		}
-		sudokuGame.isRemoveMarksOnEntry = gameSettings.getBoolean("remove_marks_on_input", true)
+		sudokuGame.isRemoveMarksOnEntry = settings.isRemoveMarksOnInput
 		sudokuGame.isCheckIndirectErrors = checkIndirectErrors
-		isShowTime = gameSettings.getBoolean(SHOW_TIME, true)
-		isShowMistakeCounter = gameSettings.getBoolean(SHOW_MISTAKE_COUNTER, true)
-		isHighlightCompletedValues = gameSettings.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
+		isShowTime = settings.isShowTime
+		isShowMistakeCounter = settings.isShowMistakeCounter
+		isHighlightCompletedValues = settings.isHighlightCompletedValues
 
 		if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
 			sudokuGame.resume()
 			if (isShowTime) gameTimer.start()
 		}
-		val moveCellSelectionOnPress = gameSettings.getBoolean("im_move_right_on_insert_move_right", false)
+		val moveCellSelectionOnPress = settings.isMoveCellSelectionOnPress
 		sudokuBoard.moveCellSelectionOnPress = moveCellSelectionOnPress
 
-		imPopup.isEnabled = gameSettings.getBoolean("im_popup", true)
+		imPopup.isEnabled = settings.isPopupEnabled
 
-		imInsertOnTap.isEnabled = gameSettings.getBoolean("insert_on_tap", true)
-		imInsertOnTap.bidirectionalSelection = gameSettings.getBoolean("bidirectional_selection", true)
-		imInsertOnTap.highlightSimilar = gameSettings.getBoolean("highlight_similar", true)
+		imInsertOnTap.isEnabled = settings.isInsertOnTapEnabled
+		imInsertOnTap.bidirectionalSelection = settings.isBidirectionalSelection
+		imInsertOnTap.highlightSimilar = settings.isHighlightSimilar
 		imInsertOnTap.onSelectedNumberChangedListener = onSelectedNumberChangedListener
 
-		imSelectOnTap.isEnabled = gameSettings.getBoolean("select_on_tap", true)
+		imSelectOnTap.isEnabled = settings.isSelectOnTap
 		imSelectOnTap.isMoveCellSelectionOnPress = moveCellSelectionOnPress
 
-		imControlPanel.showDigitCount = gameSettings.getBoolean(SHOW_NUMBER_TOTALS, false)
+		imControlPanel.showDigitCount = settings.isShowNumberTotals
 		imControlPanel.highlightCompletedValues = isHighlightCompletedValues
-		imControlPanel.isDoubleMarksEnabled = gameSettings.getBoolean(DOUBLE_MARKS_ENABLED, true)
+		imControlPanel.isDoubleMarksEnabled = settings.doubleMarksEnabled
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		imControlPanelStatePersister.restoreState(imControlPanel)
 		if (!sudokuBoard.isReadOnlyPreview) {
@@ -434,10 +438,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 			OptionsMenuItems.SOUND_ACTION.id -> {
 				bellEnabled = !bellEnabled
-				val gameSettings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-				val editor = gameSettings.edit()
-				editor.putBoolean("bell_enabled", bellEnabled)
-				editor.apply()
+				GameSettings(applicationContext).bellEnabled = bellEnabled
 				item.setIcon(if (bellEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off)
 				return true
 			}
@@ -482,6 +483,11 @@ class SudokuPlayActivity : ThemedActivity() {
 
 			OptionsMenuItems.SOLVE_CELL.id -> {
 				solveOneCellValue.show(supportFragmentManager)
+				return true
+			}
+
+			OptionsMenuItems.HINT.id -> {
+				HintLevelDialogFragment().show(supportFragmentManager, OptionsMenuItems.HINT.name)
 				return true
 			}
 		}

@@ -21,8 +21,8 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.SharedPreferences
 import androidx.appcompat.app.AlertDialog
-import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.GameSettings
 import java.util.LinkedList
 import java.util.Queue
 
@@ -33,13 +33,13 @@ class HintsQueue(private val context: Context) {
 	private var oneTimeHintsEnabled: Boolean
 
 	init {
-		val gameSettings = PreferenceManager.getDefaultSharedPreferences(context)
-		gameSettings.registerOnSharedPreferenceChangeListener { sharedPreferences: SharedPreferences, key: String? ->
+		val settings = GameSettings(context)
+		settings.registerOnSharedPreferenceChangeListener { sharedPreferences: SharedPreferences, key: String? ->
 			if (key == "show_hints") {
 				oneTimeHintsEnabled = sharedPreferences.getBoolean("show_hints", true)
 			}
 		}
-		oneTimeHintsEnabled = gameSettings.getBoolean("show_hints", true)
+		oneTimeHintsEnabled = settings.isShowHints
 
 		//processQueue();
 		val hintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }

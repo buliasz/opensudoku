@@ -21,7 +21,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.Menu
@@ -33,13 +32,12 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.SudokuBoard
-import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.fragments.CopyToClpDialogFragment
 import org.moire.opensudoku.gui.fragments.DeletePuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.EditUserNoteDialogFragment
@@ -85,23 +83,23 @@ class PuzzleListActivity : ThemedActivity() {
 		require(intent.hasExtra(Tag.FOLDER_ID)) { "No '${Tag.FOLDER_ID}' extra provided, exiting." }
 		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
-		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+		val settings = GameSettings(applicationContext)
 		listFilter = PuzzleListFilter(applicationContext).apply {
-			showStateNotStarted = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
-			showStatePlaying = settings.getBoolean(FILTER_STATE_PLAYING, true)
-			showStateCompleted = settings.getBoolean(FILTER_STATE_SOLVED, true)
+			showStateNotStarted = settings.isShowNotStarted
+			showStatePlaying = settings.isShowPlaying
+			showStateCompleted = settings.isShowCompleted
 		}
 
 		listSorter = PuzzleListSorter().apply {
-			sortType = settings.getInt(SORT_TYPE, PuzzleListSorter.SORT_BY_CREATED)
-			isAscending = (settings.getBoolean(SORT_ORDER, false))
+			sortType = settings.sortType
+			isAscending = settings.isSortAscending
 		}
 
 		updateTitle()
 		updateFilterStatus()
 
-		val isShowTime = settings.getBoolean(SHOW_TIME, true)
-		val isShowMistakesCount = settings.getBoolean(SHOW_MISTAKE_COUNTER, true)
+		val isShowTime = settings.isShowTime
+		val isShowMistakesCount = settings.isShowMistakeCounter
 		val puzzlesCursor = database.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder)
 		adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount)
 		clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
@@ -125,7 +123,7 @@ class PuzzleListActivity : ThemedActivity() {
 		}
 	}
 
-	private fun registerDialogs(settings: SharedPreferences) {
+	private fun registerDialogs(settings: GameSettings) {
 		ResetPuzzleDialogFragment.setListener(this) {
 			val puzzle = database.getPuzzle(ResetPuzzleDialogFragment.puzzleID)!!
 			puzzle.reset()
@@ -133,24 +131,23 @@ class PuzzleListActivity : ThemedActivity() {
 			updateList()
 		}
 		DeletePuzzleDialogFragment.setListener(this) {
-			val mostRecentId = settings.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
+			val mostRecentId = settings.recentlyPlayedPuzzleId
 			if (DeletePuzzleDialogFragment.puzzleId == mostRecentId) {
-				settings.edit().remove(MOST_RECENTLY_PLAYED_PUZZLE_ID).apply()
+				settings.recentlyPlayedPuzzleId = 0
 			}
 			database.deletePuzzle(DeletePuzzleDialogFragment.puzzleId)
 			updateList()
 		}
 		FilterDialogFragment.setListener(this) {
-			settings.edit()
-				.putBoolean(FILTER_STATE_NOT_STARTED, FilterDialogFragment.listFilter.showStateNotStarted)
-				.putBoolean(FILTER_STATE_PLAYING, FilterDialogFragment.listFilter.showStatePlaying)
-				.putBoolean(FILTER_STATE_SOLVED, FilterDialogFragment.listFilter.showStateCompleted)
-				.apply()
+			settings.isShowNotStarted = FilterDialogFragment.listFilter.showStateNotStarted
+			settings.isShowPlaying = FilterDialogFragment.listFilter.showStatePlaying
+			settings.isShowCompleted = FilterDialogFragment.listFilter.showStateCompleted
 			listFilter = FilterDialogFragment.listFilter
 			updateList()
 		}
 		SortDialogFragment.setListener(this) { sortType, isAscending ->
-			settings.edit().putInt(SORT_TYPE, sortType).putBoolean(SORT_ORDER, isAscending).apply()
+			settings.sortType = sortType
+			settings.isSortAscending = isAscending
 			listSorter.sortType = sortType
 			listSorter.isAscending = isAscending
 			updateList()
@@ -336,9 +333,9 @@ class PuzzleListActivity : ThemedActivity() {
 	private fun updateList() {
 		updateTitle()
 		updateFilterStatus()
-		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		val isShowTime = settings.getBoolean(SHOW_TIME, true)
-		val isShowMistakesCount = settings.getBoolean(SHOW_MISTAKE_COUNTER, true)
+		val settings = GameSettings(applicationContext)
+		val isShowTime = settings.isShowTime
+		val isShowMistakesCount = settings.isShowMistakeCounter
 		adapter.updateGameList(database.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount)
 	}
 
@@ -367,14 +364,6 @@ class PuzzleListActivity : ThemedActivity() {
 
 	@Suppress("HardCodedStringLiteral")
 	companion object {
-		const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
-		const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
-		const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
-		const val SORT_TYPE = "sort_type"
-		const val SORT_ORDER = "sort_order"
-		const val SHOW_TIME = "show_time"
-		const val SHOW_MISTAKE_COUNTER = "show_mistake_counter"
-
 		enum class OptionsMenuItems(
 			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
 		) : OptionsMenuItem {
