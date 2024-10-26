@@ -86,7 +86,7 @@ class PuzzleListActivity : ThemedActivity() {
 		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
 		val settings = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-		listFilter = PuzzleListFilter().apply {
+		listFilter = PuzzleListFilter(applicationContext).apply {
 			showStateNotStarted = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
 			showStatePlaying = settings.getBoolean(FILTER_STATE_PLAYING, true)
 			showStateCompleted = settings.getBoolean(FILTER_STATE_SOLVED, true)
@@ -243,7 +243,7 @@ class PuzzleListActivity : ThemedActivity() {
 		when (item.itemId) {
 			ContextMenuItems.EDIT.id -> {
 				val i = Intent(this, PuzzleEditActivity::class.java)
-				i.setAction(Intent.ACTION_EDIT)
+                i.action = Intent.ACTION_EDIT
 				i.putExtra(Tag.PUZZLE_ID, adapter.selectedGameId)
 				startActivity(i)
 				return true
