@@ -54,9 +54,8 @@ class NextStepHintDialogFragment : DialogFragment() {
 		onDismissCallback?.invoke()
 	}
 
-	fun show(manager: FragmentManager, newMessage: String, onDismiss: (() -> Unit)) {
+	fun showMessage(manager: FragmentManager, newMessage: String) {
 		message = newMessage
-		onDismissCallback = onDismiss
 		show(manager, this.javaClass.simpleName)
 	}
 

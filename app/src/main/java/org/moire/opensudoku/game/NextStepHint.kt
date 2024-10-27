@@ -248,7 +248,7 @@ class NextStepHint(private val context: Context,
 	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
 
 
-	fun getNextStepHint(): Pair<List<String>, Map<HintHighlight, List<Cell>>> {
+	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Cell>>> {
 
 		if (!checkCellsForWrongValue()
 
@@ -280,7 +280,7 @@ class NextStepHint(private val context: Context,
 			msgList.add(context.getString(R.string.hint_no_step_found))
 		}
 
-		return msgList.reversed() to cellsToHighlight
+		return msgList.last() to cellsToHighlight
 	}
 
 	/**
