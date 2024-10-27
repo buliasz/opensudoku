@@ -110,15 +110,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 	}
 
 	private fun prepareGamePreviewView(board: SudokuBoardView) {
-		val highlightSimilarCells = settings!!.highlightSimilarCells
-		val highlightSimilarMarks = settings!!.highlightSimilarMarks
-		if (highlightSimilarCells) {
-			board.highlightMode = when (highlightSimilarMarks) {
-				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
-				"cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
-				else -> HighlightMode.NUMBERS
-			}
-		}
+		board.highlightMode = settings!!.highlightMode
 		board.onCellSelectedListener = { cell: Cell? -> board.highlightedValue = cell?.value ?: 0 }
 		ThemeUtils.prepareBoardPreviewView(board)
 		updateThemePreview()

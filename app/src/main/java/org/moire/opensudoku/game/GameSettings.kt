@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.gui.PuzzleListSorter
+import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import org.moire.opensudoku.utils.CustomTheme
@@ -94,10 +95,6 @@ class GameSettings(applicationContext: Context) {
         }
 
     // Boolean
-    val highlightSimilarCells: Boolean
-        get() {
-            return preferences.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
-        }
     val fillInMarksEnabled: Boolean
         get() {
             return preferences.getBoolean(FILL_IN_MARKS_ENABLED, false)
@@ -218,10 +215,6 @@ class GameSettings(applicationContext: Context) {
         get() {
             return preferences.getString(THEME, OPENSUDOKU) ?: OPENSUDOKU
         }
-    val highlightSimilarMarks: String
-        get() {
-            return preferences.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, VALUES) ?: VALUES
-        }
     var uiMode: String
         get() {
             return preferences.getString(CUSTOM_THEME_UI_MODE, SYSTEM) ?: SYSTEM
@@ -235,6 +228,19 @@ class GameSettings(applicationContext: Context) {
         get() {
             val importStrategyMode = preferences.getString(Tag.IMPORT_STRATEGY, "")
             return ImportStrategyTypes.convertKey2Type(importStrategyMode)
+        }
+
+    val highlightMode: HighlightMode
+        get() {
+            return if (preferences.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)) {
+                when (preferences.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, VALUES)) {
+                    "values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
+                    "cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
+                    else -> HighlightMode.NUMBERS
+                }
+            } else {
+                HighlightMode.NONE
+            }
         }
 
     fun registerOnSharedPreferenceChangeListener(function: SharedPreferences. OnSharedPreferenceChangeListener) {

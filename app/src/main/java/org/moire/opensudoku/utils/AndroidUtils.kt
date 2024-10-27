@@ -23,11 +23,13 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.provider.OpenableColumns
 import android.view.ContextMenu
 import android.view.Menu
 import android.view.MenuItem
 import java.io.File
+import java.io.Serializable
 
 object AndroidUtils {
 	/**
@@ -113,5 +115,14 @@ internal fun Menu.addAll(entries: List<OptionsMenuItem>) {
 		if (entry.isAction) {
 			item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
 		}
+	}
+}
+
+@Suppress("DEPRECATION")
+inline fun <reified T : Serializable> Bundle.getSerializableUniversal(key: String): T? {
+	return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+		getSerializable(key, T::class.java)
+	} else {
+		getSerializable(key) as? T
 	}
 }

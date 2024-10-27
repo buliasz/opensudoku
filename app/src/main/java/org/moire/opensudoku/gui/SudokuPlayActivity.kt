@@ -50,6 +50,10 @@ import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
+import org.moire.opensudoku.utils.getSerializableUniversal
+import java.io.Serializable
+import kotlin.collections.component1
+import kotlin.collections.component2
 
 class SudokuPlayActivity : ThemedActivity() {
 	private var bellEnabled: Boolean = true
@@ -78,6 +82,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var solvePuzzleDialog: SimpleDialog
 	private lateinit var solveOneCellValue: SimpleDialog
 	private lateinit var puzzleSolvedDialog: SimpleDialog
+	private var highlightedCells: HighlightedCells? = null
 
 	/**
 	 * Occurs when puzzle is solved.
@@ -270,13 +275,12 @@ class SudokuPlayActivity : ThemedActivity() {
 				else -> {HintLevels.LEVEL4}
 			}
 			val nextStepHint = NextStepHint(applicationContext, sudokuGame.board, hintLevel)
-			val (nextStepMsgList, cellsToHighlight) = nextStepHint.getNextStepHint()
-			val savedHighlightMode = enableHighlightAndSelectFirst(cellsToHighlight)
-			val dialog = NextStepHintDialogFragment()
-			val message = nextStepMsgList[0]
+			val (message, cellsToHighlight) = nextStepHint.getNextStepHint()
+			highlightCellsAndSelectFirst(cellsToHighlight)
 			// if (hintLevel != HintLevels.LEVEL4) message += "\n\n($hintLevelTitle)"
-			dialog.show(supportFragmentManager, message) { disableHighlight(cellsToHighlight, savedHighlightMode) }
+			NextStepHintDialogFragment().showMessage(supportFragmentManager, message)
 		}
+		NextStepHintDialogFragment.onDismissCallback = ::disableHighlight
 	}
 
 	private fun updateUndoButtonState() {
@@ -303,17 +307,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
 		sudokuBoard.isDoubleMarksEnabled = settings.isDoubleMarksEnabled
 		sudokuBoard.highlightTouchedCell = settings.highlightTouchedCell
-		val highlightSimilarCells = settings.highlightSimilarCells
-		val highlightSimilarMarks = settings.highlightSimilarMarks
-		if (highlightSimilarCells) {
-			sudokuBoard.highlightMode = when (highlightSimilarMarks) {
-				"values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
-				"cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
-				else -> HighlightMode.NUMBERS
-			}
-		} else {
-			sudokuBoard.highlightMode = HighlightMode.NONE
-		}
+		sudokuBoard.highlightMode = settings.highlightMode
 		sudokuGame.isRemoveMarksOnEntry = settings.isRemoveMarksOnInput
 		sudokuGame.isCheckIndirectErrors = checkIndirectErrors
 		isShowTime = settings.isShowTime
@@ -346,6 +340,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			sudokuBoard.invokeOnCellSelected()
 		}
 		updateTime()
+		highlightedCells?.let {  highlightCellsAndSelectFirst(it.cells) }
 	}
 
 	override fun onPause() {
@@ -371,6 +366,12 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		sudokuGame.saveState(outState)
 		gameTimer.saveState(outState)
+		outState.putSerializable("highlighted_cells", highlightedCells)
+	}
+
+	override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+		super.onRestoreInstanceState(savedInstanceState)
+		highlightedCells = savedInstanceState.getSerializableUniversal<HighlightedCells>("highlighted_cells")
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -494,19 +495,24 @@ class SudokuPlayActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
-	private fun enableHighlightAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Cell>>): HighlightMode {
-		val savedHighlightMode = sudokuBoard.highlightMode
+	private fun highlightCellsAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Cell>>) {
 		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
 
 		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let(::selectCell)
-		cellsToHighlight.forEach { (highlight, cellList) -> cellList.forEach { it.hintHighlight = highlight } }
+		cellsToHighlight.forEach { (highlight, cellList) -> cellList.forEach {
+			sudokuBoard.board.getCell(it.rowIndex, it.columnIndex).hintHighlight = highlight // cell object could be recreated in the meantime
+		} }
 
-		return savedHighlightMode
+		highlightedCells = HighlightedCells(cellsToHighlight)
 	}
 
-	private fun disableHighlight(cellsToHighlight: Map<HintHighlight, List<Cell>>, newHighlightMode: HighlightMode) {
-		cellsToHighlight.forEach { (_, cellList) -> cellList.forEach { it.hintHighlight = HintHighlight.NONE } }
-		sudokuBoard.highlightMode = newHighlightMode
+	private fun disableHighlight() {
+		highlightedCells?.let {
+			it.cells.forEach { (_, cellList) -> cellList.forEach {
+				sudokuBoard.board.getCell(it.rowIndex, it.columnIndex).hintHighlight = HintHighlight.NONE // cell object could be recreated in the meantime
+			} }
+			sudokuBoard.highlightMode = GameSettings(applicationContext).highlightMode
+		}
 	}
 
 	private fun restartGame() {
@@ -584,3 +590,5 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 	}
 }
+
+class HighlightedCells(val cells: Map<HintHighlight, List<Cell>>) : Serializable

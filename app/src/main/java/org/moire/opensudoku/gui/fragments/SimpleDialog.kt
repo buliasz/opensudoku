@@ -22,7 +22,6 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.content.DialogInterface.BUTTON_NEGATIVE
 import android.content.DialogInterface.BUTTON_POSITIVE
-import android.os.Build
 import android.os.Bundle
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -33,6 +32,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
+import org.moire.opensudoku.utils.getSerializableUniversal
 import java.io.Serial
 import java.io.Serializable
 
@@ -72,15 +72,7 @@ class SimpleDialog(params: DialogParams? = null) : DialogFragment(), DialogInter
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		if (savedInstanceState != null) {
-			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-				@Suppress("HardCodedStringLiteral")
-				params = savedInstanceState.getSerializable("params", DialogParams::class.java)!!
-			} else {
-				@Suppress("HardCodedStringLiteral", "DEPRECATION")
-				params = savedInstanceState.getSerializable("params") as DialogParams
-			}
-		}
+        savedInstanceState?.getSerializableUniversal<DialogParams>("params")?.let { params = it }
 	}
 
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
