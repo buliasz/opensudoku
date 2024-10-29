@@ -55,7 +55,7 @@
     <string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Rätsel wirklich zurücksetzen?</string>
     <string name="reset_puzzle">Rätsel zurücksetzen</string>
     <string name="delete_puzzle">Rätsel löschen</string>
-    <string name="filter_active">Gefiltert: %s</string>
+    <string name="filter_active">Zeige nur: %s</string>
     <string name="undo">Rückgängig</string>
     <string name="clear_all_marks">Alle Kandidaten löschen</string>
     <string name="fill_in_marks">Kandidaten eintragen</string>
@@ -104,8 +104,8 @@
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
     <plurals name="puzzles_saved">
-        <item quantity="one">Die Rätsel wurden im Ordner %s gespeichert.</item>
-        <item quantity="other">Die Rätsel wurden im Ordner %s gespeichert.</item>
+        <item quantity="one">Zielverzeichnis: %s .</item>
+        <item quantity="other">Zielverzeichnisse: %s .</item>
     </plurals>
     <string name="no_puzzles_found">Keine Rätsel gefunden</string>
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
