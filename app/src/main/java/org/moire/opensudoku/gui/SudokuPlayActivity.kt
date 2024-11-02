@@ -340,7 +340,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			sudokuBoard.invokeOnCellSelected()
 		}
 		updateTime()
-		highlightedCells?.let {  highlightCellsAndSelectFirst(it.cells) }
+		highlightedCells?.let {  highlightCellsAndSelectFirst(it.cellsLocations) }
 	}
 
 	override fun onPause() {
@@ -495,24 +495,26 @@ class SudokuPlayActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
-	private fun highlightCellsAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Cell>>) {
+	private fun highlightCellsAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Pair<Int, Int>>>) {
 		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
 
-		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let(::selectCell)
+		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { sudokuBoard.moveCellSelectionTo(it.first, it.second) }
 		cellsToHighlight.forEach { (highlight, cellList) -> cellList.forEach {
-			sudokuBoard.board.getCell(it.rowIndex, it.columnIndex).hintHighlight = highlight // cell object could be recreated in the meantime
+			sudokuBoard.board.getCell(it.first, it.second).hintHighlight = highlight // cell object could be recreated in the meantime
 		} }
 
 		highlightedCells = HighlightedCells(cellsToHighlight)
 	}
 
 	private fun disableHighlight() {
+		val configuredHighlightMode = GameSettings(applicationContext).highlightMode
 		highlightedCells?.let {
-			it.cells.forEach { (_, cellList) -> cellList.forEach {
-				sudokuBoard.board.getCell(it.rowIndex, it.columnIndex).hintHighlight = HintHighlight.NONE // cell object could be recreated in the meantime
+			it.cellsLocations.forEach { (_, cellList) -> cellList.forEach {
+				sudokuBoard.board.getCell(it.first, it.second).hintHighlight = HintHighlight.NONE // cell object could be recreated in the meantime
 			} }
-			sudokuBoard.highlightMode = GameSettings(applicationContext).highlightMode
+			sudokuBoard.highlightMode = configuredHighlightMode
 		}
+		highlightedCells = null
 	}
 
 	private fun restartGame() {
@@ -591,4 +593,4 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 }
 
-class HighlightedCells(val cells: Map<HintHighlight, List<Cell>>) : Serializable
+class HighlightedCells(val cellsLocations: Map<HintHighlight, List<Pair<Int, Int>>>) : Serializable
