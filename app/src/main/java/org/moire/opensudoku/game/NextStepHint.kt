@@ -39,15 +39,15 @@
  * Check to be done up front:
  *
  * 	- Check cells for wrong values
- * 			"Wrong value: {9} in [r5c7]"
+ * 			"Wrong value: {9} -> [r5c7]"
  * 			"-> enter value {4} into [r5c7]"
  *
  * 	- Check central marks for missing of the solution value for the cell
- * 			"Missing Candidate: {5} in [r3c6]"
+ * 			"Missing Candidate: {5} -> [r3c6]"
  * 			"-> add candidate {5} into [r3c6]"
  *
  *  - Check central marks for obsolete value
- *  		"Obsolete candidate: {6} in [r5c9]"
+ *  		"Obsolete candidate: {6} -> [r5c9]"
  *  		"-> remove candidate {6} from [r5c9]"
  *
  *  Strategies used to reduce the candidates and to find a value for a cell:
@@ -65,69 +65,70 @@
  * 			"-> enter value {5} into [r5c2]"
  *
  * 	- Check for naked / locked pair
- * 			"Naked Pair: {1,3} in (r4) / [r4c1,r4c4]"
+ * 			"Naked Pair: {1,3} -> (r4) / [r4c1,r4c4]"
  * 			"-> remove {1} from [r4c2,r4c9]"
  * 			"-> remove {3} from [r4c5,r4c9]"
- * 			"Locked Pair: {1,3} in (r4,b4) / [r4c1,r4c3]"
+ * 			"Locked Pair: {1,3} -> (r4,b4) / [r4c1,r4c3]"
  * 			"-> remove {1} from [r4c2,r4c9,r5c1]"
  * 			"-> remove {3} from [r4c5,r4c9]"
  *
  * 	- Check for hidden pair
- * 			|Hidden Pair: {2,4} in c3 / [r4c3,r5c3]
- * 			|-> remove 3 from [r5c3 ]
- * 			|-> remove 5 from [r4c3 ]
- * 			|-> remove 6 from [r4c3,r5c3]
- * 			|-> remove 7 from [r5c3 ]
+ * 			"Hidden Pair: {2,4} -> (c3) / [r4c3,r5c3]"
+ * 			"-> remove 3 from [r5c3]"
+ * 			"-> remove 5 from [r4c3]"
+ * 			"-> remove 6 from [r4c3,r5c3]"
+ * 			"-> remove 7 from [r5c3]"
  *
  * 	- Check for pointing pairs and triples
- * 			|Pointing Pair: 8 in b2 / c4 / [r1c4,r3c4]
- * 		    |-> remove 8 from [r6c4 ]
- * 			|Pointing Triple: 8 in b2 / c4 / [r1c4,r2c4,r3c4]
- * 		    |-> remove 8 from [r4c4,r5c4,r6c4]
+ * 			"Pointing Pair: {8} -> (b2,c4) / [r1c4,r3c4]"
+ * 		    "-> remove {8} from [r6c4]"
+ * 			"Pointing Triple: {8} -> (b2,c4] / [r1c4,r2c4,r3c4]"
+ * 		    "-> remove {8} from [r4c4,r5c4,r6c4]"
 
  * 	- Check for claiming pairs and triples  (box line reduction)
- * 			|Claiming Pair: 4 in b1 / c3 / [r1c3,r2c3]
- * 		    |-> remove 4 from [r1c2,r2c2]
- * 			|Claiming Triple: 4 in b2 / r1 / [r1c4,r1c5,r1c6]
- * 		    |-> remove 4 from [r2c4,r3c4]
+ * 			"Claiming Pair: {4} -> (b1,c3) / [r1c3,r2c3]
+ * 		    "-> remove {4} from [r1c2,r2c2]
+ * 			"Claiming Triple: {4} -> (b2,r1) / [r1c4,r1c5,r1c6]
+ * 		    "-> remove {4} from [r2c4,r3c4]
  *
  * 	- Check for naked / locked triples
- * 			"Naked Triple: {1,2,3} in (r4) / [r4c1,r4c2,r4c3]"
+ * 			"Naked Triple: {1,2,3} -> (r4) / [r4c1,r4c2,r4c3]"
  * 			"-> remove {2} from [r4c5,r4c7]"
  * 			"-> remove {3} from [r4c8]"
- * 			"Locked Triple: {1,2,3} in (r4,b4) / [r4c1,r4c2,r4c3]"
+ * 			"Locked Triple: {1,2,3} -> (r4,b4) / [r4c1,r4c2,r4c3]"
  * 			"-> remove {1} from [r4c6,r4c9,r5c1]"
  * 			"-> remove {3} from [r4c5,r6c1]"
  *
  * 	- Check for hidden triples
- * 			|Hidden Triple: {2,4,5} in b7 / [r8c2,r9c2,r9c3]
- * 			|-> remove 1 from [r9c2 ]
- * 			|-> remove 6 from [r9c3 ]
+ * 			"Hidden Triple: {2,4,5} -> (b7) / [r8c2,r9c2,r9c3]"
+ * 			"-> remove 1 from [r9c2]"
+ * 			"-> remove 6 from [r9c3]"
  *
  * 	- Check for naked quads
- * 			"Naked Quad: {1,5,6,8} in (b1) / [r1c1,r2c1,r2c2,r3c1]"
+ * 			"Naked Quad: {1,5,6,8} -> (b1) / [r1c1,r2c1,r2c2,r3c1]"
  * 			"-> remove {5} from [r1c2,r1c3,r2c3]"
  * 			"-> remove {6} from [r2c3,r3c3]"
  * 			"-> remove {8} from [r2c3]"
  *
  * 	- Check for hidden quads
- * 			|Hidden Quad: {2,4,5,8} in b8 / [r7c5,r7c6,r8c5r8c6]
- * 			|-> remove 3 from [r7c5 ]
- * 			|-> remove 6 from [r7c5,r8c5]
+ * 			"Hidden Quad: {2,4,5,8} -> (b8) / [r7c5,r7c6,r8c5r8c6]"
+ * 			"-> remove {3} from [r7c5]"
+ * 			"-> remove {6} from [r7c5,r8c5]"
  *
  * 	- Check for x-wings, row (R) and column (C)
- *          |X-Wing_R: 5 in [r2c1,r2c5,r5c1,r5c5]
- *          |-> remove 1 from [r3c1]
- *          |-> remove 1 from [r4c5,r7c5]
- *          |X-Wing_C: 1 in [r2c1,r5c1,r2c5,r5c5]
- *          |-> remove 1 from [r2c4,r2c8]
- *          |-> remove 1 from [r5c3,r5c7,r5c9]
+ *          "X-Wing (R): {5} -> [r2c1,r2c5,r5c1,r5c5]"
+ *          "-> remove {5} from [r3c1]"
+ *          "-> remove {5} from [r4c5,r7c5]"
+ *          "X-Wing (C): {1} -> [r2c1,r5c1,r2c5,r5c5]"
+ *          "-> remove {1} from [r2c4,r2c8]"
+ *          "-> remove {1} from [r5c3,r5c7,r5c9]"
  *
- * 	- Check for y-wings
- *          |Y-Wing: pivot = r1c2 with {3,8}
- *          |    wing = r9c2 with {3,4}
- *          |    wing = r2c3 with {8,4}
- *          |-> remove 4 from [r8c3]
+ * 	- Check for xy-wings
+ *          "Y-Wing:"
+ *          "  XY = {3,8} -> [r1c2]"
+ *          "  XZ = {3,4} -> [r9c2]"
+ *          "  YZ = {8,4} -> [r2c3]"
+ *          "-> remove {4} from [r8c3]"
  *
  *  - ...
  *
@@ -138,7 +139,7 @@
  *  	- check central marks for obsolete value
  *
  *  - implemented:
- *  	- full house
+ *  	- full house / last digit
  *  	- naked single
  *  	- hidden single
  *  	- naked group
@@ -152,11 +153,12 @@
  *  	- pointing pairs and triples  (line -> box reduction) Locked Candidates Type 1
  *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings
- *  	- y-wings (xy-wings)
+ *  	- xy-wings
  *
  *  - not yet implemented:
  *  	- swordfish
- *  	- xyz-wings
+ *  	- xyz-wing
+ *  	- wxyz-wing
  *  	- rectangle elimination
  *
  * The next step will returned only as a message from type string.
@@ -169,6 +171,8 @@ package org.moire.opensudoku.game
 
 import android.content.Context
 import org.moire.opensudoku.R
+import kotlin.collections.component1
+import kotlin.collections.component2
 
 /** enum class for the hint level to be used
  *
@@ -234,7 +238,8 @@ class NextStepHint(private val context: Context,
 				   private val board: SudokuBoard,
 	               private val hintLevel: HintLevels) {
 
-	private val msgList = mutableListOf<String>()
+	private var hintMessage = ""
+
 	/** cellsToHighlight
 		cellsToHighlight contains for each map all cells even if they are also in another map
 	    Example for "hidden pairs":
@@ -244,9 +249,6 @@ class NextStepHint(private val context: Context,
 		The program logic to highlight the cells must take care of this.
 	*/
 	private val cellsToHighlight = mutableMapOf<HintHighlight, List<Cell>>()
-
-	private val groupSizeNames = listOf("null", "Single", "Pair", "Triple", "Quad")
-
 
 	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Cell>>> {
 
@@ -274,13 +276,13 @@ class NextStepHint(private val context: Context,
 
 			&& !checkForXWing()
 
-			&& !checkForYWing()
+			&& !checkForXYWing()
 
 		) {
-			msgList.add(context.getString(R.string.hint_no_step_found))
+			hintMessage = context.getString(R.string.hint_no_step_found)
 		}
 
-		return msgList.last() to cellsToHighlight
+		return hintMessage to cellsToHighlight
 	}
 
 	/**
@@ -294,16 +296,14 @@ class NextStepHint(private val context: Context,
 				if (!cell.isEditable) return@forCells // cell was given
 				if (cell.value == 0) return@forCells // cell is empty
 				if (cell.value != cell.solution) {
-					msgList.add(
+					hintMessage =
 						context.getString(R.string.hint_wrong_value,
 							"{${cell.value}}", "[${getCellAdr(cell)}]", "{${cell.solution}}")
-					)
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return@checkCellsForWrongValue true
 				}
 			}
 		}
-		msgList.add("Check for wrong cell value done")
 		return false
 	}
 
@@ -318,15 +318,14 @@ class NextStepHint(private val context: Context,
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
 				if (!cell.centralMarks.hasNumber(cell.solution)) {
-					msgList.add(
+					hintMessage =
 						context.getString(R.string.hint_missing_candidate,
-							"{${cell.solution}}", "[${getCellAdr(cell)}]"))
+							"{${cell.solution}}", "[${getCellAdr(cell)}]")
 					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
 					return@checkCandidatesForMissingSolutionValue true
 				}
 			}
 		}
-		msgList.add("Check for missing candidates done")
 		return false
 	}
 
@@ -347,10 +346,9 @@ class NextStepHint(private val context: Context,
 				for (candidate in cell.centralMarks.marksValues) {
 					for (group in arrayOf(rowCells, colCells, boxCells)) {
 						if ((group ?: continue).contains(candidate)) {
-							msgList.add(
+							hintMessage =
 								context.getString(R.string.hint_obsolete_candidate,
 									"{${candidate}}", "[${getCellAdr(cell)}]")
-							)
 							cellsToHighlight[HintHighlight.REGION] = group.cells.toList()
 							cellsToHighlight[HintHighlight.CAUSE] = group.cells
 								.filter { it.value == candidate }
@@ -362,12 +360,11 @@ class NextStepHint(private val context: Context,
 				}
 			}
 		}
-		msgList.add("Check candidates for obsolete value done")
 		return false
 	}
 
 	/**
-	 * strategy: full house
+	 * strategy: full house / last digit
 	 *
 	 * last cell in a house (row, column or box) without a value
 	 */
@@ -390,21 +387,19 @@ class NextStepHint(private val context: Context,
 				val emptyCell = cellsToCheck.elementAt(0)
 				val strategyName = context.getString(R.string.hint_strategy_full_house)
 				when(hintLevel) {
-					HintLevels.LEVEL1 -> { msgList.add(strategyName) }
-					HintLevels.LEVEL2 -> { msgList.add("$strategyName: {${emptyCell.solution}}") }
+					HintLevels.LEVEL1 -> { hintMessage = strategyName }
+					HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${emptyCell.solution}}" }
 					HintLevels.LEVEL3 -> {
-						msgList.add( "$strategyName: {${emptyCell.solution}}"
-							+ " \u27A0 (${houseType.houseAdr(emptyCell)})"
-						)
+						hintMessage = "$strategyName: {${emptyCell.solution}}" +
+							" \u27A0 (${houseType.houseAdr(emptyCell)})"
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell)
 					}
 					HintLevels.LEVEL4 -> {
-						msgList.add( "$strategyName: {${emptyCell.solution}}"
-							+ " \u27A0 (${houseType.houseAdr(emptyCell)})" + "\n"
-							+ context.getString(R.string.hint_enter_value_into,
+						hintMessage = "$strategyName: {${emptyCell.solution}}" +
+							" \u27A0 (${houseType.houseAdr(emptyCell)})" + "\n" +
+							context.getString(R.string.hint_enter_value_into,
 								"{${emptyCell.solution}}", "[${getCellAdr(emptyCell)}]")
-						)
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell)
 						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell)
@@ -413,7 +408,6 @@ class NextStepHint(private val context: Context,
 				return true
 			}
 		}
-		msgList.add("Check for full house done")
 		return false
 	}
 
@@ -431,21 +425,19 @@ class NextStepHint(private val context: Context,
 				if (candidates.size == 1) {
 					val strategyName = context.getString(R.string.hint_strategy_naked_single)
 					when(hintLevel) {
-						HintLevels.LEVEL1 -> { msgList.add(strategyName) }
-						HintLevels.LEVEL2 -> { msgList.add("$strategyName: {${candidates[0]}}") }
+						HintLevels.LEVEL1 -> { hintMessage = strategyName }
+						HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidates[0]}}" }
 						HintLevels.LEVEL3 -> {
-							msgList.add( "$strategyName: {${candidates[0]}}"
-								+ " \u27A0 [${getCellAdr(cell)}]"
-							)
+							hintMessage =  "$strategyName: {${candidates[0]}}" +
+								" \u27A0 [${getCellAdr(cell)}]"
 							cellsToHighlight[HintHighlight.REGION] = listOf(cell)
 							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
 						}
 						HintLevels.LEVEL4 -> {
-							msgList.add( "$strategyName: {${candidates[0]}}"
-								+ " \u27A0 [${getCellAdr(cell)}]" + "\n"
-								+ context.getString(R.string.hint_enter_value_into,
+							hintMessage =  "$strategyName: {${candidates[0]}}" +
+								" \u27A0 [${getCellAdr(cell)}]" + "\n" +
+								context.getString(R.string.hint_enter_value_into,
 								"{${candidates[0]}}", "[${getCellAdr(cell)}]")
-							)
 							cellsToHighlight[HintHighlight.REGION] = listOf(cell)
 							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
 							cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
@@ -455,7 +447,6 @@ class NextStepHint(private val context: Context,
 				}
 			}
 		}
-		msgList.add("Check for naked single done")
 		return false
 	}
 
@@ -498,22 +489,20 @@ class NextStepHint(private val context: Context,
 					val candidate = numberCountMapSingle.keys.toIntArray()[0]
 					val cell = numberCellMap[candidate]!!
 					when(hintLevel) {
-						HintLevels.LEVEL1 -> { msgList.add(strategyName) }
-						HintLevels.LEVEL2 -> { msgList.add("$strategyName: {${candidate}}") }
+						HintLevels.LEVEL1 -> { hintMessage = strategyName }
+						HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidate}}" }
 						HintLevels.LEVEL3 -> {
-							msgList.add( "$strategyName: {${candidate}}"
-								+ " \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]"
-							)
+							hintMessage =  "$strategyName: {${candidate}}" +
+								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]"
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
 								.filterNot { it == cell }.toList()
 							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
 						}
 						HintLevels.LEVEL4 -> {
-							msgList.add( "$strategyName: {${candidate}}"
-								+ " \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]" + "\n"
-								+ context.getString(R.string.hint_enter_value_into,
+							hintMessage =  "$strategyName: {${candidate}}" +
+								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]" + "\n" +
+								context.getString(R.string.hint_enter_value_into,
 								"{${candidate}}", "[${getCellAdr(cell)}]")
-							)
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
 								.filterNot { it == cell }.toList()
 							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
@@ -524,7 +513,6 @@ class NextStepHint(private val context: Context,
 				}
 			}
 		}
-		msgList.add("Check for hidden single done")
 		return false
 	}
 
@@ -631,7 +619,6 @@ class NextStepHint(private val context: Context,
 										.forEach(cellsToCheck::add)
 									houseAdr = "$houseAdr,${HouseTypes.BOX.houseAdr(boxCells[0])}"
 								}
-
 							}
 
 							HouseTypes.BOX -> {
@@ -660,7 +647,6 @@ class NextStepHint(private val context: Context,
 										.forEach(cellsToCheck::add)
 									houseAdr = "$houseAdr,${HouseTypes.COL.houseAdr(colCells[0])}"
 								}
-
 							}
 						}
 					}
@@ -694,23 +680,21 @@ class NextStepHint(private val context: Context,
 						}
 						val candidates = groupCombination.joinToString(",")
 						when(hintLevel) {
-							HintLevels.LEVEL1 -> { msgList.add(strategyName) }
-							HintLevels.LEVEL2 -> { msgList.add("$strategyName: {${candidates}}") }
+							HintLevels.LEVEL1 -> { hintMessage = strategyName }
+							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidates}}" }
 							HintLevels.LEVEL3 -> {
-								msgList.add( "$strategyName: {${candidates}}"
-									+ " \u27A0 (${houseAdr}) / ${getCellAdrList(cellsFound)}"
-								)
+								hintMessage =  "$strategyName: {${candidates}}" +
+									" \u27A0 (${houseAdr}) / ${getCellAdrList(cellsFound)}"
 								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
 								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
 							}
 							HintLevels.LEVEL4 -> {
-								var msg = "$strategyName: {${candidates}}" +
+								hintMessage = "$strategyName: {${candidates}}" +
 									" \u27A0 (${houseAdr}) / ${getCellAdrList(cellsFound)}" + "\n"
 								for ((key, value) in removeCellsMap.toSortedMap()) {
-									msg += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
-									msg += "\n"
+									hintMessage += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
+									hintMessage += "\n"
 								}
-								msgList.add(msg)
 								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
 								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
 								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
@@ -721,7 +705,6 @@ class NextStepHint(private val context: Context,
 				}
 			}
 		}
-		msgList.add("Check for naked/locked ${groupSizeNames[groupSize]}s done")
 		return false
 	}
 
@@ -742,7 +725,13 @@ class NextStepHint(private val context: Context,
 		 *  groupSize ... 2 = pair | 3 = triple | 4 = quad
 		 */
 
-		val groupName = "Hidden ${groupSizeNames[groupSize]}"
+		val strategyName =
+			when(groupSize) {
+				2 -> context.getString(R.string.hint_strategy_hidden_pair)
+				3 -> context.getString(R.string.hint_strategy_hidden_triple)
+				4 -> context.getString(R.string.hint_strategy_hidden_quad)
+				else -> "Hidden Group with $groupSize !"
+			}
 
 		// loop over all house types
 		for (houseType in HouseTypes.entries) {
@@ -808,26 +797,33 @@ class NextStepHint(private val context: Context,
 
 					if (removeCellsMap.isNotEmpty()) {
 						// User can remove candidates
-						var msg = "$groupName: {${groupCombination.joinToString(",")}}" +
-							" in ${houseType.houseAdr(houseCells.cells[0])} / ${getCellAdrList(cellsFound)}\n"
-						removeCellsMap.forEach { (number, cells) ->
-							msg += "-> remove $number from ${getCellAdrList(cells)}\n"
+						val msgValues = "{${groupCombination.joinToString(",")}}"
+						val msgCells = "(${houseType.houseAdr(houseCells.cells[0])}) / ${getCellAdrList(cellsFound)}"
+						when (hintLevel) {
+							HintLevels.LEVEL1 -> { hintMessage = strategyName }
+							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
+							HintLevels.LEVEL3 -> {
+								hintMessage =  "$strategyName: $msgValues \u27A0 $msgCells"
+								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
+							}
+							HintLevels.LEVEL4 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
+								removeCellsMap.forEach { (number, cells) ->
+									hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cells))
+									hintMessage += "\n"
+								}
+								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
+								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
+							}
 						}
-// ToDo: hint level
-						msgList.add(msg)
-
-						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
-						cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
 						return true
 					}
 				}
 			}
 		}
-
-		msgList.add("Check for ${groupName}s done")
 		return false
-
 	}
 
 	private fun checkForPointingPairsTriples(): Boolean {
@@ -840,7 +836,7 @@ class NextStepHint(private val context: Context,
 		 *  the row or column outside of the box.
 		 */
 
-		val groupTypeName = "Pointing" // ...Pair/Triple
+		var strategyName = "Pointing Pair/Triple"
 
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
@@ -876,25 +872,37 @@ class NextStepHint(private val context: Context,
 
 			// loop over number sorted by count (single,pair,triple)
 			for ((number, cells) in numberCellsMap) {
+				strategyName = when (cells.size) {
+					2 -> context.getString(R.string.hint_strategy_pointing_pair)
+					3 -> context.getString(R.string.hint_strategy_pointing_triple)
+					else-> "Pointing Group with size ${cells.size}"
+				}
 				// all cells in the same row?
 				if (cells.map(Cell::rowIndex).toSet().size == 1) {
 					val cellsToWorkOn = cells[0].row!!.cells
 						.filter { it !in cells }
 						.filter { it.value == 0 }
 						.filter { it.centralMarks.hasNumber(number) }
-					if (cellsToWorkOn.isNotEmpty()) {
+					if (cellsToWorkOn.isNotEmpty()) {cells.size
 						regionCells.addAll(cells[0].row!!.cells)
-						var msg = ""
-						msg += "$groupTypeName ${groupSizeNames[cells.size]}: "
-						msg += "$number in ${houseType.houseAdr(cells[0])}"
-						msg += "/ ${HouseTypes.ROW.houseAdr(cells[0])}"
-						msg += "/ ${getCellAdrList(cells)}\n"
-						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
-// ToDo: hint level
-						msgList.add(msg)
-						cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-						cellsToHighlight[HintHighlight.CAUSE] = cells
-						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+						val msgValues = "{$number}"
+						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.ROW.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
+						when (hintLevel) {
+							HintLevels.LEVEL1 -> { hintMessage = strategyName }
+							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
+							HintLevels.LEVEL3 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
+								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = cells
+							}
+							HintLevels.LEVEL4 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
+								hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
+								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = cells
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+							}
+						}
 						return true
 					}
 				}
@@ -906,24 +914,29 @@ class NextStepHint(private val context: Context,
 						.filter { it.centralMarks.hasNumber(number) }
 					if (cellsToWorkOn.isNotEmpty()) {
 						regionCells.addAll(cells[0].column!!.cells)
-						var msg = ""
-						msg += "$groupTypeName ${groupSizeNames[cells.size]}:"
-						msg += " $number in ${houseType.houseAdr(cells[0])}"
-						msg += " / ${HouseTypes.COL.houseAdr(cells[0])}"
-						msg += " / ${getCellAdrList(cells)}\n"
-						msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
-// ToDo: hint level
-						msgList.add(msg)
-						cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-						cellsToHighlight[HintHighlight.CAUSE] = cells
-						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+						val msgValues = "{$number}"
+						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.COL.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
+						when (hintLevel) {
+							HintLevels.LEVEL1 -> { hintMessage = strategyName }
+							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
+							HintLevels.LEVEL3 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
+								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = cells
+							}
+							HintLevels.LEVEL4 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
+								hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
+								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = cells
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+							}
+						}
 						return true
 					}
 				}
 			}
 		}
-
-		msgList.add("Check for pointed pairs / triples done")
 		return false
 	}
 
@@ -939,7 +952,7 @@ class NextStepHint(private val context: Context,
 		 *
 		 */
 
-		val groupTypeName = "Claiming" // ...Pair/Triple
+		var strategyName = "Claiming Pair/Triple"
 
 		// loop over all house types , not BOX
 		forHouseType@ for (houseType in HouseTypes.entries) {
@@ -993,30 +1006,38 @@ class NextStepHint(private val context: Context,
 							.filter { it !in cells }
 							.filter { it.value == 0 }
 							.filter { it.centralMarks.hasNumber(number) }
-
+						strategyName = when (cells.size) {
+							2 -> context.getString(R.string.hint_strategy_claiming_pair)
+							3 -> context.getString(R.string.hint_strategy_claiming_triple)
+							else-> "Claiming Group with size ${cells.size}"
+						}
 						if (cellsToWorkOn.isNotEmpty()) {
 							regionCells.addAll(cells[0].sector!!.cells)
-							var msg = ""
-							msg += "$groupTypeName ${groupSizeNames[cells.size]}:"
-							msg += " $number in ${HouseTypes.BOX.houseAdr(cells[0])}"
-							msg += " / ${houseType.houseAdr(cells[0])}"
-							msg += " / ${getCellAdrList(cells)}\n"
-							msg += "-> remove $number from ${getCellAdrList(cellsToWorkOn)}"
-// ToDo: hint level
-							msgList.add(msg)
-							cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-							cellsToHighlight[HintHighlight.CAUSE] = cells
-							cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+							val msgValues = "{$number}"
+							val msgCells = "(${HouseTypes.BOX.houseAdr(cells[0])},${houseType.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
+							when (hintLevel) {
+								HintLevels.LEVEL1 -> { hintMessage = strategyName }
+								HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
+								HintLevels.LEVEL3 -> {
+									hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
+									cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+									cellsToHighlight[HintHighlight.CAUSE] = cells
+								}
+								HintLevels.LEVEL4 -> {
+									hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
+									hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
+									cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
+									cellsToHighlight[HintHighlight.CAUSE] = cells
+									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+								}
+							}
 							return true
 						}
 					}
 				}
 			}
 		}
-
-		msgList.add("Check for claiming pairs / triples done")
 		return false
-
 	}
 
 	private fun checkForXWing(): Boolean {
@@ -1036,10 +1057,9 @@ class NextStepHint(private val context: Context,
 		 * x-wing orientations.
 		 */
 
-		val groupTypeNameBase = "X-Wing" // ... _R/_C  ... row / column
+		var strategyName = "X-Wing (R/C)"
 		val cells = board.cells
 		var rowWing = true // rowWing vs. colWing
-		var groupTypeName = ""
 
 		fun getCell(baseSetLine: Int, coverSetLine: Int): Cell {
 			return if (rowWing)
@@ -1049,32 +1069,28 @@ class NextStepHint(private val context: Context,
 		}
 
 		forLineWing@ for (lineWing in listOf("ROW", "COL")) {
+			strategyName = context.getString(R.string.hint_strategy_x_wing)
 			if (lineWing == "ROW") {
 				rowWing = true
-				groupTypeName = "${groupTypeNameBase}_R"
+				strategyName += " (R)"
 			} else {
 				rowWing = false
-				groupTypeName = "${groupTypeNameBase}_C"
+				strategyName += " (C)"
 			}
 
 			forCandidate@ for (candidate in 1..9) {
-				//println("$groupTypeName c=$candidate")
 
 				forBaseSetLineOne@ for (baseSetLineOne in 0..<boardSize) {
 					// search in baseSetLineOne for cells with the candidate
-					//println("$groupTypeName $candidate $baseSetLineOne")
 					val coverSetLineList = mutableListOf<Int>()
 					for (coverSetLine in 0..<boardSize) {
 						val cell = getCell(baseSetLineOne, coverSetLine)
 						if (cell.value > 0) continue // cell has already a value -> next coverSetLine
 						if (cell.centralMarks.hasNumber(candidate)) coverSetLineList.add(coverSetLine)
 					}
-					//println("$groupTypeName $candidate $baseSetLineOne $coverSetLineList")
 					if (coverSetLineList.size != 2) continue@forBaseSetLineOne
 					// baseSetLineOne has only two cells with this candidate
-					//println("$groupTypeName c=$candidate ml1=$baseSetLineOne clx=$coverSetLineList")
 					forBaseSetLineTwo@ for (baseSetLineTwo in (baseSetLineOne + 1)..<boardSize) {
-						//println("$groupTypeName c=$candidate bl1=$baseSetLineOne bl2=$baseSetLineTwo cll=$coverSetLineList")
 						// check if the candidate is present in the right coverSetLine position
 						for (coverSetLine in coverSetLineList) {
 							val cell = getCell(baseSetLineTwo, coverSetLine)
@@ -1089,13 +1105,11 @@ class NextStepHint(private val context: Context,
 							if (cell.centralMarks.hasNumber(candidate)) continue@forBaseSetLineTwo
 						}
 						// baseSetLineTwo found
-						//println("$groupTypeName c=$candidate bl1=$baseSetLineOne bl2=$baseSetLineTwo  cll=$coverSetLineList -> baseSetLineTwo found")
 						val wingCells = mutableListOf<Cell>()
 						wingCells.add(getCell(baseSetLineOne, coverSetLineList[0]))
 						wingCells.add(getCell(baseSetLineOne, coverSetLineList[1]))
 						wingCells.add(getCell(baseSetLineTwo, coverSetLineList[0]))
 						wingCells.add(getCell(baseSetLineTwo, coverSetLineList[1]))
-						//println("$groupTypeName $candidate cells: ${getCellAdrList(wingCells)}")
 						// baseSetLineOne and baseSetLineTwo = x-wing found -> check if action is needed
 						val cellsToWorkOn = mutableMapOf<Int, MutableList<Cell>>()
 						for (coverSetLine in coverSetLineList) {
@@ -1109,64 +1123,71 @@ class NextStepHint(private val context: Context,
 								val coverSetLineCells = cellsToWorkOn.getOrDefault(coverSetLine, mutableListOf())
 								coverSetLineCells.add(cell)
 								cellsToWorkOn[coverSetLine] = coverSetLineCells
-								//println("$groupTypeName $candidate cellsToWorkOn: ${getCellAdr(cell)}")
-								//println("$groupTypeName $candidate cellsToWorkOn: ${getCellAdrList(cellsToWorkOn)}")
 							}
 						}
 						if (cellsToWorkOn.isEmpty()) continue@forBaseSetLineTwo
-						var msg = ""
-						msg += "$groupTypeName: $candidate in ${getCellAdrList(wingCells)}\n"
-						cellsToWorkOn.forEach { entry ->
-							msg += "-> remove $candidate from ${getCellAdrList(entry.value)}\n"
-						}
-// ToDo: hint level
-						msgList.add(msg)
-
 						val baseCells = hashSetOf<Cell>()
 						wingCells.forEach {
 							baseCells.addAll(it.row?.cells.orEmpty())
 							baseCells.addAll(it.column?.cells.orEmpty())
 						}
-						cellsToHighlight[HintHighlight.REGION] = baseCells.toList()
-						cellsToHighlight[HintHighlight.CAUSE] = wingCells
-						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten()
+						val msgValues = "{$candidate}"
+						val msgCells = getCellAdrList(wingCells)
+						when (hintLevel) {
+							HintLevels.LEVEL1 -> { hintMessage = strategyName }
+							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
+							HintLevels.LEVEL3 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
+								cellsToHighlight[HintHighlight.REGION] = baseCells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = wingCells
+							}
+							HintLevels.LEVEL4 -> {
+								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
+								cellsToWorkOn.forEach { entry ->
+									hintMessage += context.getString(R.string.hint_remove_from,"{$candidate}",getCellAdrList(entry.value))
+									hintMessage += "\n"
+								}
+								cellsToHighlight[HintHighlight.REGION] = baseCells.toList()
+								cellsToHighlight[HintHighlight.CAUSE] = wingCells
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten()
+							}
+						}
 						return true
 					}
 				}
 			}
 		}
-
-		msgList.add("Check for $groupTypeName done")
 		return false
 	}
 
-	private fun checkForYWing(): Boolean {
+	private fun checkForXYWing(): Boolean {
 
-		/** Y-Wing
+		/** XY-Wing
 		 *
 		 * the central cell is named 'pivot' or 'hinge'
 		 * thw wing cells are named 'pincer' or 'wing'
 		 *
 		 * all cell must have two candidate
 		 *
-		 * the pivot cell contains the candidates A and B
+		 * the pivot cell contains the candidates X and Y
 		 *
 		 * the wing cells contains the candidates
-		 * 		- wingA: A and C
-		 * 		- wingB: B and C
+		 * 		- wingA: X and Z
+		 * 		- wingB: Y and Z
 		 *
 		 * Steps:
 		 * 	- create a list with all cells with two candidates
 		 * 	- loop over the list for the pivot cell
-		 * 	- search in the list the wing cell A with candidate A
-		 * 	- get candidate C from wing cell A
-		 * 	- search in the list the wing cell B with candidate B and C
+		 * 	- search in the list the wing cell A with candidate X
+		 * 	- get candidate Z from wing cell A
+		 * 	- search in the list the wing cell B with candidate Y and Z
 		 * 	- create a list with cells which are seen by wing cell A and B
 		 * 	- filter the list, not pivot, not wings, must contain candidate `false`
 		 * 	- if list is not empty then we have found an y-wing with work to do
 		 *
 		 */
 
+		val strategyName = context.getString(R.string.hint_strategy_xy_wing)
 		val cells = board.cells
 
 		// create a list with all cells with two candidates
@@ -1180,86 +1201,97 @@ class NextStepHint(private val context: Context,
 		}
 
 		// if more then 2 cell found start with search for an y-wing
-		var candidateA: Int
-		var candidateB: Int
-		var candidateC: Int
+		var candidateX: Int
+		var candidateY: Int
+		var candidateZ: Int
 		if (cellsWithTwoCandidates.size > 2) {
 			for (pivotCell in cellsWithTwoCandidates) {
-				candidateA = pivotCell.centralMarks.marksValues[0]
-				candidateB = pivotCell.centralMarks.marksValues[1]
+				candidateX = pivotCell.centralMarks.marksValues[0]
+				candidateY = pivotCell.centralMarks.marksValues[1]
 				// search for first pincer cell with A
-				forWingCellA@ for (wingCellA in cellsWithTwoCandidates) {
-					if (wingCellA == pivotCell) continue@forWingCellA
-					if (!(wingCellA.centralMarks.hasNumber(candidateA))) continue@forWingCellA
-					if (wingCellA.centralMarks.hasNumber(candidateB)) continue@forWingCellA
-					// check if wing A is visible for pivot
-					if (!((pivotCell.rowIndex == wingCellA.rowIndex) ||
-							(pivotCell.columnIndex == wingCellA.columnIndex) ||
-							(pivotCell.sectorIndex == wingCellA.sectorIndex))
-					) continue@forWingCellA
-					candidateC = (wingCellA.centralMarks.marksValues.filter { it != candidateA })[0]
-					// search for the second wing cell with B and C
-					forWingCellB@ for (wingCellB in cellsWithTwoCandidates) {
-						if (wingCellB == pivotCell) continue@forWingCellB
-						if (wingCellB == wingCellA) continue@forWingCellB
-						if (!(wingCellB.centralMarks.hasNumber(candidateB))) continue@forWingCellB
-						if (!(wingCellB.centralMarks.hasNumber(candidateC))) continue@forWingCellB
-						// check if wing B is visible for pivot
-						if (!((pivotCell.rowIndex == wingCellB.rowIndex) ||
-								(pivotCell.columnIndex == wingCellB.columnIndex) ||
-								(pivotCell.sectorIndex == wingCellB.sectorIndex))
-						) continue@forWingCellA
+				forWingCellX@ for (wingCellX in cellsWithTwoCandidates) {
+					if (wingCellX == pivotCell) continue@forWingCellX
+					if (!(wingCellX.centralMarks.hasNumber(candidateX))) continue@forWingCellX
+					if (wingCellX.centralMarks.hasNumber(candidateY)) continue@forWingCellX
+					// check if wing X is visible for pivot
+					if (!((pivotCell.rowIndex == wingCellX.rowIndex) ||
+							(pivotCell.columnIndex == wingCellX.columnIndex) ||
+							(pivotCell.sectorIndex == wingCellX.sectorIndex))
+					) continue@forWingCellX
+					candidateZ = (wingCellX.centralMarks.marksValues.filter { it != candidateX })[0]
+					// search for the second wing cell with X and Z
+					forWingCellY@ for (wingCellY in cellsWithTwoCandidates) {
+						if (wingCellY == pivotCell) continue@forWingCellY
+						if (wingCellY == wingCellX) continue@forWingCellY
+						if (!(wingCellY.centralMarks.hasNumber(candidateY))) continue@forWingCellY
+						if (!(wingCellY.centralMarks.hasNumber(candidateZ))) continue@forWingCellY
+						// check if wing Y is visible for pivot
+						if (!((pivotCell.rowIndex == wingCellY.rowIndex) ||
+								(pivotCell.columnIndex == wingCellY.columnIndex) ||
+								(pivotCell.sectorIndex == wingCellY.sectorIndex))
+						) continue@forWingCellX
 						// Y-Wing found
-						// search for cells to work on for C witch can be removed
+						// search for cells to work on for Z witch can be removed
 						var visibleCells = mutableListOf<Cell>()
-						var visibleCellsWingA = mutableListOf<Cell>()
-						visibleCellsWingA.addAll(wingCellA.row!!.cells.toList())
-						visibleCellsWingA.addAll(wingCellA.column!!.cells.toList())
-						visibleCellsWingA.addAll(wingCellA.sector!!.cells.toList())
-						visibleCells.addAll(visibleCellsWingA)
-						visibleCellsWingA = visibleCellsWingA
-							.filterNot { it in listOf(wingCellA, wingCellB) }
+						var visibleCellsWingX = mutableListOf<Cell>()
+						visibleCellsWingX.addAll(wingCellX.row!!.cells.toList())
+						visibleCellsWingX.addAll(wingCellX.column!!.cells.toList())
+						visibleCellsWingX.addAll(wingCellX.sector!!.cells.toList())
+						visibleCells.addAll(visibleCellsWingX)
+						visibleCellsWingX = visibleCellsWingX
+							.filterNot { it in listOf(wingCellX, wingCellY) }
 							.filter { it.value < 1 }
-							.filter { it.centralMarks.hasNumber(candidateC) }
+							.filter { it.centralMarks.hasNumber(candidateZ) }
 							.toSet()
 							.toMutableList()
-						var visibleCellsWingB = mutableListOf<Cell>()
-						visibleCellsWingB.addAll(wingCellB.row!!.cells.toList())
-						visibleCellsWingB.addAll(wingCellB.column!!.cells.toList())
-						visibleCellsWingB.addAll(wingCellB.sector!!.cells.toList())
-						visibleCells = visibleCells.intersect(visibleCellsWingB).toMutableList()
-						visibleCellsWingB = visibleCellsWingB
-							.filterNot { it in listOf(wingCellA, wingCellB) }
+						var visibleCellsWingY = mutableListOf<Cell>()
+						visibleCellsWingY.addAll(wingCellY.row!!.cells.toList())
+						visibleCellsWingY.addAll(wingCellY.column!!.cells.toList())
+						visibleCellsWingY.addAll(wingCellY.sector!!.cells.toList())
+						visibleCells = visibleCells.intersect(visibleCellsWingY).toMutableList()
+						visibleCellsWingY = visibleCellsWingY
+							.filterNot { it in listOf(wingCellX, wingCellY) }
 							.filter { it.value < 1 }
-							.filter { it.centralMarks.hasNumber(candidateC) }
+							.filter { it.centralMarks.hasNumber(candidateZ) }
 							.toSet()
 							.toMutableList()
-						// create one list from visibleCellsWingA and visibleCellsWingB
-						val cellsToWorkOn = visibleCellsWingA.intersect(visibleCellsWingB).toList()
-						if (cellsToWorkOn.isEmpty()) continue@forWingCellB
+						// create one list from visibleCellsWingX and visibleCellsWingY
+						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY).toList()
+						if (cellsToWorkOn.isEmpty()) continue@forWingCellY
 						// we have found an y-wing with work to do
-						val candidatesPivot = "{$candidateA,$candidateB}"
-						val candidatesWingA = "{$candidateA,$candidateC}"
-						val candidatesWingB = "{$candidateB,$candidateC}"
-						var msg = ""
-						msg += "Y-Wing: pivot = ${getCellAdr(pivotCell)} with $candidatesPivot\n"
-						msg += "     wing = ${getCellAdr(wingCellA)} with $candidatesWingA\n"
-						msg += "     wing = ${getCellAdr(wingCellB)} with $candidatesWingB\n"
-						msg += "-> remove $candidateC from ${getCellAdrList(cellsToWorkOn)}\n"
-// ToDo: hint level
-						msgList.add(msg)
-
-						cellsToHighlight[HintHighlight.REGION] = visibleCells
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellB, wingCellA, pivotCell)
-						cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+						val candidatesPivot = "{$candidateX,$candidateY}"
+						val candidatesWingX = "{$candidateX,$candidateZ}"
+						val candidatesWingY = "{$candidateY,$candidateZ}"
+						when (hintLevel) {
+							HintLevels.LEVEL1 -> { hintMessage = strategyName }
+							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $candidatesPivot ➠ ($candidatesWingX,$candidatesWingY)" }
+							HintLevels.LEVEL3 -> {
+								hintMessage = "$strategyName:\n" +
+									"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+									"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
+									"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n"
+								cellsToHighlight[HintHighlight.REGION] = visibleCells
+								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell)
+							}
+							HintLevels.LEVEL4 -> {
+								hintMessage = "$strategyName:\n" +
+									"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+									"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
+									"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n" +
+									context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
+								cellsToHighlight[HintHighlight.REGION] = visibleCells
+								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell)
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+							}
+						}
 						return true
 					}
 				}
 			}
 		}
-		msgList.add("Check for Y-Wing done")
 		return false
 	}
+
 
 	/**
 	 * Helper
