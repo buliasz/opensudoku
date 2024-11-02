@@ -248,9 +248,9 @@ class NextStepHint(private val context: Context,
 		- the TARGET-map contains only the TARGET-cells
 		The program logic to highlight the cells must take care of this.
 	*/
-	private val cellsToHighlight = mutableMapOf<HintHighlight, List<Cell>>()
+	private val cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
 
-	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Cell>>> {
+	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
 
 		if (!checkCellsForWrongValue()
 
@@ -299,7 +299,7 @@ class NextStepHint(private val context: Context,
 					hintMessage =
 						context.getString(R.string.hint_wrong_value,
 							"{${cell.value}}", "[${getCellAdr(cell)}]", "{${cell.solution}}")
-					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
+					cellsToHighlight[HintHighlight.TARGET] = listOf(cell.rowIndex to cell.columnIndex)
 					return@checkCellsForWrongValue true
 				}
 			}
@@ -321,7 +321,7 @@ class NextStepHint(private val context: Context,
 					hintMessage =
 						context.getString(R.string.hint_missing_candidate,
 							"{${cell.solution}}", "[${getCellAdr(cell)}]")
-					cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
+					cellsToHighlight[HintHighlight.TARGET] = listOf(cell.rowIndex to cell.columnIndex)
 					return@checkCandidatesForMissingSolutionValue true
 				}
 			}
@@ -349,11 +349,11 @@ class NextStepHint(private val context: Context,
 							hintMessage =
 								context.getString(R.string.hint_obsolete_candidate,
 									"{${candidate}}", "[${getCellAdr(cell)}]")
-							cellsToHighlight[HintHighlight.REGION] = group.cells.toList()
+							cellsToHighlight[HintHighlight.REGION] = group.cells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] = group.cells
 								.filter { it.value == candidate }
-								.toList()
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
+								.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
 							return@checkCandidatesForObsoleteValue true
 						}
 					}
@@ -392,17 +392,17 @@ class NextStepHint(private val context: Context,
 					HintLevels.LEVEL3 -> {
 						hintMessage = "$strategyName: {${emptyCell.solution}}" +
 							" \u27A0 (${houseType.houseAdr(emptyCell)})"
-						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell)
+						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
+						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
 						hintMessage = "$strategyName: {${emptyCell.solution}}" +
 							" \u27A0 (${houseType.houseAdr(emptyCell)})" + "\n" +
 							context.getString(R.string.hint_enter_value_into,
 								"{${emptyCell.solution}}", "[${getCellAdr(emptyCell)}]")
-						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell)
-						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell)
+						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
+						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
+						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 					}
 				}
 				return true
@@ -430,17 +430,17 @@ class NextStepHint(private val context: Context,
 						HintLevels.LEVEL3 -> {
 							hintMessage =  "$strategyName: {${candidates[0]}}" +
 								" \u27A0 [${getCellAdr(cell)}]"
-							cellsToHighlight[HintHighlight.REGION] = listOf(cell)
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
+							cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
 							hintMessage =  "$strategyName: {${candidates[0]}}" +
 								" \u27A0 [${getCellAdr(cell)}]" + "\n" +
 								context.getString(R.string.hint_enter_value_into,
 								"{${candidates[0]}}", "[${getCellAdr(cell)}]")
-							cellsToHighlight[HintHighlight.REGION] = listOf(cell)
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
+							cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						}
 					}
 					return@checkForNakedSingle true
@@ -495,8 +495,9 @@ class NextStepHint(private val context: Context,
 							hintMessage =  "$strategyName: {${candidate}}" +
 								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]"
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
-								.filterNot { it == cell }.toList()
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
+								.filterNot { it == cell }
+								.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
 							hintMessage =  "$strategyName: {${candidate}}" +
@@ -504,9 +505,10 @@ class NextStepHint(private val context: Context,
 								context.getString(R.string.hint_enter_value_into,
 								"{${candidate}}", "[${getCellAdr(cell)}]")
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
-								.filterNot { it == cell }.toList()
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell)
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell)
+								.filterNot { it == cell }
+								.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						}
 					}
 					return true
@@ -685,8 +687,8 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL3 -> {
 								hintMessage =  "$strategyName: {${candidates}}" +
 									" \u27A0 (${houseAdr}) / ${getCellAdrList(cellsFound)}"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
+								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName: {${candidates}}" +
@@ -695,9 +697,9 @@ class NextStepHint(private val context: Context,
 									hintMessage += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
 									hintMessage += "\n"
 								}
-								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
-								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
+								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
 							}
 						}
 						return true
@@ -804,8 +806,8 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
 							HintLevels.LEVEL3 -> {
 								hintMessage =  "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
+								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
@@ -813,9 +815,9 @@ class NextStepHint(private val context: Context,
 									hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cells))
 									hintMessage += "\n"
 								}
-								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.toList()
-								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten()
+								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
 							}
 						}
 						return true
@@ -892,15 +894,15 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
 							HintLevels.LEVEL3 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cells
+								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
 								hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cells
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
 							}
 						}
 						return true
@@ -921,15 +923,15 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
 							HintLevels.LEVEL3 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cells
+								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
 								hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = cells
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
 							}
 						}
 						return true
@@ -1020,15 +1022,15 @@ class NextStepHint(private val context: Context,
 								HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
 								HintLevels.LEVEL3 -> {
 									hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-									cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-									cellsToHighlight[HintHighlight.CAUSE] = cells
+									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
 									hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
 									hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
-									cellsToHighlight[HintHighlight.REGION] = regionCells.toList()
-									cellsToHighlight[HintHighlight.CAUSE] = cells
-									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
 								}
 							}
 							return true
@@ -1138,8 +1140,8 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
 							HintLevels.LEVEL3 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = baseCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = wingCells
+								cellsToHighlight[HintHighlight.REGION] = baseCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = wingCells.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
@@ -1147,9 +1149,9 @@ class NextStepHint(private val context: Context,
 									hintMessage += context.getString(R.string.hint_remove_from,"{$candidate}",getCellAdrList(entry.value))
 									hintMessage += "\n"
 								}
-								cellsToHighlight[HintHighlight.REGION] = baseCells.toList()
-								cellsToHighlight[HintHighlight.CAUSE] = wingCells
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten()
+								cellsToHighlight[HintHighlight.REGION] = baseCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = wingCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten().map { it.rowIndex to it.columnIndex }
 							}
 						}
 						return true
@@ -1270,8 +1272,8 @@ class NextStepHint(private val context: Context,
 									"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
 									"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
 									"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n"
-								cellsToHighlight[HintHighlight.REGION] = visibleCells
-								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell)
+								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName:\n" +
@@ -1279,9 +1281,9 @@ class NextStepHint(private val context: Context,
 									"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
 									"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n" +
 									context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = visibleCells
-								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell)
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn
+								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
+								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
 							}
 						}
 						return true

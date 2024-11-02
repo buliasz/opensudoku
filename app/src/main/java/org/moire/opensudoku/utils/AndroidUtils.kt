@@ -118,11 +118,11 @@ internal fun Menu.addAll(entries: List<OptionsMenuItem>) {
 	}
 }
 
-@Suppress("DEPRECATION")
 inline fun <reified T : Serializable> Bundle.getSerializableUniversal(key: String): T? {
 	return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 		getSerializable(key, T::class.java)
 	} else {
+		@Suppress("DEPRECATION")
 		getSerializable(key) as? T
 	}
 }
