@@ -1346,7 +1346,7 @@ class NextStepHint(private val context: Context,
 				// cell with 3 candidates found
 				val pivotCell = boardCell
 				// search in the box of the pivot cell for possible wing cells
-				val wingXcells = mutableListOf<Cell>()
+				val wingXCells = mutableListOf<Cell>()
 				forCellInPivotBox@ for (boxCell in pivotCell.sector!!.cells) {
 					if (boxCell.value > 0)
 						continue@forCellInPivotBox // cell has already a value
@@ -1354,12 +1354,12 @@ class NextStepHint(private val context: Context,
 						continue@forCellInPivotBox // not 2 candidates
 					if (! (pivotCell.centralMarks.marksValues.containsAll(boxCell.centralMarks.marksValues)))
 						continue@forCellInPivotBox // both marks of cell not in pivotCell
-					wingXcells.add(boxCell)
+					wingXCells.add(boxCell)
 				}
-				if (wingXcells.isEmpty())
+				if (wingXCells.isEmpty())
 					return@forCells // no possible wingX cell found
 				// search in the row and column of the pivot cell for possible wing cells
-				val wingYcells = mutableListOf<Cell>()
+				val wingYCells = mutableListOf<Cell>()
 				forCellInPivotRow@ for (rowCell in pivotCell.row!!.cells) {
 					if (rowCell.value > 0)
 						continue@forCellInPivotRow // cell has already a value
@@ -1369,7 +1369,7 @@ class NextStepHint(private val context: Context,
 						continue@forCellInPivotRow // not 2 candidates
 					if (! (pivotCell.centralMarks.marksValues.containsAll(rowCell.centralMarks.marksValues)))
 						continue@forCellInPivotRow // both marks of cell not in pivotCell
-					wingYcells.add(rowCell)
+					wingYCells.add(rowCell)
 				}
 				forCellInPivotCol@ for (colCell in pivotCell.column!!.cells) {
 					if (colCell.value > 0)
@@ -1380,33 +1380,33 @@ class NextStepHint(private val context: Context,
 						continue@forCellInPivotCol // not 2 candidates
 					if (! (pivotCell.centralMarks.marksValues.containsAll(colCell.centralMarks.marksValues)))
 						continue@forCellInPivotCol // both marks of cell not in pivotCell
-					wingYcells.add(colCell)
+					wingYCells.add(colCell)
 				}
-				if (wingXcells.isEmpty())
+				if (wingXCells.isEmpty())
 					return@forCells // no possible wingX cell found
-				// loop over wingXcells
-				forWingXcell@ for (wingXcell in wingXcells) {
+				// loop over wingXCells
+				forWingXCell@ for (wingXCell in wingXCells) {
 					// compute Y candidate
 					val candidateY = pivotCell.centralMarks.marksValues
-						.toSet().subtract(wingXcell.centralMarks.marksValues.toSet()).first()
+						.toSet().subtract(wingXCell.centralMarks.marksValues.toSet()).first()
 					// loop over possible Z candidates
-					forCandidateZ@ for (candidateZ in wingXcell.centralMarks.marksValues) {
+					forCandidateZ@ for (candidateZ in wingXCell.centralMarks.marksValues) {
 						val candidatesYZ = setOf(candidateY, candidateZ)
-						forWingYcell@ for (wingYcell in wingYcells) {
-							if (wingYcell.centralMarks.marksValues.toSet() != candidatesYZ) continue@forWingYcell
+						forWingYCell@ for (wingYCell in wingYCells) {
+							if (wingYCell.centralMarks.marksValues.toSet() != candidatesYZ) continue@forWingYCell
 							// check for actions
 							var visibleCellsPivot = mutableListOf<Cell>()
 							visibleCellsPivot.addAll(pivotCell.row!!.cells.toList())
 							visibleCellsPivot.addAll(pivotCell.column!!.cells.toList())
 							visibleCellsPivot.addAll(pivotCell.sector!!.cells.toList())
 							var visibleCellsWingX = mutableListOf<Cell>()
-							visibleCellsWingX.addAll(wingXcell.row!!.cells.toList())
-							visibleCellsWingX.addAll(wingXcell.column!!.cells.toList())
-							visibleCellsWingX.addAll(wingXcell.sector!!.cells.toList())
+							visibleCellsWingX.addAll(wingXCell.row!!.cells.toList())
+							visibleCellsWingX.addAll(wingXCell.column!!.cells.toList())
+							visibleCellsWingX.addAll(wingXCell.sector!!.cells.toList())
 							var visibleCellsWingY = mutableListOf<Cell>()
-							visibleCellsWingY.addAll(wingYcell.row!!.cells.toList())
-							visibleCellsWingY.addAll(wingYcell.column!!.cells.toList())
-							visibleCellsWingY.addAll(wingYcell.sector!!.cells.toList())
+							visibleCellsWingY.addAll(wingYCell.row!!.cells.toList())
+							visibleCellsWingY.addAll(wingYCell.column!!.cells.toList())
+							visibleCellsWingY.addAll(wingYCell.sector!!.cells.toList())
 							val visibleCells = visibleCellsPivot
 								.intersect(visibleCellsWingX)
 								.intersect(visibleCellsWingY)
@@ -1414,14 +1414,14 @@ class NextStepHint(private val context: Context,
 							val cellsToWorkOn = visibleCellsPivot
 								.intersect(visibleCellsWingX)
 								.intersect(visibleCellsWingY)
-								.filterNot { it in listOf(pivotCell, wingXcell, wingYcell) }
+								.filterNot { it in listOf(pivotCell, wingXCell, wingYCell) }
 								.filter { it.value < 1 }
 								.filter { it.centralMarks.hasNumber(candidateZ) }
 								.toSet().toList()
-							if (cellsToWorkOn.isEmpty()) continue@forWingYcell
+							if (cellsToWorkOn.isEmpty()) continue@forWingYCell
 							// found cells where Z can be removed
 							val candidateX = pivotCell.centralMarks.marksValues
-								.toSet().subtract(wingYcell.centralMarks.marksValues.toSet()).first()
+								.toSet().subtract(wingYCell.centralMarks.marksValues.toSet()).first()
 							val candidatesPivot = "{$candidateX,$candidateY,$candidateZ}"
 							val candidatesWingX = "{$candidateX,$candidateZ}"
 							val candidatesWingY = "{$candidateY,$candidateZ}"
@@ -1431,19 +1431,19 @@ class NextStepHint(private val context: Context,
 								HintLevels.LEVEL3 -> {
 									hintMessage = "$strategyName:\n" +
 										"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
-										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXcell)}]\n" +
-										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYcell)}]\n"
+										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXCell)}]\n" +
+										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYCell)}]\n"
 									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXcell, wingYcell, pivotCell).map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXCell, wingYCell, pivotCell).map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
 									hintMessage = "$strategyName:\n" +
 										"  XYZ = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
-										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXcell)}]\n" +
-										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYcell)}]\n" +
+										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXCell)}]\n" +
+										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYCell)}]\n" +
 										context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
 									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXcell, wingYcell, pivotCell).map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXCell, wingYCell, pivotCell).map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
 								}
 							}
