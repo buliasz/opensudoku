@@ -130,6 +130,13 @@
  *          "  YZ = {8,4} -> [r2c3]"
  *          "-> remove {4} from [r8c3]"
  *
+ *  - Check for xyz-wings
+ *          "XYZ-Wing:"
+ *          " XYZ = {1,6,3} -> [r8c8]"
+ *          " XZ = {1,3} -> [r7c8]"
+ *          " YZ = {6,3} -> [r8c5]"
+ *          "-> remove {3} from [r8c9]"
+ *
  *  - ...
  *
  *
@@ -154,12 +161,13 @@
  *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings
  *  	- xy-wings
+ *      - xyz-wings
  *
  *  - not yet implemented:
  *  	- swordfish
- *  	- xyz-wing
  *  	- wxyz-wing
- *  	- rectangle elimination
+ *  	- rectangle elimination (includes empty rectangles)
+ *  	- simple colouring
  *
  * The next step will returned only as a message from type string.
  *
@@ -277,6 +285,8 @@ class NextStepHint(private val context: Context,
 			&& !checkForXWing()
 
 			&& !checkForXYWing()
+
+			&& !checkForXYZWing()
 
 		) {
 			hintMessage = context.getString(R.string.hint_no_step_found)
@@ -1294,6 +1304,157 @@ class NextStepHint(private val context: Context,
 		return false
 	}
 
+
+	private fun checkForXYZWing(): Boolean {
+
+		/** XYZ-Wing
+		 **
+		 * the central cell is named 'pivot' or 'hinge'
+		 * thw wing cells are named 'pincer' or 'wing'
+		 *
+		 * the pivot cell contains the candidates X,Y and Z
+		 *
+		 * the wing cells contains the candidates
+		 * 		- wingX: X and Z
+		 * 		- wingY: Y and Z
+		 *
+		 * the pivot cell must see wingX and wingY cells
+		 *
+		 * there is no need for the wingX cell to see the wingY cell and vice versa
+		 *
+		 * the candidate Z can be removed from all cells seen by the pivot, wingX and wingY cell.
+		 * except the pivot, wingX and wingY cell
+		 *
+		 * optimization:
+		 *
+		 * If both cells, wingX and wingY, are outside the box of the pivot cell there is
+		 * no common visible cell from which a candidate Z could be removed
+		 *
+		 * One wing cell must be in the box of the pivot cell and
+		 * the other wing cell is on the row or column of the pivot cell
+		 *
+		 */
+
+		val strategyName = context.getString(R.string.hint_strategy_xyz_wing)
+		val cells = board.cells
+
+		// loop over all cells with three candidates
+		cells.forEach { row ->
+			row.forEach forCells@{ boardCell ->
+				if (boardCell.value > 0) return@forCells // cell has already a value
+				if (boardCell.centralMarks.marksValues.size != 3) return@forCells // not 3 candidates
+				// cell with 3 candidates found
+				val pivotCell = boardCell
+				// search in the box of the pivot cell for possible wing cells
+				val wingXcells = mutableListOf<Cell>()
+				forCellInPivotBox@ for (boxCell in pivotCell.sector!!.cells) {
+					if (boxCell.value > 0)
+						continue@forCellInPivotBox // cell has already a value
+					if (boxCell.centralMarks.marksValues.size != 2)
+						continue@forCellInPivotBox // not 2 candidates
+					if (! (pivotCell.centralMarks.marksValues.containsAll(boxCell.centralMarks.marksValues)))
+						continue@forCellInPivotBox // both marks of cell not in pivotCell
+					wingXcells.add(boxCell)
+				}
+				if (wingXcells.isEmpty())
+					return@forCells // no possible wingX cell found
+				// search in the row and column of the pivot cell for possible wing cells
+				val wingYcells = mutableListOf<Cell>()
+				forCellInPivotRow@ for (rowCell in pivotCell.row!!.cells) {
+					if (rowCell.value > 0)
+						continue@forCellInPivotRow // cell has already a value
+					if (pivotCell.sectorIndex == rowCell.sectorIndex)
+						continue@forCellInPivotRow // cell in pivot box
+					if (rowCell.centralMarks.marksValues.size != 2)
+						continue@forCellInPivotRow // not 2 candidates
+					if (! (pivotCell.centralMarks.marksValues.containsAll(rowCell.centralMarks.marksValues)))
+						continue@forCellInPivotRow // both marks of cell not in pivotCell
+					wingYcells.add(rowCell)
+				}
+				forCellInPivotCol@ for (colCell in pivotCell.column!!.cells) {
+					if (colCell.value > 0)
+						continue@forCellInPivotCol // cell has already a value
+					if (pivotCell.sectorIndex == colCell.sectorIndex)
+						continue@forCellInPivotCol // cell in pivot box
+					if (colCell.centralMarks.marksValues.size != 2)
+						continue@forCellInPivotCol // not 2 candidates
+					if (! (pivotCell.centralMarks.marksValues.containsAll(colCell.centralMarks.marksValues)))
+						continue@forCellInPivotCol // both marks of cell not in pivotCell
+					wingYcells.add(colCell)
+				}
+				if (wingXcells.isEmpty())
+					return@forCells // no possible wingX cell found
+				// loop over wingXcells
+				forWingXcell@ for (wingXcell in wingXcells) {
+					// compute Y candidate
+					val candidateY = pivotCell.centralMarks.marksValues
+						.toSet().subtract(wingXcell.centralMarks.marksValues.toSet()).first()
+					// loop over possible Z candidates
+					forCandidateZ@ for (candidateZ in wingXcell.centralMarks.marksValues) {
+						val candidatesYZ = setOf(candidateY, candidateZ)
+						forWingYcell@ for (wingYcell in wingYcells) {
+							if (wingYcell.centralMarks.marksValues.toSet() != candidatesYZ) continue@forWingYcell
+							// check for actions
+							var visibleCellsPivot = mutableListOf<Cell>()
+							visibleCellsPivot.addAll(pivotCell.row!!.cells.toList())
+							visibleCellsPivot.addAll(pivotCell.column!!.cells.toList())
+							visibleCellsPivot.addAll(pivotCell.sector!!.cells.toList())
+							var visibleCellsWingX = mutableListOf<Cell>()
+							visibleCellsWingX.addAll(wingXcell.row!!.cells.toList())
+							visibleCellsWingX.addAll(wingXcell.column!!.cells.toList())
+							visibleCellsWingX.addAll(wingXcell.sector!!.cells.toList())
+							var visibleCellsWingY = mutableListOf<Cell>()
+							visibleCellsWingY.addAll(wingYcell.row!!.cells.toList())
+							visibleCellsWingY.addAll(wingYcell.column!!.cells.toList())
+							visibleCellsWingY.addAll(wingYcell.sector!!.cells.toList())
+							val visibleCells = visibleCellsPivot
+								.intersect(visibleCellsWingX)
+								.intersect(visibleCellsWingY)
+								.toSet().toList()
+							val cellsToWorkOn = visibleCellsPivot
+								.intersect(visibleCellsWingX)
+								.intersect(visibleCellsWingY)
+								.filterNot { it in listOf(pivotCell, wingXcell, wingYcell) }
+								.filter { it.value < 1 }
+								.filter { it.centralMarks.hasNumber(candidateZ) }
+								.toSet().toList()
+							if (cellsToWorkOn.isEmpty()) continue@forWingYcell
+							// found cells where Z can be removed
+							val candidateX = pivotCell.centralMarks.marksValues
+								.toSet().subtract(wingYcell.centralMarks.marksValues.toSet()).first()
+							val candidatesPivot = "{$candidateX,$candidateY,$candidateZ}"
+							val candidatesWingX = "{$candidateX,$candidateZ}"
+							val candidatesWingY = "{$candidateY,$candidateZ}"
+							when (hintLevel) {
+								HintLevels.LEVEL1 -> { hintMessage = strategyName }
+								HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $candidatesPivot ➠ ($candidatesWingX,$candidatesWingY)" }
+								HintLevels.LEVEL3 -> {
+									hintMessage = "$strategyName:\n" +
+										"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXcell)}]\n" +
+										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYcell)}]\n"
+									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXcell, wingYcell, pivotCell).map { it.rowIndex to it.columnIndex }
+								}
+								HintLevels.LEVEL4 -> {
+									hintMessage = "$strategyName:\n" +
+										"  XYZ = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXcell)}]\n" +
+										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYcell)}]\n" +
+										context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
+									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXcell, wingYcell, pivotCell).map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
+								}
+							}
+							return true
+						}
+					}
+				}
+			}
+		}
+		return false
+	}
 
 	/**
 	 * Helper
