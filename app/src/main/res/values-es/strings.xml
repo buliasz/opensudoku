@@ -65,7 +65,7 @@
     <string name="reset_puzzle_confirm">¿Estás seguro de que quieres reiniciar este puzle?</string>
     <string name="reset_puzzle">Reiniciar puzle</string>
     <string name="delete_puzzle">Eliminar puzle</string>
-    <string name="filter_active">Filtrando: %s</string>
+    <string name="filter_active">Mostrar sólo: %s</string>
     <string name="undo">Deshacer</string>
     <string name="clear_all_marks">Eliminar todas las anotaciones</string>
     <string name="fill_in_marks">Autorellenar anotaciones</string>
@@ -313,4 +313,15 @@
     <string name="hint_strategy_naked_triple">Trío obvio</string>
     <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas realizadas durante la resolución del puzle.</string>
     <string name="show_mistake_counter">Mostrar el contador de errores</string>
+    <string name="hint_strategy_hidden_pair">Pareja oculta</string>
+    <string name="hint_strategy_hidden_triple">Trío oculto</string>
+    <string name="hint_strategy_hidden_quad">Cuarteto oculto</string>
+    <string name="hint_strategy_pointing_pair">Pareja apuntadora</string>
+    <string name="hint_strategy_pointing_triple">Trío apuntador</string>
+    <string name="hint_strategy_claiming_pair">Pareja demandante</string>
+    <string name="hint_strategy_claiming_triple">Trío demandante</string>
+    <string name="hint_strategy_x_wing">X-Wing</string>
+    <string name="hint_strategy_xy_wing">XY-Wing</string>
+    <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
+    <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
 </resources>
