@@ -303,4 +303,15 @@
     <string name="hint_missing_candidate">Fehlender Kandidat: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\n Ist die Kandidatenliste in Ordnung?</string>
     <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
     <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
+    <string name="hint_strategy_hidden_pair">Hidden Pair</string>
+    <string name="hint_strategy_hidden_triple">Hidden Triple</string>
+    <string name="hint_strategy_hidden_quad">Hidden Quad</string>
+    <string name="hint_strategy_pointing_pair">Pointing Pair</string>
+    <string name="hint_strategy_pointing_triple">Pointing Triple</string>
+    <string name="hint_strategy_claiming_pair">Claiming Pair</string>
+    <string name="hint_strategy_claiming_triple">Claiming Triple</string>
+    <string name="hint_strategy_x_wing">X-Wing</string>
+    <string name="hint_strategy_xy_wing">XY-Wing</string>
+    <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
+    <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
 </resources>
