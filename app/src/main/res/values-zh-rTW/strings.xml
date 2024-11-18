@@ -154,7 +154,7 @@
     <string name="no_mistakes_found">此謎題還是可解，沒有找到錯誤。</string>
     <string name="cannot_give_hint">無法獲得格子的提示。</string>
     <string name="copy_from_existing_theme">從已存在的佈景主題複製</string>
-    <string name="undo_to_before_mistake">還原到錯誤之前</string>
+    <string name="undo_to_before_mistake">復原到錯誤之前</string>
     <string name="folder_name">資料夾名稱</string>
     <string name="theme_default">深色</string>
     <string name="resume">繼續</string>
