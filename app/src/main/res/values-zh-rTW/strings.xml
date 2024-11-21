@@ -199,7 +199,7 @@
     <string name="first_run_hint">您可使用好幾種輸入模式填寫謎題。為了幫助您熟悉這些模式，在使用時會顯示幾個提示。你可以在遊戲設定中關閉這些提示。</string>
     <string name="im_select_on_tap_hint">現在是<i>點按格子選取</i>輸入模式。按鈕作為標準的鍵盤。你要先點按格子來選取，然後按下按鈕修改選取的格子。按<i>中間</i>或<i>角落</i>鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
     <string name="im_disable_modes_hint">請記住，你不需要使用所有的輸入模式。你可以在遊戲設定中停用任何模式。你也可以使用鍵盤和軌跡球控制遊戲。如果你想用鍵盤輸入鉛筆標記，按住 alt 或 shift 鍵，再同時按下數字鍵。</string>
-    <string name="highlight_completed_values_summary">突顯已輸入 9 次數字的按鈕。也在網格中閃爍數字。</string>
+    <string name="highlight_completed_values_summary">突顯已輸入 9 次數字的按鈕。也在數獨板中閃爍數字。</string>
     <string name="enable_double_marks">雙重鉛筆標記</string>
     <string name="fill_in_marks_summary">啟用「填寫鉛筆標記」選單項目。</string>
     <string name="bidirectional_selection_summary">在「點按格子輸入」輸入模式，點按不可編輯的格子會自動選取格子的值。</string>
@@ -255,7 +255,7 @@
     <string name="pref_selected_summary">選取格子焦點指示</string>
     <string name="pref_even_summary">偶數九宮格中的格子</string>
     <string name="theme_emerald">翠綠</string>
-    <string name="sudoku_board_widget">數獨網格小工具</string>
+    <string name="sudoku_board_widget">數獨板小工具</string>
     <string name="hint_strategy_full_house">唯一數</string>
     <string name="hint_strategy_naked_pair">唯餘數對</string>
     <string name="hint_strategy_hidden_pair">摒除數對</string>
