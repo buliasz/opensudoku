@@ -265,4 +265,7 @@
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="other">以已保存的游戏更新%d个进行中的数独</item>
     </plurals>
+    <plurals name="n_puzzles">
+        <item quantity="other">%d 个数独</item>
+    </plurals>
 </resources>
