@@ -323,4 +323,5 @@
     <string name="hint_strategy_xy_wing">Układ XY</string>
     <string name="hint_strategy_xyz_wing">Układ XYZ</string>
     <string name="hint_strategy_wxyz_wing">Układ WXYZ</string>
+    <string name="audio_service_is_not_available">Usługa dźwięku jest niedostępna</string>
 </resources>
