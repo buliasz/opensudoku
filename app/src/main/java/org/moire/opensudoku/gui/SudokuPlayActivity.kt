@@ -28,6 +28,7 @@ import android.os.Looper
 import android.view.Menu
 import android.view.MenuItem
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
@@ -56,8 +57,7 @@ import kotlin.collections.component1
 import kotlin.collections.component2
 
 class SudokuPlayActivity : ThemedActivity() {
-	private var bellEnabled: Boolean = true
-	private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
+    private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
 	private lateinit var sudokuGame: SudokuGame
 	private lateinit var database: SudokuDatabase
 	private lateinit var rootLayout: ViewGroup
@@ -83,6 +83,15 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var solveOneCellValue: SimpleDialog
 	private lateinit var puzzleSolvedDialog: SimpleDialog
 	private var highlightedCells: HighlightedCells? = null
+	private var bellEnabled: Boolean = true
+		set(value) {
+			if (getSystemService(AUDIO_SERVICE) != null) {
+				field = value
+			} else {
+				Toast.makeText(applicationContext, R.string.audio_service_is_not_available, Toast.LENGTH_LONG).show()
+				field = false
+			}
+		}
 
 	/**
 	 * Occurs when puzzle is solved.
@@ -126,8 +135,11 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun playTone(toneType: Int) {
-		val audioService = getSystemService(AUDIO_SERVICE) as AudioManager
-		if (bellEnabled && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
+		if (!bellEnabled) {
+			return
+		}
+		val audioService = getSystemService(AUDIO_SERVICE)
+		if (audioService is AudioManager && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
 			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
 			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
 		}
