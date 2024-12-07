@@ -1,11 +1,20 @@
 <html>
 <head></head>
 <body>
+  <b>4.2</b>
+  <ul>
+    <li>New feature: "Hint" a.k.a "Next step" (thanks @Rainer Popella)</li>
+    <li>Bugfixes and small improvements</li>
+    <li>Translations updates</li>
+    <li>New translation (Chinese Traditional Han script, thanks @anenasa)</li>
+  </ul>
   <b>4.1</b>
   <ul>
-    <li>New: import strategies for duplicates during import.</li>
-    <li>Translation updates.</li>
-    <li>Bugfixes.</li>
+    <li>New feature: Sudoku import strategies (thanks @Rainer Popella)</li>
+    <li>Option to disable completed number blinking in Settings</li>
+    <li>Added Settings option to disable mistake counter</li>
+    <li>Bugfixes (cells highlighting)</li>
+    <li>Translations updates</li>
   </ul>
   <b>4.0</b>
   <ul>
