@@ -38,10 +38,14 @@ import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
+import org.moire.opensudoku.game.HintLevels
+import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams
+import org.moire.opensudoku.gui.fragments.HintLevelDialogFragment
+import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister
@@ -416,6 +420,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.findItem(OptionsMenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && sudokuGame.hasUndoCheckpoint()
 		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying
+		menu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.SOLVE_PUZZLE.id)?.isEnabled = isPlaying
 		return true
@@ -539,6 +544,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 		optionsMenu.findItem(OptionsMenuItems.SOLVE_PUZZLE.id)?.isEnabled = true
 		optionsMenu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = true
+		optionsMenu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = true
 		updateUndoButtonState()
 	}
 
@@ -586,6 +592,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			SET_CHECKPOINT(R.string.set_checkpoint),
 			UNDO_TO_CHECKPOINT(R.string.undo_to_checkpoint),
 			UNDO_TO_BEFORE_MISTAKE(R.string.undo_to_before_mistake),
+			HINT(R.string.hint),
 			SOLVE_CELL(R.string.solve_cell),
 			SOLVE_PUZZLE(R.string.solve_puzzle),
 			RESET(R.string.restart, R.drawable.ic_restore, 'r'),
