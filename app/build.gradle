@@ -7,8 +7,8 @@ android {
 		applicationId 'org.moire.opensudoku'
 		minSdk 26
 		targetSdk 34
-		versionCode 20240414
-		versionName '4.1.0'
+		versionCode 20241208
+		versionName '4.3.0-dev'
 
 		vectorDrawables.useSupportLibrary true
 	}
