@@ -123,6 +123,35 @@
  *          "-> remove {1} from [r2c4,r2c8]"
  *          "-> remove {1} from [r5c3,r5c7,r5c9]"
  *
+ * 	- Check for (fish 2N) x-wings, row (R) and column (C)
+ * 			"X-WING (R): {5}"
+ * 		    "- BaseSet -> (r2,r5)"
+ * 		    "- CoverSet -> (c5,c8)"
+ * 		    "-> remove {5} from (c5) -> [r4c5]"
+ *
+ * 	- Check for (fish 3N) Swordfish, row (R) and column (C)
+ *			 "Swordfish (R): {5}"
+ * 			 "- BaseSet -> (r1,r5,r9)"
+ * 			 "- CoverSet -> (c2,c4,c8)"
+ * 			 "-> remove {5} from (c2) -> [r3c2]"
+ * 			 "-> remove {5} from (c4) -> [r7c4]"
+ * 			 "-> remove {5} from (c8) -> [r7c8,r8c8]"
+ *			 "Swordfish (C): {9}"
+ * 			 "- BaseSet -> (c2,c4,c8)"
+ * 			 "- CoverSet -> (r3,r7,r9)"
+ * 			 "-> remove {9} from (r3) -> [r3c6]"
+ * 			 "-> remove {9} from (r7) -> [r7c5,r7c6]"
+ * 			 "-> remove {9} from (r9) -> [r9c5,r9c6]"
+ *
+ * 	- Check for (fish 4N) Jellyfish, row (R) and column (C)
+ * 			-> similar to (fish 3N) Swordfish
+ * 	- Check for (fish 5N) Starfish, row (R) and column (C)
+ * 			-> similar to (fish 3N) Swordfish
+ * 	- Check for (fish 6N) Wale, row (R) and column (C)
+ * 			-> similar to (fish 3N) Swordfish
+ * 	- Check for (fish 7N) Leviathan, row (R) and column (C)
+ * 			-> similar to (fish 3N) Swordfish
+ *
  * 	- Check for xy-wings
  *          "Y-Wing:"
  *          "  XY = {3,8} -> [r1c2]"
@@ -172,16 +201,17 @@
  *  	- xy-wings
  *      - xyz-wings
  *      - wxyz-wings (only basic , not extended)
- *
- *  - not yet implemented:
- *  	- fishes basic
- *  		- 1x1 cyclone fish = hidden single / naked single
- *  		- 2x2 x-wings
+ *  	- fish basic
+ *  		- 1x1 cyclone fish => hidden single / naked single
+ *  		- 2x2 x-wings => TODO currently own code also active
  *  		- 3x3 swordfish
  *  		- 4x4 jellyfish
  *  		- 5x5 squirmbag / starfish
- *  		- 6x6 whale
- *  		- 7x7 leviathan
+ * TODO 		- 6x6 whale
+ * TODO 		- 7x7 leviathan
+ *
+ *
+ *  - not yet implemented:
  *  	- fishes extended
  *  	- rectangle elimination (includes empty rectangles)
  *  	- simple colouring
@@ -295,10 +325,16 @@ class NextStepHint(private val context: Context,
 			&& !checkForHiddenTriple()
 			&& !checkForNakedQuad()
 			&& !checkForHiddenQuad()
-			&& !checkForXWing()
+			&& !checkForFishBasic2nXwing()
+			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
+			&& !checkForFishBasic3nSwordfish()
 			&& !checkForXYWing()
 			&& !checkForXYZWing()
+			&& !checkForFishBasic4nJellyfish()
 			&& !checkForWXYZWing()
+			&& !checkForFishBasic5nStarfish()
+			&& !checkForFishBasic6nWhale()
+			&& !checkForFishBasic7nLeviathan()
 
 		) {
 			hintMessage = context.getString(R.string.hint_no_step_found)
@@ -754,7 +790,7 @@ class NextStepHint(private val context: Context,
 				2 -> context.getString(R.string.hint_strategy_hidden_pair)
 				3 -> context.getString(R.string.hint_strategy_hidden_triple)
 				4 -> context.getString(R.string.hint_strategy_hidden_quad)
-				else -> "Hidden Group with $groupSize !"
+				else -> "Hidden Group with a size of $groupSize !"
 			}
 
 		// loop over all house types
@@ -1176,6 +1212,7 @@ class NextStepHint(private val context: Context,
 								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten().map { it.rowIndex to it.columnIndex }
 							}
 						}
+						hintMessage += "\nPlease send us this puzzle to optimize the strategy X-WING!"
 						return true
 					}
 				}
@@ -1372,7 +1409,6 @@ class NextStepHint(private val context: Context,
 					return@forCells // no possible wingX cell found
 
 				// search in the row and column of the pivot cell for possible wing cells
-//TODO: Check if row and col must be checked separately
 				val wingYCells = mutableListOf<Cell>()
 				forCellInPivotRow@ for (rowCell in pivotCell.row!!.cells) {
 					if (rowCell.value > 0)
@@ -1708,6 +1744,259 @@ class NextStepHint(private val context: Context,
 		return false
 	}
 
+	// fish basic
+
+	private fun checkForFishBasic2nXwing(): Boolean = checkForFishBasic(2)
+	private fun checkForFishBasic3nSwordfish(): Boolean = checkForFishBasic(3)
+	private fun checkForFishBasic4nJellyfish(): Boolean = checkForFishBasic(4)
+	private fun checkForFishBasic5nStarfish(): Boolean = checkForFishBasic(5)
+	private fun checkForFishBasic6nWhale(): Boolean = checkForFishBasic(6)
+	private fun checkForFishBasic7nLeviathan(): Boolean = checkForFishBasic(7)
+
+	private fun checkForFishBasic(fishSize: Int): Boolean {
+
+		/** fish basic - size 1 to 7
+		 *
+		 *  1n ... cyclone fish => use hidden single / naked single
+		 *  2n ... x-wing
+		 *  3n ... swordfish
+		 *  4n ... jellyfish
+		 *  5n ... squirmbag or starfish
+		 *  6n ... whale
+		 *  7n ... leviathan
+		 *
+		 *  ! The fish size 1 is not part of this strategy. it is already implemented
+		 *  ! as Hidden Single and Naked Single.
+		 *
+		 * - the focus in this strategy is to work with one digit (candidate) X
+		 *   	- X is a valid digit for a cell
+		 * - the strategy in two orientations:
+		 * 		- vertical
+		 * 		- horizontal
+		 * - basis is a grid of rows and columns ,
+		 *   with nodes as cells with the candidate X with the dimension N
+		 * - orientation: horizontal
+		 * 		- the base set contains N rows
+		 * 		- the cover set contains N columns
+		 * 		- each row in the base set should contain:
+		 * 			- in minimum 2 cells with the candidate X
+		 * 			- in maximum N cells with the candidate X
+		 * 		- based on the rows in the base set you will get columns for the cover set
+		 * 		- the cover set should contain exactly N columns
+		 * 		- each column in the cover set contains:
+		 * 			- cells as part of the grid (intersection with the rows)
+		 * 				- in minimum 2 cells with the candidate X
+		 * 				- in maximum N cells with the candidate X
+		 * 			- cells not part of the grid:
+		 * 				- in minimum one cells with the candidate X,
+		 * 			      which can be removed as part of the strategy
+		 * TODO: check if the minimum of 2 is correct for all fish sizes!
+		 * - orientation: vertical
+		 * 	... change rows with columns and columns with rows
+		 * 	... same rules
+		 *
+		 */
+
+		if (fishSize !in listOf(2,3,4,5,6,7)) { return false } // allowed sizes
+
+		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+		var baseStrategyName =
+			when(fishSize) {
+				2 -> context.getString(R.string.hint_strategy_fish_basic_2n)
+				3 -> context.getString(R.string.hint_strategy_fish_basic_3n)
+				4 -> context.getString(R.string.hint_strategy_fish_basic_4n)
+				5 -> context.getString(R.string.hint_strategy_fish_basic_5n)
+				6 -> context.getString(R.string.hint_strategy_fish_basic_6n)
+				7 -> context.getString(R.string.hint_strategy_fish_basic_7n)
+				else -> "Fish (basic) with a size of $fishSize !"
+			}
+		var strategyName = baseStrategyName
+
+		var orientationRow = false
+
+		fun getHousesForBaseSet(): Array<CellGroup> {
+			return if (orientationRow)
+				board.getHousesRows()
+			else
+				board.getHousesColumns()
+		}
+
+		fun getHousesForCoverSet(): Array<CellGroup> {
+			return if (orientationRow)
+				board.getHousesColumns()
+			else
+				board.getHousesRows()
+		}
+
+		// loop over orientations Horizontal/Vertical
+		forOrientation@ for (orientation in listOf(HouseTypes.ROW, HouseTypes.COL)) {
+			if (orientation == HouseTypes.ROW) {
+				orientationRow = true
+				strategyName = "$baseStrategyName (R)"
+			} else {
+				orientationRow = false
+				strategyName = "$baseStrategyName (C)"
+			}
+			// loop over all possible candidates
+			forCandidateX@ for (candidateX in allowedCandidates) {
+
+//println("$strategyName ${orientation.name} $candidateX")
+
+				var houses = getHousesForBaseSet()
+
+				// get possible coverSetLines
+				var baseSetLines: ArrayList<List<Cell>> = ArrayList()
+				var cntLinesWithX = 0
+				for (house in houses) {
+					var lineCells = house.cells.toList()
+					lineCells = lineCells
+						.filter { cell -> cell.value == 0 }
+						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+					if ( lineCells.isNotEmpty() ) cntLinesWithX += 1
+					if ( lineCells.size > 1 && lineCells.size <= fishSize ) baseSetLines.add(lineCells)
+				}
+
+//println("lines with X = $cntLinesWithX")
+//println("baseSetLines = ${baseSetLines.flatMap { it }.map { if (orientationRow) it.rowIndex +1 else it.columnIndex +1 }.toSet()}")
+
+				if ( cntLinesWithX <= fishSize) continue@forCandidateX // not enough lines with X
+				if ( baseSetLines.size < fishSize) continue@forCandidateX // not enough base lines
+
+				// create a list with all combinations of the lines
+				val baseSets = combinations(baseSetLines,fishSize)
+
+//println("baseSets combinations = ${baseSets.count()}")
+
+				// loop over the combinations
+				forBaseSet@ for (baseSet in baseSets) {
+					val baseSetCells = baseSet.flatMap { it }
+//println("baseSetCells = ${getCellAdrList(baseSetCells)}")
+					val baseSetLineCellsMap = baseSetCells
+						.groupBy { if (orientationRow) it.rowIndex else it.columnIndex }
+						.toSortedMap()
+					val baseSetLineIndexList = baseSetLineCellsMap.keys.toList()
+//println("baseSetLineIndexList = $baseSetLineIndexList")
+					val coverSetLineCellsMap = baseSetCells
+						.groupBy { if (orientationRow) it.columnIndex else it.rowIndex }
+						.toSortedMap()
+					val coverSetLineIndexList = coverSetLineCellsMap.keys.toList()
+//println("coverSetLineIndexList = $coverSetLineIndexList")
+
+					// only coverSets with fishSize lines are valid
+					if ( coverSetLineIndexList.size != fishSize ) continue@forBaseSet
+
+					// each coverSetLine should contain in minimum 2 cells
+					for ((_,v) in coverSetLineCellsMap.iterator()) {
+//println("coverSetLineIndex = $k, cells = ${getCellAdrList(v)}")
+						if ( v.size < 2) continue@forBaseSet
+					}
+
+					// create list with cells where X can be removed
+					var cellsToRemoveX = mutableListOf<Cell>()
+					val coverSetHouses = getHousesForCoverSet()
+					for (lineIndex in coverSetLineIndexList) {
+						var cells = coverSetHouses[lineIndex].cells.toList()
+						cells = cells
+							.filter { cell -> cell.value == 0 }
+							.filter { cell -> candidateX in cell.centralMarks.marksValues }
+							.filter { cell -> cell !in baseSetCells }
+//println("coverSetLineIndex = $lineIndex , cells ${getCellAdrList(cells)}")
+						cellsToRemoveX.addAll(cells)
+					}
+//println("cellsToRemoveX = ${getCellAdrList(cellsToRemoveX)}")
+					if ( cellsToRemoveX.isEmpty() ) continue@forBaseSet
+					val cellsToRemoveXLineMap = cellsToRemoveX
+						.groupBy { if (orientationRow) it.columnIndex else it.rowIndex }
+						.toSortedMap()
+
+//					println("---> to check further")
+
+					// *** fish found ***
+
+					var regionCells = mutableListOf<Cell>()
+					for (k in baseSetLineCellsMap.keys)
+						if (orientationRow)
+							regionCells.addAll(board.getHousesRows()[k].cells)
+						else
+							regionCells.addAll(board.getHousesColumns()[k].cells)
+					for (k in coverSetLineCellsMap.keys)
+						if (orientationRow)
+							regionCells.addAll(board.getHousesColumns()[k].cells)
+						else
+							regionCells.addAll(board.getHousesRows()[k].cells)
+					regionCells = regionCells.toSet().toList() as MutableList
+
+					when (hintLevel) {
+						HintLevels.LEVEL1 -> {
+							hintMessage = strategyName
+						}
+
+						HintLevels.LEVEL2 -> {
+							hintMessage =
+								"$strategyName: {$candidateX}"
+						}
+
+						HintLevels.LEVEL3 -> {
+							hintMessage = "$strategyName: {$candidateX}\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_fish_basic_base_set,
+								( baseSetLineIndexList
+									.map { n ->  if (orientationRow) "r${n+1}" else "c${n+1}" }
+									.joinToString(",", "(", ")") )
+								) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_fish_basic_cover_set,
+								( coverSetLineIndexList
+									.map { n ->  if (orientationRow) "c${n+1}" else "r${n+1}" }
+									.joinToString(",", "(", ")") )
+							) + "\n"
+
+							cellsToHighlight[HintHighlight.REGION] =
+								regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] =
+								baseSetCells.map { it.rowIndex to it.columnIndex }
+						}
+
+						HintLevels.LEVEL4 -> {
+							hintMessage = "$strategyName: {$candidateX}\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_fish_basic_base_set,
+								( baseSetLineIndexList
+									.map { n ->  if (orientationRow) "r${n+1}" else "c${n+1}" }
+									.joinToString(",", "(", ")") )
+							) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_fish_basic_cover_set,
+								( coverSetLineIndexList
+									.map { n ->  if (orientationRow) "c${n+1}" else "r${n+1}" }
+									.joinToString(",", "(", ")") )
+							) + "\n"
+							for ((k,v) in cellsToRemoveXLineMap) {
+								hintMessage += context.getString(
+									R.string.hint_remove_from,
+									"{$candidateX}",
+									(if (orientationRow) "(c${k+1})" else "(r${k+1})") +
+										" ➠ " + getCellAdrList(v)
+									) + "\n"
+							}
+							cellsToHighlight[HintHighlight.REGION] =
+								regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] =
+								baseSetCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] =
+								cellsToRemoveX.map { it.rowIndex to it.columnIndex }
+						}
+					}
+					if (fishSize > 4) // TODO remove after testing the strategy for fishSize 5,6,7
+						hintMessage += "\nPlease send us this puzzle to optimize the strategy $strategyName !"
+					return true
+				} // forBaseSet@
+			} // forCandidateX@
+		} // forOrientation@
+		return false
+	}
+
 
 	/**
 	 * Helper
@@ -1747,30 +2036,69 @@ class NextStepHint(private val context: Context,
 
 	private fun <T> combinations(pool: List<T>, length: Int): Sequence<List<T>> = sequence {
 
-		if (pool.size < length) error("pool size must be >= length")
-		if (length !in listOf(2, 3, 4)) error("length must be 2, 3 or 4")
+		/*** Combinations without repetitions
+		 *
+		 * binomial coefficient:
+		 *
+		 * 		  n!         ( n )
+		 *    ---------   => (   )
+		 *    (n-k)!*k!      ( k )
+		 */
+
+		if (pool.size < length) error("pool size (${pool.size}) must be >= length ($length)")
+		if (length !in listOf(2, 3, 4, 5, 6, 7)) error("length must be 2, 3, 4, 5, 6 or 7")
 
 		when (length) {
 			2 -> {
-				for (i in 0..<pool.size - 1)
-					for (j in i + 1..<pool.size)
+				for (i in 0..<pool.size - (length-1))
+					for (j in i+1..<pool.size)
 						yield(listOf(pool[i], pool[j]))
 
 			}
 
 			3 -> {
-				for (i in 0..<pool.size - 2)
-					for (j in i + 1..<pool.size - 1)
-						for (k in j + 1..<pool.size)
+				for (i in 0..<pool.size - (length-1))
+					for (j in i+1..<pool.size - (length-2))
+						for (k in j+1..<pool.size)
 							yield(listOf(pool[i], pool[j], pool[k]))
 			}
 
 			4 -> {
-				for (i in 0..<pool.size - 3)
-					for (j in i + 1..<pool.size - 2)
-						for (k in j + 1..<pool.size - 1)
-							for (l in k + 1..<pool.size)
+				for (i in 0..<pool.size - (length-1))
+					for (j in i+1..<pool.size - (length-2))
+						for (k in j+1..<pool.size - (length-3))
+							for (l in k+1..<pool.size)
 								yield(listOf(pool[i], pool[j], pool[k], pool[l]))
+			}
+
+			5 -> {
+				for (i in 0..<pool.size - (length-1))
+					for (j in i+1..<pool.size - (length-2))
+						for (k in j+1..<pool.size - (length-3))
+							for (l in k+1..<pool.size - (length-4))
+								for (m in l+1..<pool.size)
+									yield(listOf(pool[i], pool[j], pool[k], pool[l], pool[m]))
+			}
+
+			6 -> {
+				for (i in 0..<pool.size - (length-1))
+					for (j in i+1..<pool.size - (length-2))
+						for (k in j+1..<pool.size - (length-3))
+							for (l in k+1..<pool.size - (length-4))
+								for (m in l+1..<pool.size - (length-5))
+									for (n in m+1..<pool.size)
+										yield(listOf(pool[i], pool[j], pool[k], pool[l], pool[m], pool[n]))
+			}
+
+			7 -> {
+				for (i in 0..<pool.size - (length-1))
+					for (j in i+1..<pool.size - (length-2))
+						for (k in j+1..<pool.size - (length-3))
+							for (l in k+1..<pool.size - (length-4))
+								for (m in l+1..<pool.size - (length-5))
+									for (n in m+1..<pool.size - (length-6))
+										for (o in n+1..<pool.size)
+											yield(listOf(pool[i], pool[j], pool[k], pool[l], pool[m], pool[n], pool[o]))
 			}
 		}
 	}
