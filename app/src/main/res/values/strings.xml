@@ -349,6 +349,14 @@
 	<string name="hint_strategy_xy_wing">XY-Wing</string>
 	<string name="hint_strategy_xyz_wing">XYZ-Wing</string>
 	<string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
+	<string name="hint_strategy_fish_basic_2n">X-Wing</string>
+	<string name="hint_strategy_fish_basic_3n">Swordfish</string>
+	<string name="hint_strategy_fish_basic_4n">Jellyfish</string>
+	<string name="hint_strategy_fish_basic_5n">Squirmbag or Starfish</string>
+	<string name="hint_strategy_fish_basic_6n">Whale</string>
+	<string name="hint_strategy_fish_basic_7n">Leviathan</string>
+	<string name="hint_strategy_fish_basic_base_set"> ⊞ BaseSet ➠ %1$s</string>
+	<string name="hint_strategy_fish_basic_cover_set"> ⊞ CoverSet ➠ %1$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
