@@ -24,18 +24,17 @@ private const val numValues = 9
 private const val numConstraints = 4
 private const val numCells = numRows * numCols
 
-class SudokuSolver(cellCollection: SudokuBoard) {
+class SudokuSolver(val currentBoard: SudokuBoard) {
 	var validSolution = ArrayList<Array<Int>>()
 		private set
 	private lateinit var linkedList: Array<Array<Node?>>
 	private lateinit var head: Node
 	private var solution: ArrayList<Node> = ArrayList()
-	private var solutionCounter: Int = 0
 
 	init {
 		initializeNodesMatrix()
 		initializeNodesLinks()
-		setPuzzle(cellCollection)
+		setPuzzle(currentBoard)
 	}
 	/* ---------------PUBLIC FUNCTIONS--------------- */
 	/**
@@ -61,17 +60,14 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 	}
 
 	fun solve(): Int {
-		solutionCounter = 0
-		dlx()
-		return solutionCounter
+		if (!currentBoard.validate()) return 0
+		return dlx(0)
 	}
 
 	private fun saveSolution() {
-		if (solutionCounter == 1) {
-			solution.forEach { node ->
-				val rowColVal = matrixRowToRowColumnValue(node.rowID)
-				validSolution.add(rowColVal)
-			}
+		solution.forEach { node ->
+			val rowColVal = matrixRowToRowColumnValue(node.rowID)
+			validSolution.add(rowColVal)
 		}
 	}
 
@@ -79,7 +75,7 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 	private fun initializeNodesMatrix() {
 		linkedList = Array(numRows * numCols * numValues + 1) { arrayOfNulls(numCells * numConstraints) }
 
-		// add row of 1's for column headers
+		// add row of Nodes for column headers
 		linkedList[0] = Array(numCells * numConstraints) { Node() }
 
 		// calculate column where constraint will go
@@ -129,49 +125,50 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 		val cols = linkedList[0].size
 
 		// link nodes in linkedList
-		for (i in 0..<rows) {
-			for (j in 0..<cols) {
-				if (linkedList[i][j] == null) continue
+		for (row in 0..<rows) {
+			for (col in 0..<cols) {
+				val currentNode = linkedList[row][col]
+				if (currentNode == null) continue
 
-				var a: Int
-				var b: Int
+				var rowToLink: Int
+				var colToLink: Int
 
 				// link left
-				a = i
-				b = j
-				do {
-					b = moveLeft(b, cols)
-				} while (linkedList[a][b] == null)
-				linkedList[i][j]!!.left = linkedList[a][b]!!
+				rowToLink = row
+				colToLink = col
+				do { // skip nulls
+					colToLink = moveLeft(colToLink, cols)
+				} while (linkedList[rowToLink][colToLink] == null)
+				currentNode.left = linkedList[rowToLink][colToLink]!!
 
 				// link right
-				a = i
-				b = j
-				do {
-					b = moveRight(b, cols)
-				} while (linkedList[a][b] == null)
-				linkedList[i][j]!!.right = linkedList[a][b]!!
+				rowToLink = row
+				colToLink = col
+				do { // skip nulls
+					colToLink = moveRight(colToLink, cols)
+				} while (linkedList[rowToLink][colToLink] == null)
+				currentNode.right = linkedList[rowToLink][colToLink]!!
 
 				// link up
-				a = i
-				b = j
-				do {
-					a = moveUp(a, rows)
-				} while (linkedList[a][b] == null)
-				linkedList[i][j]!!.up = linkedList[a][b]!!
+				rowToLink = row
+				colToLink = col
+				do { // skip nulls
+					rowToLink = moveUp(rowToLink, rows)
+				} while (linkedList[rowToLink][colToLink] == null)
+				currentNode.up = linkedList[rowToLink][colToLink]!!
 
 				// link up
-				a = i
-				b = j
-				do {
-					a = moveDown(a, rows)
-				} while (linkedList[a][b] == null)
-				linkedList[i][j]!!.down = linkedList[a][b]!!
+				rowToLink = row
+				colToLink = col
+				do { // skip nulls
+					rowToLink = moveDown(rowToLink, rows)
+				} while (linkedList[rowToLink][colToLink] == null)
+				currentNode.down = linkedList[rowToLink][colToLink]!!
 
 				// initialize remaining node info
-				linkedList[i][j]!!.columnHeader = linkedList[0][j]!!
-				linkedList[i][j]!!.rowID = i
-				linkedList[i][j]!!.colID = j
+				currentNode.columnHeader = linkedList[0][col]!!
+				currentNode.rowID = row
+				currentNode.colID = col
 			}
 		}
 
@@ -185,17 +182,17 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 	/**
 	 * Dancing links algorithm
 	 */
-	private fun dlx() {
+	private fun dlx(solutionCounter: Int): Int {
 		if (head.right === head) { // all nodes covered
-			solutionCounter += 1
-			saveSolution()
-			return
+			if (solutionCounter == 0) saveSolution()
+			return solutionCounter + 1
 		}
 
-		var colNode = chooseLeastCountNode()
+		var colNode = chooseLeastCountColumnNode()
 		cover(colNode)
 
 		var rowNode = colNode.down
+		var newSolutionCounter = solutionCounter
 		while (rowNode !== colNode) {
 			solution.add(rowNode)
 			var rightNode = rowNode.right
@@ -204,10 +201,8 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 				rightNode = rightNode.right
 			}
 
-			dlx()
-			if (solutionCounter > 1) {
-				return  // if found 2 solutions, no need to check more, otherwise check if there's more
-			}
+			newSolutionCounter = dlx(newSolutionCounter)
+			if (newSolutionCounter > 1) return  newSolutionCounter
 
 			// undo operations and try the next row
 			solution.removeAt(solution.size - 1)
@@ -220,6 +215,7 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 			rowNode = rowNode.down
 		}
 		uncover(colNode)
+		return newSolutionCounter
 	}
 
 	/* ---------------UTILITY FUNCTIONS--------------- */
@@ -290,7 +286,7 @@ class SudokuSolver(cellCollection: SudokuBoard) {
 	/**
 	 * Returns column node with lowest # of nodes
 	 */
-	private fun chooseLeastCountNode(): Node {
+	private fun chooseLeastCountColumnNode(): Node {
 		var bestNode = head.right
 		var currentNode = bestNode.right
 		while (currentNode !== head) {
