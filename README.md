@@ -34,8 +34,9 @@ Previous versions of Open Sudoku were authored by [Óscar García Amor](https://
 The first version of Open Sudoku was developed by [Roman Mašek](https://github.com/romario333) and
 was contributed to by Vit Hnilica, Martin Sobola, Martin Helff, and Diego Pierotto.
 
-### Contributors
+### Main Contributors
 
+* [Rainer Popella](https://gitlab.com/RainerPopella)
 * [Nik Clayton](https://gitlab.com/nikclayton)
 * [Sergey Pimanov](https://github.com/spimanov)
 * [TacoTheDank](https://github.com/TacoTheDank)
