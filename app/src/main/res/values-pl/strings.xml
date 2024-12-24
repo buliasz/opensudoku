@@ -19,7 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edytuj łamigłówkę</string>
     <string name="version">Wersja %s</string>
-    <string name="send_me_bugs">Pomysły, poprawki itd. mile widziane. Jeśli natkniesz się na błąd zgłoś go proszę, informacje znajdziesz na stronie projektu w sekcji \"Support and contact\".</string>
+    <string name="send_me_bugs">Pomysły, poprawki itd. mile widziane. Jeśli natkniesz się na błąd zgłoś go proszę, potrzebne informacje znajdziesz na stronie projektu w sekcji \"Support and contact\".</string>
     <string name="current_developers_label">Autor Open Sudoku</string>
     <string name="old_developers_label">Autorzy Open Sudoku</string>
     <string name="localization_contributors_label">Autorzy tłumaczeń</string>
@@ -142,7 +142,7 @@
     <string name="what_is_new">Co nowego?</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
     <string name="enable_double_marks_summary">Włącza środkowe adnotacje jako drugi typ adnotacji. Jeśli ta opcja jest włączona, wszystkie narożne adnotacje będą wyświetlane na górze i na dole komórki, a adnotacje środkowe pośrodku.</string>
-    <string name="fill_in_marks_summary">Włącz opcję \"Wypełnij adnotacje\".</string>
+    <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij adnotacje\" w menu gry.</string>
     <string name="set_checkpoint">Zapisz punkt kontrolny</string>
     <string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
     <string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>
@@ -324,4 +324,13 @@
     <string name="hint_strategy_xyz_wing">Układ XYZ</string>
     <string name="hint_strategy_wxyz_wing">Układ WXYZ</string>
     <string name="audio_service_is_not_available">Usługa dźwięku jest niedostępna</string>
+    <string name="hint_strategy_fish_basic_3n">Miecznik</string>
+    <string name="hint_strategy_fish_basic_5n">Rozgwiazda</string>
+    <string name="hint_strategy_fish_basic_6n">Wieloryb</string>
+    <string name="hint_strategy_fish_basic_7n">Lewiatan</string>
+    <string name="hint_strategy_fish_basic_base_set">⊞ ZestawPodstawowy ➠ %1$s</string>
+    <string name="hint_strategy_fish_basic_cover_set">⊞ ZestawPokrywający ➠ %1$s</string>
+    <string name="xmas_challenge">🎄🎅Świąteczne Wyzwanie🎅🎄</string>
+    <string name="hint_strategy_fish_basic_2n">X-Wing</string>
+    <string name="hint_strategy_fish_basic_4n">Meduza</string>
 </resources>
