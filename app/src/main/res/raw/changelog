@@ -1,6 +1,13 @@
 <html>
 <head></head>
 <body>
+  <b>4.3</b>
+  <ul>
+    <li>New Xmas Challenge available only in December [Bart]</li>
+    <li>New "Hint" strategies implemented (WXYZ-Wing, Fish basic) [Rainer]</li>
+    <li>Bugfix for occasional crash for invalid puzzles (most often in Puzzle Editor) [Bart]</li>
+    <li>Translations updates [Bart, Rainer]</li>
+  </ul>
   <b>4.2</b>
   <ul>
     <li>New feature: "Hint" a.k.a "Next step" (thanks @Rainer Popella)</li>
