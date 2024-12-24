@@ -388,4 +388,5 @@
     <string name="show_mistake_counter">Show mistake counter</string>
     <string name="audio_service_is_not_available">Audio service is not available</string>
     <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
+    <string name="challenge">Challenge</string>
 </resources>
