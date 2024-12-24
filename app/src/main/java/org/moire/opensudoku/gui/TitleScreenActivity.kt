@@ -29,24 +29,31 @@ import androidx.annotation.StringRes
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
+import java.time.Instant
+import java.time.LocalDate
 
 private var firstOnCreate: Boolean = true
 
 class TitleScreenActivity : ThemedActivity() {
 	private lateinit var resumeButton: Button
+	private lateinit var challengeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.activity_title_screen)
 		resumeButton = findViewById(R.id.resume_button)
+		challengeButton = findViewById(R.id.challenge_button)
 		val puzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
 		val settingsButton = findViewById<Button>(R.id.settings_button)
+		setupChallengeButton()
 		setupResumeButton()
 		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
 		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
@@ -72,6 +79,29 @@ class TitleScreenActivity : ThemedActivity() {
 		return sudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
 	}
 
+	private fun ensureDecemberChallengePuzzle(): Long {
+		SudokuDatabase(applicationContext, true).use { db ->
+			val xmasPuzzleValues = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
+			val xmasPuzzle = db.findPuzzle(xmasPuzzleValues)
+			if (xmasPuzzle != null) {
+				return@ensureDecemberChallengePuzzle xmasPuzzle.id
+			}
+
+			val challengeFolderInfo = db.insertFolder("Challenge", 0)
+			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(xmasPuzzleValues)
+			SudokuGame(newBoard).run {
+				state = GAME_STATE_NOT_STARTED
+				created = Instant.now().toEpochMilli()
+				userNote = getString(R.string.xmas_challenge)
+				folderId = challengeFolderInfo.id
+				return db.insertPuzzle(this)
+			}
+
+			val (xmasPuzzleBoard, _ /* dataVersion */) = SudokuBoard.deserialize(xmasPuzzleValues)
+			return db.insertPuzzle(SudokuGame(xmasPuzzleBoard))
+		}
+	}
+
 	private fun setupResumeButton() {
 		val puzzleID = GameSettings(applicationContext).recentlyPlayedPuzzleId
 		if (canResume(puzzleID)) {
@@ -83,6 +113,21 @@ class TitleScreenActivity : ThemedActivity() {
 			}
 		} else {
 			resumeButton.visibility = View.GONE
+		}
+	}
+
+	private fun setupChallengeButton() {
+		if (LocalDate.now().month.value == 12) {
+			val puzzleID = ensureDecemberChallengePuzzle()
+			challengeButton.text = getString(R.string.xmas_challenge)
+			challengeButton.visibility = View.VISIBLE
+			challengeButton.setOnClickListener {
+				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
+				intentToPlay.putExtra(PUZZLE_ID, puzzleID)
+				startActivity(intentToPlay)
+			}
+		} else {
+			challengeButton.visibility = View.GONE
 		}
 	}
 

@@ -387,4 +387,5 @@
     <string name="show_mistake_counter_summary">Show number of incorrect inputs made during solving the puzzle.</string>
     <string name="show_mistake_counter">Show mistake counter</string>
     <string name="audio_service_is_not_available">Audio service is not available</string>
+    <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
 </resources>
