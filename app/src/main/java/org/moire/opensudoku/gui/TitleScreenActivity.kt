@@ -87,18 +87,15 @@ class TitleScreenActivity : ThemedActivity() {
 				return@ensureDecemberChallengePuzzle xmasPuzzle.id
 			}
 
-			val challengeFolderInfo = db.insertFolder("Challenge", 0)
-			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(xmasPuzzleValues)
+			val challengeFolderInfo = db.insertFolder(getString(R.string.challenge), 0)
+			val (newBoard, _) = SudokuBoard.deserialize(xmasPuzzleValues)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
 				created = Instant.now().toEpochMilli()
 				userNote = getString(R.string.xmas_challenge)
 				folderId = challengeFolderInfo.id
-				return db.insertPuzzle(this)
+				return@ensureDecemberChallengePuzzle db.insertPuzzle(this)
 			}
-
-			val (xmasPuzzleBoard, _ /* dataVersion */) = SudokuBoard.deserialize(xmasPuzzleValues)
-			return db.insertPuzzle(SudokuGame(xmasPuzzleBoard))
 		}
 	}
 
