@@ -84,7 +84,7 @@ class FolderListActivity : ThemedActivity() {
 
 		aboutDialog = AboutDialogFragment()
 		AddFolderDialogFragment.setListener(this) { newFolderName ->
-			database.insertFolder(newFolderName, Instant.now().toEpochMilli())
+			database.insertFolder(newFolderName, 0)
 			updateList()
 		}
 		DeleteFolderDialogFragment.setListener(this) {

@@ -219,7 +219,7 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 		if (folderInfo.isCreated) {
 			return folderInfo.id
 		}
-		folder = database.insertFolder(folderInfo.name, if (folderInfo.createdEpoch > 0) folderInfo.createdEpoch else Instant.now().toEpochMilli())
+		folder = database.insertFolder(folderInfo.name, folderInfo.createdEpoch)
 		foldersUsed.add(folder.name)
 		folderInfo.id = folder.id
 		folderInfo.isCreated = true

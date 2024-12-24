@@ -32,6 +32,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.PuzzleListFilter
 import java.io.Closeable
+import java.time.Instant
 import java.util.LinkedList
 
 /**
@@ -151,7 +152,7 @@ GROUP BY p.${Column.STATE}
 			return existingFolder
 		}
 		val values = ContentValues()
-		values.put(Column.CREATED, created)
+		values.put(Column.CREATED, if (created > 0) created else Instant.now().toEpochMilli())
 		values.put(Column.NAME, name)
 		val rowId = db.insert(FOLDERS_TABLE_NAME, Column.ID, values)
 		if (rowId < 0) {
@@ -193,10 +194,10 @@ GROUP BY p.${Column.STATE}
 		db.delete(PUZZLES_TABLE_NAME, Column.ID + "=" + puzzleID, null)
 	}
 
-	fun findPuzzle(cells: SudokuBoard): SudokuGame? {
+	fun findPuzzle(originalValues: String): SudokuGame? {
 		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
-			query(db, null, Column.ORIGINAL_VALUES + "=?", arrayOf(cells.originalValues), null, null, null)
+			query(db, null, Column.ORIGINAL_VALUES + "=?", arrayOf(originalValues), null, null, null)
 				.use { cursor -> if (cursor.moveToFirst()) return@findPuzzle extractSudokuGameFromCursorRow(cursor) }
 		}
 		return null

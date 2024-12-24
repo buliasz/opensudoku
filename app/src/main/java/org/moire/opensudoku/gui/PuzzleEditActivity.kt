@@ -284,7 +284,7 @@ class PuzzleEditActivity : ThemedActivity() {
 		}
 
 		// check already existing puzzles
-		val existingPuzzle = database.findPuzzle(newPuzzle.board)
+		val existingPuzzle = database.findPuzzle(newPuzzle.board.originalValues)
 		if (existingPuzzle != null) {
 			dialog.show(
 				supportFragmentManager,
