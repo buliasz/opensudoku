@@ -334,4 +334,8 @@
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_4n">Meduza</string>
     <string name="challenge">Wyzwanie</string>
+    <string name="hint_strategy_skyscraper_base">⊞ Podstawa ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_skyscraper">Drapacz Chmur</string>
+    <string name="hint_strategy_skyscraper_walls">⊞ Ściany ➠ %1$s</string>
+    <string name="hint_strategy_skyscraper_roofs">⊞ Sufity ➠ %1$s</string>
 </resources>
