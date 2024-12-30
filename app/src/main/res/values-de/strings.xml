@@ -253,7 +253,7 @@
     <string name="values_only">Werte</string>
     <string name="whole_cells">Zellen</string>
     <string name="off">Deaktiviert</string>
-    <string name="permission_denied">Zugriff verweigert</string>
+    <string name="permission_denied">Berechtigung VERWEIGERT</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Die Webseite kann nicht aufgerufen werden. Bitte öffnen Sie die Webseite von Hand: %1$s</string>
     <string name="sudoku_puzzle">Sudoku Rätsel</string>
     <plurals name="imported_new_puzzles_count">
@@ -325,8 +325,8 @@
     <string name="audio_service_is_not_available">Audioservice ist nicht verfügbar</string>
     <string name="xmas_challenge">🎄🎅Weihnachtsherausforderung🎅🎄</string>
     <string name="challenge">Herausforderung</string>
-    <string name="hint_strategy_skyscraper">Skyscraper</string>
-    <string name="hint_strategy_skyscraper_walls">⊞ Walls ➠ %1$s</string>
-    <string name="hint_strategy_skyscraper_base">⊞ Base ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_skyscraper_roofs">⊞ Roofs ➠ %1$s</string>
+    <string name="hint_strategy_skyscraper">Wolkenkratzer</string>
+    <string name="hint_strategy_skyscraper_walls">⊞ Wände ➠ %1$s</string>
+    <string name="hint_strategy_skyscraper_base">⊞ Basis ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_skyscraper_roofs">⊞ Dächer ➠ %1$s</string>
 </resources>
