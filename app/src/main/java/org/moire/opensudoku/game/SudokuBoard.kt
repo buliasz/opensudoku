@@ -27,6 +27,7 @@ import java.util.regex.Pattern
  * Collection of Sudoku cells. This class in fact represents one Sudoku board (9x9).
  */
 class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
+
 	var originalValues: String = ""
 		get() {
 			if (field == "") {
@@ -34,6 +35,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 			}
 			return field
 		}
+
 	private val changeListeners: MutableList<() -> Unit> = ArrayList()
 
 	// Helper arrays, contains references to the groups of cells, which should contain unique
@@ -57,7 +59,8 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 		private set
 
 	private fun regenerateOriginalValues() {
-		originalValues = ""
+		originalValues = "" // clear old saved value
+		originalValues      // generate new saved value
 	}
 
 	private fun setSolution(validSolution: java.util.ArrayList<Array<Int>>) {
