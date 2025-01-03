@@ -203,15 +203,6 @@ GROUP BY p.${Column.STATE}
 		return null
 	}
 
-	fun findPuzzleWithoutID(originalValues: String, id: Long): SudokuGame? {
-		SQLiteQueryBuilder().run {
-			tables = PUZZLES_TABLE_NAME
-			query(db, null, Column.ID + "<>$id" + " and " + Column.ORIGINAL_VALUES + "=?", arrayOf(originalValues), null, null, null)
-				.use { cursor -> if (cursor.moveToFirst()) return@findPuzzleWithoutID extractSudokuGameFromCursorRow(cursor) }
-		}
-		return null
-	}
-
 	/**
 	 * Returns sudoku game object.
 	 *

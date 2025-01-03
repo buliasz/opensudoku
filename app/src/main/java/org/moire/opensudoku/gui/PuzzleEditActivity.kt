@@ -281,11 +281,14 @@ class PuzzleEditActivity : ThemedActivity() {
 			return
 		}
 
-		// check already existing other puzzles
-		val existingPuzzle = if (newPuzzle.id >= 0)
-								database.findPuzzleWithoutID(newPuzzle.board.originalValues,newPuzzle.id)
-							  else
-								database.findPuzzle(newPuzzle.board.originalValues)
+		// finish if this puzzle was not changed
+		if (newPuzzle.id >= 0
+			&& database.getPuzzle(newPuzzle.id)?.board?.originalValues == newPuzzle.board.originalValues) {
+			finish()
+		}
+
+		// check if this new or changed puzzle already exists
+		val existingPuzzle = database.findPuzzle(newPuzzle.board.originalValues)
 		if (existingPuzzle != null) {
 			dialog.show(
 				supportFragmentManager,
