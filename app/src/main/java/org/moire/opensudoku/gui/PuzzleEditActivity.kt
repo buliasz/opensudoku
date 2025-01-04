@@ -117,7 +117,6 @@ class PuzzleEditActivity : ThemedActivity() {
 				if (isModified()) showSaveDialogAndOrFinish(true) else finish()
 			}
 		})
-
 		registerDialogsListeners()
 	}
 
@@ -266,7 +265,6 @@ class PuzzleEditActivity : ThemedActivity() {
 
 	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
 		val dialog = if (askAndFinish) saveAndFinishDialog else saveDialog
-
 		// check number of solutions
 		val numberOfSolutions = getNumberOfSolutions()
 		if (numberOfSolutions == 0) {
@@ -283,12 +281,21 @@ class PuzzleEditActivity : ThemedActivity() {
 			return
 		}
 
-		// check already existing puzzles
+		// finish if this puzzle was not changed
+		if (newPuzzle.id >= 0
+			&& database.getPuzzle(newPuzzle.id)?.board?.originalValues == newPuzzle.board.originalValues) {
+			finish()
+		}
+
+		// check if this new or changed puzzle already exists
 		val existingPuzzle = database.findPuzzle(newPuzzle.board.originalValues)
 		if (existingPuzzle != null) {
 			dialog.show(
 				supportFragmentManager,
-				applicationContext.getString(R.string.puzzle_already_exists, database.getFolderInfo(existingPuzzle.folderId)?.name)
+				applicationContext.getString(
+					R.string.puzzle_already_exists,
+					database.getFolderInfo(existingPuzzle.folderId)?.name
+				)
 					+ "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
