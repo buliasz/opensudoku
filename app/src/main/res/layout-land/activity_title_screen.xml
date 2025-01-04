@@ -41,6 +41,13 @@
 		android:layout_weight="1"
 		android:orientation="vertical"
 		>
+		<Button
+			android:id="@+id/challenge_button"
+			style="@style/Widget.Material3.Button"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text=""
+			/>
 
 		<Button
 			android:id="@+id/resume_button"
