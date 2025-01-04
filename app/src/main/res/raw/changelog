@@ -4,9 +4,9 @@
   <b>4.3</b>
   <ul>
     <li>New Xmas Challenge available only in December [Bart]</li>
-    <li>New "Hint" strategies implemented (WXYZ-Wing, Fish basic) [Rainer]</li>
-    <li>Bugfix for occasional crash for invalid puzzles (most often in Puzzle Editor) [Bart]</li>
-    <li>Translations updates [Bart, Rainer]</li>
+    <li>New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper) [Rainer]</li>
+    <li>Bugfixes (invalid puzzles, landscape mode, puzzle editor) [Bart, Rainer]</li>
+    <li>Translations updates [Bart, Ettore, Óscar, Rainer]</li>
   </ul>
   <b>4.2</b>
   <ul>
