@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral")
-
 package org.moire.opensudoku.game
 
 import java.util.StringTokenizer
@@ -27,15 +25,8 @@ import java.util.regex.Pattern
  * Collection of Sudoku cells. This class in fact represents one Sudoku board (9x9).
  */
 class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
-
-	var originalValues: String = ""
-		get() {
-			if (field == "") {
-				field = serialize(DATA_VERSION_ORIGINAL)
-			}
-			return field
-		}
-
+	private var onChangeEnabled = true
+	private var isEditMode = false
 	private val changeListeners: MutableList<() -> Unit> = ArrayList()
 
 	// Helper arrays, contains references to the groups of cells, which should contain unique
@@ -43,25 +34,24 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 	private lateinit var sectors: Array<CellGroup>
 	private lateinit var rows: Array<CellGroup>
 	private lateinit var columns: Array<CellGroup>
-	private var onChangeEnabled = true
 
+	var originalValues: String = ""
+		get() {
+			if (field == "") editModeSafeRun { field = serialize(DATA_VERSION_ORIGINAL) }
+			return field
+		}
 
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				SudokuSolver(this@SudokuBoard).run {
+				editModeSafeRun { SudokuSolver(this@SudokuBoard).run {
 					field = solve()
 					if (field == 1) setSolution(validSolution)
-				}
+				}}
 			}
 			return field
 		}
 		private set
-
-	private fun regenerateOriginalValues() {
-		originalValues = "" // clear old saved value
-		originalValues      // generate new saved value
-	}
 
 	private fun setSolution(validSolution: java.util.ArrayList<Array<Int>>) {
 		for (rowColumnValue in validSolution) {
@@ -176,21 +166,24 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 		cells.forEach { row ->
 			row.forEach { cell ->
 				cell.isEditable = true
+				cell.solution = 0
 			}
 		}
+		isEditMode = true
 	}
 
 	/**
 	 * Marks all filled cells (cells with value other than 0) as not editable.
 	 */
-	fun markCellsWithValuesAsNotEditable() {
+	fun markOnlyCellsWithValuesAsNotEditable() {
 		cells.forEach { row ->
 			row.forEach { cell ->
 				cell.isEditable = cell.value == 0
 			}
 		}
 		solutionCount = -1 // find new solution on next get
-		regenerateOriginalValues()
+		originalValues = "" // regenerate original values on next get
+		isEditMode = false
 	}
 
 	/**
@@ -351,6 +344,10 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 				}
 			}
 		}
+		if (isEditMode) {
+			originalValues = ""
+			solutionCount = -1
+		}
 	}
 
 	companion object {
@@ -423,7 +420,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 					" 6 7 8 9 1 2 3 4 5 " +
 					" 9 1 2 3 4 5 6 7 8 "
 			)
-			debugGame.markCellsWithValuesAsNotEditable()
+			debugGame.markOnlyCellsWithValuesAsNotEditable()
 			return debugGame
 		}
 
@@ -522,6 +519,16 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 				return DATA_VERSION_4
 			}
 			return -2
+		}
+	}
+
+	private fun editModeSafeRun(function: () -> Unit) {
+		if (isEditMode) {
+			markOnlyCellsWithValuesAsNotEditable()
+			function()
+			markAllCellsAsEditable()
+		} else {
+			function()
 		}
 	}
 }
