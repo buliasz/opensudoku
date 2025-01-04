@@ -348,7 +348,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		}
 
 		// The board must have unique solution. If it doesn't then recognition failed.
-		board.markCellsWithValuesAsNotEditable()
+		board.markOnlyCellsWithValuesAsNotEditable()
 
 		if (SudokuSolver(board).solve() != 1) {
 			Log.d(TAG, "Skip frame, not a valid puzzle")

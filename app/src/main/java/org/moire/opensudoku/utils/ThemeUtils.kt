@@ -588,8 +588,7 @@ object ThemeUtils {
 		board.getCell(2, 4).value = 0
 		board.getCell(2, 5).value = 0
 		board.getCell(2, 2).value = 2
-		board.markAllCellsAsEditable()
-		board.markCellsWithValuesAsNotEditable()
+		board.markOnlyCellsWithValuesAsNotEditable()
 		board.getCell(0, 0).value = 1
 		board.getCell(0, 1).value = 2 // Invalid value
 		board.getCell(0, 2).value = 3

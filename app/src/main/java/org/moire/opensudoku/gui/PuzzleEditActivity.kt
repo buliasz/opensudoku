@@ -177,7 +177,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.CHECK_VALIDITY.id -> {
-				when (getNumberOfSolutions()) {
+				when (newPuzzle.solutionCount) {
 					1 -> {
 						SimpleDialog().show(supportFragmentManager, R.string.puzzle_solvable)
 					}
@@ -206,13 +206,6 @@ class PuzzleEditActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
-	private fun getNumberOfSolutions(): Int {
-		newPuzzle.board.markCellsWithValuesAsNotEditable()
-		val numberOfSolutions = newPuzzle.solutionCount
-		newPuzzle.board.markAllCellsAsEditable()
-		return numberOfSolutions
-	}
-
 	fun isModified(): Boolean {
 		if (newPuzzle.board.isEmpty) {
 			return false
@@ -220,14 +213,12 @@ class PuzzleEditActivity : ThemedActivity() {
 		if (newPuzzle.id < 0) {
 			return true
 		}
-		newPuzzle.board.markCellsWithValuesAsNotEditable()
 		val isOriginalModified = newPuzzle.board.originalValues != originalValues
-		newPuzzle.board.markAllCellsAsEditable()
 		return isOriginalModified
 	}
 
 	private fun savePuzzle() {
-		newPuzzle.board.markCellsWithValuesAsNotEditable()
+		newPuzzle.board.markOnlyCellsWithValuesAsNotEditable()
 		newPuzzle.reset()
 		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
@@ -266,38 +257,32 @@ class PuzzleEditActivity : ThemedActivity() {
 	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
 		val dialog = if (askAndFinish) saveAndFinishDialog else saveDialog
 		// check number of solutions
-		val numberOfSolutions = getNumberOfSolutions()
+		val numberOfSolutions = newPuzzle.solutionCount
 		if (numberOfSolutions == 0) {
-			dialog.show(
-				supportFragmentManager,
-				applicationContext.getString(R.string.puzzle_has_no_solution) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
+			dialog.show(supportFragmentManager, applicationContext.getString(R.string.puzzle_has_no_solution) + "\n"
+					+ applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		} else if (numberOfSolutions > 1) {
-			dialog.show(
-				supportFragmentManager,
-				applicationContext.getString(R.string.puzzle_has_multiple_solutions) + "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
+			dialog.show(supportFragmentManager, applicationContext.getString(R.string.puzzle_has_multiple_solutions) + "\n"
+					+ applicationContext.getString(R.string.do_you_want_to_save_anyway)
 			)
 			return
 		}
 
-		// finish if this puzzle was not changed
-		if (newPuzzle.id >= 0
-			&& database.getPuzzle(newPuzzle.id)?.board?.originalValues == newPuzzle.board.originalValues) {
+		// finish if this puzzle was not modified
+		if (newPuzzle.id >= 0 && database.getPuzzle(newPuzzle.id)?.board?.originalValues == newPuzzle.board.originalValues) {
 			finish()
 		}
 
 		// check if this new or changed puzzle already exists
 		val existingPuzzle = database.findPuzzle(newPuzzle.board.originalValues)
 		if (existingPuzzle != null) {
-			dialog.show(
-				supportFragmentManager,
-				applicationContext.getString(
+			dialog.show(supportFragmentManager, applicationContext.getString(
 					R.string.puzzle_already_exists,
 					database.getFolderInfo(existingPuzzle.folderId)?.name
-				)
-					+ "\n" + applicationContext.getString(R.string.do_you_want_to_save_anyway)
-			)
+				) + "\n"
+					+ applicationContext.getString(R.string.do_you_want_to_save_anyway))
 			return
 		}
 
@@ -346,7 +331,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			val board: SudokuBoard = try {
 				val (board, _) = SudokuBoard.deserialize(clipDataText)
 				board
-			} catch (e: Exception) {
+			} catch (_: Exception) {
 				Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()
 				return
 			}
