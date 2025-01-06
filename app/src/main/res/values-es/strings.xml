@@ -339,4 +339,5 @@
     <string name="hint_strategy_skyscraper_walls">⊞ Paredes ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ Conjunto base ➠ %1$s</string>
     <string name="challenge">Desafío</string>
+    <string name="error_could_not_find_puzzle_in_database">Error: No se ha podido encontrar el puzle en la base de datos.</string>
 </resources>
