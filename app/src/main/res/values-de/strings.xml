@@ -200,8 +200,8 @@
     <string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
     <string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %s.</string>
     <string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
-    <string name="puzzle_has_no_solution">Dieses Rätsel hat keine Lösung.</string>
-    <string name="puzzle_solvable">Dieses Rätsel hat nur eine Lösung.</string>
+    <string name="puzzle_has_no_solution">Dieses Rätsel hat KEINE Lösung.</string>
+    <string name="puzzle_solvable">Dieses Rätsel hat nur EINE Lösung.</string>
     <string name="remove_marks_summary">Bei Eingabe einer Zahl in eine Zelle werden automatisch die Kandidaten in den Zellen der gleichen Spalte, Zeile und Box bereinigt.</string>
     <string name="remove_marks_title">Kandidaten bereinigen</string>
     <string name="app_startup_category">Appstart</string>
