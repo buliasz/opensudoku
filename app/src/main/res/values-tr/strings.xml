@@ -175,7 +175,7 @@
     <string name="puzzle_has_multiple_solutions">Bu geçersiz bir bulmaca çünkü birden fazla çözümü var.</string>
     <string name="puzzle_already_exists">Bu bulmaca geçerlidir, ancak %s klasöründe zaten var.</string>
     <string name="hint_confirm">Bu, seçilen hücre için doğru değeri dolduracaktır. Devam etmek istiyor musun?</string>
-    <string name="cannot_give_hint">O hücreye dair ipucu alamazsınız.</string>
+    <string name="you_cant_modify_this_cell">O hücreye dair ipucu alamazsınız.</string>
     <string name="check_validity">Çözülebilirliği Kontrol Edin</string>
     <string name="puzzle_solvable">Bu bulmacanın bir çözümü var.</string>
     <string name="copy_from_existing_theme">Mevcut temadan kopyala</string>

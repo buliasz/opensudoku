@@ -54,9 +54,9 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	// handle the toggle logic in the code here.
 	private lateinit var clearButton: MaterialButton
 	private lateinit var enterNumberButton: MaterialButton
-	private lateinit var centralMarksButton: MaterialButton
 	internal var onSelectedNumberChangedListener: ((Int) -> Unit)? = null
 	override var switchModeButton: Button? = null
+	override var centralMarksButton: MaterialButton? = null
 	override var cornerMarksButton: MaterialButton? = null
 
 	private val numberButtonClicked = View.OnClickListener { v: View ->
@@ -134,6 +134,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
+			isEnabled = !boardView.board.isEditMode
 		}
 
 		cornerMarksButton = controlPanel.findViewById<MaterialButton>(R.id.corner_mark).apply {
@@ -141,6 +142,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
+			isEnabled = !boardView.board.isEditMode
 			isVisible = this@IMInsertOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
@@ -155,19 +157,19 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		when (controlPanel.editMode) {
 			MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
-				centralMarksButton.isChecked = false
+				centralMarksButton?.isChecked = false
 				cornerMarksButton?.isChecked = false
 			}
 
 			MODE_EDIT_CENTRAL_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton.isChecked = true
+				centralMarksButton?.isChecked = true
 				cornerMarksButton?.isChecked = false
 			}
 
 			MODE_EDIT_CORNER_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton.isChecked = false
+				centralMarksButton?.isChecked = false
 				cornerMarksButton?.isChecked = true
 			}
 		}

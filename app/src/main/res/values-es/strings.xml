@@ -182,7 +182,7 @@
     <string name="puzzle_has_multiple_solutions">Este es un puzle no válido porque tiene múltiples soluciones.</string>
     <string name="puzzle_already_exists">Este puzle es válido pero ya existe en la carpeta %s.</string>
     <string name="hint_confirm">Esto introducirá el valor correcto en la celda seleccionada. ¿Quieres continuar?</string>
-    <string name="cannot_give_hint">No puedes obtener una pista para esa celda.</string>
+    <string name="you_cant_modify_this_cell">No puedes obtener una pista para esa celda.</string>
     <string name="check_validity">Comprobar si tiene solución</string>
     <string name="puzzle_solvable">Este puzle tiene solución.</string>
     <string name="copy_from_existing_theme">Copiar del tema existente</string>

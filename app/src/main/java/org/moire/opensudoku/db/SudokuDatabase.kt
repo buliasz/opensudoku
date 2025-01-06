@@ -194,11 +194,11 @@ GROUP BY p.${Column.STATE}
 		db.delete(PUZZLES_TABLE_NAME, Column.ID + "=" + puzzleID, null)
 	}
 
-	fun findPuzzle(originalValues: String): SudokuGame? {
+	fun findPuzzle(originalValues: String, isEditMode: Boolean): SudokuGame? {
 		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
 			query(db, null, Column.ORIGINAL_VALUES + "=?", arrayOf(originalValues), null, null, null)
-				.use { cursor -> if (cursor.moveToFirst()) return@findPuzzle extractSudokuGameFromCursorRow(cursor) }
+				.use { cursor -> if (cursor.moveToFirst()) return@findPuzzle extractSudokuGameFromCursorRow(cursor, isEditMode) }
 		}
 		return null
 	}
@@ -209,11 +209,11 @@ GROUP BY p.${Column.STATE}
 	 * @param gameID Primary key of folder.
 	 */
 	@Suppress("SameReturnValue")
-	internal fun getPuzzle(gameID: Long): SudokuGame? {
+	internal fun getPuzzle(gameID: Long, isEditMode: Boolean): SudokuGame? {
 		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
 			query(db, null, Column.ID + "=" + gameID, null, null, null, null)
-				.use { cursor -> if (cursor.moveToFirst()) return@getPuzzle extractSudokuGameFromCursorRow(cursor) }
+				.use { cursor -> if (cursor.moveToFirst()) return@getPuzzle extractSudokuGameFromCursorRow(cursor, isEditMode) }
 		}
 		return null
 	}
@@ -276,7 +276,7 @@ GROUP BY p.${Column.STATE}
 	}
 }
 
-internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
+internal fun extractSudokuGameFromCursorRow(cursor: Cursor, isEditMode: Boolean): SudokuGame? {
 	val game: SudokuGame
 	try {
 		val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
@@ -284,6 +284,7 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 			cursor.getString(
 				if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
 			),
+			isEditMode
 		)
 		game = SudokuGame(board).apply {
 			id = cursor.id
@@ -298,7 +299,7 @@ internal fun extractSudokuGameFromCursorRow(cursor: Cursor): SudokuGame {
 		}
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
 		Log.e(DB_TAG, "Error extracting SudokuGame from cursor", e)
-		return SudokuGame.createEmptyGame()
+		return null
 	}
 	return game
 }

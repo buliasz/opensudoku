@@ -37,4 +37,5 @@ object Tag {
 	const val COMMAND_STACK = Column.COMMAND_STACK
 	const val NAME = Column.NAME
 	const val IMPORT_STRATEGY = "import_strategy"
+	const val IS_EDIT_MODE = "is_edit_mode"
 }

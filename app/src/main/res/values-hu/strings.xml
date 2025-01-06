@@ -181,7 +181,7 @@
     <string name="puzzle_has_multiple_solutions">Ez érvénytelen rejtvény, mert több megoldása van.</string>
     <string name="puzzle_already_exists">Ez a rejtvény érvényes, de már létezik az %s mappában.</string>
     <string name="hint_confirm">A kiválasztott cellában megjelenik a helyes érték. Biztosan ezt szeretnéd?</string>
-    <string name="cannot_give_hint">A kiválasztott cellához nem adható segítség.</string>
+    <string name="you_cant_modify_this_cell">A kiválasztott cellához nem adható segítség.</string>
     <string name="check_validity">Megoldhatóság tesztelése</string>
     <string name="puzzle_solvable">A feladvány megoldható!</string>
     <string name="copy_from_existing_theme">Másolás meglévő témából</string>

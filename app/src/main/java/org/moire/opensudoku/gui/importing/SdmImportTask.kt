@@ -86,7 +86,7 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 			}
 		}
 
-		if (newPuzzlesOriginalValues.size < 1) return // nothing to do
+		if (newPuzzlesOriginalValues.isEmpty()) return // nothing to do
 
 		// read the existing puzzles
 		val existingPuzzles = HashMap<String, Long>()
@@ -102,7 +102,7 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 		// loop over puzzle list
 		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
 		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
-			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues)
+			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
 				created = fileCreated

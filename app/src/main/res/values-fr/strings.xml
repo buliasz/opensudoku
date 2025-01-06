@@ -174,7 +174,7 @@
     <string name="puzzle_has_multiple_solutions">Il s’agit d’un casse-tête invalide car il a plusieurs solutions.</string>
     <string name="puzzle_already_exists">Cette énigme est valide mais elle existe déjà dans le dossier %s.</string>
     <string name="hint_confirm">La valeur correcte de le cellule sélectionnée va être complétée. Voulez-vous continuer ?</string>
-    <string name="cannot_give_hint">Vous ne pouvez pas obtenir d\'indice pour cette cellule.</string>
+    <string name="you_cant_modify_this_cell">Vous ne pouvez pas obtenir d\'indice pour cette cellule.</string>
     <string name="check_validity">Vérifier résolution</string>
     <string name="puzzle_solvable">Cette grille a une solution.</string>
     <string name="copy_from_existing_theme">Copier le thème existant</string>

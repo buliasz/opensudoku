@@ -100,7 +100,7 @@ class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) 
 		// loop over puzzle list
 		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
 		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
-			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues)
+			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
 				created = fileCreated

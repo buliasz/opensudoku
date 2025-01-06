@@ -52,7 +52,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	// to work properly in a ConstraintLayout, so it's simpler and more consistent in the UI to
 	// handle the toggle logic in the code here.
 	private lateinit var enterNumberButton: MaterialButton
-	private lateinit var centralMarksButton: MaterialButton
+	override var centralMarksButton: MaterialButton? = null
 	override var cornerMarksButton: MaterialButton? = null
 	override var switchModeButton: Button? = null
 
@@ -147,6 +147,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
+			isEnabled = !boardView.board.isEditMode
 		}
 
 		cornerMarksButton = controlPanel.findViewById<MaterialButton>(R.id.corner_mark).apply {
@@ -154,6 +155,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
+			isEnabled = !boardView.board.isEditMode
 			isVisible = this@IMSelectOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
@@ -175,7 +177,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	private fun update() {
-		val editable = selectedCell?.isEditable ?: false
+		val editable = selectedCell?.isEditable == true || boardView.board.isEditMode
 		clearButton.isEnabled = editable
 
 		// Determine which buttons to check, based on the value / marks in the selected cell
@@ -183,21 +185,21 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		when (controlPanel.editMode) {
 			MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
-				centralMarksButton.isChecked = false
+				centralMarksButton?.isChecked = false
 				cornerMarksButton?.isChecked = false
 				selectedCell?.let { buttonsToCheck.add(it.value) }
 			}
 
 			MODE_EDIT_CENTRAL_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton.isChecked = true
+				centralMarksButton?.isChecked = true
 				cornerMarksButton?.isChecked = false
 				selectedCell?.let { buttonsToCheck = it.centralMarks.marksValues }
 			}
 
 			MODE_EDIT_CORNER_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton.isChecked = false
+				centralMarksButton?.isChecked = false
 				cornerMarksButton?.isChecked = true
 				selectedCell?.let { buttonsToCheck = it.cornerMarks.marksValues }
 			}

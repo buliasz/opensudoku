@@ -25,6 +25,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
@@ -71,7 +72,13 @@ internal class PuzzleListRecyclerAdapter(
 
 	override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 		puzzlesCursor.moveToPosition(position)
-		val game: SudokuGame = extractSudokuGameFromCursorRow(puzzlesCursor)
+		val game: SudokuGame = with (extractSudokuGameFromCursorRow(puzzlesCursor, false)) {
+			if (this == null) {
+				Toast.makeText(context, R.string.error_could_not_find_puzzle_in_database, Toast.LENGTH_LONG).show()
+				return@onBindViewHolder
+			}
+			this
+		}
 		holder.itemView.contentDescription = context.getString(R.string.puzzle_selection_position, position)
 		holder.itemView.setOnClickListener { onClickListener(game.id) }
 		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->

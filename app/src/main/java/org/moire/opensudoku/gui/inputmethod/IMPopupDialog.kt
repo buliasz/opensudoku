@@ -49,7 +49,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 	/** True if buttons with completed values should be highlighted  */
 	private var highlightCompletedValues = false
 	private val enterNumberButton: MaterialButton
-	private val centralMarksButton: MaterialButton
+	val centralMarksButton: MaterialButton
 	val cornerMarksButton: MaterialButton
 
 	/**

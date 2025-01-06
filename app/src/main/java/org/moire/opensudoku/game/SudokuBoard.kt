@@ -24,9 +24,8 @@ import java.util.regex.Pattern
 /**
  * Collection of Sudoku cells. This class in fact represents one Sudoku board (9x9).
  */
-class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
+class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditMode: Boolean) {
 	private var onChangeEnabled = true
-	private var isEditMode = false
 	private val changeListeners: MutableList<() -> Unit> = ArrayList()
 
 	// Helper arrays, contains references to the groups of cells, which should contain unique
@@ -37,17 +36,17 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 
 	var originalValues: String = ""
 		get() {
-			if (field == "") editModeSafeRun { field = serialize(DATA_VERSION_ORIGINAL) }
+			if (field == "") field = serialize(DATA_VERSION_ORIGINAL)
 			return field
 		}
 
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				editModeSafeRun { SudokuSolver(this@SudokuBoard).run {
+				SudokuSolver(this@SudokuBoard).run {
 					field = solve()
-					if (field == 1) setSolution(validSolution)
-				}}
+					if (field == 1 && !isEditMode) setSolution(validSolution)
+				}
 			}
 			return field
 		}
@@ -158,33 +157,6 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 			}
 			return true
 		}
-
-	/**
-	 * Marks all cells as editable.
-	 */
-	fun markAllCellsAsEditable() {
-		cells.forEach { row ->
-			row.forEach { cell ->
-				cell.isEditable = true
-				cell.solution = 0
-			}
-		}
-		isEditMode = true
-	}
-
-	/**
-	 * Marks all filled cells (cells with value other than 0) as not editable.
-	 */
-	fun markOnlyCellsWithValuesAsNotEditable() {
-		cells.forEach { row ->
-			row.forEach { cell ->
-				cell.isEditable = cell.value == 0
-			}
-		}
-		solutionCount = -1 // find new solution on next get
-		originalValues = "" // regenerate original values on next get
-		isEditMode = false
-	}
 
 	/**
 	 * Fills in all valid central marks for all cells based on the values in each row, column,
@@ -399,36 +371,16 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 		/**
 		 * Creates empty Sudoku board cell collection.
 		 */
-		fun createEmpty(): SudokuBoard {
+		fun createEmpty(isEditMode: Boolean): SudokuBoard {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
-			return SudokuBoard(cells)
-		}
-
-		/**
-		 * Generates debug game.
-		 */
-		fun createDebugGame(): SudokuBoard {
-			val debugGame = fromString(
-				"" +
-					" . . . 4 5 6 7 8 9 " +
-					" . . . 7 8 9 1 2 3 " +
-					" . . . 1 2 3 4 5 6 " +
-					" 2 3 4 . . . 8 9 1 " +
-					" 5 6 7 . . . 2 3 4 " +
-					" 8 9 1 . . . 5 6 7 " +
-					" 3 4 5 6 7 8 9 1 2 " +
-					" 6 7 8 9 1 2 3 4 5 " +
-					" 9 1 2 3 4 5 6 7 8 "
-			)
-			debugGame.markOnlyCellsWithValuesAsNotEditable()
-			return debugGame
+			return SudokuBoard(cells, isEditMode)
 		}
 
 		/**
 		 * Creates instance from given string created by [serialize] method or simple 81 digit string.
 		 * earlier.
 		 */
-		fun deserialize(data: String): Pair<SudokuBoard, Int> {
+		fun deserialize(data: String, isEditMode: Boolean): Pair<SudokuBoard, Int> {
 			val lines = data.split("\n".toRegex())
 				.dropLastWhile(String::isEmpty)
 				.toTypedArray()
@@ -440,9 +392,9 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 					.toTypedArray()
 				val version = kv[1].trim { it <= ' ' }.toInt()
 				val tokenizer = StringTokenizer(lines[1], "|")
-				deserialize(tokenizer, version) to version
+				deserialize(tokenizer, version, isEditMode) to version
 			} else {
-				fromString(data) to DATA_VERSION_PLAIN
+				fromString(data, isEditMode) to DATA_VERSION_PLAIN
 			}
 		}
 
@@ -450,7 +402,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 		 * Creates collection instance from given string. String is expected to contain (81 digits or dots), where each digit represents a cell value.
 		 * Dots and 0s are converted to an empty cell.
 		 */
-		private fun fromString(inputData: String): SudokuBoard {
+		fun fromString(inputData: String, isEditMode: Boolean): SudokuBoard {
 			val normalized = inputData.replace(".", "0")
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var pos = 0
@@ -465,23 +417,24 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 					pos++
 				}
 			}
-			return SudokuBoard(cells)
+			return SudokuBoard(cells, isEditMode)
 		}
 
-		fun fromArray(numbers: Array<IntArray>): SudokuBoard {
+		fun fromArray(numbers: Array<IntArray>, isEditMode: Boolean): SudokuBoard {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			cells.forEachIndexed { rowIndex, row ->
 				row.forEachIndexed { columnIndex, cell ->
 					cell.value = numbers[rowIndex][columnIndex]
+					cell.isEditable = cell.value == 0
 				}
 			}
-			return SudokuBoard(cells)
+			return SudokuBoard(cells, isEditMode)
 		}
 
 		/**
 		 * Creates instance from given `StringTokenizer`.
 		 */
-		fun deserialize(tokenizer: StringTokenizer, version: Int): SudokuBoard {
+		private fun deserialize(tokenizer: StringTokenizer, version: Int, isEditMode: Boolean): SudokuBoard {
 			val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 			var r = 0
 			var c = 0
@@ -493,7 +446,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 					c = 0
 				}
 			}
-			return SudokuBoard(cells)
+			return SudokuBoard(cells, isEditMode)
 		}
 
 		/**
@@ -519,16 +472,6 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>) {
 				return DATA_VERSION_4
 			}
 			return -2
-		}
-	}
-
-	private fun editModeSafeRun(function: () -> Unit) {
-		if (isEditMode) {
-			markOnlyCellsWithValuesAsNotEditable()
-			function()
-			markAllCellsAsEditable()
-		} else {
-			function()
 		}
 	}
 }

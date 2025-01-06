@@ -75,7 +75,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			Intent.ACTION_INSERT -> {
 				puzzleID = -1L
 				intent.getStringExtra(Tag.CELL_COLLECTION)?.let { collectionStr ->
-					val (newBoard, _) = SudokuBoard.deserialize(collectionStr)
+					val (newBoard, _) = SudokuBoard.deserialize(collectionStr, true)
 					board = newBoard
 				}
 			}
@@ -88,16 +88,15 @@ class PuzzleEditActivity : ThemedActivity() {
 		}
 
 		if (savedInstanceState != null) {
-			newPuzzle = SudokuGame.createEmptyGame()
+			newPuzzle = SudokuGame.createEmptyGame(true)
 			newPuzzle.restoreState(savedInstanceState)
 		} else {
 			if (puzzleID != -1L) { // existing puzzle, read it from database
-				newPuzzle = database.getPuzzle(puzzleID)!!
+				newPuzzle = database.getPuzzle(puzzleID, true)!!
 				originalValues = newPuzzle.board.originalValues
 				newPuzzle.reset()
-				newPuzzle.board.markAllCellsAsEditable()
 			} else {
-				newPuzzle = SudokuGame.createEmptyGame()
+				newPuzzle = SudokuGame.createEmptyGame(true)
 				newPuzzle.folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
 				@Suppress("HardCodedStringLiteral") require(newPuzzle.folderId >= 0L) { "Extra with key FOLDER_ID is required." }
 				board?.let { newPuzzle.board = it }
@@ -223,7 +222,6 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	private fun savePuzzle() {
-		newPuzzle.board.markOnlyCellsWithValuesAsNotEditable()
 		newPuzzle.reset()
 		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
@@ -244,7 +242,6 @@ class PuzzleEditActivity : ThemedActivity() {
 		})
 		saveDialog.registerPositiveButtonCallback(this) {
 			savePuzzle()
-			newPuzzle.board.markAllCellsAsEditable()
 		}
 
 		saveAndFinishDialog = SimpleDialog(DialogParams().apply {
@@ -277,12 +274,12 @@ class PuzzleEditActivity : ThemedActivity() {
 		}
 
 		// finish if this puzzle was not modified
-		if (newPuzzle.id >= 0 && database.getPuzzle(newPuzzle.id)?.board?.originalValues == newPuzzle.board.originalValues) {
+		if (newPuzzle.id >= 0 && database.getPuzzle(newPuzzle.id, false)?.board?.originalValues == newPuzzle.board.originalValues) {
 			finish()
 		}
 
 		// ask for confirmation if this new or modified puzzle already exists elsewhere
-		val existingPuzzle = database.findPuzzle(newPuzzle.board.originalValues)
+		val existingPuzzle = database.findPuzzle(newPuzzle.board.originalValues, false)
 		if (existingPuzzle != null) {
 			dialog.show(supportFragmentManager, applicationContext.getString(
 					R.string.puzzle_already_exists,
@@ -335,7 +332,7 @@ class PuzzleEditActivity : ThemedActivity() {
 		val clipDataVersion = SudokuBoard.getDataVersion(clipDataText)
 		if (clipDataVersion >= SudokuBoard.DATA_VERSION_PLAIN) {
 			val board: SudokuBoard = try {
-				val (board, _) = SudokuBoard.deserialize(clipDataText)
+				val (board, _) = SudokuBoard.deserialize(clipDataText, true)
 				board
 			} catch (_: Exception) {
 				Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()

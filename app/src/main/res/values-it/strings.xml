@@ -181,7 +181,7 @@
     <string name="puzzle_has_multiple_solutions">Questo è un puzzle non valido perché ha più soluzioni.</string>
     <string name="puzzle_already_exists">Questo puzzle è valido ma esiste già nella cartella %s.</string>
     <string name="hint_confirm">Verrà inserito il valore corretto nella cella selezionata. Vuoi continuare?</string>
-    <string name="cannot_give_hint">Non puoi ricevere aiuto per quella cella.</string>
+    <string name="you_cant_modify_this_cell">Non puoi ricevere aiuto per quella cella.</string>
     <string name="check_validity">Verifica risolvibilità</string>
     <string name="puzzle_solvable">Questo rompicapo ha una soluzione.</string>
     <string name="copy_from_existing_theme">Copia da tema esistente</string>

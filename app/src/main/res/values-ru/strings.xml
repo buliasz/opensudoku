@@ -268,7 +268,7 @@
     <string name="default_colorMarksText">Текст заметок</string>
     <string name="used_solver">Вы воспользовались просмотром решения!</string>
     <string name="hint_confirm">Это действие вставит верное значение в выбранную клетку. Вы точно хотите продолжить?</string>
-    <string name="cannot_give_hint">Вы не можете получить подсказку для этой клетки.</string>
+    <string name="you_cant_modify_this_cell">Вы не можете получить подсказку для этой клетки.</string>
     <string name="pref_touched_title">Нажатые клетки</string>
     <string name="sudoku_board_widget">Компонент поля судоку</string>
     <string name="corner_mark">угловые заметки</string>

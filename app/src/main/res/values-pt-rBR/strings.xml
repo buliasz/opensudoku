@@ -176,7 +176,7 @@
     <string name="puzzle_has_multiple_solutions">Este é um quebra-cabeça inválido porque tem várias soluções.</string>
     <string name="puzzle_already_exists">Este quebra-cabeça é válido, mas já existe na pasta %s.</string>
     <string name="hint_confirm">Isso preencherá o valor correto para a célula selecionada. Você quer continuar?</string>
-    <string name="cannot_give_hint">Você não pode obter uma dica para essa célula.</string>
+    <string name="you_cant_modify_this_cell">Você não pode obter uma dica para essa célula.</string>
     <string name="check_validity">Verifique a solubilidade</string>
     <string name="puzzle_solvable">Este quebra-cabeça tem solução.</string>
     <string name="copy_from_existing_theme">Copiar do tema existente</string>

@@ -223,7 +223,7 @@
     <string name="hint_confirm">This will fill in the correct value for the selected cell. Do you
         want to continue?
     </string>
-    <string name="cannot_give_hint">You cannot get a hint for that cell.</string>
+    <string name="you_cant_modify_this_cell">You can\'t modify this cell. It\'s the original puzzle value.</string>
     <string name="check_validity">Check validity</string>
     <string name="puzzle_solvable">This puzzle is valid (has only one solution).</string>
     <string name="copy_from_existing_theme">Copy from existing theme</string>
@@ -393,4 +393,5 @@
     <string name="audio_service_is_not_available">Audio service is not available</string>
     <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
     <string name="challenge">Challenge</string>
+    <string name="error_could_not_find_puzzle_in_database">Error: Could not find puzzle in the database.</string>
 </resources>
