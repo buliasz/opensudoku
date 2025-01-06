@@ -130,7 +130,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 								existingPuzzles[c.created + '#' + c.originalValues] = c.id }
 					}
 				} else if (lastTag == Tag.GAME) {
-					val (newBoard, dataVersion) = SudokuBoard.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA))
+					val (newBoard, dataVersion) = SudokuBoard.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA), false)
 					SudokuGame(newBoard).run {
 						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
@@ -190,7 +190,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		} else {
 			// puzzle found -> check if update is allowed
 			// Update only if existing puzzle is not started -> update only untouched puzzles
-			val existingSudokuGame = database.getPuzzle(game.id)
+			val existingSudokuGame = database.getPuzzle(game.id, false)
 			if (existingSudokuGame?.state == GAME_STATE_NOT_STARTED) {
 				game.folderId = ensureFolder(folderInfo)
 				database.updatePuzzle(game)
@@ -246,7 +246,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 					}
 				} else if (lastTag == Tag.GAME) {
 					parser.getAttributeValue(null, "data")?.run {
-						val (newBoard, dataVersion) = SudokuBoard.deserialize(this)
+						val (newBoard, dataVersion) = SudokuBoard.deserialize(this, false)
 						SudokuGame(newBoard).run {
 							state = parser.getAttributeValue(null, Tag.STATE)?.toInt() ?: GAME_STATE_NOT_STARTED
 							playingDuration = parser.getAttributeValue(null, Tag.TIME)?.toLong() ?: 0
@@ -315,7 +315,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 					fileCreated = try {
 						LocalDate.parse(parser.text, DateTimeFormatter.ISO_DATE)
 							.atStartOfDay(ZoneId.systemDefault()).toInstant().epochSecond * 1000
-					} catch (e: Exception) {
+					} catch (_: Exception) {
 						0L
 					}
 				}
@@ -323,7 +323,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 			eventType = parser.next()
 		}
 
-		if (newPuzzlesOriginalValues.size < 1) return // nothing to do
+		if (newPuzzlesOriginalValues.isEmpty()) return // nothing to do
 
 		// read the existing puzzles
 		if (importStrategy == ImportStrategyTypes.NoDup) {
@@ -337,7 +337,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		// loop over puzzle list
 		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
 		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
-			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues)
+			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
 				created = fileCreated

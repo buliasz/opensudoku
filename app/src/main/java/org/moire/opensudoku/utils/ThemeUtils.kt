@@ -31,7 +31,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.game.SudokuBoard.Companion.fromString
 import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
 
@@ -580,21 +580,25 @@ object ThemeUtils {
 		// adding in marks, and filling in the first 3 clues, an an invalid digit. This provides a
 		// sample of an in-progress game that will demonstrate all of the possible scenarios that
 		// have different theme colors applied to them.
-		val board: SudokuBoard = SudokuBoard.createDebugGame()
-		board.getCell(0, 3).value = 0
-		board.getCell(0, 4).value = 0
-		board.getCell(1, 3).value = 0
-		board.getCell(1, 5).value = 0
-		board.getCell(2, 4).value = 0
-		board.getCell(2, 5).value = 0
-		board.getCell(2, 2).value = 2
-		board.markOnlyCellsWithValuesAsNotEditable()
-		board.getCell(0, 0).value = 1
-		board.getCell(0, 1).value = 2 // Invalid value
-		board.getCell(0, 2).value = 3
-		board.fillInCentralMarks()
-		board.validate()
-		boardView.board = board
+		boardView.board = fromString(
+			"" +
+					" 1 2 3 . . 6 7 8 9 " +
+					" . . . . 8 . 1 2 3 " +
+					" . . 2 1 . . 4 5 6 " +
+					" 2 3 4 . . . 8 9 1 " +
+					" 5 6 7 . . . 2 3 4 " +
+					" 8 9 1 . . . 5 6 7 " +
+					" 3 4 5 6 7 8 9 1 2 " +
+					" 6 7 8 9 1 2 3 4 5 " +
+					" 9 1 2 3 4 5 6 7 8 ",
+			false
+		).apply {
+			getCell(0, 0).isEditable = true
+			getCell(0, 1).isEditable = true // the invalid value
+			getCell(0, 2).isEditable = true
+			fillInCentralMarks()
+			validate()
+		}
 		boardView.highlightDirectlyWrongValues = true
 	}
 

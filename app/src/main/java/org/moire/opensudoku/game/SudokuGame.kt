@@ -118,6 +118,7 @@ class SudokuGame(board: SudokuBoard) {
 			putString(Tag.USER_NOTE, userNote)
 			putString(Tag.COMMAND_STACK, commandStack.serialize())
 			putLong(Tag.FOLDER_ID, folderId)
+			putBoolean(Tag.IS_EDIT_MODE, board.isEditMode)
 		}
 	}
 
@@ -129,7 +130,7 @@ class SudokuGame(board: SudokuBoard) {
 			mistakeCounter = inState.getInt(Tag.MISTAKE_COUNTER)
 			playingDuration = inState.getLong(Tag.TIME)
 			lastPlayed = inState.getLong(Tag.LAST_PLAYED)
-			val (newBoard, dataVersion) = SudokuBoard.deserialize(inState.getString(Tag.CELLS_DATA) ?: "")
+			val (newBoard, dataVersion) = SudokuBoard.deserialize(inState.getString(Tag.CELLS_DATA)!!, inState.getBoolean(Tag.IS_EDIT_MODE))
 			board = newBoard
 			userNote = inState.getString(Tag.USER_NOTE) ?: ""
 			commandStack.deserialize(inState.getString(Tag.COMMAND_STACK), dataVersion)
@@ -145,16 +146,17 @@ class SudokuGame(board: SudokuBoard) {
 	 * Sets value for the given cell. 0 means empty cell.
 	 */
 	fun setCellValue(cell: Cell, value: Int, isManual: Boolean) {
-		if (!cell.isEditable || cell.value == value) return
-		require(!(value < 0 || value > 9)) {
-			@Suppress("HardCodedStringLiteral")
-			"Value must be between 0-9."
-		}
+		if (cell.value == value || (!cell.isEditable && !board.isEditMode)) return
+		require(!(value < 0 || value > 9)) { @Suppress("HardCodedStringLiteral") "Value must be between 0-9." }
 
 		if (isRemoveMarksOnEntry) {
 			executeCommand(SetCellValueAndRemoveMarksCommand(cell, value), isManual)
 		} else {
 			executeCommand(SetCellValueCommand(cell, value), isManual)
+		}
+
+		if (board.isEditMode) {
+			cell.isEditable = false
 		}
 
 		board.validate()
@@ -335,8 +337,8 @@ class SudokuGame(board: SudokuBoard) {
 		const val GAME_STATE_PLAYING = 0
 		const val GAME_STATE_NOT_STARTED = 1
 		const val GAME_STATE_COMPLETED = 2
-		fun createEmptyGame(): SudokuGame {
-			val game = SudokuGame(SudokuBoard.createEmpty())
+		fun createEmptyGame(isEditMode: Boolean): SudokuGame {
+			val game = SudokuGame(SudokuBoard.createEmpty(isEditMode))
 			game.created = Instant.now().toEpochMilli() // set creation time
 			return game
 		}

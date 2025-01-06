@@ -125,7 +125,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 	private fun registerDialogs(settings: GameSettings) {
 		ResetPuzzleDialogFragment.setListener(this) {
-			val puzzle = database.getPuzzle(ResetPuzzleDialogFragment.puzzleID)!!
+			val puzzle = database.getPuzzle(ResetPuzzleDialogFragment.puzzleID, false)!!
 			puzzle.reset()
 			database.updatePuzzle(puzzle)
 			updateList()
@@ -158,7 +158,7 @@ class PuzzleListActivity : ThemedActivity() {
 		}
 		CopyToClpDialogFragment.setListener(this) { checkedItemIndex ->
 			val serializedValues: String
-			val puzzle = database.getPuzzle(CopyToClpDialogFragment.puzzleID)!!
+			val puzzle = database.getPuzzle(CopyToClpDialogFragment.puzzleID, false)!!
 			val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
 			serializedValues = if (selectedItem == getString(R.string.puzzle_value_initial)) {
 				puzzle.board.originalValues
@@ -170,7 +170,7 @@ class PuzzleListActivity : ThemedActivity() {
 			Toast.makeText(this, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 		}
 		EditUserNoteDialogFragment.setListener(this) { newNote ->
-			val game = database.getPuzzle(EditUserNoteDialogFragment.puzzleId)!!
+			val game = database.getPuzzle(EditUserNoteDialogFragment.puzzleId, false)!!
 			game.userNote = newNote
 			database.updatePuzzle(game)
 			updateList()
@@ -254,7 +254,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 			ContextMenuItems.EDIT_USER_NOTE.id -> {
 				EditUserNoteDialogFragment.puzzleId = adapter.selectedGameId
-				EditUserNoteDialogFragment.currentValue = database.getPuzzle(EditUserNoteDialogFragment.puzzleId)!!.userNote
+				EditUserNoteDialogFragment.currentValue = database.getPuzzle(EditUserNoteDialogFragment.puzzleId, false)!!.userNote
 				EditUserNoteDialogFragment().show(supportFragmentManager, ContextMenuItems.EDIT_USER_NOTE.name)
 				return true
 			}

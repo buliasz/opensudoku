@@ -152,7 +152,7 @@
     <string name="check_validity">檢查是否有效</string>
     <string name="puzzle_lists">謎題清單</string>
     <string name="no_mistakes_found">此謎題還是可解，沒有找到錯誤。</string>
-    <string name="cannot_give_hint">無法獲得格子的提示。</string>
+    <string name="you_cant_modify_this_cell">無法獲得格子的提示。</string>
     <string name="copy_from_existing_theme">從已存在的佈景主題複製</string>
     <string name="undo_to_before_mistake">復原到錯誤之前</string>
     <string name="folder_name">資料夾名稱</string>

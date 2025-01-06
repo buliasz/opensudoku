@@ -162,7 +162,7 @@ class DatabaseHelper internal constructor(private val context: Context) :
 		if (BuildConfig.DEBUG) Log.i(javaClass.simpleName, "Upgrading database from version $oldVersion to $newVersion")
 
 		if (oldVersion < 8) {
-			db.execSQL("create index ${Column.FOLDER_ID}_idx on sudoku (${Column.FOLDER_ID});")
+			db.execSQL("create index " + Column.FOLDER_ID + "_idx on sudoku (" + Column.FOLDER_ID + ");")
 		}
 
 		if (oldVersion < 9) {
@@ -209,7 +209,7 @@ class DatabaseHelper internal constructor(private val context: Context) :
 				if (cellsData.length == 81) {
 					put(Column.ORIGINAL_VALUES, cellsData)
 				} else {
-					val (board, _) = SudokuBoard.deserialize(cellsData)
+					val (board, _) = SudokuBoard.deserialize(cellsData, false)
 					put(Column.ORIGINAL_VALUES, board.originalValues)
 				}
 			})
@@ -243,10 +243,10 @@ class DatabaseHelper internal constructor(private val context: Context) :
 	}
 
 	private fun createFolderIDIndex(db: SQLiteDatabase) {
-		db.execSQL("create index ${Column.FOLDER_ID}_idx on $PUZZLES_TABLE_NAME (${Column.FOLDER_ID});")
+		db.execSQL("create index " + Column.FOLDER_ID + "_idx on " + PUZZLES_TABLE_NAME + " (" + Column.FOLDER_ID + ");")
 	}
 
 	private fun createOriginalValuesIndex(db: SQLiteDatabase) {
-		db.execSQL("create index ${Column.ORIGINAL_VALUES}_idx on $PUZZLES_TABLE_NAME (${Column.ORIGINAL_VALUES});")
+		db.execSQL("create index " + Column.ORIGINAL_VALUES + "_idx on " + PUZZLES_TABLE_NAME + " (" + Column.ORIGINAL_VALUES + ");")
 	}
 }

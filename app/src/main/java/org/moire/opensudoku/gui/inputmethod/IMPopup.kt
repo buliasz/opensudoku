@@ -40,7 +40,9 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 	private lateinit var selectedCell: Cell
 	override var switchModeButton: Button? = null
 
-	@Suppress("SuspiciousVarProperty")
+	override var centralMarksButton: MaterialButton? = null
+		get() = editCellDialog?.centralMarksButton
+
 	override var cornerMarksButton: MaterialButton? = null
 		get() = editCellDialog?.cornerMarksButton
 
@@ -85,7 +87,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	override fun onCellTapped(cell: Cell) {
 		selectedCell = cell
-		if (cell.isEditable) {
+		if (cell.isEditable || boardView.board.isEditMode) {
 			ensureEditCellDialog()
 			editCellDialog!!.resetState()
 			editCellDialog!!.setNumber(cell.value)

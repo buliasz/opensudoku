@@ -38,6 +38,7 @@ import kotlin.math.ceil
  */
 abstract class InputMethod {
 	abstract var switchModeButton: Button?
+	abstract var centralMarksButton: MaterialButton?
 	abstract var cornerMarksButton: MaterialButton?
 
 	protected lateinit var context: Context

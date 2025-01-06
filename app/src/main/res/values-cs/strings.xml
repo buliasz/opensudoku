@@ -176,7 +176,7 @@
     <string name="puzzle_has_multiple_solutions">Toto je neplatná hádanka, protože má více řešení.</string>
     <string name="puzzle_already_exists">Tato křížovka je platná, ale již existuje ve složce %s.</string>
     <string name="hint_confirm">Tato možnost vyplní do vybrané buňky správnou hodnotu. Přejete si pokračovat?</string>
-    <string name="cannot_give_hint">Pro tuto buňku není možné získat tip.</string>
+    <string name="you_cant_modify_this_cell">Pro tuto buňku není možné získat tip.</string>
     <string name="check_validity">Kontrola řešitelnosti</string>
     <string name="puzzle_solvable">Toto sudoku má řešení.</string>
     <string name="copy_from_existing_theme">Zkopírovat z existujícího motivu</string>

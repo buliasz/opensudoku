@@ -176,7 +176,7 @@
     <string name="do_you_want_to_save_anyway">Naciśnij OK jeśli mimo to chcesz ją zapisać.</string>
     <string name="press_ok_to_save">Naciśnij OK aby zapisać łamigłówkę.</string>
     <string name="hint_confirm">Ta opcja wypełni wybrane pole poprawną cyfrą. Czy chcesz kontynuować?</string>
-    <string name="cannot_give_hint">To pole jest nieedytowalne.</string>
+    <string name="you_cant_modify_this_cell">To pole jest nieedytowalne.</string>
     <string name="check_validity">Sprawdź poprawność</string>
     <string name="puzzle_solvable">Ta łamigłówka jest poprawna (ma dokładnie jedno rozwiązanie).</string>
     <string name="copy_from_existing_theme">Kopiuj z istniejącego motywu</string>

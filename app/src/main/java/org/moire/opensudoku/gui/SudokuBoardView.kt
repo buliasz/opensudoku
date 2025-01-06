@@ -213,7 +213,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				// Seeing that a cell is invalid is more important than it being highlighted. Only mark editable cells as errors, there's no point
 				// marking a given cell with an error (partly because the user can't change it, and partly because then the user can't easily see which
 				// of the cells containing the error are editable).
-				if (highlightDirectlyWrongValues && cell.value != 0 && cell.isEditable && !cell.isValid) {
+				if (highlightDirectlyWrongValues && cell.value != 0 && (cell.isEditable || board.isEditMode) && !cell.isValid) {
 					paints[row][col][0] = backgroundInvalid
 					paints[row][col][1] = textInvalid
 					paints[row][col][2] = textMark // Not read, set to avoid risk of NPEs

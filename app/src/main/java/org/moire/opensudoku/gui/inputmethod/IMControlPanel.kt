@@ -46,7 +46,9 @@ class IMControlPanel : LinearLayout {
 
 	internal var editMode = InputMethod.MODE_EDIT_VALUE
 		set(value) {
-			field = if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) {
+			field = if (boardView.board.isEditMode) {
+				InputMethod.MODE_EDIT_VALUE
+			} else if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) {
 				InputMethod.MODE_EDIT_CENTRAL_MARKS
 			} else {
 				value
@@ -165,6 +167,9 @@ class IMControlPanel : LinearLayout {
 		activeMethodIndex = id
 		if (activeMethodIndex != -1) {
 			val activeMethod = _inputMethods[activeMethodIndex]
+			if (boardView.board.isEditMode) editMode = InputMethod.MODE_EDIT_VALUE
+			activeMethod.centralMarksButton?.isEnabled = !boardView.board.isEditMode
+			activeMethod.cornerMarksButton?.isEnabled = !boardView.board.isEditMode && isDoubleMarksEnabled
 			activeMethod.activate()
 			hintsQueue?.showOneTimeHint(activeMethod.inputMethodName!!, activeMethod.nameResID, activeMethod.helpResID)
 		}
@@ -198,11 +203,11 @@ class IMControlPanel : LinearLayout {
 	 */
 	private fun ensureInputMethods() {
 		@Suppress("HardCodedStringLiteral")
-		check(_inputMethods.size != 0) { "Input methods are not created yet. Call initialize() first." }
+		check(_inputMethods.isNotEmpty()) { "Input methods are not created yet. Call initialize() first." }
 	}
 
 	private fun createInputMethods() {
-		if (_inputMethods.size == 0) {
+		if (_inputMethods.isEmpty()) {
 			addInputMethod(INPUT_METHOD_POPUP, imPopup)
 			addInputMethod(INPUT_METHOD_INSERT_ON_TAP, imInsertOnTap)
 			addInputMethod(INPUT_METHOD_SELECT_ON_TAP, imSelectOnTap)

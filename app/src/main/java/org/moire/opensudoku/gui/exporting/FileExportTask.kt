@@ -102,13 +102,13 @@ class FileExportTask {
 			var exportedCount = 0
 			if (gameId == ALL_IDS) {
 				db.getPuzzleListCursor(folder.id).forEach { cursor ->
-					serializeGame(serializer, extractSudokuGameFromCursorRow(cursor))
+					serializeGame(serializer, extractSudokuGameFromCursorRow(cursor, false)!!)
 					exportedCount += 1
 					progressUpdater.currentValue = exportedCount
 					progressUpdater.maxValue = cursor.count
 				}
 			} else {
-				serializeGame(serializer, db.getPuzzle(gameId)!!)
+				serializeGame(serializer, db.getPuzzle(gameId, false)!!)
 			}
 
 			serializer.endTag("", Tag.FOLDER)

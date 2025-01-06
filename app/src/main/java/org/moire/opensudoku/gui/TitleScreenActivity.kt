@@ -74,7 +74,7 @@ class TitleScreenActivity : ThemedActivity() {
 
 	private fun canResume(sudokuGameID: Long): Boolean {
 		val sudokuGame = SudokuDatabase(applicationContext, true).use { db ->
-			db.getPuzzle(sudokuGameID) ?: return@canResume false
+			db.getPuzzle(sudokuGameID, false) ?: return@canResume false
 		}
 		return sudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
 	}
@@ -82,13 +82,13 @@ class TitleScreenActivity : ThemedActivity() {
 	private fun ensureDecemberChallengePuzzle(): Long {
 		SudokuDatabase(applicationContext, true).use { db ->
 			val xmasPuzzleValues = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
-			val xmasPuzzle = db.findPuzzle(xmasPuzzleValues)
+			val xmasPuzzle = db.findPuzzle(xmasPuzzleValues, false)
 			if (xmasPuzzle != null) {
 				return@ensureDecemberChallengePuzzle xmasPuzzle.id
 			}
 
 			val challengeFolderInfo = db.insertFolder(getString(R.string.challenge), 0)
-			val (newBoard, _) = SudokuBoard.deserialize(xmasPuzzleValues)
+			val (newBoard, _) = SudokuBoard.deserialize(xmasPuzzleValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
 				created = Instant.now().toEpochMilli()

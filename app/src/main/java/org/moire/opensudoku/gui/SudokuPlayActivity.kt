@@ -25,6 +25,7 @@ import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
 import android.os.Looper
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.ViewGroup
@@ -168,10 +169,18 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (savedInstanceState == null) {
 			// activity runs for the first time, read game from database
 			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-			sudokuGame = database.getPuzzle(sudokuGameID) ?: SudokuGame.createEmptyGame()
+			database.getPuzzle(sudokuGameID, false).run {
+				if (this == null) {
+					Toast.makeText(applicationContext, getString(R.string.error_could_not_find_puzzle_in_database), Toast.LENGTH_LONG).show()
+					Log.e(javaClass.simpleName, "Puzzle ID $sudokuGameID not found in the database")
+					finish()
+					return@onCreate
+				}
+				sudokuGame = this
+			}
 		} else {
 			// activity has been running before, restore its state
-			sudokuGame = SudokuGame.createEmptyGame()
+			sudokuGame = SudokuGame.createEmptyGame(false)
 			sudokuGame.restoreState(savedInstanceState)
 			gameTimer.restoreState(savedInstanceState)
 		}
@@ -270,7 +279,7 @@ class SudokuPlayActivity : ThemedActivity() {
 						sudokuGame.solveCell(cell)
 					}
 				} else {
-					SimpleDialog().show(supportFragmentManager, R.string.cannot_give_hint)
+					SimpleDialog().show(supportFragmentManager, R.string.you_cant_modify_this_cell)
 				}
 			}
 		}

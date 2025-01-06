@@ -180,7 +180,7 @@
     <string name="puzzle_has_multiple_solutions">Hau buru-hausgarriak ez dira baliozkoak, irtenbide ugari dituelako.</string>
     <string name="puzzle_already_exists">Buru-hausgarriak baliozkoak dira, baina dagoeneko %s karpetan.</string>
     <string name="hint_confirm">Honek hautatutako gelaxka balio zuzenarekin osatuko du. Jarraitu nahi al duzu?</string>
-    <string name="cannot_give_hint">Ezin duzu gelaxka horrentzat pistarik lortu.</string>
+    <string name="you_cant_modify_this_cell">Ezin duzu gelaxka horrentzat pistarik lortu.</string>
     <string name="check_validity">Egiaztatu ebazgarritasuna</string>
     <string name="puzzle_solvable">Sudoku honek badu soluzioa.</string>
     <string name="copy_from_existing_theme">Kopiatu jada badagoen itxuratik</string>

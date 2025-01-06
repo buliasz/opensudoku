@@ -179,7 +179,7 @@
     <string name="puzzle_has_multiple_solutions">Detta är ett ogiltigt pussel eftersom det har flera lösningar.</string>
     <string name="puzzle_already_exists">Detta pussel är giltigt, men det finns redan i %s-mappen.</string>
     <string name="hint_confirm">Detta kommer att fylla i rätt värde för den valda cellen. Vill du fortsätta?</string>
-    <string name="cannot_give_hint">Du kan inte få en ledtråd för den cellen.</string>
+    <string name="you_cant_modify_this_cell">Du kan inte få en ledtråd för den cellen.</string>
     <string name="check_validity">Kontrollera lösbarhet</string>
     <string name="puzzle_solvable">Detta pussel har en lösning.</string>
     <string name="copy_from_existing_theme">Kopiera från befintligt tema</string>
