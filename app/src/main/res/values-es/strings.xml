@@ -340,4 +340,8 @@
     <string name="hint_strategy_fish_basic_base_set">⊞ Conjunto base ➠ %1$s</string>
     <string name="challenge">Desafío</string>
     <string name="error_could_not_find_puzzle_in_database">Error: No se ha podido encontrar el puzle en la base de datos.</string>
+    <string name="hint_strategy_2_string_kite">Cometa de dos cuerdas</string>
+    <string name="hint_strategy_2_string_row">⊞ Fila ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_2_string_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_2_string_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
 </resources>
