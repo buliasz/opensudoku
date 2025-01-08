@@ -137,6 +137,8 @@
  * 			 "-> remove {1} from (c4) -> [r8c4]"
  * 			 "-> remove {1} from (c5) -> [r3c5]"
  *
+ *  - Check for 2-string-kite  //TODO
+ *
  * 	- Check for (fish 2N) x-wings, row (R) and column (C)
  * 			"X-WING (R): {5}"
  * 		    "- BaseSet -> (r2,r5)"
@@ -213,6 +215,7 @@
  *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings (basic fish 2x2)
  *  	- skyscraper
+ *  	- 2-string kite
  *  	- xy-wings
  *      - xyz-wings
  *      - wxyz-wings (only basic , not extended)
@@ -344,6 +347,7 @@ class NextStepHint(private val context: Context,
 			&& !checkForFishBasic2nXwing()
 			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
 			&& !checkForSkyscraper()
+			&& !checkFor2StringKite()
 			&& !checkForFishBasic3nSwordfish()
 			&& !checkForXYWing()
 			&& !checkForXYZWing()
@@ -2252,6 +2256,166 @@ class NextStepHint(private val context: Context,
 		return false
 	}
 
+	// 2-String Kite
+
+	private fun checkFor2StringKite(): Boolean {
+
+		/*** 2-string kite
+		 *
+		 * 2-string kite:
+		 * 	- single candidate elimination
+		 * 	- chain of strong link - weak link - strong link
+		 * 		- the weak link joins twos cells in one box containing the candidate
+		 * 		- one strong link joins one of the cells in the box with another cell in the row
+		 * 	    - the other strong link joins the other cells in the box with another cell in the row
+		 * 	- candidate can be removed from cells seen by the endpoint cells
+		 *
+		 * 	conditions:
+		 * 		- the box B should contain two cells BR and BC with the candidate X
+		 * 			- the cells BR and BC should be in different rows and cols
+		 * 		- the row R should contain only two cells BR,OR with the candidate X
+		 * 			- one cell BR in the box and the other cell OR outside the box
+		 * 		- the column C should contain only two cells BC,OC with the candidate X
+		 * 			- one cell BC in the box and the other cell OC outside the box
+		 * 		- there is only one cell XX seen by the cells OR and OC where the candidate X
+		 * 	      can be removed
+		 *
+		 * TODO: Grouped 2-String Kite
+		 *
+		 */
+
+		val strategyName = context.getString(R.string.hint_strategy_2_string_kite)
+		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+		// loop over all possible candidates
+		forCandidateX@ for (candidateX in allowedCandidates) {
+			// loop over all rows
+			forRow@ for (row in board.getHousesRows()) {
+				val rowCells = row.cells
+					.filter { cell -> cell.value == 0 }
+					.filter { cell -> candidateX in cell.centralMarks.marksValues }
+					.toList()
+				if (rowCells.size != 2) continue@forRow // only 2 cells for the strong link
+				if (rowCells[0].sectorIndex == rowCells[1].sectorIndex) continue@forRow // not in the same box
+//println("$strategyName - $candidateX - row ${getCellAdrList(rowCells)}")
+				forCol@ for (col in board.getHousesColumns()) {
+					val colCells = col.cells
+						.filter { cell -> cell.value == 0 }
+						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+						.toList()
+					if (colCells.size != 2) continue@forCol // only 2 cells for the strong link
+					if (colCells[0].sectorIndex == colCells[1].sectorIndex) continue@forCol // not in the same box
+					if (rowCells.intersect(colCells).toList().isNotEmpty()) continue@forCol // no common cells
+println("$strategyName - $candidateX - row ${getCellAdrList(rowCells)} - col ${getCellAdrList(colCells)}")
+					// search for cells in box and outside
+					var cellBR = Cell()
+					var cellBC = Cell()
+					var cellOR = Cell()
+					var cellOC = Cell()
+					var cellsOK = false
+					forBR@ for (br in 0..1) {
+						for (bc in 0 .. 1) {
+							cellBR = rowCells[br]
+							cellOR = rowCells.filterNot { it == cellBR }.first()
+							cellBC = colCells[bc]
+							cellOC = colCells.filterNot { it == cellBC }.first()
+							// cellBR and cellBC must be in one box
+							if (cellBR.sectorIndex != cellBC.sectorIndex) continue
+							cellsOK = true
+							break@forBR
+						}
+					}
+					if (!cellsOK) continue@forCol
+println("$strategyName - $candidateX - BR ${getCellAdr(cellBR)} - BC ${getCellAdr(cellBC)} - OR ${getCellAdr(cellOR)} - OC ${getCellAdr(cellOC)}")
+
+					// search for cells with removable candidate X
+					// cells seen by OR and OC, without OR and OC
+					val cellsToRemoveX = getCellsSeenByCells(listOf(cellOR,cellOC))
+						.filter { cell -> cell != cellOR }
+						.filter { cell -> cell != cellOC }
+						.filter { cell -> cell.value == 0 }
+						.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
+					if (cellsToRemoveX.isEmpty()) continue@forCol
+
+					// 2-string kite with action found
+
+println("$strategyName found - remove $candidateX from ${getCellAdrList(cellsToRemoveX)}")
+					var regionCells = mutableListOf<Cell>()
+					regionCells.addAll(cellBR.row!!.cells)
+					regionCells.addAll(cellBC.column!!.cells)
+					regionCells.addAll(cellBR.sector!!.cells)
+					regionCells = regionCells.toSet().toList() as MutableList
+
+					when (hintLevel) {
+						HintLevels.LEVEL1 -> {
+							hintMessage = strategyName
+						}
+
+						HintLevels.LEVEL2 -> {
+							hintMessage =
+								"$strategyName: {$candidateX}"
+						}
+
+						HintLevels.LEVEL3 -> {
+							hintMessage = "$strategyName: {$candidateX}\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_2_string_row,
+								"(r${cellOR.rowIndex+1})",
+								getCellAdrList(listOf(cellOR,cellBR))
+							) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_2_string_box,
+								"(b${cellBR.sectorIndex+1})",
+								getCellAdrList(listOf(cellBR,cellBC))
+							) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_2_string_col,
+								"(c${cellOC.columnIndex+1})",
+								getCellAdrList(listOf(cellBC,cellOC))
+							) + "\n"
+							cellsToHighlight[HintHighlight.REGION] =
+								regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] =
+								listOf(cellBR,cellBC,cellOR,cellOC).map { it.rowIndex to it.columnIndex }
+						}
+
+						HintLevels.LEVEL4 -> {
+							hintMessage = "$strategyName: {$candidateX}\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_2_string_row,
+								"(r${cellOR.rowIndex+1})",
+								getCellAdrList(listOf(cellOR,cellBR))
+							) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_2_string_box,
+								"(b${cellBR.sectorIndex+1})",
+								getCellAdrList(listOf(cellBR,cellBC))
+							) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_strategy_2_string_col,
+								"(c${cellOC.columnIndex+1})",
+								getCellAdrList(listOf(cellBC,cellOC))
+							) + "\n"
+							hintMessage += context.getString(
+								R.string.hint_remove_from,
+								"{$candidateX}",
+								getCellAdrList(cellsToRemoveX)
+							)
+							cellsToHighlight[HintHighlight.REGION] =
+								regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] =
+								listOf(cellBR,cellBC,cellOR,cellOC).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] =
+								cellsToRemoveX.map { it.rowIndex to it.columnIndex }
+						}
+					}
+					return true
+				}
+			}
+		}
+
+		return false
+	}
 
 	/**
 	 * Helper
