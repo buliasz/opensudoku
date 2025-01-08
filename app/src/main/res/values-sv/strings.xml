@@ -19,7 +19,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Redigera sudoku</string>
     <string name="version">Version: %s</string>
-    <string name="send_me_bugs">Om du stöter på en bugg du vill ha fixad eller har några förslag, tveka inte att kontakta oss via e-post eller använd ärendehanteringssystemet på projektets hemsida.</string>
+    <string name="send_me_bugs">Om du stöter på en bugg du vill ha fixad eller har några förslag, tveka inte att rapportera det på projektets hemsida.</string>
     <string name="close">Stäng</string>
     <string name="clear">Töm</string>
     <string name="save">Spara</string>
@@ -55,7 +55,7 @@
     <string name="reset_puzzle_confirm">Är du säker på att du vill återställa det markerade pusslet?</string>
     <string name="reset_puzzle">Återställ pussel</string>
     <string name="delete_puzzle">Ta bort pussel</string>
-    <string name="filter_active">Filtrerade: %s</string>
+    <string name="filter_active">Visar bara: %s</string>
     <string name="undo">Ångra</string>
     <string name="clear_all_marks">Ta bort alla anteckningar</string>
     <string name="fill_in_marks">Fyll i anteckningar</string>
@@ -103,18 +103,18 @@
     <string name="show_hints">Kom igång</string>
     <string name="show_hints_summary">Visa hjälp som guidar dig igenom spelet.</string>
     <string name="show_time">Visa tid</string>
-    <string name="show_time_summary">Visa förbrukad tid i spelet.</string>
-    <string name="puzzle_inserted">Nya pussel har sparats.</string>
-    <string name="puzzle_updated">Pusslet har uppdaterats.</string>
+    <string name="show_time_summary">Visa tid du löser pusslet.</string>
+    <string name="puzzle_inserted">Nya pussel har sparats</string>
+    <string name="puzzle_updated">Pusslet har uppdaterats</string>
     <string name="checking_duplicates">Kollar befintliga Sudoku-pussel…</string>
     <plurals name="puzzles_saved">
-        <item quantity="one">Pusslen har sparats till mappen %s.</item>
-        <item quantity="other">Pusslen har sparats till mappen %s.</item>
+        <item quantity="one">Målmapp: %s.</item>
+        <item quantity="other">Målmappar: %s.</item>
     </plurals>
-    <string name="no_puzzles_found">Inga pussel hittades.</string>
+    <string name="no_puzzles_found">Inga pussel hittades</string>
     <string name="unknown_import_error">Ett okänt fel inträffade under inläsningen av pussel, inläsningen avbröts.
 	</string>
-    <string name="invalid_format">Felaktigt format, inläsningen avbröts.</string>
+    <string name="invalid_format">Felaktigt format, inläsningen avbröts</string>
     <string name="screen_border_size">Storlek på skärmkant</string>
     <string name="screen_border_size_summary">Vissa pekskärmar reagerar inte närmast kanterna, Den här inställningen kan
 		hjälpa till att motverka detta.
@@ -128,32 +128,32 @@
     <string name="importing_status">Importerar pussel %1$d/%2$d…</string>
     <string name="exporting">Från mappen \'%s\'…</string>
     <string name="exported_num">Exporterade %1$d/%2$d pussel…</string>
-    <string name="unknown_export_error">Okänt fel uppstod vid pusselexport.</string>
+    <string name="unknown_export_error">Ett okänt fel inträffade när du exporterade pussel</string>
     <string name="highlight_completed_values">Markera färdiga nummer</string>
-    <string name="highlight_completed_values_summary">Markera de nummer som använts 9 gånger.</string>
+    <string name="highlight_completed_values_summary">Markera de siffror som använts 9 gånger. Blinkar också siffran på brädet.</string>
     <string name="theme">Tema</string>
     <string name="select_theme">Välj tema</string>
-    <string name="puzzles_have_been_exported">Pusslen har exporterats till %s.</string>
+    <string name="puzzles_have_been_exported">Pusslen har exporterats till %s</string>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Svår</string>
     <string name="difficulty_medium">Mellan</string>
     <string name="difficulty_easy">Enkel</string>
     <string name="current_developers_label">Current Developer</string>
-    <string name="enable_double_marks">Aktivera Centrera anteckningar</string>
+    <string name="enable_double_marks">Dubbla blyertsmarkeringar</string>
     <string name="enable_double_marks_summary">Aktiverar Centrera anteckningar som en andra typ av anteckningar. Om det här alternativet är aktiverat visas alla hörnanteckningar högst upp och längst ned i cellen och de mittersta anteckningarna i mitten.</string>
     <string name="fill_in_marks_summary">Aktivera menyalternativet Fyll i anteckningar.</string>
     <string name="import_title">Import</string>
     <string name="importing_from">Importera pussel från %s</string>
-    <string name="localization_contributors_label">Localization Contributors</string>
+    <string name="localization_contributors_label">Översättning</string>
     <string name="old_developers_label">Old Developers</string>
     <string name="set_checkpoint">Ställ in kontrollpunkt</string>
     <string name="show_number_totals">Visa totalsummor</string>
     <string name="show_number_totals_summary">Visar antalet för varje placerat nummer.</string>
     <string name="undo_to_checkpoint">Ångra till kontrollpunkt</string>
     <string name="undo_to_checkpoint_confirm">Är du säker på att du vill ångra alla åtgärder sedan den senaste kontrollpunkten?</string>
-    <string name="what_is_new">Vad är det senaste</string>
+    <string name="what_is_new">Vad är nytt?</string>
     <string name="highlight_similar_cells">Markera liknande celler</string>
-    <string name="highlight_similar_cells_summary">Markera celler med liknande värden</string>
+    <string name="highlight_similar_cells_summary">Markera celler med liknande värden.</string>
     <string name="contributors_label">Bidragsgivare</string>
     <string name="bidirectional_selection">Dubbelriktad markering</string>
     <string name="bidirectional_selection_summary">I inmatningsläget \"Infoga vid tryckning\" väljs motsvarande knapp automatiskt när du väljer en cell som inte kan redigeras.</string>
@@ -172,7 +172,7 @@
     <string name="default_colorText">Text</string>
     <string name="default_colorMarksText">Anteckningens text</string>
     <string name="default_colorBackground">Primär bakgrund</string>
-    <string name="solve_puzzle">Lös pussel</string>
+    <string name="solve_puzzle">Lös Pusslet</string>
     <string name="solve_puzzle_confirm">Är du säker på att du vill se lösningen?</string>
     <string name="used_solver">Du har använt lösaren för att se lösningen!</string>
     <string name="puzzle_has_no_solution">Det här pusslet har ingen lösning.</string>
@@ -252,4 +252,9 @@
     <string name="cell_value">Cellens värde</string>
     <string name="user_note_value">Värde för användaranteckning</string>
     <string name="scan_puzzle">Skanna pussel</string>
+    <string name="solve_cell">Lös aktuell cell</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">Ett pussel</item>
+        <item quantity="other">%d pussel</item>
+    </plurals>
 </resources>
