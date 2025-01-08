@@ -338,4 +338,9 @@
     <string name="hint_strategy_skyscraper">Drapacz Chmur</string>
     <string name="hint_strategy_skyscraper_walls">⊞ Ściany ➠ %1$s</string>
     <string name="hint_strategy_skyscraper_roofs">⊞ Sufity ➠ %1$s</string>
+    <string name="hint_strategy_2_string_kite">Latawiec dwulinkowy</string>
+    <string name="hint_strategy_2_string_row">⊞ Wiersz ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_2_string_box">⊞ Blok ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_2_string_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
+    <string name="error_could_not_find_puzzle_in_database">Błąd: Nie można znaleźć łamigłówki w bazie danych.</string>
 </resources>
