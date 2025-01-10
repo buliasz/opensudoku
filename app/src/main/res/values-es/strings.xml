@@ -114,8 +114,9 @@
     <string name="puzzle_updated">Puzle actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
     <plurals name="puzzles_saved">
-        <item quantity="one">Puzles guardados en la carpeta %s.</item>
-        <item quantity="many">Puzles guardados en la carpeta %s.</item>
+        <item quantity="one">Carpeta de destino: %s.</item>
+        <item quantity="many">Carpetas de destino: %s.</item>
+        <item quantity="other">Carpetas de destino: %s.</item>
     </plurals>
     <string name="no_puzzles_found">No se han encontrado puzles</string>
     <string name="unknown_import_error">Error desconocido importando puzles, la importación se ha cancelado.</string>
