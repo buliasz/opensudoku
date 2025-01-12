@@ -290,14 +290,14 @@
         <item quantity="one">Importerade ett nytt pussel.</item>
         <item quantity="other">Importerade %d nya pussel.</item>
     </plurals>
-    <string name="hint_strategy_skyscraper">Skyskrapa</string>
-    <string name="hint_strategy_skyscraper_base">⊞ Bas ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_skyscraper">Skyskrapa</string>
+    <string name="hint_strategy_turbot_skyscraper_base">⊞ Bas ➠ %1$s ➠ %2$s</string>
     <string name="import_strategy_no_duplicates_name">Inga dubbletter</string>
     <string name="import_strategy_clean_name">Rengör</string>
     <string name="import_strategy_clean">Rengör: import pussel utan framsteg och historia</string>
     <string name="import_strategy_sync_name">Synkronisera</string>
-    <string name="hint_strategy_skyscraper_walls">⊞ Väggar ➠ %1$s</string>
-    <string name="hint_strategy_skyscraper_roofs">⊞ Tak ➠ %1$s</string>
+    <string name="hint_strategy_turbot_skyscraper_walls">⊞ Väggar ➠ %1$s</string>
+    <string name="hint_strategy_turbot_skyscraper_roofs">⊞ Tak ➠ %1$s</string>
     <string name="import_strategy_title">Importstrategi</string>
     <string name="import_strategy_summary">Definiera importstrategi</string>
     <string name="off">Inaktiverad</string>
@@ -328,10 +328,10 @@
         <item quantity="one">Skippade ett redan befintligt pussel.</item>
         <item quantity="other">Skippade %d redan befintliga pussel.</item>
     </plurals>
-    <string name="hint_strategy_2_string_kite">2-strängad drake</string>
-    <string name="hint_strategy_2_string_row">⊞ Rad ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_2_string_box">⊞ Ruta ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_2_string_col">⊞ Kolumn ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite">2-strängad drake</string>
+    <string name="hint_strategy_turbot_2_string_kite_row">⊞ Rad ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_box">⊞ Ruta ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_col">⊞ Kolumn ➠ %1$s ➠ %2$s</string>
     <string name="permission_denied">Tillstånd NEKAT</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Uppdaterat ett befintligt pussel med sparat pågående spel.</item>

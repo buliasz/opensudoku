@@ -357,14 +357,15 @@
 	<string name="hint_strategy_fish_basic_7n">Leviathan</string>
 	<string name="hint_strategy_fish_basic_base_set"> ⊞ BaseSet ➠ %1$s</string>
 	<string name="hint_strategy_fish_basic_cover_set"> ⊞ CoverSet ➠ %1$s</string>
-	<string name="hint_strategy_skyscraper">Skyscraper</string>
-	<string name="hint_strategy_skyscraper_base"> ⊞ Base ➠ %1$s ➠ %2$s</string>
-	<string name="hint_strategy_skyscraper_walls"> ⊞ Walls ➠ %1$s</string>
-	<string name="hint_strategy_skyscraper_roofs"> ⊞ Roofs ➠ %1$s</string>
-	<string name="hint_strategy_2_string_kite">2-String Kite</string>
-	<string name="hint_strategy_2_string_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
-	<string name="hint_strategy_2_string_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
-	<string name="hint_strategy_2_string_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_skyscraper">Turbot - Skyscraper</string>
+	<string name="hint_strategy_turbot_skyscraper_base"> ⊞ Base ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_skyscraper_walls"> ⊞ Walls ➠ %1$s</string>
+	<string name="hint_strategy_turbot_skyscraper_roofs"> ⊞ Roofs ➠ %1$s</string>
+	<string name="hint_strategy_turbot_2_string_kite">Turbot - 2-String Kite</string>
+	<string name="hint_strategy_turbot_2_string_kite_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_2_string_kite_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_2_string_kite_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_crane">Turbot - Crane</string>
 	<!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
