@@ -123,21 +123,21 @@
  *          "-> remove {1} from [r2c4,r2c8]"
  *          "-> remove {1} from [r5c3,r5c7,r5c9]"
  *
- *  - Check for skyscraper, basement: row (R) and column (C)
- *  		"Skyscraper (R): {5}"
+ *  - Check for turbot skyscraper, basement: row (R) and column (C)
+ *  		"Turbot - Skyscraper (R): {5}"
  *  		"- Base -> (r8) -> [r8c1.r8c4]"
  *  		"- Walls -> (c1,c4)
  *  		"- Roofs -> [r5c1,r4c4]"
  * 			 "-> remove {5} from (r4) -> [r4c2]"
  * 			 "-> remove {5} from (r5) -> [r5c6]"
- *  		"Skyscraper (C): {1}"
+ *  		"Turbot - Skyscraper (C): {1}"
  *  		"- Base -> (c9) -> [r2c9,r7c9]"
  *  		"- Walls -> (r2r7)
  *  		"- Roofs -> [r2c4,r7c5]"
  * 			 "-> remove {1} from (c4) -> [r8c4]"
  * 			 "-> remove {1} from (c5) -> [r3c5]"
  *
- *  - Check for 2-string-kite  //TODO
+ *  - Check for turbot 2-string-kite  //TODO
  *
  * 	- Check for (fish 2N) x-wings, row (R) and column (C)
  * 			"X-WING (R): {5}"
@@ -214,8 +214,10 @@
  *  	- pointing pairs and triples  (line -> box reduction) Locked Candidates Type 1
  *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings (basic fish 2x2)
- *  	- skyscraper
- *  	- 2-string kite
+ *  	- X-chain / turbot
+ *  		- skyscraper
+ *  		- 2-string kite
+ *  		- crane
  *  	- xy-wings
  *      - xyz-wings
  *      - wxyz-wings (only basic , not extended)
@@ -346,8 +348,8 @@ class NextStepHint(private val context: Context,
 			&& !checkForHiddenQuad()
 			&& !checkForFishBasic2nXwing()
 			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
-			&& !checkForSkyscraper()
-			&& !checkFor2StringKite()
+			&& !checkForTurbotSkyscraper()
+			&& !checkForTurbot2StringKite()
 			&& !checkForFishBasic3nSwordfish()
 			&& !checkForXYWing()
 			&& !checkForXYZWing()
@@ -2005,9 +2007,9 @@ class NextStepHint(private val context: Context,
 
 	// skyscraper
 
-	private fun checkForSkyscraper(): Boolean {
+	private fun checkForTurbotSkyscraper(): Boolean {
 
-		/** skyscraper
+		/** turbot - skyscraper
 		 *
 		 * The skyscraper can have two(+two) orientations:
 		 * 		- base line is ROW
@@ -2052,7 +2054,7 @@ class NextStepHint(private val context: Context,
 		 * 		    - 0 cells if they are not in the same chute
 		 */
 
-		val baseStrategyName = context.getString(R.string.hint_strategy_skyscraper)
+		val baseStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
 		var strategyName = baseStrategyName
 		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 		var baseInRow = true
@@ -2194,19 +2196,19 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL3 -> {
 								hintMessage = "$strategyName: {$candidateX}\n"
 								hintMessage += context.getString(
-									R.string.hint_strategy_skyscraper_base,
+									R.string.hint_strategy_turbot_skyscraper_base,
 									  if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
 									  getCellAdrList(listOf(b1,b2))
 								) + "\n"
 								hintMessage += context.getString(
-									R.string.hint_strategy_skyscraper_walls,
+									R.string.hint_strategy_turbot_skyscraper_walls,
 									if (baseInRow)
 										"(c${r1.columnIndex+1},c${r2.columnIndex+1})"
 									else
 										"(r${r1.rowIndex+1},r${r2.rowIndex+1})",
 								) + "\n"
 								hintMessage += context.getString(
-									R.string.hint_strategy_skyscraper_roofs,
+									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellAdrList(listOf(r1,r2))
 								) + "\n"
 								cellsToHighlight[HintHighlight.REGION] =
@@ -2218,19 +2220,19 @@ class NextStepHint(private val context: Context,
 							HintLevels.LEVEL4 -> {
 								hintMessage = "$strategyName: {$candidateX}\n"
 								hintMessage += context.getString(
-									R.string.hint_strategy_skyscraper_base,
+									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
 									getCellAdrList(listOf(b1,b2))
 								) + "\n"
 								hintMessage += context.getString(
-									R.string.hint_strategy_skyscraper_walls,
+									R.string.hint_strategy_turbot_skyscraper_walls,
 									if (baseInRow)
 										"(c${r1.columnIndex+1},c${r2.columnIndex+1})"
 									else
 										"(r${r1.rowIndex+1},r${r2.rowIndex+1})",
 								) + "\n"
 								hintMessage += context.getString(
-									R.string.hint_strategy_skyscraper_roofs,
+									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellAdrList(listOf(r1,r2))
 								) + "\n"
 								for ((k,v) in cellsToRemoveXLineMap) {
@@ -2256,13 +2258,12 @@ class NextStepHint(private val context: Context,
 		return false
 	}
 
-	// 2-String Kite
+	// Turbot - 2-String Kite
 
-	private fun checkFor2StringKite(): Boolean {
+	private fun checkForTurbot2StringKite(): Boolean {
 
-		/*** 2-string kite
+		/*** turbot - 2-string kite
 		 *
-		 * 2-string kite:
 		 * 	- single candidate elimination
 		 * 	- chain of strong link - weak link - strong link
 		 * 		- the weak link joins twos cells in one box containing the candidate
@@ -2284,7 +2285,7 @@ class NextStepHint(private val context: Context,
 		 *
 		 */
 
-		val strategyName = context.getString(R.string.hint_strategy_2_string_kite)
+		val strategyName = context.getString(R.string.hint_strategy_turbot_2_string_kite)
 		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 		// loop over all possible candidates
@@ -2297,7 +2298,6 @@ class NextStepHint(private val context: Context,
 					.toList()
 				if (rowCells.size != 2) continue@forRow // only 2 cells for the strong link
 				if (rowCells[0].sectorIndex == rowCells[1].sectorIndex) continue@forRow // not in the same box
-//println("$strategyName - $candidateX - row ${getCellAdrList(rowCells)}")
 				forCol@ for (col in board.getHousesColumns()) {
 					val colCells = col.cells
 						.filter { cell -> cell.value == 0 }
@@ -2306,7 +2306,6 @@ class NextStepHint(private val context: Context,
 					if (colCells.size != 2) continue@forCol // only 2 cells for the strong link
 					if (colCells[0].sectorIndex == colCells[1].sectorIndex) continue@forCol // not in the same box
 					if (rowCells.intersect(colCells).toList().isNotEmpty()) continue@forCol // no common cells
-println("$strategyName - $candidateX - row ${getCellAdrList(rowCells)} - col ${getCellAdrList(colCells)}")
 					// search for cells in box and outside
 					var cellBR = Cell()
 					var cellBC = Cell()
@@ -2326,8 +2325,6 @@ println("$strategyName - $candidateX - row ${getCellAdrList(rowCells)} - col ${g
 						}
 					}
 					if (!cellsOK) continue@forCol
-println("$strategyName - $candidateX - BR ${getCellAdr(cellBR)} - BC ${getCellAdr(cellBC)} - OR ${getCellAdr(cellOR)} - OC ${getCellAdr(cellOC)}")
-
 					// search for cells with removable candidate X
 					// cells seen by OR and OC, without OR and OC
 					val cellsToRemoveX = getCellsSeenByCells(listOf(cellOR,cellOC))
@@ -2338,8 +2335,6 @@ println("$strategyName - $candidateX - BR ${getCellAdr(cellBR)} - BC ${getCellAd
 					if (cellsToRemoveX.isEmpty()) continue@forCol
 
 					// 2-string kite with action found
-
-println("$strategyName found - remove $candidateX from ${getCellAdrList(cellsToRemoveX)}")
 					var regionCells = mutableListOf<Cell>()
 					regionCells.addAll(cellBR.row!!.cells)
 					regionCells.addAll(cellBC.column!!.cells)
@@ -2359,17 +2354,17 @@ println("$strategyName found - remove $candidateX from ${getCellAdrList(cellsToR
 						HintLevels.LEVEL3 -> {
 							hintMessage = "$strategyName: {$candidateX}\n"
 							hintMessage += context.getString(
-								R.string.hint_strategy_2_string_row,
+								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
 								getCellAdrList(listOf(cellOR,cellBR))
 							) + "\n"
 							hintMessage += context.getString(
-								R.string.hint_strategy_2_string_box,
+								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
 								getCellAdrList(listOf(cellBR,cellBC))
 							) + "\n"
 							hintMessage += context.getString(
-								R.string.hint_strategy_2_string_col,
+								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
 								getCellAdrList(listOf(cellBC,cellOC))
 							) + "\n"
@@ -2382,17 +2377,17 @@ println("$strategyName found - remove $candidateX from ${getCellAdrList(cellsToR
 						HintLevels.LEVEL4 -> {
 							hintMessage = "$strategyName: {$candidateX}\n"
 							hintMessage += context.getString(
-								R.string.hint_strategy_2_string_row,
+								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
 								getCellAdrList(listOf(cellOR,cellBR))
 							) + "\n"
 							hintMessage += context.getString(
-								R.string.hint_strategy_2_string_box,
+								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
 								getCellAdrList(listOf(cellBR,cellBC))
 							) + "\n"
 							hintMessage += context.getString(
-								R.string.hint_strategy_2_string_col,
+								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
 								getCellAdrList(listOf(cellBC,cellOC))
 							) + "\n"

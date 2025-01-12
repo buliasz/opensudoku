@@ -325,13 +325,13 @@
     <string name="audio_service_is_not_available">Audioservice ist nicht verfügbar</string>
     <string name="xmas_challenge">🎄🎅Weihnachtsherausforderung🎅🎄</string>
     <string name="challenge">Herausforderung</string>
-    <string name="hint_strategy_skyscraper">Skyscraper (Wolkenkratzer)</string>
-    <string name="hint_strategy_skyscraper_walls">⊞ Wände ➠ %1$s</string>
-    <string name="hint_strategy_skyscraper_base">⊞ Basis ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_skyscraper_roofs">⊞ Dächer ➠ %1$s</string>
+    <string name="hint_strategy_turbot_skyscraper">Skyscraper (Wolkenkratzer)</string>
+    <string name="hint_strategy_turbot_skyscraper_walls">⊞ Wände ➠ %1$s</string>
+    <string name="hint_strategy_turbot_skyscraper_base">⊞ Basis ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_skyscraper_roofs">⊞ Dächer ➠ %1$s</string>
     <string name="error_could_not_find_puzzle_in_database">Fehler: Das Rätsel wurde in der Datenbank nicht gefunden.</string>
-    <string name="hint_strategy_2_string_box">⊞ Box ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_2_string_col">⊞ Spalte ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_2_string_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_2_string_kite">2-String Kite (Lenkdrache)</string>
+    <string name="hint_strategy_turbot_2_string_kite_box">⊞ Box ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_col">⊞ Spalte ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite">2-String Kite (Lenkdrache)</string>
 </resources>
