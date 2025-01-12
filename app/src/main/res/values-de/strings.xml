@@ -299,7 +299,7 @@
     <string name="hint_strategy_naked_quad">Naked Quad</string>
     <string name="hint_strategy_locked_triple">Locked Triple</string>
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
-    <string name="hint_strategy_full_house">Last Digit</string>
+    <string name="hint_strategy_full_house">Last Digit (letzte Ziffer)</string>
     <string name="hint_missing_candidate">Fehlender Kandidat: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\n Ist die Kandidatenliste in Ordnung?</string>
     <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
     <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
@@ -315,17 +315,17 @@
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
-    <string name="hint_strategy_fish_basic_3n">Schwertfisch (Swordfish)</string>
-    <string name="hint_strategy_fish_basic_4n">Qualle (Jellyfish)</string>
-    <string name="hint_strategy_fish_basic_5n">Seestern (Starfish)</string>
+    <string name="hint_strategy_fish_basic_3n">Swordfish (Schwertfisch)</string>
+    <string name="hint_strategy_fish_basic_4n">Jellyfish (Qualle)</string>
+    <string name="hint_strategy_fish_basic_5n">Starfish (Seestern)</string>
     <string name="hint_strategy_fish_basic_7n">Leviathan</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ BaseSet ➠ %1$s</string>
-    <string name="hint_strategy_fish_basic_6n">Wal (Whale)</string>
+    <string name="hint_strategy_fish_basic_6n">Whale (Wal)</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ CoverSet ➠ %1$s</string>
     <string name="audio_service_is_not_available">Audioservice ist nicht verfügbar</string>
     <string name="xmas_challenge">🎄🎅Weihnachtsherausforderung🎅🎄</string>
     <string name="challenge">Herausforderung</string>
-    <string name="hint_strategy_turbot_skyscraper">Skyscraper (Wolkenkratzer)</string>
+    <string name="hint_strategy_turbot_skyscraper">Turbot - Skyscraper (Wolkenkratzer)</string>
     <string name="hint_strategy_turbot_skyscraper_walls">⊞ Wände ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Basis ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_skyscraper_roofs">⊞ Dächer ➠ %1$s</string>
@@ -333,5 +333,6 @@
     <string name="hint_strategy_turbot_2_string_kite_box">⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Spalte ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_turbot_2_string_kite">2-String Kite (Lenkdrache)</string>
+    <string name="hint_strategy_turbot_2_string_kite">Turbot - 2-String Kite (Lenkdrache)</string>
+    <string name="hint_strategy_turbot_crane">Turbot - Crane (Kranich)</string>
 </resources>
