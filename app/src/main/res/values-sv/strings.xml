@@ -90,7 +90,7 @@
     <string name="popup_abbr">Pop</string>
     <string name="insert_on_tap_abbr">Tryck för att infoga</string>
     <string name="welcome">Välkommen</string>
-    <string name="hint">Antydan</string>
+    <string name="hint">Ledtråd</string>
     <string name="help">Hjälp</string>
     <string name="that_is_all">Det är allt</string>
     <string name="first_run_hint">Det finns fler sätt att mata in nummer, för att hjälpa dig komma igång kommer vi visa hjälptexter medans du går igenom alla sätten. Du kan stänga av dessa hjälptexter i spelinställningarna.</string>
