@@ -300,7 +300,7 @@
     <string name="hint_strategy_locked_triple">Locked Triple</string>
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
     <string name="hint_strategy_full_house">Last Digit (letzte Ziffer)</string>
-    <string name="hint_missing_candidate">Fehlender Kandidat: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\n Ist die Kandidatenliste in Ordnung?</string>
+    <string name="hint_missing_candidate">Fehlender Kandidat in der Haupt-Kandidatenliste: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\nIst die Haupt-Kandidatenliste in Ordnung?</string>
     <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
     <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
     <string name="hint_strategy_hidden_pair">Hidden Pair</string>
