@@ -61,7 +61,7 @@
     <string name="filter_active">Filtr widoku: %s</string>
     <string name="undo">Cofnij</string>
     <string name="clear_all_marks">Wyczyść wszystkie adnotacje</string>
-    <string name="fill_in_marks">Wypełnij adnotacje</string>
+    <string name="fill_in_marks">Wypełnij główne adnotacje</string>
     <string name="restart">Zrestartuj</string>
     <string name="congrats">Gratulacje, rozwiązałeś tę łamigłówkę!</string>
     <string name="congrats_duration">\nCałkowity czas: %s</string>
@@ -94,10 +94,10 @@
     <string name="that_is_all">To wszystko</string>
     <string name="first_run_hint">Jest kilka trybów wprowadzania, których możesz użyć aby rozwiązać łamigłówkę. W celu zapoznania cię z tymi trybami pojawią się wskazówki w trakcie gry. Możesz wyłączyć te wskazówki w ustawieniach gry.</string>
     <string name="im_popup_hint">Jesteś teraz w trybie <i>Pop-up</i>. Dotknij dowolnego pola aby zmodyfikować jego zawartość. Zwróć uwagę na przycisk w prawym-dolnym rogu, użyj go aby przełączyć na inny tryb wprowadzania.</string>
-    <string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji adnotacji.</string>
-    <string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też wybrać <i>narożne</i> lub <i>środkowe</i> adnotacje aby włączyć tryb modyfikacji adnotacji.</string>
-    <string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z alt (adnotacje środkowe) lub shift (adnotacje narożne).</string>
-    <string name="help_text"><b>Klawiatura</b> Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Shift lub Alt z wybraną cyfrą \n<b>Tryby wprowadzania</b> Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.</string>
+    <string name="im_insert_on_tap_hint">Jesteś teraz w trybie wprowadzania <i>Wprowadź przy dotknięciu</i>. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić. Możesz też użyć przycisku adnotacji aby włączyć tryb edycji adnotacji.</string>
+    <string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też użyć przycisku adnotacji aby włączyć tryb edycji adnotacji.</string>
+    <string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone).</string>
+    <string name="help_text"><b>Klawiatura</b> Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone) z wybraną cyfrą \n<b>Tryby wprowadzania</b> Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.</string>
     <string name="game">Gra</string>
     <string name="show_hints">Wskazówki przy pierwszym uruchomieniu</string>
     <string name="show_hints_summary">Pokaż wskazówki które zaznajomią cię z obsługą aplikacji.</string>
@@ -140,8 +140,8 @@
     <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry.</string>
     <string name="what_is_new">Co nowego?</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
-    <string name="enable_double_marks_summary">Włącza środkowe adnotacje jako drugi typ adnotacji. Jeśli ta opcja jest włączona, wszystkie narożne adnotacje będą wyświetlane na górze i na dole komórki, a adnotacje środkowe pośrodku.</string>
-    <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij adnotacje\" w menu gry.</string>
+    <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i Narożne (jako dodatkowe).</string>
+    <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij główne adnotacje\" w menu gry.</string>
     <string name="set_checkpoint">Zapisz punkt kontrolny</string>
     <string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
     <string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>
@@ -194,7 +194,7 @@
     <string name="app_color_accent_title">Kolor akcentu</string>
     <string name="app_color_accent_summary">Przełączniki i inne widżety</string>
     <string name="highlight_similar_marks">Wyróżnij adnotacje o tej samej wartości</string>
-    <string name="highlight_similar_marks_summary">Wyróżnij pola o tej samej wartości</string>
+    <string name="highlight_similar_marks_summary">Wyróżnij pola o tej samej wartości co wartość aktualnej komórki</string>
     <string name="resume">Wznów</string>
     <string name="puzzle_lists">Lista łamigłówek</string>
     <string name="undo_to_before_mistake">Cofnij do sytuacji przed błędem</string>
@@ -216,7 +216,7 @@
     <string name="invalid_mime_type">Niepoprawny typ MIME, sprawdź zawartość schowka</string>
     <string name="reset_all_puzzles">Zresetuj wszystkie</string>
     <string name="reset_all_puzzles_confirm">Czy na pewno chcesz zresetować wszystkie łamigłówki w tym katalogu?</string>
-    <string name="fill_all_marks">Wypełnij adnotacje wartościami 1..9</string>
+    <string name="fill_all_marks">Wypełnij adnotacje główne wartościami 1..9</string>
     <string name="dark_mode_title">Tryb interfejsu</string>
     <string name="dark_mode_light">Tryb jasny</string>
     <string name="dark_mode_dark">Tryb ciemny</string>
@@ -307,7 +307,7 @@
     <string name="no_mistakes_found">Łamigłówka jest wciąż możliwa do rozwiązania, nie znaleziono pomyłek.</string>
     <string name="hint_level_4_title">strategia, wartości, pola i czynności</string>
     <string name="hint_wrong_value">Błędna wartość: %1$s ➠ %2$s\n ✎ wprowadź wartość %3$s do %2$s</string>
-    <string name="hint_missing_candidate">Brakujący kandydat: %1$s ➠ %2$s\n ✎ dodaj kandydata %1$s do %2$s\n Czy twoje adnotacje są poprawne?</string>
+    <string name="hint_missing_candidate">Brakujący kandydat w adnotacjach głównych: %1$s ➠ %2$s\n ✎ dodaj kandydata %1$s do %2$s\n Czy twoje adnotacje główne są poprawne?</string>
     <string name="hint_obsolete_candidate">Niepotrzebny kandydat: %1$s ➠ %2$s\n ✎ usuń kandydata %1$s z %2$s</string>
     <string name="show_mistake_counter">Pokaż licznik pomyłek</string>
     <string name="show_mistake_counter_summary">Pokaż ilość pomyłek zrobionych przy rozwiązywaniu łamigłówki.</string>
