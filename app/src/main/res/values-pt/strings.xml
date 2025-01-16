@@ -142,7 +142,7 @@
     <string name="what_is_new">Novidades</string>
     <string name="enable_double_marks">Ativar Notas do Centro</string>
     <string name="enable_double_marks_summary">Habilita o Center Notes como um segundo tipo de notas. Se ativada, todas as Notas de Canto serão exibidas na parte superior e inferior de uma célula e as Notas do Centro no meio.</string>
-    <string name="fill_in_marks_summary">Ativa o item de menu Preencher nas observações.</string>
+    <string name="fill_in_marks_summary">Ativa o item de menu \"Preencher nas observações\".</string>
     <string name="set_checkpoint">Definir checkpoint</string>
     <string name="undo_to_checkpoint">Desfaz até o checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Quer realmente desfazer tudo até o último checkpoint?</string>
