@@ -131,7 +131,7 @@
     <string name="im_insert_on_tap_hint">You\'re now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied. Press pencil marks button to enable the cell\'s pencil marks editing.</string>
     <string name="im_select_on_tap_hint">You\'re now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell. Press pencil marks button to enable the cell\'s pencil marks editing.</string>
     <string name="im_disable_modes_hint">Please remember that you don\'t have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
-    <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell\'s pencil mark, press number with shift or alt. \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog. \n<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap on a cell in which you want to have the selected number inserted. \n<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard. \nIn any mode press pencil marks button to toggle the cell\'s pencil marks editing.</string>
+    <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell\'s pencil mark, press number with Alt (primary marks) or Shift (secondary, if enabled). \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog. \n<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap on a cell in which you want to have the selected number inserted. \n<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard. \nIn any mode press pencil marks button to toggle the cell\'s pencil marks editing.</string>
     <string name="game">Game</string>
     <string name="show_hints">First launch hints</string>
     <string name="show_hints_summary">Show hints that guide you through application controls.</string>
@@ -264,7 +264,7 @@
     <string name="reset_all_puzzles_confirm">Are you sure you want to reset all puzzles in this
         folder?
     </string>
-    <string name="fill_all_marks">Fill in primary pencil marks with all values</string>
+    <string name="fill_all_marks">Fill in primary pencil marks with values 1..9</string>
     <string name="sort_order_ascending" translatable="false">ASC
     </string>
     <string name="sort_order_descending" translatable="false">DESC
