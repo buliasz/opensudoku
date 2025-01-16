@@ -146,7 +146,7 @@
     <string name="what_is_new">Zer berri?</string>
     <string name="enable_double_marks">Habilitar Center Notes</string>
     <string name="enable_double_marks_summary">Bigarren nota mota bat bezalako notak zentratzeko gaitzen du. Gaituta badago, izkinetako nota guztiak ziega baten goiko eta behealdean erakutsiko dira, eta erdiko notak erdian.</string>
-    <string name="fill_in_marks_summary">Gaitu "Osatu oharrak" menu-aukera</string>
+    <string name="fill_in_marks_summary">Gaitu \"Osatu oharrak\" menu-aukera.</string>
     <string name="set_checkpoint">Ezarri kontrol-puntua</string>
     <string name="undo_to_checkpoint">Desegin kontrol-puntura</string>
     <string name="undo_to_checkpoint_confirm">Ziur azken kontrol-puntuaz geroztiko ekintza guztiak desegin nahi dituzula?</string>
