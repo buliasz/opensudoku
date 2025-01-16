@@ -309,7 +309,7 @@
     <string name="hint_level_1_title">sólo estrategia</string>
     <string name="hint_level_3_title">estrategia, valores y celdas</string>
     <string name="hint_level_4_title">estrategia, valores, celdas y acciones</string>
-    <string name="hint_missing_candidate">Falta candidato: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones?</string>
+    <string name="hint_missing_candidate">Falta candidato en las anotaciones centrales: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones centrales?</string>
     <string name="hint_strategy_naked_pair">Pareja obvia</string>
     <string name="hint_strategy_naked_triple">Trío obvio</string>
     <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas realizadas durante la resolución del puzle.</string>
@@ -345,4 +345,5 @@
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Fila ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane">Rodaballo - Grúa</string>
 </resources>
