@@ -142,7 +142,7 @@
     <string name="what_is_new">Quoi de neuf ?</string>
     <string name="enable_double_marks">Activer \"Notes centrées\"</string>
     <string name="enable_double_marks_summary">Active l’option \"Notes centrées\" en alternative aux \"notes dans les coins\". Quand cette option est activée, toutes les notes d’angle seront affichées dans les coins de la cellule et les notes centrales au milieu.</string>
-    <string name="fill_in_marks_summary">Activer l\'élément de menu "Remplir des notes"</string>
+    <string name="fill_in_marks_summary">Activer l\'élément de menu Remplir des notes</string>
     <string name="set_checkpoint">Établir un point de contrôle</string>
     <string name="undo_to_checkpoint">Annuler jusqu\'au point de contrôle</string>
     <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment annuler toutes les actions depuis le dernier point de contrôle ?</string>
