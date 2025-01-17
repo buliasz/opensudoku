@@ -134,10 +134,22 @@
  *  		"- Base -> (c9) -> [r2c9,r7c9]"
  *  		"- Walls -> (r2r7)
  *  		"- Roofs -> [r2c4,r7c5]"
- * 			 "-> remove {1} from (c4) -> [r8c4]"
- * 			 "-> remove {1} from (c5) -> [r3c5]"
+ * 			"-> remove {1} from (c4) -> [r8c4]"
+ * 			"-> remove {1} from (c5) -> [r3c5]"
  *
- *  - Check for turbot 2-string-kite  //TODO
+ *  - Check for turbot 2-string-kite
+ *  		"Turbot - 2-string kite: {3}"
+ *  		"- Row -> (r8) -> [r9c1.r9c5]"
+ *  		"- Box -> (b8) -> [r9c5,r8c4]"
+ *  		"- Column -> (c4) -> [r8c4,r2c4]"
+ *   		"-> remove {3} from [r2c1]"
+ *
+ *  - Check for turbot crane
+ *  		"Turbot - Crane: {2}"
+ *  	    " ⊞ Box ➠ (b9) ➠ [r9c9,r8c7]"
+ *  	    " ⊞ Row ➠ (r8) ➠ [r8c7,r8c4]"
+ *  	    " ⊞ Column ➠ (c4) ➠ [r8c4,r3c4]"
+ *  	    " ✎ remove {2} from [r3c9]"
  *
  * 	- Check for (fish 2N) x-wings, row (R) and column (C)
  * 			"X-WING (R): {5}"
@@ -214,10 +226,10 @@
  *  	- pointing pairs and triples  (line -> box reduction) Locked Candidates Type 1
  *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings (basic fish 2x2)
- *  	- X-chain / turbot
- *  		- skyscraper
- *  		- 2-string kite
- *  		- crane
+ *  	- X-Chains / Turbot Fishes
+ *  		- Skyscraper
+ *  		- 2-String Kite
+ *  		- Crane
  *  	- xy-wings
  *      - xyz-wings
  *      - wxyz-wings (only basic , not extended)
@@ -233,9 +245,15 @@
  *
  *  - not yet implemented:
  *  	- fishes extended
+ *  	- Grouped X-Chains / Grouped Turbot Fishes
+ *  		- Grouped Skyscraper
+ *  		- Grouped 2-String Kite
+ *  		- Empty Rectangle
  *  	- rectangle elimination (includes empty rectangles)
  *  	- simple colouring
  *  	- wxyz-wings extended
+ *  	- grouped 2-String Kite
+ *
  *
  * The next step will returned only as a message from type string.
  *
@@ -247,6 +265,7 @@ package org.moire.opensudoku.game
 
 import android.content.Context
 import org.moire.opensudoku.R
+import kotlin.collections.addAll
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.iterator
@@ -317,6 +336,7 @@ class NextStepHint(private val context: Context,
 	               private val hintLevel: HintLevels) {
 
 	private var hintMessage = ""
+	val allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 	/** cellsToHighlight
 		cellsToHighlight contains for each map all cells even if they are also in another map
@@ -350,6 +370,7 @@ class NextStepHint(private val context: Context,
 			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
 			&& !checkForTurbotSkyscraper()
 			&& !checkForTurbot2StringKite()
+			&& !checkForTurbotCrane()
 			&& !checkForFishBasic3nSwordfish()
 			&& !checkForXYWing()
 			&& !checkForXYZWing()
@@ -621,18 +642,19 @@ class NextStepHint(private val context: Context,
 	 *         for group candidates
 	 *     4.2 found candidates can be removed by the user -> next step found
 	 *
-	 *  Special case: LOCKED PAIR & LOCKED TRIPLE
+	 *  5. check for special case: LOCKED PAIR & LOCKED TRIPLE
 	 *  	1. are the found cells of the house type ROW also in the same BOX
 	 *  	2. are the found cells of the house type COL also in the same BOX
 	 *  	3. are the found cells of the house type BOX also in the same ROW
 	 *  	4. are the found cells of the house type BOX also in the same COL
 	 *     -> then we have found LOCKED PAIR or LOCKED TRIPLE
 	 *     -> in this case the candidates can also removed from the other house type
+	 *     -> use the name LOCKED only if a candidate can be removed by the additional cells
 	 */
 	private fun checkForNakedGroup(groupSize: Int): Boolean {
 
 		// loop over all house types
-		for (houseType in HouseTypes.entries) {
+		forHouseType@ for (houseType in HouseTypes.entries) {
 
 			// get all houses for the house types
 			val houseCellsArray = when (houseType) {
@@ -642,15 +664,14 @@ class NextStepHint(private val context: Context,
 			}
 
 			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray) {
+			forHouse@ for (house in houseCellsArray) {
+				val houseCells = house.cells
 				var groupTypeName = "Naked"
-				var houseAdr = houseType.houseAdr(houseCells.cells[0])
-				val regionCells = arrayListOf<Cell>()
-				regionCells.addAll(houseCells.cells)
+				val houseAdr = houseType.houseAdr(houseCells.first())
 
 				// create a list with needed solution values (= allowed candidates)
 				var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
-				houseCells.cells
+				houseCells
 					.filter { it.value != 0 }
 					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
 
@@ -663,7 +684,7 @@ class NextStepHint(private val context: Context,
 				// loop over group combinations to find a hidden group
 				forGroupCombination@ for (groupCombination in groupCombinations) {
 					// loop over unsolved cells to find a group
-					val cellsFound = houseCells.cells.filter { cell ->
+					val cellsFound = houseCells.filter { cell ->
 						// cell solved?
 						cell.value == 0
 							// more candidates as needed for this naked group?
@@ -678,116 +699,146 @@ class NextStepHint(private val context: Context,
 
 					// add cells from house which must be checked for remove of group candidates
 					val cellsToCheck = arrayListOf<Cell>()
-					houseCells.cells
+					houseCells
 						.filter { it.value == 0 }
 						.filter { it !in cellsFound }
 						.forEach(cellsToCheck::add)
 
+					// check if user action is needed for house
+					var removeDigitCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+					for (cell in cellsToCheck) {
+						val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
+						for (candidate in candidates) {
+							val removeCells = removeDigitCellsMap.getOrDefault(candidate, mutableListOf())
+							removeCells.add(cell)
+							removeDigitCellsMap[candidate] = removeCells
+						}
+					}
+					if (removeDigitCellsMap.isEmpty()) continue@forGroupCombination
+
+					// setup region and addresses of houses
+					val regionCells = arrayListOf<Cell>()
+					regionCells.addAll(houseCells)
+					var houseAdrList = houseAdr
+
+					// check for LOCKED only for pairs and triples
 					if (groupSize < 4) {
-						// check for LOCKED only for pairs and triples
+						var extraHouseFound = false
+						var extraHouseCells = listOf<Cell>()
+						var extraHousesAdr = ""
+						var extraCellsFound = listOf<Cell>()
+
 						when (houseType) {
 
 							HouseTypes.ROW, HouseTypes.COL -> {
-								val cellsFoundInBoxList =
-									cellsFound.map { ((it.rowIndex / 3 * 3) + (it.columnIndex / 3)) }
-										.toSet()
+								val cellsFoundInBoxList = cellsFound.map(Cell::sectorIndex).toSet()
 								if (cellsFoundInBoxList.size == 1) {
-									groupTypeName = "Locked"
-									val boxCells = board.getHousesSectors()[cellsFoundInBoxList.elementAt(0)].cells
-									regionCells.addAll(boxCells)
-									boxCells
-										.filter { it.value == 0 }
-										.filter { it !in cellsFound }
-										.filter { it !in cellsToCheck }
-										.forEach(cellsToCheck::add)
-									houseAdr = "$houseAdr,${HouseTypes.BOX.houseAdr(boxCells[0])}"
+									extraHouseFound = true
+									extraHouseCells = board.getHousesSectors()[cellsFoundInBoxList.first()].cells.toList()
+									extraHousesAdr = HouseTypes.BOX.houseAdr(extraHouseCells[0])
+									extraCellsFound = if (houseType == HouseTypes.ROW) {
+										extraHouseCells.filter { it.rowIndex != cellsFound.first().rowIndex }
+									} else {
+										extraHouseCells.filter { it.columnIndex != cellsFound.first().columnIndex }
+									}
 								}
 							}
 
 							HouseTypes.BOX -> {
 								val cellsFoundInRowList = cellsFound.map(Cell::rowIndex).toSet()
 								if (cellsFoundInRowList.size == 1) {
-									groupTypeName = "Locked"
-									val rowCells = board.getHousesRows()[cellsFoundInRowList.elementAt(0)].cells
-									regionCells.addAll(rowCells)
-									rowCells
-										.filter { it.value == 0 }
-										.filter { it !in cellsFound }
-										.filter { it !in cellsToCheck }
-										.forEach(cellsToCheck::add)
-									houseAdr = "$houseAdr,${HouseTypes.ROW.houseAdr(rowCells[0])}"
+									extraHouseFound = true
+									extraHouseCells = board.getHousesRows()[cellsFoundInRowList.first()].cells.toList()
+									extraHousesAdr = HouseTypes.ROW.houseAdr(extraHouseCells[0])
+									extraCellsFound = extraHouseCells
+										.filter{ it.sectorIndex != cellsFound.first().sectorIndex }
 								}
 
 								val cellsFoundInColList = cellsFound.map(Cell::columnIndex).toSet()
 								if (cellsFoundInColList.size == 1) {
-									groupTypeName = "Locked"
-									val colCells = board.getHousesColumns()[cellsFoundInColList.elementAt(0)].cells
-									regionCells.addAll(colCells)
-									colCells
-										.filter { it.value == 0 }
-										.filter { it !in cellsFound }
-										.filter { it !in cellsToCheck }
-										.forEach(cellsToCheck::add)
-									houseAdr = "$houseAdr,${HouseTypes.COL.houseAdr(colCells[0])}"
+									extraHouseFound = true
+									extraHouseCells = board.getHousesColumns()[cellsFoundInColList.first()].cells.toList()
+									extraHousesAdr = HouseTypes.COL.houseAdr(extraHouseCells[0])
+									extraCellsFound = extraHouseCells
+										.filter { it.sectorIndex != cellsFound.first().sectorIndex }
+								}
+							}
+						}
+						if (extraHouseFound) {
+							val extraCellsToWorkOn = extraCellsFound
+								.filter { it.value == 0 }
+								.filter { it.centralMarks.marksValues.intersect(groupCombination).isNotEmpty() }
+							if (extraCellsToWorkOn.isNotEmpty()) {
+								regionCells.addAll(extraHouseCells.filter { it !in regionCells })
+								houseAdrList = "$houseAdr,$extraHousesAdr"
+								groupTypeName = "Locked"
+								// add extraCells to cellsToCheck and recreate the map
+								extraHouseCells
+									.filter { it.value == 0 }
+									.filter { it !in cellsFound }
+									.filter { it !in cellsToCheck }
+									.forEach(cellsToCheck::add)
+								removeDigitCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+								for (cell in cellsToCheck) {
+									val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
+									for (candidate in candidates) {
+										val removeCells = removeDigitCellsMap.getOrDefault(candidate, mutableListOf())
+										removeCells.add(cell)
+										removeDigitCellsMap[candidate] = removeCells
+									}
 								}
 							}
 						}
 					}
 
-					// get actions
-					val removeCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-					for (cell in cellsToCheck) {
-						val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
-						for (candidate in candidates) {
-							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf())
-							removeCells.add(cell)
-							removeCellsMap[candidate] = removeCells
+					// user action needed
+
+					val strategyName = if (groupTypeName=="Naked") {
+						when(groupSize) {
+							2 -> context.getString(R.string.hint_strategy_naked_pair)
+							3 -> context.getString(R.string.hint_strategy_naked_triple)
+							4 -> context.getString(R.string.hint_strategy_naked_quad)
+							else -> "Naked Group with $groupSize !"
+						}
+					} else {
+						when(groupSize) {
+							2 -> context.getString(R.string.hint_strategy_locked_pair)
+							3 -> context.getString(R.string.hint_strategy_locked_triple)
+							else -> "Locked Group with $groupSize !"
 						}
 					}
 
-					// user action needed?
-					if (removeCellsMap.isNotEmpty()) {
-						val strategyName = if (groupTypeName=="Naked") {
-							when(groupSize) {
-								2 -> context.getString(R.string.hint_strategy_naked_pair)
-								3 -> context.getString(R.string.hint_strategy_naked_triple)
-								4 -> context.getString(R.string.hint_strategy_naked_quad)
-								else -> "Naked Group with $groupSize !"
-							}
-						} else {
-							when(groupSize) {
-								2 -> context.getString(R.string.hint_strategy_locked_pair)
-								3 -> context.getString(R.string.hint_strategy_locked_triple)
-								else -> "Locked Group with $groupSize !"
-							}
+					val candidates = groupCombination.joinToString(",")
+
+					when(hintLevel) {
+
+						HintLevels.LEVEL1 -> { hintMessage = strategyName }
+
+						HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidates}}" }
+
+						HintLevels.LEVEL3 -> {
+							hintMessage =  "$strategyName: {${candidates}}" +
+								" ➠ (${houseAdrList}) ➠ ${getCellAdrList(cellsFound)}"
+							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 						}
-						val candidates = groupCombination.joinToString(",")
-						when(hintLevel) {
-							HintLevels.LEVEL1 -> { hintMessage = strategyName }
-							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidates}}" }
-							HintLevels.LEVEL3 -> {
-								hintMessage =  "$strategyName: {${candidates}}" +
-									" \u27A0 (${houseAdr}) / ${getCellAdrList(cellsFound)}"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
+
+						HintLevels.LEVEL4 -> {
+							hintMessage = "$strategyName: {${candidates}}" +
+								" ➠ (${houseAdrList}) ➠ ${getCellAdrList(cellsFound)}" + "\n"
+							for ((key, value) in removeDigitCellsMap.toSortedMap()) {
+								hintMessage += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
+								hintMessage += "\n"
 							}
-							HintLevels.LEVEL4 -> {
-								hintMessage = "$strategyName: {${candidates}}" +
-									" \u27A0 (${houseAdr}) / ${getCellAdrList(cellsFound)}" + "\n"
-								for ((key, value) in removeCellsMap.toSortedMap()) {
-									hintMessage += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
-									hintMessage += "\n"
-								}
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
-							}
+							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] = removeDigitCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
 						}
-						return true
-					}
-				}
-			}
-		}
+					} // when(hintLevel)
+					return true
+				} // forGroupCombination@
+			} // forHouse@
+		} // forHouseType@
 		return false
 	}
 
@@ -1664,10 +1715,7 @@ class NextStepHint(private val context: Context,
 
 						// loop over cells for Wing X
 						forWingCellX@ for (wingCellX in wingCellsX) {
-							// wingCellW
-							// candidateZ
-							// candidateW
-							// wingCellX
+							// wingCellW, candidateZ, candidateW, wingCellX
 							val candidateX = wingCellX.centralMarks.marksValues
 								.filter{ it != candidateZ }.first()
 
@@ -1679,12 +1727,7 @@ class NextStepHint(private val context: Context,
 
 							// loop over cells for Wing Y
 							forWingCellY@ for (wingCellY in wingCellsY) {
-								// wingCellW
-								// candidateZ
-								// candidateW
-								// wingCellX
-								// candidateX
-								// wingCellY
+								// wingCellW, candidateZ, candidateW, wingCellX, candidateX, wingCellY
 								val candidateY = wingCellY.centralMarks.marksValues
 									.filter{ it != candidateZ }.first()
 
@@ -1821,8 +1864,6 @@ class NextStepHint(private val context: Context,
 		 */
 
 		if (fishSize !in listOf(2,3,4,5,6,7)) { return false } // allowed sizes
-
-		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 		val baseStrategyName =
 			when(fishSize) {
@@ -2056,7 +2097,6 @@ class NextStepHint(private val context: Context,
 
 		val baseStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
 		var strategyName = baseStrategyName
-		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 		var baseInRow = true
 
 		// loop over orientations Horizontal/Vertical
@@ -2281,12 +2321,9 @@ class NextStepHint(private val context: Context,
 		 * 		- there is only one cell XX seen by the cells OR and OC where the candidate X
 		 * 	      can be removed
 		 *
-		 * TODO: Grouped 2-String Kite
-		 *
 		 */
 
 		val strategyName = context.getString(R.string.hint_strategy_turbot_2_string_kite)
-		var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 		// loop over all possible candidates
 		forCandidateX@ for (candidateX in allowedCandidates) {
@@ -2408,7 +2445,207 @@ class NextStepHint(private val context: Context,
 				}
 			}
 		}
+		return false
+	}
 
+
+	// Turbot - Crane
+
+	private fun checkForTurbotCrane(): Boolean {
+
+		/*** turbot - crane
+		 *
+		 * 	- family: turbot fish (X-chain)
+		 *
+		 * 	- single candidate elimination
+		 *
+		 * 	- chain contains 4 node cells
+		 *
+		 * 	- chain of strong link - weak link - strong link
+		 * 		- variant ROW
+		 * 			- strong link in a box
+		 * 			- weak link from box to row (a strong link is also ok)
+		 * 			- strong link from row to column
+		 * 		- variant COL
+		 * 			- strong link in a box
+		 * 			- weak link from box to column (a strong link is also ok)
+		 * 			- strong link from column to row
+		 * 	- candidate can be removed from cells seen by the endpoint cells
+		 *
+		 */
+
+		val strategyName = context.getString(R.string.hint_strategy_turbot_crane)
+
+		// loop over all possible candidates
+		forCandidateX@ for (candidateX in allowedCandidates) {
+			// loop over all rows
+			forBox@ for (box in board.getHousesSectors()) {
+				val boxCells = box.cells
+					.filter { cell -> cell.value == 0 }
+					.filter { cell -> candidateX in cell.centralMarks.marksValues }
+					.toList()
+				if (boxCells.size != 2) continue@forBox // only 2 cells for the strong link
+				if (boxCells[0].rowIndex == boxCells[1].rowIndex) continue@forBox
+				if (boxCells[0].columnIndex == boxCells[1].columnIndex) continue@forBox
+				// search for weak link in row/column
+				forWeakLinkInRow@ for (weakLinkInRow in listOf(true,false)) {
+					var cellNode1 = Cell()
+					var cellNode2 = Cell()
+					forNode2@ for (cell in boxCells) {
+						cellNode1 = cell
+						cellNode2 = boxCells.filterNot { it == cellNode1 }.first()
+						val line1 = if (weakLinkInRow) cellNode2.row else cellNode2.column
+						val weakLinkCells = line1!!.cells
+							.filter { cell -> cell != cellNode2 }
+							.filter { cell -> cell.value == 0 }
+							.filter { cell -> candidateX in cell.centralMarks.marksValues }
+							.toList()
+						if (weakLinkCells.isEmpty()) continue@forNode2 // 2x == special case
+						// search for second strong link in column/row
+						forStrongLink2@ for (cellNode3 in weakLinkCells) {
+							val line2 = if (weakLinkInRow) cellNode3.column else cellNode3.row
+							val strongLink2Cells = line2!!.cells
+								.filter { cell -> cell != cellNode3 }
+								.filter { cell -> cell.value == 0 }
+								.filter { cell -> candidateX in cell.centralMarks.marksValues }
+								.toList()
+							if (strongLink2Cells.size != 1) continue@forStrongLink2
+							val cellNode4 = strongLink2Cells.first()
+							// search for cells with removable candidate X
+							// cells seen by cellNode1 and cellNode4, without cellNode2 and cellNode3
+							val cellsToRemoveX = getCellsSeenByCells(listOf(cellNode1,cellNode4))
+								.filter { cell -> cell != cellNode1 }
+								.filter { cell -> cell != cellNode2 }
+								.filter { cell -> cell != cellNode3 }
+								.filter { cell -> cell != cellNode4 }
+								.filter { cell -> cell.value == 0 }
+								.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
+							if (cellsToRemoveX.isEmpty()) continue@forStrongLink2
+
+							// crane with needed user action found
+
+							// setup regionCells
+							var regionCells = mutableListOf<Cell>()
+							regionCells.addAll(cellNode1.sector!!.cells)
+							if (weakLinkInRow) {
+								var mm = setOf(0,8)
+								mm = listOf(cellNode2,cellNode3).map{ it.columnIndex }.toSortedSet()
+								regionCells.addAll(cellNode2.row!!.cells
+									.filter { it.columnIndex >= mm.min() }
+									.filter { it.columnIndex <= mm.max() }
+								)
+								mm = listOf(cellNode3,cellNode4).map{ it.rowIndex }.toSortedSet()
+								regionCells.addAll(cellNode3.column!!.cells
+									.filter { it.rowIndex >= mm.min() }
+									.filter { it.rowIndex <= mm.max() }
+								)
+							} else {
+								var mm = setOf(0,8)
+								mm = listOf(cellNode2,cellNode3).map{ it.rowIndex }.toSortedSet()
+								regionCells.addAll(cellNode2.column!!.cells
+									.filter { it.rowIndex >= mm.min() }
+									.filter { it.rowIndex <= mm.max() }
+								)
+								mm = listOf(cellNode3,cellNode4).map{ it.columnIndex }.toSortedSet()
+								regionCells.addAll(cellNode3.row!!.cells
+									.filter { it.columnIndex >= mm.min() }
+									.filter { it.columnIndex <= mm.max() }
+								)
+							}
+							regionCells = regionCells.toSet().toList() as MutableList
+
+							// setup message
+							when (hintLevel) {
+
+								HintLevels.LEVEL1 -> { hintMessage = strategyName }
+
+								HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {$candidateX}" }
+
+								HintLevels.LEVEL3 -> {
+									hintMessage = "$strategyName: {$candidateX}\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_turbot_crane_box,
+										"(b${cellNode1.sectorIndex+1})",
+										getCellAdrList(listOf(cellNode1,cellNode2))
+									) + "\n"
+									if (weakLinkInRow) {
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_row,
+											"(r${cellNode2.rowIndex + 1})",
+											getCellAdrList(listOf(cellNode2,cellNode3))
+										) + "\n"
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_col,
+											"(c${cellNode3.columnIndex + 1})",
+											getCellAdrList(listOf(cellNode3,cellNode4))
+										) + "\n"
+									} else {
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_col,
+											"(c${cellNode2.columnIndex + 1})",
+											getCellAdrList(listOf(cellNode2,cellNode3))
+										) + "\n"
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_row,
+											"(r${cellNode3.rowIndex + 1})",
+											getCellAdrList(listOf(cellNode3,cellNode4))
+										) + "\n"
+									}
+									cellsToHighlight[HintHighlight.REGION] =
+										regionCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] =
+										listOf(cellNode1,cellNode2,cellNode3,cellNode4).map { it.rowIndex to it.columnIndex }
+								}
+
+								HintLevels.LEVEL4 -> {
+									hintMessage = "$strategyName: {$candidateX}\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_turbot_crane_box,
+										"(b${cellNode1.sectorIndex+1})",
+										getCellAdrList(listOf(cellNode1,cellNode2))
+									) + "\n"
+									if (weakLinkInRow) {
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_row,
+											"(r${cellNode2.rowIndex + 1})",
+											getCellAdrList(listOf(cellNode2,cellNode3))
+										) + "\n"
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_col,
+											"(c${cellNode3.columnIndex + 1})",
+											getCellAdrList(listOf(cellNode3,cellNode4))
+										) + "\n"
+									} else {
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_col,
+											"(c${cellNode2.columnIndex + 1})",
+											getCellAdrList(listOf(cellNode2,cellNode3))
+										) + "\n"
+										hintMessage += context.getString(
+											R.string.hint_strategy_turbot_crane_row,
+											"(r${cellNode3.rowIndex + 1})",
+											getCellAdrList(listOf(cellNode3,cellNode4))
+										) + "\n"
+									}
+									hintMessage += context.getString(
+										R.string.hint_remove_from,
+										"{$candidateX}",
+										getCellAdrList(cellsToRemoveX)
+									)
+									cellsToHighlight[HintHighlight.REGION] =
+										regionCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] =
+										listOf(cellNode1,cellNode2,cellNode3,cellNode4).map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.TARGET] =
+										cellsToRemoveX.map { it.rowIndex to it.columnIndex }
+								}
+							} // when (hintLevel)
+							return true
+						} // forStrongLink2@
+					} // forNode2@
+				} // forWeakLinkInRow@
+			} // forBox@
+		} // forCandidateX@
 		return false
 	}
 
@@ -2439,6 +2676,8 @@ class NextStepHint(private val context: Context,
 	private fun getCellMarks(list: List<Int>): String {
 		return list.joinToString(",", "{", "}")
 	}
+
+	private fun getCellBoxAdr(cell: Cell): String = "b${cell.sectorIndex + 1}"
 
 	private fun getCellAdr(cell: Cell): String = "r${cell.rowIndex + 1}c${cell.columnIndex + 1}"
 
