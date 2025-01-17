@@ -358,6 +358,9 @@
     <string name="hint_strategy_turbot_2_string_kite_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane">Turbot - Crane</string>
+	<string name="hint_strategy_turbot_crane_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_crane_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_turbot_crane_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
