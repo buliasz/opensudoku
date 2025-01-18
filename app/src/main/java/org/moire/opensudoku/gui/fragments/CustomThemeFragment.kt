@@ -43,7 +43,6 @@ import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
 import androidx.preference.ListPreference
-import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import net.margaritov.preference.colorpicker.ColorPickerDialog
 import net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -51,7 +50,6 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.gui.SudokuBoardView
-import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.utils.CustomTheme
 import org.moire.opensudoku.utils.ThemeUtils
 
@@ -158,7 +156,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 	}
 
 	private fun showCreateFromSingleColorDialog() {
-		val colorDialog = ColorPickerDialog(context, settings!!.colorPrimary, "XXX")
+		val colorDialog = ColorPickerDialog(context, settings!!.colorPrimary, "Choose the base color")
 		colorDialog.alphaSliderVisible = false
 		colorDialog.hexValueEnabled = true
 		colorDialog.setOnColorChangedListener(::createCustomThemeFromSingleColor)
@@ -239,7 +237,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 		assert(attributes.size == preferenceKeys.size)
 		val themeColors = themeWrapper.theme.obtainStyledAttributes(attributes)
 		for (i in attributes.indices) {
-			(findPreference<Preference>(preferenceKeys[i]) as ColorPickerPreference?)!!.onColorChanged(themeColors.getColor(i, Color.GRAY))
+			findPreference<ColorPickerPreference>(preferenceKeys[i])!!.onColorChanged(themeColors.getColor(i, Color.GRAY))
 		}
 		themeColors.recycle()
 	}
@@ -251,36 +249,36 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 		val colorAsHSL = FloatArray(3)
 		ColorUtils.colorToHSL(colorPrimary, colorAsHSL)
 		var tempHSL = colorAsHSL.clone()
-		tempHSL[0] = (colorAsHSL[0] + 180f) % 360.0f
+		tempHSL[0] = (colorAsHSL[0] + 300f) % 360.0f
 		val colorAccent = ColorUtils.HSLToColor(tempHSL)
 		tempHSL = colorAsHSL.clone()
 		tempHSL[2] += if (isLightTheme) -0.1f else 0.1f
 		val colorPrimaryDark = ColorUtils.HSLToColor(tempHSL)
 		val colorText = if (isLightTheme) Color.BLACK else Color.WHITE
 		val colorBackground = if (isLightTheme) Color.WHITE else Color.BLACK
-		(findPreference<Preference>(CustomTheme.COLOR_LINE) as ColorPickerPreference?)!!.onColorChanged(colorPrimaryDark)
-		(findPreference<Preference>(CustomTheme.COLOR_SECTOR_LINE) as ColorPickerPreference?)!!.onColorChanged(colorPrimaryDark)
-		(findPreference<Preference>(CustomTheme.COLOR_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorText)
-		(findPreference<Preference>(CustomTheme.COLOR_MARKS_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorText)
-		(findPreference<Preference>(CustomTheme.COLOR_BACKGROUND) as ColorPickerPreference?)!!.onColorChanged(colorBackground)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_LINE)!!.onColorChanged(colorPrimaryDark)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_SECTOR_LINE)!!.onColorChanged(colorPrimaryDark)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_TEXT)!!.onColorChanged(colorText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_MARKS_TEXT)!!.onColorChanged(colorText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_BACKGROUND)!!.onColorChanged(colorBackground)
 		val colorReadOnlyText = colorOn(colorPrimary)
-		(findPreference<Preference>(CustomTheme.COLOR_READ_ONLY_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorReadOnlyText)
-		(findPreference<Preference>(CustomTheme.COLOR_READ_ONLY_BACKGROUND) as ColorPickerPreference?)!!.onColorChanged(colorPrimary)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_READ_ONLY_TEXT)!!.onColorChanged(colorReadOnlyText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_READ_ONLY_BACKGROUND)!!.onColorChanged(colorPrimary)
 		val colorTouchedText = colorOn(colorAccent)
-		(findPreference<Preference>(CustomTheme.COLOR_TOUCHED_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorTouchedText)
-		(findPreference<Preference>(CustomTheme.COLOR_TOUCHED_MARKS_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorTouchedText)
-		(findPreference<Preference>(CustomTheme.COLOR_TOUCHED_BACKGROUND) as ColorPickerPreference?)!!.onColorChanged(colorAccent)
-		(findPreference<Preference>(CustomTheme.COLOR_SELECTED_BACKGROUND) as ColorPickerPreference?)!!.onColorChanged(colorPrimaryDark)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_TOUCHED_TEXT)!!.onColorChanged(colorTouchedText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_TOUCHED_MARKS_TEXT)!!.onColorChanged(colorTouchedText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_TOUCHED_BACKGROUND)!!.onColorChanged(colorAccent)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_SELECTED_BACKGROUND)!!.onColorChanged(colorPrimaryDark)
 		val colorHighlightedText = colorOn(colorPrimary)
-		(findPreference<Preference>(CustomTheme.COLOR_HIGHLIGHTED_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorHighlightedText)
-		(findPreference<Preference>(CustomTheme.COLOR_HIGHLIGHTED_MARKS_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorHighlightedText)
-		(findPreference<Preference>(CustomTheme.COLOR_HIGHLIGHTED_BACKGROUND) as ColorPickerPreference?)!!.onColorChanged(colorPrimary)
-		(findPreference<Preference>(CustomTheme.COLOR_EVEN_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorText)
-		(findPreference<Preference>(CustomTheme.COLOR_EVEN_MARKS_TEXT) as ColorPickerPreference?)!!.onColorChanged(colorText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_HIGHLIGHTED_TEXT)!!.onColorChanged(colorHighlightedText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_HIGHLIGHTED_MARKS_TEXT)!!.onColorChanged(colorHighlightedText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_HIGHLIGHTED_BACKGROUND)!!.onColorChanged(colorPrimary)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_EVEN_TEXT)!!.onColorChanged(colorText)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_EVEN_MARKS_TEXT)!!.onColorChanged(colorText)
 		// Default to transparent
-		(findPreference<Preference>(CustomTheme.COLOR_EVEN_BACKGROUND) as ColorPickerPreference?)!!.onColorChanged(colorBackground)
-		(findPreference<Preference>(CustomTheme.COLOR_PRIMARY) as ColorPickerPreference?)!!.onColorChanged(colorPrimary)
-		(findPreference<Preference>(CustomTheme.COLOR_ACCENT) as ColorPickerPreference?)!!.onColorChanged(colorAccent)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_EVEN_BACKGROUND)!!.onColorChanged(colorBackground)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_PRIMARY)!!.onColorChanged(colorPrimary)
+		findPreference<ColorPickerPreference>(CustomTheme.COLOR_ACCENT)!!.onColorChanged(colorAccent)
 	}
 
 	/**
@@ -335,14 +333,13 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 	 */
 	private fun setThemeCodeFromUiMode(sharedPreferences: SharedPreferences) {
 		val mode = sharedPreferences.getString("custom_theme_ui_mode", "system")
-		val editor = sharedPreferences.edit()
-		if (mode == "light") {
-			editor.putString("theme", "custom_light")
-		}
-		if (mode == "dark") {
-			editor.putString("theme", "custom")
-		}
-		editor.apply()
+		sharedPreferences.edit().apply {
+			if (mode == "light") {
+				putString("theme", "custom_light")
+			} else if (mode == "dark") {
+				putString("theme", "custom")
+			}
+		}.apply()
 		ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
 	}
 

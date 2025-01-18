@@ -37,7 +37,7 @@ class AboutDialogFragment : DialogFragment() {
 			.setIcon(R.mipmap.ic_launcher)
 			.setTitle(R.string.app_name)
 			.setView(aboutView)
-			.setPositiveButton("OK", null)
+			.setPositiveButton(android.R.string.ok, null)
 
 		return builder.create()
 	}
