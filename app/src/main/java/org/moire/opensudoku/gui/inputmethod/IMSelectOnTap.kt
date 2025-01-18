@@ -177,8 +177,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	private fun update() {
-		val editable = selectedCell?.isEditable == true || boardView.board.isEditMode
-		clearButton.isEnabled = editable
+		val isInputAllowed = selectedCell?.isEditable == true || boardView.board.isEditMode
+		clearButton.isEnabled = isInputAllowed
 
 		// Determine which buttons to check, based on the value / marks in the selected cell
 		var buttonsToCheck: MutableList<Int> = ArrayList()
@@ -211,7 +211,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			// Enable / disable the button, depending on the editable state of the selected cell
 			// This has to come first, calling setChecked() later doesn't work if the button is
 			// not editable when setChecked() is called.
-			button.isEnabled = editable
+			button.isEnabled = isInputAllowed
 			button.mode = controlPanel.editMode
 
 			// Check the button if necessary

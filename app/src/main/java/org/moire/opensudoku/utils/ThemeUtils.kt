@@ -31,7 +31,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.SudokuBoard.Companion.fromString
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
 
@@ -438,8 +438,8 @@ object ThemeUtils {
 	/**
 	 * Updates the colors of `board` to use colors defined by the `custom_theme_...` preferences.
 	 */
-	fun applyCustomThemeToSudokuBoardViewFromSharedPreferences(context: Context?, board: SudokuBoardView) {
-		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context!!)
+	fun applyCustomThemeToSudokuBoardViewFromSharedPreferences(context: Context, board: SudokuBoardView) {
+		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 		board.setLineColor(
 			sharedPreferences.getInt(CustomTheme.COLOR_LINE, ContextCompat.getColor(context, R.color.default_colorLine))
 		)
@@ -542,31 +542,27 @@ object ThemeUtils {
 		if (theme == "custom" || theme == "custom_light") {
 			applyCustomThemeToSudokuBoardViewFromSharedPreferences(context, board)
 		} else {
-			// If the theme implies dark mode then show the dark mode colours. Do this
-			// by constructing a new context with a `Configuration` that forces UI_MODE_NIGHT_YES.
-			// This will cause the later colour lookups to use the version of the theme from
-			// values-night/.
+			// If the theme implies dark mode then show the dark mode colours. Do this by constructing a new context with a `Configuration` that forces UI_MODE_NIGHT_YES.
+			// This will cause the later colour lookups to use the version of the theme from values-night/.
 			//
-			// Doing this with AppCompatDelegate.setDefaultNightMode() is destructive -- the
-			// activity/fragment/dialog would be destroyed and recreated whenever the user previews
+			// Doing this with AppCompatDelegate.setDefaultNightMode() is destructive -- the activity/fragment/dialog would be destroyed and recreated whenever the user previews
 			// a new theme.
 			val mode = sharedPreferences.getString("ui_mode", "system")
 			val configContext: Context
 
-			// Previewing a dark theme, or the user's preference is for dark mode, show it in
-			// dark mode
-			if (isDarkTheme(theme) || "dark" == mode) {
-				val config = context.resources.configuration
-				config.uiMode = Configuration.UI_MODE_NIGHT_YES or (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
-				configContext = context.createConfigurationContext(config)
-			} else if ("light" == mode) {
-				val config = context.resources.configuration
-				config.uiMode = Configuration.UI_MODE_NIGHT_NO or (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
-				configContext = context.createConfigurationContext(config)
+			// Previewing a dark theme, or the user's preference is for dark mode, show it in dark mode
+			val config = if (isDarkTheme(theme) || mode == "dark") {
+				context.resources.configuration.apply {
+					uiMode = Configuration.UI_MODE_NIGHT_YES or (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
+				}
+			} else if (mode == "light") {
+				context.resources.configuration.apply {
+					uiMode = Configuration.UI_MODE_NIGHT_NO or (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
+				}
 			} else {
-				val config = context.applicationContext.resources.configuration
-				configContext = context.createConfigurationContext(config)
+				context.applicationContext.resources.configuration
 			}
+			configContext = context.createConfigurationContext(config)
 			val themeWrapper = ContextThemeWrapper(configContext, getThemeResourceIdFromString(theme))
 			board.setAllColorsFromThemedContext(themeWrapper)
 		}
@@ -580,7 +576,7 @@ object ThemeUtils {
 		// adding in marks, and filling in the first 3 clues, an an invalid digit. This provides a
 		// sample of an in-progress game that will demonstrate all of the possible scenarios that
 		// have different theme colors applied to them.
-		boardView.board = fromString(
+		boardView.board = SudokuBoard.fromString(
 			"" +
 					" 1 2 3 . . 6 7 8 9 " +
 					" . . . . 8 . 1 2 3 " +
