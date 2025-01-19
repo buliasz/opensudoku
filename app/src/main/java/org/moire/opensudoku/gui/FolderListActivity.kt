@@ -34,6 +34,10 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
@@ -225,7 +229,12 @@ class FolderListActivity : ThemedActivity() {
 	}
 
 	private fun updateList() {
-		adapter.updateFoldersList(database.getFolderList(true))
+		CoroutineScope(Dispatchers.IO).launch {
+			val result = database.getFolderList(true)
+			withContext(Dispatchers.Main) {
+				adapter.updateFoldersList(result)
+			}
+		}
 	}
 
 	companion object {
