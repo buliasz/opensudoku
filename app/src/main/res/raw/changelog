@@ -5,7 +5,7 @@
   <ul>
     <li>New Xmas Challenge available only in December [Bart]</li>
     <li>New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite) [Rainer]</li>
-    <li>Bugfixes (invalid puzzles, landscape mode, puzzle editor) [Bart, Rainer]</li>
+    <li>Bugfixes (invalid puzzles, landscape mode, puzzle editor, import, ANRs) [Bart, Rainer]</li>
     <li>Translations updates [Bart Uliasz, Ettore Atalan, Jens Persson, Óscar García Amor, Rainer Popella]</li>
   </ul>
   <b>4.2</b>
