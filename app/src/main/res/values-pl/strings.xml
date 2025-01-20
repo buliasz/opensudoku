@@ -342,4 +342,11 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
     <string name="error_could_not_find_puzzle_in_database">Błąd: Nie można znaleźć łamigłówki w bazie danych.</string>
     <string name="hint_strategy_turbot_crane">Turbot - Żuraw</string>
+    <string name="homepage_introduction">Więcej informacji (w tym jak zgłosić nowe pomysły lub znaleziony błąd) można znaleźć na stronie domowej projektu:</string>
+    <string name="app_features">Cechy:\n - Bez reklam\n - Łamigłówki mogą być ściągnięte z internetu, wprowadzone ręcznie lub wygenerowane na stronie projektu\n - Statystyki (czas spędzony, liczba pomyłek)\n - Podpowiedź następnego kroku (różnorodne strategie)\n - Import z i eksport do pliku\n - Motywy kolorów (w tym możliwość edycji własnego)\n - Różne tryby wprowadzania (łatwe prowadzanie klawiaturą numeryczną, popup, klawiatura fizyczna)\n - Podwójne adnotacje\n …i wiele więcej.</string>
+    <string name="home_page_label">Strona domowa</string>
+    <string name="short_app_description">Open Sudoku jest otwartoźródłową grą Sudoku.</string>
+    <string name="hint_strategy_turbot_crane_box">⊞ Blok ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_row">⊞ Wiersz ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
 </resources>
