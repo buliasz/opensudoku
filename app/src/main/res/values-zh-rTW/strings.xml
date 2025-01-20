@@ -2,7 +2,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">編輯謎題</string>
     <string name="version">版本 %s</string>
-    <string name="send_me_bugs">歡迎提供想法與錯誤修復。如果遇到臭蟲，可在專案首頁回報。</string>
     <string name="old_developers_label">開源數獨作者</string>
     <string name="discard">丟棄</string>
     <string name="name">名稱：</string>

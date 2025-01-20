@@ -19,7 +19,6 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Sudoku szerkesztése</string>
     <string name="version">Verzió: %s</string>
-    <string name="send_me_bugs">Ha hibás működést tapasztalsz, nyugodtan jelezd e-mailben, vagy a projekt weboldalán található hibabejelentő segítségével.</string>
     <string name="current_developers_label">Jelenlegi fejlesztő</string>
     <string name="old_developers_label">Korábbi fejlesztők</string>
     <string name="localization_contributors_label">A lokalizációban közreműködtek</string>

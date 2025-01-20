@@ -19,7 +19,6 @@
     <string name="app_name">开源数独</string>
     <string name="edit_puzzle">编辑谜题</string>
     <string name="version">版本 %s</string>
-    <string name="send_me_bugs">欢迎提出想法、修复等。如果遇到错误，请及时在项目主页上报告。</string>
     <string name="current_developers_label">当前开发者</string>
     <string name="old_developers_label">旧开发者</string>
     <string name="localization_contributors_label">本地化贡献者</string>

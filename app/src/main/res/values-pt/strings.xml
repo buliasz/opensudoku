@@ -19,7 +19,6 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar Sudoku</string>
     <string name="version">Versão %s</string>
-    <string name="send_me_bugs">Ideias, correções etc. são bem-vindas. Se você encontrar um bug, não hesite em ir para suporte e contato na homepage do projeto.</string>
     <string name="current_developers_label">Desenvolvedor Atual</string>
     <string name="old_developers_label">Desenvolvedor Anterior</string>
     <string name="localization_contributors_label">Colaboradores das Traduções</string>
