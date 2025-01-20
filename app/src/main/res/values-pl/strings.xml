@@ -18,9 +18,9 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edytuj łamigłówkę</string>
-    <string name="version">Wersja %s</string>
-    <string name="current_developers_label">Autor Open Sudoku</string>
-    <string name="old_developers_label">Autorzy Open Sudoku</string>
+    <string name="version">Open Sudoku wersja %s</string>
+    <string name="current_developers_label">Autor Open Sudoku (od wersji 4)</string>
+    <string name="old_developers_label">Poprzedni autorzy</string>
     <string name="localization_contributors_label">Autorzy tłumaczeń</string>
     <string name="close">Zamknij</string>
     <string name="clear">Wyczyść</string>
@@ -148,7 +148,7 @@
     <string name="highlight_similar_cells_summary">Podświetl pola z podobnymi wartościami.</string>
     <string name="bidirectional_selection">Dwukierunkowy wybór</string>
     <string name="bidirectional_selection_summary">W trybie \'Wprowadź przy dotknięciu\' dotknięcie nie-modyfikowalnego pola automatycznie wybiera jego wartość jako aktualną.</string>
-    <string name="contributors_label">Współpracownicy</string>
+    <string name="contributors_label">Inni autorzy fragmentów kodu</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_graph_paper">Papier milimetrowy</string>
     <string name="theme_light">Jasny</string>
