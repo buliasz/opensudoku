@@ -18,9 +18,9 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edytuj łamigłówkę</string>
-    <string name="version">Wersja %s</string>
-    <string name="current_developers_label">Autor Open Sudoku</string>
-    <string name="old_developers_label">Autorzy Open Sudoku</string>
+    <string name="version">Open Sudoku wersja %s</string>
+    <string name="current_developers_label">Autor Open Sudoku (od wersji 4)</string>
+    <string name="old_developers_label">Poprzedni autorzy</string>
     <string name="localization_contributors_label">Autorzy tłumaczeń</string>
     <string name="close">Zamknij</string>
     <string name="clear">Wyczyść</string>
@@ -148,7 +148,7 @@
     <string name="highlight_similar_cells_summary">Podświetl pola z podobnymi wartościami.</string>
     <string name="bidirectional_selection">Dwukierunkowy wybór</string>
     <string name="bidirectional_selection_summary">W trybie \'Wprowadź przy dotknięciu\' dotknięcie nie-modyfikowalnego pola automatycznie wybiera jego wartość jako aktualną.</string>
-    <string name="contributors_label">Współpracownicy</string>
+    <string name="contributors_label">Inni autorzy fragmentów kodu</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_graph_paper">Papier milimetrowy</string>
     <string name="theme_light">Jasny</string>
@@ -342,4 +342,11 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
     <string name="error_could_not_find_puzzle_in_database">Błąd: Nie można znaleźć łamigłówki w bazie danych.</string>
     <string name="hint_strategy_turbot_crane">Turbot - Żuraw</string>
+    <string name="homepage_introduction">Więcej informacji (w tym jak zgłosić nowe pomysły lub znaleziony błąd) można znaleźć na stronie domowej projektu:</string>
+    <string name="app_features">Cechy:\n - Bez reklam\n - Łamigłówki mogą być ściągnięte z internetu, wprowadzone ręcznie lub wygenerowane na stronie projektu\n - Statystyki (czas spędzony, liczba pomyłek)\n - Podpowiedź następnego kroku (różnorodne strategie)\n - Import z i eksport do pliku\n - Motywy kolorów (w tym możliwość edycji własnego)\n - Różne tryby wprowadzania (łatwe prowadzanie klawiaturą numeryczną, popup, klawiatura fizyczna)\n - Podwójne adnotacje\n …i wiele więcej.</string>
+    <string name="home_page_label">Strona domowa</string>
+    <string name="short_app_description">Open Sudoku jest otwartoźródłową grą Sudoku.</string>
+    <string name="hint_strategy_turbot_crane_box">⊞ Blok ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_row">⊞ Wiersz ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
 </resources>
