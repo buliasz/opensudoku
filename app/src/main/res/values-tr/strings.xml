@@ -19,7 +19,6 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Sudoku\'yu düzenle</string>
     <string name="version">Versiyon %s</string>
-    <string name="send_me_bugs">Fikirler, düzeltmeler vb. memnuniyetle karşılanır. Bir hatayla karşılaşırsanız, projenin ana sayfasındaki destek ve iletişim bölümünü ziyaret etmekten çekinmeyin.</string>
     <string name="current_developers_label">Şimdiki Geliştirici</string>
     <string name="old_developers_label">Eski Geliştirici</string>
     <string name="localization_contributors_label">Çeviri İçin Katkı Yapanlar</string>

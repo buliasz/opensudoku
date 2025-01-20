@@ -33,13 +33,13 @@
 		>
 
 		<TextView
-			android:id="@+id/version_label"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:gravity="center_horizontal"
-			android:text="@string/version"
-			android:textSize="16sp"
-			android:textStyle="bold"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:autoLink="all"
+			android:gravity="fill_horizontal"
+			android:text="@string/short_app_description"
 			/>
 
 		<TextView
@@ -49,14 +49,35 @@
 			android:layout_marginBottom="6dp"
 			android:autoLink="all"
 			android:gravity="fill_horizontal"
-			android:text="@string/send_me_bugs"
+			android:text="@string/app_features"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:autoLink="all"
+			android:gravity="center_horizontal"
+			android:text="@string/home_page_label"
+			android:textStyle="bold"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:autoLink="all"
+			android:gravity="fill_horizontal"
+			android:text="@string/homepage_introduction"
 			/>
 
 		<TextView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:minHeight="48dp"
-			android:layout_marginTop="6dp"
+			android:layout_marginTop="2dp"
 			android:layout_marginBottom="6dp"
 			android:autoLink="all"
 			android:gravity="center"
@@ -78,7 +99,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:minHeight="48dp"
-			android:layout_marginTop="6dp"
+			android:layout_marginTop="2dp"
 			android:layout_marginBottom="6dp"
 			android:autoLink="all"
 			android:gravity="center"

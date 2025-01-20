@@ -28,7 +28,6 @@
     <string name="delete_folder_confirm">Вы уверены, что хотите удалить эту папку?</string>
     <string name="delete_puzzle_confirm">Вы уверены, что хотите удалить выбранный пазл?</string>
     <string name="delete_puzzle">Удалить пазл</string>
-    <string name="send_me_bugs">Идеи, фиксы и т.д приветствуются. Если вы столкнулись с багом, не стесняйтесь сообщить о нем на главной странице проекта.</string>
     <string name="current_developers_label">Автор Open Sudoku</string>
     <string name="old_developers_label">Авторы Open Sudoku</string>
     <string name="name">Название:</string>

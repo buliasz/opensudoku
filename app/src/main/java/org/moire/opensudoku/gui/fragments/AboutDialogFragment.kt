@@ -29,13 +29,11 @@ import org.moire.opensudoku.utils.AndroidUtils
 class AboutDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val aboutView = layoutInflater.inflate(R.layout.about, null)
-		val versionLabel = aboutView.findViewById<TextView>(R.id.version_label)
 		val versionName = AndroidUtils.getAppVersionName(requireContext())
-		versionLabel.text = getString(R.string.version, versionName)
 
 		val builder = AlertDialog.Builder(requireActivity())
 			.setIcon(R.mipmap.ic_launcher)
-			.setTitle(R.string.app_name)
+			.setTitle(getString(R.string.version, versionName))
 			.setView(aboutView)
 			.setPositiveButton(android.R.string.ok, null)
 
