@@ -18,8 +18,8 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar sudoku</string>
-    <string name="version">Versión %s</string>
-    <string name="current_developers_label">Desarrollador principal</string>
+    <string name="version">Open Sudoku versión %s</string>
+    <string name="current_developers_label">Desarrollador principal (desde la versión 4)</string>
     <string name="old_developers_label">Antiguos desarrolladores</string>
     <string name="localization_contributors_label">Traducciones</string>
     <string name="close">Cerrar</string>
@@ -67,7 +67,7 @@
     <string name="filter_active">Mostrar sólo: %s</string>
     <string name="undo">Deshacer</string>
     <string name="clear_all_marks">Eliminar todas las anotaciones</string>
-    <string name="fill_in_marks">Autorellenar anotaciones</string>
+    <string name="fill_in_marks">Autorellenar anotaciones primarias</string>
     <string name="restart">Reiniciar</string>
     <string name="congrats">Felicidades, has resuelto el puzle!</string>
     <string name="congrats_duration">\nDuración: %s</string>
@@ -100,10 +100,10 @@
     <string name="that_is_all">Eso es todo</string>
     <string name="first_run_hint">Hay varios modos de entrada que puedes utilizar para completar los puzles. Para ayudarte a familiarizarte con estos modos, se mostrarán varias consejos a medida que vayas avanzando por ellos. Puedes desactivar estas sugerencias en la configuración del juego.</string>
     <string name="im_popup_hint">Ahora te encuentras en el modo de entrada <i>ventana emergente</i>. Elige cualquier celda con un toque para editar su contenido. Fíjate en el botón de la esquina inferior derecha. Puedes utilizar este botón para cambiar a otro modo de entrada.</string>
-    <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada <i>insertar en el toque de celda</i>. En primer lugar, selecciona cualquier botón pulsándolo. A continuación, sólo tienes que pulsar sobre las celdas en las que quieres que se aplique la clave seleccionada. Presiona uno de los botones de marcas de lápiz <i>central</i> o <i>esquina</i> para alternar la edición de anotaciones de la celda.</string>
-    <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>seleccionar al tocar la celda</i>. Los botones actúan como un teclado estándar. Primero debes seleccionar la celda tocándola y, a continuación, pulsar el botón para modificar la celda seleccionada. Presiona uno de los botones de marcas de lápiz <i>central</i> o <i>esquina</i> para alternar la edición de anotaciones de la celda.</string>
-    <string name="im_disable_modes_hint">Por favor, recuerda que no tienes que utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego. También puedes usar el teclado y el trackball para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con la tecla alt o mayúsculas.</string>
-    <string name="help_text"><b>Controles del teclado</b> Utiliza el trackball para navegar hasta la celda deseada y, a continuación, pulsa un número en el teclado para rellenar el valor. Si quieres editar la anotación de la celda, presiona el número junto con la tecla alt o mayúsculas. \n<b>Modos de entrada</b> Puedes cambiar entre los diferentes modos de entrada utilizando el botón situado en la esquina inferior derecha de la pantalla. También puedes desactivar cualquiera de estos modos en la configuración del juego y quedará oculto durante el mismo. \n<b>Modo de entrada de ventana emergente</b> Se muestra un cuadro de diálogo emergente al tocar la celda. Puedes editar el contenido de la misma mediante dicho cuadro. \n<b>Modo insertar en el toque de celda</b> Selecciona cualquier botón pulsándolo y, a continuación, pulsa la celda en la que quieres que se inserte el número seleccionado. \n<b>Modo seleccionar al tocar la celda</b> Los botones actúan como un teclado numérico estándar. \nEn cualquier modo, presiona uno de los botones de marcas de lápiz <i>central</i> o <i>esquina</i> para alternar la edición de anotaciones de la celda.</string>
+    <string name="im_insert_on_tap_hint">Ahora te encuentras en el modo de entrada <i>insertar en el toque de celda</i>. En primer lugar, selecciona cualquier botón pulsándolo. A continuación, sólo tienes que pulsar sobre las celdas en las que quieres que se aplique la clave seleccionada. Presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda.</string>
+    <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>seleccionar al tocar la celda</i>. Los botones actúan como un teclado estándar. Primero debes seleccionar la celda tocándola y, a continuación, pulsar el botón para modificar la celda seleccionada. Presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda.</string>
+    <string name="im_disable_modes_hint">Por favor, recuerda que no tienes que utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego. También puedes usar el teclado y el trackball para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas).</string>
+    <string name="help_text"><b>Controles del teclado</b> Utiliza el trackball para navegar hasta la celda deseada y, a continuación, pulsa un número en el teclado para rellenar el valor. Si quieres editar la anotación de la celda, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas). \n<b>Modos de entrada</b> Puedes cambiar entre los diferentes modos de entrada utilizando el botón situado en la esquina inferior derecha de la pantalla. También puedes desactivar cualquiera de estos modos en la configuración del juego y quedará oculto durante el mismo. \n<b>Modo de entrada de ventana emergente</b> Se muestra un cuadro de diálogo emergente al tocar la celda. Puedes editar el contenido de la misma mediante dicho cuadro. \n<b>Modo insertar en el toque de celda</b> Selecciona cualquier botón pulsándolo y, a continuación, pulsa la celda en la que quieres que se inserte el número seleccionado. \n<b>Modo seleccionar al tocar la celda</b> Los botones actúan como un teclado numérico estándar. \nEn cualquier modo, presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda..</string>
     <string name="game">Juego</string>
     <string name="show_hints">Mostrar sugerencias</string>
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
@@ -146,8 +146,8 @@
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
     <string name="what_is_new">Novedades</string>
     <string name="enable_double_marks">Anotaciones dobles</string>
-    <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones principales) y de esquina.</string>
-    <string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones se cubran de forma automática.</string>
+    <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y de esquina (como secundarias).</string>
+    <string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones primarias se cubran de forma automática.</string>
     <string name="set_checkpoint">Crear punto de control</string>
     <string name="undo_to_checkpoint">Deshacer al punto de control</string>
     <string name="undo_to_checkpoint_confirm">¿Estás seguro de querer deshacer todas las acciones
@@ -203,7 +203,7 @@
     <string name="app_color_accent_title">Color de acento de la aplicación</string>
     <string name="app_color_accent_summary">Conmutadores y otros widgets</string>
     <string name="highlight_similar_marks">Resaltar notas similares</string>
-    <string name="highlight_similar_marks_summary">Resaltar celdas con valores de notas similares</string>
+    <string name="highlight_similar_marks_summary">Resaltar celdas con valores de notas similares a la celda seleccionada</string>
     <string name="resume">Continuar</string>
     <string name="puzzle_lists">Lista de Sudokus</string>
     <string name="undo_to_before_mistake">Deshacer a antes del error</string>
@@ -225,7 +225,7 @@
     <string name="invalid_mime_type">Tipo MIME no válido, comprueba el contenido del portapapeles</string>
     <string name="reset_all_puzzles">Reiniciar todo</string>
     <string name="reset_all_puzzles_confirm">¿Estas seguro de querer reiniciar todos los puzles de esta carpeta?</string>
-    <string name="fill_all_marks">Rellenar notas con todos los valores</string>
+    <string name="fill_all_marks">Rellenar notas primarias con todos los valores</string>
     <string name="dark_mode_light">Modo de luz</string>
     <string name="dark_mode_dark">Modo oscuro</string>
     <string name="dark_mode_system">Usar el modo claro/oscuro del sistema</string>
@@ -308,7 +308,7 @@
     <string name="hint_level_1_title">sólo estrategia</string>
     <string name="hint_level_3_title">estrategia, valores y celdas</string>
     <string name="hint_level_4_title">estrategia, valores, celdas y acciones</string>
-    <string name="hint_missing_candidate">Falta candidato en las anotaciones centrales: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones centrales?</string>
+    <string name="hint_missing_candidate">Falta candidato en las anotaciones primarias: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones primarias?</string>
     <string name="hint_strategy_naked_pair">Pareja obvia</string>
     <string name="hint_strategy_naked_triple">Trío obvio</string>
     <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas realizadas durante la resolución del puzle.</string>
@@ -345,4 +345,11 @@
     <string name="hint_strategy_turbot_2_string_kite_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane">Rodaballo - Grúa</string>
+    <string name="homepage_introduction">Encontrarás más información (incluido cómo comunicar ideas y problemas) en la página de inicio del proyecto:</string>
+    <string name="app_features">Características:\n - Sin anuncios\n - Los puzles pueden descargarse de la web, introducirse a mano o generarse en la página de inicio del proyecto\n - Estadísticas del juego (tiempo empleado, errores)\n - Sugerencias para el siguiente paso con múltiples estrategias\n - Importación y exportación desde un archivo\n - Temas visuales, incluido un editor de temas personalizado\n - Varios modos de entrada (teclado numérico, emergente, teclado, etc.)\n - Marcas de lápiz dobles\n ...y mucho más.</string>
+    <string name="home_page_label">Página principal</string>
+    <string name="short_app_description">Open Sudoku es un juego de Sudoku de código abierto.</string>
+    <string name="hint_strategy_turbot_crane_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_row">⊞ Fila ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
 </resources>
