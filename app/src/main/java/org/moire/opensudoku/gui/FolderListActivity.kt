@@ -50,7 +50,6 @@ import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
-import java.time.Instant
 
 const val storagePermissionCode = 1
 
@@ -106,7 +105,7 @@ class FolderListActivity : ThemedActivity() {
 		importLauncher = PuzzleImportActivity.register(this)
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
-		Changelog(this).showOnFirstRun()
+		Changelog.showOnFirstRun(this)
 	}
 
 	private fun openWebpage(url: String) {

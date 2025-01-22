@@ -66,7 +66,7 @@ class TitleScreenActivity : ThemedActivity() {
 			if (showPuzzleFolderListOnStartup) {
 				startActivity(Intent(this, FolderListActivity::class.java))
 			} else { // show changelog on first run
-				Changelog(this).showOnFirstRun()
+				Changelog.showOnFirstRun(this)
 			}
 			firstOnCreate = false
 		}

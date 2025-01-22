@@ -144,7 +144,7 @@
     <string name="difficulty_easy">Fácil</string>
     <string name="show_number_totals">Mostrar totales</string>
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
-    <string name="what_is_new">Novedades</string>
+    <string name="what_is_new_in_version">Novedades (%s)</string>
     <string name="enable_double_marks">Anotaciones dobles</string>
     <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y de esquina (como secundarias).</string>
     <string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones primarias se cubran de forma automática.</string>

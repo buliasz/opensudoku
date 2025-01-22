@@ -137,7 +137,7 @@
     <string name="difficulty_easy">Łatwe</string>
     <string name="show_number_totals">Pokaż ilość wprowadzonych</string>
     <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry.</string>
-    <string name="what_is_new">Co nowego?</string>
+    <string name="what_is_new_in_version">Co nowego w wersji %s?</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
     <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i Narożne (jako dodatkowe).</string>
     <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij główne adnotacje\" w menu gry.</string>

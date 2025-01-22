@@ -18,76 +18,36 @@
 
 package org.moire.opensudoku.gui
 
+import android.app.Dialog
 import android.content.Context
 import android.content.SharedPreferences
-import android.util.Log
+import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
-import androidx.core.text.HtmlCompat
+import androidx.fragment.app.DialogFragment
 import org.moire.opensudoku.R
 import org.moire.opensudoku.utils.AndroidUtils
-import java.io.IOException
-import java.io.InputStream
-import java.io.InputStreamReader
-import java.io.Reader
-import java.nio.charset.StandardCharsets
 
-class Changelog(private val context: Context) {
-	private val prefs: SharedPreferences = context.getSharedPreferences(PREF_FILE_CHANGELOG, Context.MODE_PRIVATE)
-
-	fun showOnFirstRun() {
-		val versionKey = "changelog_" + AndroidUtils.getAppVersionCode(context)
-		if (!prefs.getBoolean(versionKey, false)) {
-			showChangelogDialog()
-			val editor = prefs.edit()
-			editor.putBoolean(versionKey, true)
-			editor.apply()
-		}
-	}
-
-	private fun showChangelogDialog() {
-		val changelog = changelogFromResources
-		AlertDialog.Builder(context)
-			.setIcon(R.drawable.ic_info)
-			.setTitle(R.string.what_is_new)
-			.setMessage(HtmlCompat.fromHtml(changelog, HtmlCompat.FROM_HTML_MODE_COMPACT))
-			.setPositiveButton(R.string.close, null)
+class Changelog : DialogFragment() {
+	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+		val whatsNewView = layoutInflater.inflate(R.layout.whats_new, null)
+		val versionName = AndroidUtils.getAppVersionName(requireContext())
+		return AlertDialog.Builder(requireActivity())
+			.setIcon(R.mipmap.ic_launcher)
+			.setTitle(requireContext().getString(R.string.what_is_new_in_version, versionName))
+			.setView(whatsNewView)
+			.setPositiveButton(android.R.string.ok, null)
 			.create()
-			.show()
 	}
-
-	private val changelogFromResources: String
-		get() {
-			var inputStream: InputStream? = null
-			try {
-				inputStream = context.resources.openRawResource(R.raw.changelog)
-				val buffer = CharArray(0x10000)
-				val out = StringBuilder()
-				val reader: Reader = InputStreamReader(inputStream, StandardCharsets.UTF_8)
-				var read: Int
-				do {
-					read = reader.read(buffer, 0, buffer.size)
-					if (read > 0) {
-						out.appendRange(buffer, 0, read)
-					}
-				} while (read >= 0)
-				return "$out"
-			} catch (e: IOException) {
-				e.printStackTrace()
-				Log.e(javaClass.simpleName, "Error when reading changelog from raw resources.", e)
-			} finally {
-				if (inputStream != null) {
-					try {
-						inputStream.close()
-					} catch (e: IOException) {
-						e.printStackTrace()
-						Log.e(javaClass.simpleName, "Error when reading changelog from raw resources.", e)
-					}
-				}
-			}
-			return ""
-		}
 
 	companion object {
-		private const val PREF_FILE_CHANGELOG = "changelog"
+		private const val CHANGELOG_PREFERENCE_NAME = "changelog"
+		fun showOnFirstRun(activity: ThemedActivity) {
+			val prefs: SharedPreferences = activity.getSharedPreferences(CHANGELOG_PREFERENCE_NAME, Context.MODE_PRIVATE)
+			val versionKey = AndroidUtils.getAppVersionCode(activity).toString()
+			if (!prefs.getBoolean(versionKey, false)) {
+				prefs.edit().apply { putBoolean(versionKey, true) }.apply()
+				Changelog().show(activity.supportFragmentManager, javaClass.simpleName)
+			}
+		}
 	}
 }

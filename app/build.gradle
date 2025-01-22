@@ -29,7 +29,7 @@ android {
 			minifyEnabled false
 			shrinkResources false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-			versionNameSuffix '-DEBUG'
+			versionNameSuffix '-DBG'
 			applicationIdSuffix '.debug'
 		}
 		demo {
@@ -40,7 +40,7 @@ android {
 			minifyEnabled true
 			shrinkResources true
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-			versionNameSuffix '-DEMO'
+			versionNameSuffix '-DMO'
 			applicationIdSuffix '.demo'
 			signingConfig signingConfigs.debug
 		}
