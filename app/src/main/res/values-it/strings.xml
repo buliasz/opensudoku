@@ -150,7 +150,7 @@
     <string name="show_number_totals_summary">Visualizza il numero di occorrenze impostate per ciascun numero.</string>
     <string name="undo_to_checkpoint">Annulla in punto di controllo</string>
     <string name="undo_to_checkpoint_confirm">Sei sicuro di voler annullare tutte le azioni effettuate dall\'ultimo punto di controllo?</string>
-    <string name="what_is_new">Novità</string>
+    <string name="what_is_new_in_version">Novità (%s)</string>
     <string name="highlight_similar_cells">Evidenzia celle simili</string>
     <string name="highlight_similar_cells_summary">Evidenzia le celle con valori identici</string>
     <string name="contributors_label">Contributori</string>

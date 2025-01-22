@@ -58,7 +58,7 @@
     <string name="difficulty_hard">困難</string>
     <string name="difficulty_medium">中等</string>
     <string name="difficulty_easy">簡單</string>
-    <string name="what_is_new">變更記錄</string>
+    <string name="what_is_new_in_version">變更記錄 %s</string>
     <string name="show_number_totals">顯示數字總數</string>
     <string name="show_number_totals_summary">顯示每個數字的計數。</string>
     <string name="undo_to_checkpoint_confirm">你確定要復原所有上個檢查點後的動作嗎？</string>

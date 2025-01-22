@@ -42,6 +42,7 @@ class DialogParams : Serializable {
 	var message: String? = null
 	@DrawableRes var iconId: Int = 0
 	@StringRes var titleId: Int = R.string.app_name
+	var title: String? = null
 	@StringRes var positiveButtonString: Int = android.R.string.ok
 	@StringRes var negativeButtonString: Int = android.R.string.cancel
 	@StringRes var neutralButtonString: Int = android.R.string.cancel
@@ -79,7 +80,12 @@ class SimpleDialog(params: DialogParams? = null) : DialogFragment(), DialogInter
 		val builder = AlertDialog.Builder(requireActivity())
 		with(params) {
 			builder.setIcon(iconId)
-				.setTitle(titleId)
+
+			if (title != null) {
+				builder.setTitle(title)
+			} else {
+				builder.setTitle(titleId)
+			}
 
 			if (message != null) {
 				builder.setMessage(message)

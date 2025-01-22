@@ -142,7 +142,7 @@
     <string name="difficulty_easy">Könnyű</string>
     <string name="show_number_totals">Darabszámok kijelzése</string>
     <string name="show_number_totals_summary">Megmutatja, mely számokból mennyi lett elhelyezve.</string>
-    <string name="what_is_new">Újdonságok</string>
+    <string name="what_is_new_in_version">Újdonságok (%s)</string>
     <string name="enable_double_marks">A középső jegyzetek engedélyezése</string>
     <string name="enable_double_marks_summary">A Jegyzetek középső beállítása második típusú jegyzetként. Ha engedélyezve van, az összes sarokjegyzet megjelenik a cella tetején és alján, a középső jegyzetek pedig középen.</string>
     <string name="fill_in_marks_summary">\"Megjegyzések generálása\" menüpont engedélyezése.</string>

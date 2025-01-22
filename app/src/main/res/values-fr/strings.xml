@@ -138,7 +138,7 @@
     <string name="difficulty_easy">Facile</string>
     <string name="show_number_totals">Afficher les totaux par nombre</string>
     <string name="show_number_totals_summary">Affiche le compte des chiffres placés.</string>
-    <string name="what_is_new">Quoi de neuf ?</string>
+    <string name="what_is_new_in_version">Quoi de neuf  (%s)?</string>
     <string name="enable_double_marks">Activer \"Notes centrées\"</string>
     <string name="enable_double_marks_summary">Active l’option \"Notes centrées\" en alternative aux \"notes dans les coins\". Quand cette option est activée, toutes les notes d’angle seront affichées dans les coins de la cellule et les notes centrales au milieu.</string>
     <string name="fill_in_marks_summary">Activer l\'élément de menu \"Remplir des notes\".</string>
