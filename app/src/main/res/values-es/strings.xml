@@ -346,7 +346,7 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane">Rodaballo - Grúa</string>
     <string name="homepage_introduction">Encontrarás más información (incluido cómo comunicar ideas y problemas) en la página de inicio del proyecto:</string>
-    <string name="app_features">Características:\n - Sin anuncios\n - Los puzles pueden descargarse de la web, introducirse a mano o generarse en la página de inicio del proyecto\n - Estadísticas del juego (tiempo empleado, errores)\n - Sugerencias para el siguiente paso con múltiples estrategias\n - Importación y exportación desde un archivo\n - Temas visuales, incluido un editor de temas personalizado\n - Varios modos de entrada (teclado numérico, emergente, teclado, etc.)\n - Marcas de lápiz dobles\n ...y mucho más.</string>
+    <string name="app_features">Características:\n\t• Sin anuncios\n\t• Los puzles pueden descargarse de la web, introducirse a mano o generarse en la página de inicio del proyecto\n\t• Estadísticas del juego (tiempo empleado, errores)\n\t• Sugerencias para el siguiente paso con múltiples estrategias\n\t• Importación y exportación desde un archivo\n\t• Temas visuales, incluido un editor de temas personalizado\n\t• Varios modos de entrada (teclado numérico, emergente, teclado, etc.)\n\t• Marcas de lápiz dobles\n...y mucho más.</string>
     <string name="home_page_label">Página principal</string>
     <string name="short_app_description">Open Sudoku es un juego de Sudoku de código abierto.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>

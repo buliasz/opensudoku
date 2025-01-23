@@ -213,7 +213,7 @@
         <item quantity="other">Päivitettiin %d olemassaolevaa pulmaa tallennetujen edistysten kanssa.</item>
     </plurals>
     <string name="xmas_challenge">🎄🎅Jouluhaaste🎅🎄</string>
-    <string name="app_features">Ominaisuudet:\n- Ei mainoksia\n- Pulmia voi ladata internetistä, syöttää käsin tai generoida projektin kotisivulta\n- Pelitilastot (käytetty aika, virheet)\n- Vinkit seuraaviin askeliin monilla eri strategioilla\n- Vie tiedostoihin ja tuo tiedostoista\n- Erinäköisiä teemoja, mukaan lukien oman teeman luomismahdollisuus\n- Monia numeroiden eri syöttömetodeja (sormiystävällinen lehtiö, ikkuna, näppäimistö, yms.)\n- Kahdenlaisia apumerkintöjä\n- …ja paljon muuta.</string>
+    <string name="app_features">Ominaisuudet:\n\t• Ei mainoksia\n\t• Pulmia voi ladata internetistä, syöttää käsin tai generoida projektin kotisivulta\n\t• Pelitilastot (käytetty aika, virheet)\n\t• Vinkit seuraaviin askeliin monilla eri strategioilla\n\t• Vie tiedostoihin ja tuo tiedostoista\n\t• Erinäköisiä teemoja, mukaan lukien oman teeman luomismahdollisuus\n\t• Monia numeroiden eri syöttömetodeja (sormiystävällinen lehtiö, ikkuna, näppäimistö, yms.)\n\t• Kahdenlaisia apumerkintöjä\n…ja paljon muuta.</string>
     <string name="hint_strategy_naked_pair">Alaston pari</string>
     <string name="hint_strategy_locked_triple">Lukitut kolmoset</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Pohja ➠ %1$s ➠ %2$s</string>
