@@ -1,3 +1,10 @@
+**4.3.6**
+
+- New translation to Finnish! \[Joonas Reinholm\]
+- New translation to Tamil! \[தமிழ்நேரம் (anishprabu.t)\]
+- Updated "About" and "What's new" dialogs \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, Óscar García Amor\]
+
 **4.3**
 
 - New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane). \[Rainer Popella\]
