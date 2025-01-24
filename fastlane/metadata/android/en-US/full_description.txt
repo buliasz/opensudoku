@@ -1,12 +1,14 @@
-Open Sudoku is an open source sudoku game.
+Open Sudoku is an Open Source Sudoku game.
 
 Features:
-- Without any ads
-- Several input modes (3 visual keyboards, physical keyboard supported)
-- Puzzles can be downloaded from web, entered by hand or generated using our webpage
-- Game time and undo
-- Export to file
-- Themes
-- And much more
+	• Without ads
+	• Puzzles can be downloaded from web, entered by hand or generated on the project's homepage
+	• Game stats (time spent, mistakes)
+	• Next step hints with multiple strategies suggestions
+	• Import to and export from a file
+	• Visual themes including custom theme editor
+	• Several input modes (finger-friendly numpad, popup, keyboard etc.)
+	• Double pencil marks
+…and much more.
 
-Go to http://opensudoku.moire.org for more information. Your feedback and/or code patches/suggestions are welcome!
+More information (including how to report ideas and issues) can be found on the project's home page: http://opensudoku.moire.org.
