@@ -302,7 +302,6 @@ class SudokuPlayActivity : ThemedActivity() {
 			val nextStepHint = NextStepHint(applicationContext, sudokuGame.board, hintLevel)
 			val (message, cellsToHighlight) = nextStepHint.getNextStepHint()
 			highlightCellsAndSelectFirst(cellsToHighlight)
-			// if (hintLevel != HintLevels.LEVEL4) message += "\n\n($hintLevelTitle)"
 			NextStepHintDialogFragment().showMessage(supportFragmentManager, message)
 		}
 		NextStepHintDialogFragment.onDismissCallback = ::disableHighlight
@@ -524,6 +523,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private fun highlightCellsAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Pair<Int, Int>>>) {
 		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
 
+		sudokuBoard.clearCellSelection()
 		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { sudokuBoard.moveCellSelectionTo(it.first, it.second) }
 		cellsToHighlight.forEach { (highlight, cellList) -> cellList.forEach {
 			sudokuBoard.board.getCell(it.first, it.second).hintHighlight = highlight // cell object could be recreated in the meantime

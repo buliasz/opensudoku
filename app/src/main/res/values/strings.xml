@@ -379,7 +379,11 @@
     <string name="hint_strategy_turbot_crane_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
-    <!-- End of resources for hint / next step -->
+	<string name="hint_strategy_empty_rectangle">Empty Rectangle</string>
+	<string name="hint_strategy_empty_rectangle_pair"> ⊞ Pair ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_empty_rectangle_box"> ⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
+	<string name="hint_strategy_empty_rectangle_cell"> ⊞ Cell ➠ %1$s ➠ %2$s</string>
+	<!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
     <string name="sudoku_puzzle">Sudoku Puzzle</string>
@@ -412,10 +416,10 @@
     <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
     <string name="challenge">Challenge</string>
     <string name="error_could_not_find_puzzle_in_database">Error: Could not find puzzle in the database.</string>
-    <string name="home_page_label">Home page</string>
-    <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
-    <string name="app_features">Features:\n\t• Without ads\n\t• Puzzles can be downloaded from web, entered by hand or generated on the project\'s homepage\n\t• Game stats (time spent, mistakes)\n\t• Next step hints with multiple strategies suggestions\n\t• Import to and export from a file\n\t• Visual themes including custom theme editor\n\t• Several input modes (finger-friendly numpad, popup, keyboard etc.)\n\t• Double pencil marks\n…and much more.</string>
-    <string name="changes_in_version">\t• New translation to Finnish! [Joonas Reinholm]\n\t• New translation to Tamil! [தமிழ்நேரம் (anishprabu.t)]\n\t• Updated \"About\" and \"What\'s new\" dialogs [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Óscar García Amor]</string>
-    <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
-    <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
+	<string name="home_page_label">Home page</string>
+	<string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+	<string name="app_features">Features:\n\t• Without ads\n\t• Puzzles can be downloaded from web, entered by hand or generated on the project\'s homepage\n\t• Game stats (time spent, mistakes)\n\t• Next step hints with multiple strategies suggestions\n\t• Import to and export from a file\n\t• Visual themes including custom theme editor\n\t• Several input modes (finger-friendly numpad, popup, keyboard etc.)\n\t• Double pencil marks\n…and much more.</string>
+	<string name="changes_in_version">\t• New translation to Finnish! [Joonas Reinholm]\n\t• New translation to Tamil! [தமிழ்நேரம் (anishprabu.t)]\n\t• Updated \"About\" and \"What\'s new\" dialogs [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Óscar García Amor]</string>
+	<string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
+	<string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
 </resources>
