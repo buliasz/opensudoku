@@ -351,4 +351,8 @@
     <string name="hint_strategy_turbot_crane_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
     <string name="full_change_log">Pełna wersja zmian dla poprzednich wersji aplikacji jest dostępna w pliku CHANGELOG.md na stronie:</string>
     <string name="changes_in_version">\t• Nowe tłumaczenie na język fiński [Joonas Reinholm]\n\t• Nowe tłumaczenie na język tamilski [தமிழ்நேரம் (anishprabu.t)]\n\t• Zaktualizowane okna dialogowe \"O aplikacji\" i \"Co nowego\" [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Óscar García Amor]</string>
+    <string name="hint_strategy_empty_rectangle_pair">⊞ Para ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_empty_rectangle">Pusty Kwadrat</string>
+    <string name="hint_strategy_empty_rectangle_box">⊞ Blok ➠ %1$s ➠ %2$s ➠ %3$s</string>
+    <string name="hint_strategy_empty_rectangle_cell">⊞ Komórka ➠ %1$s ➠ %2$s</string>
 </resources>
