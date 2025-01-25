@@ -157,6 +157,18 @@
  * 		    "- CoverSet -> (c5,c8)"
  * 		    "-> remove {5} from (c5) -> [r4c5]"
  *
+ *  - Check for Empty Rectangle
+ *			"Empty Rectangle (R): {7}"
+ *  	    " ⊞ Pair ➠ (r8) ➠ [r8c2,r8c6]"
+ *  	    " ⊞ Box ➠ (c2) ➠ (b1) ➠ (r2)"
+ *  	    " ⊞ Cell ➠ (r2) ➠ [r2c6]"
+ *  	    " ✎ remove {7} from [r2c6]"
+ *			"Empty Rectangle (C): {9}"
+ *  	    " ⊞ Pair ➠ (c2) ➠ [r5c2,r8c2]"
+ *  	    " ⊞ Box ➠ (r5) ➠ (b6) ➠ (c7)"
+ *  	    " ⊞ Cell ➠ (c7) ➠ [r8c7]"
+ *  	    " ✎ remove {9} from [r8c7]"
+ *
  * 	- Check for (fish 3N) Swordfish, row (R) and column (C)
  *			 "Swordfish (R): {5}"
  * 			 "- BaseSet -> (r1,r5,r9)"
@@ -230,6 +242,7 @@
  *  		- Skyscraper
  *  		- 2-String Kite
  *  		- Crane
+ *  	- Empty Rectangle
  *  	- xy-wings
  *      - xyz-wings
  *      - wxyz-wings (only basic , not extended)
@@ -248,7 +261,6 @@
  *  	- Grouped X-Chains / Grouped Turbot Fishes
  *  		- Grouped Skyscraper
  *  		- Grouped 2-String Kite
- *  		- Empty Rectangle
  *  	- rectangle elimination (includes empty rectangles)
  *  	- simple colouring
  *  	- wxyz-wings extended
@@ -371,6 +383,7 @@ class NextStepHint(private val context: Context,
 			&& !checkForTurbotSkyscraper()
 			&& !checkForTurbot2StringKite()
 			&& !checkForTurbotCrane()
+			&& !checkForEmptyRectangle()
 			&& !checkForFishBasic3nSwordfish()
 			&& !checkForXYWing()
 			&& !checkForXYZWing()
@@ -2448,7 +2461,6 @@ class NextStepHint(private val context: Context,
 		return false
 	}
 
-
 	// Turbot - Crane
 
 	private fun checkForTurbotCrane(): Boolean {
@@ -2478,7 +2490,7 @@ class NextStepHint(private val context: Context,
 
 		// loop over all possible candidates
 		forCandidateX@ for (candidateX in allowedCandidates) {
-			// loop over all rows
+			// loop over all boxes
 			forBox@ for (box in board.getHousesSectors()) {
 				val boxCells = box.cells
 					.filter { cell -> cell.value == 0 }
@@ -2649,6 +2661,272 @@ class NextStepHint(private val context: Context,
 		return false
 	}
 
+	// Empty Rectangle
+
+	private fun checkForEmptyRectangle(): Boolean {
+
+		/*** Empty Rectangle
+ 		 *
+		 *  - single candidate elimination
+		 *  - conjugate pair = two instances of the candidate in a house
+		 *
+		 *  - conjugate pair in row
+		 *
+		 *     .  C  .  x  x  x  .  .  .
+		 *     .  .  .  .  .  x  .  .  .
+		 *     .  .  .  .  .  x  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  B  .  .  .  A  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *
+		 *  - conjugate pair in column
+		 *
+		 *     .  A  .  x  x  x  .  .  .
+		 *     .  .  .  .  .  x  .  .  .
+		 *     .  .  .  .  .  x  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  B  .  .  .  C  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *     .  .  .  .  .  .  .  .  .
+		 *
+		 *
+		 *  *** Search starting with ER-box
+		 *
+		 *  - search for each possible candidate X
+		 *  - identify an ER-box with candidates only in one row and one column
+		 *  	- each line must contain in minimum one candidate X,
+		 *        the candidate in the cross point of row and column did not count
+		 *  - search for a conjugate pair (cell A & cell B) with candidate X
+		 *  	- should be outside of the ER-box
+		 *  	- the line with A & B can be a row or column
+		 *  	- A should be:
+		 *  		- in the same column of the ER-box candidates
+		 *  		- or in the same row of the ER-box candidates
+		 *  	- B should not be in the same box as A
+		 *  	  B should not see any cell in the ER box
+		 *  - search for cell C with candidate X
+		 *  	- the position of cell C depends of:
+		 *  		- A is in the column of the ER-box
+		 *  			= A & B is in a row
+		 *  			- C is in the cross point of B column and ER-box row
+		 *  			- C sees the ER-box row and B
+		 *  		- A is in the row of the ER-box
+		 *  			= A & B is in a column
+		 *  			- C is in the cross point of B row and ER-box column
+		 *  			- C sees the ER-box column and B
+		 *  - if C contains candidate X, then the candidate X can be removed from C
+		 *
+		 *  *** Search starting with conjugate pair - ! that's faster !
+		 *
+		 *  - loop over allowed candidates
+		 * 	- loop over orientation of the conjugate pair line
+		 * 		pair in row = Yes or No
+		 * 	- loop over lines (orientation -> row/column)
+		 * 	- find a conjugate pair A & B in the line
+		 * 	- loop over pair cells A & B
+		 * 	- find crossLineCells for pair cells
+		 *	- find ER box for pair cell A
+		 *  - check if box is a ER box
+		 *	- find in ER box line to C
+		 *	- use row/col from cell B and from one cell in line to C
+		 *	- check cell C for candidate
+		 *
+		 */
+
+		var strategyName = context.getString(R.string.hint_strategy_empty_rectangle)
+
+		// loop over all possible candidates
+		forCandidateX@ for (candidateX in allowedCandidates) {
+			// loop over orientation
+			forOrientation@ for (pairInRow in listOf(true,false)) {
+				val houses =  if (pairInRow) board.getHousesRows() else board.getHousesColumns()
+				// loop over all lines (row/column)
+				forPairLine@ for (pairLine in houses ){
+					val pairLineCells = pairLine.cells
+						.filter { cell -> cell.value == 0 }
+						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+						.toList()
+					if (pairLineCells.size != 2) continue@forPairLine // a pair of cells needed
+					if (pairLineCells[0].sectorIndex == pairLineCells[1].sectorIndex) continue@forPairLine
+
+					// find cells in cross line for each pair cells
+					var crossLinesCells =  ArrayList<List<Cell>>()
+					for (pairCell in pairLineCells) {
+						var lineCells = (if (pairInRow) pairCell.column!!.cells else pairCell.row!!.cells)
+							.filter { cell -> cell.value == 0 }
+							.filter { cell -> candidateX in cell.centralMarks.marksValues }
+							.filter { cell -> cell.sectorIndex != pairCell.sectorIndex }
+						if (lineCells.isEmpty()) continue@forPairLine
+						crossLinesCells.add(lineCells)
+					}
+
+					// search ER box
+					forPairCell@ for ( pairCellIndex in pairLineCells.indices ) {
+						val pairCellA = pairLineCells[pairCellIndex]
+						val pairCellB = pairLineCells.filter { it != pairCellA }.first()
+
+						// get boxCellMap
+						val boxCellsMap = crossLinesCells[pairCellIndex]
+							.groupBy { it.sectorIndex }
+							.toSortedMap()
+
+						// loop over boxes
+						forBox@ for ( boxIndex in boxCellsMap.keys ) {
+							val boxCellsLineA = boxCellsMap[boxIndex]!!.toList()
+							val boxLineCellsMap = boxCellsLineA.first().sector!!.cells
+								.filter { cell -> cell.value == 0 }
+								.filter { cell -> candidateX in cell.centralMarks.marksValues }
+								.filter { cell -> cell !in boxCellsLineA}
+								.groupBy { if (pairInRow) it.rowIndex else it.columnIndex }
+								.toSortedMap()
+							if (boxLineCellsMap.size != 1) continue@forBox
+							val boxCellsLineC = boxLineCellsMap[boxLineCellsMap.firstKey()]!!.toList()
+							val cellC = if (pairInRow) {
+								board.getCell(boxCellsLineC.first().rowIndex,pairCellB.columnIndex)
+							} else {
+								board.getCell(pairCellB.rowIndex,boxCellsLineC.first().columnIndex)
+							}
+							if (cellC.value != 0) continue@forBox
+							if (!cellC.centralMarks.hasNumber(candidateX)) continue@forBox
+
+							strategyName += if (pairInRow) " (R)" else " (C)"
+
+							// setup regionCells
+							var regionCells = mutableListOf<Cell>()
+							regionCells.addAll(board.getHousesSectors()[boxIndex].cells.toList())
+							if (pairInRow) {
+								var mm = setOf(0,8)
+								mm = listOf(pairCellA,pairCellB).map{ it.columnIndex }.toSortedSet()
+								regionCells.addAll(pairCellA.row!!.cells
+									.filter { it.columnIndex >= mm.min() }
+									.filter { it.columnIndex <= mm.max() }
+								)
+								mm = listOf(pairCellA,boxCellsLineA.first()).map{ it.rowIndex }.toSortedSet()
+								regionCells.addAll(pairCellA.column!!.cells
+									.filter { it.rowIndex >= mm.min() }
+									.filter { it.rowIndex <= mm.max() }
+								)
+								mm = listOf(pairCellB,cellC).map{ it.rowIndex }.toSortedSet()
+								regionCells.addAll(pairCellB.column!!.cells
+									.filter { it.rowIndex >= mm.min() }
+									.filter { it.rowIndex <= mm.max() }
+								)
+								mm = listOf(cellC,boxCellsLineC.first()).map{ it.columnIndex }.toSortedSet()
+								regionCells.addAll(cellC.row!!.cells
+									.filter { it.columnIndex >= mm.min() }
+									.filter { it.columnIndex <= mm.max() }
+								)
+							} else {
+								var mm = setOf(0,8)
+								mm = listOf(pairCellA,pairCellB).map{ it.rowIndex }.toSortedSet()
+								regionCells.addAll(pairCellA.column!!.cells
+									.filter { it.rowIndex >= mm.min() }
+									.filter { it.rowIndex <= mm.max() }
+								)
+								mm = listOf(pairCellA,boxCellsLineA.first()).map{ it.columnIndex }.toSortedSet()
+								regionCells.addAll(pairCellA.row!!.cells
+									.filter { it.columnIndex >= mm.min() }
+									.filter { it.columnIndex <= mm.max() }
+								)
+								mm = listOf(pairCellB,cellC).map{ it.columnIndex }.toSortedSet()
+								regionCells.addAll(pairCellB.row!!.cells
+									.filter { it.columnIndex >= mm.min() }
+									.filter { it.columnIndex <= mm.max() }
+								)
+								mm = listOf(cellC,boxCellsLineC.first()).map{ it.rowIndex }.toSortedSet()
+								regionCells.addAll(cellC.column!!.cells
+									.filter { it.rowIndex >= mm.min() }
+									.filter { it.rowIndex <= mm.max() }
+								)
+							}
+							regionCells = regionCells.toSet().toList() as MutableList
+
+							// setup regionCells
+							var causeCells = mutableListOf<Cell>()
+							causeCells.add(pairCellA)
+							causeCells.add(pairCellB)
+							causeCells.addAll(boxCellsLineA)
+							causeCells.addAll(boxCellsLineC)
+							causeCells.add(cellC)
+							causeCells = causeCells.toSet().toList() as MutableList
+
+							// setup message
+							when (hintLevel) {
+
+								HintLevels.LEVEL1 -> { hintMessage = strategyName }
+
+								HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {$candidateX}" }
+
+								HintLevels.LEVEL3 -> {
+									hintMessage = "$strategyName: {$candidateX}\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_empty_rectangle_pair,
+										"(${(if (pairInRow) getCellRowAdr(pairCellA) else getCellColAdr(pairCellA))})",
+										getCellAdrList(listOf(pairCellA,pairCellB))
+									) + "\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_empty_rectangle_box,
+										"(${(if (pairInRow) getCellColAdr(pairCellA) else getCellRowAdr(pairCellA))})",
+										"(${getCellBoxAdr(boxCellsLineA.first())})",
+										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
+									) + "\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_empty_rectangle_cell,
+										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
+										"[${getCellAdr(cellC)}]"
+									) + "\n"
+									cellsToHighlight[HintHighlight.REGION] =
+										regionCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] =
+										causeCells.map { it.rowIndex to it.columnIndex }
+								}
+
+								HintLevels.LEVEL4 -> {
+									hintMessage = "$strategyName: {$candidateX}\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_empty_rectangle_pair,
+										"(${(if (pairInRow) getCellRowAdr(pairCellA) else getCellColAdr(pairCellA))})",
+										getCellAdrList(listOf(pairCellA,pairCellB))
+									) + "\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_empty_rectangle_box,
+										"(${(if (pairInRow) getCellColAdr(pairCellA) else getCellRowAdr(pairCellA))})",
+										"(${getCellBoxAdr(boxCellsLineA.first())})",
+										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
+									) + "\n"
+									hintMessage += context.getString(
+										R.string.hint_strategy_empty_rectangle_cell,
+										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
+										"[${getCellAdr(cellC)}]"
+									) + "\n"
+									hintMessage += context.getString(
+										R.string.hint_remove_from,
+										"{$candidateX}",
+										"[${getCellAdr(cellC)}]"
+									)
+									cellsToHighlight[HintHighlight.REGION] =
+										regionCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.CAUSE] =
+										causeCells.map { it.rowIndex to it.columnIndex }
+									cellsToHighlight[HintHighlight.TARGET] =
+										listOf(cellC).map { it.rowIndex to it.columnIndex }
+								}
+							} // when (hintLevel)
+							return true
+						}//forBox@
+					}//forPairCell@
+				}//forPairLine@
+			}//forOrientation@
+		}//forCandidateX@
+		return false
+	}
+
+
 	/**
 	 * Helper
 	 */
@@ -2678,6 +2956,8 @@ class NextStepHint(private val context: Context,
 	}
 
 	private fun getCellBoxAdr(cell: Cell): String = "b${cell.sectorIndex + 1}"
+	private fun getCellRowAdr(cell: Cell): String = "r${cell.rowIndex + 1}"
+	private fun getCellColAdr(cell: Cell): String = "c${cell.columnIndex + 1}"
 
 	private fun getCellAdr(cell: Cell): String = "r${cell.rowIndex + 1}c${cell.columnIndex + 1}"
 
