@@ -67,7 +67,6 @@ class PuzzleListActivity : ThemedActivity() {
 	private lateinit var adapter: PuzzleListRecyclerAdapter
 
 	private lateinit var database: SudokuDatabase
-	private lateinit var folderDetailLoader: FolderDetailLoader
 	private lateinit var clipboard: ClipboardManager
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -76,7 +75,6 @@ class PuzzleListActivity : ThemedActivity() {
 		filterStatus = findViewById(R.id.filter_status)
 		setDefaultKeyMode(DEFAULT_KEYS_SHORTCUT)
 		database = SudokuDatabase(applicationContext, true)
-		folderDetailLoader = FolderDetailLoader(applicationContext)
 		val intent = intent
 
 		@Suppress("HardCodedStringLiteral")
@@ -180,7 +178,6 @@ class PuzzleListActivity : ThemedActivity() {
 	override fun onDestroy() {
 		super.onDestroy()
 		database.close()
-		folderDetailLoader.close()
 		adapter.close()
 	}
 
@@ -360,7 +357,7 @@ class PuzzleListActivity : ThemedActivity() {
 	private fun updateTitle() {
 		val folder = database.getFolderInfo(folderID)
 		title = folder?.name ?: ""
-		folderDetailLoader.loadDetailAsync(folderID) { folderInfo ->
+		database.getFolderInfoWithCountsAsync(folderID) { folderInfo ->
 			runOnUiThread { title = folderInfo.name + ": " + folderInfo.getDetail(applicationContext) }
 		}
 	}

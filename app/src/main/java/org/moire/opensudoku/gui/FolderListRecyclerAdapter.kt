@@ -31,10 +31,10 @@ import org.moire.opensudoku.utils.addAll
 
 internal class FolderListRecyclerAdapter(
 	private val context: Context,
-	private var folders: List<FolderInfo>,
 	private val onClickListener: (Long) -> Unit
 ) : RecyclerView.Adapter<FolderListRecyclerAdapter.ViewHolder?>() {
 
+	private var folders: List<FolderInfo> = emptyList()
 	var selectedFolderId: Long = 0
 
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
