@@ -34,10 +34,6 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
@@ -74,7 +70,7 @@ class FolderListActivity : ThemedActivity() {
 		findViewById<View>(R.id.get_more_puzzles_from_sepb).setOnClickListener { openWebpage("https://github.com/grantm/sudoku-exchange-puzzle-bank") }
 		findViewById<View>(R.id.get_more_puzzles_from_sudocue).setOnClickListener { openWebpage("https://www.sudocue.net/download.php") }
 		database = SudokuDatabase(applicationContext, true)
-		adapter = FolderListRecyclerAdapter(this, database.getFolderList()) { id: Long ->
+		adapter = FolderListRecyclerAdapter(this) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
 			i.putExtra(Tag.FOLDER_ID, id)
 			startActivity(i)
@@ -122,11 +118,6 @@ class FolderListActivity : ThemedActivity() {
 				.create()
 				.show()
 		}
-	}
-
-	override fun onStart() {
-		super.onStart()
-		updateList()
 	}
 
 	override fun onResume() {
@@ -228,11 +219,8 @@ class FolderListActivity : ThemedActivity() {
 	}
 
 	private fun updateList() {
-		CoroutineScope(Dispatchers.IO).launch {
-			val result = database.getFolderList(true)
-			withContext(Dispatchers.Main) {
-				adapter.updateFoldersList(result)
-			}
+		database.getFolderListWithCountsAsync { detailedFolderList ->
+			runOnUiThread { adapter.updateFoldersList(detailedFolderList) }
 		}
 	}
 

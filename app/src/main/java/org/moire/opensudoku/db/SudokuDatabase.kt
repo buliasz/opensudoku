@@ -34,6 +34,7 @@ import org.moire.opensudoku.gui.PuzzleListFilter
 import java.io.Closeable
 import java.time.Instant
 import java.util.LinkedList
+import java.util.concurrent.Executors
 
 /**
  * Wrapper around OpenSudoku's database.
@@ -42,6 +43,7 @@ import java.util.LinkedList
 class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	private val openHelper: DatabaseHelper = DatabaseHelper(context)
 	private val db: SQLiteDatabase = if (readOnly) openHelper.readableDatabase else openHelper.writableDatabase
+	private val executorService = Executors.newSingleThreadExecutor()
 
 	// FOLDER METHODS
 
@@ -64,6 +66,17 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			}
 		}
 		return folderList
+	}
+
+	fun getFolderListWithCountsAsync(loadedCallback: (List<FolderInfo>) -> Unit) {
+		executorService.execute {
+			try {
+				val folderInfo = getFolderList(true)
+				loadedCallback(folderInfo)
+			} catch (e: Exception) {    // this is unimportant, we can log an error and continue
+				Log.e(javaClass.simpleName, "Error occurred while loading folder list with info.", e)
+			}
+		}
 	}
 
 	/**
@@ -138,6 +151,17 @@ GROUP BY p.${Column.STATE}
 			}
 		}
 		return folder
+	}
+
+	fun getFolderInfoWithCountsAsync(folderId: Long, loadedCallback: (FolderInfo) -> Unit) {
+		executorService.execute {
+			try {
+				val folderInfo = getFolderInfoWithCounts(folderId)
+				loadedCallback(folderInfo)
+			} catch (e: Exception) {    // this is unimportant, we can log an error and continue
+				Log.e(javaClass.simpleName, "Error occurred while loading full folder info.", e)
+			}
+		}
 	}
 
 	/**
@@ -272,6 +296,7 @@ GROUP BY p.${Column.STATE}
 	fun folderExists(folderName: String): Boolean = getFolderInfo(folderName) != null
 
 	override fun close() {
+		executorService.shutdownNow()
 		openHelper.close()
 	}
 }
