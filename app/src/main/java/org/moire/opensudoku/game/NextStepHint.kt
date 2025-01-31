@@ -28,41 +28,9 @@
  * used strategy and on the other highlighted cells to see the region, the cause and the target
  * of the used strategy.
  *
- * Syntax:
- *   {n} ..... value or candidate
- *   {n,n} ... list of values or candidates
- *   (h) ..... house
- *   (h,h) ... list of houses
- *   [c] ..... cell
- *   [c,c] ... list of cells
  *
- * Check to be done up front:
- *
- * 	- Check cells for wrong values
- * 			"Wrong value: {9} -> [r5c7]"
- * 			"-> enter value {4} into [r5c7]"
- *
- * 	- Check central marks for missing of the solution value for the cell
- * 			"Missing Candidate: {5} -> [r3c6]"
- * 			"-> add candidate {5} into [r3c6]"
- *
- *  - Check central marks for obsolete value
- *  		"Obsolete candidate: {6} -> [r5c9]"
- *  		"-> remove candidate {6} from [r5c9]"
  *
  *  Strategies used to reduce the candidates and to find a value for a cell:
- *
- * 	- Check for full house
- * 			"Full House: {4} -> (b5)"
- * 		    "-> enter value {4} into [r5c5]"
- *
- * 	- Check for naked single
- * 			"Naked Single: {5} -> [r5c2]"
- * 			"-> enter value {5} into [r5c2]"
- *
- * 	- Check for hidden single
- * 			"Hidden Single: {5} -> (r5) / [r5c2]"
- * 			"-> enter value {5} into [r5c2]"
  *
  * 	- Check for naked / locked pair
  * 			"Naked Pair: {1,3} -> (r4) / [r4c1,r4c4]"
@@ -217,16 +185,7 @@
  *
  *  - ...
  *
- *
- *  - checks done before:
- *  	- check cell for wrong value
- *  	- check central marks for missing of the solution value for the cell
- *  	- check central marks for obsolete value
- *
  *  - implemented:
- *  	- full house / last digit
- *  	- naked single
- *  	- hidden single
  *  	- naked group
  *  		- naked pair / locked pair
  *  		- naked triples / locked triples
@@ -277,69 +236,29 @@ package org.moire.opensudoku.game
 
 import android.content.Context
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.HouseTypes
+import org.moire.opensudoku.game.nextstep.NextStep
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.combinations
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellAdr
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellAdrList
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellBoxAdr
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellColAdr
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellMarks
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellRowAdr
+import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellsSeenByCells
+import org.moire.opensudoku.game.nextstep.NextStepFullHouse
+import org.moire.opensudoku.game.nextstep.NextStepHiddenSingle
+import org.moire.opensudoku.game.nextstep.NextStepNakedSingle
+import org.moire.opensudoku.game.nextstep.NextStepPreChecks
 import kotlin.collections.addAll
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.iterator
 import kotlin.collections.joinToString
 
-/** enum class for the hint level to be used
- *
- *  Level 1: only strategy
- *    -> "Pointing Pair"
- *  Level 2: strategy and key values
- *    -> "Pointing Pair: {8}"
- *  Level 3: strategy, key values and cells
- *    -> "Pointing Pair: {8} -> (b2,c4) / [r1c4,r3c4]"
- *  Level 4: strategy, key values, cells and actions
- *    -> "Pointing Pair: {8} -> (b2,c4) [r1c4,r3c4]
- *        -> remove {8} from [r4c4,r5c4,r6c4]"
- *
- */
-enum class HintLevels(val value: Int) {
-	LEVEL1(1),
-	LEVEL2(2),
-	LEVEL3(3),
-	LEVEL4(4);
-}
 
 
-/**
- * enum class for the base types of a house
- *
- * a house could be:
- * 		- cells in a row
- * 		- cells in a column
- * 		- cells in a box (or sector)
- */
-enum class HouseTypes(val value: Int) {
-	ROW(0),
-	COL(1),
-	BOX(3);
-
-	/*
-	fun houseName(): String {
-		val names = arrayOf("row","column","box")
-		return names[this.ordinal]
-	}
-	*/
-
-	private fun houseShortcut(): String {
-		val names = arrayOf("r", "c", "b")
-		return names[ordinal]
-	}
-
-	private fun houseNumber(cell: Cell): Int {
-		val number = when (this) {
-			ROW -> cell.rowIndex + 1
-			COL -> cell.columnIndex + 1
-			BOX -> (cell.rowIndex / 3 * 3) + (cell.columnIndex / 3) + 1
-		}
-		return number
-	}
-
-	fun houseAdr(cell: Cell): String = "${houseShortcut()}${houseNumber(cell)}"
-}
 
 private const val boardSize = SudokuBoard.SUDOKU_SIZE
 
@@ -358,19 +277,26 @@ class NextStepHint(private val context: Context,
 		- the TARGET-map contains only the TARGET-cells
 		The program logic to highlight the cells must take care of this.
 	*/
-	private val cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
+	private var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
 
 	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
 
-		if (!checkCellsForWrongValue()
+		var nextStep: NextStep
 
-			&& !checkCandidatesForMissingSolutionValue()
-			&& !checkCandidatesForObsoleteValue()
+		nextStep = NextStepPreChecks(context,board,hintLevel)
+		if ( nextStep.doPreChecks() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-			&& !checkForFullHouse()
-			&& !checkForNakedSingle()
-			&& !checkForHiddenSingle()
-			&& !checkForNakedPair() //inc. Locked Pair
+		nextStep = NextStepFullHouse(context,board,hintLevel)
+		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		nextStep = NextStepNakedSingle(context,board,hintLevel)
+		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		nextStep = NextStepHiddenSingle(context,board,hintLevel)
+		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+
+		if (   !checkForNakedPair() //inc. Locked Pair
 			&& !checkForHiddenPair()
 			&& !checkForPointingPairsTriples()
 			&& !checkForClaimingPairsTriples()
@@ -400,238 +326,9 @@ class NextStepHint(private val context: Context,
 		return hintMessage to cellsToHighlight
 	}
 
-	/**
-	 * checkCellsForWrongValue()
-	 *
-	 * Check all cells in the grid for a wrong value
+
+	/** Strategies
 	 */
-	private fun checkCellsForWrongValue(): Boolean {
-		board.cells.forEach {
-			it.forEach forCells@{ cell ->
-				if (!cell.isEditable) return@forCells // cell was given
-				if (cell.value == 0) return@forCells // cell is empty
-				if (cell.value != cell.solution) {
-					hintMessage =
-						context.getString(R.string.hint_wrong_value,
-							"{${cell.value}}", "[${getCellAdr(cell)}]", "{${cell.solution}}")
-					cellsToHighlight[HintHighlight.TARGET] = listOf(cell.rowIndex to cell.columnIndex)
-					return@checkCellsForWrongValue true
-				}
-			}
-		}
-		return false
-	}
-
-	/**
-	 * checkCandidatesForMissingSolutionValue()
-	 *
-	 * Check the candidates in central marks for all empty cells.
-	 * The central marks must contain a candidate equal to the solution value for this cell.
-	 */
-	private fun checkCandidatesForMissingSolutionValue(): Boolean {
-		board.cells.forEach { row ->
-			row.forEach forCells@{ cell ->
-				if (cell.value > 0) return@forCells // cell has already a value
-				if (!cell.centralMarks.hasNumber(cell.solution)) {
-					hintMessage =
-						context.getString(R.string.hint_missing_candidate,
-							"{${cell.solution}}", "[${getCellAdr(cell)}]")
-					cellsToHighlight[HintHighlight.TARGET] = listOf(cell.rowIndex to cell.columnIndex)
-					return@checkCandidatesForMissingSolutionValue true
-				}
-			}
-		}
-		return false
-	}
-
-	/**
-	 * checkCandidatesForObsoleteValue()
-	 *
-	 * Check the candidates in central marks for all empty cells.
-	 * Each candidate for this cell should not be used as a value for a cell in
-	 * the houses row, column and sector related to this cell.
-	 */
-	private fun checkCandidatesForObsoleteValue(): Boolean {
-		board.cells.forEach { row ->
-			row.forEach forCells@{ cell ->
-				if (cell.value > 0) return@forCells // cell has already a value
-				val rowCells = cell.row
-				val colCells = cell.column
-				val boxCells = cell.sector
-				for (candidate in cell.centralMarks.marksValues) {
-					for (group in arrayOf(rowCells, colCells, boxCells)) {
-						if ((group ?: continue).contains(candidate)) {
-							hintMessage =
-								context.getString(R.string.hint_obsolete_candidate,
-									"{${candidate}}", "[${getCellAdr(cell)}]")
-							cellsToHighlight[HintHighlight.REGION] = group.cells.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = group.cells
-								.filter { it.value == candidate }
-								.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
-							return@checkCandidatesForObsoleteValue true
-						}
-					}
-				}
-			}
-		}
-		return false
-	}
-
-	/**
-	 * strategy: full house / last digit
-	 *
-	 * last cell in a house (row, column or box) without a value
-	 */
-	private fun checkForFullHouse(): Boolean {
-
-		// loop over all house types
-		for (houseType in HouseTypes.entries) {
-
-			// get all houses for the house type
-			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> board.getHousesRows()
-				HouseTypes.COL -> board.getHousesColumns()
-				HouseTypes.BOX -> board.getHousesSectors()
-			}
-
-			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray) {
-				val cellsToCheck = houseCells.cells.filter { it.value == 0 }
-				if (cellsToCheck.size != 1) continue@forHouse
-				val emptyCell = cellsToCheck.elementAt(0)
-				val strategyName = context.getString(R.string.hint_strategy_full_house)
-				when(hintLevel) {
-					HintLevels.LEVEL1 -> { hintMessage = strategyName }
-					HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${emptyCell.solution}}" }
-					HintLevels.LEVEL3 -> {
-						hintMessage = "$strategyName: {${emptyCell.solution}}" +
-							" \u27A0 (${houseType.houseAdr(emptyCell)})"
-						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
-					}
-					HintLevels.LEVEL4 -> {
-						hintMessage = "$strategyName: {${emptyCell.solution}}" +
-							" \u27A0 (${houseType.houseAdr(emptyCell)})" + "\n" +
-							context.getString(R.string.hint_enter_value_into,
-								"{${emptyCell.solution}}", "[${getCellAdr(emptyCell)}]")
-						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
-					}
-				}
-				return true
-			}
-		}
-		return false
-	}
-
-	/**
-	 * strategy: naked single
-	 *
-	 * find a cell with only one candidate
-	 */
-	private fun checkForNakedSingle(): Boolean {
-
-		board.cells.forEach {
-			it.forEach forEachCell@{ cell ->
-				if (cell.value > 0) return@forEachCell // cell has already a value
-				val candidates = cell.centralMarks.marksValues
-				if (candidates.size == 1) {
-					val strategyName = context.getString(R.string.hint_strategy_naked_single)
-					when(hintLevel) {
-						HintLevels.LEVEL1 -> { hintMessage = strategyName }
-						HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidates[0]}}" }
-						HintLevels.LEVEL3 -> {
-							hintMessage =  "$strategyName: {${candidates[0]}}" +
-								" \u27A0 [${getCellAdr(cell)}]"
-							cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						}
-						HintLevels.LEVEL4 -> {
-							hintMessage =  "$strategyName: {${candidates[0]}}" +
-								" \u27A0 [${getCellAdr(cell)}]" + "\n" +
-								context.getString(R.string.hint_enter_value_into,
-								"{${candidates[0]}}", "[${getCellAdr(cell)}]")
-							cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						}
-					}
-					return@checkForNakedSingle true
-				}
-			}
-		}
-		return false
-	}
-
-	/**
-	 * strategy: hidden single
-	 *
-	 * Create a list with the count of all candidate numbers for a house.
-	 * Filter the counts for all numbers with the count 1.
-	 * It could be that there are more than one hidden single in a house.
-	 * We take the first one ...
-	 */
-	private fun checkForHiddenSingle(): Boolean {
-
-		// loop over all house types
-		for (houseType in HouseTypes.entries) {
-
-			// get all houses for the house type
-			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> board.getHousesRows()
-				HouseTypes.COL -> board.getHousesColumns()
-				HouseTypes.BOX -> board.getHousesSectors()
-			}
-
-			// loop over all houses
-			for (houseCells in houseCellsArray) {
-				val numberCountMap = mutableMapOf<Int, Int>()
-				val numberCellMap = mutableMapOf<Int, Cell>()
-				for (cell in houseCells.cells) {
-					if (cell.value > 0) continue
-					val candidates = cell.centralMarks.marksValues
-					for (candidate in candidates) {
-						val count = numberCountMap.getOrDefault(candidate, 0)
-						numberCountMap[candidate] = count + 1
-						numberCellMap[candidate] = cell
-					}
-				}
-				val numberCountMapSingle = numberCountMap.filter { it.value == 1 }
-				if (numberCountMapSingle.isNotEmpty()) {
-					val strategyName = context.getString(R.string.hint_strategy_hidden_single)
-					val candidate = numberCountMapSingle.keys.toIntArray()[0]
-					val cell = numberCellMap[candidate]!!
-					when(hintLevel) {
-						HintLevels.LEVEL1 -> { hintMessage = strategyName }
-						HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidate}}" }
-						HintLevels.LEVEL3 -> {
-							hintMessage =  "$strategyName: {${candidate}}" +
-								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]"
-							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
-								.filterNot { it == cell }
-								.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						}
-						HintLevels.LEVEL4 -> {
-							hintMessage =  "$strategyName: {${candidate}}" +
-								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]" + "\n" +
-								context.getString(R.string.hint_enter_value_into,
-								"{${candidate}}", "[${getCellAdr(cell)}]")
-							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
-								.filterNot { it == cell }
-								.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						}
-					}
-					return true
-				}
-			}
-		}
-		return false
-	}
 
 	private fun checkForNakedPair(): Boolean = checkForNakedGroup(2)
 
@@ -2930,7 +2627,7 @@ class NextStepHint(private val context: Context,
 	/**
 	 * Helper
 	 */
-
+/*
 	private fun getCellsSeenByCells(cellList: List<Cell>): List<Cell> {
 		var seenCells = mutableListOf<Cell>()
 		for ((i,cell) in cellList.withIndex()) {
@@ -2947,26 +2644,32 @@ class NextStepHint(private val context: Context,
 		}
 		return seenCells
 	}
+*/
 
+	/*
 	private fun getCellMarks(cell: Cell): String {
 		return cell.centralMarks.marksValues.joinToString(",", "{", "}")
 	}
 	private fun getCellMarks(list: List<Int>): String {
 		return list.joinToString(",", "{", "}")
 	}
+	 */
 
-	private fun getCellBoxAdr(cell: Cell): String = "b${cell.sectorIndex + 1}"
-	private fun getCellRowAdr(cell: Cell): String = "r${cell.rowIndex + 1}"
-	private fun getCellColAdr(cell: Cell): String = "c${cell.columnIndex + 1}"
+	//private fun getCellBoxAdr(cell: Cell): String = "b${cell.sectorIndex + 1}"
+	//private fun getCellRowAdr(cell: Cell): String = "r${cell.rowIndex + 1}"
+	//private fun getCellColAdr(cell: Cell): String = "c${cell.columnIndex + 1}"
 
-	private fun getCellAdr(cell: Cell): String = "r${cell.rowIndex + 1}c${cell.columnIndex + 1}"
+	//private fun getCellAdr(cell: Cell): String = "r${cell.rowIndex + 1}c${cell.columnIndex + 1}"
 
+	/*
 	private fun getCellAdrList(cells: List<Cell>): String {
 		val cellAdrList = ArrayList<String>()
 		cells.forEach { cellAdrList.add(getCellAdr(it)) }
 		return cellAdrList.joinToString(",", "[", "]")
 	}
+	 */
 
+/*
 	private fun <T> combinations(pool: List<T>, length: Int): Sequence<List<T>> = sequence {
 
 		/*** Combinations without repetitions
@@ -3035,5 +2738,6 @@ class NextStepHint(private val context: Context,
 			}
 		}
 	}
+*/
 
 }
