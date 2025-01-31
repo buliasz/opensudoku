@@ -32,13 +32,6 @@
  *
  *  Strategies used to reduce the candidates and to find a value for a cell:
  *
- * 	- Check for naked / locked pair
- * 			"Naked Pair: {1,3} -> (r4) / [r4c1,r4c4]"
- * 			"-> remove {1} from [r4c2,r4c9]"
- * 			"-> remove {3} from [r4c5,r4c9]"
- * 			"Locked Pair: {1,3} -> (r4,b4) / [r4c1,r4c3]"
- * 			"-> remove {1} from [r4c2,r4c9,r5c1]"
- * 			"-> remove {3} from [r4c5,r4c9]"
  *
  * 	- Check for hidden pair
  * 			"Hidden Pair: {2,4} -> (c3) / [r4c3,r5c3]"
@@ -59,24 +52,10 @@
  * 			"Claiming Triple: {4} -> (b2,r1) / [r1c4,r1c5,r1c6]
  * 		    "-> remove {4} from [r2c4,r3c4]
  *
- * 	- Check for naked / locked triples
- * 			"Naked Triple: {1,2,3} -> (r4) / [r4c1,r4c2,r4c3]"
- * 			"-> remove {2} from [r4c5,r4c7]"
- * 			"-> remove {3} from [r4c8]"
- * 			"Locked Triple: {1,2,3} -> (r4,b4) / [r4c1,r4c2,r4c3]"
- * 			"-> remove {1} from [r4c6,r4c9,r5c1]"
- * 			"-> remove {3} from [r4c5,r6c1]"
- *
  * 	- Check for hidden triples
  * 			"Hidden Triple: {2,4,5} -> (b7) / [r8c2,r9c2,r9c3]"
  * 			"-> remove 1 from [r9c2]"
  * 			"-> remove 6 from [r9c3]"
- *
- * 	- Check for naked quads
- * 			"Naked Quad: {1,5,6,8} -> (b1) / [r1c1,r2c1,r2c2,r3c1]"
- * 			"-> remove {5} from [r1c2,r1c3,r2c3]"
- * 			"-> remove {6} from [r2c3,r3c3]"
- * 			"-> remove {8} from [r2c3]"
  *
  * 	- Check for hidden quads
  * 			"Hidden Quad: {2,4,5,8} -> (b8) / [r7c5,r7c6,r8c5r8c6]"
@@ -186,10 +165,6 @@
  *  - ...
  *
  *  - implemented:
- *  	- naked group
- *  		- naked pair / locked pair
- *  		- naked triples / locked triples
- *  		- naked quads
  *  	- hidden group
  * 	 		- hidden pair
  *  		- hidden triples
@@ -238,7 +213,6 @@ import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.HouseTypes
-import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.combinations
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellAdrList
@@ -249,6 +223,7 @@ import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellRowAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellsSeenByCells
 import org.moire.opensudoku.game.nextstep.NextStepFullHouse
 import org.moire.opensudoku.game.nextstep.NextStepHiddenSingle
+import org.moire.opensudoku.game.nextstep.NextStepNakedGroup
 import org.moire.opensudoku.game.nextstep.NextStepNakedSingle
 import org.moire.opensudoku.game.nextstep.NextStepPreChecks
 import kotlin.collections.addAll
@@ -281,28 +256,51 @@ class NextStepHint(private val context: Context,
 
 	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
 
-		var nextStep: NextStep
+		//var nextStep: NextStep
+		var nextStep: Any? = null
 
+		// run all pre checks
 		nextStep = NextStepPreChecks(context,board,hintLevel)
 		if ( nextStep.doPreChecks() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for Full House (Last Digit)
 		nextStep = NextStepFullHouse(context,board,hintLevel)
 		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for Naked Single
 		nextStep = NextStepNakedSingle(context,board,hintLevel)
 		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for Hidden Single
 		nextStep = NextStepHiddenSingle(context,board,hintLevel)
 		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for Naked Pair / Locked Pair -> Naked Group with size 2
+		nextStep = NextStepNakedGroup(context,board,hintLevel)
+		if ( nextStep.findNextStep(2) ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-		if (   !checkForNakedPair() //inc. Locked Pair
+		//	&& !checkForHiddenPair()
+		//	&& !checkForPointingPairsTriples()
+		//	&& !checkForClaimingPairsTriples()
+
+		// check for Naked Triple / Locked Triple -> Naked Group with size 3
+		nextStep = NextStepNakedGroup(context,board,hintLevel)
+		if ( nextStep.findNextStep(3) ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		//	&& !checkForHiddenTriple()
+
+		// check for Naked Quad -> Naked Group with size 4
+		nextStep = NextStepNakedGroup(context,board,hintLevel)
+		if ( nextStep.findNextStep(4) ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+
+		if (!false //  !checkForNakedPair() //inc. Locked Pair
 			&& !checkForHiddenPair()
 			&& !checkForPointingPairsTriples()
 			&& !checkForClaimingPairsTriples()
-			&& !checkForNakedTriple() //inc. Locked Triple
+			//&& !checkForNakedTriple() //inc. Locked Triple
 			&& !checkForHiddenTriple()
-			&& !checkForNakedQuad()
+			//&& !checkForNakedQuad()
 			&& !checkForHiddenQuad()
 			&& !checkForFishBasic2nXwing()
 			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
@@ -330,227 +328,6 @@ class NextStepHint(private val context: Context,
 	/** Strategies
 	 */
 
-	private fun checkForNakedPair(): Boolean = checkForNakedGroup(2)
-
-	private fun checkForNakedTriple(): Boolean = checkForNakedGroup(3)
-
-	private fun checkForNakedQuad(): Boolean = checkForNakedGroup(4)
-
-	/**
-	 * Naked pair / triple / quad  or  Locked pair / triple
-	 *
-	 * groupSize ... 2 = pair | 3 = triple | 4 = quad
-	 *
-	 *  1. search all possible candidates for the unsolved cells in a house
-	 *  2. build groups (combinations) depending on the group size
-	 *  3. search with each group for a solution
-	 *     3.1 search for cells (count = group size) which contains only candidates
-	 *         from thr group
-	 *     3.2 each candidate from the group must be present in minimum in one found cell
-	 *  4. we have found a naked group, now we must check if a user action is possible
-	 *     4.1 search in the other unsolved cells which are not part of the naked group
-	 *         for group candidates
-	 *     4.2 found candidates can be removed by the user -> next step found
-	 *
-	 *  5. check for special case: LOCKED PAIR & LOCKED TRIPLE
-	 *  	1. are the found cells of the house type ROW also in the same BOX
-	 *  	2. are the found cells of the house type COL also in the same BOX
-	 *  	3. are the found cells of the house type BOX also in the same ROW
-	 *  	4. are the found cells of the house type BOX also in the same COL
-	 *     -> then we have found LOCKED PAIR or LOCKED TRIPLE
-	 *     -> in this case the candidates can also removed from the other house type
-	 *     -> use the name LOCKED only if a candidate can be removed by the additional cells
-	 */
-	private fun checkForNakedGroup(groupSize: Int): Boolean {
-
-		// loop over all house types
-		forHouseType@ for (houseType in HouseTypes.entries) {
-
-			// get all houses for the house types
-			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> board.getHousesRows()
-				HouseTypes.COL -> board.getHousesColumns()
-				HouseTypes.BOX -> board.getHousesSectors()
-			}
-
-			// loop over all houses
-			forHouse@ for (house in houseCellsArray) {
-				val houseCells = house.cells
-				var groupTypeName = "Naked"
-				val houseAdr = houseType.houseAdr(houseCells.first())
-
-				// create a list with needed solution values (= allowed candidates)
-				var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
-				houseCells
-					.filter { it.value != 0 }
-					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
-
-				// enough candidates to have a naked group ?
-				if (allowedCandidates.size < groupSize) continue@forHouse
-
-				// create a list with all group combinations
-				val groupCombinations = combinations(allowedCandidates.toList(), groupSize).toList()
-
-				// loop over group combinations to find a hidden group
-				forGroupCombination@ for (groupCombination in groupCombinations) {
-					// loop over unsolved cells to find a group
-					val cellsFound = houseCells.filter { cell ->
-						// cell solved?
-						cell.value == 0
-							// more candidates as needed for this naked group?
-							&& cell.centralMarks.marksValues.size <= groupSize
-							// not only group candidates for this cell?
-							&& cell.centralMarks.marksValues.filterNot { it in groupCombination }.isEmpty()
-							// candidate from the group present?
-							&& !cell.centralMarks.marksValues.none { it in groupCombination }
-					}
-					// needed count of cells for the group found?
-					if (cellsFound.size != groupSize) continue@forGroupCombination
-
-					// add cells from house which must be checked for remove of group candidates
-					val cellsToCheck = arrayListOf<Cell>()
-					houseCells
-						.filter { it.value == 0 }
-						.filter { it !in cellsFound }
-						.forEach(cellsToCheck::add)
-
-					// check if user action is needed for house
-					var removeDigitCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-					for (cell in cellsToCheck) {
-						val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
-						for (candidate in candidates) {
-							val removeCells = removeDigitCellsMap.getOrDefault(candidate, mutableListOf())
-							removeCells.add(cell)
-							removeDigitCellsMap[candidate] = removeCells
-						}
-					}
-					if (removeDigitCellsMap.isEmpty()) continue@forGroupCombination
-
-					// setup region and addresses of houses
-					val regionCells = arrayListOf<Cell>()
-					regionCells.addAll(houseCells)
-					var houseAdrList = houseAdr
-
-					// check for LOCKED only for pairs and triples
-					if (groupSize < 4) {
-						var extraHouseFound = false
-						var extraHouseCells = listOf<Cell>()
-						var extraHousesAdr = ""
-						var extraCellsFound = listOf<Cell>()
-
-						when (houseType) {
-
-							HouseTypes.ROW, HouseTypes.COL -> {
-								val cellsFoundInBoxList = cellsFound.map(Cell::sectorIndex).toSet()
-								if (cellsFoundInBoxList.size == 1) {
-									extraHouseFound = true
-									extraHouseCells = board.getHousesSectors()[cellsFoundInBoxList.first()].cells.toList()
-									extraHousesAdr = HouseTypes.BOX.houseAdr(extraHouseCells[0])
-									extraCellsFound = if (houseType == HouseTypes.ROW) {
-										extraHouseCells.filter { it.rowIndex != cellsFound.first().rowIndex }
-									} else {
-										extraHouseCells.filter { it.columnIndex != cellsFound.first().columnIndex }
-									}
-								}
-							}
-
-							HouseTypes.BOX -> {
-								val cellsFoundInRowList = cellsFound.map(Cell::rowIndex).toSet()
-								if (cellsFoundInRowList.size == 1) {
-									extraHouseFound = true
-									extraHouseCells = board.getHousesRows()[cellsFoundInRowList.first()].cells.toList()
-									extraHousesAdr = HouseTypes.ROW.houseAdr(extraHouseCells[0])
-									extraCellsFound = extraHouseCells
-										.filter{ it.sectorIndex != cellsFound.first().sectorIndex }
-								}
-
-								val cellsFoundInColList = cellsFound.map(Cell::columnIndex).toSet()
-								if (cellsFoundInColList.size == 1) {
-									extraHouseFound = true
-									extraHouseCells = board.getHousesColumns()[cellsFoundInColList.first()].cells.toList()
-									extraHousesAdr = HouseTypes.COL.houseAdr(extraHouseCells[0])
-									extraCellsFound = extraHouseCells
-										.filter { it.sectorIndex != cellsFound.first().sectorIndex }
-								}
-							}
-						}
-						if (extraHouseFound) {
-							val extraCellsToWorkOn = extraCellsFound
-								.filter { it.value == 0 }
-								.filter { it.centralMarks.marksValues.intersect(groupCombination).isNotEmpty() }
-							if (extraCellsToWorkOn.isNotEmpty()) {
-								regionCells.addAll(extraHouseCells.filter { it !in regionCells })
-								houseAdrList = "$houseAdr,$extraHousesAdr"
-								groupTypeName = "Locked"
-								// add extraCells to cellsToCheck and recreate the map
-								extraHouseCells
-									.filter { it.value == 0 }
-									.filter { it !in cellsFound }
-									.filter { it !in cellsToCheck }
-									.forEach(cellsToCheck::add)
-								removeDigitCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-								for (cell in cellsToCheck) {
-									val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
-									for (candidate in candidates) {
-										val removeCells = removeDigitCellsMap.getOrDefault(candidate, mutableListOf())
-										removeCells.add(cell)
-										removeDigitCellsMap[candidate] = removeCells
-									}
-								}
-							}
-						}
-					}
-
-					// user action needed
-
-					val strategyName = if (groupTypeName=="Naked") {
-						when(groupSize) {
-							2 -> context.getString(R.string.hint_strategy_naked_pair)
-							3 -> context.getString(R.string.hint_strategy_naked_triple)
-							4 -> context.getString(R.string.hint_strategy_naked_quad)
-							else -> "Naked Group with $groupSize !"
-						}
-					} else {
-						when(groupSize) {
-							2 -> context.getString(R.string.hint_strategy_locked_pair)
-							3 -> context.getString(R.string.hint_strategy_locked_triple)
-							else -> "Locked Group with $groupSize !"
-						}
-					}
-
-					val candidates = groupCombination.joinToString(",")
-
-					when(hintLevel) {
-
-						HintLevels.LEVEL1 -> { hintMessage = strategyName }
-
-						HintLevels.LEVEL2 -> { hintMessage = "$strategyName: {${candidates}}" }
-
-						HintLevels.LEVEL3 -> {
-							hintMessage =  "$strategyName: {${candidates}}" +
-								" ➠ (${houseAdrList}) ➠ ${getCellAdrList(cellsFound)}"
-							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
-						}
-
-						HintLevels.LEVEL4 -> {
-							hintMessage = "$strategyName: {${candidates}}" +
-								" ➠ (${houseAdrList}) ➠ ${getCellAdrList(cellsFound)}" + "\n"
-							for ((key, value) in removeDigitCellsMap.toSortedMap()) {
-								hintMessage += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
-								hintMessage += "\n"
-							}
-							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.TARGET] = removeDigitCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
-						}
-					} // when(hintLevel)
-					return true
-				} // forGroupCombination@
-			} // forHouse@
-		} // forHouseType@
-		return false
-	}
 
 	private fun checkForHiddenPair(): Boolean = checkForHiddenGroup(2)
 
@@ -2615,129 +2392,12 @@ class NextStepHint(private val context: Context,
 								}
 							} // when (hintLevel)
 							return true
-						}//forBox@
-					}//forPairCell@
-				}//forPairLine@
-			}//forOrientation@
-		}//forCandidateX@
+						} // forBox@
+					} // forPairCell@
+				} // forPairLine@
+			} // forOrientation@
+		} // forCandidateX@
 		return false
 	}
-
-
-	/**
-	 * Helper
-	 */
-/*
-	private fun getCellsSeenByCells(cellList: List<Cell>): List<Cell> {
-		var seenCells = mutableListOf<Cell>()
-		for ((i,cell) in cellList.withIndex()) {
-			var seenCellsByCell = mutableListOf<Cell>()
-			seenCellsByCell.addAll(cell.row!!.cells.toList())
-			seenCellsByCell.addAll(cell.column!!.cells.toList())
-			seenCellsByCell.addAll(cell.sector!!.cells.toList())
-			seenCellsByCell = seenCellsByCell.toSet().toList() as MutableList<Cell>
-			if (i==0) {
-				seenCells.addAll(seenCellsByCell)
-			} else {
-				seenCells = seenCells.intersect(seenCellsByCell).toSet().toList() as MutableList<Cell>
-			}
-		}
-		return seenCells
-	}
-*/
-
-	/*
-	private fun getCellMarks(cell: Cell): String {
-		return cell.centralMarks.marksValues.joinToString(",", "{", "}")
-	}
-	private fun getCellMarks(list: List<Int>): String {
-		return list.joinToString(",", "{", "}")
-	}
-	 */
-
-	//private fun getCellBoxAdr(cell: Cell): String = "b${cell.sectorIndex + 1}"
-	//private fun getCellRowAdr(cell: Cell): String = "r${cell.rowIndex + 1}"
-	//private fun getCellColAdr(cell: Cell): String = "c${cell.columnIndex + 1}"
-
-	//private fun getCellAdr(cell: Cell): String = "r${cell.rowIndex + 1}c${cell.columnIndex + 1}"
-
-	/*
-	private fun getCellAdrList(cells: List<Cell>): String {
-		val cellAdrList = ArrayList<String>()
-		cells.forEach { cellAdrList.add(getCellAdr(it)) }
-		return cellAdrList.joinToString(",", "[", "]")
-	}
-	 */
-
-/*
-	private fun <T> combinations(pool: List<T>, length: Int): Sequence<List<T>> = sequence {
-
-		/*** Combinations without repetitions
-		 *
-		 * binomial coefficient:
-		 *
-		 * 		  n!         ( n )
-		 *    ---------   => (   )
-		 *    (n-k)!*k!      ( k )
-		 */
-
-		if (pool.size < length) error("pool size (${pool.size}) must be >= length ($length)")
-		if (length !in listOf(2, 3, 4, 5, 6, 7)) error("length must be 2, 3, 4, 5, 6 or 7")
-
-		when (length) {
-			2 -> {
-				for (i in 0..<pool.size - (length-1))
-					for (j in i+1..<pool.size)
-						yield(listOf(pool[i], pool[j]))
-
-			}
-
-			3 -> {
-				for (i in 0..<pool.size - (length-1))
-					for (j in i+1..<pool.size - (length-2))
-						for (k in j+1..<pool.size)
-							yield(listOf(pool[i], pool[j], pool[k]))
-			}
-
-			4 -> {
-				for (i in 0..<pool.size - (length-1))
-					for (j in i+1..<pool.size - (length-2))
-						for (k in j+1..<pool.size - (length-3))
-							for (l in k+1..<pool.size)
-								yield(listOf(pool[i], pool[j], pool[k], pool[l]))
-			}
-
-			5 -> {
-				for (i in 0..<pool.size - (length-1))
-					for (j in i+1..<pool.size - (length-2))
-						for (k in j+1..<pool.size - (length-3))
-							for (l in k+1..<pool.size - (length-4))
-								for (m in l+1..<pool.size)
-									yield(listOf(pool[i], pool[j], pool[k], pool[l], pool[m]))
-			}
-
-			6 -> {
-				for (i in 0..<pool.size - (length-1))
-					for (j in i+1..<pool.size - (length-2))
-						for (k in j+1..<pool.size - (length-3))
-							for (l in k+1..<pool.size - (length-4))
-								for (m in l+1..<pool.size - (length-5))
-									for (n in m+1..<pool.size)
-										yield(listOf(pool[i], pool[j], pool[k], pool[l], pool[m], pool[n]))
-			}
-
-			7 -> {
-				for (i in 0..<pool.size - (length-1))
-					for (j in i+1..<pool.size - (length-2))
-						for (k in j+1..<pool.size - (length-3))
-							for (l in k+1..<pool.size - (length-4))
-								for (m in l+1..<pool.size - (length-5))
-									for (n in m+1..<pool.size - (length-6))
-										for (o in n+1..<pool.size)
-											yield(listOf(pool[i], pool[j], pool[k], pool[l], pool[m], pool[n], pool[o]))
-			}
-		}
-	}
-*/
 
 }

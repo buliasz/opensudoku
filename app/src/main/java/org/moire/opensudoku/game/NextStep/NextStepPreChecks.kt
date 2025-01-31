@@ -36,7 +36,7 @@ import org.moire.opensudoku.game.SudokuBoard
  */
 class NextStepPreChecks( private val context: Context,
 						 private val board: SudokuBoard,
-						 private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+						 hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
 
 	/** info
 	 *
