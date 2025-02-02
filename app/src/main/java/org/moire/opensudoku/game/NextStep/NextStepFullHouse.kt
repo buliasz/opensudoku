@@ -34,7 +34,7 @@ class NextStepFullHouse(
 
 	/** findNextStep
 	 */
-	override fun findNextStep(): Boolean {
+	override fun search(): Boolean {
 		return checkForFullHouse()
 	}
 

@@ -35,7 +35,7 @@ class NextStepHiddenSingle(
 
 	/** findNextStep
 	 */
-	override fun findNextStep(): Boolean {
+	override fun search(): Boolean {
 		return checkForHiddenSingle()
 	}
 

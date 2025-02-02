@@ -283,7 +283,6 @@
     </plurals>
     <string name="hint_level_4_title">Strategie, Werte, Zellen und Aktionen</string>
     <string name="hint_enter_value_into">✎ trage Wert %1$s in %2$s ein</string>
-    <string name="hint_obsolete_candidate">Überflüssiger Kandidat: %1$s ➠ %2$s\n ✎ entferne Kandidat %1$s aus %2$s</string>
     <string name="hint_strategy_hidden_single">Hidden Single</string>
     <string name="hint_strategy_naked_single">Naked Single</string>
     <string name="hint_strategy_locked_pair">Locked Pair</string>
@@ -291,7 +290,6 @@
     <string name="hint_level_2_title">Strategie und Werte</string>
     <string name="hint_level_dialog_title">Auswahl der Hinweisstufe</string>
     <string name="hint_level_3_title">Strategie, Werte und Zellen</string>
-    <string name="hint_wrong_value">Falscher Wert: %1$s ➠ %2$s\n ✎ gebe Wert %3$s in %2$s ein</string>
     <string name="hint_remove_from">✎ entferne %1$s aus %2$s</string>
     <string name="hint_strategy_naked_pair">Naked Pair</string>
     <string name="hint_strategy_naked_triple">Naked Triple</string>
@@ -299,8 +297,7 @@
     <string name="hint_strategy_locked_triple">Locked Triple</string>
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
     <string name="hint_strategy_full_house">Last Digit (letzte Ziffer)</string>
-    <string name="hint_missing_candidate">Fehlender Kandidat in der Haupt-Kandidatenliste: %1$s ➠ %2$s\n ✎ füge Kandidat %1$s in %2$s ein\nIst die Haupt-Kandidatenliste in Ordnung?</string>
-    <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
+	<string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
     <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
     <string name="hint_strategy_hidden_pair">Hidden Pair</string>
     <string name="hint_strategy_hidden_triple">Hidden Triple</string>

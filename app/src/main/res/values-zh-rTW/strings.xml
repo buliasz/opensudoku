@@ -214,7 +214,6 @@
     <string name="corner_mark">角落鉛筆標記</string>
     <string name="central_marks">中央鉛筆標記</string>
     <string name="user_note_value">在這裡輸入筆記</string>
-    <string name="hint_wrong_value">錯誤的值：%1$s ➠ %2$s\n ✎ 輸入值 %3$s 到 %2$s</string>
     <string name="import_strategy_title">匯入策略</string>
     <string name="import_strategy_summary">設定匯入策略</string>
     <string name="import_strategy_no_duplicates">沒有重複：如果謎題已存在於任何資料夾，將不會匯入</string>

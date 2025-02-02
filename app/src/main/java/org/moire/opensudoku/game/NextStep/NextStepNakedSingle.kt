@@ -34,7 +34,7 @@ class NextStepNakedSingle(
 
 	/** findNextStep
 	 */
-	override fun findNextStep(): Boolean {
+	override fun search(): Boolean {
 		return checkForNakedSingle()
 	}
 

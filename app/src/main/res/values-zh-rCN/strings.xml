@@ -279,7 +279,6 @@
     <string name="hint_level_1_title">仅策略</string>
     <string name="hint_level_2_title">策略和数值</string>
     <string name="hint_level_4_title">策略、数值、单元格和操作</string>
-    <string name="hint_wrong_value">错误的值：%1$s ➠ %2$s\n ✎ 将值 %3$s 输入到 %2$s 中</string>
     <string name="hint_remove_from">✎ 从 %2$s 中移除 %1$s</string>
     <string name="hint_strategy_naked_single">显性唯一数</string>
     <string name="hint_strategy_turbot_skyscraper">多宝鱼 - 摩天大楼</string>
@@ -310,8 +309,6 @@
     <string name="hint_strategy_full_house">唯一数</string>
     <string name="no_mistakes_found">这个谜题仍然可以解决，没有发现错误。</string>
     <string name="hint_level_3_title">策略、数值和单元格</string>
-    <string name="hint_missing_candidate">缺失的候选：%1$s ➠ %2$s\n ✎ 将候选 %1$s 添加到 %2$s 中\n 你的铅笔标记还好吗？</string>
-    <string name="hint_obsolete_candidate">过时的候选：%1$s ➠ %2$s\n ✎ 从 %2$s 中移除候选 %1$s</string>
     <string name="hint_enter_value_into">✎ 将值 %1$s 输入到 %2$s 中</string>
     <string name="hint_strategy_hidden_single">隐性唯一数</string>
     <string name="hint_strategy_naked_pair">显性数对</string>

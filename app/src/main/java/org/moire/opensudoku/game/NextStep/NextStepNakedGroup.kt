@@ -34,15 +34,13 @@ import org.moire.opensudoku.game.SudokuBoard
  *  - naked quads
  *
  */
-class NextStepNakedGroup(
+open class NextStepNakedGroup(
 	private val context: Context,
 	private val board: SudokuBoard,
 	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
 
-	/** findNextStep
-	 */
-	override fun findNextStep(): Boolean {
-		error("Methode 'findNextStep()' without parameter size in not in use in this subclass 'NextStepNakedGroup'!")
+	override fun search(): Boolean {
+		error("Methode 'search()' without parameter size in not in use in this subclass 'NextStepNakedGroup'!")
 		return false
 	}
 
@@ -114,7 +112,7 @@ class NextStepNakedGroup(
 	 *     -> in this case the candidates can also removed from the other house type
 	 *     -> use the name LOCKED only if a candidate can be removed by the additional cells
 	 */
-	private fun checkForNakedGroup(groupSize: Int): Boolean {
+	protected fun checkForNakedGroup(groupSize: Int): Boolean {
 
 		// loop over all house types
 		forHouseType@ for (houseType in HouseTypes.entries) {

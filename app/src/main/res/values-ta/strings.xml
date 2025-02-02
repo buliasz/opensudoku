@@ -128,9 +128,6 @@
     <string name="hint_level_3_title">மூலோபாயம், மதிப்புகள் மற்றும் செல்கள்</string>
     <string name="hint_level_4_title">மூலோபாயம், மதிப்புகள், செல்கள் மற்றும் செயல்கள்</string>
     <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி எந்த நடவடிக்கையும் கிடைக்கவில்லை :-(</string>
-    <string name="hint_wrong_value">தவறான மதிப்பு: %1$s ➠ %2$s\n ✎ மதிப்பு %3$s %2$s இல் உள்ளிடவும்</string>
-    <string name="hint_obsolete_candidate">வழக்கற்றுப் போன வேட்பாளர்: %1$s ➠ %2$s\n 2 %2$s இலிருந்து வேட்பாளர் %1$s ஐ அகற்றவும்</string>
-    <string name="hint_missing_candidate">முதன்மை பென்சில் மதிப்பெண்களில் வேட்பாளர் காணவில்லை: %1$s ➠ %2$s\n ✎ வேட்பாளர் %1$s ஐ %2$s இல் சேர்க்கவும்\n உங்கள் முதன்மை பென்சில் மதிப்பெண்கள் சரியா?</string>
     <string name="hint_strategy_locked_triple">பூட்டப்பட்ட மூன்று</string>
     <string name="hint_strategy_hidden_pair">மறைக்கப்பட்ட இணை</string>
     <string name="hint_strategy_hidden_triple">மறைக்கப்பட்ட மூன்று</string>

@@ -223,9 +223,13 @@ import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellRowAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellsSeenByCells
 import org.moire.opensudoku.game.nextstep.NextStepFullHouse
 import org.moire.opensudoku.game.nextstep.NextStepHiddenSingle
-import org.moire.opensudoku.game.nextstep.NextStepNakedGroup
+import org.moire.opensudoku.game.nextstep.NextStepMissingCandidate
+import org.moire.opensudoku.game.nextstep.NextStepNakedPair
+import org.moire.opensudoku.game.nextstep.NextStepNakedQuad
 import org.moire.opensudoku.game.nextstep.NextStepNakedSingle
-import org.moire.opensudoku.game.nextstep.NextStepPreChecks
+import org.moire.opensudoku.game.nextstep.NextStepNakedTriple
+import org.moire.opensudoku.game.nextstep.NextStepObsoleteCandidate
+import org.moire.opensudoku.game.nextstep.NextStepWrongValue
 import kotlin.collections.addAll
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -259,39 +263,47 @@ class NextStepHint(private val context: Context,
 		//var nextStep: NextStep
 		var nextStep: Any? = null
 
-		// run all pre checks
-		nextStep = NextStepPreChecks(context,board,hintLevel)
-		if ( nextStep.doPreChecks() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		// check for wrong values
+		nextStep = NextStepWrongValue(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for missing candidates
+		nextStep = NextStepMissingCandidate(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for obsolete candidates
+		nextStep = NextStepObsoleteCandidate(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Full House (Last Digit)
 		nextStep = NextStepFullHouse(context,board,hintLevel)
-		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Naked Single
 		nextStep = NextStepNakedSingle(context,board,hintLevel)
-		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Hidden Single
 		nextStep = NextStepHiddenSingle(context,board,hintLevel)
-		if ( nextStep.findNextStep() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Naked Pair / Locked Pair -> Naked Group with size 2
-		nextStep = NextStepNakedGroup(context,board,hintLevel)
-		if ( nextStep.findNextStep(2) ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		nextStep = NextStepNakedPair(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		//	&& !checkForHiddenPair()
 		//	&& !checkForPointingPairsTriples()
 		//	&& !checkForClaimingPairsTriples()
 
 		// check for Naked Triple / Locked Triple -> Naked Group with size 3
-		nextStep = NextStepNakedGroup(context,board,hintLevel)
-		if ( nextStep.findNextStep(3) ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		nextStep = NextStepNakedTriple(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		//	&& !checkForHiddenTriple()
 
 		// check for Naked Quad -> Naked Group with size 4
-		nextStep = NextStepNakedGroup(context,board,hintLevel)
-		if ( nextStep.findNextStep(4) ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		nextStep = NextStepNakedQuad(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 
 		if (!false //  !checkForNakedPair() //inc. Locked Pair

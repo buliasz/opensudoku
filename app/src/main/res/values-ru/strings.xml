@@ -188,7 +188,6 @@
     <string name="move_right_on_insert_summary">Передвигать выделение на одну клетку вправо, когда применяется новое значение.</string>
     <string name="hint_level_dialog_title">Выберите уровень подсказок</string>
     <string name="hint_level_1_title">только стратегия</string>
-    <string name="hint_obsolete_candidate">Бесполезный кандидат: %1$s ➠ %2$s\n ✎ убрать кандидата %1$s из %2$s</string>
     <string name="hint_strategy_hidden_single">Скрытые одиночки</string>
     <string name="hint_strategy_naked_pair">Голые пары</string>
     <string name="hint_strategy_naked_triple">Голые тройные</string>
@@ -247,9 +246,7 @@
     <string name="no_mistakes_found">Пазл все еще можно решить, ошибок не найдено.</string>
     <string name="hint_level_3_title">стратегия, значения и клетки</string>
     <string name="hint_level_4_title">стратегия, значения, клетки и действия</string>
-    <string name="hint_wrong_value">Неверное значение: %1$s ➠ %2$s\n ✎ введите %3$s в %2$s</string>
-    <string name="hint_missing_candidate">Отсутствует кандидат: %1$s ➠ %2$s\n ✎ добавить кандидата %1$s в %2$s\n Ваши заметки в порядке?</string>
-    <string name="hint_enter_value_into">✎ введите значение %1$s в %2$s</string>
+	<string name="hint_enter_value_into">✎ введите значение %1$s в %2$s</string>
     <string name="hint_remove_from">✎ уберите %1$s из %2$s</string>
     <string name="hint_strategy_naked_single">Голые одиночки</string>
     <string name="hint_strategy_locked_pair">Заблокированные пары</string>

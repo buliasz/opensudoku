@@ -131,7 +131,7 @@ abstract class NextStep(private val context: Context,
 	 *  - string: message for the user with information of the next step or failed pre-check
 	 *  - MAP(...): lists with cells to highlight
 	 */
-	abstract fun findNextStep(): Boolean
+	abstract fun search(): Boolean
 
 	/*
 	 * helper

@@ -198,7 +198,6 @@
     <string name="hint_level_3_title">strategia, numerot ja solut</string>
     <string name="hint_strategy_hidden_pair">Piilotettu pari</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Laatikko ➠ %1$s ➠ %2$s</string>
-    <string name="hint_wrong_value">Väärä numero: %1$s ➠ %2$s\n✎ lisää numero %3$s kohtaan %2$s</string>
     <string name="fill_all_marks">Täytä ensisijaiset apumerkinnät numeroilla 1..9</string>
     <string name="sort_creation_date">Luomispäivämäärä</string>
     <string name="pref_border_title">Solujen rajat</string>
@@ -275,8 +274,7 @@
     <string name="import_strategy_sync_name">Synkronisoi</string>
     <string name="sound">Ääni</string>
     <string name="whole_cells">Solut</string>
-    <string name="hint_missing_candidate">Numero puuttuu ensisijaisista apumerkinnöistä: %1$s ➠ %2$s\n✎ lisää kandidaatti %1$s kohtaan %2$s\nOvatko ensisijaiset apumerkintäsi oikein?</string>
-    <string name="hint_strategy_full_house">Viimeinen numero</string>
+	<string name="hint_strategy_full_house">Viimeinen numero</string>
     <string name="hint_strategy_locked_pair">Lukittu pari</string>
     <string name="hint_strategy_hidden_quad">Piilotetut neloset</string>
     <string name="off">Pois päältä</string>
@@ -301,7 +299,6 @@
     <string name="im_insert_on_tap_hint">Käytät tällä hetkellä <i>Sijoita solun napautuksella</i> syöttötilaa. Valitse ensin numero napauttamalla sitä. Napauta sitten soluja, joihin haluat syöttää valitun numeron. Paina kynämerkkejä ottaaksesi solujen apumerkintöjen muokkauksen käyttöön.</string>
     <string name="hint_strategy_fish_basic_4n">Meduusa</string>
     <string name="hint_strategy_turbot_skyscraper_walls">⊞ Seinät ➠ %1$s</string>
-    <string name="hint_obsolete_candidate">Vanhentunut kandidaatti: %1$s ➠%2$s\n✎ poista kandidaatti %1$s kohdasta %2$s</string>
     <string name="hint_strategy_naked_triple">Alastomat kolmoset</string>
     <string name="hint_strategy_xy_wing">XY-siipi</string>
     <string name="hint_strategy_xyz_wing">XYZ-siipi</string>
