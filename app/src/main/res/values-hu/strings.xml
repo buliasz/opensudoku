@@ -32,7 +32,6 @@
     <string name="edit_note">Megjegyzés szerkesztése</string>
     <string name="add_folder">Új mappa</string>
     <string name="import_title">Importálás</string>
-    <string name="importing_from">Rejtvények importálása %s rendszerből</string>
     <string name="about">Névjegy</string>
     <string name="error">Hiba</string>
     <string name="rename_folder">Mappa átnevezése</string>
@@ -110,7 +109,7 @@
     <string name="puzzle_inserted">Új feladvány elmentve</string>
     <string name="puzzle_updated">Új feladvány frissítve</string>
     <string name="checking_duplicates">A meglévő Sudoku rejtvények ellenőrzése…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Feladványok a(z) %s mappába mentve</item>
         <item quantity="other">Feladványok a(z) %s mappába mentve</item>
     </plurals>
@@ -127,7 +126,6 @@
     <string name="export">Exportálás</string>
     <string name="export_folder">Mappa exportálása</string>
     <string name="export_all_folders">Minden mappa exportálása</string>
-    <string name="importing_status">Feladványok importálása %1$d/%2$d…</string>
     <string name="exporting">A mappából \'%s\'…</string>
     <string name="exported_num">Exportált %1$d/%2$d rejtvények…</string>
     <string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>
@@ -243,7 +241,7 @@
     <string name="pref_even_summary">Páros számú 3x3-as dobozok cellái</string>
     <string name="do_you_want_to_save_anyway">Nyomja meg az OK gombot, ha mindenképpen el szeretné menteni.</string>
     <string name="press_ok_to_save">Nyomja meg az OK gombot a puzzle mentéséhez.</string>
-    <string name="import_puzzles_found">Talált %d rejtvények …</string>
+    <string name="found_n_puzzles">Talált %d rejtvények …</string>
     <string name="folder_already_exists">Az ilyen nevű mappa már létezik. Kérjük, használjon egyedi mappanevet.</string>
     <string name="sudoku_board_widget">Sudoku tábla widget</string>
     <string name="folder_name">Mappa neve</string>

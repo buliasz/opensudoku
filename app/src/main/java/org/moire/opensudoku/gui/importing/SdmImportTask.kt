@@ -47,7 +47,7 @@ import java.util.Date
  * a 0 or decimal point. Each dataset has a lengths of 81 char and ends with a crlf.
  *
  */
-class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
+class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : ImportTask(importStrategy) {
 
 	override suspend fun processImport(context: Context) {
 		val folderName = uri.getFileName(context.contentResolver)
@@ -58,6 +58,7 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 				)
 			}"
 		val folderInfo = ImportFolderInfo(folderName)
+		titleParam = folderName
 		val isr = if (uri.scheme == "content") {
 			val contentResolver = context.contentResolver
 			InputStreamReader(contentResolver.openInputStream(uri))
@@ -71,17 +72,15 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 		// default value for the file created timestamp (not part of the import)
 		val fileCreated: Long = Instant.now().toEpochMilli()
 
-		progressUpdate.currentValue = 0
-		progressUpdate.maxValue = 0
-
 		// read all puzzles from import file
 		val newPuzzlesOriginalValues = LinkedHashSet<String>()
 		BufferedReader(isr).useLines { lineSequence ->
 			lineSequence.forEach { inputLine ->
+				if (isCancelled) return@processImport
 				val cellsValues = inputLine.trim().replace(".", "0")
 				if (cellsValues.length == 81 && cellsValues.isDigitsOnly()) {
 					newPuzzlesOriginalValues.add(cellsValues)
-					progressUpdate.maxValue = newPuzzlesOriginalValues.size
+					maxValue = newPuzzlesOriginalValues.size
 				}
 			}
 		}
@@ -95,13 +94,13 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 		} else {
 			val folderId = ensureFolder(folderInfo)
 			existingPuzzles.clear()
-			database.getPuzzleListCursor(folderId)
-				.forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor(folderId).forEach { c -> existingPuzzles[c.originalValues] = c.id }
 		}
 
 		// loop over puzzle list
 		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
 		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
+			if (isCancelled) return
 			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
@@ -121,7 +120,7 @@ class SdmImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) :
 					duplicatesCount += 1  // = skipped
 				}
 			}
-			progressUpdate.currentValue += 1
+			currentValue += 1
 		}
 	}
 

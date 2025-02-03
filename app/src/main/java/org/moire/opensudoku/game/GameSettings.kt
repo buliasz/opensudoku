@@ -101,7 +101,7 @@ class GameSettings(applicationContext: Context) {
         }
     var bellEnabled: Boolean
         get() {
-            return preferences.getBoolean(BELL_ENABLED, true)
+            return preferences.getBoolean(BELL_ENABLED, false)
         }
         set(value) {
             preferences.edit().putBoolean(BELL_ENABLED, value).apply()

@@ -65,9 +65,7 @@
     <string name="puzzle_inserted">Новый пазл был сохранен</string>
     <string name="puzzle_updated">Пазл обновлен</string>
     <string name="import_title">Импорт</string>
-    <string name="importing_from">Импортируем пазлы из %s</string>
-    <string name="importing_status">Импортировано %1$d из %2$d пазлов…</string>
-    <string name="import_puzzles_found">Найдено %d пазлов…</string>
+    <string name="found_n_puzzles">Найдено %d пазлов…</string>
     <string name="invalid_format">Неверный формат. Импорт отменен</string>
     <string name="no_puzzles_found">Пазлы не найдены</string>
     <string name="unknown_import_error">Произошла неизвестная ошибка при импорте пазлов. Импортирование было прервано.</string>
@@ -200,7 +198,7 @@
     <string name="scan_puzzle">Сканировать пазл</string>
     <string name="im_insert_on_tap_hint">Сейчас вы в режиме <i>вставить по нажатию на клетку</i>. Сперва выберите любую цифру. Затем нажмите на клетку, значение которой вы хотите изменить. Чтобы включить режим заметок, нажмите на <i>центральные</i> или <i>угловые</i> заметки.</string>
     <string name="im_disable_modes_hint">Пожалуйста, помните, что вы не обязаны использовать все режимы. Вы можете отключить любой из них в настройках. А еще вы можете использовать клавиатуру и трекболл для управления. Если вы хотите вводить значения через клавиатуру, то нажимайте цифры с alt или shift.</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Выбранная папка: %s.</item>
         <item quantity="few">Выбранные папки: %s.</item>
         <item quantity="many">Выбранные папки: %s.</item>

@@ -21,16 +21,16 @@ package org.moire.opensudoku.gui.exporting
 import android.content.Context
 import android.util.Log
 import android.util.Xml
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import org.moire.opensudoku.db.ALL_IDS
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.ProgressUpdater
-import org.moire.opensudoku.gui.PuzzleExportActivity.Companion.ALL_IDS
+import org.moire.opensudoku.gui.FolderTaskModel
 import org.moire.opensudoku.gui.Tag
 import org.xmlpull.v1.XmlSerializer
 import java.io.BufferedWriter
@@ -38,27 +38,11 @@ import java.io.IOException
 import java.io.OutputStreamWriter
 import java.io.Writer
 
-class FileExportTask {
-	/**
-	 * Occurs when export is finished.
-	 */
-	var onExportFinishedListener: (suspend (FileExportTaskResult?) -> Unit)? = null
-
-	internal suspend fun exportToFile(context: Context, params: FileExportTaskParams, progressUpdater: ProgressUpdater) {
-		withContext(Dispatchers.IO) {
-			val result = saveToFile(params, context, progressUpdater)
-			launch {
-				onExportFinishedListener?.invoke(result)
-			}
-		}
-	}
-
-	private fun saveToFile(exportParams: FileExportTaskParams, context: Context, progressUpdater: ProgressUpdater): FileExportTaskResult {
+class ExportTask(val exportParams: ExportTaskParams) : FolderTaskModel() {
+	private fun saveToFile(exportParams: ExportTaskParams, context: Context): Boolean {
 		requireNotNull(exportParams.folderId) { "'folderId' param must be set" }
 		requireNotNull(exportParams.fileOutputStream) { "Output stream cannot be null" }
-		val result = FileExportTaskResult()
-		result.isSuccess = true
-		result.filename = exportParams.filename
+		var isSuccess = true
 		var writer: Writer? = null
 		try {
 			val serializer = Xml.newSerializer()
@@ -69,46 +53,49 @@ class FileExportTask {
 			serializer.attribute("", "version", FILE_EXPORT_VERSION)
 
 			SudokuDatabase(context, true).use { db ->
-				serializeFolders(db, serializer, exportParams.folderId!!, exportParams.puzzleId ?: ALL_IDS, progressUpdater)
+				serializePuzzles(db, serializer, exportParams.folderId!!, exportParams.puzzleId ?: ALL_IDS)
 			}
 
 			serializer.endTag("", "opensudoku")
 			serializer.endDocument()
 		} catch (e: IOException) {
 			Log.e(javaClass.simpleName, "Error while exporting file.", e)
-			result.isSuccess = false
-			return result
+			isSuccess = false
 		} finally {
-			if (writer != null) {
-				try {
-					writer.close()
-				} catch (e: IOException) {
-					Log.e(javaClass.simpleName, "Error while exporting file.", e)
-					result.isSuccess = false
-				}
+			try {
+				writer?.close()
+			} catch (e: IOException) {
+				Log.e(javaClass.simpleName, "Error while exporting file.", e)
+				isSuccess = false
 			}
 		}
-		return result
+		return isSuccess
 	}
 
-	private fun serializeFolders(db: SudokuDatabase, serializer: XmlSerializer, folderId: Long, gameId: Long = ALL_IDS, progressUpdater: ProgressUpdater) {
+	private fun serializePuzzles(db: SudokuDatabase, serializer: XmlSerializer, folderId: Long, gameId: Long = ALL_IDS) {
 		val folderList: List<FolderInfo> = if (folderId == -1L) db.getFolderList() else listOf(db.getFolderInfo(folderId)!!)
 		for (folder in folderList) {
+			if (isCancelled) {
+				break
+			}
 			serializer.startTag("", Tag.FOLDER)
 			serializer.attribute("", Tag.NAME, folder.name)
 			serializer.attribute("", Tag.CREATED, folder.created.toString())
-			progressUpdater.titleParam = folder.name
+			titleParam = folder.name
 
-			var exportedCount = 0
 			if (gameId == ALL_IDS) {
-				db.getPuzzleListCursor(folder.id).forEach { cursor ->
-					serializeGame(serializer, extractSudokuGameFromCursorRow(cursor, false)!!)
-					exportedCount += 1
-					progressUpdater.currentValue = exportedCount
-					progressUpdater.maxValue = cursor.count
+				with(db.getPuzzleListCursor(folder.id)) {
+					maxValue = count
+					forEach { cursor ->
+						if (isCancelled) return@forEach
+						serializeGame(serializer, extractSudokuGameFromCursorRow(cursor, false)!!)
+						currentValue += 1
+					}
 				}
 			} else {
+				maxValue = 1
 				serializeGame(serializer, db.getPuzzle(gameId, false)!!)
+				currentValue = 1
 			}
 
 			serializer.endTag("", Tag.FOLDER)
@@ -126,6 +113,13 @@ class FileExportTask {
 		serializer.attribute("", Tag.USER_NOTE, game.userNote)
 		serializer.attribute("", Tag.COMMAND_STACK, game.commandStack.serialize())
 		serializer.endTag("", Tag.GAME)
+	}
+
+	override suspend fun run(context: Context, onTaskFinished: (Long, Boolean, String) -> Unit) {
+		CoroutineScope(Dispatchers.IO).launch {
+			val isSuccess = saveToFile(exportParams, context)
+			onTaskFinished(0, isSuccess, exportParams.filename!!)
+		}
 	}
 
 	companion object {

@@ -1,3 +1,11 @@
+**4.3.7**
+
+- New "Hint" strategy (Empty Rectangle). \[Rainer Popella\]
+- Application responsiveness improved \[Bart Uliasz\]
+- Import/export screen rotation issues and cancellation on back button fix \[Bart Uliasz\]
+- Folder list update fix \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz\]
+
 **4.3.6**
 
 - New translation to Finnish! \[Joonas Reinholm\]

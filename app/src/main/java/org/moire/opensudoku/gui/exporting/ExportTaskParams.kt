@@ -20,7 +20,7 @@ package org.moire.opensudoku.gui.exporting
 
 import java.io.OutputStream
 
-class FileExportTaskParams {
+class ExportTaskParams {
 	/**
 	 * Id of folder to export. Set to -1, if you want to export all folders.
 	 */

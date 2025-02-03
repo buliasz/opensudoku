@@ -50,8 +50,7 @@ import java.util.Date
 /**
  * Handles import of .opensudoku files.
  */
-class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
-
+class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : ImportTask(importStrategy) {
 	override suspend fun processImport(context: Context) {
 		val streamReader: InputStreamReader = if (uri.scheme == "content") {
 			val contentResolver = context.contentResolver
@@ -74,7 +73,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		var eventType = parser.eventType
 		var rootTag: String
 
-		while (eventType != XmlPullParser.END_DOCUMENT) {
+		while (eventType != XmlPullParser.END_DOCUMENT && !isCancelled) {
 			if (eventType == XmlPullParser.START_TAG) {
 				rootTag = parser.name
 				if (rootTag == "opensudoku") {
@@ -110,12 +109,13 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		var lastTag: String
 		val existingPuzzles = HashMap<String, Long>()
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
+		titleParam = folderInfo.name
 
-		if (importStrategy==ImportStrategyTypes.NoDup) {
+		if (importStrategy== ImportStrategyTypes.NoDup) {
 			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
 		}
 
-		while (eventType != XmlPullParser.END_DOCUMENT) {
+		while (eventType != XmlPullParser.END_DOCUMENT && !isCancelled) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
 				if (lastTag == Tag.FOLDER) {
@@ -123,6 +123,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						parser.getAttributeValue(null, Tag.NAME),
 						parser.getAttributeValue(null, Tag.CREATED).toLong()
 					)
+					titleParam = folderInfo.name
 					if (importStrategy != ImportStrategyTypes.NoDup) {
 						val folderId = ensureFolder(folderInfo)
 						existingPuzzles.clear()
@@ -149,7 +150,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 								updateDatabase4ImportStrategySync(this,existingPuzzles,folderInfo)
 						}
 					}
-					progressUpdate.maxValue = importedCount + updatedCount + duplicatesCount
+					currentValue = importedCount + updatedCount + duplicatesCount
 				}
 			}
 			eventType = parser.next()
@@ -227,11 +228,11 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		val existingPuzzles = HashMap<String, Long>()
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 
-		if (importStrategy==ImportStrategyTypes.NoDup) {
+		if (importStrategy == ImportStrategyTypes.NoDup) {
 			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
 		}
 
-		while (eventType != XmlPullParser.END_DOCUMENT) {
+		while (eventType != XmlPullParser.END_DOCUMENT && !isCancelled) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
 				if (lastTag == Tag.FOLDER) {
@@ -266,7 +267,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 
 						}
 					}
-					progressUpdate.maxValue = importedCount + updatedCount + duplicatesCount
+					currentValue = importedCount + updatedCount + duplicatesCount
 				}
 			}
 			eventType = parser.next()
@@ -291,18 +292,15 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		// default value for the case that the 'created' tag is missing
 		fileCreated = Instant.now().toEpochMilli()
 
-		progressUpdate.maxValue = 0
-		progressUpdate.currentValue = 0
-
 		// read all data from import file
-		while (eventType != XmlPullParser.END_DOCUMENT) {
+		while (eventType != XmlPullParser.END_DOCUMENT && !isCancelled) {
 			if (eventType == XmlPullParser.START_TAG) {
 				lastTag = parser.name
 				if (lastTag == "game") {
 					val cellsValues = parser.getAttributeValue(null, "data")
 					if (cellsValues.length == 81 && cellsValues.isDigitsOnly()) {
 						newPuzzlesOriginalValues.add(cellsValues)
-						progressUpdate.maxValue = newPuzzlesOriginalValues.size
+						maxValue = newPuzzlesOriginalValues.size
 					}
 				}
 			} else if (eventType == XmlPullParser.END_TAG) {
@@ -337,6 +335,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		// loop over puzzle list
 		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
 		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
+			if (isCancelled) break
 			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
@@ -356,7 +355,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 					duplicatesCount += 1  // = skipped
 				}
 			}
-			progressUpdate.currentValue += 1
+			currentValue += 1
 		}
 	}
 
