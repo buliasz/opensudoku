@@ -119,11 +119,9 @@
     <string name="game_settings">遊戲設定</string>
     <string name="highlight_indirectly_wrong_values">突顯間接錯誤的值</string>
     <string name="show_hints_summary">顯示提示引導你使用應用程式。</string>
-    <string name="importing_from">從 %s 匯入謎題</string>
-    <string name="importing_status">已匯入%1$d/%2$d 個謎題…</string>
-    <string name="import_puzzles_found">找到 %d 個謎題…</string>
+    <string name="found_n_puzzles">找到 %d 個謎題…</string>
     <string name="checking_duplicates">正在檢查已存在的數獨謎題…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="other">目標資料夾：%s。</item>
     </plurals>
     <string name="show_time">顯示時間</string>

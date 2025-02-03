@@ -32,10 +32,10 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
@@ -60,11 +60,13 @@ import org.moire.opensudoku.utils.getSerializableUniversal
 import java.io.Serializable
 import kotlin.collections.component1
 import kotlin.collections.component2
+import kotlin.getValue
 
 class SudokuPlayActivity : ThemedActivity() {
+	val viewModel: DbKeeperViewModel by viewModels()
+	var isInitialized = false
     private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
 	private lateinit var sudokuGame: SudokuGame
-	private lateinit var database: SudokuDatabase
 	private lateinit var rootLayout: ViewGroup
 	private lateinit var sudokuBoard: SudokuBoardView
 	private lateinit var optionsMenu: Menu
@@ -139,17 +141,6 @@ class SudokuPlayActivity : ThemedActivity() {
 		playTone(ToneGenerator.TONE_SUP_ERROR)
 	}
 
-	private fun playTone(toneType: Int) {
-		if (!bellEnabled) {
-			return
-		}
-		val audioService = getSystemService(AUDIO_SERVICE)
-		if (audioService is AudioManager && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
-		}
-	}
-
 	private val onSelectedNumberChangedListener: (Int) -> Unit = {
 		sudokuBoard.highlightedValue = it
 		sudokuBoard.clearCellSelection()
@@ -161,58 +152,61 @@ class SudokuPlayActivity : ThemedActivity() {
 		setContentView(R.layout.sudoku_play)
 		rootLayout = findViewById(R.id.play_root_layout)
 		sudokuBoard = findViewById(R.id.play_board_view)
-		database = SudokuDatabase(applicationContext, false)
 		hintsQueue = HintsQueue(this)
 		gameTimer = GameTimer(this)
 
-		// create sudoku game instance
-		if (savedInstanceState == null) {
-			// activity runs for the first time, read game from database
-			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-			database.getPuzzle(sudokuGameID, false).run {
-				if (this == null) {
-					Toast.makeText(applicationContext, getString(R.string.error_could_not_find_puzzle_in_database), Toast.LENGTH_LONG).show()
-					Log.e(javaClass.simpleName, "Puzzle ID $sudokuGameID not found in the database")
-					finish()
-					return@onCreate
-				}
-				sudokuGame = this
-			}
-		} else {
-			// activity has been running before, restore its state
-			sudokuGame = SudokuGame.createEmptyGame(false)
-			sudokuGame.restoreState(savedInstanceState)
-			gameTimer.restoreState(savedInstanceState)
-		}
-
-		// save our most recently played puzzle
-		GameSettings(applicationContext).recentlyPlayedPuzzleId = sudokuGame.id
-		if (sudokuGame.state == SudokuGame.GAME_STATE_NOT_STARTED) {
-			sudokuGame.start()
-		} else if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
-			sudokuGame.resume()
-		}
-		if (sudokuGame.state == SudokuGame.GAME_STATE_COMPLETED) {
-			sudokuBoard.isReadOnlyPreview = true
-		}
-		sudokuBoard.setGame(sudokuGame)
-		sudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
-		sudokuGame.onHasUndoChangedListener = ::updateUndoButtonState
-		sudokuGame.onPuzzleSolvedListener = onSolvedListener
-		sudokuGame.onDigitFinishedManuallyListener = onDigitFinishedListener
-		sudokuGame.onInvalidDigitEnteredListener = onInvalidDigitEntryListener
-		hintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
-		imControlPanel = findViewById(R.id.input_methods)
-		imControlPanel.initialize(sudokuBoard, sudokuGame, hintsQueue)
-		imControlPanelStatePersister = IMControlPanelStatePersister(this)
-		imPopup = imControlPanel.imPopup
-		imInsertOnTap = imControlPanel.imInsertOnTap
-		imSelectOnTap = imControlPanel.imSelectOnTap
-		if (!sudokuBoard.isReadOnlyPreview) selectCell(sudokuGame.lastCommandCell)
-
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }
 
-		registerDialogsListeners()
+		viewModel.initDb(applicationContext, false) { db ->
+			// create sudoku game instance
+			if (savedInstanceState == null) {
+				// activity runs for the first time, read game from database
+				val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
+				db.getPuzzle(sudokuGameID, false).apply {
+					if (this == null) {
+						Toast.makeText(applicationContext, getString(R.string.error_could_not_find_puzzle_in_database), Toast.LENGTH_LONG).show()
+						Log.e(javaClass.simpleName, "Puzzle ID $sudokuGameID not found in the database")
+						finish()
+						return@initDb
+					}
+					sudokuGame = this
+				}
+			} else {
+				// activity has been running before, restore its state
+				sudokuGame = SudokuGame.createEmptyGame(false)
+				sudokuGame.restoreState(savedInstanceState)
+				gameTimer.restoreState(savedInstanceState)
+			}
+
+			// save our most recently played puzzle
+			GameSettings(applicationContext).recentlyPlayedPuzzleId = sudokuGame.id
+			if (sudokuGame.state == SudokuGame.GAME_STATE_NOT_STARTED) {
+				sudokuGame.start()
+			} else if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
+				sudokuGame.resume()
+			}
+			if (sudokuGame.state == SudokuGame.GAME_STATE_COMPLETED) {
+				sudokuBoard.isReadOnlyPreview = true
+			}
+			sudokuBoard.setGame(sudokuGame)
+			sudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
+			sudokuGame.onHasUndoChangedListener = ::updateUndoButtonState
+			sudokuGame.onPuzzleSolvedListener = onSolvedListener
+			sudokuGame.onDigitFinishedManuallyListener = onDigitFinishedListener
+			sudokuGame.onInvalidDigitEnteredListener = onInvalidDigitEntryListener
+			hintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
+			imControlPanel = findViewById(R.id.input_methods)
+			imControlPanel.initialize(sudokuBoard, sudokuGame, hintsQueue)
+			imControlPanelStatePersister = IMControlPanelStatePersister(this)
+			imPopup = imControlPanel.imPopup
+			imInsertOnTap = imControlPanel.imInsertOnTap
+			imSelectOnTap = imControlPanel.imSelectOnTap
+			if (!sudokuBoard.isReadOnlyPreview) selectCell(sudokuGame.lastCommandCell)
+
+			registerDialogsListeners()
+			isInitialized = true
+			onResume()
+		}
 	}
 
 	private fun registerDialogsListeners() {
@@ -314,6 +308,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	override fun onResume() {
 		super.onResume()
 
+		if (!isInitialized) return
 		// read game settings
 		val settings = GameSettings(applicationContext)
 		val screenPadding = settings.screenBorderSize
@@ -371,15 +366,10 @@ class SudokuPlayActivity : ThemedActivity() {
 		super.onPause()
 
 		// we will save game to the database as we might not be able to get back
-		database.updatePuzzle(sudokuGame)
+		viewModel.db!!.updatePuzzle(sudokuGame)
 		gameTimer.stop()
 		imControlPanel.pause()
 		imControlPanelStatePersister.saveState(imControlPanel)
-	}
-
-	override fun onDestroy() {
-		super.onDestroy()
-		database.close()
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -583,6 +573,17 @@ class SudokuPlayActivity : ThemedActivity() {
 			title = playingDurationFormatter.format(sudokuGame.playingDuration)
 		} else {
 			setTitle(R.string.app_name)
+		}
+	}
+
+	private fun playTone(toneType: Int) {
+		if (!bellEnabled) {
+			return
+		}
+		val audioService = getSystemService(AUDIO_SERVICE)
+		if (audioService is AudioManager && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
+			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
 		}
 	}
 

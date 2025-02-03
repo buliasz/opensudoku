@@ -32,7 +32,6 @@
     <string name="edit_note">Editar notas</string>
     <string name="add_folder">Añadir carpeta</string>
     <string name="import_title">Importar</string>
-    <string name="importing_from">Importar puzles desde %s</string>
     <string name="about">Sobre</string>
     <string name="error">Error</string>
     <string name="rename_folder">Renombrar carpeta</string>
@@ -112,7 +111,7 @@
     <string name="puzzle_inserted">Nuevo puzle guardado</string>
     <string name="puzzle_updated">Puzle actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Carpeta de destino: %s.</item>
         <item quantity="many">Carpetas de destino: %s.</item>
         <item quantity="other">Carpetas de destino: %s.</item>
@@ -129,7 +128,6 @@
     <string name="export">Exportar</string>
     <string name="export_folder">Exportar carpeta</string>
     <string name="export_all_folders">Exportar todas las carpetas</string>
-    <string name="importing_status">Importando puzles %1$d/%2$d…</string>
     <string name="exporting">Desde la carpeta \'%s\'…</string>
     <string name="exported_num">Puzles exportados %1$d/%2$d…</string>
     <string name="unknown_export_error">Error desconocido exportando puzles</string>
@@ -245,7 +243,7 @@
     <string name="pref_even_summary">Celdas en cajas pares de 3x3</string>
     <string name="do_you_want_to_save_anyway">Presione OK si desea guardarlo de todos modos.</string>
     <string name="press_ok_to_save">Presione OK para guardar el puzle.</string>
-    <string name="import_puzzles_found">Encontrados %d puzles…</string>
+    <string name="found_n_puzzles">Encontrados %d puzles…</string>
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
     <string name="folder_name">Nombre de la carpeta</string>

@@ -38,6 +38,7 @@ import java.util.concurrent.Executors
 
 /**
  * Wrapper around OpenSudoku's database.
+ * Should not call the constructor from the application main thread as it may block it until DB is opened.
  * You have to close connection when you're done with the database.
  */
 class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {

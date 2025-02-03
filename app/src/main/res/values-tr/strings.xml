@@ -32,7 +32,6 @@
     <string name="edit_note">Notu Düzenle</string>
     <string name="add_folder">Klasör Ekle</string>
     <string name="import_title">İçeri Aktar</string>
-    <string name="importing_from">%s\'den bulmacaları içe aktarma</string>
     <string name="about">Hakkında</string>
     <string name="error">Hata</string>
     <string name="rename_folder">Klasörün İsmini Değiştir</string>
@@ -108,7 +107,7 @@
     <string name="puzzle_inserted">Yeni bulmaca kaydedildi</string>
     <string name="puzzle_updated">Bulmaca güncellendi</string>
     <string name="checking_duplicates">Mevcut Sudoku bulmacalarını kontrol etmek…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Bulmacalar %s klasörüne kaydedildi.</item>
         <item quantity="other">Bulmacalar %s klasörüne kaydedildi.</item>
     </plurals>
@@ -123,7 +122,6 @@
     <string name="export">Dışarı Aktar</string>
     <string name="export_folder">Klasörü Dışarı Aktar</string>
     <string name="export_all_folders">Klasörleri Dışarı Aktar</string>
-    <string name="importing_status">Bulmacalar içeri aktarılıyor %1$d/%2$d…</string>
     <string name="exporting">\'%s\' klasöründen…</string>
     <string name="exported_num">Dışa aktarılan %1$d/%2$d bulmacalar…</string>
     <string name="unknown_export_error">Bulmacalar dışa aktarılırken bilinmeyen bir hata oluştu</string>
@@ -237,7 +235,7 @@
     <string name="pref_even_summary">Çift sayılı 3x3 kutulardaki hücreler</string>
     <string name="do_you_want_to_save_anyway">Yine de kaydetmek istiyorsanız Tamam\'a basın.</string>
     <string name="press_ok_to_save">Bulmacayı kaydetmek için Tamam\'a basın.</string>
-    <string name="import_puzzles_found">%d bulmaca bulundu…</string>
+    <string name="found_n_puzzles">%d bulmaca bulundu…</string>
     <string name="folder_already_exists">Bu ada sahip klasör zaten var. Lütfen benzersiz klasör adı kullanın.</string>
     <string name="sudoku_board_widget">Sudoku tahtası widget\'ı</string>
     <string name="folder_name">Klasör adı</string>

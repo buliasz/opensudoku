@@ -32,7 +32,6 @@
     <string name="edit_note">编辑笔记</string>
     <string name="add_folder">添加分类</string>
     <string name="import_title">导入</string>
-    <string name="importing_from">从 %s 导入拼图</string>
     <string name="about">关于</string>
     <string name="error">错误</string>
     <string name="rename_folder">重命名分类</string>
@@ -107,7 +106,7 @@
     <string name="puzzle_inserted">新谜题已保存</string>
     <string name="puzzle_updated">谜题已更新</string>
     <string name="checking_duplicates">正在检查现有的数独谜题…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="other">目标分类：%s。</item>
     </plurals>
     <string name="no_puzzles_found">没有发现谜题</string>
@@ -122,7 +121,6 @@
     <string name="export">导出</string>
     <string name="export_folder">导出分类</string>
     <string name="export_all_folders">导出所有分类</string>
-    <string name="importing_status">导入谜题 %1$d/%2$d…</string>
     <string name="exporting">从文件夹 \'%s\'…</string>
     <string name="exported_num">导出了 %1$d/%2$d 的谜题…</string>
     <string name="unknown_export_error">导出谜题时发生未知错误</string>
@@ -234,7 +232,7 @@
     <string name="pref_even_summary">偶数 3x3 框中的单元格</string>
     <string name="do_you_want_to_save_anyway">如果您仍然想保存它，请按 OK。</string>
     <string name="press_ok_to_save">按 OK 保存谜题。</string>
-    <string name="import_puzzles_found">找到 %d 谜题…</string>
+    <string name="found_n_puzzles">找到 %d 谜题…</string>
     <string name="folder_already_exists">具有此名称的文件夹已存在。请使用唯一的文件夹名称。</string>
     <string name="sudoku_board_widget">数独板小部件</string>
     <string name="folder_name">文件夹名称</string>

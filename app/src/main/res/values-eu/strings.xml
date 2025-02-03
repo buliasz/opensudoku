@@ -32,7 +32,6 @@
     <string name="edit_note">Editatu oharra</string>
     <string name="add_folder">Gehitu karpeta</string>
     <string name="import_title">Inportatu</string>
-    <string name="importing_from">%s-etik buru-hauskagarriak inportatzea</string>
     <string name="about">Honi buruz</string>
     <string name="error">Errorea</string>
     <string name="rename_folder">Berrizendatu karpeta</string>
@@ -110,7 +109,7 @@
     <string name="puzzle_inserted">Sudoku berriak gorde dira</string>
     <string name="puzzle_updated">Sudokua eguneratu da</string>
     <string name="checking_duplicates">Sudokuren buru-hausgarriak aztertuz…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Sudokuak %s karpetan gorde dira</item>
         <item quantity="other">Sudokuak %s karpetan gorde dira</item>
     </plurals>
@@ -127,7 +126,6 @@
     <string name="export">Esportatu</string>
     <string name="export_folder">Esportatu karpeta</string>
     <string name="export_all_folders">Esportatu karpeta guztiak</string>
-    <string name="importing_status">Sudokuak inportatzen %1$d/%2$d…</string>
     <string name="exporting">Karpetatik \'%s\'…</string>
     <string name="exported_num">Esportatutako buru-hausturak %1$d/%2$d…</string>
     <string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>
@@ -242,7 +240,7 @@
     <string name="pref_even_summary">Zeilak 3x3-ko kaxa bikoietan</string>
     <string name="do_you_want_to_save_anyway">Presione OK, dena dela, gorde nahi baduzu.</string>
     <string name="press_ok_to_save">Presione OK buru-hauskagailua gordetzeko.</string>
-    <string name="import_puzzles_found">Aurkituta %d rompecabezas…</string>
+    <string name="found_n_puzzles">Aurkituta %d rompecabezas…</string>
     <string name="folder_already_exists">Izen honekin karpeta existitzen da. Erabil ezazu karpeta bakar baten izena.</string>
     <string name="sudoku_board_widget">Sudoku taulako Widgeta</string>
     <string name="folder_name">Karpetaren izena</string>

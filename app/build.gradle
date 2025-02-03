@@ -7,8 +7,8 @@ android {
 		applicationId 'org.moire.opensudoku'
 		minSdk 26
 		targetSdk 34
-		versionCode 20250124
-		versionName '4.3.6'
+		versionCode 20250203
+		versionName '4.3.7'
 
 		vectorDrawables.useSupportLibrary true
 	}
@@ -72,13 +72,6 @@ android {
 		buildConfig true
 	}
 	compileSdk 34
-}
-
-// See https://stackoverflow.com/questions/69817925/problem-duplicate-class-androidx-lifecycle-viewmodel-found-in-modules
-configurations {
-	configureEach {
-		exclude group: 'androidx.lifecycle', module: 'lifecycle-viewmodel-ktx'
-	}
 }
 
 dependencies {

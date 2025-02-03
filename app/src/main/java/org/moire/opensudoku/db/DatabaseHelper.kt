@@ -35,8 +35,8 @@ import java.time.Instant
 /**
  * This class helps open, create, and upgrade the database file.
  */
-class DatabaseHelper internal constructor(private val context: Context) :
-	SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+class DatabaseHelper internal constructor(private val context: Context)
+	: SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 	override fun onCreate(db: SQLiteDatabase) {
 		createPuzzlesTable(db)
 		db.execSQL(
