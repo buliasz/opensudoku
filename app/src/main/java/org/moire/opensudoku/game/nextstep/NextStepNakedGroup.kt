@@ -40,26 +40,8 @@ open class NextStepNakedGroup(
 	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
 
 	override fun search(): Boolean {
-		error("Methode 'search()' without parameter size in not in use in this subclass 'NextStepNakedGroup'!")
+		error("Methode 'search()' is not in use in this subclass 'NextStepNakedGroup'!")
 		return false
-	}
-
-	fun findNextStep(size: Int): Boolean {
-		when (size) {
-			2 -> { // Naked Pair / Locked Pair
-				return checkForNakedGroup(2)
-			}
-			3 -> { // Naked Triple / Locked Triple
-				return checkForNakedGroup(3)
-			}
-			4 -> { // Naked Quad
-				return checkForNakedGroup(4)
-			}
-			else -> {
-				error("Parameter size in Methode 'findNextStep(size)' must be between 2 and 4")
-				return false
-			}
-		}
 	}
 
 	/** Strategy: Naked Group  ->  Naked pair / triple / quad  or  Locked pair / triple
@@ -113,6 +95,11 @@ open class NextStepNakedGroup(
 	 *     -> use the name LOCKED only if a candidate can be removed by the additional cells
 	 */
 	protected fun checkForNakedGroup(groupSize: Int): Boolean {
+
+		if (groupSize < 2 || groupSize > 4) {
+			error("groupSize must be between 2 and 4")
+			return false
+		}
 
 		// loop over all house types
 		forHouseType@ for (houseType in HouseTypes.entries) {

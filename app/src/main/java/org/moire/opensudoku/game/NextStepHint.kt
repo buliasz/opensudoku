@@ -33,13 +33,6 @@
  *  Strategies used to reduce the candidates and to find a value for a cell:
  *
  *
- * 	- Check for hidden pair
- * 			"Hidden Pair: {2,4} -> (c3) / [r4c3,r5c3]"
- * 			"-> remove 3 from [r5c3]"
- * 			"-> remove 5 from [r4c3]"
- * 			"-> remove 6 from [r4c3,r5c3]"
- * 			"-> remove 7 from [r5c3]"
- *
  * 	- Check for pointing pairs and triples
  * 			"Pointing Pair: {8} -> (b2,c4) / [r1c4,r3c4]"
  * 		    "-> remove {8} from [r6c4]"
@@ -51,16 +44,6 @@
  * 		    "-> remove {4} from [r1c2,r2c2]
  * 			"Claiming Triple: {4} -> (b2,r1) / [r1c4,r1c5,r1c6]
  * 		    "-> remove {4} from [r2c4,r3c4]
- *
- * 	- Check for hidden triples
- * 			"Hidden Triple: {2,4,5} -> (b7) / [r8c2,r9c2,r9c3]"
- * 			"-> remove 1 from [r9c2]"
- * 			"-> remove 6 from [r9c3]"
- *
- * 	- Check for hidden quads
- * 			"Hidden Quad: {2,4,5,8} -> (b8) / [r7c5,r7c6,r8c5r8c6]"
- * 			"-> remove {3} from [r7c5]"
- * 			"-> remove {6} from [r7c5,r8c5]"
  *
  * 	- Check for x-wings, row (R) and column (C)
  *          "X-Wing (R): {5} -> [r2c1,r2c5,r5c1,r5c5]"
@@ -165,10 +148,6 @@
  *  - ...
  *
  *  - implemented:
- *  	- hidden group
- * 	 		- hidden pair
- *  		- hidden triples
- *  		- hidden quads
  *  	- pointing pairs and triples  (line -> box reduction) Locked Candidates Type 1
  *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
  *  	- x-wings (basic fish 2x2)
@@ -222,7 +201,10 @@ import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellMarks
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellRowAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellsSeenByCells
 import org.moire.opensudoku.game.nextstep.NextStepFullHouse
+import org.moire.opensudoku.game.nextstep.NextStepHiddenPair
+import org.moire.opensudoku.game.nextstep.NextStepHiddenQuad
 import org.moire.opensudoku.game.nextstep.NextStepHiddenSingle
+import org.moire.opensudoku.game.nextstep.NextStepHiddenTriple
 import org.moire.opensudoku.game.nextstep.NextStepMissingCandidate
 import org.moire.opensudoku.game.nextstep.NextStepNakedPair
 import org.moire.opensudoku.game.nextstep.NextStepNakedQuad
@@ -291,7 +273,10 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepNakedPair(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-		//	&& !checkForHiddenPair()
+		// check for Hidden Pair -> Hidden Group with size 2
+		nextStep = NextStepHiddenPair(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
 		//	&& !checkForPointingPairsTriples()
 		//	&& !checkForClaimingPairsTriples()
 
@@ -299,21 +284,27 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepNakedTriple(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-		//	&& !checkForHiddenTriple()
+		// check for Hidden Triple -> Hidden Group with size 3
+		nextStep = NextStepHiddenTriple(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Naked Quad -> Naked Group with size 4
 		nextStep = NextStepNakedQuad(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for Hidden Quad -> Hidden Group with size 4
+		nextStep = NextStepHiddenQuad(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
 
 		if (!false //  !checkForNakedPair() //inc. Locked Pair
-			&& !checkForHiddenPair()
+			//&& !checkForHiddenPair()
 			&& !checkForPointingPairsTriples()
 			&& !checkForClaimingPairsTriples()
 			//&& !checkForNakedTriple() //inc. Locked Triple
-			&& !checkForHiddenTriple()
+			//&& !checkForHiddenTriple()
 			//&& !checkForNakedQuad()
-			&& !checkForHiddenQuad()
+			//&& !checkForHiddenQuad()
 			&& !checkForFishBasic2nXwing()
 			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
 			&& !checkForTurbotSkyscraper()
@@ -339,125 +330,6 @@ class NextStepHint(private val context: Context,
 
 	/** Strategies
 	 */
-
-
-	private fun checkForHiddenPair(): Boolean = checkForHiddenGroup(2)
-
-	private fun checkForHiddenTriple(): Boolean = checkForHiddenGroup(3)
-
-	private fun checkForHiddenQuad(): Boolean = checkForHiddenGroup(4)
-
-	private fun checkForHiddenGroup(groupSize: Int): Boolean {
-
-		/** Hidden pair / triple / quad
-		 * If there are 2/3/4 cells in a house (in a row, column, or box) in which 2/3/4 candidates
-		 * do not appear anywhere outside of those cells in the same house, those candidates
-		 * must be inserted into those 2/3/4 cells. These cell should contain also other candidates.
-		 * These other candidates can therefore be deleted from these two cells.
-		 *
-		 *  groupSize ... 2 = pair | 3 = triple | 4 = quad
-		 */
-
-		val strategyName =
-			when(groupSize) {
-				2 -> context.getString(R.string.hint_strategy_hidden_pair)
-				3 -> context.getString(R.string.hint_strategy_hidden_triple)
-				4 -> context.getString(R.string.hint_strategy_hidden_quad)
-				else -> "Hidden Group with a size of $groupSize !"
-			}
-
-		// loop over all house types
-		for (houseType in HouseTypes.entries) {
-
-			// get all houses for the house types
-			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> board.getHousesRows()
-				HouseTypes.COL -> board.getHousesColumns()
-				HouseTypes.BOX -> board.getHousesSectors()
-			}
-
-			// loop over all houses
-			forHouse@ for (houseCells in houseCellsArray) {
-
-				// create a list with needed solution values (= allowed candidates)
-				var allowedCandidates = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
-				houseCells.cells
-					.filter { it.value != 0 }
-					.forEach { allowedCandidates = allowedCandidates.minus(it.value) }
-
-				// enough candidates to have a hidden group ?
-				if (allowedCandidates.size <= groupSize) continue@forHouse
-
-				// create a list with all group combinations
-				val groupCombinations = combinations(allowedCandidates.toList(), groupSize).toList()
-
-				// loop over group combinations to find a hidden group
-				forGroupCombination@ for (groupCombination in groupCombinations) {
-					// loop over unsolved cells in a house
-					// search for each number in the group the cells with such a candidate
-					val numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-					for (cell in houseCells.cells) {
-						if (cell.value != 0) continue // cell solved
-						for (number in groupCombination) {
-							if (cell.centralMarks.hasNumber(number)) {
-								val numberCells = numberCellsMap.getOrDefault(number, mutableListOf())
-								numberCells.add(cell)
-								numberCellsMap[number] = numberCells
-								// a number should not be in more cells than group size
-								if (numberCells.size > groupSize) continue@forGroupCombination
-							}
-						}
-					}
-
-					// create a list of the cells found
-					val cellsFound = numberCellsMap.values.flatten().toSet().toList()
-
-					// the count of cells found must be equal to the group size
-					if (cellsFound.size != groupSize) continue@forGroupCombination
-
-					// get actions
-					var removeCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-					for (cell in cellsFound) {
-						val candidates = cell.centralMarks.marksValues.filter { it !in groupCombination }
-						for (candidate in candidates) {
-							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf())
-							removeCells.add(cell)
-							removeCellsMap[candidate] = removeCells
-						}
-					}
-
-					removeCellsMap = removeCellsMap.toSortedMap()
-
-					if (removeCellsMap.isNotEmpty()) {
-						// User can remove candidates
-						val msgValues = "{${groupCombination.joinToString(",")}}"
-						val msgCells = "(${houseType.houseAdr(houseCells.cells[0])}) / ${getCellAdrList(cellsFound)}"
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { hintMessage = strategyName }
-							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
-							HintLevels.LEVEL3 -> {
-								hintMessage =  "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								removeCellsMap.forEach { (number, cells) ->
-									hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cells))
-									hintMessage += "\n"
-								}
-								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
-							}
-						}
-						return true
-					}
-				}
-			}
-		}
-		return false
-	}
 
 	private fun checkForPointingPairsTriples(): Boolean {
 
