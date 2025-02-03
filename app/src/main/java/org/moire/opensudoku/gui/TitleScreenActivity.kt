@@ -24,6 +24,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
+import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.moire.opensudoku.R
@@ -38,13 +39,16 @@ import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import java.time.Instant
 import java.time.LocalDate
+import kotlin.getValue
 
 private var firstOnCreate: Boolean = true
 
 class TitleScreenActivity : ThemedActivity() {
+	val viewModel: DbKeeperViewModel by viewModels()
 	private lateinit var resumeButton: Button
 	private lateinit var challengeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
+	private var isInitialized = false
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -53,8 +57,6 @@ class TitleScreenActivity : ThemedActivity() {
 		challengeButton = findViewById(R.id.challenge_button)
 		val puzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
 		val settingsButton = findViewById<Button>(R.id.settings_button)
-		setupChallengeButton()
-		setupResumeButton()
 		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
 		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
 		aboutDialog = AboutDialogFragment()
@@ -70,38 +72,39 @@ class TitleScreenActivity : ThemedActivity() {
 			}
 			firstOnCreate = false
 		}
+
+		viewModel.initDb(this, true) { db ->
+			isInitialized = true
+			onResume()
+		}
 	}
 
-	private fun canResume(sudokuGameID: Long): Boolean {
-		val sudokuGame = SudokuDatabase(applicationContext, true).use { db ->
-			db.getPuzzle(sudokuGameID, false) ?: return@canResume false
-		}
+	private fun canResume(db: SudokuDatabase, sudokuGameID: Long): Boolean {
+		val sudokuGame = db.getPuzzle(sudokuGameID, false) ?: return false
 		return sudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
 	}
 
-	private fun ensureDecemberChallengePuzzle(): Long {
-		SudokuDatabase(applicationContext, true).use { db ->
-			val xmasPuzzleValues = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
-			val xmasPuzzle = db.findPuzzle(xmasPuzzleValues, false)
-			if (xmasPuzzle != null) {
-				return@ensureDecemberChallengePuzzle xmasPuzzle.id
-			}
+	private fun ensureDecemberChallengePuzzle(db: SudokuDatabase): Long {
+		val xmasPuzzleValues = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
+		val xmasPuzzle = db.findPuzzle(xmasPuzzleValues, false)
+		if (xmasPuzzle != null) {
+			return xmasPuzzle.id
+		}
 
-			val challengeFolderInfo = db.insertFolder(getString(R.string.challenge), 0)
-			val (newBoard, _) = SudokuBoard.deserialize(xmasPuzzleValues, false)
-			SudokuGame(newBoard).run {
-				state = GAME_STATE_NOT_STARTED
-				created = Instant.now().toEpochMilli()
-				userNote = getString(R.string.xmas_challenge)
-				folderId = challengeFolderInfo.id
-				return@ensureDecemberChallengePuzzle db.insertPuzzle(this)
-			}
+		val challengeFolderInfo = db.insertFolder(getString(R.string.challenge), 0)
+		val (newBoard, _) = SudokuBoard.deserialize(xmasPuzzleValues, false)
+		SudokuGame(newBoard).run {
+			state = GAME_STATE_NOT_STARTED
+			created = Instant.now().toEpochMilli()
+			userNote = getString(R.string.xmas_challenge)
+			folderId = challengeFolderInfo.id
+			return@ensureDecemberChallengePuzzle db.insertPuzzle(this)
 		}
 	}
 
-	private fun setupResumeButton() {
+	private fun setupResumeButton(db: SudokuDatabase) {
 		val puzzleID = GameSettings(applicationContext).recentlyPlayedPuzzleId
-		if (canResume(puzzleID)) {
+		if (canResume(db, puzzleID)) {
 			resumeButton.visibility = View.VISIBLE
 			resumeButton.setOnClickListener {
 				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
@@ -113,9 +116,9 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 	}
 
-	private fun setupChallengeButton() {
+	private fun setupChallengeButton(db: SudokuDatabase) {
 		if (LocalDate.now().month.value == 12) {
-			val puzzleID = ensureDecemberChallengePuzzle()
+			val puzzleID = ensureDecemberChallengePuzzle(db)
 			challengeButton.text = getString(R.string.xmas_challenge)
 			challengeButton.visibility = View.VISIBLE
 			challengeButton.setOnClickListener {
@@ -151,7 +154,12 @@ class TitleScreenActivity : ThemedActivity() {
 
 	override fun onResume() {
 		super.onResume()
-		setupResumeButton()
+		if (isInitialized) {
+			viewModel.db!!.let { db ->
+				setupResumeButton(db)
+				setupChallengeButton(db)
+			}
+		}
 	}
 
 	companion object {

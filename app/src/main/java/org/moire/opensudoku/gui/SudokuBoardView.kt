@@ -84,6 +84,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 	private lateinit var game: SudokuGame
 	private lateinit var _board: SudokuBoard
+	private var isInitialized = false
 	var onReadonlyChangeListener: (() -> Unit)? = null
 
 	/**
@@ -160,6 +161,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	override fun onDraw(canvas: Canvas) {
 		super.onDraw(canvas)
 
+		if (!isInitialized) return
 		val width = width - paddingRight
 		val height = height - paddingBottom
 		val paddingLeft = paddingLeft
@@ -536,9 +538,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 	var board: SudokuBoard
 		get() = _board
-		set(cells) {
-			_board = cells
+		set(newBoard) {
+			_board = newBoard
 			_board.ensureOnChangeListener(this::postInvalidate)
+			isInitialized = true
 			postInvalidate()
 		}
 

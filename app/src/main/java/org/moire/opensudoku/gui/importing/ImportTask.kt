@@ -21,12 +21,10 @@ package org.moire.opensudoku.gui.importing
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.moire.opensudoku.gui.FolderTaskModel
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.FolderInfo
-import org.moire.opensudoku.gui.ProgressUpdater
-import java.time.Instant
-import kotlin.reflect.KFunction3
 
 /** IMPORT_STRATEGY
  *
@@ -138,21 +136,19 @@ enum class ImportStrategyTypes(val value: Int) {
  * and [.importGame] methods. Note that `importFolder` must be called first, otherwise `importGame` doesn't know where to put puzzles.
  * 3) Add code to [org.moire.opensudoku.gui.PuzzleImportActivity] which creates instance of your new class and passes it input parameters.
  */
-abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
-	private lateinit var context: Context
+abstract class ImportTask(var importStrategy: ImportStrategyTypes) : FolderTaskModel() {
 	protected lateinit var database: SudokuDatabase
-	private lateinit var folder: FolderInfo // currently processed folder
-	private var foldersUsed = HashSet<String>() // count of processed folders
 	protected lateinit var importError: String
 	protected var importedCount = 0
 	protected var duplicatesCount = 0
 	protected var updatedCount = 0
-	lateinit var progressUpdate: ProgressUpdater
-		private set
 
-	suspend fun importFromFile(context: Context, onImportFinished: KFunction3<Long, Boolean, String, Unit>, progressUpdate: ProgressUpdater) {
+	private lateinit var context: Context
+	private lateinit var folder: FolderInfo // currently processed folder
+	private var foldersUsed = HashSet<String>() // count of processed folders
+
+	override suspend fun run(context: Context, onImportFinished: (Long, Boolean, String) -> Unit) {
 		this.context = context
-		this.progressUpdate = progressUpdate
 		var isSuccess = false
 		withContext(Dispatchers.IO) {
 			try {
@@ -166,14 +162,30 @@ abstract class AbstractImportTask( var importStrategy: ImportStrategyTypes ) {
 		}
 	}
 
-	private fun onPostExecute(isSuccess: Boolean, onImportFinished: KFunction3<Long, Boolean, String, Unit>) {
+	private fun onPostExecute(isSuccess: Boolean, onImportFinished: (Long, Boolean, String) -> Unit) {
 		var resultMessage = ""
 		if (isSuccess) {
-			if (foldersUsed.isNotEmpty()) resultMessage += context.resources.getQuantityString(R.plurals.puzzles_saved, foldersUsed.size, foldersUsed.joinToString(", "))
-			if (importedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.imported_new_puzzles_count, importedCount, importedCount)
-			if (duplicatesCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.skipped_already_existing_puzzles_count, duplicatesCount, duplicatesCount)
-			if (updatedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(R.plurals.updated_existing_puzzles_with_saved_in_progress_games_count, updatedCount, updatedCount)
-			resultMessage += "\n" + context.resources.getString(R.string.import_strategy_used,importStrategy.getName(context))
+			if (foldersUsed.isNotEmpty()) resultMessage += context.resources.getQuantityString(
+				R.plurals.target_folders,
+				foldersUsed.size,
+				foldersUsed.joinToString(", ")
+			)
+			if (importedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(
+				R.plurals.imported_new_puzzles_count,
+				importedCount,
+				importedCount
+			)
+			if (duplicatesCount > 0) resultMessage += "\n" + context.resources.getQuantityString(
+				R.plurals.skipped_already_existing_puzzles_count,
+				duplicatesCount,
+				duplicatesCount
+			)
+			if (updatedCount > 0) resultMessage += "\n" + context.resources.getQuantityString(
+				R.plurals.updated_existing_puzzles_with_saved_in_progress_games_count,
+				updatedCount,
+				updatedCount
+			)
+			resultMessage += "\n" + context.resources.getString(R.string.import_strategy_used, importStrategy.getName(context))
 		} else {
 			resultMessage = importError
 		}

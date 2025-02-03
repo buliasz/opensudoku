@@ -53,12 +53,13 @@ import java.util.Date
  */
 val SepbRegex = """\s*\w+\s+(?<cellValues>\d{81})\s+\d+.\d+\s*""".toRegex()
 
-class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : AbstractImportTask(importStrategy) {
+class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) : ImportTask(importStrategy) {
 
 	override suspend fun processImport(context: Context) {
 		val folderName = uri.getFileName(context.contentResolver)
 			?: "${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}"
 		val folderInfo = ImportFolderInfo(folderName)
+		titleParam = folderName
 		val isr: InputStreamReader = if (uri.scheme == "content") {
 			val contentResolver = context.contentResolver
 			InputStreamReader(contentResolver.openInputStream(uri))
@@ -72,19 +73,17 @@ class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) 
 		// default value for the file created timestamp (not part of the import)
 		val fileCreated: Long = Instant.now().toEpochMilli()
 
-		progressUpdate.currentValue = 0
-		progressUpdate.maxValue = 0
-
 		// read all puzzles from import file
 		val newPuzzlesOriginalValues = LinkedHashSet<String>()
 		BufferedReader(isr).useLines { lineSequence ->
 			lineSequence.forEach { inputLine ->
+				if (isCancelled) return@processImport
 				SepbRegex.find(inputLine)?.also { newPuzzlesOriginalValues.add(it.groups["cellValues"]?.value!!) }
-				progressUpdate.maxValue = newPuzzlesOriginalValues.size
+				maxValue = newPuzzlesOriginalValues.size
 			}
 		}
 
-		if (newPuzzlesOriginalValues.size < 1) return // nothing to do
+		if (newPuzzlesOriginalValues.isEmpty()) return // nothing to do
 
 		// read the existing puzzles
 		val existingPuzzles = HashMap<String, Long>()
@@ -93,13 +92,13 @@ class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) 
 		} else {
 			val folderId = ensureFolder(folderInfo)
 			existingPuzzles.clear()
-			database.getPuzzleListCursor(folderId)
-				.forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor(folderId).forEach { c -> existingPuzzles[c.originalValues] = c.id }
 		}
 
 		// loop over puzzle list
 		val numberOfDecimalPlaces = newPuzzlesOriginalValues.size.toString().length
 		for ((index,originalValues) in newPuzzlesOriginalValues.withIndex()) {
+			if (isCancelled) return
 			val (newBoard, _ /* dataVersion */) = SudokuBoard.deserialize(originalValues, false)
 			SudokuGame(newBoard).run {
 				state = GAME_STATE_NOT_STARTED
@@ -119,7 +118,7 @@ class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) 
 					duplicatesCount += 1  // = skipped
 				}
 			}
-			progressUpdate.currentValue += 1
+			currentValue += 1
 		}
 	}
 }

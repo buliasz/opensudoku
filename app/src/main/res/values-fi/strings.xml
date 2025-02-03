@@ -74,11 +74,9 @@
     <string name="show_time">Näytä aika</string>
     <string name="show_time_summary">Näytä käytetty aika pulmaa ratkaistaessa.</string>
     <string name="import_title">Tuo</string>
-    <string name="importing_from">Tuo pulmia kohteesta %s</string>
-    <string name="importing_status">Tuotiin %1$d/%2$d pulmaa…</string>
-    <string name="import_puzzles_found">Löydettiin %d pulmaa…</string>
+    <string name="found_n_puzzles">Löydettiin %d pulmaa…</string>
     <string name="checking_duplicates">Tarkistetaan olemassaolevia Sudokuja…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Kohdekansio: %s.</item>
         <item quantity="other">Kohdekansiot: %s.</item>
     </plurals>

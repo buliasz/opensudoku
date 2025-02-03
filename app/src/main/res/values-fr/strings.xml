@@ -32,7 +32,6 @@
     <string name="edit_note">Éditer une note</string>
     <string name="add_folder">Ajout dossier</string>
     <string name="import_title">Importer</string>
-    <string name="importing_from">Importer des puzzles à partir de %s</string>
     <string name="about">À propos</string>
     <string name="error">Erreur</string>
     <string name="rename_folder">Renommer le dossier</string>
@@ -109,7 +108,7 @@
     <string name="puzzle_inserted">Nouvelle grille sauvegardée.</string>
     <string name="puzzle_updated">Grille mise à jour.</string>
     <string name="checking_duplicates">Vérification des grilles de Sudoku existantes…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Grilles sauvegardées dans le dossier %s.</item>
         <item quantity="many">Grilles sauvegardées dans le dossier %s.</item>
     </plurals>
@@ -123,7 +122,6 @@
     <string name="export">Exporter</string>
     <string name="export_folder">Exporter le dossier</string>
     <string name="export_all_folders">Exporter tous les dossiers</string>
-    <string name="importing_status">Import en cours %1$d/%2$d…</string>
     <string name="exporting">À partir du dossier \'%s\'…</string>
     <string name="exported_num">Puzzles %1$d/%2$d exportés…</string>
     <string name="unknown_export_error">Erreur inconnue lors de l\'exportation des grilles.</string>
@@ -238,7 +236,7 @@
     <string name="pref_even_summary">Cellules dans des boîtes paires de 3x3</string>
     <string name="do_you_want_to_save_anyway">Appuyez sur OK si vous voulez quand même l’enregistrer.</string>
     <string name="press_ok_to_save">Appuyez sur OK pour enregistrer le puzzle.</string>
-    <string name="import_puzzles_found">%d puzzles trouvés…</string>
+    <string name="found_n_puzzles">%d puzzles trouvés…</string>
     <string name="folder_already_exists">Le dossier portant ce nom existe déjà. Veuillez utiliser un nom de dossier unique.</string>
     <string name="sudoku_board_widget">Widget Tableau Sudoku</string>
     <string name="folder_name">Nom du dossier</string>

@@ -32,7 +32,6 @@
     <string name="edit_note">Editar anotação</string>
     <string name="add_folder">Adicionar pasta</string>
     <string name="import_title">Importar</string>
-    <string name="importing_from">Importando quebra-cabeças de %s</string>
     <string name="about">Sobre</string>
     <string name="error">Erro</string>
     <string name="rename_folder">Renomear pasta</string>
@@ -108,7 +107,7 @@
     <string name="puzzle_inserted">Novos jogos foram salvos.</string>
     <string name="puzzle_updated">Jogos foram atualizados.</string>
     <string name="checking_duplicates">Verificando quebra-cabeças Sudoku existentes…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Jogos foram salvos na pasta %s.</item>
         <item quantity="many">Jogos foram salvos na pasta %s.</item>
     </plurals>
@@ -124,7 +123,6 @@
     <string name="export">Exportação</string>
     <string name="export_folder">Exportar pasta</string>
     <string name="export_all_folders">Exportar todas as pastas</string>
-    <string name="importing_status">Importando jogos %1$d/%2$d…</string>
     <string name="exporting">Da pasta \'%s\'…</string>
     <string name="exported_num">Exportado %1$d/%2$d quebra-cabeças…</string>
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
@@ -238,7 +236,7 @@
     <string name="pref_even_summary">Células em caixas 3x3 pares</string>
     <string name="do_you_want_to_save_anyway">Pressione OK se quiser salvá-lo de qualquer maneira.</string>
     <string name="press_ok_to_save">Pressione OK para salvar o quebra-cabeça.</string>
-    <string name="import_puzzles_found">Encontrado %d quebra-cabeças…</string>
+    <string name="found_n_puzzles">Encontrado %d quebra-cabeças…</string>
     <string name="folder_already_exists">A pasta com esse nome já existe. Use o nome exclusivo da pasta.</string>
     <string name="sudoku_board_widget">Widget da placa Sudoku</string>
     <string name="folder_name">Nome da pasta</string>

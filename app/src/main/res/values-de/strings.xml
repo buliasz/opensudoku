@@ -102,7 +102,7 @@
     <string name="puzzle_inserted">Das neue Rätsel wurde gespeichert</string>
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Zielverzeichnis: %s .</item>
         <item quantity="other">Zielverzeichnisse: %s .</item>
     </plurals>
@@ -116,7 +116,6 @@
     <string name="export">Export</string>
     <string name="export_folder">Exportiere Ordner</string>
     <string name="export_all_folders">Exportiere alle Ordner</string>
-    <string name="importing_status">Importiere Rätsel %1$d/%2$d…</string>
     <string name="exporting">Aus dem Ordner \'%s\'…</string>
     <string name="exported_num">%1$d/%2$d Rätsel exportiert…</string>
     <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
@@ -134,7 +133,6 @@
     <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten. Die Haupt-Kandidatenliste wird in der mittleren Zeile und die Zusatz-Kandidatenliste wird in der oberen und unteren Zeile der Zelle angezeigt.</string>
     <string name="fill_in_marks_summary">Menüpunkt \"Kandidaten eintragen\" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
-    <string name="importing_from">Importieren von Rätseln aus %s</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
     <string name="old_developers_label">Ehemalige Entwickler</string>
     <string name="set_checkpoint">Setze Sicherungspunkt</string>
@@ -234,7 +232,7 @@
     <string name="pref_even_summary">Zellen in geraden 3x3-Kästchen</string>
     <string name="do_you_want_to_save_anyway">Drücken Sie OK, wenn Sie es trotzdem speichern möchten.</string>
     <string name="press_ok_to_save">Klicken Sie auf OK, um das Rätsel zu speichern.</string>
-    <string name="import_puzzles_found">%d Rätsel gefunden…</string>
+    <string name="found_n_puzzles">%d Rätsel gefunden…</string>
     <string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
     <string name="sudoku_board_widget">Sudoku-Board-Widget</string>
     <string name="folder_name">Name des Ordners</string>

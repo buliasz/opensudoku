@@ -32,7 +32,6 @@
     <string name="edit_note">Upravit poznámku</string>
     <string name="add_folder">Přidat složku</string>
     <string name="import_title">Importovat sudoku</string>
-    <string name="importing_from">Import křížovek z %s</string>
     <string name="about">O aplikaci</string>
     <string name="error">Chyba</string>
     <string name="rename_folder">Přejmenovat složku</string>
@@ -109,7 +108,7 @@
     <string name="puzzle_inserted">Nové sudoku bylo uloženo.</string>
     <string name="puzzle_updated">Sudoku bylu upraveno.</string>
     <string name="checking_duplicates">Kontrola existujících sudoku…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Sudoku byla uložena do složky %s.</item>
         <item quantity="few">Sudoku byla uložena do složky %s.</item>
         <item quantity="many">Sudoku byla uložena do složky %s.</item>
@@ -124,7 +123,6 @@
     <string name="export">Export</string>
     <string name="export_folder">Exportovat složku</string>
     <string name="export_all_folders">Exportovat všechny složky</string>
-    <string name="importing_status">Importuji sudoku %1$d/%2$d…</string>
     <string name="exporting">Ze složky \'%s\'…</string>
     <string name="exported_num">Exportované %1$d/%2$d křížovky…</string>
     <string name="unknown_export_error">Při exportu sudoku došlo k neznámé chybě.</string>
@@ -238,7 +236,7 @@
     <string name="pref_even_summary">Buňky v sudých polích 3x3</string>
     <string name="do_you_want_to_save_anyway">Stiskněte OK, pokud jej přesto chcete uložit.</string>
     <string name="press_ok_to_save">Stisknutím tlačítka OK křížovku uložte.</string>
-    <string name="import_puzzles_found">Nalezeno %d hádanky…</string>
+    <string name="found_n_puzzles">Nalezeno %d hádanky…</string>
     <string name="folder_already_exists">Složka s tímto názvem již existuje. Použijte prosím jedinečný název složky.</string>
     <string name="sudoku_board_widget">Widget desky sudoku</string>
     <string name="folder_name">Název složky</string>

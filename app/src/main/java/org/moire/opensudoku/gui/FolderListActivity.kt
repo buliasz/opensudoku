@@ -29,13 +29,14 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
+import org.moire.opensudoku.db.ALL_IDS
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.gui.fragments.AddFolderDialogFragment
 import org.moire.opensudoku.gui.fragments.DeleteFolderDialogFragment
@@ -46,6 +47,7 @@ import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
+import kotlin.getValue
 
 const val storagePermissionCode = 1
 
@@ -53,11 +55,11 @@ const val storagePermissionCode = 1
  * List of puzzle's folder. This activity also serves as root activity of application.
  */
 class FolderListActivity : ThemedActivity() {
-
+	val viewModel: DbKeeperViewModel by viewModels()
+	var isInitialized = false
 	private lateinit var importLauncher: ActivityResultLauncher<Intent>
 	private lateinit var aboutDialog: AboutDialogFragment
 	private lateinit var adapter: FolderListRecyclerAdapter
-	private lateinit var database: SudokuDatabase
 	private lateinit var recyclerView: RecyclerView
 	private lateinit var menu: Menu
 
@@ -69,7 +71,6 @@ class FolderListActivity : ThemedActivity() {
 		findViewById<View>(R.id.get_more_puzzles_from_os1).setOnClickListener { openWebpage("https://opensudoku.moire.org/") }
 		findViewById<View>(R.id.get_more_puzzles_from_sepb).setOnClickListener { openWebpage("https://github.com/grantm/sudoku-exchange-puzzle-bank") }
 		findViewById<View>(R.id.get_more_puzzles_from_sudocue).setOnClickListener { openWebpage("https://www.sudocue.net/download.php") }
-		database = SudokuDatabase(applicationContext, true)
 		adapter = FolderListRecyclerAdapter(this) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
 			i.putExtra(Tag.FOLDER_ID, id)
@@ -82,23 +83,29 @@ class FolderListActivity : ThemedActivity() {
 		registerForContextMenu(recyclerView)
 
 		aboutDialog = AboutDialogFragment()
-		AddFolderDialogFragment.setListener(this) { newFolderName ->
-			database.insertFolder(newFolderName, 0)
-			updateList()
-		}
-		DeleteFolderDialogFragment.setListener(this) {
-			database.deleteFolder(DeleteFolderDialogFragment.deleteFolderID)
-			updateList()
-		}
-		RenameFolderDialogFragment.setListener(this) { newName ->
-			if (database.folderExists(newName)) {
-				SimpleDialog().show(supportFragmentManager, R.string.folder_already_exists)
-			} else {
-				database.renameFolder(renameFolderID, newName)
+
+		importLauncher = PuzzleImportActivity.register(this)
+
+		viewModel.initDb(applicationContext, true) { db ->
+			AddFolderDialogFragment.setListener(this@FolderListActivity) { newFolderName ->
+				db.insertFolder(newFolderName, 0)
 				updateList()
 			}
+			DeleteFolderDialogFragment.setListener(this@FolderListActivity) {
+				db.deleteFolder(DeleteFolderDialogFragment.deleteFolderID)
+				updateList()
+			}
+			RenameFolderDialogFragment.setListener(this@FolderListActivity) { newName ->
+				if (db.folderExists(newName)) {
+					SimpleDialog().show(supportFragmentManager, R.string.folder_already_exists)
+				} else {
+					db.renameFolder(renameFolderID, newName)
+					updateList()
+				}
+			}
+			isInitialized = true
+			onResume()
 		}
-		importLauncher = PuzzleImportActivity.register(this)
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog.showOnFirstRun(this)
@@ -122,12 +129,7 @@ class FolderListActivity : ThemedActivity() {
 
 	override fun onResume() {
 		super.onResume()
-		updateList()
-	}
-
-	override fun onDestroy() {
-		super.onDestroy()
-		database.close()
+		if (isInitialized) updateList()
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -160,14 +162,14 @@ class FolderListActivity : ThemedActivity() {
 
 			ContextMenuItems.RENAME.id -> {
 				renameFolderID = adapter.selectedFolderId
-				renameFolderName = database.getFolderInfo(renameFolderID)?.name ?: return false
+				renameFolderName = viewModel.db!!.getFolderInfo(renameFolderID)?.name ?: return false
 				RenameFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
 
 			ContextMenuItems.DELETE.id -> {
 				DeleteFolderDialogFragment.deleteFolderID = adapter.selectedFolderId
-				DeleteFolderDialogFragment.folderName = database.getFolderInfo(adapter.selectedFolderId)?.name ?: return false
+				DeleteFolderDialogFragment.folderName = viewModel.db!!.getFolderInfo(adapter.selectedFolderId)?.name ?: return false
 				DeleteFolderDialogFragment().show(supportFragmentManager, "")
 				return true
 			}
@@ -189,7 +191,7 @@ class FolderListActivity : ThemedActivity() {
 
 			OptionsMenuItems.EXPORT_ALL.id -> {
 				startActivity(
-					Intent(this, PuzzleExportActivity::class.java).putExtra(Tag.FOLDER_ID, PuzzleExportActivity.ALL_IDS)
+					Intent(this, PuzzleExportActivity::class.java).putExtra(Tag.FOLDER_ID, ALL_IDS)
 				)
 				return true
 			}
@@ -219,7 +221,7 @@ class FolderListActivity : ThemedActivity() {
 	}
 
 	private fun updateList() {
-		database.getFolderListWithCountsAsync { detailedFolderList ->
+		viewModel.db!!.getFolderListWithCountsAsync { detailedFolderList ->
 			runOnUiThread { adapter.updateFoldersList(detailedFolderList) }
 		}
 	}

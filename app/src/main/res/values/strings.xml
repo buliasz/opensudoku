@@ -146,12 +146,14 @@
     <string name="show_time_summary">Show time during solving the puzzle.</string>
     <string name="puzzle_inserted">New puzzle has been saved</string>
     <string name="puzzle_updated">Puzzle has been updated</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Processed %s puzzle.</item>
+        <item quantity="other">Processed %s puzzles.</item>
+    </plurals>
     <string name="import_title">Import</string>
-    <string name="importing_from">Importing puzzles from %s</string>
-    <string name="importing_status">Imported %1$d/%2$d puzzles…</string>
-    <string name="import_puzzles_found">Found %d puzzles…</string>
+    <string name="found_n_puzzles">Found %d puzzles…</string>
     <string name="checking_duplicates">Checking existing Sudoku puzzles…</string>
-    <plurals name="puzzles_saved">
+    <plurals name="target_folders">
         <item quantity="one">Target folder: %s.</item>
         <item quantity="other">Target folders: %s.</item>
     </plurals>

@@ -24,6 +24,7 @@ const val DATABASE_NAME = "opensudoku"
 const val DATABASE_VERSION: Int = 12
 const val PUZZLES_TABLE_NAME = "puzzles"
 const val FOLDERS_TABLE_NAME = "folders"
+const val ALL_IDS: Long = -1 // all folders
 
 object Column : BaseColumns {
 	const val ID = BaseColumns._ID
