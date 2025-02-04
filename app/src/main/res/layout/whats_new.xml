@@ -19,6 +19,7 @@
   -->
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
 	android:theme="?attr/alertDialogTheme"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
@@ -36,10 +37,63 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:autoLink="all"
+			android:gravity="center_horizontal"
+			android:text="4.3.8"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
 			android:layout_marginBottom="6dp"
 			android:autoLink="all"
 			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_version"
+			android:text="@string/changes_in_v4_3_8"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:autoLink="all"
+			android:gravity="center_horizontal"
+			android:text="4.3.7"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:autoLink="all"
+			android:gravity="fill_horizontal"
+			android:text="@string/changes_in_v4_3_7"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:autoLink="all"
+			android:gravity="center_horizontal"
+			android:text="4.3.6"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:autoLink="all"
+			android:gravity="fill_horizontal"
+			android:text="@string/changes_in_v4_3_6"
 			/>
 
 		<TextView

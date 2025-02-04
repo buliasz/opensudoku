@@ -1,25 +1,14 @@
-**4.3.7**
-
-- New "Hint" strategy (Empty Rectangle). \[Rainer Popella\]
-- Application responsiveness improved \[Bart Uliasz\]
-- Import/export screen rotation issues and cancellation on back button fix \[Bart Uliasz\]
-- Folder list update fix \[Bart Uliasz\]
-- Translations updates \[Bart Uliasz\]
-
-**4.3.6**
-
-- New translation to Finnish! \[Joonas Reinholm\]
-- New translation to Tamil! \[தமிழ்நேரம் (anishprabu.t)\]
-- Updated "About" and "What's new" dialogs \[Bart Uliasz\]
-- Translations updates \[Bart Uliasz, Óscar García Amor\]
-
 **4.3**
 
-- New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane). \[Rainer Popella\]
+- New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane, Empty Rectangle). \[Rainer Popella\]
 - New Xmas Challenge (available only in December). \[Bart Uliasz\]
-- Bugfixes (invalid puzzles, landscape mode, puzzle editor, import, ANRs). \[Bart Uliasz, Rainer Popella\]
+- Multiple bugfixes (landscape mode, puzzle editor, import/export, and many other). \[Bart Uliasz, Rainer Popella\]
+- Speedup folder list with big sets of puzzles \[Bart Uliasz\]
+- Application responsiveness improved \[Bart Uliasz\]
 - Updated "About" and "What's new" dialogs. \[Bart Uliasz\]
-- Translations updates. \[Bart Uliasz, Ettore Atalan, Jens Persson, Óscar García Amor, Rainer Popella\]
+- New translation to Finnish! \[Joonas Reinholm\]
+- New translation to Tamil! \[தமிழ்நேரம் (anishprabu.t)\]
+- Existing translations updates. \[Bart Uliasz, Ettore Atalan, Jens Persson, Óscar García Amor, Rainer Popella\]
 
 **4.2**
 

@@ -140,7 +140,7 @@
     <string name="show_number_totals_summary">Zeigt auf der Tastatur, wie oft die jeweilige Zahl schon gesetzt wurde.</string>
     <string name="undo_to_checkpoint">Zurück zu Sicherungspunkt</string>
     <string name="undo_to_checkpoint_confirm">Sind Sie sicher, alle Eingaben bis zum letzten Sicherungspunkt zu verwerfen?</string>
-    <string name="what_is_new_in_version">Was ist neu (%s)?</string>
+    <string name="what_is_new">Was ist neu?</string>
     <string name="highlight_similar_cells">Hervorhebung ähnlicher Zellen</string>
     <string name="highlight_similar_cells_summary">Hebe Zellen mit gleichen Zahlen hervor.</string>
     <string name="contributors_label">Mitwirkende</string>

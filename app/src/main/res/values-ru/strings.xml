@@ -137,7 +137,7 @@
     <string name="screen_border_size_summary">Некоторые экраны не регистрируют нажатия на краях. Эта настройка поможет в таком случае.</string>
     <string name="highlight_touched_cell">Подсвечивать клетки при нажатии</string>
     <string name="puzzles_have_been_exported">Пазлы были экспортированы в файл - %s</string>
-    <string name="what_is_new_in_version">Что нового (%s)?</string>
+    <string name="what_is_new">Что нового?</string>
     <string name="default_colorLine">Граница клетки</string>
     <string name="puzzle_has_multiple_solutions">Пазл неверный потому что у него множество решений.</string>
     <string name="show_number_totals_summary">Показывать количество использований, для каждого числа.</string>

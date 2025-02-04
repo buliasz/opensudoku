@@ -135,7 +135,7 @@
     <string name="difficulty_easy">Łatwe</string>
     <string name="show_number_totals">Pokaż ilość wprowadzonych</string>
     <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry.</string>
-    <string name="what_is_new_in_version">Co nowego w wersji %s?</string>
+    <string name="what_is_new">Ostatnie zmiany</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
     <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i Narożne (jako dodatkowe).</string>
     <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij główne adnotacje\" w menu gry.</string>
@@ -345,9 +345,17 @@
     <string name="hint_strategy_turbot_crane_row">⊞ Wiersz ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Kolumna ➠ %1$s ➠ %2$s</string>
     <string name="full_change_log">Pełna wersja zmian dla poprzednich wersji aplikacji jest dostępna w pliku CHANGELOG.md na stronie:</string>
-    <string name="changes_in_version">\t• Nowe tłumaczenie na język fiński [Joonas Reinholm]\n\t• Nowe tłumaczenie na język tamilski [தமிழ்நேரம் (anishprabu.t)]\n\t• Zaktualizowane okna dialogowe \"O aplikacji\" i \"Co nowego\" [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Óscar García Amor]</string>
+    <string name="changes_in_v4_3_7">\t• Nowa strategia w funkcji \"Podpowiedź\": Pusty prostokąt. [Rainer Popella]\n\t• Poprawa reaktywności aplikacji [Bart Uliasz]\n\t• Naprawa problemów Importu/eksportu przy obrocie ekranu i anulowaniu akcji przyciskiem wstecz [Bart Uliasz]\n\t• Naprawa braku aktualizacji informacji o folderach [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz]</string>
+    <string name="changes_in_v4_3_6">\t• Nowe tłumaczenie na język fiński [Joonas Reinholm]\n\t• Nowe tłumaczenie na język tamilski [தமிழ்நேரம் (anishprabu.t)]\n\t• Zaktualizowane okna dialogowe \"O aplikacji\" i \"Co nowego\" [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Óscar García Amor]</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Para ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle">Pusty Kwadrat</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Blok ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Komórka ➠ %1$s ➠ %2$s</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Przetworzono %s łamigłówkę.</item>
+        <item quantity="few">Przetworzono %s łamigłówki.</item>
+        <item quantity="many">Przetworzono %s łamigłówek.</item>
+        <item quantity="other">Przetworzono %s łamigłówek.</item>
+    </plurals>
+    <string name="changes_in_v4_3_8">\t• Naprawa problemów ze startem aplikacji [Bart Uliasz]\n\t• Przyspieszenie ładowania listy folderów przy dużej ilości łamigłówek [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Óscar García Amor]</string>
 </resources>
