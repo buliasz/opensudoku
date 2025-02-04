@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -49,7 +47,7 @@ class NextStepWrongValue(
 	 *
 	 * Message:
 	 * 			"Wrong value: {9}"
-	 * 			" ⊞ Cell ➠ [r5c7]"
+	 * 			" ⊞ Cell ➠ [ r5c7 ]"
 	 * 			" ✎ replace {4} with {8}"
 	 */
 	private fun checkCellsForWrongValue(): Boolean {

@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -55,19 +53,19 @@ open class NextStepHiddenGroup(
 	 *
 	 * Messages:
 	 *
-	 * 		"Hidden Pair: {2,4} -> (c3) / [r4c3,r5c3]"
-	 * 		"-> remove 3 from [r5c3]"
-	 * 		"-> remove 5 from [r4c3]"
-	 * 		"-> remove 6 from [r4c3,r5c3]"
-	 * 		"-> remove 7 from [r5c3]"
+	 * 		"Hidden Pair: {2,4} -> (c3) / [ r4c3,r5c3 ]"
+	 * 		"-> remove 3 from [ r5c3 ]"
+	 * 		"-> remove 5 from [ r4c3 ]"
+	 * 		"-> remove 6 from [ r4c3,r5c3 ]"
+	 * 		"-> remove 7 from [ r5c3 ]"
 	 *
-	 * 		"Hidden Triple: {2,4,5} -> (b7) / [r8c2,r9c2,r9c3]"
-	 * 		"-> remove 1 from [r9c2]"
-	 * 		"-> remove 6 from [r9c3]"
+	 * 		"Hidden Triple: {2,4,5} -> (b7) / [ r8c2,r9c2,r9c3 ]"
+	 * 		"-> remove 1 from [ r9c2 ]"
+	 * 		"-> remove 6 from [ r9c3 ]"
 	 *
-	 *		"Hidden Quad: {2,4,5,8} -> (b8) / [r7c5,r7c6,r8c5r8c6]"
-	 *		"-> remove {3} from [r7c5]"
-	 *		"-> remove {6} from [r7c5,r8c5]"
+	 *		"Hidden Quad: {2,4,5,8} -> (b8) / [ r7c5,r7c6,r8c5r8c6 ]"
+	 *		"-> remove {3} from [ r7c5 ]"
+	 *		"-> remove {6} from [ r7c5,r8c5 ]"
 	 *
 	 *
 	 */

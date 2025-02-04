@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-//@file:Suppress("KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -45,8 +43,8 @@ class NextStepHiddenSingle(
 	 * The cell with this single candidate can contain more than one other candidates.
 	 *
 	 * Message:
-	 * 			"Hidden Single: {5} -> (r5) / [r5c2]"
-	 * 			"-> enter value {5} into [r5c2]"
+	 * 			"Hidden Single: {5} -> (r5) / [ r5c2 ]"
+	 * 			"-> enter value {5} into [ r5c2 ]"
 	 *
 	 * How to search:
 	 *  Create a list with the count of all candidate numbers for a house.
@@ -54,7 +52,7 @@ class NextStepHiddenSingle(
 	 *  It could be that there are more than one hidden single in a house.
 	 *  We take the first one ...
 	 */
-	@Suppress("KDocUnresolvedReference")
+
 	private fun checkForHiddenSingle(): Boolean {
 
 		// loop over all house types

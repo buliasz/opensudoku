@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -62,16 +60,16 @@ open class NextStepNakedGroup(
 	 * 	- naked triple / locked triple
 	 * 			"Naked Triple: {1,2,3} -> (r4) / [r4c1,r4c2,r4c3]"
 	 * 			"-> remove {2} from [r4c5,r4c7]"
-	 * 			"-> remove {3} from [r4c8]"
+	 * 			"-> remove {3} from [ r4c8 ]"
 	 * 			"Locked Triple: {1,2,3} -> (r4,b4) / [r4c1,r4c2,r4c3]"
 	 * 			"-> remove {1} from [r4c6,r4c9,r5c1]"
 	 * 			"-> remove {3} from [r4c5,r6c1]"
 	 *
 	 * 	- naked quads
-	 * 			"Naked Quad: {1,5,6,8} -> (b1) / [r1c1,r2c1,r2c2,r3c1]"
-	 * 			"-> remove {5} from [r1c2,r1c3,r2c3]"
-	 * 			"-> remove {6} from [r2c3,r3c3]"
-	 * 			"-> remove {8} from [r2c3]"
+	 * 			"Naked Quad: {1,5,6,8} -> (b1) / [ r1c1,r2c1,r2c2,r3c1 ]"
+	 * 			"-> remove {5} from [ r1c2,r1c3,r2c3 ]"
+	 * 			"-> remove {6} from [ r2c3,r3c3 ]"
+	 * 			"-> remove {8} from [ r2c3 ]"
 	 *
 	 * Logic:
 	 *  1. search all possible candidates for the unsolved cells in a house

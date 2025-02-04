@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context

@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral")
-
 package org.moire.opensudoku.game.nextstep
 
 /** enum class for the hint level to be used

@@ -32,13 +32,6 @@
  *
  *  Strategies used to reduce the candidates and to find a value for a cell:
  *
- *
- * 	- Check for pointing pairs and triples
- * 			"Pointing Pair: {8} -> (b2,c4) / [r1c4,r3c4]"
- * 		    "-> remove {8} from [r6c4]"
- * 			"Pointing Triple: {8} -> (b2,c4] / [r1c4,r2c4,r3c4]"
- * 		    "-> remove {8} from [r4c4,r5c4,r6c4]"
-
  * 	- Check for claiming pairs and triples  (box line reduction)
  * 			"Claiming Pair: {4} -> (b1,c3) / [r1c3,r2c3]
  * 		    "-> remove {4} from [r1c2,r2c2]
@@ -55,61 +48,61 @@
  *
  *  - Check for turbot skyscraper, basement: row (R) and column (C)
  *  		"Turbot - Skyscraper (R): {5}"
- *  		"- Base -> (r8) -> [r8c1.r8c4]"
+ *  		"- Base -> (r8) -> [ r8c1.r8c4 ]"
  *  		"- Walls -> (c1,c4)
  *  		"- Roofs -> [r5c1,r4c4]"
- * 			 "-> remove {5} from (r4) -> [r4c2]"
- * 			 "-> remove {5} from (r5) -> [r5c6]"
+ * 			 "-> remove {5} from (r4) -> [ r4c2 ]"
+ * 			 "-> remove {5} from (r5) -> [ r5c6 ]"
  *  		"Turbot - Skyscraper (C): {1}"
  *  		"- Base -> (c9) -> [r2c9,r7c9]"
  *  		"- Walls -> (r2r7)
  *  		"- Roofs -> [r2c4,r7c5]"
- * 			"-> remove {1} from (c4) -> [r8c4]"
- * 			"-> remove {1} from (c5) -> [r3c5]"
+ * 			"-> remove {1} from (c4) -> [ r8c4 ]"
+ * 			"-> remove {1} from (c5) -> [ r3c5 ]"
  *
  *  - Check for turbot 2-string-kite
  *  		"Turbot - 2-string kite: {3}"
- *  		"- Row -> (r8) -> [r9c1.r9c5]"
+ *  		"- Row -> (r8) -> [ r9c1.r9c5 ]"
  *  		"- Box -> (b8) -> [r9c5,r8c4]"
  *  		"- Column -> (c4) -> [r8c4,r2c4]"
- *   		"-> remove {3} from [r2c1]"
+ *   		"-> remove {3} from [ r2c1 ]"
  *
  *  - Check for turbot crane
  *  		"Turbot - Crane: {2}"
  *  	    " ⊞ Box ➠ (b9) ➠ [r9c9,r8c7]"
  *  	    " ⊞ Row ➠ (r8) ➠ [r8c7,r8c4]"
  *  	    " ⊞ Column ➠ (c4) ➠ [r8c4,r3c4]"
- *  	    " ✎ remove {2} from [r3c9]"
+ *  	    " ✎ remove {2} from [ r3c9 ]"
  *
  * 	- Check for (fish 2N) x-wings, row (R) and column (C)
  * 			"X-WING (R): {5}"
  * 		    "- BaseSet -> (r2,r5)"
  * 		    "- CoverSet -> (c5,c8)"
- * 		    "-> remove {5} from (c5) -> [r4c5]"
+ * 		    "-> remove {5} from (c5) -> [ r4c5 ]"
  *
  *  - Check for Empty Rectangle
  *			"Empty Rectangle (R): {7}"
  *  	    " ⊞ Pair ➠ (r8) ➠ [r8c2,r8c6]"
  *  	    " ⊞ Box ➠ (c2) ➠ (b1) ➠ (r2)"
- *  	    " ⊞ Cell ➠ (r2) ➠ [r2c6]"
- *  	    " ✎ remove {7} from [r2c6]"
+ *  	    " ⊞ Cell ➠ (r2) ➠ [ r2c6 ]"
+ *  	    " ✎ remove {7} from [ r2c6 ]"
  *			"Empty Rectangle (C): {9}"
  *  	    " ⊞ Pair ➠ (c2) ➠ [r5c2,r8c2]"
  *  	    " ⊞ Box ➠ (r5) ➠ (b6) ➠ (c7)"
- *  	    " ⊞ Cell ➠ (c7) ➠ [r8c7]"
- *  	    " ✎ remove {9} from [r8c7]"
+ *  	    " ⊞ Cell ➠ (c7) ➠ [ r8c7 ]"
+ *  	    " ✎ remove {9} from [ r8c7 ]"
  *
  * 	- Check for (fish 3N) Swordfish, row (R) and column (C)
  *			 "Swordfish (R): {5}"
  * 			 "- BaseSet -> (r1,r5,r9)"
  * 			 "- CoverSet -> (c2,c4,c8)"
- * 			 "-> remove {5} from (c2) -> [r3c2]"
- * 			 "-> remove {5} from (c4) -> [r7c4]"
+ * 			 "-> remove {5} from (c2) -> [ r3c2 ]"
+ * 			 "-> remove {5} from (c4) -> [ r7c4 ]"
  * 			 "-> remove {5} from (c8) -> [r7c8,r8c8]"
  *			 "Swordfish (C): {9}"
  * 			 "- BaseSet -> (c2,c4,c8)"
  * 			 "- CoverSet -> (r3,r7,r9)"
- * 			 "-> remove {9} from (r3) -> [r3c6]"
+ * 			 "-> remove {9} from (r3) -> [ r3c6 ]"
  * 			 "-> remove {9} from (r7) -> [r7c5,r7c6]"
  * 			 "-> remove {9} from (r9) -> [r9c5,r9c6]"
  *
@@ -148,8 +141,7 @@
  *  - ...
  *
  *  - implemented:
- *  	- pointing pairs and triples  (line -> box reduction) Locked Candidates Type 1
- *  	- claiming pairs and triples  (box -> line reduction) Locked Candidates Type 2
+ *  	- claiming pairs and triples  (line -> box reduction) Locked Candidates Type 2
  *  	- x-wings (basic fish 2x2)
  *  	- X-Chains / Turbot Fishes
  *  		- Skyscraper
@@ -184,8 +176,6 @@
  *
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game
 
 import android.content.Context
@@ -211,6 +201,7 @@ import org.moire.opensudoku.game.nextstep.NextStepNakedQuad
 import org.moire.opensudoku.game.nextstep.NextStepNakedSingle
 import org.moire.opensudoku.game.nextstep.NextStepNakedTriple
 import org.moire.opensudoku.game.nextstep.NextStepObsoleteCandidate
+import org.moire.opensudoku.game.nextstep.NextStepPointingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepWrongValue
 import kotlin.collections.addAll
 import kotlin.collections.component1
@@ -277,7 +268,10 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepHiddenPair(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-		//	&& !checkForPointingPairsTriples()
+		// check for Pointing Pair / Pointing Triple
+		nextStep = NextStepPointingPairTriple(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
 		//	&& !checkForClaimingPairsTriples()
 
 		// check for Naked Triple / Locked Triple -> Naked Group with size 3
@@ -299,7 +293,7 @@ class NextStepHint(private val context: Context,
 
 		if (!false //  !checkForNakedPair() //inc. Locked Pair
 			//&& !checkForHiddenPair()
-			&& !checkForPointingPairsTriples()
+			//&& !checkForPointingPairsTriples()
 			&& !checkForClaimingPairsTriples()
 			//&& !checkForNakedTriple() //inc. Locked Triple
 			//&& !checkForHiddenTriple()
@@ -331,119 +325,6 @@ class NextStepHint(private val context: Context,
 	/** Strategies
 	 */
 
-	private fun checkForPointingPairsTriples(): Boolean {
-
-		/** Intersection Removal - Pointing Pair/Triple (BOX->LINE Interaction)
-		 *  Check if an candidate number exits in a box only in one row or column.
-		 *  If this is the case, these means that this candidate number will
-		 *  block the row or column outside of the box.
-		 *  You can delete all candidate with this number from the cells of
-		 *  the row or column outside of the box.
-		 */
-
-		var strategyName = "Pointing Pair/Triple"
-
-		// get all houses from type BOX
-		val houseType = HouseTypes.BOX
-		val houseCellsArray = board.getHousesSectors()
-
-		// loop over all houses in the house type
-		forHouse@ for (houseCells in houseCellsArray) {
-			val regionCells = arrayListOf<Cell>()
-			regionCells.addAll(houseCells.cells)
-
-			// loop over all cells in the house and create a number-cell-map
-			var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-			forCellInHouse@ for (cell in houseCells.cells) {
-				if (cell.value > 0) continue // already solved
-				val marksValues = cell.centralMarks.marksValues
-				for (number in marksValues) {
-					val numberCells =
-						numberCellsMap.getOrDefault(number, mutableListOf())
-					numberCells.add(cell)
-					numberCellsMap[number] = numberCells
-				}
-			}
-			if (numberCellsMap.isEmpty()) continue@forHouse // all cells are solved
-			// filter list by count < 4 and sort to make it easier for the user ...
-			numberCellsMap = numberCellsMap
-				.filter { it.value.size in listOf(2, 3) } as MutableMap<Int, MutableList<Cell>>
-			if (numberCellsMap.isEmpty()) continue@forHouse // no cells found
-			numberCellsMap = numberCellsMap
-				.toSortedMap()
-				.toList()
-				.sortedBy { (_, value) -> value.size }
-				.toMap() as MutableMap<Int, MutableList<Cell>>
-
-			// loop over number sorted by count (single,pair,triple)
-			for ((number, cells) in numberCellsMap) {
-				strategyName = when (cells.size) {
-					2 -> context.getString(R.string.hint_strategy_pointing_pair)
-					3 -> context.getString(R.string.hint_strategy_pointing_triple)
-					else-> "Pointing Group with size ${cells.size}"
-				}
-				// all cells in the same row?
-				if (cells.map(Cell::rowIndex).toSet().size == 1) {
-					val cellsToWorkOn = cells[0].row!!.cells
-						.filter { it !in cells }
-						.filter { it.value == 0 }
-						.filter { it.centralMarks.hasNumber(number) }
-					if (cellsToWorkOn.isNotEmpty()) {cells.size
-						regionCells.addAll(cells[0].row!!.cells)
-						val msgValues = "{$number}"
-						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.ROW.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { hintMessage = strategyName }
-							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
-							HintLevels.LEVEL3 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
-							}
-						}
-						return true
-					}
-				}
-				// all cells in the same column?
-				if (cells.map(Cell::columnIndex).toSet().size == 1) {
-					val cellsToWorkOn = cells[0].column!!.cells
-						.filter { it !in cells }
-						.filter { it.value == 0 }
-						.filter { it.centralMarks.hasNumber(number) }
-					if (cellsToWorkOn.isNotEmpty()) {
-						regionCells.addAll(cells[0].column!!.cells)
-						val msgValues = "{$number}"
-						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.COL.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { hintMessage = strategyName }
-							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
-							HintLevels.LEVEL3 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
-							}
-						}
-						return true
-					}
-				}
-			}
-		}
-		return false
-	}
 
 	private fun checkForClaimingPairsTriples(): Boolean {
 

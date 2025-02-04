@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -44,7 +42,7 @@ class NextStepFullHouse(
 	 *
 	 * Message:
 	 * 			"Full House: {4} -> (b5)"
-	 * 		    "-> enter value {4} into [r5c5]"
+	 * 		    "-> enter value {4} into [ r5c5 ]"
 	 */
 	private fun checkForFullHouse(): Boolean {
 

@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
+@file:Suppress("KDocUnresolvedReference")
 
 /** package: NextStep
  *

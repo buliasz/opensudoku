@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -44,8 +42,8 @@ class NextStepDUMMY(
 	 * Find a cell with only one candidate
 	 *
 	 * Message:
-	 * 			"Naked Single: {5} -> [r5c2]"
-	 * 			"-> enter value {5} into [r5c2]"
+	 * 			"Naked Single: {5} -> [ r5c2 ]"
+	 * 			"-> enter value {5} into [ r5c2 ]"
 	 */
 	private fun checkForNakedSingle(): Boolean {
 		val strategyName = context.getString(R.string.hint_strategy_naked_single)

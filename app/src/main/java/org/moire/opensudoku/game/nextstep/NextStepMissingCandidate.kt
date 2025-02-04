@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -51,8 +49,8 @@ class NextStepMissingCandidate(
 	 *
 	 * Message:
 	 * 			"Missing Candidate: {5}"
-	 * 			" ⊞ Cell ➠ [r3c6]"
-	 * 			" ✎ add candidate {5} into [r3c6]"
+	 * 			" ⊞ Cell ➠ [ r3c6 ]"
+	 * 			" ✎ add candidate {5} into [ r3c6 ]"
 	 * 		    "Are your primary pencil marks OK?"
 	 */
 	private fun checkCellsForMissingCandidate(): Boolean {

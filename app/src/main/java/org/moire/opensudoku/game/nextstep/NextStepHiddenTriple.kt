@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("HardCodedStringLiteral", "KDocUnresolvedReference")
-
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
@@ -27,6 +25,7 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  *  The strategy "Hidden Triple" is implemented in the package "Hidden Group".
  *  It is a "Hidden Group" with size 3.
+ *
  */
 class NextStepHiddenTriple(
 	context: Context,
