@@ -48,8 +48,8 @@ class NextStepObsoleteCandidate(
 	 *
 	 * Message:
 	 * 			"Obsolete Candidate: {5}"
-	 * 			" ⊞ Cell ➠ [r3c6]"
-	 * 			" ✎ remove candidate {5} from [r3c6]"
+	 * 			" ⊞ Cell ➠ [ r3c6 ]"
+	 * 			" ✎ remove candidate {5} from [ r3c6 ]"
 	 */
 	private fun checkCellsForObsoleteCandidate(): Boolean {
 		val strategyName = context.getString(R.string.hint_strategy_obsolete_candidate)

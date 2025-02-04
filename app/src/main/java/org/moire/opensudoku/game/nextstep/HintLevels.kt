@@ -25,10 +25,10 @@ package org.moire.opensudoku.game.nextstep
  *  Level 2: strategy and key values
  *    -> "Pointing Pair: {8}"
  *  Level 3: strategy, key values and cells
- *    -> "Pointing Pair: {8} -> (b2,c4) / [r1c4,r3c4]"
+ *    -> "Pointing Pair: {8} -> (b2,c4) / [ r1c4,r3c4 ]"
  *  Level 4: strategy, key values, cells and actions
- *    -> "Pointing Pair: {8} -> (b2,c4) [r1c4,r3c4]
- *        -> remove {8} from [r4c4,r5c4,r6c4]"
+ *    -> "Pointing Pair: {8} -> (b2,c4) [ r1c4,r3c4 ]
+ *        -> remove {8} from [ r4c4,r5c4,r6c4 ]"
  *
  */
 enum class HintLevels(val value: Int) {
@@ -37,3 +37,4 @@ enum class HintLevels(val value: Int) {
 	LEVEL3(3),
 	LEVEL4(4);
 }
+

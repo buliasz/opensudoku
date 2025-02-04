@@ -41,8 +41,8 @@ class NextStepNakedSingle(
 	 * Find a cell with only one candidate
 	 *
 	 * Message:
-	 * 			"Naked Single: {5} -> [r5c2]"
-	 * 			"-> enter value {5} into [r5c2]"
+	 * 			"Naked Single: {5} -> [ r5c2 ]"
+	 * 			"-> enter value {5} into [ r5c2 ]"
 	 */
 	private fun checkForNakedSingle(): Boolean {
 
