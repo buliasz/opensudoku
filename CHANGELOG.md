@@ -1,4 +1,10 @@
-**4.3.7**
+**4.3.8**
+
+- Hotfix startup issues for example when theme changed (Issue #133) \[Bart Uliasz\]
+- Speed up folder list with big sets of puzzles \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz\]
+
+- **4.3.7**
 
 - New "Hint" strategy (Empty Rectangle). \[Rainer Popella\]
 - Application responsiveness improved \[Bart Uliasz\]
