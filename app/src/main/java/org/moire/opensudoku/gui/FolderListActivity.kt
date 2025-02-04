@@ -104,7 +104,7 @@ class FolderListActivity : ThemedActivity() {
 				}
 			}
 			isInitialized = true
-			onResume()
+			updateView()
 		}
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
@@ -129,7 +129,11 @@ class FolderListActivity : ThemedActivity() {
 
 	override fun onResume() {
 		super.onResume()
-		if (isInitialized) updateList()
+		if (isInitialized) updateView()
+	}
+
+	fun updateView() {
+		updateList()
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {

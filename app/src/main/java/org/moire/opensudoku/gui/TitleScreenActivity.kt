@@ -75,7 +75,7 @@ class TitleScreenActivity : ThemedActivity() {
 
 		viewModel.initDb(this, true) { db ->
 			isInitialized = true
-			onResume()
+			updateView()
 		}
 	}
 
@@ -154,11 +154,13 @@ class TitleScreenActivity : ThemedActivity() {
 
 	override fun onResume() {
 		super.onResume()
-		if (isInitialized) {
-			viewModel.db!!.let { db ->
-				setupResumeButton(db)
-				setupChallengeButton(db)
-			}
+		if (isInitialized) updateView()
+	}
+
+	fun updateView() {
+		viewModel.db!!.let { db -> // can be that the buttons showing changed in the meantime
+			setupResumeButton(db)
+			setupChallengeButton(db)
 		}
 	}
 
