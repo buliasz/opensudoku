@@ -360,4 +360,5 @@
         <item quantity="many">Przetworzono %s łamigłówek.</item>
         <item quantity="other">Przetworzono %s łamigłówek.</item>
     </plurals>
+    <string name="changes_in_v4_3_8">\t• Naprawa problemów ze startem aplikacji [Bart Uliasz]\n\t• Przyspieszenie ładowania listy folderów przy dużej ilości łamigłówek [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Óscar García Amor]</string>
 </resources>
