@@ -350,4 +350,15 @@
     <string name="hint_strategy_turbot_crane_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_row">⊞ Fila ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_empty_rectangle_pair">⊞ Par ➠ %1$s ➠ %2$s</string>
+    <string name="full_change_log">La versión completa del registro de cambios de las versiones anteriores está disponible en el archivo CHANGELOG.md en línea:</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Procesado %s puzle.</item>
+        <item quantity="many">Procesados %s de puzles.</item>
+        <item quantity="other">Procesados %s puzles.</item>
+    </plurals>
+    <string name="hint_strategy_empty_rectangle_box">⊞ Casilla ➠ %1$s ➠ %2$s ➠ %3$s</string>
+    <string name="hint_strategy_empty_rectangle">Rectángulo vacío</string>
+    <string name="hint_strategy_empty_rectangle_cell">⊞ Celda ➠ %1$s ➠ %2$s</string>
+    <string name="changes_in_version">\t• Nueva estrategia (Rectángulo vacío). [Rainer Popella]\n\t• Mejorada la capacidad de respuesta de la aplicación [Bart Uliasz]\n\t• Solucionados los problemas de rotación de pantalla en importar/exportar y la cancelación en el botón atrás [Bart Uliasz]\n\t• Corrección en la actualización de la lista de carpetas [Bart Uliasz]\n\t• Actualizaciones de las traducciones [Bart Uliasz]</string>
 </resources>
