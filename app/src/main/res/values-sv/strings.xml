@@ -148,7 +148,7 @@
     <string name="show_number_totals_summary">Visar antalet för varje placerat nummer.</string>
     <string name="undo_to_checkpoint">Ångra till kontrollpunkt</string>
     <string name="undo_to_checkpoint_confirm">Är du säker på att du vill ångra alla åtgärder sedan den senaste kontrollpunkten?</string>
-    <string name="what_is_new_in_version">Vad är nytt (%s)?</string>
+    <string name="what_is_new">Vad är nytt?</string>
     <string name="highlight_similar_cells">Markera liknande celler</string>
     <string name="highlight_similar_cells_summary">Markera celler med liknande värden.</string>
     <string name="contributors_label">Bidragsgivare</string>

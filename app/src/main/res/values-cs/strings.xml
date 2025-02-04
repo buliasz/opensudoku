@@ -137,7 +137,7 @@
     <string name="difficulty_easy">Snadné</string>
     <string name="show_number_totals">Zobrazit počet zadaných čísel</string>
     <string name="show_number_totals_summary">Zobrazuje, kolikrát bylo které číslo zadáno.</string>
-    <string name="what_is_new_in_version">Co je nového (%s)?</string>
+    <string name="what_is_new">Co je nového?</string>
     <string name="enable_double_marks">Povolit středové poznámky</string>
     <string name="enable_double_marks_summary">Povolí volbu Vystředit poznámky jako druhý typ poznámek. Pokud je tato možnost povolena, všechny rohové poznámky budou zobrazeny v horní a dolní části buňky a středové poznámky uprostřed.</string>
     <string name="fill_in_marks_summary">Povolit zobrazení položku \"Vyplnit poznámky\" v menu.</string>

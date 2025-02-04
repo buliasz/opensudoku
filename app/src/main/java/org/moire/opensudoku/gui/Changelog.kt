@@ -30,10 +30,9 @@ import org.moire.opensudoku.utils.AndroidUtils
 class Changelog : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val whatsNewView = layoutInflater.inflate(R.layout.whats_new, null)
-		val versionName = AndroidUtils.getAppVersionName(requireContext())
 		return AlertDialog.Builder(requireActivity())
 			.setIcon(R.mipmap.ic_launcher)
-			.setTitle(requireContext().getString(R.string.what_is_new_in_version, versionName))
+			.setTitle(R.string.what_is_new)
 			.setView(whatsNewView)
 			.setPositiveButton(android.R.string.ok, null)
 			.create()
