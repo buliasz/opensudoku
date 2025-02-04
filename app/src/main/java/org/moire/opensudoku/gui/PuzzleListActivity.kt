@@ -120,7 +120,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 			registerDialogs(settings)
 			isInitialized = true
-			onResume()
+			updateView()
 		}
 	}
 
@@ -201,8 +201,10 @@ class PuzzleListActivity : ThemedActivity() {
 
 	override fun onResume() {
 		super.onResume()
-		if (!isInitialized) return
-		updateTitle()
+		if (isInitialized) updateView()
+	}
+
+	fun updateView() {
 		updateList()
 	}
 

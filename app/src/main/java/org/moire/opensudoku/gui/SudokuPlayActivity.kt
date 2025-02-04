@@ -205,7 +205,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 			registerDialogsListeners()
 			isInitialized = true
-			onResume()
+			updateView()
 		}
 	}
 
@@ -307,8 +307,10 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onResume() {
 		super.onResume()
+		if (isInitialized) updateView()
+	}
 
-		if (!isInitialized) return
+	fun updateView() {
 		// read game settings
 		val settings = GameSettings(applicationContext)
 		val screenPadding = settings.screenBorderSize
