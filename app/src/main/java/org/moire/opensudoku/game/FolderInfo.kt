@@ -23,19 +23,7 @@ import org.moire.opensudoku.R
 /**
  * Some information about folder, used in FolderListActivity.
  */
-class FolderInfo {
-	/**
-	 * Primary key of folder.
-	 */
-	var id: Long = 0
-
-	/**
-	 * Name of the folder.
-	 */
-	lateinit var name: String
-
-	var created: Long = 0
-
+class FolderInfo(val id: Long, val name: String, val created: Long) {
 	/**
 	 * Total count of puzzles in the folder.
 	 */
@@ -50,12 +38,6 @@ class FolderInfo {
 	 * Count of puzzles in "playing" state in the folder.
 	 */
 	var playingCount = 0
-
-	constructor()
-	constructor(id: Long, name: String) {
-		this.id = id
-		this.name = name
-	}
 
 	fun getDetail(c: Context): String {
 		val sb = StringBuilder()
