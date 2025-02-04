@@ -128,7 +128,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						val folderId = ensureFolder(folderInfo)
 						existingPuzzles.clear()
 						database.getPuzzleListCursor(folderId).forEach { c ->
-								existingPuzzles[c.created + '#' + c.originalValues] = c.id }
+								existingPuzzles[c.created.toString() + '#' + c.originalValues] = c.id }
 					}
 				} else if (lastTag == Tag.GAME) {
 					val (newBoard, dataVersion) = SudokuBoard.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA), false)
@@ -243,7 +243,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						val folderId = ensureFolder(folderInfo)
 						existingPuzzles.clear()
 						database.getPuzzleListCursor(folderId).forEach { c ->
-								existingPuzzles[c.created + '#' + c.originalValues] = c.id }
+								existingPuzzles[c.created.toString() + '#' + c.originalValues] = c.id }
 					}
 				} else if (lastTag == Tag.GAME) {
 					parser.getAttributeValue(null, "data")?.run {

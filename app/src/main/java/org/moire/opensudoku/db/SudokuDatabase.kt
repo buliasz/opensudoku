@@ -56,15 +56,11 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		val folderList: MutableList<FolderInfo> = LinkedList()
 		qb.tables = FOLDERS_TABLE_NAME
 		qb.query(db, null, null, null, null, null, null).forEach { cursor ->
-			val folderInfo = FolderInfo()
-			folderInfo.id = cursor.id
-			folderInfo.name = cursor.name
-			folderInfo.created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
+			val folderInfo = cursor.folderInfo
 			if (withCounts) {
-				folderList.add(getFolderInfoWithCounts(folderInfo.id))
-			} else {
-				folderList.add(folderInfo)
+				folderInfo.apply { supplyCounts(this) }
 			}
+			folderList.add(folderInfo)
 		}
 		return folderList
 	}
@@ -86,21 +82,12 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	 * @param folderId Primary key of folder.
 	 */
 	fun getFolderInfo(folderId: Long): FolderInfo? {
-		val qb = SQLiteQueryBuilder()
-		qb.tables = FOLDERS_TABLE_NAME
-		qb.query(db, null, Column.ID + "=" + folderId, null, null, null, null)
-			.use { cursor ->
-				return@getFolderInfo if (cursor.moveToFirst()) {
-					val id = cursor.id
-					val name = cursor.name
-					val folderInfo = FolderInfo()
-					folderInfo.id = id
-					folderInfo.name = name
-					folderInfo
-				} else {
-					null
-				}
+		with(SQLiteQueryBuilder()) {
+			tables = FOLDERS_TABLE_NAME
+			query(db, null, Column.ID + "=" + folderId, null, null, null, null).use { cursor ->
+				return@getFolderInfo if (cursor.moveToFirst()) cursor.folderInfo else null
 			}
+		}
 	}
 
 	/**
@@ -109,10 +96,11 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	 * @param folderName Name of the folder to get info.
 	 */
 	private fun getFolderInfo(folderName: String): FolderInfo? {
-		val qb = SQLiteQueryBuilder()
-		qb.tables = FOLDERS_TABLE_NAME
-		qb.query(db, null, Column.NAME + "=?", arrayOf(folderName), null, null, null).use { cursor ->
-			return@getFolderInfo if (cursor.moveToFirst()) FolderInfo(cursor.id, cursor.name) else null
+		with(SQLiteQueryBuilder()) {
+			tables = FOLDERS_TABLE_NAME
+			query(db, null, Column.NAME + "=?", arrayOf(folderName), null, null, null).use { cursor ->
+				return@getFolderInfo if (cursor.moveToFirst()) cursor.folderInfo else null
+			}
 		}
 	}
 
@@ -123,35 +111,23 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	 * @return folder info
 	 */
 	fun getFolderInfoWithCounts(folderId: Long): FolderInfo {
-		val puzzleCountColumn = "puzzle_count"
-		val folder = FolderInfo(folderId, "")
-		val q = """
-SELECT
-	f.${Column.ID} AS ${Column.ID},
-	f.${Column.NAME} AS ${Column.NAME},
-	p.${Column.STATE} AS ${Column.STATE},
-	COUNT(*) AS $puzzleCountColumn
-FROM $FOLDERS_TABLE_NAME f INNER JOIN $PUZZLES_TABLE_NAME p ON f.${Column.ID} = p.${Column.FOLDER_ID}
-WHERE f.${Column.ID} = $folderId
-GROUP BY p.${Column.STATE}
-"""
+		return getFolderInfo(folderId)!!.apply { supplyCounts(this) }
+	}
+
+	private fun supplyCounts(folder: FolderInfo) {
+		val q = "SELECT ${Column.STATE}, COUNT(*) FROM $PUZZLES_TABLE_NAME WHERE ${Column.FOLDER_ID} = ${folder.id} GROUP BY 1"
 		db.rawQuery(q, null).use { cursor ->
-			if (cursor.count < 1) return@getFolderInfoWithCounts getFolderInfo(folderId) ?: folder
 			while (cursor.moveToNext()) {
-				val state = cursor.getInt(cursor.getColumnIndexOrThrow(Column.STATE))
-				val count = cursor.getInt(cursor.getColumnIndexOrThrow(puzzleCountColumn))
-				if (folder.name.isBlank()) {
-					folder.name = cursor.name
-				}
+				val state = cursor.getInt(0)
+				val count = cursor.getInt(1)
 				folder.puzzleCount += count
 				if (state == SudokuGame.GAME_STATE_COMPLETED) {
-					folder.solvedCount += count
+					folder.solvedCount = count
 				} else if (state == SudokuGame.GAME_STATE_PLAYING) {
-					folder.playingCount += count
+					folder.playingCount = count
 				}
 			}
 		}
-		return folder
 	}
 
 	fun getFolderInfoWithCountsAsync(folderId: Long, loadedCallback: (FolderInfo) -> Unit) {
@@ -171,19 +147,20 @@ GROUP BY p.${Column.STATE}
 	 * @param name    Name of the folder.
 	 * @param created Time of folder creation.
 	 */
-	fun insertFolder(name: String, created: Long): FolderInfo {
+	fun insertFolder(name: String, createdOr0: Long): FolderInfo {
 		val existingFolder = getFolderInfo(name)
 		if (existingFolder != null) {
 			return existingFolder
 		}
+		val created = if (createdOr0 > 0) createdOr0 else Instant.now().toEpochMilli()
 		val values = ContentValues()
-		values.put(Column.CREATED, if (created > 0) created else Instant.now().toEpochMilli())
+		values.put(Column.CREATED, created)
 		values.put(Column.NAME, name)
 		val rowId = db.insert(FOLDERS_TABLE_NAME, Column.ID, values)
 		if (rowId < 0) {
 			throw SQLException("Failed to insert folder '$name'.")
 		}
-		return FolderInfo(rowId, name)
+		return FolderInfo(rowId, name, created)
 	}
 
 	/**
@@ -349,7 +326,10 @@ internal val Cursor.id: Long
 internal val Cursor.name: String
 	get() = getString(getColumnIndexOrThrow(Column.NAME)) ?: ""
 
-internal val Cursor.created: String
-	get() = getString(getColumnIndexOrThrow(Column.CREATED)) ?: ""
+internal val Cursor.created: Long
+	get() = getLong(getColumnIndexOrThrow(Column.CREATED))
+
+internal val Cursor.folderInfo: FolderInfo
+	get() = FolderInfo(id, name, created)
 
 const val DB_TAG = "SudokuDatabase"
