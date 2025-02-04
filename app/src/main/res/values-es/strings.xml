@@ -142,7 +142,7 @@
     <string name="difficulty_easy">Fácil</string>
     <string name="show_number_totals">Mostrar totales</string>
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
-    <string name="what_is_new_in_version">Novedades (%s)</string>
+    <string name="what_is_new">Novedades</string>
     <string name="enable_double_marks">Anotaciones dobles</string>
     <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y de esquina (como secundarias).</string>
     <string name="fill_in_marks_summary">Habilitar el elemento del menú que permite que las anotaciones primarias se cubran de forma automática.</string>
@@ -360,5 +360,5 @@
     <string name="hint_strategy_empty_rectangle_box">⊞ Casilla ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle">Rectángulo vacío</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Celda ➠ %1$s ➠ %2$s</string>
-    <string name="changes_in_version">\t• Nueva estrategia (Rectángulo vacío). [Rainer Popella]\n\t• Mejorada la capacidad de respuesta de la aplicación [Bart Uliasz]\n\t• Solucionados los problemas de rotación de pantalla en importar/exportar y la cancelación en el botón atrás [Bart Uliasz]\n\t• Corrección en la actualización de la lista de carpetas [Bart Uliasz]\n\t• Actualizaciones de las traducciones [Bart Uliasz]</string>
+    <string name="changes_in_v4_3_7">\t• Nueva estrategia (Rectángulo vacío). [Rainer Popella]\n\t• Mejorada la capacidad de respuesta de la aplicación [Bart Uliasz]\n\t• Solucionados los problemas de rotación de pantalla en importar/exportar y la cancelación en el botón atrás [Bart Uliasz]\n\t• Corrección en la actualización de la lista de carpetas [Bart Uliasz]\n\t• Actualizaciones de las traducciones [Bart Uliasz]</string>
 </resources>

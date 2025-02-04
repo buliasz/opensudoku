@@ -140,7 +140,7 @@
     <string name="difficulty_easy">Errazak</string>
     <string name="show_number_totals">Erakutsi guztizko zenbakiak</string>
     <string name="show_number_totals_summary">Zenbaki bakoitza zenbat aldiz jarri den erakusten du</string>
-    <string name="what_is_new_in_version">Zer berri (%s)?</string>
+    <string name="what_is_new">Zer berri?</string>
     <string name="enable_double_marks">Habilitar Center Notes</string>
     <string name="enable_double_marks_summary">Bigarren nota mota bat bezalako notak zentratzeko gaitzen du. Gaituta badago, izkinetako nota guztiak ziega baten goiko eta behealdean erakutsiko dira, eta erdiko notak erdian.</string>
     <string name="fill_in_marks_summary">Gaitu \"Osatu oharrak\" menu-aukera.</string>
