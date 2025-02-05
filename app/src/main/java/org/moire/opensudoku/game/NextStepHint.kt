@@ -17,34 +17,6 @@
  */
 
 /**
- * This function getNextStepHint() tries to find the next step to solve the puzzle.
- * Data used to find the next step:
- * 	- value of the cells
- * 		- given and entered
- * 	- the central marks, the corner marks are not used
- *  - solutions value for the cell
- *
- * The output to user is on one hand a message with the main details to understand the
- * used strategy and on the other highlighted cells to see the region, the cause and the target
- * of the used strategy.
- *
- *
- *
- *  Strategies used to reduce the candidates and to find a value for a cell:
- *
- * 	- Check for claiming pairs and triples  (box line reduction)
- * 			"Claiming Pair: {4} -> (b1,c3) / [r1c3,r2c3]
- * 		    "-> remove {4} from [r1c2,r2c2]
- * 			"Claiming Triple: {4} -> (b2,r1) / [r1c4,r1c5,r1c6]
- * 		    "-> remove {4} from [r2c4,r3c4]
- *
- * 	- Check for x-wings, row (R) and column (C)
- *          "X-Wing (R): {5} -> [r2c1,r2c5,r5c1,r5c5]"
- *          "-> remove {5} from [r3c1]"
- *          "-> remove {5} from [r4c5,r7c5]"
- *          "X-Wing (C): {1} -> [r2c1,r5c1,r2c5,r5c5]"
- *          "-> remove {1} from [r2c4,r2c8]"
- *          "-> remove {1} from [r5c3,r5c7,r5c9]"
  *
  *  - Check for turbot skyscraper, basement: row (R) and column (C)
  *  		"Turbot - Skyscraper (R): {5}"
@@ -74,12 +46,6 @@
  *  	    " ⊞ Column ➠ (c4) ➠ [r8c4,r3c4]"
  *  	    " ✎ remove {2} from [ r3c9 ]"
  *
- * 	- Check for (fish 2N) x-wings, row (R) and column (C)
- * 			"X-WING (R): {5}"
- * 		    "- BaseSet -> (r2,r5)"
- * 		    "- CoverSet -> (c5,c8)"
- * 		    "-> remove {5} from (c5) -> [ r4c5 ]"
- *
  *  - Check for Empty Rectangle
  *			"Empty Rectangle (R): {7}"
  *  	    " ⊞ Pair ➠ (r8) ➠ [r8c2,r8c6]"
@@ -92,28 +58,6 @@
  *  	    " ⊞ Cell ➠ (c7) ➠ [ r8c7 ]"
  *  	    " ✎ remove {9} from [ r8c7 ]"
  *
- * 	- Check for (fish 3N) Swordfish, row (R) and column (C)
- *			 "Swordfish (R): {5}"
- * 			 "- BaseSet -> (r1,r5,r9)"
- * 			 "- CoverSet -> (c2,c4,c8)"
- * 			 "-> remove {5} from (c2) -> [ r3c2 ]"
- * 			 "-> remove {5} from (c4) -> [ r7c4 ]"
- * 			 "-> remove {5} from (c8) -> [r7c8,r8c8]"
- *			 "Swordfish (C): {9}"
- * 			 "- BaseSet -> (c2,c4,c8)"
- * 			 "- CoverSet -> (r3,r7,r9)"
- * 			 "-> remove {9} from (r3) -> [ r3c6 ]"
- * 			 "-> remove {9} from (r7) -> [r7c5,r7c6]"
- * 			 "-> remove {9} from (r9) -> [r9c5,r9c6]"
- *
- * 	- Check for (fish 4N) Jellyfish, row (R) and column (C)
- * 			-> similar to (fish 3N) Swordfish
- * 	- Check for (fish 5N) Starfish, row (R) and column (C)
- * 			-> similar to (fish 3N) Swordfish
- * 	- Check for (fish 6N) Wale, row (R) and column (C)
- * 			-> similar to (fish 3N) Swordfish
- * 	- Check for (fish 7N) Leviathan, row (R) and column (C)
- * 			-> similar to (fish 3N) Swordfish
  *
  * 	- Check for xy-wings
  *          "Y-Wing:"
@@ -137,43 +81,6 @@
  *          " YZ = {1,4} -> [r8c5]"
  *          "-> remove {1} from [r8c9]"
  *
- *
- *  - ...
- *
- *  - implemented:
- *  	- claiming pairs and triples  (line -> box reduction) Locked Candidates Type 2
- *  	- x-wings (basic fish 2x2)
- *  	- X-Chains / Turbot Fishes
- *  		- Skyscraper
- *  		- 2-String Kite
- *  		- Crane
- *  	- Empty Rectangle
- *  	- xy-wings
- *      - xyz-wings
- *      - wxyz-wings (only basic , not extended)
- *  	- fish basic
- *  		- 1x1 cyclone fish => hidden single / naked single
- *  		- 2x2 x-wings => TODO currently own code also active
- *  		- 3x3 swordfish
- *  		- 4x4 jellyfish
- *  		- 5x5 squirmbag / starfish
- * TODO 		- 6x6 whale
- * TODO 		- 7x7 leviathan
- *
- *
- *  - not yet implemented:
- *  	- fishes extended
- *  	- Grouped X-Chains / Grouped Turbot Fishes
- *  		- Grouped Skyscraper
- *  		- Grouped 2-String Kite
- *  	- rectangle elimination (includes empty rectangles)
- *  	- simple colouring
- *  	- wxyz-wings extended
- *  	- grouped 2-String Kite
- *
- *
- * The next step will returned only as a message from type string.
- *
  */
 
 package org.moire.opensudoku.game
@@ -182,7 +89,6 @@ import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.HouseTypes
-import org.moire.opensudoku.game.nextstep.NextStep.Companion.combinations
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellAdrList
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellBoxAdr
@@ -190,6 +96,13 @@ import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellColAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellMarks
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellRowAdr
 import org.moire.opensudoku.game.nextstep.NextStep.Companion.getCellsSeenByCells
+import org.moire.opensudoku.game.nextstep.NextStepClaimingPairTriple
+import org.moire.opensudoku.game.nextstep.NextStepFish3nSwordfish
+import org.moire.opensudoku.game.nextstep.NextStepFish2nXWing
+import org.moire.opensudoku.game.nextstep.NextStepFish4nJellyfish
+import org.moire.opensudoku.game.nextstep.NextStepFish5nStarfish
+import org.moire.opensudoku.game.nextstep.NextStepFish6nWhale
+import org.moire.opensudoku.game.nextstep.NextStepFish7nLeviathan
 import org.moire.opensudoku.game.nextstep.NextStepFullHouse
 import org.moire.opensudoku.game.nextstep.NextStepHiddenPair
 import org.moire.opensudoku.game.nextstep.NextStepHiddenQuad
@@ -207,13 +120,25 @@ import kotlin.collections.addAll
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.iterator
-import kotlin.collections.joinToString
 
-
-
-
-private const val boardSize = SudokuBoard.SUDOKU_SIZE
-
+/** NextStepHint
+ *
+ * This class is the interface between the gui and the implemented strategies to find a next step.
+ * Object of a next step is to reduce the candidates or to find a value for a cell.
+ *
+ * Data used to find the next step:
+ * 	- value of the cells
+ * 		- given and entered
+ * 	- the central marks, the corner marks are not used
+ *  - solutions value for the cell
+ *
+ * The output to user is on one hand a message with the main details to understand the
+ * used strategy and on the other highlighted cells to see the region, the cause and the target
+ * of the used strategy.
+ *
+ * A list of the implemented strategies can be found in the class NextStep.
+ *
+ */
 class NextStepHint(private val context: Context,
 				   private val board: SudokuBoard,
 	               private val hintLevel: HintLevels) {
@@ -272,7 +197,9 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepPointingPairTriple(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-		//	&& !checkForClaimingPairsTriples()
+		// check for Claiming Pair / Claiming Triple
+		nextStep = NextStepClaimingPairTriple(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Naked Triple / Locked Triple -> Naked Group with size 3
 		nextStep = NextStepNakedTriple(context,board,hintLevel)
@@ -290,29 +217,57 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepHiddenQuad(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for X-Wing -> Fish Basic Group with size 2
+		nextStep = NextStepFish2nXWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-		if (!false //  !checkForNakedPair() //inc. Locked Pair
-			//&& !checkForHiddenPair()
-			//&& !checkForPointingPairsTriples()
-			&& !checkForClaimingPairsTriples()
-			//&& !checkForNakedTriple() //inc. Locked Triple
-			//&& !checkForHiddenTriple()
-			//&& !checkForNakedQuad()
-			//&& !checkForHiddenQuad()
-			&& !checkForFishBasic2nXwing()
-			&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
+//			&& !checkForTurbotSkyscraper()
+//			&& !checkForTurbot2StringKite()
+//			&& !checkForTurbotCrane()
+//			&& !checkForEmptyRectangle()
+
+
+		// check for Swordfish -> Fish Basic Group with size 3
+		nextStep = NextStepFish3nSwordfish(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+//			&& !checkForXYWing()
+//			&& !checkForXYZWing()
+
+		// check for Jellyfish -> Fish Basic Group with size 4
+		nextStep = NextStepFish4nJellyfish(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+//			&& !checkForWXYZWing()
+
+		// check for Starfish -> Fish Basic Group with size 5
+		nextStep = NextStepFish5nStarfish(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for Whale -> Fish Basic Group with size 6
+		nextStep = NextStepFish6nWhale(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for Leviathan -> Fish Basic Group with size 7
+		nextStep = NextStepFish7nLeviathan(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+
+		if (!false
+			//&& !checkForFishBasic2nXwing()
+			//&& !checkForXWing() // TODO can be removed, because checkForFishBasic2N will do the job
 			&& !checkForTurbotSkyscraper()
 			&& !checkForTurbot2StringKite()
 			&& !checkForTurbotCrane()
 			&& !checkForEmptyRectangle()
-			&& !checkForFishBasic3nSwordfish()
+			//&& !checkForFishBasic3nSwordfish()
 			&& !checkForXYWing()
 			&& !checkForXYZWing()
-			&& !checkForFishBasic4nJellyfish()
+			//&& !checkForFishBasic4nJellyfish()
 			&& !checkForWXYZWing()
-			&& !checkForFishBasic5nStarfish()
-			&& !checkForFishBasic6nWhale()
-			&& !checkForFishBasic7nLeviathan()
+			//&& !checkForFishBasic5nStarfish()
+			//&& !checkForFishBasic6nWhale()
+			//&& !checkForFishBasic7nLeviathan()
 
 		) {
 			hintMessage = context.getString(R.string.hint_no_step_found)
@@ -326,226 +281,7 @@ class NextStepHint(private val context: Context,
 	 */
 
 
-	private fun checkForClaimingPairsTriples(): Boolean {
 
-		/** Intersection Removal - Claiming Pair/Triple (LINE->BOX Interaction)
-		 *
-		 * Check if an candidate number exits in an row or column only in one box.
-		 * If this is the case, these means that this candidate number will
-		 * at the end in this box only in this row or column.
-		 * You can delete all candidate with this number from the cells
-		 * from all other rows or columns inside of the box.
-		 *
-		 */
-
-		var strategyName = "Claiming Pair/Triple"
-
-		// loop over all house types , not BOX
-		forHouseType@ for (houseType in HouseTypes.entries) {
-
-			// get all houses for the house types
-			val houseCellsArray = when (houseType) {
-				HouseTypes.ROW -> board.getHousesRows()
-				HouseTypes.COL -> board.getHousesColumns()
-				HouseTypes.BOX ->
-					//mCells.getHousesSectors()
-					continue@forHouseType
-			}
-
-			// loop over all houses in the house type
-			forHouse@ for (houseCells in houseCellsArray) {
-				val regionCells = arrayListOf<Cell>()
-				regionCells.addAll(houseCells.cells)
-
-				// loop over all cells in the house and create a number-cell-map
-				var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
-				forCellInHouse@ for (cell in houseCells.cells) {
-					if (cell.value > 0) continue // already solved
-					val marksValues = cell.centralMarks.marksValues
-					for (number in marksValues) {
-						val numberCells =
-							numberCellsMap.getOrDefault(number, mutableListOf())
-						numberCells.add(cell)
-						numberCellsMap[number] = numberCells
-					}
-				}
-				if (numberCellsMap.isEmpty()) continue@forHouse // all cells are solved
-
-				// filter list by count < 4 and sort to make it easier for the user ...
-				numberCellsMap = numberCellsMap
-					.filter { it.value.size in listOf(2, 3) } as MutableMap<Int, MutableList<Cell>>
-				if (numberCellsMap.isEmpty()) continue@forHouse // no cells found
-				numberCellsMap = numberCellsMap
-					.toSortedMap()
-					.toList()
-					.sortedBy { (_, value) -> value.size }
-					.toMap() as MutableMap<Int, MutableList<Cell>>
-
-				// loop over number sorted by count (single,pair,triple)
-				forCount@ for ((number, cells) in numberCellsMap) {
-
-					// all cells in the same box?
-					val cellBoxes = cells.map { it.sectorIndex }.toSet()
-					if (cellBoxes.size == 1) {
-						val boxCells = cells[0].sector!!.cells.toList()
-						val cellsToWorkOn = boxCells
-							.filter { it !in cells }
-							.filter { it.value == 0 }
-							.filter { it.centralMarks.hasNumber(number) }
-						strategyName = when (cells.size) {
-							2 -> context.getString(R.string.hint_strategy_claiming_pair)
-							3 -> context.getString(R.string.hint_strategy_claiming_triple)
-							else-> "Claiming Group with size ${cells.size}"
-						}
-						if (cellsToWorkOn.isNotEmpty()) {
-							regionCells.addAll(cells[0].sector!!.cells)
-							val msgValues = "{$number}"
-							val msgCells = "(${HouseTypes.BOX.houseAdr(cells[0])},${houseType.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
-							when (hintLevel) {
-								HintLevels.LEVEL1 -> { hintMessage = strategyName }
-								HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
-								HintLevels.LEVEL3 -> {
-									hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-								}
-								HintLevels.LEVEL4 -> {
-									hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
-									hintMessage += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
-									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
-								}
-							}
-							return true
-						}
-					}
-				}
-			}
-		}
-		return false
-	}
-
-	private fun checkForXWing(): Boolean {
-
-		/** X-Wing
-		 *
-		 * We have an X-Wing:
-		 *   - one candidate
-		 *     - are on two rows (columns)
-		 *       - in two cells
-		 *         - and the cells are on the same columns (rows) in both rows (columns)
-		 * In this case all the candidate can be removed from the other cells in both columns (rows).
-		 *
-		 * For the implementation I use baseSet for the lines with the two cells and
-		 * coverSet for the lines were extra value can be removed. A switch will control if we
-		 * are working on a row_x-wing or column_x-wing. So we need only one set of code for both
-		 * x-wing orientations.
-		 */
-
-		var strategyName = "X-Wing (R/C)"
-		val cells = board.cells
-		var rowWing = true // rowWing vs. colWing
-
-		fun getCell(baseSetLine: Int, coverSetLine: Int): Cell {
-			return if (rowWing)
-				cells[baseSetLine][coverSetLine]
-			else
-				cells[coverSetLine][baseSetLine]
-		}
-
-		forLineWing@ for (lineWing in listOf("ROW", "COL")) {
-			strategyName = context.getString(R.string.hint_strategy_x_wing)
-			if (lineWing == "ROW") {
-				rowWing = true
-				strategyName += " (R)"
-			} else {
-				rowWing = false
-				strategyName += " (C)"
-			}
-
-			forCandidate@ for (candidate in 1..9) {
-
-				forBaseSetLineOne@ for (baseSetLineOne in 0..<boardSize) {
-					// search in baseSetLineOne for cells with the candidate
-					val coverSetLineList = mutableListOf<Int>()
-					for (coverSetLine in 0..<boardSize) {
-						val cell = getCell(baseSetLineOne, coverSetLine)
-						if (cell.value > 0) continue // cell has already a value -> next coverSetLine
-						if (cell.centralMarks.hasNumber(candidate)) coverSetLineList.add(coverSetLine)
-					}
-					if (coverSetLineList.size != 2) continue@forBaseSetLineOne
-					// baseSetLineOne has only two cells with this candidate
-					forBaseSetLineTwo@ for (baseSetLineTwo in (baseSetLineOne + 1)..<boardSize) {
-						// check if the candidate is present in the right coverSetLine position
-						for (coverSetLine in coverSetLineList) {
-							val cell = getCell(baseSetLineTwo, coverSetLine)
-							if (cell.value > 0) continue@forBaseSetLineTwo // cell has already a value -> next baseSetLineTwo
-							if (!cell.centralMarks.hasNumber(candidate)) continue@forBaseSetLineTwo
-						}
-						// check if there a additional candidates in the baseSetLineTwo
-						for (coverSetLine in 0..<boardSize) {
-							if (coverSetLine in coverSetLineList) continue
-							val cell = getCell(baseSetLineTwo, coverSetLine)
-							if (cell.value > 0) continue // cell has already a value -> next coverSetLine
-							if (cell.centralMarks.hasNumber(candidate)) continue@forBaseSetLineTwo
-						}
-						// baseSetLineTwo found
-						val wingCells = mutableListOf<Cell>()
-						wingCells.add(getCell(baseSetLineOne, coverSetLineList[0]))
-						wingCells.add(getCell(baseSetLineOne, coverSetLineList[1]))
-						wingCells.add(getCell(baseSetLineTwo, coverSetLineList[0]))
-						wingCells.add(getCell(baseSetLineTwo, coverSetLineList[1]))
-						// baseSetLineOne and baseSetLineTwo = x-wing found -> check if action is needed
-						val cellsToWorkOn = mutableMapOf<Int, MutableList<Cell>>()
-						for (coverSetLine in coverSetLineList) {
-							for (baseSetLine in 0..<boardSize) {
-								if (baseSetLine == baseSetLineOne) continue
-								if (baseSetLine == baseSetLineTwo) continue
-								val cell = getCell(baseSetLine, coverSetLine)
-								if (cell.value > 0) continue
-								if (!cell.centralMarks.hasNumber(candidate)) continue
-
-								val coverSetLineCells = cellsToWorkOn.getOrDefault(coverSetLine, mutableListOf())
-								coverSetLineCells.add(cell)
-								cellsToWorkOn[coverSetLine] = coverSetLineCells
-							}
-						}
-						if (cellsToWorkOn.isEmpty()) continue@forBaseSetLineTwo
-						val baseCells = hashSetOf<Cell>()
-						wingCells.forEach {
-							baseCells.addAll(it.row?.cells.orEmpty())
-							baseCells.addAll(it.column?.cells.orEmpty())
-						}
-						val msgValues = "{$candidate}"
-						val msgCells = getCellAdrList(wingCells)
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { hintMessage = strategyName }
-							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $msgValues" }
-							HintLevels.LEVEL3 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = baseCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = wingCells.map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								hintMessage = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								cellsToWorkOn.forEach { entry ->
-									hintMessage += context.getString(R.string.hint_remove_from,"{$candidate}",getCellAdrList(entry.value))
-									hintMessage += "\n"
-								}
-								cellsToHighlight[HintHighlight.REGION] = baseCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = wingCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.values.flatten().map { it.rowIndex to it.columnIndex }
-							}
-						}
-						hintMessage += "\nPlease send us this puzzle to optimize the strategy X-WING!"
-						return true
-					}
-				}
-			}
-		}
-		return false
-	}
 
 	private fun checkForXYWing(): Boolean {
 
@@ -1059,242 +795,6 @@ class NextStepHint(private val context: Context,
 				} // forCandidateZ@
 			} // forWingCellW@
 		} // forPivotCells@
-		return false
-	}
-
-	// fish basic
-
-	private fun checkForFishBasic2nXwing(): Boolean = checkForFishBasic(2)
-	private fun checkForFishBasic3nSwordfish(): Boolean = checkForFishBasic(3)
-	private fun checkForFishBasic4nJellyfish(): Boolean = checkForFishBasic(4)
-	private fun checkForFishBasic5nStarfish(): Boolean = checkForFishBasic(5)
-	private fun checkForFishBasic6nWhale(): Boolean = checkForFishBasic(6)
-	private fun checkForFishBasic7nLeviathan(): Boolean = checkForFishBasic(7)
-
-	private fun checkForFishBasic(fishSize: Int): Boolean {
-
-		/** fish basic - size 1 to 7
-		 *
-		 *  1n ... cyclone fish => use hidden single / naked single
-		 *  2n ... x-wing
-		 *  3n ... swordfish
-		 *  4n ... jellyfish
-		 *  5n ... squirmbag or starfish
-		 *  6n ... whale
-		 *  7n ... leviathan
-		 *
-		 *  ! The fish size 1 is not part of this strategy. it is already implemented
-		 *  ! as Hidden Single and Naked Single.
-		 *
-		 * - the focus in this strategy is to work with one digit (candidate) X
-		 *   	- X is a valid digit for a cell
-		 * - the strategy in two orientations:
-		 * 		- vertical
-		 * 		- horizontal
-		 * - basis is a grid of rows and columns ,
-		 *   with nodes as cells with the candidate X with the dimension N
-		 * - orientation: horizontal
-		 * 		- the base set contains N rows
-		 * 		- the cover set contains N columns
-		 * 		- each row in the base set should contain:
-		 * 			- in minimum 2 cells with the candidate X
-		 * 			- in maximum N cells with the candidate X
-		 * 		- based on the rows in the base set you will get columns for the cover set
-		 * 		- the cover set should contain exactly N columns
-		 * 		- each column in the cover set contains:
-		 * 			- cells as part of the grid (intersection with the rows)
-		 * 				- in minimum 2 cells with the candidate X
-		 * 				- in maximum N cells with the candidate X
-		 * 			- cells not part of the grid:
-		 * 				- in minimum one cells with the candidate X,
-		 * 			      which can be removed as part of the strategy
-		 * TODO: check if the minimum of 2 is correct for all fish sizes!
-		 * - orientation: vertical
-		 * 	... change rows with columns and columns with rows
-		 * 	... same rules
-		 *
-		 */
-
-		if (fishSize !in listOf(2,3,4,5,6,7)) { return false } // allowed sizes
-
-		val baseStrategyName =
-			when(fishSize) {
-				2 -> context.getString(R.string.hint_strategy_fish_basic_2n)
-				3 -> context.getString(R.string.hint_strategy_fish_basic_3n)
-				4 -> context.getString(R.string.hint_strategy_fish_basic_4n)
-				5 -> context.getString(R.string.hint_strategy_fish_basic_5n)
-				6 -> context.getString(R.string.hint_strategy_fish_basic_6n)
-				7 -> context.getString(R.string.hint_strategy_fish_basic_7n)
-				else -> "Fish (basic) with a size of $fishSize !"
-			}
-		var strategyName = baseStrategyName
-
-		var orientationRow = false
-
-		fun getHousesForBaseSet(): Array<CellGroup> {
-			return if (orientationRow)
-				board.getHousesRows()
-			else
-				board.getHousesColumns()
-		}
-
-		fun getHousesForCoverSet(): Array<CellGroup> {
-			return if (orientationRow)
-				board.getHousesColumns()
-			else
-				board.getHousesRows()
-		}
-
-		// loop over orientations Horizontal/Vertical
-		forOrientation@ for (orientation in listOf(HouseTypes.ROW, HouseTypes.COL)) {
-			if (orientation == HouseTypes.ROW) {
-				orientationRow = true
-				strategyName = "$baseStrategyName (R)"
-			} else {
-				orientationRow = false
-				strategyName = "$baseStrategyName (C)"
-			}
-			// loop over all possible candidates
-			forCandidateX@ for (candidateX in allowedCandidates) {
-
-				var houses = getHousesForBaseSet()
-
-				// get possible coverSetLines
-				var baseSetLines: ArrayList<List<Cell>> = ArrayList()
-				var cntLinesWithX = 0
-				for (house in houses) {
-					var lineCells = house.cells.toList()
-					lineCells = lineCells
-						.filter { cell -> cell.value == 0 }
-						.filter { cell -> candidateX in cell.centralMarks.marksValues }
-					if ( lineCells.isNotEmpty() ) cntLinesWithX += 1
-					if ( lineCells.size > 1 && lineCells.size <= fishSize ) baseSetLines.add(lineCells)
-				}
-
-				if ( cntLinesWithX <= fishSize) continue@forCandidateX // not enough lines with X
-				if ( baseSetLines.size < fishSize) continue@forCandidateX // not enough base lines
-
-				// create a list with all combinations of the lines
-				val baseSets = combinations(baseSetLines,fishSize)
-
-				// loop over the combinations
-				forBaseSet@ for (baseSet in baseSets) {
-					val baseSetCells = baseSet.flatMap { it }
-					val baseSetLineCellsMap = baseSetCells
-						.groupBy { if (orientationRow) it.rowIndex else it.columnIndex }
-						.toSortedMap()
-					val baseSetLineIndexList = baseSetLineCellsMap.keys.toList()
-					val coverSetLineCellsMap = baseSetCells
-						.groupBy { if (orientationRow) it.columnIndex else it.rowIndex }
-						.toSortedMap()
-					val coverSetLineIndexList = coverSetLineCellsMap.keys.toList()
-
-					// only coverSets with fishSize lines are valid
-					if ( coverSetLineIndexList.size != fishSize ) continue@forBaseSet
-
-					// each coverSetLine should contain in minimum 2 cells
-					for ((_,v) in coverSetLineCellsMap.iterator()) {
-						if ( v.size < 2) continue@forBaseSet
-					}
-
-					// create list with cells where X can be removed
-					var cellsToRemoveX = mutableListOf<Cell>()
-					val coverSetHouses = getHousesForCoverSet()
-					for (lineIndex in coverSetLineIndexList) {
-						var cells = coverSetHouses[lineIndex].cells.toList()
-						cells = cells
-							.filter { cell -> cell.value == 0 }
-							.filter { cell -> candidateX in cell.centralMarks.marksValues }
-							.filter { cell -> cell !in baseSetCells }
-						cellsToRemoveX.addAll(cells)
-					}
-					if ( cellsToRemoveX.isEmpty() ) continue@forBaseSet
-					val cellsToRemoveXLineMap = cellsToRemoveX
-						.groupBy { if (orientationRow) it.columnIndex else it.rowIndex }
-						.toSortedMap()
-
-					// *** fish found ***
-
-					var regionCells = mutableListOf<Cell>()
-					for (k in baseSetLineCellsMap.keys)
-						if (orientationRow)
-							regionCells.addAll(board.getHousesRows()[k].cells)
-						else
-							regionCells.addAll(board.getHousesColumns()[k].cells)
-					for (k in coverSetLineCellsMap.keys)
-						if (orientationRow)
-							regionCells.addAll(board.getHousesColumns()[k].cells)
-						else
-							regionCells.addAll(board.getHousesRows()[k].cells)
-					regionCells = regionCells.toSet().toList() as MutableList
-
-					when (hintLevel) {
-						HintLevels.LEVEL1 -> {
-							hintMessage = strategyName
-						}
-
-						HintLevels.LEVEL2 -> {
-							hintMessage =
-								"$strategyName: {$candidateX}"
-						}
-
-						HintLevels.LEVEL3 -> {
-							hintMessage = "$strategyName: {$candidateX}\n"
-							hintMessage += context.getString(
-								R.string.hint_strategy_fish_basic_base_set,
-								( baseSetLineIndexList
-									.map { n ->  if (orientationRow) "r${n+1}" else "c${n+1}" }
-									.joinToString(",", "(", ")") )
-								) + "\n"
-							hintMessage += context.getString(
-								R.string.hint_strategy_fish_basic_cover_set,
-								( coverSetLineIndexList
-									.map { n ->  if (orientationRow) "c${n+1}" else "r${n+1}" }
-									.joinToString(",", "(", ")") )
-							) + "\n"
-
-							cellsToHighlight[HintHighlight.REGION] =
-								regionCells.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] =
-								baseSetCells.map { it.rowIndex to it.columnIndex }
-						}
-
-						HintLevels.LEVEL4 -> {
-							hintMessage = "$strategyName: {$candidateX}\n"
-							hintMessage += context.getString(
-								R.string.hint_strategy_fish_basic_base_set,
-								( baseSetLineIndexList
-									.map { n ->  if (orientationRow) "r${n+1}" else "c${n+1}" }
-									.joinToString(",", "(", ")") )
-							) + "\n"
-							hintMessage += context.getString(
-								R.string.hint_strategy_fish_basic_cover_set,
-								( coverSetLineIndexList
-									.map { n ->  if (orientationRow) "c${n+1}" else "r${n+1}" }
-									.joinToString(",", "(", ")") )
-							) + "\n"
-							for ((k,v) in cellsToRemoveXLineMap) {
-								hintMessage += context.getString(
-									R.string.hint_remove_from,
-									"{$candidateX}",
-									(if (orientationRow) "(c${k+1})" else "(r${k+1})") +
-										" ➠ " + getCellAdrList(v)
-									) + "\n"
-							}
-							cellsToHighlight[HintHighlight.REGION] =
-								regionCells.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] =
-								baseSetCells.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.TARGET] =
-								cellsToRemoveX.map { it.rowIndex to it.columnIndex }
-						}
-					}
-					if (fishSize > 4) // TODO remove after testing the strategy for fishSize 5,6,7
-						hintMessage += "\nPlease send us this puzzle to optimize the strategy $strategyName !"
-					return true
-				} // forBaseSet@
-			} // forCandidateX@
-		} // forOrientation@
 		return false
 	}
 

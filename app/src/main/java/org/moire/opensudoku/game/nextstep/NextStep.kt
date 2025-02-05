@@ -23,6 +23,9 @@
  * This package contains the code to find a possible next step based on different strategies.
  * To check that the current puzzle is valid, same pre-check functions are available.
  *
+ * Object of the NextStep is to find a value for a cell or to reduce the candidates in the central
+ * marks for each cell.
+ *
  * These data are used to find a next step:
  *  - value of the cells
  *    - given by the puzzle and entered by the user
@@ -38,7 +41,7 @@
  *   {n,n} ... list of values or candidates
  *   (h) ..... house
  *   (h,h) ... list of houses
- *   [c] ..... cell
+ *   [c] ..... cell                   !! KDocUnresolvedReference -> we use "[ c ]" to avoid this problem
  *   [c,c] ... list of cells
  *
  * Detailed documentation will be found in each class.
@@ -56,10 +59,32 @@
  * 	- Check for Full House / Last Digit
  * 	- Check for Naked Single
  * 	- Check for Hidden Single
+ * 	- Check for Naked Pair / Locked Pair -> Naked Group with size 2
+ * 	- Check for Hidden Pair -> Hidden Group with size 2
+ * 	- Check for Pointing Pair / Pointing Triple
+ * 	- Check for Claiming Pair / Claiming Triple
+ * 	- Check for Naked Triple / Locked Triple -> Naked Group with size 3
+ * 	- Check for Hidden Triple -> Hidden Group with size 3
+ * 	- Check for Naked Quad -> Naked Group with size 4
+ * 	- Check for Hidden Quad -> Hidden Group with size 4
+ * 	- Check for X-Wing -> Fish Basic Group with size 2
+ * 	TODO 	checkForTurbotSkyscraper()
+ * 	TODO	checkForTurbot2StringKite()
+ * 	TODO	checkForTurbotCrane()
+ * 	TODO	checkForEmptyRectangle()
+ * 	- Check for Swordfish -> Fish Basic Group with size 3
+ * 	TODO 	checkForXYWing()
+ * 	TODO 	checkForXYZWing()
+ * 	- Check for Jellyfish -> Fish Basic Group with size 4
+ * 	TODO 	checkForWXYZWing()
+ * 	- Check for Starfish -> Fish Basic Group with size 5
+ * 	- Check for Whale -> Fish Basic Group with size 6
+ * 	- check for Leviathan -> Fish Basic Group with size 7
  * 	...
  *
  * And this is currently the list with strategies which are waiting for implementation:
  *
+ *  - remote pair
  *  - fishes extended
  *  - Grouped X-Chains / Grouped Turbot Fishes
  *  	- Grouped Skyscraper
@@ -92,7 +117,7 @@ abstract class NextStep(private val context: Context,
 						private val board: SudokuBoard,
 						private val hintLevel: HintLevels) {
 
-	private val boardSize =  SudokuBoard.SUDOKU_SIZE
+	protected val boardSize =  SudokuBoard.SUDOKU_SIZE
 
 	/** allowed digits for values and candidates
 	 */
