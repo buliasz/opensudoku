@@ -56,31 +56,32 @@
  * And these are the strategy-function to get a next step. They work independently, they should
  * be call in the following order to start with simple and end with hard strategies.
  *
- * 	- Check for Full House / Last Digit
- * 	- Check for Naked Single
- * 	- Check for Hidden Single
- * 	- Check for Naked Pair / Locked Pair -> Naked Group with size 2
- * 	- Check for Hidden Pair -> Hidden Group with size 2
- * 	- Check for Pointing Pair / Pointing Triple
- * 	- Check for Claiming Pair / Claiming Triple
- * 	- Check for Naked Triple / Locked Triple -> Naked Group with size 3
- * 	- Check for Hidden Triple -> Hidden Group with size 3
- * 	- Check for Naked Quad -> Naked Group with size 4
- * 	- Check for Hidden Quad -> Hidden Group with size 4
- * 	- Check for X-Wing -> Fish Basic Group with size 2
- * 	TODO 	checkForTurbotSkyscraper()
- * 	TODO	checkForTurbot2StringKite()
- * 	TODO	checkForTurbotCrane()
+ * Check for:
+ * 	- Full House / Last Digit
+ * 	- Naked Single
+ * 	- Hidden Single
+ * 	- Naked Pair / Locked Pair -> Naked Group with size 2
+ * 	- Hidden Pair -> Hidden Group with size 2
+ * 	- Pointing Pair / Pointing Triple
+ * 	- Claiming Pair / Claiming Triple
+ * 	- Naked Triple / Locked Triple -> Naked Group with size 3
+ * 	- Hidden Triple -> Hidden Group with size 3
+ * 	- Naked Quad -> Naked Group with size 4
+ * 	- Hidden Quad -> Hidden Group with size 4
+ * 	- X-Wing -> Fish Basic Group with size 2
+ *  - Turbot Skyscraper
+ *  - Turbot 2-String-Kite
+ *  - Turbot Crane
  * 	TODO	checkForEmptyRectangle()
- * 	- Check for Swordfish -> Fish Basic Group with size 3
+ * 	- Swordfish -> Fish Basic Group with size 3
  * 	TODO 	checkForXYWing()
  * 	TODO 	checkForXYZWing()
- * 	- Check for Jellyfish -> Fish Basic Group with size 4
+ * 	- Jellyfish -> Fish Basic Group with size 4
  * 	TODO 	checkForWXYZWing()
- * 	- Check for Starfish -> Fish Basic Group with size 5
- * 	- Check for Whale -> Fish Basic Group with size 6
- * 	- check for Leviathan -> Fish Basic Group with size 7
- * 	...
+ * 	- Starfish -> Fish Basic Group with size 5
+ * 	- Whale -> Fish Basic Group with size 6
+ * 	- Leviathan -> Fish Basic Group with size 7
+ *
  *
  * And this is currently the list with strategies which are waiting for implementation:
  *
@@ -145,7 +146,7 @@ abstract class NextStep(private val context: Context,
 	var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
 		protected set
 
-	/** findNextStep
+	/** search
 	 * This function tries to find a next step using a strategy. There is one special case: this
 	 * function should also be used to do the pre-checks.
 	 *

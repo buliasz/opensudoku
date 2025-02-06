@@ -30,8 +30,6 @@ class NextStepFullHouse(
 	private val board: SudokuBoard,
 	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
 
-	/** findNextStep
-	 */
 	override fun search(): Boolean {
 		return checkForFullHouse()
 	}
