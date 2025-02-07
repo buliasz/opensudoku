@@ -18,13 +18,6 @@
 
 /**
  *
- * 	- Check for xy-wings
- *          "Y-Wing:"
- *          "  XY = {3,8} -> [r1c2]"
- *          "  XZ = {3,4} -> [r9c2]"
- *          "  YZ = {8,4} -> [r2c3]"
- *          "-> remove {4} from [r8c3]"
- *
  *  - Check for xyz-wings
  *          "XYZ-Wing:"
  *          " XYZ = {1,6,3} -> [r8c8]"
@@ -76,6 +69,7 @@ import org.moire.opensudoku.game.nextstep.NextStepTurbot2StringKite
 import org.moire.opensudoku.game.nextstep.NextStepTurbotCrane
 import org.moire.opensudoku.game.nextstep.NextStepTurbotSkyscraper
 import org.moire.opensudoku.game.nextstep.NextStepWrongValue
+import org.moire.opensudoku.game.nextstep.NextStepXYWing
 import kotlin.collections.iterator
 
 /** NextStepHint
@@ -197,7 +191,10 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepFish3nSwordfish(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
-//			&& !checkForXYWing()
+		// check for XY-Wing
+		nextStep = NextStepXYWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
 //			&& !checkForXYZWing()
 
 		// check for Jellyfish -> Fish Basic Group with size 4
@@ -221,7 +218,6 @@ class NextStepHint(private val context: Context,
 
 		if (!false
 			//&& !checkForFishBasic3nSwordfish()
-			&& !checkForXYWing()
 			&& !checkForXYZWing()
 			//&& !checkForFishBasic4nJellyfish()
 			&& !checkForWXYZWing()
@@ -240,137 +236,6 @@ class NextStepHint(private val context: Context,
 	/** Strategies
 	 */
 
-	private fun checkForXYWing(): Boolean {
-
-		/** XY-Wing
-		 *
-		 * the central cell is named 'pivot' or 'hinge'
-		 * thw wing cells are named 'pincer' or 'wing'
-		 *
-		 * all cell must have two candidate
-		 *
-		 * the pivot cell contains the candidates X and Y
-		 *
-		 * the wing cells contains the candidates
-		 * 		- wingA: X and Z
-		 * 		- wingB: Y and Z
-		 *
-		 * Steps:
-		 * 	- create a list with all cells with two candidates
-		 * 	- loop over the list for the pivot cell
-		 * 	- search in the list the wing cell A with candidate X
-		 * 	- get candidate Z from wing cell A
-		 * 	- search in the list the wing cell B with candidate Y and Z
-		 * 	- create a list with cells which are seen by wing cell A and B
-		 * 	- filter the list, not pivot, not wings, must contain candidate `false`
-		 * 	- if list is not empty then we have found an y-wing with work to do
-		 *
-		 */
-
-		val strategyName = context.getString(R.string.hint_strategy_xy_wing)
-		val cells = board.cells
-
-		// create a list with all cells with two candidates
-		val cellsWithTwoCandidates = mutableListOf<Cell>()
-		cells.forEach { row ->
-			row.forEach { cell ->
-				if (cell.value == 0 && cell.centralMarks.marksValues.size == 2) {
-					cellsWithTwoCandidates.add(cell)
-				}
-			}
-		}
-
-		// if more then 2 cell found start with search for an y-wing
-		var candidateX: Int
-		var candidateY: Int
-		var candidateZ: Int
-		if (cellsWithTwoCandidates.size > 2) {
-			for (pivotCell in cellsWithTwoCandidates) {
-				candidateX = pivotCell.centralMarks.marksValues[0]
-				candidateY = pivotCell.centralMarks.marksValues[1]
-				// search for first pincer cell with A
-				forWingCellX@ for (wingCellX in cellsWithTwoCandidates) {
-					if (wingCellX == pivotCell) continue@forWingCellX
-					if (!(wingCellX.centralMarks.hasNumber(candidateX))) continue@forWingCellX
-					if (wingCellX.centralMarks.hasNumber(candidateY)) continue@forWingCellX
-					// check if wing X is visible for pivot
-					if (!((pivotCell.rowIndex == wingCellX.rowIndex) ||
-							(pivotCell.columnIndex == wingCellX.columnIndex) ||
-							(pivotCell.sectorIndex == wingCellX.sectorIndex))
-					) continue@forWingCellX
-					candidateZ = (wingCellX.centralMarks.marksValues.filter { it != candidateX })[0]
-					// search for the second wing cell with X and Z
-					forWingCellY@ for (wingCellY in cellsWithTwoCandidates) {
-						if (wingCellY == pivotCell) continue@forWingCellY
-						if (wingCellY == wingCellX) continue@forWingCellY
-						if (!(wingCellY.centralMarks.hasNumber(candidateY))) continue@forWingCellY
-						if (!(wingCellY.centralMarks.hasNumber(candidateZ))) continue@forWingCellY
-						// check if wing Y is visible for pivot
-						if (!((pivotCell.rowIndex == wingCellY.rowIndex) ||
-								(pivotCell.columnIndex == wingCellY.columnIndex) ||
-								(pivotCell.sectorIndex == wingCellY.sectorIndex))
-						) continue@forWingCellX
-						// Y-Wing found
-						// search for cells to work on for Z witch can be removed
-						var visibleCells = mutableListOf<Cell>()
-						var visibleCellsWingX = mutableListOf<Cell>()
-						visibleCellsWingX.addAll(wingCellX.row!!.cells.toList())
-						visibleCellsWingX.addAll(wingCellX.column!!.cells.toList())
-						visibleCellsWingX.addAll(wingCellX.sector!!.cells.toList())
-						visibleCells.addAll(visibleCellsWingX)
-						visibleCellsWingX = visibleCellsWingX
-							.filterNot { it in listOf(wingCellX, wingCellY) }
-							.filter { it.value < 1 }
-							.filter { it.centralMarks.hasNumber(candidateZ) }
-							.toSet()
-							.toMutableList()
-						var visibleCellsWingY = mutableListOf<Cell>()
-						visibleCellsWingY.addAll(wingCellY.row!!.cells.toList())
-						visibleCellsWingY.addAll(wingCellY.column!!.cells.toList())
-						visibleCellsWingY.addAll(wingCellY.sector!!.cells.toList())
-						visibleCells = visibleCells.intersect(visibleCellsWingY).toMutableList()
-						visibleCellsWingY = visibleCellsWingY
-							.filterNot { it in listOf(wingCellX, wingCellY) }
-							.filter { it.value < 1 }
-							.filter { it.centralMarks.hasNumber(candidateZ) }
-							.toSet()
-							.toMutableList()
-						// create one list from visibleCellsWingX and visibleCellsWingY
-						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY).toList()
-						if (cellsToWorkOn.isEmpty()) continue@forWingCellY
-						// we have found an y-wing with work to do
-						val candidatesPivot = "{$candidateX,$candidateY}"
-						val candidatesWingX = "{$candidateX,$candidateZ}"
-						val candidatesWingY = "{$candidateY,$candidateZ}"
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { hintMessage = strategyName }
-							HintLevels.LEVEL2 -> { hintMessage = "$strategyName: $candidatesPivot ➠ ($candidatesWingX,$candidatesWingY)" }
-							HintLevels.LEVEL3 -> {
-								hintMessage = "$strategyName:\n" +
-									"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
-									"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
-									"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n"
-								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								hintMessage = "$strategyName:\n" +
-									"  XY = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
-									"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
-									"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n" +
-									context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
-							}
-						}
-						return true
-					}
-				}
-			}
-		}
-		return false
-	}
 
 
 	private fun checkForXYZWing(): Boolean {

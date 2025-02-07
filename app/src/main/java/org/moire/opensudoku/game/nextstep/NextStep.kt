@@ -74,7 +74,7 @@
  *  - Turbot Crane
  * 	- Empty Rectangle
  * 	- Swordfish -> Fish Basic Group with size 3
- * 	TODO 	checkForXYWing()
+ * 	- XY-Wing
  * 	TODO 	checkForXYZWing()
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	TODO 	checkForWXYZWing()
