@@ -54,8 +54,9 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		var manualRecorded = game.setCellCentralMarks(selectedCell, CellMarks.fromIntArray(centralMarks), true)
 		manualRecorded = game.setCellCornerMarks(selectedCell, CellMarks.fromIntArray(cornerMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
-			game.setCellValue(selectedCell, value, !manualRecorded)
-			boardView.highlightedValue = value
+			val newValue = if (value == selectedCell.value) 0 else value
+			game.setCellValue(selectedCell, newValue, !manualRecorded)
+			boardView.highlightedValue = newValue
 		}
 	}
 

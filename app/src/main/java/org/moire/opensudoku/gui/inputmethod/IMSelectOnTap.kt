@@ -64,11 +64,12 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		get() = context.getString(R.string.select_on_tap_abbr)
 
 	private val numberButtonClicked = View.OnClickListener { v: View ->
-		val selectedDigit = v.tag as Int
+		var selectedDigit = v.tag as Int
 		val selCell = selectedCell
 		if (selCell != null) {
 			when (controlPanel.editMode) {
 				MODE_EDIT_VALUE -> if (selectedDigit in 0..9) {
+					if (selectedDigit == selCell.value) selectedDigit = 0
 					game.setCellValue(selCell, selectedDigit, true)
 					boardView.highlightedValue = selectedDigit
 					if (isMoveCellSelectionOnPress) {
