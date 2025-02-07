@@ -317,12 +317,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		rootLayout.setPadding(screenPadding, screenPadding, screenPadding, screenPadding)
 		fillInMarksEnabled = settings.fillInMarksEnabled
 		bellEnabled = settings.bellEnabled
-		val theme = settings.theme
-		if (theme == "custom" || theme == "custom_light") {
-			ThemeUtils.applyCustomThemeToSudokuBoardViewFromSharedPreferences(this, sudokuBoard)
-		} else {
-			sudokuBoard.setAllColorsFromThemedContext(this)
-		}
+		ThemeUtils.applyConfiguredThemeToSudokuBoardView(sudokuBoard, this)
 		sudokuBoard.highlightDirectlyWrongValues = settings.highlightDirectlyWrongValues
 		val checkIndirectErrors = settings.highlightIndirectlyWrongValues
 		sudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors

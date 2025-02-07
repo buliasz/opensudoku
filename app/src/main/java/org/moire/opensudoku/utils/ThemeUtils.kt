@@ -537,6 +537,11 @@ object ThemeUtils {
 		)
 	}
 
+	fun applyConfiguredThemeToSudokuBoardView(boardView: SudokuBoardView, context: Context) {
+		val themeName = getCurrentThemeFromPreferences(context)
+		applyThemeToSudokuBoardViewFromContext(themeName, boardView, context)
+	}
+
 	fun applyThemeToSudokuBoardViewFromContext(theme: String, board: SudokuBoardView, context: Context) {
 		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 		if (theme == "custom" || theme == "custom_light") {
