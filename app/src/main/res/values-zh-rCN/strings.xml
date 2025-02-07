@@ -321,7 +321,6 @@
     <string name="hint_strategy_pointing_triple">指向三数组</string>
     <string name="hint_strategy_claiming_pair">摒除数对</string>
     <string name="hint_strategy_claiming_triple">摒除三数组</string>
-    <string name="hint_strategy_x_wing">X-Wing</string>
     <string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>

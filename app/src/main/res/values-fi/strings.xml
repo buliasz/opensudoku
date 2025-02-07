@@ -303,7 +303,6 @@
     <string name="privacy_policy">Tietosuojakäytäntö</string>
     <string name="hint_strategy_hidden_triple">Piilotetut kolmoset</string>
     <string name="hint_strategy_claiming_triple">Valtaavat kolmoset</string>
-    <string name="hint_strategy_x_wing">X-siipi</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-siipi</string>
     <string name="hint_strategy_fish_basic_6n">Valas</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ PerusSetti ➠ %1$s</string>

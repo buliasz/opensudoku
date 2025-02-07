@@ -312,7 +312,6 @@
     <string name="hint_strategy_pointing_triple">Wskazująca Trójka</string>
     <string name="hint_strategy_claiming_pair">Żądająca Para</string>
     <string name="hint_strategy_claiming_triple">Żądająca Trójka</string>
-    <string name="hint_strategy_x_wing">Układ X</string>
     <string name="hint_strategy_xy_wing">Układ XY</string>
     <string name="hint_strategy_xyz_wing">Układ XYZ</string>
     <string name="hint_strategy_wxyz_wing">Układ WXYZ</string>

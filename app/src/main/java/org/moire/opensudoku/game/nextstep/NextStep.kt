@@ -72,7 +72,7 @@
  *  - Turbot Skyscraper
  *  - Turbot 2-String-Kite
  *  - Turbot Crane
- * 	TODO	checkForEmptyRectangle()
+ * 	- Empty Rectangle
  * 	- Swordfish -> Fish Basic Group with size 3
  * 	TODO 	checkForXYWing()
  * 	TODO 	checkForXYZWing()

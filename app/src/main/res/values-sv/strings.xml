@@ -316,7 +316,6 @@
     <string name="hint_strategy_claiming_triple">Inmutad trippel</string>
     <string name="hint_strategy_xy_wing">XY-vinge</string>
     <string name="hint_strategy_xyz_wing">XYZ-vinge</string>
-    <string name="hint_strategy_x_wing">X-vinge</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-vinge</string>
     <string name="import_strategy_no_duplicates">Inga dubbletter: om pusslet redan finns i någon mapp kommer det inte att importeras</string>
     <plurals name="skipped_already_existing_puzzles_count">

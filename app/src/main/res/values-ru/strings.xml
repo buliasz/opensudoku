@@ -274,7 +274,6 @@
     <string name="import_strategy_no_duplicates_name">Без дубликоватов</string>
     <string name="hint_strategy_hidden_pair">Скрытые пары</string>
     <string name="hint_strategy_hidden_quad">Скрытые четверки</string>
-    <string name="hint_strategy_x_wing">X-Wing</string>
     <string name="import_strategy_title">Стратегия импорта</string>
     <string name="import_strategy_summary">Определяет стратегию импортирования</string>
     <string name="import_strategy_used">Использованная стратегия импорта: %1$s</string>

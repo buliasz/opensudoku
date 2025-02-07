@@ -357,7 +357,7 @@ open class NextStepFishBasicGroup(
 		}
 
 		forLineWing@ for (lineWing in listOf("ROW", "COL")) {
-			strategyName = context.getString(R.string.hint_strategy_x_wing)
+			strategyName = "X-Wing"
 			if (lineWing == "ROW") {
 				rowWing = true
 				strategyName += " (R)"

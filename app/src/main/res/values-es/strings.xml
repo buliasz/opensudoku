@@ -315,7 +315,6 @@
     <string name="hint_strategy_pointing_triple">Trío apuntador</string>
     <string name="hint_strategy_claiming_pair">Pareja demandante</string>
     <string name="hint_strategy_claiming_triple">Trío demandante</string>
-    <string name="hint_strategy_x_wing">X-Wing</string>
     <string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
