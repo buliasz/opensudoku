@@ -43,7 +43,7 @@
     <string name="game">遊戲</string>
     <string name="show_hints">第一次啟動時提示</string>
     <string name="show_time_summary">顯示解決謎題的時間。</string>
-    <string name="puzzle_inserted">新謎題已儲存</string>
+    <string name="puzzle_created">新謎題已儲存</string>
     <string name="puzzle_updated">謎題已更新</string>
     <string name="import_title">匯入</string>
     <string name="invalid_format">無效格式，匯入取消</string>
@@ -70,7 +70,7 @@
     <string name="solve_cell">解決目前的格子</string>
     <string name="puzzle_has_no_solution">此謎題無解。</string>
     <string name="puzzle_has_multiple_solutions">此謎題無效，因為存在多種解法。</string>
-    <string name="press_ok_to_save">請按確定儲存謎題。</string>
+    <string name="do_you_want_to_save">請按確定儲存謎題。</string>
     <string name="hint_confirm">這會將正確的值填入選取的格子。你要繼續嗎？</string>
     <string name="puzzle_solvable">此謎題有效（只有一種解法）。</string>
     <string name="create_from_single_color">從單色建立</string>

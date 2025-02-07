@@ -106,7 +106,7 @@
     <string name="show_hints_summary">Aplikazio-kontrolak irakasten dizkizuten pistak erakusten ditu</string>
     <string name="show_time">Erakutsi denbora</string>
     <string name="show_time_summary">Jolasten emandako denbora erakusten du.</string>
-    <string name="puzzle_inserted">Sudoku berriak gorde dira</string>
+    <string name="puzzle_created">Sudoku berriak gorde dira</string>
     <string name="puzzle_updated">Sudokua eguneratu da</string>
     <string name="checking_duplicates">Sudokuren buru-hausgarriak aztertuz…</string>
     <plurals name="target_folders">
@@ -239,7 +239,7 @@
     <string name="pref_even_title">Zelula uniformeak</string>
     <string name="pref_even_summary">Zeilak 3x3-ko kaxa bikoietan</string>
     <string name="do_you_want_to_save_anyway">Presione OK, dena dela, gorde nahi baduzu.</string>
-    <string name="press_ok_to_save">Presione OK buru-hauskagailua gordetzeko.</string>
+    <string name="do_you_want_to_save">Presione OK buru-hauskagailua gordetzeko.</string>
     <string name="found_n_puzzles">Aurkituta %d rompecabezas…</string>
     <string name="folder_already_exists">Izen honekin karpeta existitzen da. Erabil ezazu karpeta bakar baten izena.</string>
     <string name="sudoku_board_widget">Sudoku taulako Widgeta</string>

@@ -117,7 +117,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
 			onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
 				override fun handleOnBackPressed() {
-					if (isModified()) showSaveDialogAndOrFinish(true) else finish()
+					showSaveDialog(true)
 				}
 			})
 
@@ -159,7 +159,6 @@ class PuzzleEditActivity : ThemedActivity() {
 			))
 		) {
 			// This disables the paste menu item, since the clipboard has data but it is not plain text
-			Toast.makeText(applicationContext, clipboard.primaryClipDescription!!.getMimeType(0), Toast.LENGTH_SHORT).show()
 			menu.findItem(OptionsMenuItems.PASTE.id)?.isEnabled = false
 		} else {
 			// This enables the paste menu item, since the clipboard contains plain text.
@@ -198,7 +197,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.SAVE.id -> {
-				showSaveDialogAndOrFinish(false)
+				showSaveDialog(false)
 				return true
 			}
 
@@ -226,7 +225,7 @@ class PuzzleEditActivity : ThemedActivity() {
 		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
 			viewModel.db!!.insertPuzzle(newPuzzle)
-			Toast.makeText(applicationContext, R.string.puzzle_inserted, Toast.LENGTH_SHORT).show()
+			Toast.makeText(applicationContext, R.string.puzzle_created, Toast.LENGTH_SHORT).show()
 		} else {
 			viewModel.db!!.updatePuzzle(newPuzzle)
 			Toast.makeText(applicationContext, R.string.puzzle_updated, Toast.LENGTH_SHORT).show()
@@ -256,8 +255,14 @@ class PuzzleEditActivity : ThemedActivity() {
 		saveAndFinishDialog.registerNegativeButtonCallback(this, ::finish)
 	}
 
-	internal fun showSaveDialogAndOrFinish(askAndFinish: Boolean) {
-		val dialog = if (askAndFinish) saveAndFinishDialog else saveDialog
+	internal fun showSaveDialog(shouldFinish: Boolean) {
+		if (!isModified()) {
+			Toast.makeText(applicationContext, getString(R.string.puzzle_already_saved), Toast.LENGTH_SHORT).show()
+			if (shouldFinish) finish()
+			return
+		}
+
+		val dialog = if (shouldFinish) saveAndFinishDialog else saveDialog
 
 		// check number of solutions
 		val numberOfSolutions = newPuzzle.solutionCount
@@ -273,11 +278,6 @@ class PuzzleEditActivity : ThemedActivity() {
 			return
 		}
 
-		// finish if this puzzle was not modified
-		if (newPuzzle.id >= 0 && viewModel.db!!.getPuzzle(newPuzzle.id, false)?.board?.originalValues == newPuzzle.board.originalValues) {
-			finish()
-		}
-
 		// ask for confirmation if this new or modified puzzle already exists elsewhere
 		val existingPuzzle = viewModel.db!!.findPuzzle(newPuzzle.board.originalValues, false)
 		if (existingPuzzle != null) {
@@ -289,14 +289,13 @@ class PuzzleEditActivity : ThemedActivity() {
 			return
 		}
 
-		if (askAndFinish) {
-			dialog.show(supportFragmentManager, R.string.press_ok_to_save)
+		if (shouldFinish) {
+			dialog.show(supportFragmentManager, R.string.do_you_want_to_save)
 			return
 		}
 
-		// no dialog necessary, save and finish
+		// no dialog necessary, toast message will confirm the action
 		savePuzzle()
-		finish()
 	}
 
 	/**

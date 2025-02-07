@@ -105,7 +105,7 @@
     <string name="show_hints_summary">Zobrazuje nápovědu pro rychlé seznámení s ovladáním aplikace.</string>
     <string name="show_time">Zobrazovat čas</string>
     <string name="show_time_summary">Ukazuje odehraný čas.</string>
-    <string name="puzzle_inserted">Nové sudoku bylo uloženo.</string>
+    <string name="puzzle_created">Nové sudoku bylo uloženo.</string>
     <string name="puzzle_updated">Sudoku bylu upraveno.</string>
     <string name="checking_duplicates">Kontrola existujících sudoku…</string>
     <plurals name="target_folders">
@@ -235,7 +235,7 @@
     <string name="pref_even_title">Rovnoměrné buňky</string>
     <string name="pref_even_summary">Buňky v sudých polích 3x3</string>
     <string name="do_you_want_to_save_anyway">Stiskněte OK, pokud jej přesto chcete uložit.</string>
-    <string name="press_ok_to_save">Stisknutím tlačítka OK křížovku uložte.</string>
+    <string name="do_you_want_to_save">Stisknutím tlačítka OK křížovku uložte.</string>
     <string name="found_n_puzzles">Nalezeno %d hádanky…</string>
     <string name="folder_already_exists">Složka s tímto názvem již existuje. Použijte prosím jedinečný název složky.</string>
     <string name="sudoku_board_widget">Widget desky sudoku</string>

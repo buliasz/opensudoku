@@ -120,7 +120,7 @@
     <string name="solve_puzzle">Ratkaise pulma</string>
     <string name="used_solver">Käytit ratkaisijaa nähdäksesi ratkaisun!</string>
     <string name="puzzle_has_no_solution">Tällä pulmalla ei ole ratkaisua.</string>
-    <string name="press_ok_to_save">Paina OK tallentaaksesi pulman.</string>
+    <string name="do_you_want_to_save">Paina OK tallentaaksesi pulman.</string>
     <string name="hint_confirm">Tämä täyttää oikean numeron valittuun soluun. Haluatko jatkaa?</string>
     <string name="you_cant_modify_this_cell">Tämä solu on osana alkuperäistä pulmaa. Et voi muokata sitä.</string>
     <string name="copy_from_existing_theme">Kopioi olemassaolevasta teemasta</string>
@@ -162,7 +162,7 @@
     <string name="challenge">Haaste</string>
     <string name="home_page_label">Kotisivu</string>
     <string name="created_at">Luotu %s</string>
-    <string name="puzzle_inserted">Uusi pulma on tallennettu</string>
+    <string name="puzzle_created">Uusi pulma on tallennettu</string>
     <string name="what_is_new">Mitä uutta?</string>
     <string name="restart">Aloita alusta</string>
     <string name="app_name">Avoin Sudoku</string>
