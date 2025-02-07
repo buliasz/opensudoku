@@ -224,7 +224,7 @@ class PuzzleEditActivity : ThemedActivity() {
 		newPuzzle.reset()
 		newPuzzle.created = Instant.now().toEpochMilli()
 		if (newPuzzle.id < 0L) {
-			viewModel.db!!.insertPuzzle(newPuzzle)
+			newPuzzle.id = viewModel.db!!.insertPuzzle(newPuzzle)
 			Toast.makeText(applicationContext, R.string.puzzle_created, Toast.LENGTH_SHORT).show()
 		} else {
 			viewModel.db!!.updatePuzzle(newPuzzle)
