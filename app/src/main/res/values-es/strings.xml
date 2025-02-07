@@ -108,7 +108,7 @@
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
     <string name="show_time_summary">Muestra el tiempo durante la resolución del puzle.</string>
-    <string name="puzzle_inserted">Nuevo puzle guardado</string>
+    <string name="puzzle_created">Nuevo puzle guardado</string>
     <string name="puzzle_updated">Puzle actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
     <plurals name="target_folders">
@@ -242,7 +242,7 @@
     <string name="pref_even_title">Células uniformes</string>
     <string name="pref_even_summary">Celdas en cajas pares de 3x3</string>
     <string name="do_you_want_to_save_anyway">Presione OK si desea guardarlo de todos modos.</string>
-    <string name="press_ok_to_save">Presione OK para guardar el puzle.</string>
+    <string name="do_you_want_to_save">Presione OK para guardar el puzle.</string>
     <string name="found_n_puzzles">Encontrados %d puzles…</string>
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>

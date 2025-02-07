@@ -105,7 +105,7 @@
     <string name="show_hints_summary">Afficher les conseils qui vous guideront à contrôler l\'application.</string>
     <string name="show_time">Afficher le temps</string>
     <string name="show_time_summary">Afficher le temps durant la partie.</string>
-    <string name="puzzle_inserted">Nouvelle grille sauvegardée.</string>
+    <string name="puzzle_created">Nouvelle grille sauvegardée.</string>
     <string name="puzzle_updated">Grille mise à jour.</string>
     <string name="checking_duplicates">Vérification des grilles de Sudoku existantes…</string>
     <plurals name="target_folders">
@@ -235,7 +235,7 @@
     <string name="pref_even_title">Cellules uniformes</string>
     <string name="pref_even_summary">Cellules dans des boîtes paires de 3x3</string>
     <string name="do_you_want_to_save_anyway">Appuyez sur OK si vous voulez quand même l’enregistrer.</string>
-    <string name="press_ok_to_save">Appuyez sur OK pour enregistrer le puzzle.</string>
+    <string name="do_you_want_to_save">Appuyez sur OK pour enregistrer le puzzle.</string>
     <string name="found_n_puzzles">%d puzzles trouvés…</string>
     <string name="folder_already_exists">Le dossier portant ce nom existe déjà. Veuillez utiliser un nom de dossier unique.</string>
     <string name="sudoku_board_widget">Widget Tableau Sudoku</string>

@@ -104,7 +104,7 @@
     <string name="show_hints_summary">Öğretici ipuçlarını gösterir.</string>
     <string name="show_time">Oyun Süresi</string>
     <string name="show_time_summary">Oyun süresini göster.</string>
-    <string name="puzzle_inserted">Yeni bulmaca kaydedildi</string>
+    <string name="puzzle_created">Yeni bulmaca kaydedildi</string>
     <string name="puzzle_updated">Bulmaca güncellendi</string>
     <string name="checking_duplicates">Mevcut Sudoku bulmacalarını kontrol etmek…</string>
     <plurals name="target_folders">
@@ -234,7 +234,7 @@
     <string name="pref_even_title">Çift kutular</string>
     <string name="pref_even_summary">Çift sayılı 3x3 kutulardaki hücreler</string>
     <string name="do_you_want_to_save_anyway">Yine de kaydetmek istiyorsanız Tamam\'a basın.</string>
-    <string name="press_ok_to_save">Bulmacayı kaydetmek için Tamam\'a basın.</string>
+    <string name="do_you_want_to_save">Bulmacayı kaydetmek için Tamam\'a basın.</string>
     <string name="found_n_puzzles">%d bulmaca bulundu…</string>
     <string name="folder_already_exists">Bu ada sahip klasör zaten var. Lütfen benzersiz klasör adı kullanın.</string>
     <string name="sudoku_board_widget">Sudoku tahtası widget\'ı</string>
