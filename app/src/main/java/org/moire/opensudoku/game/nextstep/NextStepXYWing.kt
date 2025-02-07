@@ -52,6 +52,7 @@ class NextStepXYWing(
 	 *
 	 *  "XY-Wing:"
 	 *  "  XY = {3,8} ➠ [ r1c2 ]"
+	 *  "  Z = {4}"
 	 *  "  XZ = {3,4} ➠ [ r9c2 ]"
 	 *  "  YZ = {8,4} ➠ [ r2c3 ]"
 	 *  " ✎ remove {4} from [ r8c3 ]"

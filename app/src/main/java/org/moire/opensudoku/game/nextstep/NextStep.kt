@@ -57,6 +57,7 @@
  * be call in the following order to start with simple and end with hard strategies.
  *
  * Check for:
+ *
  * 	- Full House / Last Digit
  * 	- Naked Single
  * 	- Hidden Single
@@ -75,9 +76,9 @@
  * 	- Empty Rectangle
  * 	- Swordfish -> Fish Basic Group with size 3
  * 	- XY-Wing
- * 	TODO 	checkForXYZWing()
+ * 	- XYZ-Wing
  * 	- Jellyfish -> Fish Basic Group with size 4
- * 	TODO 	checkForWXYZWing()
+ * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
  * 	- Whale -> Fish Basic Group with size 6
  * 	- Leviathan -> Fish Basic Group with size 7
