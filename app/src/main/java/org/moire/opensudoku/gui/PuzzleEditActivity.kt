@@ -39,6 +39,7 @@ import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.utils.OptionsMenuItem
+import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
 import java.time.Instant
 import kotlin.getValue
@@ -55,6 +56,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	private lateinit var saveAndFinishDialog: SimpleDialog
 	private lateinit var saveDialog: SimpleDialog
 	private var board: SudokuBoard? = null
+
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 
@@ -122,6 +124,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			})
 
 			registerDialogsListeners()
+			ThemeUtils.applyConfiguredThemeToSudokuBoardView(boardView, this@PuzzleEditActivity)
 		}
 	}
 
