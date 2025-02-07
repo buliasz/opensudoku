@@ -103,7 +103,7 @@
     <string name="show_hints_summary">Visa hjälp som guidar dig igenom spelet.</string>
     <string name="show_time">Visa tid</string>
     <string name="show_time_summary">Visa tid du löser pusslet.</string>
-    <string name="puzzle_inserted">Nya pussel har sparats</string>
+    <string name="puzzle_created">Nya pussel har sparats</string>
     <string name="puzzle_updated">Pusslet har uppdaterats</string>
     <string name="checking_duplicates">Kollar befintliga Sudoku-pussel…</string>
     <plurals name="target_folders">
@@ -238,7 +238,7 @@
     <string name="pref_even_title">Jämna celler</string>
     <string name="pref_even_summary">Celler i jämna 3x3-rutor</string>
     <string name="do_you_want_to_save_anyway">Tryck på OK om du vill spara den ändå.</string>
-    <string name="press_ok_to_save">Tryck på OK för att spara pusslet.</string>
+    <string name="do_you_want_to_save">Tryck på OK för att spara pusslet.</string>
     <string name="found_n_puzzles">Hittade %d pussel…</string>
     <string name="folder_already_exists">Mappen med det här namnet finns redan. Använd ett unikt mappnamn.</string>
     <string name="sudoku_board_widget">Widget för Sudoku-bräda</string>

@@ -103,7 +103,7 @@
     <string name="show_hints_summary">显示提示引导你使用应用。</string>
     <string name="show_time">显示时间</string>
     <string name="show_time_summary">显示游戏持续时间.</string>
-    <string name="puzzle_inserted">新谜题已保存</string>
+    <string name="puzzle_created">新谜题已保存</string>
     <string name="puzzle_updated">谜题已更新</string>
     <string name="checking_duplicates">正在检查现有的数独谜题…</string>
     <plurals name="target_folders">
@@ -231,7 +231,7 @@
     <string name="pref_even_title">偶数单元格</string>
     <string name="pref_even_summary">偶数 3x3 框中的单元格</string>
     <string name="do_you_want_to_save_anyway">如果您仍然想保存它，请按 OK。</string>
-    <string name="press_ok_to_save">按 OK 保存谜题。</string>
+    <string name="do_you_want_to_save">按 OK 保存谜题。</string>
     <string name="found_n_puzzles">找到 %d 谜题…</string>
     <string name="folder_already_exists">具有此名称的文件夹已存在。请使用唯一的文件夹名称。</string>
     <string name="sudoku_board_widget">数独板小部件</string>

@@ -106,7 +106,7 @@
     <string name="show_hints_summary">Bemutatja az alkalmazás kezelését.</string>
     <string name="show_time">Játékidő mutatása</string>
     <string name="show_time_summary">Az eltelt idő kijelzése játék közben.</string>
-    <string name="puzzle_inserted">Új feladvány elmentve</string>
+    <string name="puzzle_created">Új feladvány elmentve</string>
     <string name="puzzle_updated">Új feladvány frissítve</string>
     <string name="checking_duplicates">A meglévő Sudoku rejtvények ellenőrzése…</string>
     <plurals name="target_folders">
@@ -240,7 +240,7 @@
     <string name="pref_even_title">Páros sejtek</string>
     <string name="pref_even_summary">Páros számú 3x3-as dobozok cellái</string>
     <string name="do_you_want_to_save_anyway">Nyomja meg az OK gombot, ha mindenképpen el szeretné menteni.</string>
-    <string name="press_ok_to_save">Nyomja meg az OK gombot a puzzle mentéséhez.</string>
+    <string name="do_you_want_to_save">Nyomja meg az OK gombot a puzzle mentéséhez.</string>
     <string name="found_n_puzzles">Talált %d rejtvények …</string>
     <string name="folder_already_exists">Az ilyen nevű mappa már létezik. Kérjük, használjon egyedi mappanevet.</string>
     <string name="sudoku_board_widget">Sudoku tábla widget</string>
