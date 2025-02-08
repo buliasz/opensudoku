@@ -56,18 +56,15 @@ private const val CopyToClpPuzzleID = "CopyToClpPuzzleID"
 
 class PuzzleListActivity : ThemedActivity() {
 	val viewModel: DbKeeperViewModel by viewModels()
-	private lateinit var scanActivityResult: ActivityResultLauncher<Intent>
-	private var folderID: Long = 0
 
-	// input parameters for dialogs
+	private lateinit var scanActivityResult: ActivityResultLauncher<Intent>
+	private lateinit var filterStatus: TextView
 	private lateinit var listFilter: PuzzleListFilter
 	private lateinit var listSorter: PuzzleListSorter
 
-	private lateinit var filterStatus: TextView
-	private lateinit var recyclerView: RecyclerView
-	private lateinit var adapter: PuzzleListRecyclerAdapter
-
-	private lateinit var clipboard: ClipboardManager
+	private var folderID: Long = 0
+	private var recyclerView: RecyclerView? = null
+	private var adapter: PuzzleListRecyclerAdapter? = null
 	private var isInitialized = false
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -104,7 +101,6 @@ class PuzzleListActivity : ThemedActivity() {
 		}
 
 		updateFilterStatus()
-		clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
 
 		viewModel.initDb(applicationContext, true) { db ->
 			updateTitle()
@@ -113,9 +109,10 @@ class PuzzleListActivity : ThemedActivity() {
 			val isShowMistakesCount = settings.isShowMistakeCounter
 			val puzzlesCursor = db.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder)
 			adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount)
-			recyclerView = findViewById(R.id.puzzle_list_recycler)
-			recyclerView.adapter = adapter
-			recyclerView.layoutManager = LinearLayoutManager(this)
+			recyclerView = findViewById< RecyclerView?>(R.id.puzzle_list_recycler).apply {
+				adapter = this@PuzzleListActivity.adapter
+				layoutManager = LinearLayoutManager(this@PuzzleListActivity)
+			}
 			registerForContextMenu(recyclerView)
 
 			registerDialogs(settings)
@@ -167,7 +164,9 @@ class PuzzleListActivity : ThemedActivity() {
 				puzzle.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
 			}
 			val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), serializedValues)
-			clipboard.setPrimaryClip(clipData)
+			with(getSystemService(CLIPBOARD_SERVICE) as ClipboardManager) {
+				setPrimaryClip(clipData)
+			}
 			Toast.makeText(this, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 		}
 		EditUserNoteDialogFragment.setListener(this) { newNote ->
@@ -180,7 +179,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 	override fun onDestroy() {
 		super.onDestroy()
-		adapter.close()
+		adapter?.close()
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -243,26 +242,26 @@ class PuzzleListActivity : ThemedActivity() {
 			ContextMenuItems.EDIT.id -> {
 				val i = Intent(this, PuzzleEditActivity::class.java)
                 i.action = Intent.ACTION_EDIT
-				i.putExtra(Tag.PUZZLE_ID, adapter.selectedGameId)
+				i.putExtra(Tag.PUZZLE_ID, adapter!!.selectedGameId)
 				startActivity(i)
 				return true
 			}
 
 			ContextMenuItems.DELETE.id -> {
-				DeletePuzzleDialogFragment.puzzleId = adapter.selectedGameId
+				DeletePuzzleDialogFragment.puzzleId = adapter!!.selectedGameId
 				DeletePuzzleDialogFragment().show(supportFragmentManager, ContextMenuItems.DELETE.name)
 				return true
 			}
 
 			ContextMenuItems.EDIT_USER_NOTE.id -> {
-				EditUserNoteDialogFragment.puzzleId = adapter.selectedGameId
+				EditUserNoteDialogFragment.puzzleId = adapter!!.selectedGameId
 				EditUserNoteDialogFragment.currentValue = viewModel.db!!.getPuzzle(EditUserNoteDialogFragment.puzzleId, false)!!.userNote
 				EditUserNoteDialogFragment().show(supportFragmentManager, ContextMenuItems.EDIT_USER_NOTE.name)
 				return true
 			}
 
 			ContextMenuItems.RESET.id -> {
-				ResetPuzzleDialogFragment.puzzleID = adapter.selectedGameId
+				ResetPuzzleDialogFragment.puzzleID = adapter!!.selectedGameId
 				ResetPuzzleDialogFragment().show(supportFragmentManager, null)
 				return true
 			}
@@ -271,13 +270,13 @@ class PuzzleListActivity : ThemedActivity() {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java)
 						.putExtra(Tag.FOLDER_ID, folderID)
-						.putExtra(Tag.PUZZLE_ID, adapter.selectedGameId),
+						.putExtra(Tag.PUZZLE_ID, adapter!!.selectedGameId),
 				)
 				return true
 			}
 
 			ContextMenuItems.COPY_TO_CLP.id -> {
-				CopyToClpDialogFragment.puzzleID = adapter.selectedGameId
+				CopyToClpDialogFragment.puzzleID = adapter!!.selectedGameId
 				CopyToClpDialogFragment().show(supportFragmentManager, ContextMenuItems.COPY_TO_CLP.name)
 				return true
 			}
@@ -339,7 +338,7 @@ class PuzzleListActivity : ThemedActivity() {
 		val settings = GameSettings(applicationContext)
 		val isShowTime = settings.isShowTime
 		val isShowMistakesCount = settings.isShowMistakeCounter
-		adapter.updateGameList(viewModel.db!!.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount)
+		adapter!!.updateGameList(viewModel.db!!.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount)
 	}
 
 	private fun updateFilterStatus() {
