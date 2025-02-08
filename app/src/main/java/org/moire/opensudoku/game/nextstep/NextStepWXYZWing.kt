@@ -72,11 +72,11 @@ class NextStepWXYZWing(
 	 *
 	 * Messages:
 	 *
-	 *   "WXYZ-Wing:"
+	 *   "WXYZ-Wing: {1,2,3,4} + {1}"
 	 *   " WXYZ = {1,2,3,4} ➠ [ r8c8 ]"
-	 *   " WZ = {1,2} ➠ [ r7c8 ]"
-	 *   " XZ = {1,3} ➠ [ r7c9 ]"
-	 *   " YZ = {1,4} ➠ [ r8c5 ]"
+	 *   " WZ = {2,1} ➠ [ r7c8 ]"
+	 *   " XZ = {3,1} ➠ [ r7c9 ]"
+	 *   " YZ = {4,1} ➠ [ r8c5 ]"
 	 *   " ✎ remove {1} from [ r8c9 ]"
 	 */
 	private fun checkForWXYZWing(): Boolean {
@@ -214,7 +214,8 @@ class NextStepWXYZWing(
 								}
 
 								// Cells with there candidates in 'right' order
-								var candidatesPivot = getCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
+								var candidatesPivot = getCellMarks(pivotCell)
+								var candidatesPivotWXYZ = getCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
 								var candidatesWingW = getCellMarks(listOf(candidateW,candidateZ))
 								var candidatesWingX = getCellMarks(listOf(candidateX,candidateZ))
 								var candidatesWingY = getCellMarks(listOf(candidateY,candidateZ))
@@ -226,12 +227,12 @@ class NextStepWXYZWing(
 
 									HintLevels.LEVEL2 -> {
 										nextStepText =
-											"$strategyName: $candidatesPivot ➠ ($candidatesWingW,$candidatesWingX,$candidatesWingY)"
+											"$strategyName: $candidatesPivot + {$candidateZ}"
 									}
 
 									HintLevels.LEVEL3 -> {
-										nextStepText = "$strategyName:\n" +
-											"  WXYZ = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
+											"  WXYZ = $candidatesPivotWXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
 											"  WZ = $candidatesWingW ➠ [${getCellAdr(wingCellW)}]\n" +
 											"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
 											"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n"
@@ -242,8 +243,8 @@ class NextStepWXYZWing(
 									}
 
 									HintLevels.LEVEL4 -> {
-										nextStepText = "$strategyName:\n" +
-											"  WXYZ = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
+											"  WXYZ = $candidatesPivotWXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
 											"  WZ = $candidatesWingW ➠ [${getCellAdr(wingCellW)}]\n" +
 											"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
 											"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n" +

@@ -64,7 +64,7 @@ class NextStepXYZWing(
 	 *
 	 *  Messages:
 	 *
-	 *   "XYZ-Wing:"
+	 *   "XYZ-Wing: {1,3,6} + {3}"
 	 *   " XYZ = {1,6,3} ➠ [ r8c8 ]"
 	 *   " XZ = {1,3} ➠ [ r7c8 ]"
 	 *   " YZ = {6,3} ➠ [ r8c5 ]"
@@ -161,23 +161,24 @@ class NextStepXYZWing(
 							// found cells where Z can be removed
 							val candidateX = pivotCell.centralMarks.marksValues
 								.toSet().subtract(wingYCell.centralMarks.marksValues.toSet()).first()
-							val candidatesPivot = "{$candidateX,$candidateY,$candidateZ}"
+							val candidatesPivot = getCellMarks(pivotCell)
+							val candidatesPivotXYZ = "{$candidateX,$candidateY,$candidateZ}"
 							val candidatesWingX = "{$candidateX,$candidateZ}"
 							val candidatesWingY = "{$candidateY,$candidateZ}"
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> { nextStepText = strategyName }
-								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $candidatesPivot ➠ ($candidatesWingX,$candidatesWingY)" }
+								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}" }
 								HintLevels.LEVEL3 -> {
-									nextStepText = "$strategyName:\n" +
-										"  XYZ = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
+										"  XYZ = $candidatesPivotXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
 										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXCell)}]\n" +
 										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYCell)}]\n"
 									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXCell, wingYCell, pivotCell).map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
-									nextStepText = "$strategyName:\n" +
-										"  XYZ = $candidatesPivot ➠ [${getCellAdr(pivotCell)}]\n" +
+									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
+										"  XYZ = $candidatesPivotXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
 										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXCell)}]\n" +
 										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYCell)}]\n" +
 										context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
