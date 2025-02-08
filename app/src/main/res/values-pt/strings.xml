@@ -103,8 +103,8 @@
     <string name="show_hints_summary">Mostra dicas que ajudarão com os controles da aplicação.</string>
     <string name="show_time">Mostrar horário</string>
     <string name="show_time_summary">Mostra horário durante o jogo.</string>
-    <string name="puzzle_created">Novos jogos foram salvos.</string>
-    <string name="puzzle_updated">Jogos foram atualizados.</string>
+    <string name="puzzle_created">Novos jogos foram salvos</string>
+    <string name="puzzle_updated">Jogos foram atualizados</string>
     <string name="checking_duplicates">Verificando quebra-cabeças de Sudoku existentes…</string>
     <plurals name="target_folders">
         <item quantity="one">Jogos foram salvos na pasta %s.</item>

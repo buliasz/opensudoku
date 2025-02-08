@@ -193,6 +193,11 @@ class FolderListActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.INSERT.id -> { // Launch activity to insert a new item
+				SimpleDialog().show(supportFragmentManager, getString(R.string.in_order_to_create_your_own_puzzle))
+				return true
+			}
+
 			OptionsMenuItems.EXPORT_ALL.id -> {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java).putExtra(Tag.FOLDER_ID, ALL_IDS)
@@ -245,6 +250,7 @@ class FolderListActivity : ThemedActivity() {
 			ADD(R.string.add_folder, R.drawable.ic_add, 'a'),
 			EXPORT_ALL(R.string.export_all_folders, R.drawable.ic_share, 'e'),
 			IMPORT(R.string.import_title, R.drawable.ic_baseline_download, 'i'),
+			INSERT(R.string.add_puzzle, R.drawable.ic_add, 'n'),
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
 			ABOUT(R.string.about, R.drawable.ic_info, 'b');
 
