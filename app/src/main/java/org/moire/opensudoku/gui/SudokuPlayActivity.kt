@@ -90,13 +90,23 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var solveOneCellValue: SimpleDialog
 	private lateinit var puzzleSolvedDialog: SimpleDialog
 	private var highlightedCells: HighlightedCells? = null
+	private var isAudioAvailable: Boolean? = null
 	private var bellEnabled: Boolean = true
-		set(value) {
-			if (getSystemService(AUDIO_SERVICE) != null) {
-				field = value
-			} else {
+		set(newValue) {
+			if (newValue == true && isAudioAvailable == null) {
+				isAudioAvailable = false
+				if (getSystemService(AUDIO_SERVICE) != null) {
+					try {
+						if (ToneGenerator(AudioManager.STREAM_MUSIC, ToneGenerator.MIN_VOLUME).audioSessionId != 0) isAudioAvailable = true
+					} catch (_: RuntimeException) { // some devices do not support TG and throw RuntimeException from the constructor
+					}
+				}
+			}
+			if (isAudioAvailable == false) {
 				Toast.makeText(applicationContext, R.string.audio_service_is_not_available, Toast.LENGTH_LONG).show()
 				field = false
+			} else {
+				field = newValue
 			}
 		}
 
