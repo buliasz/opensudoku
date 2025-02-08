@@ -105,8 +105,8 @@
     <string name="show_hints_summary">Afficher les conseils qui vous guideront à contrôler l\'application.</string>
     <string name="show_time">Afficher le temps</string>
     <string name="show_time_summary">Afficher le temps durant la partie.</string>
-    <string name="puzzle_created">Nouvelle grille sauvegardée.</string>
-    <string name="puzzle_updated">Grille mise à jour.</string>
+    <string name="puzzle_created">Nouvelle grille sauvegardée</string>
+    <string name="puzzle_updated">Grille mise à jour</string>
     <string name="checking_duplicates">Vérification des grilles de Sudoku existantes…</string>
     <plurals name="target_folders">
         <item quantity="one">Grilles sauvegardées dans le dossier %s.</item>
