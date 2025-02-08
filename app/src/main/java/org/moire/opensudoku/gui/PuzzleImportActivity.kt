@@ -116,9 +116,7 @@ class PuzzleImportActivity : ThemedActivity() {
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
 				viewModel.taskFinished.collect {
-					if (it.isFinished) {
-						onImportFinished(it.folderId, it.isSuccess, it.message)
-					}
+					if (it.isFinished) onImportFinished(it.folderId, it.isSuccess, it.message)
 				}
 			}
 		}
