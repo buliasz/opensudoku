@@ -105,8 +105,8 @@
     <string name="show_hints_summary">Zobrazuje nápovědu pro rychlé seznámení s ovladáním aplikace.</string>
     <string name="show_time">Zobrazovat čas</string>
     <string name="show_time_summary">Ukazuje odehraný čas.</string>
-    <string name="puzzle_created">Nové sudoku bylo uloženo.</string>
-    <string name="puzzle_updated">Sudoku bylu upraveno.</string>
+    <string name="puzzle_created">Nové sudoku bylo uloženo</string>
+    <string name="puzzle_updated">Sudoku bylu upraveno</string>
     <string name="checking_duplicates">Kontrola existujících sudoku…</string>
     <plurals name="target_folders">
         <item quantity="one">Sudoku byla uložena do složky %s.</item>
