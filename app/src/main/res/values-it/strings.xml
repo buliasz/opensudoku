@@ -104,8 +104,8 @@
     <string name="show_hints_summary">Mostra suggerimenti sui controlli del gioco.</string>
     <string name="show_time">Mostra tempo</string>
     <string name="show_time_summary">Mostra tempo durante il gioco.</string>
-    <string name="puzzle_created">Nuovo rompicapo salvato.</string>
-    <string name="puzzle_updated">Rompicapo aggiornato.</string>
+    <string name="puzzle_created">Nuovo rompicapo salvato</string>
+    <string name="puzzle_updated">Rompicapo aggiornato</string>
     <string name="checking_duplicates">Controllare i puzzle di Sudoku esistenti…</string>
     <plurals name="target_folders">
         <item quantity="one">Rompicapi salvati nella cartella %s.</item>
