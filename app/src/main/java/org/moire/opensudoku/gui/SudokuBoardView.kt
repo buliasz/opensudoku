@@ -688,7 +688,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 						game.setCellCornerMarks(selectedCell, CellMarks.EMPTY, true)
 					} else {
 						game.setCellValue(selectedCell, 0, true)
-						moveCellSelectionRight()
+						highlightedValue = 0
+						if (moveCellSelectionOnPress) moveCellSelectionRight()
 					}
 				}
 				return true
@@ -708,9 +709,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				game.setCellCornerMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
 			} else {  // enter number in cell
 				game.setCellValue(selectedCell, selNumber, true)
-				if (moveCellSelectionOnPress) {
-					moveCellSelectionRight()
-				}
+				highlightedValue = selNumber
+				if (moveCellSelectionOnPress) moveCellSelectionRight()
 			}
 			return true
 		}
