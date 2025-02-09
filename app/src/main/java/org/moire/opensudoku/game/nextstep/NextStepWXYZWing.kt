@@ -1,0 +1,274 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2009-2023 by original authors.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.game.nextstep
+
+import android.content.Context
+import org.moire.opensudoku.R
+import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.HintHighlight
+import org.moire.opensudoku.game.SudokuBoard
+
+/** Strategy: WXYZ Wing
+ */
+class NextStepWXYZWing(
+	private val context: Context,
+	private val board: SudokuBoard,
+	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+
+	override fun search(): Boolean {
+		return checkForWXYZWing()
+	}
+
+	/** WXYZ-Wing (basic, not extended)
+	 *
+	 *  - The WXYZ-Wing is an extension of the XYZ-Wing, using one cell and candidate more.
+	 *  - The WXYZ-Wing consists of a group of 4 cells.
+	 *
+	 *  - The one central cell is named 'pivot' or 'hinge'.
+	 *  - The three wing cells are named 'pincer' or 'wing'.
+	 *
+	 *  - The 4 cells are located in an region consisting of box and row or box and column.
+	 *      - The pivot cell is in an box
+	 *      - The wing cells are in the same box and
+	 *         - in the row with the pivot cell
+	 *         OR
+	 *         - in the column with the pivot cell
+	 *         - WZ is always in the box
+	 *  - The pivot cell must have 4 candidates and the wing cells must have 2 candidates each.
+	 *  - Each cell must share 1 candidate (Z) with the other cells.
+	 *  - In total there are only 4 candidates (WXYZ) in the 4 cells.
+	 *
+	 *  - Are the 4 cells only in the box, we have a Naked Quad!
+	 *    So, only max 3 cells in the box.
+	 *
+	 *  - The pivot cell must see all wing cells.
+	 * 	- There is no need for the wing cells to see each other wing cell.
+	 *
+	 *  - In all cells seen by the 4 cells the one shared candidate (Z) can be removed.
+	 *  - The candidate Z can be removed from all cells seen by the pivot and wing cells,
+	 * 	  except the pivot and wing cell.
+	 *
+	 *  - The pivot cell contains the candidates W,X,Y and Z.
+	 * 	- The wing cells contains the candidates
+	 * 		- wingW: W and Z
+	 * 		- wingX: X and Z
+	 * 		- wingY: Y and Z
+	 *
+	 * Messages:
+	 *
+	 *   "WXYZ-Wing: {1,2,3,4} + {1}"
+	 *   " WXYZ = {1,2,3,4} ➠ [ r8c8 ]"
+	 *   " WZ = {2,1} ➠ [ r7c8 ]"
+	 *   " XZ = {3,1} ➠ [ r7c9 ]"
+	 *   " YZ = {4,1} ➠ [ r8c5 ]"
+	 *   " ✎ remove {1} from [ r8c9 ]"
+	 */
+	private fun checkForWXYZWing(): Boolean {
+
+		val strategyName = context.getString(R.string.hint_strategy_wxyz_wing)
+		val cells = board.cells
+
+		val pivotCells = mutableListOf<Cell>()
+		cells.forEach { row ->
+			row.forEach forCells@{ cell ->
+				if (cell.value > 0) return@forCells // cell has already a value
+				if (cell.centralMarks.marksValues.size != 4) return@forCells // not 4 candidates
+				pivotCells.add(cell)
+			}
+		}
+
+		// loop over all possible pivot cells
+		forPivotCells@ for (pivotCell in pivotCells) {
+
+			// search in the box of the pivot cell for possible wing cells
+			val wingCellsBox = mutableListOf<Cell>()
+			forCellInPivotBox@ for (wingCell in pivotCell.sector!!.cells) {
+				if (wingCell.value > 0)
+					continue@forCellInPivotBox // cell has already a value
+				if (wingCell.centralMarks.marksValues.size != 2)
+					continue@forCellInPivotBox // not 2 candidates
+				if (! (pivotCell.centralMarks.marksValues.containsAll(wingCell.centralMarks.marksValues)))
+					continue@forCellInPivotBox // both marks of cell not in pivotCell
+				wingCellsBox.add(wingCell)
+			}
+			if (wingCellsBox.isEmpty() or (wingCellsBox.size > 3))
+				continue@forPivotCells // no possible wing cell or to much cells found
+
+			// search in the row of the pivot cell for possible wing cells
+			val wingCellsRow = mutableListOf<Cell>()
+			forCellInPivotRow@ for (rowCell in pivotCell.row!!.cells) {
+				if (rowCell.value > 0)
+					continue@forCellInPivotRow // cell has already a value
+				if (pivotCell.sectorIndex == rowCell.sectorIndex)
+					continue@forCellInPivotRow // cell in pivot box
+				if (rowCell.centralMarks.marksValues.size != 2)
+					continue@forCellInPivotRow // not 2 candidates
+				if (!(pivotCell.centralMarks.marksValues.containsAll(rowCell.centralMarks.marksValues)))
+					continue@forCellInPivotRow // both marks of cell not in pivotCell
+				wingCellsRow.add(rowCell)
+			}
+
+			// search in the column of the pivot cell for possible wing cells
+			val wingCellsCol = mutableListOf<Cell>()
+			forCellInPivotCol@ for (colCell in pivotCell.column!!.cells) {
+				if (colCell.value > 0)
+					continue@forCellInPivotCol // cell has already a value
+				if (pivotCell.sectorIndex == colCell.sectorIndex)
+					continue@forCellInPivotCol // cell in pivot box
+				if (colCell.centralMarks.marksValues.size != 2)
+					continue@forCellInPivotCol // not 2 candidates
+				if (!(pivotCell.centralMarks.marksValues.containsAll(colCell.centralMarks.marksValues)))
+					continue@forCellInPivotCol // both marks of cell not in pivotCell
+				wingCellsCol.add(colCell)
+			}
+
+			// loop over possible wing cell W, should be in the pivot box
+			forWingCellW@ for (wingCellW in wingCellsBox) {
+				forCandidateZ@ for (candidateZ in wingCellW.centralMarks.marksValues) {
+					// wingCellW
+					// candidateZ
+					val candidateW = wingCellW.centralMarks.marksValues
+						.filter{ it != candidateZ }.first()
+
+					// cellList for wingX, could be in the box or row/column
+					val wingCellsRowBoxX = (wingCellsRow + wingCellsBox)
+						.toSet().toList()
+						.filter { it != pivotCell}
+						.filter { it != wingCellW}
+						.filter { candidateZ in it.centralMarks.marksValues}
+						.filterNot { candidateW in it.centralMarks.marksValues}
+					val wingCellsColBoxX = (wingCellsCol + wingCellsBox)
+						.toSet().toList()
+						.filter { it != pivotCell}
+						.filter { it != wingCellW}
+						.filter { candidateZ in it.centralMarks.marksValues}
+						.filterNot { candidateW in it.centralMarks.marksValues}
+					val wingCellsMapX =
+						mapOf<HouseTypes, List<Cell>>(
+							HouseTypes.ROW to wingCellsRowBoxX,
+							HouseTypes.COL to wingCellsColBoxX
+						)
+
+					forListInWingCellsLists@ for (entry in wingCellsMapX.iterator()) {
+						val wingCellsHouseType = entry.key
+						var wingCellsX = entry.value
+						if (wingCellsX.isEmpty())
+							continue@forListInWingCellsLists
+						if (wingCellsX.size < 2)
+							continue@forListInWingCellsLists // we need cells for X and Y
+
+						// loop over cells for Wing X
+						forWingCellX@ for (wingCellX in wingCellsX) {
+							// wingCellW, candidateZ, candidateW, wingCellX
+							val candidateX = wingCellX.centralMarks.marksValues
+								.filter{ it != candidateZ }.first()
+
+							val wingCellsY = wingCellsX
+								.filter { it != wingCellX}
+								.filterNot { candidateX in it.centralMarks.marksValues}
+							if (wingCellsY.isEmpty())
+								continue@forWingCellX // we need a for cell Y
+
+							// loop over cells for Wing Y
+							forWingCellY@ for (wingCellY in wingCellsY) {
+								// wingCellW, candidateZ, candidateW, wingCellX, candidateX, wingCellY
+								val candidateY = wingCellY.centralMarks.marksValues
+									.filter{ it != candidateZ }.first()
+
+								// pivot and wings W,X,Y found with common Z
+								val groupCells = listOf(pivotCell, wingCellW, wingCellX, wingCellY)
+
+								// check for cells where Z can be removed
+								val cellsToWorkOn = getCellsSeenByCells(groupCells)
+									.filterNot { it in groupCells }
+									.filter { it.value < 1 }
+									.filter { it.centralMarks.hasNumber(candidateZ) }
+									.toSet().toList()
+								if (cellsToWorkOn.isEmpty()) continue@forWingCellY
+
+								// found cells where Z can be removed
+
+								//var regionCells = listOf<Cell>()
+								var regionCells = if (wingCellsHouseType  == HouseTypes.ROW) {
+									(pivotCell.sector!!.cells + pivotCell.row!!.cells).toSet()
+										.toList()
+								} else {
+									(pivotCell.sector!!.cells + pivotCell.column!!.cells).toSet()
+										.toList()
+								}
+
+								// Cells with there candidates in 'right' order
+								var candidatesPivot = getCellMarks(pivotCell)
+								var candidatesPivotWXYZ = getCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
+								var candidatesWingW = getCellMarks(listOf(candidateW,candidateZ))
+								var candidatesWingX = getCellMarks(listOf(candidateX,candidateZ))
+								var candidatesWingY = getCellMarks(listOf(candidateY,candidateZ))
+
+								when (hintLevel) {
+									HintLevels.LEVEL1 -> {
+										nextStepText = strategyName
+									}
+
+									HintLevels.LEVEL2 -> {
+										nextStepText =
+											"$strategyName: $candidatesPivot + {$candidateZ}"
+									}
+
+									HintLevels.LEVEL3 -> {
+										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
+											"  WXYZ = $candidatesPivotWXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
+											"  WZ = $candidatesWingW ➠ [${getCellAdr(wingCellW)}]\n" +
+											"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
+											"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n"
+										cellsToHighlight[HintHighlight.REGION] =
+											regionCells.map { it.rowIndex to it.columnIndex }
+										cellsToHighlight[HintHighlight.CAUSE] =
+											groupCells.map { it.rowIndex to it.columnIndex }
+									}
+
+									HintLevels.LEVEL4 -> {
+										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
+											"  WXYZ = $candidatesPivotWXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
+											"  WZ = $candidatesWingW ➠ [${getCellAdr(wingCellW)}]\n" +
+											"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
+											"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n" +
+											context.getString(
+												R.string.hint_remove_from,
+												"{$candidateZ}",
+												getCellAdrList(cellsToWorkOn)
+											)
+										cellsToHighlight[HintHighlight.REGION] =
+											regionCells.map { it.rowIndex to it.columnIndex }
+										cellsToHighlight[HintHighlight.CAUSE] =
+											groupCells.map { it.rowIndex to it.columnIndex }
+										cellsToHighlight[HintHighlight.TARGET] =
+											cellsToWorkOn.map { it.rowIndex to it.columnIndex }
+									}
+								}
+								return true
+							} // forWingCellY@
+						} // forWingCellX@
+					} // forListInWingCellsLists@
+				} // forCandidateZ@
+			} // forWingCellW@
+		} // forPivotCells@
+		return false
+	}
+
+}
