@@ -2,7 +2,7 @@
 
 - New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane, Empty Rectangle). \[Rainer Popella\]
 - New Xmas Challenge (available only in December). \[Bart Uliasz\]
-- Multiple bugfixes (landscape mode, puzzle editor, import/export, and many other). \[Bart Uliasz, Rainer Popella\]
+- Multiple bugfixes (landscape mode, puzzle editor, import/export, and many others). \[Bart Uliasz, Rainer Popella\]
 - Speedup folder list with big sets of puzzles \[Bart Uliasz\]
 - Application responsiveness improved \[Bart Uliasz\]
 - Updated "About" and "What's new" dialogs. \[Bart Uliasz\]
