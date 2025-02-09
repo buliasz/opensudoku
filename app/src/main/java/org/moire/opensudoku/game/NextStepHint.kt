@@ -65,7 +65,6 @@ import org.moire.opensudoku.game.nextstep.NextStepXYZWing
  * of the used strategy.
  *
  * A list of the implemented strategies can be found in the class NextStep.
- *
  */
 class NextStepHint(private val context: Context,
 				   private val board: SudokuBoard,
