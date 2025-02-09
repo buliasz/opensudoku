@@ -304,8 +304,6 @@
     <string name="hint_level_1_title">endast strategi</string>
     <string name="hint_level_3_title">strategi, värden och celler</string>
     <string name="hint_level_4_title">strategi, värden, celler och handlingar</string>
-    <string name="hint_wrong_value">Fel värde: %1$s ➠ %2$s\n  ✎ ange värde %3$s till %2$s</string>
-    <string name="hint_obsolete_candidate">Föråldrad kandidat: %1$s ➠ %2$s\n ✎ ta bort kandidat %1$s från %2$s</string>
     <string name="hint_strategy_naked_pair">Naket par</string>
     <string name="hint_strategy_naked_quad">Naken fyrling</string>
     <string name="sudoku_puzzle">Sudoku Pussel</string>
@@ -318,7 +316,6 @@
     <string name="hint_strategy_claiming_triple">Inmutad trippel</string>
     <string name="hint_strategy_xy_wing">XY-vinge</string>
     <string name="hint_strategy_xyz_wing">XYZ-vinge</string>
-    <string name="hint_strategy_x_wing">X-vinge</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-vinge</string>
     <string name="import_strategy_no_duplicates">Inga dubbletter: om pusslet redan finns i någon mapp kommer det inte att importeras</string>
     <plurals name="skipped_already_existing_puzzles_count">
@@ -336,7 +333,6 @@
     </plurals>
     <string name="no_mistakes_found">Pusslet kan fortfarande lösas, inga misstag hittades.</string>
     <string name="puzzle_value_current">Nuvarande värden</string>
-    <string name="hint_missing_candidate">Saknad kandidat: %1$s ➠ %2$s\n ✎ lägg till kandidat %1$s i %2$s\n Är dina blyertsmarkeringar rätt?</string>
-    <string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier :-(</string>
+	<string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier :-(</string>
     <string name="show_mistake_counter_summary">Visa antal felaktiga inmatningar gjorda under lösningen av pusslet.</string>
 </resources>
