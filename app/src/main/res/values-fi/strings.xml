@@ -120,7 +120,7 @@
     <string name="solve_puzzle">Ratkaise pulma</string>
     <string name="used_solver">Käytit ratkaisijaa nähdäksesi ratkaisun!</string>
     <string name="puzzle_has_no_solution">Tällä pulmalla ei ole ratkaisua.</string>
-    <string name="do_you_want_to_save">Paina OK tallentaaksesi pulman.</string>
+    <string name="do_you_want_to_save">Haluatko tallentaa muutokset?</string>
     <string name="hint_confirm">Tämä täyttää oikean numeron valittuun soluun. Haluatko jatkaa?</string>
     <string name="you_cant_modify_this_cell">Tämä solu on osana alkuperäistä pulmaa. Et voi muokata sitä.</string>
     <string name="copy_from_existing_theme">Kopioi olemassaolevasta teemasta</string>
@@ -163,7 +163,7 @@
     <string name="home_page_label">Kotisivu</string>
     <string name="created_at">Luotu %s</string>
     <string name="puzzle_created">Uusi pulma on tallennettu</string>
-    <string name="what_is_new">Mitä uutta?</string>
+    <string name="what_is_new">Viimeisimmät muutokset</string>
     <string name="restart">Aloita alusta</string>
     <string name="app_name">Avoin Sudoku</string>
     <string name="well_done">Hyvin tehty!</string>
@@ -246,7 +246,7 @@
     <string name="puzzle_already_exists">Pulma löytyy jo kansiosta %s.</string>
     <string name="check_validity">Tarkista kelpoisuus</string>
     <string name="theme_default">Tumma</string>
-    <string name="do_you_want_to_save_anyway">Paina OK jos haluat tallentaa siitä huolimatta.</string>
+    <string name="do_you_want_to_save_anyway">Haluatko tallentaa siitä huolimatta?</string>
     <string name="theme_amethyst">Ametisti</string>
     <string name="puzzle_solvable">Tämä pulma on kelvollinen (sillä on vain yksi ratkaisu).</string>
     <string name="resume">Jatka</string>
@@ -320,4 +320,16 @@
     <string name="help_text"><b>Näppäimistöohje</b> Käytä hiirtä navigoidaksesi haluttuun soluun ja paina sitten numeroa näppäimistöllä syöttääksesi arvon. Jos haluat tehdä apumerkinnän, paina numeron kanssa Alt-näppäintä (ensisijaiselle merkinnälle) tai Shift-näppäintä (toissijaiselle merkinnälle, jos käytössä).\n<b>Syöttötilat</b> Voit vaihtaa useiden syöttötilojen välillä käyttäen näytön oikeassa alakulmassa olevaa painiketta. Voit myös poistaa minkä tahansa syöttötilan käytöstä pelin asetuksista, ja se piilotetaan pelin ajaksi.\n<b>Ikkuna-syöttötila</b> Ikkuna avautuu joka kerta, kun napautat solua. Voit muokata solun sisältöä käyttäen ilmestyvää dialogia.\n<b>Sijoita solun napautuksella -syöttötila</b> Valitse ensin numero painamalla ja sijoita se sitten kohdesoluun napauttamalla sitä.\n<b>Valitse solu ja syötä -syöttötila</b> Painikkeet toimivat kuten normaalissa näppäimistössä.\nPaina kynäpainikkeita missä tahansa syöttötilassa käyttääksesi tai poistaaksesi käytöstä apumerkintöjen muokkaustilan.</string>
     <string name="changes_in_v4_3_6">\t• Uusi käännos suomeksi! [Joonas Reinholm]\n\t• Uusi käännös tamiliksi! [தமிழ்நேரம் (anishprabu.t)]\n\t• Päivityksiä \"Tietoja\" sekä \"Mitä uutta\" dialogeihin [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Óscar García Amor]</string>
     <string name="full_change_log">Muutoslokin koko version edellisille versioille saatavilla CHANGELOG.md -tiedostossa internetissä:</string>
+    <string name="hint_strategy_empty_rectangle_box">⊞ Laatikko ➠ %1$s ➠ %2$s ➠ %3$s</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Prosessoitiin %s pulma.</item>
+        <item quantity="other">Prosessoitiin %s pulmaa.</item>
+    </plurals>
+    <string name="changes_in_v4_3_8">\t• Pienoispäivitys käynnistysongelmiin [Bart Uliasz]\n\t• Nopeutettu kansiolistaa suurten pulmasettien yhteydessä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Óscar García Amor]</string>
+    <string name="hint_strategy_empty_rectangle">Tyhjä Suorakulmio</string>
+    <string name="puzzle_already_saved">Pulma on jo tallennettu</string>
+    <string name="hint_strategy_empty_rectangle_cell">⊞ Solu ➠ %1$s ➠ %2$s</string>
+    <string name="in_order_to_create_your_own_puzzle">Luodaksesi oman pulmasi, valitse tämä toiminto kohdekansiosta johon haluat tallentaa uuden pulman.</string>
+    <string name="changes_in_v4_3_7">\t• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n\t• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n\t• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisinpainonäppäimellä korjattu [Bart Uliasz]\n\t• Kansiolistan päivityskorjaus [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz]</string>
+    <string name="hint_strategy_empty_rectangle_pair">⊞ Pari ➠ %1$s ➠ %2$s</string>
 </resources>

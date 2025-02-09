@@ -91,6 +91,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var puzzleSolvedDialog: SimpleDialog
 	private var highlightedCells: HighlightedCells? = null
 	private var isAudioAvailable: Boolean? = null
+
 	private var bellEnabled: Boolean = true
 		set(newValue) {
 			if (newValue == true && isAudioAvailable == null) {
@@ -109,52 +110,6 @@ class SudokuPlayActivity : ThemedActivity() {
 				field = newValue
 			}
 		}
-
-	/**
-	 * Occurs when puzzle is solved.
-	 */
-	private val onSolvedListener = {
-		if (isShowTime) {
-			gameTimer.stop()
-		}
-		sudokuBoard.isReadOnlyPreview = true
-		if (sudokuGame.usedSolver()) {
-			sudokuGame.playingDuration = 0
-			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
-
-		} else {
-			var message =  this@SudokuPlayActivity.getString(R.string.congrats)
-			if (isShowTime) {
-				message += this@SudokuPlayActivity.getString(R.string.congrats_duration, playingDurationFormatter.format(sudokuGame.playingDuration))
-			}
-			if (isShowMistakeCounter) {
-				message += this@SudokuPlayActivity.getString(
-					R.string.congrats_mistakes,
-					sudokuGame.mistakeCounter
-				)
-			}
-			puzzleSolvedDialog.show(supportFragmentManager, message)
-		}
-	}
-
-	/**
-	 * Occurs when valid 9 entries of a digit are placed.
-	 */
-	private val onDigitFinishedListener: ((Int) -> Unit) = { digit ->
-		if (isHighlightCompletedValues) {
-			sudokuBoard.blinkValue(digit)
-		}
-		playTone(ToneGenerator.TONE_PROP_ACK)
-	}
-
-	private val onInvalidDigitEntryListener: (() -> Unit) = {
-		playTone(ToneGenerator.TONE_SUP_ERROR)
-	}
-
-	private val onSelectedNumberChangedListener: (Int) -> Unit = {
-		sudokuBoard.highlightedValue = it
-		sudokuBoard.clearCellSelection()
-	}
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -201,9 +156,9 @@ class SudokuPlayActivity : ThemedActivity() {
 			sudokuBoard.setGame(sudokuGame)
 			sudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
 			sudokuGame.onHasUndoChangedListener = ::updateUndoButtonState
-			sudokuGame.onPuzzleSolvedListener = onSolvedListener
-			sudokuGame.onDigitFinishedManuallyListener = onDigitFinishedListener
-			sudokuGame.onInvalidDigitEnteredListener = onInvalidDigitEntryListener
+			sudokuGame.onPuzzleSolvedListener = ::onSolvedListener
+			sudokuGame.onDigitFinishedManuallyListener = ::onDigitFinishedListener
+			sudokuGame.onInvalidDigitEnteredListener = ::onInvalidDigitEntryListener
 			hintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
 			imControlPanel = findViewById(R.id.input_methods)
 			imControlPanel.initialize(sudokuBoard, sudokuGame, hintsQueue)
@@ -352,7 +307,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		imInsertOnTap.isEnabled = settings.isInsertOnTapEnabled
 		imInsertOnTap.bidirectionalSelection = settings.isBidirectionalSelection
 		imInsertOnTap.highlightSimilar = settings.isHighlightSimilar
-		imInsertOnTap.onSelectedNumberChangedListener = onSelectedNumberChangedListener
+		imInsertOnTap.onSelectedNumberChangedListener = ::onSelectedNumberChangedListener
 
 		imSelectOnTap.isEnabled = settings.isSelectOnTap
 		imSelectOnTap.isMoveCellSelectionOnPress = moveCellSelectionOnPress
@@ -371,6 +326,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onPause() {
 		super.onPause()
+		if (!isInitialized) return
 
 		// we will save game to the database as we might not be able to get back
 		viewModel.db!!.updatePuzzle(sudokuGame)
@@ -381,6 +337,8 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onSaveInstanceState(outState: Bundle) {
 		super.onSaveInstanceState(outState)
+		if (!isInitialized) return
+
 		gameTimer.stop()
 		if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
 			sudokuGame.pause()
@@ -418,6 +376,8 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		super.onPrepareOptionsMenu(menu)
+		if (!isInitialized) return false
+
 		val isPlaying = (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING)
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
@@ -592,6 +552,52 @@ class SudokuPlayActivity : ThemedActivity() {
 			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
 			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
 		}
+	}
+
+	/**
+	 * Occurs when puzzle is solved.
+	 */
+	private fun onSolvedListener() {
+		if (isShowTime) {
+			gameTimer.stop()
+		}
+		sudokuBoard.isReadOnlyPreview = true
+		if (sudokuGame.usedSolver()) {
+			sudokuGame.playingDuration = 0
+			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
+
+		} else {
+			var message =  this@SudokuPlayActivity.getString(R.string.congrats)
+			if (isShowTime) {
+				message += this@SudokuPlayActivity.getString(R.string.congrats_duration, playingDurationFormatter.format(sudokuGame.playingDuration))
+			}
+			if (isShowMistakeCounter) {
+				message += this@SudokuPlayActivity.getString(
+					R.string.congrats_mistakes,
+					sudokuGame.mistakeCounter
+				)
+			}
+			puzzleSolvedDialog.show(supportFragmentManager, message)
+		}
+	}
+
+	/**
+	 * Occurs when valid 9 entries of a digit are placed.
+	 */
+	private fun onDigitFinishedListener(digit: Int) {
+		if (isHighlightCompletedValues) {
+			sudokuBoard.blinkValue(digit)
+		}
+		playTone(ToneGenerator.TONE_PROP_ACK)
+	}
+
+	private fun onInvalidDigitEntryListener() {
+		playTone(ToneGenerator.TONE_SUP_ERROR)
+	}
+
+	private fun onSelectedNumberChangedListener(value: Int) {
+		sudokuBoard.highlightedValue = value
+		sudokuBoard.clearCellSelection()
 	}
 
 	companion object {

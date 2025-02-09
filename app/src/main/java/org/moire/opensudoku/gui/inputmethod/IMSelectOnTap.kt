@@ -91,10 +91,12 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			}
 		}
 	}
+
 	private val modeButtonClicked = View.OnClickListener { v: View ->
 		controlPanel.editMode = v.tag as Int
 		update()
 	}
+
 	private val onCellsChangeListener = { if (isActive) update() }
 
 	override fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {

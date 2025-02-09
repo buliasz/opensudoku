@@ -133,6 +133,8 @@ class TitleScreenActivity : ThemedActivity() {
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
+		if (!isInitialized) return false
+
 		menu.addAll(OptionsMenuItems.entries)
 		return true
 	}
