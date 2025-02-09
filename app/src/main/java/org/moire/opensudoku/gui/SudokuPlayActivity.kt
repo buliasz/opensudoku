@@ -39,9 +39,9 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
-import org.moire.opensudoku.game.HintLevels
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams

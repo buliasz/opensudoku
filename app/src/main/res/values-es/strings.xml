@@ -291,8 +291,6 @@
     <string name="import_strategy_clean_name">Limpio</string>
     <string name="import_strategy_sync_name">Sincronizado</string>
     <string name="hint_level_2_title">estrategia y valores</string>
-    <string name="hint_obsolete_candidate">Candidato obsoleto: %1$s ➠ %2$s\n ✎ eliminar candidato %1$s de %2$s</string>
-    <string name="hint_wrong_value">Valor incorrecto: %1$s ➠ %2$s\n ✎ introduzca el valor %3$s en %2$s</string>
     <string name="hint_enter_value_into">✎ introducir valor %1$s en %2$s</string>
     <string name="hint_remove_from">✎ eliminar %1$s de %2$s</string>
     <string name="hint_strategy_naked_single">Sencillo obvio</string>
@@ -306,8 +304,7 @@
     <string name="hint_level_1_title">sólo estrategia</string>
     <string name="hint_level_3_title">estrategia, valores y celdas</string>
     <string name="hint_level_4_title">estrategia, valores, celdas y acciones</string>
-    <string name="hint_missing_candidate">Falta candidato en las anotaciones primarias: %1$s ➠ %2$s\n ✎ añadir candidato %1$s en %2$s\n ¿Están bien tus anotaciones primarias?</string>
-    <string name="hint_strategy_naked_pair">Pareja obvia</string>
+	<string name="hint_strategy_naked_pair">Pareja obvia</string>
     <string name="hint_strategy_naked_triple">Trío obvio</string>
     <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas realizadas durante la resolución del puzle.</string>
     <string name="show_mistake_counter">Mostrar el contador de errores</string>
@@ -318,7 +315,6 @@
     <string name="hint_strategy_pointing_triple">Trío apuntador</string>
     <string name="hint_strategy_claiming_pair">Pareja demandante</string>
     <string name="hint_strategy_claiming_triple">Trío demandante</string>
-    <string name="hint_strategy_x_wing">X-Wing</string>
     <string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>

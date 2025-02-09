@@ -303,9 +303,6 @@
     <string name="hint_strategy_locked_triple">Trzy Zblokowane</string>
     <string name="no_mistakes_found">Łamigłówka jest wciąż możliwa do rozwiązania, nie znaleziono pomyłek.</string>
     <string name="hint_level_4_title">strategia, wartości, pola i czynności</string>
-    <string name="hint_wrong_value">Błędna wartość: %1$s ➠ %2$s\n ✎ wprowadź wartość %3$s do %2$s</string>
-    <string name="hint_missing_candidate">Brakujący kandydat w adnotacjach głównych: %1$s ➠ %2$s\n ✎ dodaj kandydata %1$s do %2$s\n Czy twoje adnotacje główne są poprawne?</string>
-    <string name="hint_obsolete_candidate">Niepotrzebny kandydat: %1$s ➠ %2$s\n ✎ usuń kandydata %1$s z %2$s</string>
     <string name="show_mistake_counter">Pokaż licznik pomyłek</string>
     <string name="show_mistake_counter_summary">Pokaż ilość pomyłek zrobionych przy rozwiązywaniu łamigłówki.</string>
     <string name="hint_strategy_hidden_pair">Ukryta Para</string>
@@ -315,7 +312,6 @@
     <string name="hint_strategy_pointing_triple">Wskazująca Trójka</string>
     <string name="hint_strategy_claiming_pair">Żądająca Para</string>
     <string name="hint_strategy_claiming_triple">Żądająca Trójka</string>
-    <string name="hint_strategy_x_wing">Układ X</string>
     <string name="hint_strategy_xy_wing">Układ XY</string>
     <string name="hint_strategy_xyz_wing">Układ XYZ</string>
     <string name="hint_strategy_wxyz_wing">Układ WXYZ</string>
