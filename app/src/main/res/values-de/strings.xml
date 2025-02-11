@@ -18,7 +18,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Rätsel bearbeiten</string>
-    <string name="version">Version %s</string>
+    <string name="version">Open Sudoku v.%s</string>
     <string name="close">Schließen</string>
     <string name="clear">Löschen</string>
     <string name="save">Speichern</string>
@@ -57,7 +57,7 @@
     <string name="filter_active">Zeige nur: %s</string>
     <string name="undo">Rückgängig</string>
     <string name="clear_all_marks">Alle Kandidaten löschen</string>
-    <string name="fill_in_marks">Kandidaten eintragen</string>
+    <string name="fill_in_marks">Haupt-Kandidaten eintragen</string>
     <string name="restart">Spiel neu starten</string>
     <string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst!</string>
     <string name="congrats_duration">\nDauer: %s</string>
@@ -90,9 +90,9 @@
     <string name="that_is_all">Das ist alles</string>
     <string name="first_run_hint">Es gibt mehrere Möglichkeiten der Eingabe, die Sie zum Ausfüllen des Puzzles verwenden können. Um Ihnen dabei zu helfen, sich mit diesen Eingabemöglichkeiten vertraut zu machen, werden Ihnen während der Nutzung Hinweise angezeigt. Sie können diese Hinweise in den Spieleinstellungen deaktivieren.</string>
     <string name="im_popup_hint">Sie befinden sich nun im<i>Popup</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um diese zu bearbeiten. Beachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit den Eingabe-Modus wechseln.</string>
-    <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten. Drücken Sie die <i>Central</i>- order <i>Corner</i>-Schaltfläche, um Kandidaten zu bearbeiten.</string>
-    <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die <i>Central</i>- oder <i>Corner</i>-Schaltfläche, um Kandidaten zu bearbeiten.</string>
-    <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie können einzelnen Eingabe-Modi in den Einstellungen deaktivieren. Sie können den Trackball oder die Tastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Zahl und gleichzeitig die Alt- oder Umschalt-Taste.</string>
+    <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten. Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
+    <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
+    <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie können einzelnen Eingabe-Modi in den Einstellungen deaktivieren. Sie können den Trackball oder die Tastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Zahl und gleichzeitig die Alt-Taste für die Haupt-Kandidaten und wenn eingeschaltet die Umschalt-Taste für die Zusatz-Kandidaten.</string>
     <string name="help_text"><b>Tastatur-Steuerung</b> Verwenden Sie den Trackball, um zur gewünschten Zelle zu navigieren und drücken Sie dann eine Zahl auf der Tastatur. Um eine Kandidatenliste zu bearbeiten, drücken Sie <i>Shift-</i> oder <i>Alt-</i>Schaltfläche und die entsprechende Zahl.\n<b>Eingabe-Modi</b> Über die Schaltfläche in der rechten unteren Ecke können Sie zwischen verschiedenen Eingabe-Modi wechseln. Sie können jeden der Eingabe-Modi in den Einstellungen deaktivieren.\n<b>Popup-Modus</b> Tippen Sie die Zeile an, um diese in einem Dialogfeld zu bearbeiten.\n<b>Zuerst Zahl auswählen</b> Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.\n<b>Zuerst Zelle auswählen</b> Wählen Sie zunächst die Zelle aus. Dann tippen Sie auf die Zahl. welche Sie in die Zelle eintragen möchten.</string>
     <string name="game">Spiel</string>
     <string name="show_hints">Zeige Bedienungsanleitung</string>
@@ -128,13 +128,13 @@
 	<string name="difficulty_hard">Schwer</string>
     <string name="difficulty_medium">Mittel</string>
     <string name="difficulty_easy">Leicht</string>
-    <string name="current_developers_label">Aktive Entwickler</string>
+    <string name="current_developers_label">Open Sudoku Autoren (seit v.4)</string>
     <string name="enable_double_marks">Zwei Kandidatenlisten je Zelle</string>
     <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten. Die Haupt-Kandidatenliste wird in der mittleren Zeile und die Zusatz-Kandidatenliste wird in der oberen und unteren Zeile der Zelle angezeigt.</string>
-    <string name="fill_in_marks_summary">Menüpunkt \"Kandidaten eintragen\" im Spielmenü aktivieren.</string>
+    <string name="fill_in_marks_summary">Menüpunkt \"Haupt-Kandidaten eintragen\" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
-    <string name="old_developers_label">Ehemalige Entwickler</string>
+    <string name="old_developers_label">Ehemalige Autoren</string>
     <string name="set_checkpoint">Setze Sicherungspunkt</string>
     <string name="show_number_totals">Zeige Anzahl gesetzter Zahlen</string>
     <string name="show_number_totals_summary">Zeigt auf der Tastatur, wie oft die jeweilige Zahl schon gesetzt wurde.</string>
@@ -143,7 +143,7 @@
     <string name="what_is_new">Was ist neu?</string>
     <string name="highlight_similar_cells">Hervorhebung ähnlicher Zellen</string>
     <string name="highlight_similar_cells_summary">Hebe Zellen mit gleichen Zahlen hervor.</string>
-    <string name="contributors_label">Mitwirkende</string>
+    <string name="contributors_label">Andere Mitwirkende</string>
     <string name="bidirectional_selection">Bidirektionale Auswahl</string>
     <string name="bidirectional_selection_summary">Im EZ-Modus übernimmt die Auswahl einer festen Zahl die Zahl als nächste Eingabe.</string>
     <string name="theme_paper">Papier</string>
@@ -193,7 +193,7 @@
     <string name="copy_from_existing_theme">Von existierendem Schema kopieren</string>
     <string name="create_from_single_color">Aus einzelner Farbe erstellen</string>
     <string name="highlight_similar_marks">Gleiche Kandidaten hervorheben</string>
-    <string name="highlight_similar_marks_summary">Hebt Zellen mit gleichen Kandidaten hervor</string>
+    <string name="highlight_similar_marks_summary">Hebt Zellen mit gleichen Kandidaten hervor wie die ausgewählte Zelle</string>
     <string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
     <string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %s.</string>
     <string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
@@ -212,7 +212,7 @@
     <string name="invalid_mime_type">Ungültiger MIME-Typ, bitte überprüfen Sie den Inhalt der Zwischenablage</string>
     <string name="reset_all_puzzles">Alle zurücksetzen</string>
     <string name="reset_all_puzzles_confirm">Bist du sicher, dass du alle Rätsel in diesem Ordner zurücksetzen möchtest?</string>
-    <string name="fill_all_marks">Kandidaten eintragen - 1..9</string>
+    <string name="fill_all_marks">Haupt-Kandidaten mit den Werten 1..9 füllen</string>
     <string name="dark_mode_light">Light-Modus</string>
     <string name="dark_mode_dark">Dunkler Modus</string>
     <string name="dark_mode_system">Hell-/Dunkelmodus des Systems verwenden</string>
@@ -230,7 +230,7 @@
     <string name="pref_error_summary">Zellen mit ungültigen Werten</string>
     <string name="pref_even_title">Gleichmäßige Zellen</string>
     <string name="pref_even_summary">Zellen in geraden 3x3-Kästchen</string>
-    <string name="do_you_want_to_save_anyway">Drücken Sie OK, wenn Sie es trotzdem speichern möchten.</string>
+    <string name="do_you_want_to_save_anyway">Wollen Sie es trotzdem speichern?</string>
     <string name="do_you_want_to_save">Klicken Sie auf OK, um das Rätsel zu speichern.</string>
     <string name="found_n_puzzles">%d Rätsel gefunden…</string>
     <string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
@@ -295,7 +295,7 @@
     <string name="hint_strategy_locked_triple">Locked Triple</string>
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
     <string name="hint_strategy_full_house">Last Digit (letzte Ziffer)</string>
-	<string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
+    <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
     <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
     <string name="hint_strategy_hidden_pair">Hidden Pair</string>
     <string name="hint_strategy_hidden_triple">Hidden Triple</string>
@@ -328,4 +328,31 @@
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite">Turbot - 2-String Kite (Lenkdrache)</string>
     <string name="hint_strategy_turbot_crane">Turbot - Crane (Kranich)</string>
+    <string name="hint_strategy_empty_rectangle_box">⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Verarbeitet: %s Rätsel.</item>
+        <item quantity="other">Verarbeitet: %s Rätsel.</item>
+    </plurals>
+    <string name="hint_strategy_turbot_crane_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_empty_rectangle">Empty Rectangle (Leeres Rechteck)</string>
+    <string name="hint_strategy_turbot_crane_col">⊞ Spalte ➠ %1$s ➠ %2$s</string>
+    <string name="puzzle_already_saved">Rätsel schon gespeichert</string>
+    <string name="in_order_to_create_your_own_puzzle">Um ein eigenes Puzzle zu erstellen, wählen Sie diese Option aus dem Zielordner aus, in dem das neue Puzzle gespeichert werden soll.</string>
+    <string name="hint_strategy_wrong_value">Falscher Wert</string>
+    <string name="hint_strategy_wrong_value_cell">⊞ Zelle ➠ %1$s</string>
+    <string name="hint_strategy_missing_candidate">Fehlender Kandidat in der Haupt-Kandidatenliste</string>
+    <string name="hint_strategy_missing_candidate_cell">⊞ Zelle ➠ %1$s</string>
+    <string name="hint_strategy_missing_candidate_note">Sind Ihre Haupt-Kandidatenlisten richtig gefüllt?</string>
+    <string name="hint_strategy_obsolete_candidate_cell">⊞ Zelle ➠ %1$s</string>
+    <string name="hint_add_candidate_into">✎ füge Kandidat %1$s in %2$s ein</string>
+    <string name="hint_remove_candidate_from">✎ entferne Kandidat %1$s aus %2$s</string>
+    <string name="hint_replace_value">✎ ersetze %1$s mit %2$s</string>
+    <string name="hint_strategy_obsolete_candidate">Überflüssiger Kandidat</string>
+    <string name="hint_strategy_empty_rectangle_pair">⊞ Paar ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_empty_rectangle_cell">⊞ Zelle ➠ %1$s ➠ %2$s</string>
+    <string name="homepage_introduction">Weitere Informationen, inklusive eines HOW-TOs wie Ideen und Probleme gemeldet werden können, finden Sie auf der Projekt Homepage:</string>
+    <string name="home_page_label">Home page</string>
+    <string name="short_app_description">Open Sudoku ist ein Open Source Sudoku Spiel.</string>
+    <string name="app_features">Funktionen:\n\t• Ohne Werbung\n\t• Rätsel können aus dem Internet heruntergeladen, manuell eingegeben oder auf der Homepage des Projekts generiert werden\n\t• Spielstatistiken (Zeitaufwand, Fehler)\n\t• Hinweise zum nächsten Schritt mit mehreren Strategievorschlägen\n\t• Importieren und Exportieren in eine Datei\n\t• Visuelle Designs, einschließlich benutzerdefiniertem Designeditor\n\t• Mehrere Eingabemodi (Nummernblock, Popup, Tastatur usw.)\n\t• Zwei Kandidatenlisten\n… und vieles mehr.</string>
+    <string name="hint_strategy_turbot_crane_box">⊞ Box ➠ %1$s ➠ %2$s</string>
 </resources>
