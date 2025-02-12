@@ -272,7 +272,7 @@
     <string name="import_strategy_sync_name">Synkronisoi</string>
     <string name="sound">Ääni</string>
     <string name="whole_cells">Solut</string>
-	<string name="hint_strategy_full_house">Viimeinen numero</string>
+    <string name="hint_strategy_full_house">Viimeinen numero</string>
     <string name="hint_strategy_locked_pair">Lukittu pari</string>
     <string name="hint_strategy_hidden_quad">Piilotetut neloset</string>
     <string name="off">Pois päältä</string>
@@ -332,4 +332,15 @@
     <string name="in_order_to_create_your_own_puzzle">Luodaksesi oman pulmasi, valitse tämä toiminto kohdekansiosta johon haluat tallentaa uuden pulman.</string>
     <string name="changes_in_v4_3_7">\t• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n\t• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n\t• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisinpainonäppäimellä korjattu [Bart Uliasz]\n\t• Kansiolistan päivityskorjaus [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz]</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Pari ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wrong_value">Väärä arvo</string>
+    <string name="hint_strategy_wrong_value_cell">⊞ Solu ➠ %1$s</string>
+    <string name="hint_strategy_missing_candidate">Puuttuvia kandidaatteja ensisijaisissa apumerkinnöissä</string>
+    <string name="hint_strategy_missing_candidate_cell">⊞ Solu ➠ %1$s</string>
+    <string name="hint_strategy_missing_candidate_note">Ovatko ensisijaiset apumerkintäsi kelpoja?</string>
+    <string name="hint_strategy_obsolete_candidate">Vanhentunut kandidaatti</string>
+    <string name="hint_strategy_obsolete_candidate_cell">⊞ Solu ➠ %1$s</string>
+    <string name="hint_add_candidate_into">✎ Lisää kandidaatti %1$s kohtaan %2$s</string>
+    <string name="hint_remove_candidate_from">✎ Poista kandidaatti %1$s kohdasta %2$s</string>
+    <string name="hint_replace_value">✎ Korvaa kohta %1$s kohdalla %2$s</string>
+    <string name="changes_in_v4_3_9">\t• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n\t• Korjattiin käytös, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n\t• Korjattiin samojen arvojen korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n\t• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n\t• Korjattiin muutamia muita harvinaisia virheitä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Joonas Reinholm]</string>
 </resources>
