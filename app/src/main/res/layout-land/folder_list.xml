@@ -25,6 +25,14 @@
 	android:orientation="vertical"
 	>
 
+	<ProgressBar
+		android:id="@+id/progress_spinner"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="end"
+		android:indeterminate="true"
+		android:visibility="gone" />
+
 	<androidx.recyclerview.widget.RecyclerView
 		android:id="@+id/folder_list_recycler"
 		android:layout_width="match_parent"
