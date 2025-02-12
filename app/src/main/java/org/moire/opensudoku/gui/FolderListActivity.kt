@@ -27,6 +27,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.viewModels
@@ -71,6 +72,10 @@ class FolderListActivity : ThemedActivity() {
 		findViewById<View>(R.id.get_more_puzzles_from_os1).setOnClickListener { openWebpage("https://opensudoku.moire.org/") }
 		findViewById<View>(R.id.get_more_puzzles_from_sepb).setOnClickListener { openWebpage("https://github.com/grantm/sudoku-exchange-puzzle-bank") }
 		findViewById<View>(R.id.get_more_puzzles_from_sudocue).setOnClickListener { openWebpage("https://www.sudocue.net/download.php") }
+
+		val progressBar = findViewById<ProgressBar>(R.id.progress_spinner);
+		progressBar.visibility = View.VISIBLE;
+
 		adapter = FolderListRecyclerAdapter(this) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
 			i.putExtra(Tag.FOLDER_ID, id)
@@ -105,6 +110,7 @@ class FolderListActivity : ThemedActivity() {
 			}
 			isInitialized = true
 			updateView()
+			progressBar.visibility = View.GONE;
 		}
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
