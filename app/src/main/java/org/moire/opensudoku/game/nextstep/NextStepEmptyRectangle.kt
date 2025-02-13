@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepEmptyRectangle(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForEmptyRectangle()
@@ -259,19 +259,19 @@ class NextStepEmptyRectangle(
 									nextStepText = "$strategyName: {$candidateX}\n"
 									nextStepText += context.getString(
 										R.string.hint_strategy_empty_rectangle_pair,
-										"(${(if (pairInRow) getCellRowAdr(pairCellA) else getCellColAdr(pairCellA))})",
-										getCellAdrList(listOf(pairCellA,pairCellB))
+										"(${(if (pairInRow) pairCellA.rowAddress else pairCellA.columnAddress)})",
+										getCellsGridAddress(listOf(pairCellA,pairCellB))
 									) + "\n"
 									nextStepText += context.getString(
 										R.string.hint_strategy_empty_rectangle_box,
-										"(${(if (pairInRow) getCellColAdr(pairCellA) else getCellRowAdr(pairCellA))})",
-										"(${getCellBoxAdr(boxCellsLineA.first())})",
-										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
+										"(${(if (pairInRow) pairCellA.columnAddress else pairCellA.rowAddress)})",
+										"(${boxCellsLineA.first().sectorAddress})",
+										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 									) + "\n"
 									nextStepText += context.getString(
 										R.string.hint_strategy_empty_rectangle_cell,
-										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
-										"[${getCellAdr(cellC)}]"
+										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
+										"[${cellC.gridAddress}]"
 									) + "\n"
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }
@@ -283,24 +283,24 @@ class NextStepEmptyRectangle(
 									nextStepText = "$strategyName: {$candidateX}\n"
 									nextStepText += context.getString(
 										R.string.hint_strategy_empty_rectangle_pair,
-										"(${(if (pairInRow) getCellRowAdr(pairCellA) else getCellColAdr(pairCellA))})",
-										getCellAdrList(listOf(pairCellA,pairCellB))
+										"(${(if (pairInRow) pairCellA.rowAddress else pairCellA.columnAddress)})",
+										getCellsGridAddress(listOf(pairCellA,pairCellB))
 									) + "\n"
 									nextStepText += context.getString(
 										R.string.hint_strategy_empty_rectangle_box,
-										"(${(if (pairInRow) getCellColAdr(pairCellA) else getCellRowAdr(pairCellA))})",
-										"(${getCellBoxAdr(boxCellsLineA.first())})",
-										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
+										"(${(if (pairInRow) pairCellA.columnAddress else pairCellA.rowAddress)})",
+										"(${boxCellsLineA.first().sectorAddress})",
+										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 									) + "\n"
 									nextStepText += context.getString(
 										R.string.hint_strategy_empty_rectangle_cell,
-										"(${(if (pairInRow) getCellRowAdr(cellC) else getCellColAdr(cellC))})",
-										"[${getCellAdr(cellC)}]"
+										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
+										"[${cellC.gridAddress}]"
 									) + "\n"
 									nextStepText += context.getString(
 										R.string.hint_remove_from,
 										"{$candidateX}",
-										"[${getCellAdr(cellC)}]"
+										"[${cellC.gridAddress}]"
 									)
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }

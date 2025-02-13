@@ -35,7 +35,7 @@ import org.moire.opensudoku.game.SudokuBoard
 open class NextStepNakedGroup(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		error("Methode 'search()' is not in use in this subclass 'NextStepNakedGroup'!")
@@ -264,16 +264,16 @@ open class NextStepNakedGroup(
 
 						HintLevels.LEVEL3 -> {
 							nextStepText =  "$strategyName: {${candidates}}" +
-								" ➠ (${houseAdrList}) ➠ ${getCellAdrList(cellsFound)}"
+								" ➠ (${houseAdrList}) ➠ ${getCellsGridAddress(cellsFound)}"
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 						}
 
 						HintLevels.LEVEL4 -> {
 							nextStepText = "$strategyName: {${candidates}}" +
-								" ➠ (${houseAdrList}) ➠ ${getCellAdrList(cellsFound)}" + "\n"
+								" ➠ (${houseAdrList}) ➠ ${getCellsGridAddress(cellsFound)}" + "\n"
 							for ((key, value) in removeDigitCellsMap.toSortedMap()) {
-								nextStepText += context.getString(R.string.hint_remove_from,"{$key}",getCellAdrList(value))
+								nextStepText += context.getString(R.string.hint_remove_from,"{$key}",getCellsGridAddress(value))
 								nextStepText += "\n"
 							}
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }

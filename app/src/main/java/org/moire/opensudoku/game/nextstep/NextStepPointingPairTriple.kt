@@ -30,7 +30,7 @@ import kotlin.collections.addAll
 class NextStepPointingPairTriple(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForPointingPairTriple()
@@ -109,7 +109,7 @@ class NextStepPointingPairTriple(
 					if (cellsToWorkOn.isNotEmpty()) {cells.size
 						regionCells.addAll(cells[0].row!!.cells)
 						val msgValues = "{$number}"
-						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.ROW.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
+						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.ROW.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> { nextStepText = strategyName }
 							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
@@ -120,7 +120,7 @@ class NextStepPointingPairTriple(
 							}
 							HintLevels.LEVEL4 -> {
 								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
+								nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellsGridAddress(cellsToWorkOn))
 								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
@@ -138,7 +138,7 @@ class NextStepPointingPairTriple(
 					if (cellsToWorkOn.isNotEmpty()) {
 						regionCells.addAll(cells[0].column!!.cells)
 						val msgValues = "{$number}"
-						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.COL.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
+						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.COL.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> { nextStepText = strategyName }
 							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
@@ -149,7 +149,7 @@ class NextStepPointingPairTriple(
 							}
 							HintLevels.LEVEL4 -> {
 								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
+								nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellsGridAddress(cellsToWorkOn))
 								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }

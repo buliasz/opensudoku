@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepWXYZWing(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForWXYZWing()
@@ -195,7 +195,7 @@ class NextStepWXYZWing(
 								val groupCells = listOf(pivotCell, wingCellW, wingCellX, wingCellY)
 
 								// check for cells where Z can be removed
-								val cellsToWorkOn = getCellsSeenByCells(groupCells)
+								val cellsToWorkOn = getCellsSeenByAll(groupCells)
 									.filterNot { it in groupCells }
 									.filter { it.value < 1 }
 									.filter { it.centralMarks.hasNumber(candidateZ) }
@@ -214,11 +214,11 @@ class NextStepWXYZWing(
 								}
 
 								// Cells with there candidates in 'right' order
-								var candidatesPivot = getCellMarks(pivotCell)
-								var candidatesPivotWXYZ = getCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
-								var candidatesWingW = getCellMarks(listOf(candidateW,candidateZ))
-								var candidatesWingX = getCellMarks(listOf(candidateX,candidateZ))
-								var candidatesWingY = getCellMarks(listOf(candidateY,candidateZ))
+								var candidatesPivot = formatCellMarks(pivotCell)
+								var candidatesPivotWXYZ = formatCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
+								var candidatesWingW = formatCellMarks(listOf(candidateW,candidateZ))
+								var candidatesWingX = formatCellMarks(listOf(candidateX,candidateZ))
+								var candidatesWingY = formatCellMarks(listOf(candidateY,candidateZ))
 
 								when (hintLevel) {
 									HintLevels.LEVEL1 -> {
@@ -232,10 +232,10 @@ class NextStepWXYZWing(
 
 									HintLevels.LEVEL3 -> {
 										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-											"  WXYZ = $candidatesPivotWXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
-											"  WZ = $candidatesWingW ➠ [${getCellAdr(wingCellW)}]\n" +
-											"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
-											"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n"
+											"  WXYZ = $candidatesPivotWXYZ ➠ [${pivotCell.gridAddress}]\n" +
+											"  WZ = $candidatesWingW ➠ [${wingCellW.gridAddress}]\n" +
+											"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
+											"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n"
 										cellsToHighlight[HintHighlight.REGION] =
 											regionCells.map { it.rowIndex to it.columnIndex }
 										cellsToHighlight[HintHighlight.CAUSE] =
@@ -244,14 +244,14 @@ class NextStepWXYZWing(
 
 									HintLevels.LEVEL4 -> {
 										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-											"  WXYZ = $candidatesPivotWXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
-											"  WZ = $candidatesWingW ➠ [${getCellAdr(wingCellW)}]\n" +
-											"  XZ = $candidatesWingX ➠ [${getCellAdr(wingCellX)}]\n" +
-											"  YZ = $candidatesWingY ➠ [${getCellAdr(wingCellY)}]\n" +
+											"  WXYZ = $candidatesPivotWXYZ ➠ [${pivotCell.gridAddress}]\n" +
+											"  WZ = $candidatesWingW ➠ [${wingCellW.gridAddress}]\n" +
+											"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
+											"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n" +
 											context.getString(
 												R.string.hint_remove_from,
 												"{$candidateZ}",
-												getCellAdrList(cellsToWorkOn)
+												getCellsGridAddress(cellsToWorkOn)
 											)
 										cellsToHighlight[HintHighlight.REGION] =
 											regionCells.map { it.rowIndex to it.columnIndex }

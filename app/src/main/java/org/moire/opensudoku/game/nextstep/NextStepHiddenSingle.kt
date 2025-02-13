@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepHiddenSingle(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForHiddenSingle()
@@ -86,7 +86,7 @@ class NextStepHiddenSingle(
 						HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${candidate}}" }
 						HintLevels.LEVEL3 -> {
 							nextStepText =  "$strategyName: {${candidate}}" +
-								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]"
+								" \u27A0 (${houseType.houseAdr(cell)}) / [${cell.gridAddress}]"
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
 								.filterNot { it == cell }
 								.map { it.rowIndex to it.columnIndex }
@@ -94,9 +94,9 @@ class NextStepHiddenSingle(
 						}
 						HintLevels.LEVEL4 -> {
 							nextStepText =  "$strategyName: {${candidate}}" +
-								" \u27A0 (${houseType.houseAdr(cell)}) / [${getCellAdr(cell)}]" + "\n" +
+								" \u27A0 (${houseType.houseAdr(cell)}) / [${cell.gridAddress}]" + "\n" +
 								context.getString(R.string.hint_enter_value_into,
-									"{${candidate}}", "[${getCellAdr(cell)}]")
+									"{${candidate}}", "[${cell.gridAddress}]")
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
 								.filterNot { it == cell }
 								.map { it.rowIndex to it.columnIndex }

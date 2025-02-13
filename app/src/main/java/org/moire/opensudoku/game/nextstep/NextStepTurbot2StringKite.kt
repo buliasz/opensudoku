@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepTurbot2StringKite(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForTurbot2StringKite()
@@ -108,7 +108,7 @@ class NextStepTurbot2StringKite(
 					if (!cellsOK) continue@forCol
 					// search for cells with removable candidate X
 					// cells seen by OR and OC, without OR and OC
-					val cellsToRemoveX = getCellsSeenByCells(listOf(cellOR,cellOC))
+					val cellsToRemoveX = getCellsSeenByAll(listOf(cellOR,cellOC))
 						.filter { cell -> cell != cellOR }
 						.filter { cell -> cell != cellOC }
 						.filter { cell -> cell.value == 0 }
@@ -137,17 +137,17 @@ class NextStepTurbot2StringKite(
 							nextStepText += context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
-								getCellAdrList(listOf(cellOR,cellBR))
+								getCellsGridAddress(listOf(cellOR,cellBR))
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
-								getCellAdrList(listOf(cellBR,cellBC))
+								getCellsGridAddress(listOf(cellBR,cellBC))
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
-								getCellAdrList(listOf(cellBC,cellOC))
+								getCellsGridAddress(listOf(cellBC,cellOC))
 							) + "\n"
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
@@ -160,22 +160,22 @@ class NextStepTurbot2StringKite(
 							nextStepText += context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
-								getCellAdrList(listOf(cellOR,cellBR))
+								getCellsGridAddress(listOf(cellOR,cellBR))
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
-								getCellAdrList(listOf(cellBR,cellBC))
+								getCellsGridAddress(listOf(cellBR,cellBC))
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
-								getCellAdrList(listOf(cellBC,cellOC))
+								getCellsGridAddress(listOf(cellBC,cellOC))
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_remove_from,
 								"{$candidateX}",
-								getCellAdrList(cellsToRemoveX)
+								getCellsGridAddress(cellsToRemoveX)
 							)
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }

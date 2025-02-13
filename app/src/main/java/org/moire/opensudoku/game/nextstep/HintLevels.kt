@@ -31,10 +31,7 @@ package org.moire.opensudoku.game.nextstep
  *        -> remove {8} from [ r4c4,r5c4,r6c4 ]"
  *
  */
-enum class HintLevels(val value: Int) {
-	LEVEL1(1),
-	LEVEL2(2),
-	LEVEL3(3),
-	LEVEL4(4);
+enum class HintLevels() {
+	LEVEL1, LEVEL2,	LEVEL3,	LEVEL4;
 }
 

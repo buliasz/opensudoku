@@ -35,7 +35,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepMissingCandidate(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel )
+	private val hintLevel: HintLevels ): NextStep( context )
 {
 
 	override fun search(): Boolean {
@@ -78,7 +78,7 @@ class NextStepMissingCandidate(
 						nextStepText +=
 							context.getString(
 								R.string.hint_strategy_missing_candidate_cell,
-								"[${getCellAdr(missingCell)}]\n\n"
+								"[${missingCell.gridAddress}]\n\n"
 							)
 						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
 						cellsToHighlight[HintHighlight.CAUSE] =
@@ -90,12 +90,12 @@ class NextStepMissingCandidate(
 						nextStepText +=
 							context.getString(
 								R.string.hint_strategy_missing_candidate_cell,
-								"[${getCellAdr(missingCell)}]\n"
+								"[${missingCell.gridAddress}]\n"
 							)
 						nextStepText +=
 							context.getString(
 								R.string.hint_add_candidate_into,
-								"{$missingCandidate}","[${getCellAdr(missingCell)}]\n\n"
+								"{$missingCandidate}","[${missingCell.gridAddress}]\n\n"
 							)
 						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
 						cellsToHighlight[HintHighlight.CAUSE] =

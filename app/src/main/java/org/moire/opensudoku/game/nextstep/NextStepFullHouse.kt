@@ -28,7 +28,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepFullHouse(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForFullHouse()
@@ -73,7 +73,7 @@ class NextStepFullHouse(
 						nextStepText = "$strategyName: {${emptyCell.solution}}" +
 							" \u27A0 (${houseType.houseAdr(emptyCell)})" + "\n" +
 							context.getString(R.string.hint_enter_value_into,
-								"{${emptyCell.solution}}", "[${getCellAdr(emptyCell)}]")
+								"{${emptyCell.solution}}", "[${emptyCell.gridAddress}]")
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }

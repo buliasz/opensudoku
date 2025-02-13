@@ -19,6 +19,7 @@
 package org.moire.opensudoku.game.nextstep
 
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.SudokuBoard
 
 /** enum class for the base types of a house
  *
@@ -27,25 +28,19 @@ import org.moire.opensudoku.game.Cell
  * 		- cells in a column
  * 		- cells in a box (or sector)
  */
-enum class HouseTypes(val value: Int) {
-	ROW(0),
-	COL(1),
-	BOX(3);
-
-	/*
-	fun houseName(): String {
-		val names = arrayOf("row","column","box")
-		return names[this.ordinal]
-	}
-	*/
+enum class HouseTypes() {
+	ROW, COL, BOX;
 
 	private fun houseShortcut(): String {
-		val names = arrayOf("r", "c", "b")
-		return names[ordinal]
+		return when( this ) {
+			ROW -> SudokuBoard.ADDRESS_PREFIX_ROW
+			COL -> SudokuBoard.ADDRESS_PREFIX_COLUMN
+			BOX -> SudokuBoard.ADDRESS_PREFIX_SECTOR
+		}
 	}
 
 	private fun houseNumber(cell: Cell): Int {
-		val number = when (this) {
+		val number = when( this ) {
 			ROW -> cell.rowIndex + 1
 			COL -> cell.columnIndex + 1
 			BOX -> (cell.rowIndex / 3 * 3) + (cell.columnIndex / 3) + 1
