@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.moire.opensudoku.gui
 
@@ -26,56 +21,53 @@ import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
-import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
-import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
-import java.time.Instant
 import kotlin.getValue
 
 /**
  * Activity for editing content of puzzle.
  */
 class PuzzleEditActivity : ThemedActivity() {
-	val viewModel: DbKeeperViewModel by viewModels()
+	val viewModel: PuzzleEditViewModel by viewModels()
 
-	private lateinit var rootLayout: ViewGroup
-	private var originalValues: String = ""
-	private var newPuzzle: SudokuGame? = null
 	private var saveAndFinishDialog: SimpleDialog? = null
 	private var saveDialog: SimpleDialog? = null
-	private var board: SudokuBoard? = null
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 
 		setContentView(R.layout.sudoku_edit)
-		rootLayout = findViewById(R.id.root_layout)
 		val boardView = findViewById<SudokuBoardView>(R.id.board_view)
-		viewModel.initDb(applicationContext, false) { db ->
-			val intent = intent
-			val action = intent.action
-			val puzzleID: Long
-			when (action) {
-				Intent.ACTION_EDIT -> {
-					// Requested to edit: set that state, and the data being edited.
-					puzzleID = intent.getLongExtra(Tag.PUZZLE_ID, -1L)
-					@Suppress("HardCodedStringLiteral") require(puzzleID >= 0L) { "Extra with key PUZZLE_ID is required." }
+
+		if (!viewModel.initialized) {
+			var puzzleId: Long = -1
+			var folderId: Long = -1
+			var board: SudokuBoard? = null
+			when (intent.action) {
+				Intent.ACTION_EDIT -> { // requested to edit, set that state, and the data being edited.
+					puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, -1L)
+					@Suppress("HardCodedStringLiteral") require(puzzleId >= 0L) { "Extra with key PUZZLE_ID is required." }
 				}
 
-				Intent.ACTION_INSERT -> {
-					puzzleID = -1L
+				Intent.ACTION_INSERT -> { // requested to create a new puzzle
+					folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
+					@Suppress("HardCodedStringLiteral") require(folderId >= 0L) { "Extra with key FOLDER_ID is required." }
 					intent.getStringExtra(Tag.CELL_COLLECTION)?.let { collectionStr ->
 						val (newBoard, _) = SudokuBoard.deserialize(collectionStr, true)
 						board = newBoard
@@ -83,69 +75,49 @@ class PuzzleEditActivity : ThemedActivity() {
 				}
 
 				else -> {
-					@Suppress("HardCodedStringLiteral") Log.e(javaClass.simpleName, "Unknown action, exiting.")
+					@Suppress("HardCodedStringLiteral") Log.e(javaClass.simpleName, "Unknown action ${intent.action}, exiting.")
 					finish()
-					return@initDb
+					return
 				}
 			}
 
-			newPuzzle = if (savedInstanceState != null) {
-				SudokuGame.createEmptyGame(true).apply {
-					restoreState(savedInstanceState)
-				}
-			} else {
-				if (puzzleID != -1L) { // existing puzzle, read it from database
-					db.getPuzzle(puzzleID, true)!!.apply {
-						originalValues = board.originalValues
-						reset()
-					}
-				} else {
-					SudokuGame.createEmptyGame(true).apply {
-						folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
-						@Suppress("HardCodedStringLiteral") require(folderId >= 0L) { "Extra with key FOLDER_ID is required." }
-						this@PuzzleEditActivity.board?.let { board = it }
-					}
-				}
-			}
-
-			boardView.setGame(newPuzzle!!)
-			val inputMethodsView = findViewById<IMControlPanel>(R.id.input_methods)
-			inputMethodsView.initialize(boardView, newPuzzle!!, null)
-
-			// only SelectOnTap input method will be enabled
-			for (im in inputMethodsView.inputMethods) {
-				im.isEnabled = false
-			}
-
-			inputMethodsView.imSelectOnTap.isEnabled = true
-			inputMethodsView.activateInputMethod(IMControlPanel.INPUT_METHOD_SELECT_ON_TAP)
-			onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-				override fun handleOnBackPressed() {
-					showSaveDialog(true)
-				}
-			})
-
-			registerDialogsListeners()
-			ThemeUtils.applyConfiguredThemeToSudokuBoardView(boardView, this@PuzzleEditActivity)
+			viewModel.init(this, puzzleId, folderId, board)
 		}
-	}
 
-	override fun onDestroy() {
-		super.onDestroy()
-	}
+		// only SelectOnTap input method will be enabled
+		val inputMethodsView = findViewById<IMControlPanel>(R.id.input_methods)
+		inputMethodsView.isEnabled = false
 
-	override fun onSaveInstanceState(outState: Bundle) {
-		super.onSaveInstanceState(outState)
-		newPuzzle?.saveState(outState)
+		lifecycleScope.launch {
+			repeatOnLifecycle(Lifecycle.State.STARTED) {
+				viewModel.uiState.collect {
+					it.newPuzzle?.let { game ->
+						boardView.setGame(game)
+						inputMethodsView.initialize(boardView, game, null)
+						inputMethodsView.inputMethods.forEach { it.isEnabled = false }
+						inputMethodsView.imSelectOnTap.isEnabled = true
+						inputMethodsView.activateInputMethod(IMControlPanel.INPUT_METHOD_SELECT_ON_TAP)
+						inputMethodsView.isEnabled = true
+					}
+				}
+			}
+		}
+
+		onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+			override fun handleOnBackPressed() {
+				showSaveDialog(true)
+			}
+		})
+
+		registerDialogsListeners()
+		ThemeUtils.applyConfiguredThemeToSudokuBoardView(boardView, this@PuzzleEditActivity)
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		menu.addAll(OptionsMenuItems.entries)
 
-		// Generate any additional actions that can be performed on the
-		// overall list.  In a normal install, there are no additional
-		// actions found here, but this allows other applications to extend
-		// our menu with their own actions.
+		// Generate any additional actions that can be performed on the overall list.  In a normal install, there are no additional
+		// actions found here, but this allows other applications to extend our menu with their own actions.
 		val intent = Intent(null, intent.data)
 		intent.addCategory(Intent.CATEGORY_ALTERNATIVE)
 		menu.addIntentOptions(
@@ -187,7 +159,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.CHECK_VALIDITY.id -> {
-				when (newPuzzle!!.solutionCount) {
+				when (viewModel.solutionCount) {
 					1 -> {
 						SimpleDialog().show(supportFragmentManager, R.string.puzzle_solvable)
 					}
@@ -216,32 +188,6 @@ class PuzzleEditActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
-	fun isModified(): Boolean {
-		val newPuzzle = newPuzzle ?: return false
-		if (newPuzzle.board.isEmpty) {
-			return false
-		}
-		if (newPuzzle.id < 0) {
-			return true
-		}
-		val isOriginalModified = newPuzzle.board.originalValues != originalValues
-		return isOriginalModified
-	}
-
-	private fun savePuzzle() {
-		newPuzzle!!.reset()
-		newPuzzle!!.created = Instant.now().toEpochMilli()
-		if (newPuzzle!!.id < 0L) {
-			newPuzzle!!.id = viewModel.db!!.insertPuzzle(newPuzzle!!)
-			Toast.makeText(applicationContext, R.string.puzzle_created, Toast.LENGTH_SHORT).show()
-		} else {
-			viewModel.db!!.updatePuzzle(newPuzzle!!)
-			Toast.makeText(applicationContext, R.string.puzzle_updated, Toast.LENGTH_SHORT).show()
-		}
-
-		originalValues = newPuzzle!!.board.originalValues
-	}
-
 	private fun registerDialogsListeners() {
 		saveDialog = SimpleDialog(DialogParams().apply {
 			resultKey = "PuzzleEditSaveDialog"
@@ -265,8 +211,17 @@ class PuzzleEditActivity : ThemedActivity() {
 		}
 	}
 
+	private fun savePuzzle() {
+		if (viewModel.savePuzzle()) {
+			Toast.makeText(applicationContext, R.string.puzzle_created, Toast.LENGTH_SHORT).show()
+		} else {
+			Toast.makeText(applicationContext, R.string.puzzle_updated, Toast.LENGTH_SHORT).show()
+		}
+	}
+
+
 	internal fun showSaveDialog(shouldFinish: Boolean) {
-		if (!isModified()) {
+		if (!viewModel.isModified()) {
 			Toast.makeText(applicationContext, getString(R.string.puzzle_already_saved), Toast.LENGTH_SHORT).show()
 			if (shouldFinish) finish()
 			return
@@ -275,27 +230,27 @@ class PuzzleEditActivity : ThemedActivity() {
 		val dialog = (if (shouldFinish) saveAndFinishDialog else saveDialog)!!
 
 		// check number of solutions
-		val numberOfSolutions = newPuzzle!!.solutionCount
-		if (numberOfSolutions == 0) {
-			dialog.show(supportFragmentManager, applicationContext.getString(R.string.puzzle_has_no_solution) + "\n"
-					+ applicationContext.getString(R.string.do_you_want_to_save_anyway)
-			)
-			return
-		} else if (numberOfSolutions > 1) {
-			dialog.show(supportFragmentManager, applicationContext.getString(R.string.puzzle_has_multiple_solutions) + "\n"
-					+ applicationContext.getString(R.string.do_you_want_to_save_anyway)
-			)
-			return
+		viewModel.solutionCount.let { numberOfSolutions ->
+			if (numberOfSolutions == 0) {
+				dialog.show(
+					supportFragmentManager, getString(R.string.puzzle_has_no_solution) + "\n"
+							+ getString(R.string.do_you_want_to_save_anyway)
+				)
+				return
+			} else if (numberOfSolutions > 1) {
+				dialog.show(
+					supportFragmentManager, getString(R.string.puzzle_has_multiple_solutions) + "\n"
+							+ getString(R.string.do_you_want_to_save_anyway)
+				)
+				return
+			}
 		}
 
 		// ask for confirmation if this new or modified puzzle already exists elsewhere
-		val existingPuzzle = viewModel.db!!.findPuzzle(newPuzzle!!.board.originalValues, false)
-		if (existingPuzzle != null) {
-			dialog.show(supportFragmentManager, applicationContext.getString(
-					R.string.puzzle_already_exists,
-					viewModel.db!!.getFolderInfo(existingPuzzle.folderId)?.name
-				) + "\n"
-					+ applicationContext.getString(R.string.do_you_want_to_save_anyway))
+		val existingPuzzleFolderName = viewModel.getExistingPuzzleFolderName()
+		if (existingPuzzleFolderName != null) {
+			dialog.show(supportFragmentManager, getString(R.string.puzzle_already_exists, existingPuzzleFolderName) + "\n"
+					+ getString(R.string.do_you_want_to_save_anyway))
 			return
 		}
 
@@ -314,9 +269,7 @@ class PuzzleEditActivity : ThemedActivity() {
 	 * @see SudokuBoard.serialize
 	 */
 	private fun copyToClipboard() {
-		val cells = newPuzzle!!.board
-		val serializedCells: String = cells.serialize(SudokuBoard.DATA_VERSION_PLAIN)
-		val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), serializedCells)
+		val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), viewModel.serializedCells)
 		val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
 		clipboard.setPrimaryClip(clipData)
 		Toast.makeText(applicationContext, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
@@ -338,21 +291,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			return
 		}
 
-		val clipDataItem = clipboard.primaryClip!!.getItemAt(0)
-		val clipDataText = clipDataItem.text.toString()
-		val clipDataVersion = SudokuBoard.getDataVersion(clipDataText)
-		if (clipDataVersion >= SudokuBoard.DATA_VERSION_PLAIN) {
-			val board: SudokuBoard = try {
-				val (board, _) = SudokuBoard.deserialize(clipDataText, true)
-				board
-			} catch (_: Exception) {
-				Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()
-				return
-			}
-
-			newPuzzle!!.board = board
-			newPuzzle!!.board = board
-			(rootLayout.getChildAt(0) as SudokuBoardView).board = board
+		if (viewModel.deserialize(clipboard.primaryClip!!.getItemAt(0).text.toString())) {
 			Toast.makeText(applicationContext, R.string.pasted_from_clipboard, Toast.LENGTH_SHORT).show()
 		} else {
 			Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()
