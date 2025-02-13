@@ -85,6 +85,30 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		get() = solution == 0 || value == solution
 
 	/**
+	 * Returns the address of the cell in a readable format "rNcN"
+	 */
+	var gridAddress: String = ""
+		private set
+
+	/**
+	 * Returns the address of the cells row in a readable format "rN"
+	 */
+	var rowAddress: String = ""
+		private set
+
+	/**
+	 * Returns the address of the cells column in a readable format "cN"
+	 */
+	var columnAddress: String = ""
+		private set
+
+	/**
+	 * Returns the address of the cells sector in a readable format "bN"
+	 */
+	var sectorAddress: String = ""
+		private set
+
+	/**
 	 * Creates empty editable cell.
 	 */
 	constructor() : this(0, CellMarks(), CellMarks())
@@ -119,6 +143,11 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		sector.addCell(this)
 		row.addCell(this)
 		column.addCell(this)
+		// fill cell addresses for row, column, sector, grid
+		rowAddress = SudokuBoard.ADDRESS_PREFIX_ROW + "${this.rowIndex + 1}"
+		columnAddress = SudokuBoard.ADDRESS_PREFIX_COLUMN + "${this.columnIndex + 1}"
+		sectorAddress = SudokuBoard.ADDRESS_PREFIX_SECTOR + "${this.sectorIndex + 1}"
+		gridAddress = rowAddress + columnAddress
 	}
 
 	/**

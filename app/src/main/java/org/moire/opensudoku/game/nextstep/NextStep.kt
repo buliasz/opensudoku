@@ -101,6 +101,7 @@
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
+import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -113,11 +114,7 @@ import kotlin.collections.forEach
  * - with candidates for each unsolved cell
  * - using different strategies implemented in subclasses
  */
-
-@Suppress("unused")
-abstract class NextStep(private val context: Context,
-						private val board: SudokuBoard,
-						private val hintLevel: HintLevels) {
+abstract class NextStep(private val context: Context) {
 
 	protected val boardSize =  SudokuBoard.SUDOKU_SIZE
 
@@ -158,33 +155,31 @@ abstract class NextStep(private val context: Context,
 	 *  - string: message for the user with information of the next step or failed pre-check
 	 *  - MAP(...): lists with cells to highlight
 	 */
-	abstract fun search(): Boolean
+	open fun search(): Boolean {
+		nextStepFound = false
+		nextStepText = context.getString(R.string.hint_no_step_found)
+		return nextStepFound
+	}
 
 	/*
 	 * helper
 	 */
 	companion object {
 
-		fun getCellBoxAdr(cell: Cell): String = "b${cell.sectorIndex + 1}"
-		fun getCellRowAdr(cell: Cell): String = "r${cell.rowIndex + 1}"
-		fun getCellColAdr(cell: Cell): String = "c${cell.columnIndex + 1}"
-
-		fun getCellAdr(cell: Cell): String = "r${cell.rowIndex + 1}c${cell.columnIndex + 1}"
-
-		fun getCellAdrList(cells: List<Cell>): String {
+		fun getCellsGridAddress(cells: List<Cell>): String {
 			val cellAdrList = ArrayList<String>()
-			cells.forEach { cellAdrList.add(getCellAdr(it)) }
+			cells.forEach { cellAdrList.add(it.gridAddress) }
 			return cellAdrList.joinToString(",", "[", "]")
 		}
 
-		fun getCellMarks(cell: Cell): String {
+		fun formatCellMarks(cell: Cell): String {
 			return cell.centralMarks.marksValues.joinToString(",", "{", "}")
 		}
-		fun getCellMarks(list: List<Int>): String {
+		fun formatCellMarks(list: List<Int>): String {
 			return list.joinToString(",", "{", "}")
 		}
 
-		fun getCellsSeenByCells(cellList: List<Cell>): List<Cell> {
+		fun getCellsSeenByAll(cellList: List<Cell>): List<Cell> {
 			var seenCells = setOf<Cell>()
 			for ((i,cell) in cellList.withIndex()) {
 				var seenCellsByCell = setOf<Cell>(*cell.row!!.cells, *cell.column!!.cells, *cell.sector!!.cells)

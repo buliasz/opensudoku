@@ -35,7 +35,7 @@ import org.moire.opensudoku.game.SudokuBoard
 open class NextStepHiddenGroup(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		error("Methode 'search()' is not in use in this subclass 'NextStepHiddenGroup'!")
@@ -149,7 +149,7 @@ open class NextStepHiddenGroup(
 					if (removeCellsMap.isNotEmpty()) {
 						// User can remove candidates
 						val msgValues = "{${groupCombination.joinToString(",")}}"
-						val msgCells = "(${houseType.houseAdr(houseCells.cells[0])}) / ${getCellAdrList(cellsFound)}"
+						val msgCells = "(${houseType.houseAdr(houseCells.cells[0])}) / ${getCellsGridAddress(cellsFound)}"
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> { nextStepText = strategyName }
 							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
@@ -161,7 +161,7 @@ open class NextStepHiddenGroup(
 							HintLevels.LEVEL4 -> {
 								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
 								removeCellsMap.forEach { (number, cells) ->
-									nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cells))
+									nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellsGridAddress(cells))
 									nextStepText += "\n"
 								}
 								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }

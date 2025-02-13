@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepTurbotSkyscraper(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForTurbotSkyscraper()
@@ -180,7 +180,7 @@ class NextStepTurbotSkyscraper(
 
 						// search for cells with removable candidate X
 						// cells seen by r1 and r2, without r1 and r2
-						val cellsToRemoveX = getCellsSeenByCells(listOf(r1,r2))
+						val cellsToRemoveX = getCellsSeenByAll(listOf(r1,r2))
 							.filter { cell -> cell != r1 }
 							.filter { cell -> cell != r2 }
 							.filter { cell -> cell.value == 0 }
@@ -246,7 +246,7 @@ class NextStepTurbotSkyscraper(
 								nextStepText += context.getString(
 									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
-									getCellAdrList(listOf(b1,b2))
+									getCellsGridAddress(listOf(b1,b2))
 								) + "\n"
 								nextStepText += context.getString(
 									R.string.hint_strategy_turbot_skyscraper_walls,
@@ -257,7 +257,7 @@ class NextStepTurbotSkyscraper(
 								) + "\n"
 								nextStepText += context.getString(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
-									getCellAdrList(listOf(r1,r2))
+									getCellsGridAddress(listOf(r1,r2))
 								) + "\n"
 								cellsToHighlight[HintHighlight.REGION] =
 									regionCells.map { it.rowIndex to it.columnIndex }
@@ -270,7 +270,7 @@ class NextStepTurbotSkyscraper(
 								nextStepText += context.getString(
 									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
-									getCellAdrList(listOf(b1,b2))
+									getCellsGridAddress(listOf(b1,b2))
 								) + "\n"
 								nextStepText += context.getString(
 									R.string.hint_strategy_turbot_skyscraper_walls,
@@ -281,13 +281,13 @@ class NextStepTurbotSkyscraper(
 								) + "\n"
 								nextStepText += context.getString(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
-									getCellAdrList(listOf(r1,r2))
+									getCellsGridAddress(listOf(r1,r2))
 								) + "\n"
 								for ((k,v) in cellsToRemoveXLineMap) {
 									nextStepText += context.getString(
 										R.string.hint_remove_from,
 										"{$candidateX}",
-										"$k ➠ ${getCellAdrList(v)}"
+										"$k ➠ ${getCellsGridAddress(v)}"
 									) + "\n"
 								}
 								cellsToHighlight[HintHighlight.REGION] =

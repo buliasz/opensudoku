@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepTurbotCrane(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForTurbotCrane()
@@ -106,7 +106,7 @@ class NextStepTurbotCrane(
 							val cellNode4 = strongLink2Cells.first()
 							// search for cells with removable candidate X
 							// cells seen by cellNode1 and cellNode4, without cellNode2 and cellNode3
-							val cellsToRemoveX = getCellsSeenByCells(listOf(cellNode1,cellNode4))
+							val cellsToRemoveX = getCellsSeenByAll(listOf(cellNode1,cellNode4))
 								.filter { cell -> cell != cellNode1 }
 								.filter { cell -> cell != cellNode2 }
 								.filter { cell -> cell != cellNode3 }
@@ -159,29 +159,29 @@ class NextStepTurbotCrane(
 									nextStepText += context.getString(
 										R.string.hint_strategy_turbot_crane_box,
 										"(b${cellNode1.sectorIndex+1})",
-										getCellAdrList(listOf(cellNode1,cellNode2))
+										getCellsGridAddress(listOf(cellNode1,cellNode2))
 									) + "\n"
 									if (weakLinkInRow) {
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode2.rowIndex + 1})",
-											getCellAdrList(listOf(cellNode2,cellNode3))
+											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										) + "\n"
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode3.columnIndex + 1})",
-											getCellAdrList(listOf(cellNode3,cellNode4))
+											getCellsGridAddress(listOf(cellNode3,cellNode4))
 										) + "\n"
 									} else {
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode2.columnIndex + 1})",
-											getCellAdrList(listOf(cellNode2,cellNode3))
+											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										) + "\n"
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode3.rowIndex + 1})",
-											getCellAdrList(listOf(cellNode3,cellNode4))
+											getCellsGridAddress(listOf(cellNode3,cellNode4))
 										) + "\n"
 									}
 									cellsToHighlight[HintHighlight.REGION] =
@@ -195,35 +195,35 @@ class NextStepTurbotCrane(
 									nextStepText += context.getString(
 										R.string.hint_strategy_turbot_crane_box,
 										"(b${cellNode1.sectorIndex+1})",
-										getCellAdrList(listOf(cellNode1,cellNode2))
+										getCellsGridAddress(listOf(cellNode1,cellNode2))
 									) + "\n"
 									if (weakLinkInRow) {
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode2.rowIndex + 1})",
-											getCellAdrList(listOf(cellNode2,cellNode3))
+											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										) + "\n"
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode3.columnIndex + 1})",
-											getCellAdrList(listOf(cellNode3,cellNode4))
+											getCellsGridAddress(listOf(cellNode3,cellNode4))
 										) + "\n"
 									} else {
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode2.columnIndex + 1})",
-											getCellAdrList(listOf(cellNode2,cellNode3))
+											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										) + "\n"
 										nextStepText += context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode3.rowIndex + 1})",
-											getCellAdrList(listOf(cellNode3,cellNode4))
+											getCellsGridAddress(listOf(cellNode3,cellNode4))
 										) + "\n"
 									}
 									nextStepText += context.getString(
 										R.string.hint_remove_from,
 										"{$candidateX}",
-										getCellAdrList(cellsToRemoveX)
+										getCellsGridAddress(cellsToRemoveX)
 									)
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }

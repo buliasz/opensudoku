@@ -39,7 +39,7 @@ import org.moire.opensudoku.game.SudokuBoard
 open class NextStepFishBasicGroup(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		error("Methode 'search()' is not in use in this subclass 'NextStepFishBasicGroup'!")
@@ -288,7 +288,7 @@ open class NextStepFishBasicGroup(
 									R.string.hint_remove_from,
 									"{$candidateX}",
 									(if (orientationRow) "(c${k+1})" else "(r${k+1})") +
-										" ➠ " + getCellAdrList(v)
+										" ➠ " + getCellsGridAddress(v)
 								) + "\n"
 							}
 							cellsToHighlight[HintHighlight.REGION] =
@@ -420,7 +420,7 @@ open class NextStepFishBasicGroup(
 							baseCells.addAll(it.column?.cells.orEmpty())
 						}
 						val msgValues = "{$candidate}"
-						val msgCells = getCellAdrList(wingCells)
+						val msgCells = getCellsGridAddress(wingCells)
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> { nextStepText = strategyName }
 							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
@@ -432,7 +432,7 @@ open class NextStepFishBasicGroup(
 							HintLevels.LEVEL4 -> {
 								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
 								cellsToWorkOn.forEach { entry ->
-									nextStepText += context.getString(R.string.hint_remove_from,"{$candidate}",getCellAdrList(entry.value))
+									nextStepText += context.getString(R.string.hint_remove_from,"{$candidate}",getCellsGridAddress(entry.value))
 									nextStepText += "\n"
 								}
 								cellsToHighlight[HintHighlight.REGION] = baseCells.map { it.rowIndex to it.columnIndex }
