@@ -473,5 +473,13 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 			}
 			return -2
 		}
+
+		/**
+		 * Prefix for the address of row, column and sector for a cell or house
+		 */
+		var ADDRESS_PREFIX_ROW = "r"
+		var ADDRESS_PREFIX_COLUMN = "c"
+		var ADDRESS_PREFIX_SECTOR = "b"
+
 	}
 }

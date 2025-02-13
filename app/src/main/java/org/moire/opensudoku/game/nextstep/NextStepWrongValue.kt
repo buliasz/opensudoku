@@ -34,7 +34,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepWrongValue(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel )
+	private val hintLevel: HintLevels ): NextStep( context )
 {
 
 	override fun search(): Boolean {
@@ -68,14 +68,14 @@ class NextStepWrongValue(
 					   nextStepText = "$strategyName: {${wrongValue}}\n"
 					   nextStepText +=
 						   context.getString(R.string.hint_strategy_wrong_value_cell,
-							   "[${getCellAdr(wrongCell)}]")
+							   "[${wrongCell.gridAddress}]")
 					   cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
 				   }
 				   HintLevels.LEVEL4 -> {
 					   nextStepText = "$strategyName: {${wrongValue}}\n"
 					   nextStepText +=
 						   context.getString(R.string.hint_strategy_wrong_value_cell,
-							   "[${getCellAdr(wrongCell)}]\n")
+							   "[${wrongCell.gridAddress}]\n")
 					   nextStepText +=
 						   context.getString(R.string.hint_replace_value,
 							   "{$wrongValue}","{$correctValue}")

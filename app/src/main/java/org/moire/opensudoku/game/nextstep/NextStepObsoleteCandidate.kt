@@ -34,7 +34,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepObsoleteCandidate(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel )
+	private val hintLevel: HintLevels ): NextStep( context )
 {
 
 	override fun search(): Boolean {
@@ -80,7 +80,7 @@ class NextStepObsoleteCandidate(
 									nextStepText +=
 										context.getString(
 											R.string.hint_strategy_wrong_value_cell,
-											"[${getCellAdr(obsoleteCell)}]"
+											"[${obsoleteCell.gridAddress}]"
 										)
 									cellsToHighlight[HintHighlight.REGION] =
 										obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }
@@ -94,12 +94,12 @@ class NextStepObsoleteCandidate(
 									nextStepText +=
 										context.getString(
 											R.string.hint_strategy_obsolete_candidate_cell,
-											"[${getCellAdr(obsoleteCell)}]\n"
+											"[${obsoleteCell.gridAddress}]\n"
 										)
 									nextStepText +=
 										context.getString(
 											R.string.hint_remove_candidate_from,
-											"{$obsoleteCandidate}","[${getCellAdr(obsoleteCell)}]"
+											"{$obsoleteCandidate}","[${obsoleteCell.gridAddress}]"
 										)
 									cellsToHighlight[HintHighlight.REGION] =
 										obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }

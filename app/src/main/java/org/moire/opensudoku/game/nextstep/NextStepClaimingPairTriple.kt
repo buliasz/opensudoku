@@ -30,7 +30,7 @@ import kotlin.collections.addAll
 class NextStepClaimingPairTriple(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForClaimingPairTriple()
@@ -121,7 +121,7 @@ class NextStepClaimingPairTriple(
 						if (cellsToWorkOn.isNotEmpty()) {
 							regionCells.addAll(cells[0].sector!!.cells)
 							val msgValues = "{$number}"
-							val msgCells = "(${HouseTypes.BOX.houseAdr(cells[0])},${houseType.houseAdr(cells[0])}) / ${getCellAdrList(cells)}"
+							val msgCells = "(${HouseTypes.BOX.houseAdr(cells[0])},${houseType.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> { nextStepText = strategyName }
 								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
@@ -132,7 +132,7 @@ class NextStepClaimingPairTriple(
 								}
 								HintLevels.LEVEL4 -> {
 									nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-									nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellAdrList(cellsToWorkOn))
+									nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellsGridAddress(cellsToWorkOn))
 									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }

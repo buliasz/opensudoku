@@ -28,7 +28,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepNakedSingle(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForNakedSingle()
@@ -55,15 +55,15 @@ class NextStepNakedSingle(
 					HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${candidates[0]}}" }
 					HintLevels.LEVEL3 -> {
 						nextStepText =  "$strategyName: {${candidates[0]}}" +
-							" \u27A0 [${getCellAdr(cell)}]"
+							" \u27A0 [${cell.gridAddress}]"
 						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
 						nextStepText =  "$strategyName: {${candidates[0]}}" +
-							" \u27A0 [${getCellAdr(cell)}]" + "\n" +
+							" \u27A0 [${cell.gridAddress}]" + "\n" +
 							context.getString(R.string.hint_enter_value_into,
-								"{${candidates[0]}}", "[${getCellAdr(cell)}]")
+								"{${candidates[0]}}", "[${cell.gridAddress}]")
 						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }

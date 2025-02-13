@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepXYZWing(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep( context, board, hintLevel ) {
+	private val hintLevel: HintLevels ): NextStep( context ) {
 
 	override fun search(): Boolean {
 		return checkForXYZWing()
@@ -161,7 +161,7 @@ class NextStepXYZWing(
 							// found cells where Z can be removed
 							val candidateX = pivotCell.centralMarks.marksValues
 								.toSet().subtract(wingYCell.centralMarks.marksValues.toSet()).first()
-							val candidatesPivot = getCellMarks(pivotCell)
+							val candidatesPivot = formatCellMarks(pivotCell)
 							val candidatesPivotXYZ = "{$candidateX,$candidateY,$candidateZ}"
 							val candidatesWingX = "{$candidateX,$candidateZ}"
 							val candidatesWingY = "{$candidateY,$candidateZ}"
@@ -170,18 +170,18 @@ class NextStepXYZWing(
 								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}" }
 								HintLevels.LEVEL3 -> {
 									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-										"  XYZ = $candidatesPivotXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
-										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXCell)}]\n" +
-										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYCell)}]\n"
+										"  XYZ = $candidatesPivotXYZ ➠ [${pivotCell.gridAddress}]\n" +
+										"  XZ = $candidatesWingX ➠ [${wingXCell.gridAddress}]\n" +
+										"  YZ = $candidatesWingY ➠ [${wingYCell.gridAddress}]\n"
 									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXCell, wingYCell, pivotCell).map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
 									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-										"  XYZ = $candidatesPivotXYZ ➠ [${getCellAdr(pivotCell)}]\n" +
-										"  XZ = $candidatesWingX ➠ [${getCellAdr(wingXCell)}]\n" +
-										"  YZ = $candidatesWingY ➠ [${getCellAdr(wingYCell)}]\n" +
-										context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellAdrList(cellsToWorkOn))
+										"  XYZ = $candidatesPivotXYZ ➠ [${pivotCell.gridAddress}]\n" +
+										"  XZ = $candidatesWingX ➠ [${wingXCell.gridAddress}]\n" +
+										"  YZ = $candidatesWingY ➠ [${wingYCell.gridAddress}]\n" +
+										context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellsGridAddress(cellsToWorkOn))
 									cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXCell, wingYCell, pivotCell).map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
