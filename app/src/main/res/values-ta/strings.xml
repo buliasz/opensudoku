@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025-2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="created_at">உருவாக்கப்பட்டது %s</string>
     <string name="yesterday_at_time">நேற்று %s</string>
@@ -21,9 +34,8 @@
     <string name="settings">அமைப்புகள்</string>
     <string name="game_settings">விளையாட்டு அமைப்புகள்</string>
     <string name="highlight_directly_wrong_values">நேரடியாக தவறான மதிப்புகளை முன்னிலைப்படுத்தவும்</string>
-    <string name="highlight_directly_wrong_values_summary">சுடோகு விதிகளை நேரடியாக உடைக்கும் மதிப்புகளை முன்னிலைப்படுத்தவும் (பென்சில் மதிப்பெண்கள் புறக்கணிக்கப்படுகின்றன).</string>
     <string name="highlight_indirectly_wrong_values">மறைமுகமாக தவறான மதிப்புகளை முன்னிலைப்படுத்தவும்</string>
-    <string name="highlight_indirectly_wrong_values_summary">இறுதி புதிர் தீர்வுடன் பொருந்தாத மதிப்புகளை முன்னிலைப்படுத்தவும் (பென்சில் மதிப்பெண்கள் புறக்கணிக்கப்படுகின்றன).</string>
+    <string name="highlight_wrong_values_summary">இறுதி புதிர் தீர்வுடன் பொருந்தாத மதிப்புகளை முன்னிலைப்படுத்தவும் (பென்சில் மதிப்பெண்கள் புறக்கணிக்கப்படுகின்றன).</string>
     <string name="input_methods">உள்ளீட்டு முறைகள்</string>
     <string name="popup">பாப்-அப்</string>
     <string name="popup_summary">ஒரு பாப்அப்பில் செல் மதிப்பு மற்றும் பென்சில் அடையாளங்களைத் திருத்தவும்.</string>
@@ -80,7 +92,6 @@
     <string name="create_from_single_color">ஒற்றை நிறத்திலிருந்து உருவாக்கவும்</string>
     <string name="show_puzzle_lists_on_startup_title">தொடக்கத்தில் புதிர் பட்டியல்களைக் காட்டு</string>
     <string name="show_puzzle_lists_on_startup_summary">தொடக்கத்தில் புதிர் பட்டியல்களைக் காண்பி, தலைப்புத் திரையைத் தவிர்க்கவும்.</string>
-    <string name="app_startup_category">பயன்பாட்டு தொடக்க</string>
     <string name="sort">வரிசைப்படுத்து</string>
     <string name="sort_puzzles_by">மூலம் புதிர்களை வரிசைப்படுத்துங்கள்</string>
     <string name="sort_creation_date">உருவாக்கும் தேதி</string>
@@ -187,7 +198,7 @@
     <string name="reset_puzzle_confirm">தேர்ந்தெடுக்கப்பட்ட புதிரை மீட்டமைக்க விரும்புகிறீர்களா?</string>
     <string name="undo">செயல்தவிர்</string>
     <string name="restart">மறுதொடக்கம்</string>
-    <string name="game_helpers">விளையாட்டு உதவியாளர்கள்</string>
+    <string name="board_view_settings">விளையாட்டு உதவியாளர்கள்</string>
     <string name="hint">குறிப்பு</string>
     <string name="help">உதவி</string>
     <string name="that_is_all">அவ்வளவுதான்</string>

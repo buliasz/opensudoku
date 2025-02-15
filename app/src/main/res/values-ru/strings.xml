@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025-2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">Редактировать пазл</string>
     <string name="version">Версия %s</string>
@@ -122,7 +135,6 @@
     <string name="undo_to_before_mistake_confirm">Вы точно хотите отменить все действия до момента последней ошибки?</string>
     <string name="create_from_single_color">Создать из одного цвета</string>
     <string name="show_puzzle_lists_on_startup_title">Показывать список пазлов при запуске</string>
-    <string name="app_startup_category">Запуск приложения</string>
     <string name="sort">Сортировка</string>
     <string name="sort_puzzles_by">Сортировать пазлы по</string>
     <string name="sort_creation_date">Дате создания</string>
@@ -161,9 +173,8 @@
     <string name="theme_emerald">Изумруд</string>
     <string name="folder_already_exists">Папка с таким названием уже существует. Пожалуйста, выберите уникальное название.</string>
     <string name="highlight_directly_wrong_values">Подсвечивать нарушающие значения</string>
-    <string name="highlight_directly_wrong_values_summary">Подсвечивать значения, которые прямо нарушают правила судоку (пометки игнорируются).</string>
     <string name="select_on_tap_summary">Нажатие на клетку выбирает ее. Используйте экранную клавиатуру, чтобы изменить значение в клетке.</string>
-    <string name="highlight_indirectly_wrong_values_summary">Выделять значения, которые не удовлетворяют конечному решению (пометки игнорируются).</string>
+    <string name="highlight_wrong_values_summary">Выделять значения, которые не удовлетворяют конечному решению (пометки игнорируются).</string>
     <string name="insert_on_tap_summary">Применять выбранное значение по нажатию на клетку.</string>
     <string name="fill_in_marks">Заполнить заметки</string>
     <string name="clear_all_marks">Очистить все заметки</string>
@@ -179,7 +190,7 @@
     <string name="filter_by_game_state">Фильтр по состоянию игры</string>
     <string name="filter_active">Показываются только: %s</string>
     <string name="clear_all_marks_confirm">Вы точно хотите очистить все заметки?</string>
-    <string name="game_helpers">Помощники игры</string>
+    <string name="board_view_settings">Помощники игры</string>
     <string name="insert_on_tap">Вставлять при нажатии на клетку</string>
     <string name="select_on_tap">Выбирать при нажатии на клетку</string>
     <string name="move_right_on_insert">Передвигаться вправо при изменении значения</string>

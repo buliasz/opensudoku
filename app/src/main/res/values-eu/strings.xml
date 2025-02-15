@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editatu sudokua</string>
@@ -71,11 +66,10 @@
     <string name="clear_all_marks_confirm">Ziur ohar guztiak garbitu nahi dituzula?</string>
     <string name="settings">Ezarpenak</string>
     <string name="game_settings">Jolasaren ezarpenak</string>
-    <string name="game_helpers">Laguntzak jolasean</string>
+    <string name="board_view_settings">Laguntzak jolasean</string>
     <string name="highlight_directly_wrong_values">Nabarmendu balio okerrak</string>
-    <string name="highlight_directly_wrong_values_summary">Nabarmendu sudokuaren arauak apurtzen dituzten balioak.</string>
     <string name="highlight_indirectly_wrong_values">Zeharkako balio okerrak nabarmentzea</string>
-    <string name="highlight_indirectly_wrong_values_summary">Azpimarratu buru-hausletzaren azken konponbidearekin bat ez datozen balioak (ez dira ezagutzen
+    <string name="highlight_wrong_values_summary">Azpimarratu buru-hausletzaren azken konponbidearekin bat ez datozen balioak (ez dira ezagutzen
 		notak).
 	</string>
     <string name="input_methods">Sarrera moduak</string>
@@ -208,7 +202,6 @@
     <string name="create_from_single_color">Sortu kolore bakarretik</string>
     <string name="show_puzzle_lists_on_startup_title">Erakutsi sudoku zerrenda aplikazio hasieran</string>
     <string name="show_puzzle_lists_on_startup_summary">Erakutsi sudoku zerrenda aplikazio hasieran eta saltatu hasiera-pantaila.</string>
-    <string name="app_startup_category">Aplikazio hasiera</string>
     <string name="sort">Ordenatu</string>
     <string name="sort_puzzles_by">Ordenatu sudokuak honela:</string>
     <string name="sort_creation_date">Sortze-data</string>

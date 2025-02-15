@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- ~ This file is part of Open Sudoku - an open-source Sudoku game.
- ~ Copyright (C) 2009-2024 by original authors.
- ~
- ~ This program is free software: you can redistribute it and/or modify
- ~ it under the terms of the GNU General Public License as published by
- ~ the Free Software Foundation, either version 3 of the License, or
- ~ (at your option) any later version.
- ~
- ~ This program is distributed in the hope that it will be useful,
- ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
- ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- ~ GNU General Public License for more details.
- ~
- ~ You should have received a copy of the GNU General Public License
- ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
- --><resources xmlns:tools="http://schemas.android.com/tools">
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edit puzzle</string>
     <string name="version">Open Sudoku v.%s</string>
@@ -100,7 +95,7 @@
     <string name="filter_active">Showing only: %s</string>
     <string name="undo">Undo</string>
     <string name="clear_all_marks">Clear all pencil marks</string>
-    <string name="fill_in_marks">Fill in primary pencil marks</string>
+    <string name="fill_in_marks">Fill in primary pencil marks menu option</string>
     <string name="restart">Restart</string>
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %s</string>
@@ -110,12 +105,11 @@
     <string name="clear_all_marks_confirm">Are you sure you want to clear all pencil marks?</string>
     <string name="settings">Settings</string>
     <string name="game_settings">Game Settings</string>
-    <string name="game_helpers">Game Helpers</string>
-    <string name="highlight_directly_wrong_values">Highlight directly wrong values</string>
-    <string name="highlight_directly_wrong_values_summary">Highlight values that directly break rules of Sudoku (pencil marks are ignored).</string>
-    <string name="highlight_indirectly_wrong_values">Highlight indirectly wrong values</string>
-    <string name="highlight_indirectly_wrong_values_summary">Highlight values that do not match the final puzzle solution (pencil marks are ignored).</string>
-    <string name="input_methods">Input Modes</string>
+    <string name="board_view_settings">Sudoku Board View Settings</string>
+    <string name="highlight_directly_wrong_values">Only values directly breaking the Sudoku rules</string>
+    <string name="highlight_indirectly_wrong_values">Values not matching the final solution</string>
+    <string name="highlight_wrong_values_summary">Highlight cells with incorrect value entries (pencil marks are ignored)</string>
+    <string name="input_methods">Input Settings</string>
     <string name="popup">Pop-up</string>
     <string name="popup_summary">Edit cell value and pencil marks in a popup.</string>
     <string name="insert_on_tap">Insert on cell tap</string>
@@ -139,7 +133,7 @@
     <string name="im_select_on_tap_hint">You\'re now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell. Press pencil marks button to enable the cell\'s pencil marks editing.</string>
     <string name="im_disable_modes_hint">Please remember that you don\'t have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
     <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell\'s pencil mark, press number with Alt (primary marks) or Shift (secondary, if enabled). \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell\'s content using the dialog. \n<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap on a cell in which you want to have the selected number inserted. \n<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard. \nIn any mode press pencil marks button to toggle the cell\'s pencil marks editing.</string>
-    <string name="game">Game</string>
+    <string name="game">Other Game Settings</string>
     <string name="show_hints">First launch hints</string>
     <string name="show_hints_summary">Show hints that guide you through application controls.</string>
     <string name="show_time">Show time</string>
@@ -180,17 +174,17 @@
     <string name="difficulty_easy">Easy</string>
     <string name="what_is_new">Latest changes</string>
     <string name="show_number_totals">Show Number Totals</string>
-    <string name="show_number_totals_summary">Displays count of each number placed.</string>
+    <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
     <string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as primary) and Corner (as secondary).</string>
-    <string name="fill_in_marks_summary">Enable “Fill in primary pencil marks” menu item.</string>
+    <string name="fill_in_marks_summary">Enables “Fill in primary pencil marks” menu item which fill only valid primary pencil marks.</string>
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the
         last checkpoint?
     </string>
-    <string name="highlight_similar_cells">Highlight similar cells</string>
-    <string name="highlight_similar_cells_summary">Highlight cells with similar values.</string>
+    <string name="highlight_similar_cells">Highlight same value cells</string>
+    <string name="highlight_similar_cells_summary">Highlight cells with the same value as the selected cell.</string>
     <string name="bidirectional_selection">Bidirectional selection</string>
     <string name="bidirectional_selection_summary">In the \'Insert on cell tap\' input mode, tapping a non-editable cell automatically selects the cell\'s value
         button.
@@ -255,8 +249,8 @@
     <string name="app_color_primary_summary">Status bar, buttons, tinting</string>
     <string name="app_color_accent_title">Accent Color</string>
     <string name="app_color_accent_summary">Switches and other widgets</string>
-    <string name="highlight_similar_marks">Highlight similar pencil marks</string>
-    <string name="highlight_similar_marks_summary">Highlight cells with an equal pencil mark value as the selected cell</string>
+    <string name="highlight_similar_marks">Highlight same value pencil marks</string>
+    <string name="highlight_similar_marks_summary">Highlight pencil marks with an equal value as the selected cell</string>
     <string name="resume">Resume</string>
     <string name="puzzle_lists">Puzzle Lists</string>
     <string name="undo_to_before_mistake">Undo to before mistake</string>
@@ -269,7 +263,6 @@
     <string name="create_from_single_color">Create from single color</string>
     <string name="show_puzzle_lists_on_startup_title">Show puzzle lists on startup</string>
     <string name="show_puzzle_lists_on_startup_summary">Show puzzle lists on startup and skip the title screen.</string>
-    <string name="app_startup_category">App Startup</string>
     <string name="sort">Sort</string>
     <string name="sort_puzzles_by">Sort puzzles by</string>
     <string name="sort_creation_date">Creation date</string>
@@ -297,8 +290,8 @@
     <string name="dark_mode_system">Use system light/dark mode</string>
     <string name="disabled_by_theme">Selected theme sets the mode</string>
     <!-- Options when selecting similar cells highlighting mode -->
-    <string name="values_only">Values</string>
-    <string name="whole_cells">Cells</string>
+    <string name="values_only">Highlight equal values only</string>
+    <string name="whole_cells">Highlight whole cells</string>
     <string name="off">Disabled</string>
     <string name="theme_custom_light">Custom Light Theme</string>
     <string name="pref_border_title">Cell borders</string>
@@ -435,4 +428,5 @@
     <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
     <string name="puzzle_already_saved">Puzzle already saved</string>
     <string name="in_order_to_create_your_own_puzzle">In order to create your own puzzle select this option from the target folder in which you want to the new puzzle to be saved.</string>
+    <string name="highlight_wrong_values">Highlight cells with wrong values</string>
 </resources>

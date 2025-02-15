@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar Sudoku</string>
@@ -71,11 +66,10 @@
     <string name="clear_all_marks_confirm">Quer realmente limpar todas as anotações?</string>
     <string name="settings">Configurações</string>
     <string name="game_settings">Configurações do jogo</string>
-    <string name="game_helpers">Ajudantes de Jogo</string>
+    <string name="board_view_settings">Ajudantes de Jogo</string>
     <string name="highlight_directly_wrong_values">Destacar valores errados</string>
-    <string name="highlight_directly_wrong_values_summary">Destaca valores em desacordo com as regras.</string>
     <string name="highlight_indirectly_wrong_values">Realçar valores indiretamente errados</string>
-    <string name="highlight_indirectly_wrong_values_summary">Realce valores que não correspondem à solução final do quebra-cabeça (as notas são ignoradas).
+    <string name="highlight_wrong_values_summary">Realce valores que não correspondem à solução final do quebra-cabeça (as notas são ignoradas).
 	</string>
     <string name="input_methods">Modos de Entrada</string>
     <string name="popup">Popup</string>
@@ -203,7 +197,6 @@
     <string name="create_from_single_color">Crie a partir de uma única cor</string>
     <string name="show_puzzle_lists_on_startup_title">Mostrar listas de sudoku na inicialização</string>
     <string name="show_puzzle_lists_on_startup_summary">Mostre as listas de sudoku na inicialização e pule a tela de título.</string>
-    <string name="app_startup_category">Inicialização do aplicativo</string>
     <string name="sort">Organizar</string>
     <string name="sort_puzzles_by">Classifique os quebra-cabeças por</string>
     <string name="sort_creation_date">Data de criação</string>

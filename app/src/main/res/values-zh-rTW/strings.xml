@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025-2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">編輯謎題</string>
     <string name="version">版本 %s</string>
@@ -75,7 +88,6 @@
     <string name="puzzle_solvable">此謎題有效（只有一種解法）。</string>
     <string name="create_from_single_color">從單色建立</string>
     <string name="show_puzzle_lists_on_startup_summary">啟動時顯示謎題清單並跳過標題畫面。</string>
-    <string name="app_startup_category">應用程式啟動</string>
     <string name="sort_puzzles_by">排序謎題依照</string>
     <string name="sort_last_played">上次遊玩</string>
     <string name="pasted_from_clipboard">從剪貼簿貼上</string>
@@ -114,7 +126,7 @@
     <string name="filter_active">只顯示：%s</string>
     <string name="restart">重新開始</string>
     <string name="settings">設定</string>
-    <string name="game_helpers">遊戲幫助</string>
+    <string name="board_view_settings">遊戲幫助</string>
     <string name="congrats_mistakes">\n錯誤計數：%d</string>
     <string name="game_settings">遊戲設定</string>
     <string name="highlight_indirectly_wrong_values">突顯間接錯誤的值</string>
@@ -183,7 +195,7 @@
     <string name="clear_all_marks">清除所有鉛筆標記</string>
     <string name="fill_in_marks">填寫鉛筆標記</string>
     <string name="clear_all_marks_confirm">你確定要清除所有鉛筆標記嗎？</string>
-    <string name="highlight_indirectly_wrong_values_summary">突顯不符合最終謎題解法的值（忽略鉛筆標記）。</string>
+    <string name="highlight_wrong_values_summary">突顯不符合最終謎題解法的值（忽略鉛筆標記）。</string>
     <string name="insert_on_tap">點按格子輸入</string>
     <string name="select_on_tap">點按格子選取</string>
     <string name="select_on_tap_summary">點按格子將其選取。然後使用螢幕上的鍵盤修改選取的格子。</string>
@@ -219,7 +231,6 @@
     <string name="import_strategy_sync">同步：使用這個策略鏡像謎題、進度和記錄</string>
     <string name="import_strategy_sync_name">同步</string>
     <string name="import_strategy_used">使用的匯入策略：%1$s</string>
-    <string name="highlight_directly_wrong_values_summary">突顯直接違反數獨規則的值（忽略鉛筆標記）。</string>
     <string name="popup">彈出視窗</string>
     <string name="popup_summary">在彈出視窗編輯格子的值與鉛筆標記。</string>
     <string name="insert_on_tap_summary">選擇數字，然後點按格子輸入該數字。</string>

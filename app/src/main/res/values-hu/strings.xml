@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Sudoku szerkesztése</string>
@@ -71,11 +66,10 @@
     <string name="clear_all_marks_confirm">Biztosan törölni akarod az összes megjegyzést?</string>
     <string name="settings">Beállítások</string>
     <string name="game_settings">Játék beállítások</string>
-    <string name="game_helpers">Segédletek</string>
+    <string name="board_view_settings">Segédletek</string>
     <string name="highlight_directly_wrong_values">Hibás értékek kiemelése</string>
-    <string name="highlight_directly_wrong_values_summary">A sudoku szabályainak ellentmondó értékek kiemelése.</string>
     <string name="highlight_indirectly_wrong_values">Közvetetten hibás értékek kiemelése</string>
-    <string name="highlight_indirectly_wrong_values_summary">Jelölje ki azokat az értékeket, amelyek nem felelnek meg a végső rejtvénymegoldásnak (a jegyzeteket
+    <string name="highlight_wrong_values_summary">Jelölje ki azokat az értékeket, amelyek nem felelnek meg a végső rejtvénymegoldásnak (a jegyzeteket
 		figyelmen kívül hagyja).
 	</string>
     <string name="input_methods">Beviteli módok</string>
@@ -209,7 +203,6 @@
     <string name="create_from_single_color">Létrehozás egyetlen kiválasztott színből</string>
     <string name="show_puzzle_lists_on_startup_title">Sudoku feladvány-lista megjelenítése</string>
     <string name="show_puzzle_lists_on_startup_summary">Kezdőképernyő átugrása, a feladvány-lista mutatása</string>
-    <string name="app_startup_category">Kezdőképernyő</string>
     <string name="sort">Sorrend</string>
     <string name="sort_puzzles_by">Rendezési szempont</string>
     <string name="sort_creation_date">Létrehozás dátuma</string>

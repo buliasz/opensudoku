@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025-2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="homepage_introduction">Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löytyy projektin kotisivuilta:</string>
     <string name="today_at_time">tänään %s</string>
@@ -50,11 +63,10 @@
     <string name="restart_confirm">Haluatko varmasti aloittaa tämän pulman alusta?</string>
     <string name="clear_all_marks_confirm">Haluatko varmasti poistaa kaikki apumerkinnät?</string>
     <string name="game_settings">Pelin asetukset</string>
-    <string name="game_helpers">Pelin avustajat</string>
-    <string name="highlight_directly_wrong_values_summary">Korosta Sudokun sääntöjä suoraan rikkovat numerot (ei koske apumerkintöjä).</string>
+    <string name="board_view_settings">Pelin avustajat</string>
     <string name="highlight_indirectly_wrong_values">Korosta epäsuoraan väärät numerot</string>
     <string name="highlight_directly_wrong_values">Korosta suoraan väärät numerot</string>
-    <string name="highlight_indirectly_wrong_values_summary">Korosta numerot, jotka eivät vastaa pulman ratkaisua (ei koske apumerkintöjä).</string>
+    <string name="highlight_wrong_values_summary">Korosta numerot, jotka eivät vastaa pulman ratkaisua (ei koske apumerkintöjä).</string>
     <string name="popup_summary">Muokkaa solun numeroa ja apumerkintöjä ikkunassa.</string>
     <string name="insert_on_tap_summary">Syötä valittu numero napauttamalla solua.</string>
     <string name="select_on_tap">Valitse solu ja syötä</string>
@@ -252,7 +264,6 @@
     <string name="resume">Jatka</string>
     <string name="pref_highlighted_title">Korostettu</string>
     <string name="undo_to_before_mistake_confirm">Haluatko varmasti kumota kaikki toiminnot viimeisimmästä ratkaistavasta tilasta lähtien?</string>
-    <string name="app_startup_category">Sovelluksen käynnistys</string>
     <string name="hint_level_dialog_title">Valitse vinkkien taso</string>
     <string name="dark_mode_system">Käytä järjestelmän vaalea/tumma -tilaa</string>
     <string name="hint_level_2_title">strategia ja numerot</string>
