@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2024 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 @file:Suppress("HardCodedStringLiteral")
 
@@ -24,8 +19,6 @@ import android.content.Intent
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
-import android.os.Looper
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.ViewGroup
@@ -35,6 +28,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
@@ -56,17 +53,13 @@ import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
-import org.moire.opensudoku.utils.getSerializableUniversal
-import java.io.Serializable
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.getValue
 
 class SudokuPlayActivity : ThemedActivity() {
-	val viewModel: DbKeeperViewModel by viewModels()
-	var isInitialized = false
-    private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
-	private lateinit var sudokuGame: SudokuGame
+	val viewModel: SudokuPlayViewModel by viewModels()
+	private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
 	private lateinit var rootLayout: ViewGroup
 	private lateinit var sudokuBoard: SudokuBoardView
 	private lateinit var optionsMenu: Menu
@@ -78,7 +71,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private var isShowTime = true
 	private var isShowMistakeCounter = true
 	private var isHighlightCompletedValues = true
-	private lateinit var gameTimer: GameTimer
+	private var gameTimer: GameTimerUpdater? = null
 	private val playingDurationFormatter = PlayingDurationFormat()
 	private var fillInMarksEnabled = false
 	private lateinit var hintsQueue: HintsQueue
@@ -89,8 +82,8 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var solvePuzzleDialog: SimpleDialog
 	private lateinit var solveOneCellValue: SimpleDialog
 	private lateinit var puzzleSolvedDialog: SimpleDialog
-	private var highlightedCells: HighlightedCells? = null
 	private var isAudioAvailable: Boolean? = null
+	private var isViewInitFinished = false
 
 	private var bellEnabled: Boolean = true
 		set(newValue) {
@@ -117,64 +110,54 @@ class SudokuPlayActivity : ThemedActivity() {
 		setContentView(R.layout.sudoku_play)
 		rootLayout = findViewById(R.id.play_root_layout)
 		sudokuBoard = findViewById(R.id.play_board_view)
-		hintsQueue = HintsQueue(this)
-		gameTimer = GameTimer(this)
+		imControlPanel = findViewById(R.id.input_methods)
+
+		hintsQueue = HintsQueue(applicationContext)
+		gameTimer = GameTimerUpdater(::updateTime)
 
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }
 
-		viewModel.initDb(applicationContext, false) { db ->
+		if (!viewModel.isInitialized) {
 			// create sudoku game instance
-			if (savedInstanceState == null) {
-				// activity runs for the first time, read game from database
-				val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-				db.getPuzzle(sudokuGameID, false).apply {
-					if (this == null) {
-						Toast.makeText(applicationContext, getString(R.string.error_could_not_find_puzzle_in_database), Toast.LENGTH_LONG).show()
-						Log.e(javaClass.simpleName, "Puzzle ID $sudokuGameID not found in the database")
-						finish()
-						return@initDb
+			// activity runs for the first time, read game from database
+			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
+			viewModel.init(applicationContext, sudokuGameID)
+		}
+
+		lifecycleScope.launch {
+			repeatOnLifecycle(Lifecycle.State.STARTED) {
+				viewModel.uiState.collect {
+					val playedGame = it.playedGame ?: return@collect
+
+					GameSettings(applicationContext).recentlyPlayedPuzzleId = playedGame.id
+					if (playedGame.state == SudokuGame.GAME_STATE_COMPLETED) {
+						sudokuBoard.isReadOnlyPreview = true
 					}
-					sudokuGame = this
+					sudokuBoard.setGame(playedGame)
+					sudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
+					playedGame.onHasUndoChangedListener = ::updateUndoButtonState
+					playedGame.onPuzzleSolvedListener = ::onSolvedListener
+					playedGame.onDigitFinishedManuallyListener = ::onDigitFinishedListener
+					playedGame.onInvalidDigitEnteredListener = ::onInvalidDigitEntryListener
+					hintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
+					imControlPanel.initialize(sudokuBoard, playedGame, hintsQueue)
+					imControlPanelStatePersister = IMControlPanelStatePersister(this@SudokuPlayActivity)
+					imPopup = imControlPanel.imPopup
+					imInsertOnTap = imControlPanel.imInsertOnTap
+					imSelectOnTap = imControlPanel.imSelectOnTap
+					playedGame.lastCommandCell?.let { if (!sudokuBoard.isReadOnlyPreview) selectCell(it) }
+
+					isViewInitFinished = true
+					registerDialogsListeners()
+					resumeGame()
+					updateView()
 				}
-			} else {
-				// activity has been running before, restore its state
-				sudokuGame = SudokuGame.createEmptyGame(false)
-				sudokuGame.restoreState(savedInstanceState)
-				gameTimer.restoreState(savedInstanceState)
 			}
-
-			// save our most recently played puzzle
-			GameSettings(applicationContext).recentlyPlayedPuzzleId = sudokuGame.id
-			if (sudokuGame.state == SudokuGame.GAME_STATE_NOT_STARTED) {
-				sudokuGame.start()
-			} else if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
-				sudokuGame.resume()
-			}
-			if (sudokuGame.state == SudokuGame.GAME_STATE_COMPLETED) {
-				sudokuBoard.isReadOnlyPreview = true
-			}
-			sudokuBoard.setGame(sudokuGame)
-			sudokuBoard.onReadonlyChangeListener = ::updateUndoButtonState
-			sudokuGame.onHasUndoChangedListener = ::updateUndoButtonState
-			sudokuGame.onPuzzleSolvedListener = ::onSolvedListener
-			sudokuGame.onDigitFinishedManuallyListener = ::onDigitFinishedListener
-			sudokuGame.onInvalidDigitEnteredListener = ::onInvalidDigitEntryListener
-			hintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
-			imControlPanel = findViewById(R.id.input_methods)
-			imControlPanel.initialize(sudokuBoard, sudokuGame, hintsQueue)
-			imControlPanelStatePersister = IMControlPanelStatePersister(this)
-			imPopup = imControlPanel.imPopup
-			imInsertOnTap = imControlPanel.imInsertOnTap
-			imSelectOnTap = imControlPanel.imSelectOnTap
-			if (!sudokuBoard.isReadOnlyPreview) selectCell(sudokuGame.lastCommandCell)
-
-			registerDialogsListeners()
-			isInitialized = true
-			updateView()
 		}
 	}
 
 	private fun registerDialogsListeners() {
+		val game = viewModel.game!!
 		resetGameDialog = SimpleDialog(DialogParams().apply {
 			resultKey = "ResetGame"
 			iconId = R.drawable.ic_restore
@@ -185,7 +168,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			resultKey = "ClearAllMarks"
 			iconId = R.drawable.ic_delete
 			messageId = R.string.clear_all_marks_confirm
-		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, sudokuGame::clearAllMarksManual) }
+		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity) { game.clearAllMarksManual() } }
 
 		undoToCheckpointDialog = SimpleDialog(DialogParams().apply {
 			resultKey = "UndoToCheckpoint"
@@ -193,7 +176,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			messageId = R.string.undo_to_checkpoint_confirm
 		}).apply {
 			registerPositiveButtonCallback(this@SudokuPlayActivity) {
-				sudokuGame.undoToCheckpoint()
+				game.undoToCheckpoint()
 				selectLastCommandCell()
 			}
 		}
@@ -204,7 +187,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			messageId = R.string.undo_to_before_mistake_confirm
 		}).apply {
 			registerPositiveButtonCallback(this@SudokuPlayActivity) {
-				sudokuGame.undoToBeforeMistake()
+				game.undoToBeforeMistake()
 				selectLastCommandCell()
 			}
 		}
@@ -214,7 +197,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			messageId = R.string.solve_puzzle_confirm
 		}).apply {
 			registerPositiveButtonCallback(this@SudokuPlayActivity) {
-				val numberOfSolutions = sudokuGame.solve()
+				val numberOfSolutions = game.solve()
 				if (numberOfSolutions == 0) {
 					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 				} else if (numberOfSolutions > 1) {
@@ -229,13 +212,14 @@ class SudokuPlayActivity : ThemedActivity() {
 		}).apply {
 			registerPositiveButtonCallback(this@SudokuPlayActivity) {
 				val cell = sudokuBoard.selectedCell
+				val game = game
 				if (cell != null && cell.isEditable) {
-					if (sudokuGame.solutionCount > 1) {
+					if (game.solutionCount > 1) {
 						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
-					} else if (sudokuGame.solutionCount < 1) {
+					} else if (game.solutionCount < 1) {
 						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
 					} else {
-						sudokuGame.solveCell(cell)
+						game.solveCell(cell)
 					}
 				} else {
 					SimpleDialog().show(supportFragmentManager, R.string.you_cant_modify_this_cell)
@@ -256,26 +240,27 @@ class SudokuPlayActivity : ThemedActivity() {
 				getString(R.string.hint_level_2_title) -> HintLevels.LEVEL2
 				getString(R.string.hint_level_3_title) -> HintLevels.LEVEL3
 				getString(R.string.hint_level_4_title) -> HintLevels.LEVEL4
-				else -> {HintLevels.LEVEL4}
+				else -> HintLevels.LEVEL4
 			}
-			val nextStepHint = NextStepHint(applicationContext, sudokuGame.board, hintLevel)
+			val nextStepHint = NextStepHint(applicationContext, game.board, hintLevel)
 			val (message, cellsToHighlight) = nextStepHint.getNextStepHint()
 			highlightCellsAndSelectFirst(cellsToHighlight)
 			NextStepHintDialogFragment().showMessage(supportFragmentManager, message)
 		}
-		NextStepHintDialogFragment.onDismissCallback = ::disableHighlight
+		NextStepHintDialogFragment.onDialogFinished = ::disableHighlight
 	}
 
 	private fun updateUndoButtonState() {
-		optionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !sudokuBoard.isReadOnlyPreview && sudokuGame.hasSomethingToUndo()
+		optionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !sudokuBoard.isReadOnlyPreview && (viewModel.game?.hasSomethingToUndo() == true)
 	}
 
 	override fun onResume() {
 		super.onResume()
-		if (isInitialized) updateView()
+		updateView()
 	}
 
 	fun updateView() {
+		if (!isViewInitFinished) return
 		// read game settings
 		val settings = GameSettings(applicationContext)
 		val screenPadding = settings.screenBorderSize
@@ -289,16 +274,14 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuBoard.isDoubleMarksEnabled = settings.isDoubleMarksEnabled
 		sudokuBoard.highlightTouchedCell = settings.highlightTouchedCell
 		sudokuBoard.highlightMode = settings.highlightMode
-		sudokuGame.isRemoveMarksOnEntry = settings.isRemoveMarksOnInput
-		sudokuGame.isCheckIndirectErrors = checkIndirectErrors
+		viewModel.game?.isRemoveMarksOnEntry = settings.isRemoveMarksOnInput
+		viewModel.game?.isCheckIndirectErrors = checkIndirectErrors
 		isShowTime = settings.isShowTime
 		isShowMistakeCounter = settings.isShowMistakeCounter
 		isHighlightCompletedValues = settings.isHighlightCompletedValues
 
-		if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
-			sudokuGame.resume()
-			if (isShowTime) gameTimer.start()
-		}
+		if (viewModel.game?.state == SudokuGame.GAME_STATE_PLAYING) resumeGame()
+
 		val moveCellSelectionOnPress = settings.isMoveCellSelectionOnPress
 		sudokuBoard.moveCellSelectionOnPress = moveCellSelectionOnPress
 
@@ -321,36 +304,16 @@ class SudokuPlayActivity : ThemedActivity() {
 			sudokuBoard.invokeOnCellSelected()
 		}
 		updateTime()
-		highlightedCells?.let {  highlightCellsAndSelectFirst(it.cellsLocations) }
+		viewModel.highlightedCells?.let { highlightCellsAndSelectFirst(it) }
 	}
 
 	override fun onPause() {
 		super.onPause()
-		if (!isInitialized) return
 
-		// we will save game to the database as we might not be able to get back
-		viewModel.db!!.updatePuzzle(sudokuGame)
-		gameTimer.stop()
+		pauseGame()
+		viewModel.updatePuzzle()
 		imControlPanel.pause()
 		imControlPanelStatePersister.saveState(imControlPanel)
-	}
-
-	override fun onSaveInstanceState(outState: Bundle) {
-		super.onSaveInstanceState(outState)
-		if (!isInitialized) return
-
-		gameTimer.stop()
-		if (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING) {
-			sudokuGame.pause()
-		}
-		sudokuGame.saveState(outState)
-		gameTimer.saveState(outState)
-		outState.putSerializable("highlighted_cells", highlightedCells)
-	}
-
-	override fun onRestoreInstanceState(savedInstanceState: Bundle) {
-		super.onRestoreInstanceState(savedInstanceState)
-		highlightedCells = savedInstanceState.getSerializableUniversal<HighlightedCells>("highlighted_cells")
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -376,14 +339,13 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		super.onPrepareOptionsMenu(menu)
-		if (!isInitialized) return false
 
-		val isPlaying = (sudokuGame.state == SudokuGame.GAME_STATE_PLAYING)
+		val isPlaying = (viewModel.game?.state == SudokuGame.GAME_STATE_PLAYING)
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && fillInMarksEnabled
 		menu.findItem(OptionsMenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
-		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && sudokuGame.hasUndoCheckpoint()
+		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && (viewModel.game?.hasUndoCheckpoint() == true)
 		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = isPlaying
@@ -404,18 +366,18 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.FILL_IN_MAIN_MARKS.id -> {
-				sudokuGame.fillInMarksManual()
+				viewModel.game?.fillInMarksManual()
 				return true
 			}
 
 			OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id -> {
-				sudokuGame.fillInMarksWithAllValuesManual()
+				viewModel.game?.fillInMarksWithAllValuesManual()
 				return true
 			}
 
 			OptionsMenuItems.UNDO_ACTION.id -> {
-				val undoneCell = sudokuGame.undo()
-				selectCell(undoneCell)
+				val undoneCell = viewModel.game?.undo()
+				undoneCell?.let {selectCell(it)}
 				return true
 			}
 
@@ -437,7 +399,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.SET_CHECKPOINT.id -> {
-				sudokuGame.setUndoCheckpoint()
+				viewModel.game?.setUndoCheckpoint()
 				return true
 			}
 
@@ -447,6 +409,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id -> {
+				val sudokuGame = viewModel.game ?: return true
 				if (sudokuGame.solutionCount > 1) {
 					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 				} else if (sudokuGame.solutionCount < 1) {
@@ -477,37 +440,55 @@ class SudokuPlayActivity : ThemedActivity() {
 		return super.onOptionsItemSelected(item)
 	}
 
+	fun pauseGame() {
+		gameTimer?.stop()
+		viewModel.game?.apply {
+			if (state == SudokuGame.GAME_STATE_PLAYING) pause()
+		}
+	}
+
+	fun resumeGame() {
+		if (viewModel.game?.state == SudokuGame.GAME_STATE_NOT_STARTED) {
+			viewModel.game?.start()
+		} else if (viewModel.game?.state == SudokuGame.GAME_STATE_PLAYING) {
+			viewModel.game?.resume()
+		}
+		gameTimer?.start()
+	}
+
 	private fun highlightCellsAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Pair<Int, Int>>>) {
 		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
 
 		sudokuBoard.clearCellSelection()
 		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { sudokuBoard.moveCellSelectionTo(it.first, it.second) }
-		cellsToHighlight.forEach { (highlight, cellList) -> cellList.forEach {
-			sudokuBoard.board.getCell(it.first, it.second).hintHighlight = highlight // cell object could be recreated in the meantime
-		} }
+		cellsToHighlight.forEach { (highlight, cellList) ->
+			cellList.forEach {
+				sudokuBoard.board.getCell(it.first, it.second).hintHighlight = highlight // cell object could be recreated in the meantime
+			}
+		}
 
-		highlightedCells = HighlightedCells(cellsToHighlight)
+		viewModel.highlightedCells = cellsToHighlight
 	}
 
 	private fun disableHighlight() {
 		val configuredHighlightMode = GameSettings(applicationContext).highlightMode
-		highlightedCells?.let {
-			it.cellsLocations.forEach { (_, cellList) -> cellList.forEach {
-				sudokuBoard.board.getCell(it.first, it.second).hintHighlight = HintHighlight.NONE // cell object could be recreated in the meantime
-			} }
+		viewModel.highlightedCells?.let {
+			it.forEach { (_, cellList) ->
+				cellList.forEach {
+					sudokuBoard.board.getCell(it.first, it.second).hintHighlight = HintHighlight.NONE // cell object could be recreated in the meantime
+				}
+			}
 			sudokuBoard.highlightMode = configuredHighlightMode
 		}
-		highlightedCells = null
+		viewModel.highlightedCells = null
 	}
 
 	private fun restartGame() {
 		// Restart game
-		sudokuGame.reset()
-		sudokuGame.start()
+		pauseGame()
+		viewModel.game?.reset()
 		sudokuBoard.isReadOnlyPreview = false
-		if (isShowTime) {
-			gameTimer.start()
-		}
+		resumeGame()
 		optionsMenu.findItem(OptionsMenuItems.SOLVE_PUZZLE.id)?.isEnabled = true
 		optionsMenu.findItem(OptionsMenuItems.SOLVE_CELL.id)?.isEnabled = true
 		optionsMenu.findItem(OptionsMenuItems.HINT.id)?.isEnabled = true
@@ -523,21 +504,20 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun selectLastCommandCell() {
-		sudokuGame.lastCommandCell.let(::selectCell)
+		viewModel.lastCommandCell?.let(::selectCell)
 	}
 
-	private fun selectCell(cell: Cell?) {
-		if (cell != null) {
-			sudokuBoard.moveCellSelectionTo(cell.rowIndex, cell.columnIndex)
-		}
+	private fun selectCell(cell: Cell) {
+		sudokuBoard.moveCellSelectionTo(cell.rowIndex, cell.columnIndex)
 	}
 
 	/**
 	 * Update the time of game-play.
 	 */
 	fun updateTime() {
-		if (isShowTime) {
-			title = playingDurationFormatter.format(sudokuGame.playingDuration)
+		val playingDuration = viewModel.game?.playingDuration
+		if (isShowTime && playingDuration != null) {
+			title = playingDurationFormatter.format(playingDuration)
 		} else {
 			setTitle(R.string.app_name)
 		}
@@ -558,25 +538,16 @@ class SudokuPlayActivity : ThemedActivity() {
 	 * Occurs when puzzle is solved.
 	 */
 	private fun onSolvedListener() {
-		if (isShowTime) {
-			gameTimer.stop()
-		}
+		pauseGame()
 		sudokuBoard.isReadOnlyPreview = true
-		if (sudokuGame.usedSolver()) {
-			sudokuGame.playingDuration = 0
+		if (viewModel.game?.usedSolver() == true) {
+			viewModel.game?.playingDuration = 0
 			SimpleDialog().show(supportFragmentManager, R.string.used_solver)
 
 		} else {
-			var message =  this@SudokuPlayActivity.getString(R.string.congrats)
-			if (isShowTime) {
-				message += this@SudokuPlayActivity.getString(R.string.congrats_duration, playingDurationFormatter.format(sudokuGame.playingDuration))
-			}
-			if (isShowMistakeCounter) {
-				message += this@SudokuPlayActivity.getString(
-					R.string.congrats_mistakes,
-					sudokuGame.mistakeCounter
-				)
-			}
+			var message = getString(R.string.congrats)
+			if (isShowTime) message += getString(R.string.congrats_duration, playingDurationFormatter.format(viewModel.game?.playingDuration ?: 0))
+			if (isShowMistakeCounter) message += getString(R.string.congrats_mistakes, viewModel.game?.mistakeCounter)
 			puzzleSolvedDialog.show(supportFragmentManager, message)
 		}
 	}
@@ -585,9 +556,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	 * Occurs when valid 9 entries of a digit are placed.
 	 */
 	private fun onDigitFinishedListener(digit: Int) {
-		if (isHighlightCompletedValues) {
-			sudokuBoard.blinkValue(digit)
-		}
+		if (isHighlightCompletedValues) sudokuBoard.blinkValue(digit)
 		playTone(ToneGenerator.TONE_PROP_ACK)
 	}
 
@@ -626,13 +595,11 @@ class SudokuPlayActivity : ThemedActivity() {
 		}
 
 		// This class implements the game clock.  All it does is update the status each tick.
-		private class GameTimer(private val sudokuPlayActivity: SudokuPlayActivity) : Timer(1000, Looper.getMainLooper()) {
+		class GameTimerUpdater(private val onEachStep: () -> Unit) : Timer(1000) {
 			override fun step(): Boolean {
-				sudokuPlayActivity.updateTime()
+				onEachStep()
 				return false // Run until explicitly stopped.
 			}
 		}
 	}
 }
-
-class HighlightedCells(val cellsLocations: Map<HintHighlight, List<Pair<Int, Int>>>) : Serializable
