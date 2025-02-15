@@ -119,7 +119,9 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		if (!viewModel.isInitialized) { // activity runs for the first time, read game from the database
 			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-			viewModel.init(applicationContext, sudokuGameID)
+			viewModel.init(applicationContext, sudokuGameID) {
+				alertIfGameIsNotSolvable()
+			}
 		}
 
 		lifecycleScope.launch {
@@ -151,6 +153,18 @@ class SudokuPlayActivity : ThemedActivity() {
 				}
 			}
 		}
+	}
+
+	private fun alertIfGameIsNotSolvable(): Boolean {
+		val sudokuGame = viewModel.game ?: return true
+		if (sudokuGame.solutionCount > 1) {
+			SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
+			return true
+		} else if (sudokuGame.solutionCount < 1) {
+			SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
+			return true
+		}
+		return false
 	}
 
 	private fun registerDialogsListeners() {
@@ -211,11 +225,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				val cell = sudokuBoard.selectedCell
 				val game = game
 				if (cell != null && cell.isEditable) {
-					if (game.solutionCount > 1) {
-						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
-					} else if (game.solutionCount < 1) {
-						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
-					} else {
+					if (!alertIfGameIsNotSolvable()) {
 						game.solveCell(cell)
 					}
 				} else {
@@ -407,14 +417,12 @@ class SudokuPlayActivity : ThemedActivity() {
 
 			OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id -> {
 				val sudokuGame = viewModel.game ?: return true
-				if (sudokuGame.solutionCount > 1) {
-					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
-				} else if (sudokuGame.solutionCount < 1) {
-					SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
-				} else if (!sudokuGame.board.hasMistakes) {
-					SimpleDialog().show(supportFragmentManager, R.string.no_mistakes_found)
-				} else {
-					undoToBeforeMistakeDialog.show(supportFragmentManager)
+				if (!alertIfGameIsNotSolvable()) {
+					if (!sudokuGame.board.hasMistakes) {
+						SimpleDialog().show(supportFragmentManager, R.string.no_mistakes_found)
+					} else {
+						undoToBeforeMistakeDialog.show(supportFragmentManager)
+					}
 				}
 				return true
 			}

@@ -34,20 +34,24 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 		private set
 	lateinit var settings: GameSettings
 
-	val game get() = _uiState.value.playedGame
+	var game: SudokuGame? = null
+		private set
 	val lastCommandCell get() = game?.lastCommandCell
 	var highlightedCells: Map<HintHighlight, List<Pair<Int, Int>>>? = null
 
-	fun init(context: Context, puzzleID: Long) {
+	fun init(context: Context, puzzleID: Long, onInitFinished: ()->Unit) {
 		isInitialized = true
 		settings = GameSettings(context)
 		super.initDb(context, false) {
-			_uiState.update {
-				val playedGame = db!!.getPuzzle(puzzleID, false)!!
-				settings.recentlyPlayedPuzzleId = playedGame.id
-				SudokuPlayUiState(
-					playedGame = playedGame,
-				)
+			db!!.getPuzzle(puzzleID, false)?.let { game ->
+				this.game = game
+				settings.recentlyPlayedPuzzleId = game.id
+				_uiState.update {
+					SudokuPlayUiState(
+						playedGame = game,
+					)
+				}
+				onInitFinished()
 			}
 		}
 	}

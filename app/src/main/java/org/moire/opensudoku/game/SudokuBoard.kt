@@ -326,6 +326,10 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		onChange()
 	}
 
+	fun copyOriginal(): SudokuBoard {
+		return fromString(originalValues, false)
+	}
+
 	companion object {
 		const val SUDOKU_SIZE = 9
 
