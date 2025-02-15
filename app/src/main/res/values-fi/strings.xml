@@ -10,9 +10,7 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="homepage_introduction">Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löytyy projektin kotisivuilta:</string>
     <string name="today_at_time">tänään %s</string>
     <string name="yesterday_at_time">eilen %s</string>
