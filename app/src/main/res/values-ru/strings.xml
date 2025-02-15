@@ -10,9 +10,7 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">Редактировать пазл</string>
     <string name="version">Версия %s</string>
     <string name="localization_contributors_label">Переводчики</string>
@@ -255,7 +253,7 @@
     <string name="no_mistakes_found">Пазл все еще можно решить, ошибок не найдено.</string>
     <string name="hint_level_3_title">стратегия, значения и клетки</string>
     <string name="hint_level_4_title">стратегия, значения, клетки и действия</string>
-	<string name="hint_enter_value_into">✎ введите значение %1$s в %2$s</string>
+    <string name="hint_enter_value_into">✎ введите значение %1$s в %2$s</string>
     <string name="hint_remove_from">✎ уберите %1$s из %2$s</string>
     <string name="hint_strategy_naked_single">Голые одиночки</string>
     <string name="hint_strategy_locked_pair">Заблокированные пары</string>
