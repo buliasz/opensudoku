@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 @file:Suppress("KDocUnresolvedReference")
@@ -122,10 +117,6 @@ abstract class NextStep(private val context: Context) {
 	 */
 	protected val allowedDigits = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
-	/** next step found / check failed
-	 */
-	protected var nextStepFound = false
-
 	/** nextStepText
 	 * This variable contains the NextStep. It contains information about the strategy to be used.
 	 * Depending on the hint level more information will be given.
@@ -155,11 +146,7 @@ abstract class NextStep(private val context: Context) {
 	 *  - string: message for the user with information of the next step or failed pre-check
 	 *  - MAP(...): lists with cells to highlight
 	 */
-	open fun search(): Boolean {
-		nextStepFound = false
-		nextStepText = context.getString(R.string.hint_no_step_found)
-		return nextStepFound
-	}
+	abstract fun search(): Boolean
 
 	/*
 	 * helper
@@ -172,12 +159,8 @@ abstract class NextStep(private val context: Context) {
 			return cellAdrList.joinToString(",", "[", "]")
 		}
 
-		fun formatCellMarks(cell: Cell): String {
-			return cell.centralMarks.marksValues.joinToString(",", "{", "}")
-		}
-		fun formatCellMarks(list: List<Int>): String {
-			return list.joinToString(",", "{", "}")
-		}
+		fun formatCellMarks(cell: Cell): String = cell.centralMarks.marksValues.joinToString(",", "{", "}")
+		fun formatCellMarks(list: List<Int>): String = list.joinToString(",", "{", "}")
 
 		fun getCellsSeenByAll(cellList: List<Cell>): List<Cell> {
 			var seenCells = setOf<Cell>()
