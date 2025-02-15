@@ -1,26 +1,19 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.moire.opensudoku.game
 
 import android.content.ContentValues
-import android.os.Bundle
 import android.os.SystemClock
-import android.util.Log
 import org.moire.opensudoku.db.Column
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
@@ -31,7 +24,6 @@ import org.moire.opensudoku.game.command.FillInMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
-import org.moire.opensudoku.gui.Tag
 import java.time.Instant
 
 class SudokuGame(board: SudokuBoard) {
@@ -104,42 +96,6 @@ class SudokuGame(board: SudokuBoard) {
 
 	init {
 		state = GAME_STATE_NOT_STARTED
-	}
-
-	fun saveState(outState: Bundle) {
-		outState.apply {
-			putLong(Tag.PUZZLE_ID, id)
-			putLong(Tag.CREATED, created)
-			putInt(Tag.STATE, state)
-			putInt(Tag.MISTAKE_COUNTER, mistakeCounter)
-			putLong(Tag.TIME, playingDuration)
-			putLong(Tag.LAST_PLAYED, lastPlayed)
-			putString(Tag.CELLS_DATA, board.serialize())
-			putString(Tag.USER_NOTE, userNote)
-			putString(Tag.COMMAND_STACK, commandStack.serialize())
-			putLong(Tag.FOLDER_ID, folderId)
-			putBoolean(Tag.IS_EDIT_MODE, board.isEditMode)
-		}
-	}
-
-	fun restoreState(inState: Bundle) {
-		try {
-			id = inState.getLong(Tag.PUZZLE_ID)
-			created = inState.getLong(Tag.CREATED)
-			state = inState.getInt(Tag.STATE)
-			mistakeCounter = inState.getInt(Tag.MISTAKE_COUNTER)
-			playingDuration = inState.getLong(Tag.TIME)
-			lastPlayed = inState.getLong(Tag.LAST_PLAYED)
-			val (newBoard, dataVersion) = SudokuBoard.deserialize(inState.getString(Tag.CELLS_DATA)!!, inState.getBoolean(Tag.IS_EDIT_MODE))
-			board = newBoard
-			userNote = inState.getString(Tag.USER_NOTE) ?: ""
-			commandStack.deserialize(inState.getString(Tag.COMMAND_STACK), dataVersion)
-			folderId = inState.getLong(Tag.FOLDER_ID)
-			board.validate()
-		} catch (e: Exception) {    // this shouldn't normally happen, stored state corrupted
-			@Suppress("HardCodedStringLiteral")
-			Log.e(javaClass.simpleName, "Error restoring Game state", e)
-		}
 	}
 
 	/**

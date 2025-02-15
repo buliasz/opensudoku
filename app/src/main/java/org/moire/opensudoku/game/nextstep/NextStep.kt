@@ -95,8 +95,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
-import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -109,7 +107,7 @@ import kotlin.collections.forEach
  * - with candidates for each unsolved cell
  * - using different strategies implemented in subclasses
  */
-abstract class NextStep(private val context: Context) {
+abstract class NextStep() {
 
 	protected val boardSize =  SudokuBoard.SUDOKU_SIZE
 
