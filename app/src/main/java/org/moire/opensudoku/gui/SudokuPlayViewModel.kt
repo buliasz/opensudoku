@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
 
@@ -31,6 +32,7 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 	val uiState: StateFlow<SudokuPlayUiState> = _uiState.asStateFlow()
 	var isInitialized: Boolean = false
 		private set
+	lateinit var settings: GameSettings
 
 	val game get() = _uiState.value.playedGame
 	val lastCommandCell get() = game?.lastCommandCell
@@ -38,10 +40,13 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 
 	fun init(context: Context, puzzleID: Long) {
 		isInitialized = true
+		settings = GameSettings(context)
 		super.initDb(context, false) {
 			_uiState.update {
+				val playedGame = db!!.getPuzzle(puzzleID, false)!!
+				settings.recentlyPlayedPuzzleId = playedGame.id
 				SudokuPlayUiState(
-					playedGame = db!!.getPuzzle(puzzleID, false)
+					playedGame = playedGame,
 				)
 			}
 		}

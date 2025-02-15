@@ -171,8 +171,8 @@ class GameSettings(applicationContext: Context) {
 
 enum class WrongValueHighlightMode {
     OFF,
-    INDIRECT,
-    DIRECT;
+    DIRECT,
+    INDIRECT;
 
     companion object {
         fun fromString(string: String?): WrongValueHighlightMode {
