@@ -297,7 +297,7 @@
     <string name="hint_level_1_title">sólo estrategia</string>
     <string name="hint_level_3_title">estrategia, valores y celdas</string>
     <string name="hint_level_4_title">estrategia, valores, celdas y acciones</string>
-	<string name="hint_strategy_naked_pair">Pareja obvia</string>
+    <string name="hint_strategy_naked_pair">Pareja obvia</string>
     <string name="hint_strategy_naked_triple">Trío obvio</string>
     <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas realizadas durante la resolución del puzle.</string>
     <string name="show_mistake_counter">Mostrar el contador de errores</string>
