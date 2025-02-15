@@ -2,9 +2,10 @@
 
 - New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane, Empty Rectangle). \[Rainer Popella\]
 - New Xmas Challenge (available only in December). \[Bart Uliasz\]
+- Unsolvable puzzle alert. \[Bart Uliasz\]
 - Multiple bugfixes (landscape mode, puzzle editor, import/export, and many others). \[Bart Uliasz, Rainer Popella\]
-- Speedup folder list with big sets of puzzles \[Bart Uliasz\]
-- Application responsiveness improved \[Bart Uliasz\]
+- Speedup folder list with big sets of puzzles. \[Bart Uliasz\]
+- UI and application responsiveness improvements. \[Bart Uliasz\]
 - Updated "About" and "What's new" dialogs. \[Bart Uliasz\]
 - New translation to Finnish! \[Joonas Reinholm\]
 - New translation to Tamil! \[தமிழ்நேரம் (anishprabu.t)\]
