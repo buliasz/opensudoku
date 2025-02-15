@@ -37,9 +37,10 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.NextStepHint
+import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.HintLevels
-import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.HintLevelDialogFragment
@@ -268,12 +269,12 @@ class SudokuPlayActivity : ThemedActivity() {
 		fillInMarksEnabled = settings.fillInMarksEnabled
 		bellEnabled = settings.bellEnabled
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(sudokuBoard, this)
-		sudokuBoard.highlightDirectlyWrongValues = settings.highlightDirectlyWrongValues
-		val checkIndirectErrors = settings.highlightIndirectlyWrongValues
+		sudokuBoard.highlightDirectlyWrongValues = settings.highlightWrongValues == WrongValueHighlightMode.DIRECT
+		val checkIndirectErrors = settings.highlightWrongValues == WrongValueHighlightMode.INDIRECT
 		sudokuBoard.highlightIndirectlyWrongValues = checkIndirectErrors
 		sudokuBoard.isDoubleMarksEnabled = settings.isDoubleMarksEnabled
 		sudokuBoard.highlightTouchedCell = settings.highlightTouchedCell
-		sudokuBoard.highlightMode = settings.highlightMode
+		sudokuBoard.sameValueHighlightMode = settings.sameValueHighlightMode
 		viewModel.game?.isRemoveMarksOnEntry = settings.isRemoveMarksOnInput
 		viewModel.game?.isCheckIndirectErrors = checkIndirectErrors
 		isShowTime = settings.isShowTime
@@ -457,7 +458,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun highlightCellsAndSelectFirst(cellsToHighlight: Map<HintHighlight, List<Pair<Int, Int>>>) {
-		sudokuBoard.highlightMode = HighlightMode.HINTS_ONLY
+		sudokuBoard.sameValueHighlightMode = SameValueHighlightMode.HINTS_ONLY
 
 		sudokuBoard.clearCellSelection()
 		cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { sudokuBoard.moveCellSelectionTo(it.first, it.second) }
@@ -471,14 +472,14 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	private fun disableHighlight() {
-		val configuredHighlightMode = GameSettings(applicationContext).highlightMode
+		val configuredHighlightMode = GameSettings(applicationContext).sameValueHighlightMode
 		viewModel.highlightedCells?.let {
 			it.forEach { (_, cellList) ->
 				cellList.forEach {
 					sudokuBoard.board.getCell(it.first, it.second).hintHighlight = HintHighlight.NONE // cell object could be recreated in the meantime
 				}
 			}
-			sudokuBoard.highlightMode = configuredHighlightMode
+			sudokuBoard.sameValueHighlightMode = configuredHighlightMode
 		}
 		viewModel.highlightedCells = null
 	}

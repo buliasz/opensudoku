@@ -17,8 +17,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Color
 import androidx.preference.PreferenceManager
+import org.moire.opensudoku.game.WrongValueHighlightMode.DIRECT
+import org.moire.opensudoku.game.WrongValueHighlightMode.INDIRECT
+import org.moire.opensudoku.game.WrongValueHighlightMode.OFF
 import org.moire.opensudoku.gui.PuzzleListSorter
-import org.moire.opensudoku.gui.SudokuBoardView.HighlightMode
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import org.moire.opensudoku.utils.CustomTheme
@@ -28,8 +30,7 @@ import org.moire.opensudoku.utils.CustomTheme
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 
 private const val DOUBLE_MARKS_ENABLED = "double_marks_enabled"
-private const val HIGHLIGHT_DIRECTLY_WRONG_VALUES = "highlight_directly_wrong_values"
-private const val HIGHLIGHT_INDIRECTLY_WRONG_VALUES = "highlight_indirectly_wrong_values"
+private const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values"
 private const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
 private const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
 private const val SHOW_NUMBER_TOTALS = "show_number_totals"
@@ -65,194 +66,97 @@ class GameSettings(applicationContext: Context) {
     private val preferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
 
     // Int
-    var schemaVersion: Int
-        get() {
-            return preferences.getInt(SCHEMA_VERSION, 20240205)
-        }
-        set(value) {
-            preferences.edit().putInt(SCHEMA_VERSION, value).apply()
-        }
-    val screenBorderSize: Int
-        get() {
-            return preferences.getInt(SCREEN_BORDER_SIZE, 0)
-        }
-    var sortType: Int
-        get() {
-            return preferences.getInt(SORT_TYPE, PuzzleListSorter.SORT_BY_CREATED)
-        }
-        set(value) {
-            preferences.edit().putInt(SORT_TYPE, value).apply()
-        }
-    var colorPrimary: Int
-        get() {
-            return preferences.getInt(CustomTheme.COLOR_PRIMARY, Color.WHITE)
-        }
-        set(value) {
-            preferences.edit().putInt(CustomTheme.COLOR_PRIMARY, value).apply()
-        }
-    var colorAccent: Int
-        get() {
-            return preferences.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE)
-        }
-        set(value) {
-            preferences.edit().putInt(CustomTheme.COLOR_ACCENT, value).apply()
-        }
+    var schemaVersion
+        get() = preferences.getInt(SCHEMA_VERSION, 20240205)
+        set(value) = preferences.edit().putInt(SCHEMA_VERSION, value).apply()
+    val screenBorderSize
+        get() = preferences.getInt(SCREEN_BORDER_SIZE, 0)
+    var sortType
+        get() = preferences.getInt(SORT_TYPE, PuzzleListSorter.SORT_BY_CREATED)
+        set(value) = preferences.edit().putInt(SORT_TYPE, value).apply()
+    var colorPrimary
+        get() = preferences.getInt(CustomTheme.COLOR_PRIMARY, Color.WHITE)
+        set(value) = preferences.edit().putInt(CustomTheme.COLOR_PRIMARY, value).apply()
+    var colorAccent
+        get() = preferences.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE)
+        set(value) = preferences.edit().putInt(CustomTheme.COLOR_ACCENT, value).apply()
 
     // Long
-    var recentlyPlayedPuzzleId: Long
-        get() {
-            return preferences.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
-        }
-        set(value) {
-            preferences.edit().putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value).apply()
-        }
+    var recentlyPlayedPuzzleId
+        get() = preferences.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
+        set(value) = preferences.edit().putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value).apply()
 
     // Boolean
-    val fillInMarksEnabled: Boolean
-        get() {
-            return preferences.getBoolean(FILL_IN_MARKS_ENABLED, false)
-        }
-    var bellEnabled: Boolean
-        get() {
-            return preferences.getBoolean(BELL_ENABLED, false)
-        }
-        set(value) {
-            preferences.edit().putBoolean(BELL_ENABLED, value).apply()
-        }
-    val highlightDirectlyWrongValues: Boolean
-        get() {
-            return preferences.getBoolean(HIGHLIGHT_DIRECTLY_WRONG_VALUES, true)
-        }
-    val highlightIndirectlyWrongValues: Boolean
-        get() {
-            return preferences.getBoolean(HIGHLIGHT_INDIRECTLY_WRONG_VALUES, true)
-        }
-    val isDoubleMarksEnabled: Boolean
-        get() {
-            return preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
-        }
-    val highlightTouchedCell: Boolean
-        get() {
-            return preferences.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
-        }
-    val isRemoveMarksOnInput: Boolean
-        get() {
-            return preferences.getBoolean(REMOVE_MARKS_ON_INPUT, true)
-        }
-    val isShowTime: Boolean
-        get() {
-            return preferences.getBoolean(SHOW_TIME, true)
-        }
-    val isShowMistakeCounter: Boolean
-        get() {
-            return preferences.getBoolean(SHOW_MISTAKE_COUNTER, true)
-        }
-    val isHighlightCompletedValues: Boolean
-        get() {
-            return preferences.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
-        }
-    val isMoveCellSelectionOnPress: Boolean
-        get() {
-            return preferences.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
-        }
-    val isPopupEnabled: Boolean
-        get() {
-            return preferences.getBoolean(IM_POPUP, true)
-        }
-    val isInsertOnTapEnabled: Boolean
-        get() {
-            return preferences.getBoolean(INSERT_ON_TAP, true)
-        }
-    val isBidirectionalSelection: Boolean
-        get() {
-            return preferences.getBoolean(BIDIRECTIONAL_SELECTION, true)
-        }
-    val isHighlightSimilar: Boolean
-        get() {
-            return preferences.getBoolean(HIGHLIGHT_SIMILAR, true)
-        }
-    val isSelectOnTap: Boolean
-        get() {
-            return preferences.getBoolean(SELECT_ON_TAP, true)
-        }
-    val isShowNumberTotals: Boolean
-        get() {
-            return preferences.getBoolean(SHOW_NUMBER_TOTALS, false)
-        }
-    val doubleMarksEnabled: Boolean
-        get() {
-            return preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
-        }
-    val isShowHints: Boolean
-        get() {
-            return preferences.getBoolean(SHOW_HINTS, true)
-        }
-    var isShowNotStarted: Boolean
-        get() {
-            return preferences.getBoolean(FILTER_STATE_NOT_STARTED, true)
-        }
-        set(value) {
-            preferences.edit().putBoolean(FILTER_STATE_NOT_STARTED, value).apply()
-        }
-    var isShowPlaying: Boolean
-        get() {
-            return preferences.getBoolean(FILTER_STATE_PLAYING, true)
-        }
-        set(value) {
-            preferences.edit().putBoolean(FILTER_STATE_PLAYING, value).apply()
-        }
-    var isShowCompleted: Boolean
-        get() {
-            return preferences.getBoolean(FILTER_STATE_SOLVED, true)
-        }
-        set(value) {
-            preferences.edit().putBoolean(FILTER_STATE_SOLVED, value).apply()
-        }
-    var isSortAscending: Boolean
-        get() {
-            return preferences.getBoolean(SORT_ORDER, false)
-        }
-        set(value) {
-            preferences.edit().putBoolean(SORT_ORDER, value).apply()
-        }
-    var isShowPuzzleListOnStartup: Boolean
-        get() {
-            return preferences.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
-        }
-        set(value) {
-            preferences.edit().putBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, value).apply()
-        }
+    val fillInMarksEnabled
+        get() = preferences.getBoolean(FILL_IN_MARKS_ENABLED, false)
+    var bellEnabled
+        get() = preferences.getBoolean(BELL_ENABLED, false)
+        set(value) = preferences.edit().putBoolean(BELL_ENABLED, value).apply()
+    val highlightWrongValues
+        get() = WrongValueHighlightMode.fromString(preferences.getString(HIGHLIGHT_WRONG_VALUES, ""))
+    val isDoubleMarksEnabled
+        get() = preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
+    val highlightTouchedCell
+        get() = preferences.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
+    val isRemoveMarksOnInput
+        get() = preferences.getBoolean(REMOVE_MARKS_ON_INPUT, true)
+    val isShowTime
+        get() = preferences.getBoolean(SHOW_TIME, true)
+    val isShowMistakeCounter
+        get() = preferences.getBoolean(SHOW_MISTAKE_COUNTER, true)
+    val isHighlightCompletedValues
+        get() = preferences.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
+    val isMoveCellSelectionOnPress
+        get() = preferences.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
+    val isPopupEnabled
+        get() = preferences.getBoolean(IM_POPUP, true)
+    val isInsertOnTapEnabled
+        get() = preferences.getBoolean(INSERT_ON_TAP, true)
+    val isBidirectionalSelection
+        get() = preferences.getBoolean(BIDIRECTIONAL_SELECTION, true)
+    val isHighlightSimilar
+        get() = preferences.getBoolean(HIGHLIGHT_SIMILAR, true)
+    val isSelectOnTap
+        get() = preferences.getBoolean(SELECT_ON_TAP, true)
+    val isShowNumberTotals
+        get() = preferences.getBoolean(SHOW_NUMBER_TOTALS, false)
+    val doubleMarksEnabled
+        get() = preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
+    val isShowHints
+        get() = preferences.getBoolean(SHOW_HINTS, true)
+    var isShowNotStarted
+        get() = preferences.getBoolean(FILTER_STATE_NOT_STARTED, true)
+        set(value) = preferences.edit().putBoolean(FILTER_STATE_NOT_STARTED, value).apply()
+    var isShowPlaying
+        get() = preferences.getBoolean(FILTER_STATE_PLAYING, true)
+        set(value) = preferences.edit().putBoolean(FILTER_STATE_PLAYING, value).apply()
+    var isShowCompleted
+        get() = preferences.getBoolean(FILTER_STATE_SOLVED, true)
+        set(value) = preferences.edit().putBoolean(FILTER_STATE_SOLVED, value).apply()
+    var isSortAscending
+        get() = preferences.getBoolean(SORT_ORDER, false)
+        set(value) = preferences.edit().putBoolean(SORT_ORDER, value).apply()
+    var isShowPuzzleListOnStartup
+        get() = preferences.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
+        set(value) = preferences.edit().putBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, value).apply()
 
     // String
-    val theme: String
-        get() {
-            return preferences.getString(THEME, OPENSUDOKU) ?: OPENSUDOKU
-        }
-    var uiMode: String
-        get() {
-            return preferences.getString(CUSTOM_THEME_UI_MODE, SYSTEM) ?: SYSTEM
-        }
-        set(value) {
-            preferences.edit().putString(CUSTOM_THEME_UI_MODE, value).apply()
-        }
+    val theme
+        get() = preferences.getString(THEME, OPENSUDOKU) ?: OPENSUDOKU
+    var uiMode
+        get() = preferences.getString(CUSTOM_THEME_UI_MODE, SYSTEM) ?: SYSTEM
+        set(value) = preferences.edit().putString(CUSTOM_THEME_UI_MODE, value).apply()
 
     // Custom types
-    val importStrategy: ImportStrategyTypes
-        get() {
-            val importStrategyMode = preferences.getString(Tag.IMPORT_STRATEGY, "")
-            return ImportStrategyTypes.convertKey2Type(importStrategyMode)
-        }
+    val importStrategy
+        get() = ImportStrategyTypes.convertKey2Type(preferences.getString(Tag.IMPORT_STRATEGY, ""))
 
-    val highlightMode: HighlightMode
+    val sameValueHighlightMode: SameValueHighlightMode
         get() {
             return if (preferences.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)) {
-                when (preferences.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, VALUES)) {
-                    "values" -> HighlightMode.NUMBERS_AND_MARK_VALUES
-                    "cells" -> HighlightMode.NUMBERS_AND_MARK_CELLS
-                    else -> HighlightMode.NUMBERS
-                }
+                SameValueHighlightMode.fromString(preferences.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, VALUES))
             } else {
-                HighlightMode.NONE
+                SameValueHighlightMode.NONE
             }
         }
 
@@ -262,5 +166,39 @@ class GameSettings(applicationContext: Context) {
 
     fun unregisterOnSharedPreferenceChangeListener(function: SharedPreferences. OnSharedPreferenceChangeListener) {
         preferences.unregisterOnSharedPreferenceChangeListener(function)
+    }
+}
+
+enum class WrongValueHighlightMode {
+    OFF,
+    INDIRECT,
+    DIRECT;
+
+    companion object {
+        fun fromString(string: String?): WrongValueHighlightMode {
+            return when (string) {
+                "off" -> OFF
+                "direct" -> DIRECT
+                else -> INDIRECT
+            }
+        }
+    }
+}
+
+enum class SameValueHighlightMode {
+    NONE,
+    NUMBERS,
+    NUMBERS_AND_MARK_VALUES,
+    NUMBERS_AND_MARK_CELLS,
+    HINTS_ONLY;
+
+    companion object {
+        fun fromString(string: String?): SameValueHighlightMode {
+            return when (string) {
+                "values" -> NUMBERS_AND_MARK_VALUES
+                "cells" -> NUMBERS_AND_MARK_CELLS
+                else -> NUMBERS
+            }
+        }
     }
 }

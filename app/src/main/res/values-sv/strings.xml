@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Redigera sudoku</string>
@@ -67,11 +62,10 @@
     <string name="clear_all_marks_confirm">Är du säker på att du vill ta bort alla anteckningar?</string>
     <string name="settings">Inställningar</string>
     <string name="game_settings">Spelinställningar</string>
-    <string name="game_helpers">Spelhjälp</string>
+    <string name="board_view_settings">Spelhjälp</string>
     <string name="highlight_directly_wrong_values">Markera felaktiga nummer</string>
-    <string name="highlight_directly_wrong_values_summary">Markera värden som bryter mot sudokureglerna.</string>
     <string name="highlight_indirectly_wrong_values">Markera indirekt felaktiga värden</string>
-    <string name="highlight_indirectly_wrong_values_summary">Markera värden som inte stämmer överens med den slutliga pussellösningen (anteckningar
+    <string name="highlight_wrong_values_summary">Markera värden som inte stämmer överens med den slutliga pussellösningen (anteckningar
 		ignoreras).
 	</string>
     <string name="input_methods">Inmatningsläge</string>
@@ -207,7 +201,6 @@
     <string name="create_from_single_color">Skapa från enfärgad</string>
     <string name="show_puzzle_lists_on_startup_title">Visa sudokulistor vid start</string>
     <string name="show_puzzle_lists_on_startup_summary">Visa sudoku-listorna vid start och hoppa över titelskärmen.</string>
-    <string name="app_startup_category">Appstart</string>
     <string name="sort">Sortera</string>
     <string name="sort_puzzles_by">Sortera pussel efter</string>
     <string name="sort_creation_date">Skapelsedagen</string>

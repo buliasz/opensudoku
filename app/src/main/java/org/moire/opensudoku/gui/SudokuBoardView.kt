@@ -29,6 +29,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.HintHighlight
+import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.utils.splitToN
@@ -69,7 +70,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
-	internal var highlightMode = HighlightMode.NONE
+	internal var sameValueHighlightMode = SameValueHighlightMode.NONE
 		set(value) {
 			field = value
 			postInvalidate()
@@ -222,7 +223,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 				// Highlight this cell if (a) we're highlighting cells in the same row/column as the touched cell, and (b) this cell is in that row or column.
 				if ((highlightTouchedCell && (row == touchedCell?.rowIndex || col == touchedCell?.columnIndex))
-					|| (highlightMode == HighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.CAUSE)
+					|| (sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.CAUSE)
 				) {
 					paints[row][col][0] = backgroundTouched
 					paints[row][col][1] = textTouched
@@ -253,7 +254,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 							val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
 							val posY = cellTop + marksTop - marksAscent + markRow * paints[row][col][2].textSize
 
-							if (number == highlightedValue && highlightMode == HighlightMode.NUMBERS_AND_MARK_VALUES) {
+							if (number == highlightedValue && sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
 								canvas.drawCircle(
 									posX + charWidth / 2f,
 									posY - paints[row][col][2].textSize * 0.38f,
@@ -281,7 +282,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 				// highlight selected cell
 				if ((!isReadOnlyPreview && cell == selectedCell)
-					|| (highlightMode == HighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.TARGET)
+					|| (sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.TARGET)
 				) {
 					cellLeft = (col * cellWidth).roundToInt() + paddingLeft
 					cellTop = (row * cellHeight).roundToInt() + paddingTop
@@ -331,12 +332,12 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	private fun shouldHighlightCell(cell: Cell): Boolean {
-		return when (highlightMode) {
-			HighlightMode.NUMBERS, HighlightMode.NUMBERS_AND_MARK_VALUES -> {
+		return when (sameValueHighlightMode) {
+			SameValueHighlightMode.NUMBERS, SameValueHighlightMode.NUMBERS_AND_MARK_VALUES -> {
 				highlightedValue != 0 && cell.value == highlightedValue
 			}
 
-			HighlightMode.NUMBERS_AND_MARK_CELLS -> {
+			SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
 				if (cell.value != 0) {
 					cell.value == highlightedValue
 				} else {
@@ -344,7 +345,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				}
 			}
 
-			HighlightMode.HINTS_ONLY -> {
+			SameValueHighlightMode.HINTS_ONLY -> {
 				cell.hintHighlight == HintHighlight.REGION
 			}
 
@@ -376,7 +377,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// Vertically align the central marks
 		val offsetY = bounds.height() + placement.ym * (cellHeight - bounds.height())
 
-		if (highlightMode == HighlightMode.NUMBERS_AND_MARK_VALUES) {
+		if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
 			marks.forEachIndexed { index, value ->
 				if (value == highlightedValue) {
 					var valueXOffset = bounds.width().toFloat() / marks.size.toFloat() * (index.toFloat() + 0.5f)
@@ -787,14 +788,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		anim.repeatMode = Animation.REVERSE
 		anim.repeatCount = 4
 		blinker.blink(digit)
-	}
-
-	enum class HighlightMode {
-		NONE,
-		NUMBERS,
-		NUMBERS_AND_MARK_VALUES,
-		NUMBERS_AND_MARK_CELLS,
-		HINTS_ONLY,
 	}
 
 	companion object {

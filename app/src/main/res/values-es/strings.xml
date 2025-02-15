@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar sudoku</string>
@@ -76,11 +71,10 @@
     <string name="clear_all_marks_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>
     <string name="settings">Ajustes</string>
     <string name="game_settings">Ajustes del juego</string>
-    <string name="game_helpers">Ayudas en el juego</string>
+    <string name="board_view_settings">Ayudas en el juego</string>
     <string name="highlight_directly_wrong_values">Resaltar valores erroneos</string>
-    <string name="highlight_directly_wrong_values_summary">Resalta los valores que rompen las reglas del sudoku.</string>
     <string name="highlight_indirectly_wrong_values">Resaltar valores indirectamente erróneos</string>
-    <string name="highlight_indirectly_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas).</string>
+    <string name="highlight_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas).</string>
     <string name="input_methods">Métodos de entrada</string>
     <string name="popup">Ventana emergente</string>
     <string name="popup_summary">Editar el valor y las anotaciones de cada celda en una ventana emergente.</string>
@@ -211,7 +205,6 @@
     <string name="create_from_single_color">Crear desde un solo color</string>
     <string name="show_puzzle_lists_on_startup_title">Mostrar la lista de Sudokus al inicio</string>
     <string name="show_puzzle_lists_on_startup_summary">Mostrar la lista de Sudokus al inicio y omitir la pantalla de título.</string>
-    <string name="app_startup_category">Inicio de la aplicación</string>
     <string name="sort">Ordenar</string>
     <string name="sort_puzzles_by">Ordenar puzles por</string>
     <string name="sort_creation_date">Fecha de creación</string>
@@ -340,7 +333,7 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane">Rodaballo - Grúa</string>
     <string name="homepage_introduction">Encontrarás más información (incluido cómo comunicar ideas y problemas) en la página de inicio del proyecto:</string>
-    <string name="app_features">Características:\n\t• Sin anuncios\n\t• Los puzles pueden descargarse de la web, introducirse a mano o generarse en la página de inicio del proyecto\n\t• Estadísticas del juego (tiempo empleado, errores)\n\t• Sugerencias para el siguiente paso con múltiples estrategias\n\t• Importación y exportación desde un archivo\n\t• Temas visuales, incluido un editor de temas personalizado\n\t• Varios modos de entrada (teclado numérico, emergente, teclado, etc.)\n\t• Marcas de lápiz dobles\n...y mucho más.</string>
+    <string name="app_features">Características:\n\t• Sin anuncios\n\t• Los puzles pueden descargarse de la web, introducirse a mano o generarse en la página de inicio del proyecto\n\t• Estadísticas del juego (tiempo empleado, errores)\n\t• Sugerencias para el siguiente paso con múltiples estrategias\n\t• Importación y exportación desde un archivo\n\t• Temas visuales, incluido un editor de temas personalizado\n\t• Varios modos de entrada (teclado numérico, emergente, teclado, etc.)\n\t• Marcas de lápiz dobles\n…y mucho más.</string>
     <string name="home_page_label">Página principal</string>
     <string name="short_app_description">Open Sudoku es un juego de Sudoku de código abierto.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
