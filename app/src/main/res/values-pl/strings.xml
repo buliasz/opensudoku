@@ -206,7 +206,7 @@
     <string name="invalid_mime_type">Niepoprawny typ MIME, sprawdź zawartość schowka</string>
     <string name="reset_all_puzzles">Zresetuj wszystkie</string>
     <string name="reset_all_puzzles_confirm">Czy na pewno chcesz zresetować wszystkie łamigłówki w tym katalogu?</string>
-    <string name="fill_all_marks">Wypełnij adnotacje główne wartościami 1..9</string>
+    <string name="fill_all_marks">Wypełnij adnotacje wartościami 1..9</string>
     <string name="dark_mode_title">Tryb interfejsu</string>
     <string name="dark_mode_light">Tryb jasny</string>
     <string name="dark_mode_dark">Tryb ciemny</string>
@@ -239,9 +239,9 @@
     <string name="puzzle_value_current">Aktualne wartości</string>
     <string name="sound">Dźwięk</string>
     <string name="scan_puzzle">Skanuj sudoku</string>
-    <string name="whole_cells">Pola</string>
+    <string name="whole_cells">Wyróżnij całe komórki</string>
     <string name="off">Wyłączone</string>
-    <string name="values_only">Wartości</string>
+    <string name="values_only">Wyróżnij tylko równe wartości</string>
     <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku :-(</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Nie mogę otworzyć strony automatycznie. Wejdź na stronę: %1$s</string>
     <string name="sudoku_puzzle">Sudoku</string>
@@ -365,4 +365,5 @@
     <string name="hint_replace_value">✎ zamień %1$s na %2$s</string>
     <string name="fill_in_marks_option">Opcja \"Wypełnij poprawnie główne adnotacje\" w menu</string>
     <string name="highlight_wrong_values">Podświetlanie komórek zawierających błędne wartości</string>
+    <string name="changes_in_v4_3_10">\t• Łatka programowego znajdowania rozwiązania [Bart Uliasz]\n\t• Ostrzeżenie wyświetlane kiedy użytkownik uruchamia nierozwiązywalną łamigłówkę [Bart Uliasz]\n\t• Poprawki ekranu Ustawień [Bart Uliasz]\n\t• Poprawki kodu [Bart Uliasz, Rainer Popella]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
 </resources>
