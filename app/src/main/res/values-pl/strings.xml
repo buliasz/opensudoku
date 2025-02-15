@@ -55,7 +55,7 @@
     <string name="filter_active">Filtr widoku: %s</string>
     <string name="undo">Cofnij</string>
     <string name="clear_all_marks">Wyczyść wszystkie adnotacje</string>
-    <string name="fill_in_marks">Wypełnij główne adnotacje</string>
+    <string name="fill_in_marks">Wypełnij poprawnie główne adnotacje</string>
     <string name="restart">Zrestartuj</string>
     <string name="congrats">Gratulacje, rozwiązałeś tę łamigłówkę!</string>
     <string name="congrats_duration">\nCałkowity czas: %s</string>
@@ -66,10 +66,10 @@
     <string name="settings">Ustawienia</string>
     <string name="game_settings">Ustawienia gry</string>
     <string name="board_view_settings">Pomocne w trakcie gry</string>
-    <string name="highlight_directly_wrong_values">Oznacz bezpośrednio błędne wartości</string>
-    <string name="highlight_indirectly_wrong_values">Oznacz pośrednio błędne wartości</string>
-    <string name="highlight_wrong_values_summary">Oznacz wartości które nie zgadzają się z końcowym rozwiązaniem łamigłówki (adnotacje są ignorowane).</string>
-    <string name="input_methods">Tryby wprowadzania</string>
+    <string name="highlight_directly_wrong_values">Wyłącznie wartości bezpośrednio niezgodne z zasadami Sudoku</string>
+    <string name="highlight_indirectly_wrong_values">Wartości niezgodne z końcowym rozwiązaniem</string>
+    <string name="highlight_wrong_values_summary">Wyróżnij komórki zawierające niewłaściwe wartości (adnotacje są ignorowane)</string>
+    <string name="input_methods">Ustawienia wprowadzania</string>
     <string name="popup">Pop-up</string>
     <string name="popup_summary">Modyfikuj wartości pól poprzez wyskakujące okienko wprowadzania.</string>
     <string name="insert_on_tap">Wstaw przez kliknięcie pola</string>
@@ -91,7 +91,7 @@
     <string name="im_select_on_tap_hint">Jesteś teraz w trybie <i>Wybierz przy dotknięciu</i>. Przyciski działają podobnie jak standardowa klawiatura. Najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz. Możesz też użyć przycisku adnotacji aby włączyć tryb edycji adnotacji.</string>
     <string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone).</string>
     <string name="help_text"><b>Klawiatura</b> Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone) z wybraną cyfrą \n<b>Tryby wprowadzania</b> Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.</string>
-    <string name="game">Gra</string>
+    <string name="game">Inne ustawienia Gry</string>
     <string name="show_hints">Wskazówki przy pierwszym uruchomieniu</string>
     <string name="show_hints_summary">Pokaż wskazówki które zaznajomią cię z obsługą aplikacji.</string>
     <string name="show_time">Pokaż czas</string>
@@ -128,16 +128,16 @@
     <string name="difficulty_medium">Średnie</string>
     <string name="difficulty_easy">Łatwe</string>
     <string name="show_number_totals">Pokaż ilość wprowadzonych</string>
-    <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości dla każdej cyfry.</string>
+    <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości na klawiaturze ekranowej.</string>
     <string name="what_is_new">Ostatnie zmiany</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
     <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i Narożne (jako dodatkowe).</string>
-    <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij główne adnotacje\" w menu gry.</string>
+    <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij poprawnie główne adnotacje\" w menu gry która wstawia tylko poprawne wartości do głównych adnotacji.</string>
     <string name="set_checkpoint">Zapisz punkt kontrolny</string>
     <string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
     <string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>
-    <string name="highlight_similar_cells">Podświetl podobne pola</string>
-    <string name="highlight_similar_cells_summary">Podświetl pola z podobnymi wartościami.</string>
+    <string name="highlight_similar_cells">Podświetl komórki o tej samej wartości</string>
+    <string name="highlight_similar_cells_summary">Podświetl komórki z wartościami równymi aktualnej wartości komórki.</string>
     <string name="bidirectional_selection">Dwukierunkowy wybór</string>
     <string name="bidirectional_selection_summary">W trybie \'Wprowadź przy dotknięciu\' dotknięcie nie-modyfikowalnego pola automatycznie wybiera jego wartość jako aktualną.</string>
     <string name="contributors_label">Inni autorzy fragmentów kodu</string>
@@ -206,7 +206,7 @@
     <string name="invalid_mime_type">Niepoprawny typ MIME, sprawdź zawartość schowka</string>
     <string name="reset_all_puzzles">Zresetuj wszystkie</string>
     <string name="reset_all_puzzles_confirm">Czy na pewno chcesz zresetować wszystkie łamigłówki w tym katalogu?</string>
-    <string name="fill_all_marks">Wypełnij adnotacje główne wartościami 1..9</string>
+    <string name="fill_all_marks">Wypełnij adnotacje wartościami 1..9</string>
     <string name="dark_mode_title">Tryb interfejsu</string>
     <string name="dark_mode_light">Tryb jasny</string>
     <string name="dark_mode_dark">Tryb ciemny</string>
@@ -239,9 +239,9 @@
     <string name="puzzle_value_current">Aktualne wartości</string>
     <string name="sound">Dźwięk</string>
     <string name="scan_puzzle">Skanuj sudoku</string>
-    <string name="whole_cells">Pola</string>
+    <string name="whole_cells">Wyróżnij całe komórki</string>
     <string name="off">Wyłączone</string>
-    <string name="values_only">Wartości</string>
+    <string name="values_only">Wyróżnij tylko równe wartości</string>
     <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku :-(</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Nie mogę otworzyć strony automatycznie. Wejdź na stronę: %1$s</string>
     <string name="sudoku_puzzle">Sudoku</string>
@@ -363,4 +363,7 @@
     <string name="hint_add_candidate_into">✎ dodaj kandydata %1$s do %2$s</string>
     <string name="hint_remove_candidate_from">✎ usuń kandydata %1$s z %2$s</string>
     <string name="hint_replace_value">✎ zamień %1$s na %2$s</string>
+    <string name="fill_in_marks_option">Opcja \"Wypełnij poprawnie główne adnotacje\" w menu</string>
+    <string name="highlight_wrong_values">Podświetlanie komórek zawierających błędne wartości</string>
+    <string name="changes_in_v4_3_10">\t• Łatka programowego znajdowania rozwiązania [Bart Uliasz]\n\t• Ostrzeżenie wyświetlane kiedy użytkownik uruchamia nierozwiązywalną łamigłówkę [Bart Uliasz]\n\t• Poprawki ekranu Ustawień [Bart Uliasz]\n\t• Poprawki kodu [Bart Uliasz, Rainer Popella]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
 </resources>
