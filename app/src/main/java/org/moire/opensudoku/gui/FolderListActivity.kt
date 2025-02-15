@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.moire.opensudoku.gui
 
@@ -73,8 +68,8 @@ class FolderListActivity : ThemedActivity() {
 		findViewById<View>(R.id.get_more_puzzles_from_sepb).setOnClickListener { openWebpage("https://github.com/grantm/sudoku-exchange-puzzle-bank") }
 		findViewById<View>(R.id.get_more_puzzles_from_sudocue).setOnClickListener { openWebpage("https://www.sudocue.net/download.php") }
 
-		val progressBar = findViewById<ProgressBar>(R.id.progress_spinner);
-		progressBar.visibility = View.VISIBLE;
+		val progressBar = findViewById<ProgressBar>(R.id.progress_spinner)
+		progressBar.visibility = View.VISIBLE
 
 		adapter = FolderListRecyclerAdapter(this) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
@@ -110,7 +105,7 @@ class FolderListActivity : ThemedActivity() {
 			}
 			isInitialized = true
 			updateView()
-			progressBar.visibility = View.GONE;
+			progressBar.visibility = View.GONE
 		}
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)

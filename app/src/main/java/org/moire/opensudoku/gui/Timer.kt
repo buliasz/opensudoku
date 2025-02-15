@@ -12,7 +12,6 @@
  */
 package org.moire.opensudoku.gui
 
-import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -47,7 +46,7 @@ abstract class Timer(private var tickInterval: Long) : Handler(Looper.getMainLoo
 	var time: Long = 0
 		private set
 
-	// The time at which we last added to accumTime.
+	// The time at which we last added to `time`.
 	private var lastLogTime: Long = 0
 
 	// ******************************************************************** //
@@ -136,46 +135,4 @@ abstract class Timer(private var tickInterval: Long) : Handler(Looper.getMainLoo
 	 */
 	protected fun done() {}
 
-	/**
-	 * Save game state so that the user does not lose anything
-	 * if the game process is killed while we are in the
-	 * background.
-	 *
-	 * @param outState A Bundle in which to place any state
-	 * information we wish to save.
-	 */
-	fun saveState(outState: Bundle) {
-		// Accumulate all time up to now, so we know where we're saving.
-		if (isRunning) {
-			val now = SystemClock.uptimeMillis()
-			time += now - lastLogTime
-			lastLogTime = now
-		}
-		outState.putLong("tickInterval", tickInterval)
-		outState.putBoolean("isRunning", isRunning)
-		outState.putInt("tickCount", tickCount)
-		outState.putLong("accumTime", time)
-	}
-
-	/**
-	 * Restore our game state from the given Bundle.  If the saved
-	 * state was running, we will continue running.
-	 *
-	 * @param map A Bundle containing the saved state.
-	 * @return true if the state was restored OK; false
-	 * if the saved state was incompatible with the
-	 * current configuration.
-	 */
-	fun restoreState(map: Bundle, run: Boolean = true) {
-		tickInterval = map.getLong("tickInterval")
-		isRunning = map.getBoolean("isRunning")
-		tickCount = map.getInt("tickCount")
-		time = map.getLong("accumTime")
-		lastLogTime = SystemClock.uptimeMillis()
-
-		// If we were running, restart if requested, else stop.
-		if (isRunning) {
-			if (run) start() else isRunning = false
-		}
-	}
 }
