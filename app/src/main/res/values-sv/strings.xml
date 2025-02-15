@@ -326,6 +326,6 @@
     </plurals>
     <string name="no_mistakes_found">Pusslet kan fortfarande lösas, inga misstag hittades.</string>
     <string name="puzzle_value_current">Nuvarande värden</string>
-	<string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier :-(</string>
+    <string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier :-(</string>
     <string name="show_mistake_counter_summary">Visa antal felaktiga inmatningar gjorda under lösningen av pusslet.</string>
 </resources>

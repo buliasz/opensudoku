@@ -286,7 +286,7 @@
     <string name="hint_remove_from">✎ remover %1$s do %2$s</string>
     <string name="hint_strategy_full_house">Último Digito</string>
     <string name="no_mistakes_found">O quebra-cabeça ainda é resolvível, nenhum erro encontrado.</string>
-	<string name="hint_enter_value_into">✎ insira o valor %1$s no %2$s</string>
+    <string name="hint_enter_value_into">✎ insira o valor %1$s no %2$s</string>
     <string name="hint_strategy_naked_single">Único pelado</string>
     <string name="hint_strategy_hidden_single">Único oculto</string>
     <string name="hint_level_dialog_title">Escolha o nível da dica</string>
