@@ -59,10 +59,6 @@ class PuzzleEditViewModel : DbKeeperViewModel() {
 		}
 	}
 
-	override fun onCleared() {
-		super.onCleared()
-	}
-
 	fun isModified(): Boolean {
 		val newPuzzle = newPuzzle ?: return false
 		if (newPuzzle.board.isEmpty) {
