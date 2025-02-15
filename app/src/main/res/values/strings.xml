@@ -95,7 +95,8 @@
     <string name="filter_active">Showing only: %s</string>
     <string name="undo">Undo</string>
     <string name="clear_all_marks">Clear all pencil marks</string>
-    <string name="fill_in_marks">Fill in primary pencil marks menu option</string>
+    <string name="fill_in_marks">Fill in valid primary marks</string>
+    <string name="fill_in_marks_option">\"Fill in valid primary marks\" menu option</string>
     <string name="restart">Restart</string>
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %s</string>
@@ -177,7 +178,7 @@
     <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
     <string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as primary) and Corner (as secondary).</string>
-    <string name="fill_in_marks_summary">Enables “Fill in primary pencil marks” menu item which fill only valid primary pencil marks.</string>
+    <string name="fill_in_marks_summary">Enables “Fill in valid primary marks” menu item which will fill only the valid values into the primary pencil marks.</string>
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the
@@ -226,9 +227,7 @@
     <string name="puzzle_already_exists">This puzzle already exists in the %s folder.</string>
     <string name="do_you_want_to_save_anyway">Do you want to save it anyway?</string>
     <string name="do_you_want_to_save">Do you want to save the changes?</string>
-    <string name="hint_confirm">This will fill in the correct value for the selected cell. Do you
-        want to continue?
-    </string>
+    <string name="hint_confirm">This will fill in the correct value for the selected cell. Do you want to continue?</string>
     <string name="you_cant_modify_this_cell">You can\'t modify this cell. It\'s the original puzzle value.</string>
     <string name="check_validity">Check validity</string>
     <string name="puzzle_solvable">This puzzle is valid (has only one solution).</string>
@@ -277,7 +276,7 @@
     <string name="reset_all_puzzles_confirm">Are you sure you want to reset all puzzles in this
         folder?
     </string>
-    <string name="fill_all_marks">Fill in primary pencil marks with values 1..9</string>
+    <string name="fill_all_marks">Fill in primary marks with 1..9</string>
     <string name="sort_order_ascending" translatable="false">ASC
     </string>
     <string name="sort_order_descending" translatable="false">DESC
