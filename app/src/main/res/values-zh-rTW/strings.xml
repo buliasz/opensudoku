@@ -10,9 +10,7 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">編輯謎題</string>
     <string name="version">版本 %s</string>
     <string name="old_developers_label">開源數獨作者</string>
