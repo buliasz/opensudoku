@@ -70,12 +70,8 @@
 	</string>
     <string name="input_methods">Modalità inserimento</string>
     <string name="popup">Popup</string>
-    <string name="popup_summary">Modifica valore cella e note nel popup.</string>
     <string name="insert_on_tap">Inserimento alla spina</string>
-    <string name="insert_on_tap_summary">Seleziona il numero, poi tocca la cella per impostare il valore o la nota.
-	</string>
     <string name="select_on_tap">Seleziona alla spina</string>
-    <string name="select_on_tap_summary">Mostra i tastierini num. che funzionano come classiche tastiere num.</string>
     <string name="move_right_on_insert">Sposta a destra se premuto</string>
     <string name="move_right_on_insert_summary">Sposta la selezione di una cella a destra quando si preme il pulsante
 		numerico.

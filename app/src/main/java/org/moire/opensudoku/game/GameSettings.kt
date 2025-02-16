@@ -139,9 +139,8 @@ class GameSettings(applicationContext: Context) {
     var isSortAscending
         get() = preferences.getBoolean(SORT_ORDER, false)
         set(value) = preferences.edit().putBoolean(SORT_ORDER, value).apply()
-    var isShowPuzzleListOnStartup
+    val isShowPuzzleListOnStartup
         get() = preferences.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
-        set(value) = preferences.edit().putBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, value).apply()
 
     // String
     val theme

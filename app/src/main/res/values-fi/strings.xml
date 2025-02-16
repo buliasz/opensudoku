@@ -15,7 +15,6 @@
     <string name="today_at_time">tänään %s</string>
     <string name="yesterday_at_time">eilen %s</string>
     <string name="settings">Asetukset</string>
-    <string name="select_on_tap_summary">Solun napauttaminen valitsee sen. Käytä näyttönäppäimistöä numeron syöttämiseen.</string>
     <string name="solved">Ratkaistu</string>
     <string name="move_right_on_insert_summary">Liikkuttaa soluvalitsijaa yhden oikealle numeron syöttämisen jälkeen.</string>
     <string name="puzzle_updated">Pulma on päivitetty</string>
@@ -65,8 +64,6 @@
     <string name="highlight_indirectly_wrong_values">Korosta epäsuoraan väärät numerot</string>
     <string name="highlight_directly_wrong_values">Korosta suoraan väärät numerot</string>
     <string name="highlight_wrong_values_summary">Korosta numerot, jotka eivät vastaa pulman ratkaisua (ei koske apumerkintöjä).</string>
-    <string name="popup_summary">Muokkaa solun numeroa ja apumerkintöjä ikkunassa.</string>
-    <string name="insert_on_tap_summary">Syötä valittu numero napauttamalla solua.</string>
     <string name="select_on_tap">Valitse solu ja syötä</string>
     <string name="insert_on_tap_abbr">Sijoita solun napautuksella</string>
     <string name="move_right_on_insert">Siirry oikealle numeron syöttämisen jälkeen</string>

@@ -74,11 +74,8 @@
 	</string>
     <string name="input_methods">Beviteli módok</string>
     <string name="popup">Felugró ablak</string>
-    <string name="popup_summary">Cella érték és megjegyzés szerkesztése felugró ablakban.</string>
     <string name="insert_on_tap">Beszúrás koppintásra</string>
-    <string name="insert_on_tap_summary">Először a beírandó szám, majd a kívánt cella kiválasztása.</string>
     <string name="select_on_tap">Válassza ki koppintással</string>
-    <string name="select_on_tap_summary">A cella kiválasztása után írható be az érték vagy megjegyzés.</string>
     <string name="move_right_on_insert">Bevitel után jobbra haladás</string>
     <string name="move_right_on_insert_summary">Beírást követően a kijelölést eggyel jobbra mozgatja.
 	</string>

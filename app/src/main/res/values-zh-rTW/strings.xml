@@ -196,7 +196,6 @@
     <string name="highlight_wrong_values_summary">突顯不符合最終謎題解法的值（忽略鉛筆標記）。</string>
     <string name="insert_on_tap">點按格子輸入</string>
     <string name="select_on_tap">點按格子選取</string>
-    <string name="select_on_tap_summary">點按格子將其選取。然後使用螢幕上的鍵盤修改選取的格子。</string>
     <string name="move_right_on_insert">輸入值後向右移動</string>
     <string name="move_right_on_insert_summary">輸入值後，選取右邊的格子。</string>
     <string name="select_on_tap_abbr">點按格子選取</string>
@@ -230,8 +229,6 @@
     <string name="import_strategy_sync_name">同步</string>
     <string name="import_strategy_used">使用的匯入策略：%1$s</string>
     <string name="popup">彈出視窗</string>
-    <string name="popup_summary">在彈出視窗編輯格子的值與鉛筆標記。</string>
-    <string name="insert_on_tap_summary">選擇數字，然後點按格子輸入該數字。</string>
     <string name="im_popup_hint">現在是<i>彈出視窗</i>輸入模式。點按任何格子編輯內容。注意右下角的按鈕。你可以用這個按鈕切換到另一種輸入模式。</string>
     <string name="im_insert_on_tap_hint">現在是<i>點按格子輸入</i>輸入模式。首先按下任意數字按鈕，然後點按想要填入該數字的格子。按<i>中間</i>或<i>角落</i>鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
     <string name="enable_double_marks_summary">啟用兩種鉛筆標記：中間（作為主要標記）和角落。</string>

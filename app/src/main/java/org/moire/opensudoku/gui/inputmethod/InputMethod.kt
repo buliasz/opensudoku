@@ -22,7 +22,6 @@ import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.HintsQueue
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle
@@ -41,7 +40,6 @@ abstract class InputMethod {
 	protected lateinit var game: SudokuGame
 	protected lateinit var boardView: SudokuBoardView
 	protected var isActive = false
-	private var hintsQueue: HintsQueue? = null
 	var inputMethodView: View? = null
 	internal var digitButtons: MutableMap<Int, NumberButton>? = null
 
@@ -51,19 +49,17 @@ abstract class InputMethod {
 	var inputMethodName: String? = null
 		private set
 
-	open fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {
+	open fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView) {
 		this.context = context
 		this.controlPanel = controlPanel
 		this.game = game
 		boardView = board
-		this.hintsQueue = hintsQueue
 		inputMethodName = this.javaClass.simpleName
 	}
 
 	fun createInputMethodView(): View {
 		val inputMethodView = createControlPanelView(abbrName)
 		this.inputMethodView = inputMethodView
-		onControlPanelCreated()
 		return inputMethodView
 	}
 
@@ -103,7 +99,6 @@ abstract class InputMethod {
 	}
 
 	protected abstract fun createControlPanelView(abbrName: String): View
-	private fun onControlPanelCreated() {}
 	protected open fun onActivated() {}
 	protected open fun onDeactivated() {}
 

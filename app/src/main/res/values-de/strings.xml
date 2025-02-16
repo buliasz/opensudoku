@@ -68,11 +68,8 @@
     <string name="highlight_wrong_values_summary">Zahlen hervorheben, welche nicht mit der endgültigen Lösung des Rätsels übereinstimmen (Kandidaten werden ignoriert).</string>
     <string name="input_methods">Eingabe-Methoden</string>
     <string name="popup">Popup</string>
-    <string name="popup_summary">Zahlen und Kandidaten in einem Popup-Dialog bearbeiten.</string>
     <string name="insert_on_tap">Zuerst eine Zahl auswählen</string>
-    <string name="insert_on_tap_summary">Zuerst die Zahl auswählen, danach auf die Zelle tippen, um den Wert oder den Kandidaten zu setzen.</string>
     <string name="select_on_tap">Zuerst eine Zelle auswählen</string>
-    <string name="select_on_tap_summary">Zuerst eine Zelle auswählen, danach auf die Zahl tippen, um den Wert oder den Kandidaten zu setzen.</string>
     <string name="move_right_on_insert">Nach Eingabe eine Zelle weiter</string>
     <string name="move_right_on_insert_summary">Nach Eingabe einer Zahl automatisch in die nächste Zelle gehen.</string>
     <string name="select_on_tap_abbr">Zuerst Zelle wählen, danach Zahl</string>

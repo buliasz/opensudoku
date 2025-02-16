@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.game
@@ -112,11 +107,6 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 * Creates empty editable cell.
 	 */
 	constructor() : this(0, CellMarks(), CellMarks())
-
-	/**
-	 * Creates empty editable cell containing given value.
-	 */
-	constructor(value: Int) : this(value, CellMarks(), CellMarks())
 
 	init {
 		@Suppress("HardCodedStringLiteral")
@@ -235,28 +225,6 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	}
 
 	/**
-	 * Returns a string representation of this object in a default data format version.
-	 */
-	fun serialize(): String {
-		val sb = StringBuilder()
-		serialize(sb, SudokuBoard.CURRENT_DATA_VERSION)
-		return "$sb"
-	}
-
-	/**
-	 * Returns a string representation of this object in a given data format version.
-	 *
-	 * @see .serialize
-	 * @param dataVersion A version of data format.
-	 * @return A string representation of this object.
-	 */
-	fun serialize(dataVersion: Int): String {
-		val sb = StringBuilder()
-		serialize(sb, dataVersion)
-		return "$sb"
-	}
-
-	/**
 	 * Notify CellCollection that something has changed.
 	 */
 	private fun onChange() {
@@ -278,14 +246,6 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 			}
 			cell.isEditable = data.nextToken() == "1"
 			return cell
-		}
-
-		/**
-		 * Creates instance from given string (string which has been created by [serialize] method).
-		 */
-		fun deserialize(cellData: String?): Cell {
-			val data = StringTokenizer(cellData, "|")
-			return deserialize(data, SudokuBoard.CURRENT_DATA_VERSION)
 		}
 	}
 }

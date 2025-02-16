@@ -72,11 +72,8 @@
     <string name="highlight_wrong_values_summary">Son bulmaca çözümüyle eşleşmeyen değerleri vurgulayın (notlar dikkate alınmaz).</string>
     <string name="input_methods">Doldurma Seçenekleri</string>
     <string name="popup">Açılır Pencere</string>
-    <string name="popup_summary">Rakamları açılır pencere ile gir.</string>
     <string name="insert_on_tap">Musluğa ekle</string>
-    <string name="insert_on_tap_summary">Bir rakam seçin ve yerleştirmek istediğiniz kutuları tıklayın.</string>
     <string name="select_on_tap">Dokunarak seç</string>
-    <string name="select_on_tap_summary">Kutuyu seçin ve yerleştirmek istediğiniz rakamı seçin.</string>
     <string name="move_right_on_insert">Sağ Tarafa Kaydır</string>
     <string name="move_right_on_insert_summary">Bir rakam girdikten sonra seçili hücreyi sağa kaydırır.
 	</string>

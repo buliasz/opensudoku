@@ -71,11 +71,8 @@
     <string name="highlight_wrong_values_summary">Wyróżnij komórki zawierające niewłaściwe wartości (adnotacje są ignorowane)</string>
     <string name="input_methods">Ustawienia wprowadzania</string>
     <string name="popup">Pop-up</string>
-    <string name="popup_summary">Modyfikuj wartości pól poprzez wyskakujące okienko wprowadzania.</string>
     <string name="insert_on_tap">Wstaw przez kliknięcie pola</string>
-    <string name="insert_on_tap_summary">Wstaw wybraną wartość poprzez kliknięcie pola docelowego.</string>
     <string name="select_on_tap">Wybierz przez kliknięcie pola</string>
-    <string name="select_on_tap_summary">Kliknięcie pola zaznacza je. Użyj pokazanej klawiatury aby zmodyfikować wartość tego pola.</string>
     <string name="move_right_on_insert">Zaznacz kolejne pole po wprowadzeniu wartości</string>
     <string name="move_right_on_insert_summary">Przesuwa wybrane pole o jeden w prawo po wprowadzeniu wartości do bieżacego pola.</string>
     <string name="select_on_tap_abbr">Wybierz przy dotknięciu pola</string>

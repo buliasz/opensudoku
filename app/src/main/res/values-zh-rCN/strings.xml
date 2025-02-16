@@ -72,11 +72,8 @@
     <string name="highlight_wrong_values_summary">突出显示与最终谜题解法不匹配的值（忽略注释）。</string>
     <string name="input_methods">输入模式</string>
     <string name="popup">弹框</string>
-    <string name="popup_summary">在弹框编辑格子的值和笔记。</string>
     <string name="insert_on_tap">点击插入</string>
-    <string name="insert_on_tap_summary">选择数字，然后仅仅点击格子来设置数值或笔记。</string>
     <string name="select_on_tap">点击时选择</string>
-    <string name="select_on_tap_summary">显示数字面板（作为标准数字键盘）.</string>
     <string name="move_right_on_insert">按下后向右移动</string>
     <string name="move_right_on_insert_summary">按下数字后，向右移动选择一个格子。</string>
     <string name="select_on_tap_abbr">点击时选择</string>
