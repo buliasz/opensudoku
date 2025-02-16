@@ -112,7 +112,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuBoard = findViewById(R.id.play_board_view)
 		imControlPanel = findViewById(R.id.input_methods)
 
-		hintsQueue = HintsQueue(applicationContext)
+		hintsQueue = HintsQueue(this)
 		gameTimer = GameTimerUpdater(::updateTime)
 
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }

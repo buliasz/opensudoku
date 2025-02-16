@@ -135,7 +135,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 	}
 
 	private fun showCopyFromExistingThemeDialog() {
-		val builder = AlertDialog.Builder(context)
+		val builder = AlertDialog.Builder(requireActivity())
 		builder.setTitle(R.string.select_theme)
 		builder.setNegativeButton(android.R.string.cancel, null)
 		val themeNames = requireContext().resources.getStringArray(R.array.theme_names)

@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2024 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.moire.opensudoku.gui
 
@@ -26,14 +21,14 @@ import org.moire.opensudoku.game.GameSettings
 import java.util.LinkedList
 import java.util.Queue
 
-class HintsQueue(private val context: Context) {
+class HintsQueue(private val activity: ThemedActivity) {
 	private val messages: Queue<Message>
 	private val hintDialog: AlertDialog
-	private val prefs: SharedPreferences = context.getSharedPreferences(PREF_FILE_NAME, Context.MODE_PRIVATE)
+	private val prefs: SharedPreferences = activity.getSharedPreferences(PREF_FILE_NAME, Context.MODE_PRIVATE)
 	private var oneTimeHintsEnabled: Boolean
 
 	init {
-		val settings = GameSettings(context)
+		val settings = GameSettings(activity)
 		settings.registerOnSharedPreferenceChangeListener { sharedPreferences: SharedPreferences, key: String? ->
 			if (key == "show_hints") {
 				oneTimeHintsEnabled = sharedPreferences.getBoolean("show_hints", true)
@@ -43,7 +38,7 @@ class HintsQueue(private val context: Context) {
 
 		//processQueue();
 		val hintClosed = DialogInterface.OnClickListener { _: DialogInterface?, _: Int -> }
-		hintDialog = AlertDialog.Builder(context)
+		hintDialog = AlertDialog.Builder(activity)
 			.setIcon(R.drawable.ic_info)
 			.setTitle(R.string.hint)
 			.setMessage("")
@@ -68,8 +63,8 @@ class HintsQueue(private val context: Context) {
 
 	private fun showHintDialog(hint: Message) {
 		synchronized(hintDialog) {
-			hintDialog.setTitle(context.getString(hint.titleResID))
-			hintDialog.setMessage(context.getText(hint.messageResID))
+			hintDialog.setTitle(activity.getString(hint.titleResID))
+			hintDialog.setMessage(activity.getText(hint.messageResID))
 			hintDialog.show()
 		}
 	}
