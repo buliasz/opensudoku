@@ -94,8 +94,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 
 	private val onCellsChangeListener = { if (isActive) update() }
 
-	override fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView, hintsQueue: HintsQueue?) {
-		super.initialize(context, controlPanel, game, board, hintsQueue)
+	override fun initialize(context: Context, controlPanel: IMControlPanel, game: SudokuGame, board: SudokuBoardView) {
+		super.initialize(context, controlPanel, game, board)
 		game.board.ensureOnChangeListener(onCellsChangeListener)
 	}
 

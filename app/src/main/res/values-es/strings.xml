@@ -77,11 +77,8 @@
     <string name="highlight_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas).</string>
     <string name="input_methods">Métodos de entrada</string>
     <string name="popup">Ventana emergente</string>
-    <string name="popup_summary">Editar el valor y las anotaciones de cada celda en una ventana emergente.</string>
     <string name="insert_on_tap">Insertar al tocar</string>
-    <string name="insert_on_tap_summary">Selecciona un número y luego pulsa en una celda para fijar ese valor o esa anotación.</string>
     <string name="select_on_tap">Seleccionar al tocar</string>
-    <string name="select_on_tap_summary">Muestra un pad que actúa como un teclado numérico estándar.</string>
     <string name="move_right_on_insert">Mover a la derecha</string>
     <string name="move_right_on_insert_summary">Mueve la selección de la celda una a la derecha cuando se presiona un botón.</string>
     <string name="select_on_tap_abbr">Seleccionar al tocar</string>

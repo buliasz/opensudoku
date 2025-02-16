@@ -70,13 +70,8 @@
 	</string>
     <string name="input_methods">Inmatningsläge</string>
     <string name="popup">Popup</string>
-    <string name="popup_summary">Redigera nummer och anteckning i en popup.</string>
     <string name="insert_on_tap">Infoga på kran</string>
-    <string name="insert_on_tap_summary">Välj nummer, sen klickar du på en ruta för att sätta nummret eller
-		anteckningen.
-	</string>
     <string name="select_on_tap">Välj genom att trycka på</string>
-    <string name="select_on_tap_summary">Visa det numeriska tangentbordet.</string>
     <string name="move_right_on_insert">Flytta automatiskt</string>
     <string name="move_right_on_insert_summary">Flytta till nästa nummer automatiskt.</string>
     <string name="select_on_tap_abbr">Välj genom att trycka på</string>

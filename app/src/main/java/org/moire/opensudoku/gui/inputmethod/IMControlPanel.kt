@@ -210,7 +210,7 @@ class IMControlPanel : LinearLayout {
 	}
 
 	private fun addInputMethod(methodIndex: Int, im: InputMethod) {
-		im.initialize(context, this, game, boardView, hintsQueue)
+		im.initialize(context, this, game, boardView)
 		_inputMethods.add(methodIndex, im)
 	}
 

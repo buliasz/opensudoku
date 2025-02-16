@@ -74,11 +74,8 @@
 	</string>
     <string name="input_methods">Modes de saisie</string>
     <string name="popup">Popup</string>
-    <string name="popup_summary">Éditer la valeur et les notes de la cellule dans une fenêtre contextuelle.</string>
     <string name="insert_on_tap">Toucher la cellule pour insérer</string>
-    <string name="insert_on_tap_summary">Sélectionnez le chiffre, puis la cellule pour indiquer s\'il s\'agit du chiffre ou de la note.</string>
     <string name="select_on_tap">Sélectionner au toucher</string>
-    <string name="select_on_tap_summary">Toucher la cellule pour la sélectionner. Utiliser le clavier tactile pour modifier la cellule sélectionnée.</string>
     <string name="move_right_on_insert">Déplacer à droite après la saisie</string>
     <string name="move_right_on_insert_summary">Déplace la sélection d\'une case vers la droite lorsqu\'un chiffre est sélectionné.</string>
     <string name="select_on_tap_abbr">Sélection au touché</string>

@@ -164,7 +164,6 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 				// initialize remaining node info
 				currentNode.columnHeader = linkedList[0][col]!!
 				currentNode.rowID = row
-				currentNode.colID = col
 			}
 		}
 

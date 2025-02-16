@@ -171,9 +171,7 @@
     <string name="theme_emerald">Изумруд</string>
     <string name="folder_already_exists">Папка с таким названием уже существует. Пожалуйста, выберите уникальное название.</string>
     <string name="highlight_directly_wrong_values">Подсвечивать нарушающие значения</string>
-    <string name="select_on_tap_summary">Нажатие на клетку выбирает ее. Используйте экранную клавиатуру, чтобы изменить значение в клетке.</string>
     <string name="highlight_wrong_values_summary">Выделять значения, которые не удовлетворяют конечному решению (пометки игнорируются).</string>
-    <string name="insert_on_tap_summary">Применять выбранное значение по нажатию на клетку.</string>
     <string name="fill_in_marks">Заполнить заметки</string>
     <string name="clear_all_marks">Очистить все заметки</string>
     <plurals name="n_puzzles">
@@ -258,7 +256,6 @@
     <string name="hint_strategy_naked_single">Голые одиночки</string>
     <string name="hint_strategy_locked_pair">Заблокированные пары</string>
     <string name="popup">Всплывающее окно</string>
-    <string name="popup_summary">Редактировать значение и заметки в клетке во всплывающем окне.</string>
     <string name="select_on_tap_abbr">Выбирать при нажатии на клетку</string>
     <string name="popup_abbr">Всплывающее окно при нажатии на клетку</string>
     <string name="insert_on_tap_abbr">Вставлять при нажатии на клетку</string>

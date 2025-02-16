@@ -73,11 +73,8 @@
 	</string>
     <string name="input_methods">Vstupní módy</string>
     <string name="popup">Popup</string>
-    <string name="popup_summary">Zadáte číslo a poznámku v popup okně.</string>
     <string name="insert_on_tap">Vložit na kohoutek</string>
-    <string name="insert_on_tap_summary">Vyberete číslo a pak už jen vyplňujete pole ťukáním.</string>
     <string name="select_on_tap">Vybrat klepnutím</string>
-    <string name="select_on_tap_summary">Standardní numerická klávesnice.</string>
     <string name="move_right_on_insert">Posun doprava</string>
     <string name="move_right_on_insert_summary">Posune buňku doprava po stisku klávesy.
 	</string>

@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.gui.inputmethod
@@ -21,6 +16,7 @@ package org.moire.opensudoku.gui.inputmethod
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
+import kotlin.jvm.java
 
 /**
  * This class is responsible for persisting of control panel's state.
@@ -30,13 +26,13 @@ class IMControlPanelStatePersister(context: Context) {
 
 	fun saveState(controlPanel: IMControlPanel) {
 		// save state of control panel itself
-		val cpState = StateBundle(preferences, PREFIX, true)
+		val cpState = StateBundle(preferences, javaClass.name, true)
 		cpState.putInt("activeMethodIndex", controlPanel.activeMethodIndex)
 		cpState.commit()
 
 		// save state of all input methods
 		for (im in controlPanel.inputMethods) {
-			val outState = StateBundle(preferences, "$PREFIX${im.inputMethodName}", true)
+			val outState = StateBundle(preferences, "${javaClass.name}${im.inputMethodName}", true)
 			im.onSaveState(outState)
 			outState.commit()
 		}
@@ -44,7 +40,7 @@ class IMControlPanelStatePersister(context: Context) {
 
 	fun restoreState(controlPanel: IMControlPanel) {
 		// restore state of control panel itself
-		val cpState = StateBundle(preferences, PREFIX, false)
+		val cpState = StateBundle(preferences, javaClass.name, false)
 		val methodId = cpState.getInt("activeMethodIndex", 0)
 		if (methodId != -1) {
 			controlPanel.activateInputMethod(methodId)
@@ -52,7 +48,7 @@ class IMControlPanelStatePersister(context: Context) {
 
 		// restore state of all input methods
 		for (im in controlPanel.inputMethods) {
-			val savedState = StateBundle(preferences, "$PREFIX${im.inputMethodName}", false)
+			val savedState = StateBundle(preferences, "${javaClass.name}${im.inputMethodName}", false)
 			im.onRestoreState(savedState)
 		}
 	}
@@ -77,8 +73,6 @@ class IMControlPanelStatePersister(context: Context) {
 
 		fun getLong(key: String, defValue: Long): Long = preferences.getLong(prefix + key, defValue)
 
-		fun getString(key: String, defValue: String?): String? = preferences.getString(prefix + key, defValue)
-
 		fun putInt(key: String, value: Int) {
 			check(isEditable) { "StateBundle is not editable" }
 			preferenceEditor!!.putInt(prefix + key, value)
@@ -93,9 +87,5 @@ class IMControlPanelStatePersister(context: Context) {
 			check(isEditable) { "StateBundle is not editable" }
 			preferenceEditor!!.commit()
 		}
-	}
-
-	companion object {
-		private val PREFIX = IMControlPanel::class.java.name
 	}
 }

@@ -21,6 +21,8 @@ import org.moire.opensudoku.game.GameSettings
 import java.util.LinkedList
 import java.util.Queue
 
+private const val PREF_FILE_NAME = "hints"
+
 class HintsQueue(private val activity: ThemedActivity) {
 	private val messages: Queue<Message>
 	private val hintDialog: AlertDialog
@@ -92,9 +94,5 @@ class HintsQueue(private val activity: ThemedActivity) {
 	private class Message {
 		var titleResID = 0
 		var messageResID = 0 //Object[] args;
-	}
-
-	companion object {
-		private const val PREF_FILE_NAME = "hints"
 	}
 }

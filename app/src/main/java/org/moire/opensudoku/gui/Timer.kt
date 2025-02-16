@@ -75,7 +75,6 @@ abstract class Timer(private var tickInterval: Long) : Handler(Looper.getMainLoo
 					postAtTime(this, nextStepTime)
 				} else {
 					isRunning = false
-					done()
 				}
 			}
 		}
@@ -129,10 +128,4 @@ abstract class Timer(private var tickInterval: Long) : Handler(Looper.getMainLoo
 	 * we will continue calling step().
 	 */
 	protected abstract fun step(): Boolean
-
-	/**
-	 * Subclasses may override this to handle completion of a run.
-	 */
-	protected fun done() {}
-
 }
