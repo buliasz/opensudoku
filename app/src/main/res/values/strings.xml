@@ -112,11 +112,8 @@
     <string name="highlight_wrong_values_summary">Highlight cells with incorrect value entries (pencil marks are ignored)</string>
     <string name="input_methods">Input Settings</string>
     <string name="popup">Pop-up</string>
-    <string name="popup_summary">Edit cell value and pencil marks in a popup.</string>
     <string name="insert_on_tap">Insert on cell tap</string>
-    <string name="insert_on_tap_summary">Apply selected key by just tapping on cell.</string>
     <string name="select_on_tap">Select on cell tap</string>
-    <string name="select_on_tap_summary">Tapping a cell selects it only. Use on-screen keyboard to modify the selected cell.</string>
     <string name="move_right_on_insert">Move right on value insert</string>
     <string name="move_right_on_insert_summary">Moves selection by one cell to the right when a value is applied.</string>
     <string name="select_on_tap_abbr">Select on cell tap</string>

@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.moire.opensudoku.gui.inputmethod
 
@@ -106,18 +101,18 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 
 	override fun createControlPanelView(abbrName: String): View {
 		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-		val controlPanel = inflater.inflate(R.layout.im_select_on_tap, parent, false)
+		val imPanelView = inflater.inflate(R.layout.im_select_on_tap, parent, false)
 
 		val numberButtons = HashMap<Int, NumberButton>()
-		numberButtons[1] = controlPanel.findViewById(R.id.button_1)
-		numberButtons[2] = controlPanel.findViewById(R.id.button_2)
-		numberButtons[3] = controlPanel.findViewById(R.id.button_3)
-		numberButtons[4] = controlPanel.findViewById(R.id.button_4)
-		numberButtons[5] = controlPanel.findViewById(R.id.button_5)
-		numberButtons[6] = controlPanel.findViewById(R.id.button_6)
-		numberButtons[7] = controlPanel.findViewById(R.id.button_7)
-		numberButtons[8] = controlPanel.findViewById(R.id.button_8)
-		numberButtons[9] = controlPanel.findViewById(R.id.button_9)
+		numberButtons[1] = imPanelView.findViewById(R.id.button_1)
+		numberButtons[2] = imPanelView.findViewById(R.id.button_2)
+		numberButtons[3] = imPanelView.findViewById(R.id.button_3)
+		numberButtons[4] = imPanelView.findViewById(R.id.button_4)
+		numberButtons[5] = imPanelView.findViewById(R.id.button_5)
+		numberButtons[6] = imPanelView.findViewById(R.id.button_6)
+		numberButtons[7] = imPanelView.findViewById(R.id.button_7)
+		numberButtons[8] = imPanelView.findViewById(R.id.button_8)
+		numberButtons[9] = imPanelView.findViewById(R.id.button_9)
 		val colorText: ColorStateList = makeTextColorStateList(boardView)
 		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
 		for (num in numberButtons.keys) {
@@ -131,21 +126,21 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		}
 		digitButtons = numberButtons
 
-		val clearButton = controlPanel.findViewById<IconButton>(R.id.button_clear)
+		val clearButton = imPanelView.findViewById<IconButton>(R.id.button_clear)
 		clearButton.tag = 0
 		clearButton.setOnClickListener(numberButtonClicked)
 		clearButton.backgroundTintList = colorBackground
 		clearButton.iconTint = colorText
 		this.clearButton = clearButton
 
-		enterNumberButton = controlPanel.findViewById<MaterialButton>(R.id.enter_number).apply {
+		enterNumberButton = imPanelView.findViewById<MaterialButton>(R.id.enter_number).apply {
 			tag = MODE_EDIT_VALUE
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorText
 		}
 
-		centralMarksButton = controlPanel.findViewById<MaterialButton>(R.id.central_mark).apply {
+		centralMarksButton = imPanelView.findViewById<MaterialButton>(R.id.central_mark).apply {
 			tag = MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
@@ -153,7 +148,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			isEnabled = !boardView.board.isEditMode
 		}
 
-		cornerMarksButton = controlPanel.findViewById<MaterialButton>(R.id.corner_mark).apply {
+		cornerMarksButton = imPanelView.findViewById<MaterialButton>(R.id.corner_mark).apply {
 			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
@@ -162,11 +157,12 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			isVisible = this@IMSelectOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
-		switchModeButton = controlPanel.findViewById<Button>(R.id.sot_switch_input_mode).apply {
+		switchModeButton = imPanelView.findViewById<Button>(R.id.sot_switch_input_mode).apply {
 			text = abbrName
+			isEnabled = controlPanel.isSwitchModeButtonEnabled
 		}
 
-		return controlPanel
+		return imPanelView
 	}
 
 	override fun onActivated() {

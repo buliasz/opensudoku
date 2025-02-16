@@ -119,6 +119,17 @@
 		<item>indirect</item>
 	</string-array>
 
+	<string-array name="input_modes_entries">
+		<item>@string/popup</item>
+		<item>@string/insert_on_tap</item>
+		<item>@string/select_on_tap</item>
+	</string-array>
+	<string-array name="input_modes_values" translatable="false">
+		<item>im_popup</item>
+		<item>insert_on_tap</item>
+		<item>select_on_tap</item>
+	</string-array>
+
 	<string-array name="import_strategy_list_texts">
 		<item>@string/import_strategy_no_duplicates</item>
 		<item>@string/import_strategy_clean</item>

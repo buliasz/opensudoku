@@ -299,7 +299,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		imInsertOnTap.highlightSimilar = viewModel.settings.isHighlightSimilar
 		imInsertOnTap.onSelectedNumberChangedListener = ::onSelectedNumberChangedListener
 
-		imSelectOnTap.isEnabled = viewModel.settings.isSelectOnTap
+		imSelectOnTap.isEnabled = viewModel.settings.isSelectOnTapEnabled
 		imSelectOnTap.isMoveCellSelectionOnPress = moveCellSelectionOnPress
 
 		imControlPanel.showDigitCount = viewModel.settings.isShowNumberTotals
