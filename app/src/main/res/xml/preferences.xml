@@ -92,24 +92,17 @@
 	<PreferenceCategory
 		android:title="@string/input_methods"
 		app:iconSpaceReserved="false">
-		<SwitchPreference
+		<MultiSelectListPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="true"
-			android:key="im_popup"
-			android:summary="@string/popup_summary"
-			android:title="@string/popup"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="true"
-			android:key="insert_on_tap"
-			android:summary="@string/insert_on_tap_summary"
-			android:title="@string/insert_on_tap"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="true"
-			android:key="select_on_tap"
-			android:summary="@string/select_on_tap_summary"
-			android:title="@string/select_on_tap"/>
+			android:defaultValue="@array/input_modes_values"
+			android:entries="@array/input_modes_entries"
+			android:entryValues="@array/input_modes_values"
+			android:key="selected_input_modes"
+			android:title="Enable input modes"
+			android:dialogTitle="Enable input modes you want to use"
+			android:summary="Choose which input modes do you want to be able to switch between during the game play."
+			app:useSimpleSummaryProvider="true"
+			/>
 		<SwitchPreference
 			app:iconSpaceReserved="false"
 			android:defaultValue="true"

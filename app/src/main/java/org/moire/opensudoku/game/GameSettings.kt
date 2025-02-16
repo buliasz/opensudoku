@@ -49,6 +49,7 @@ private const val FILL_IN_MARKS_ENABLED = "fill_in_marks_enabled"
 private const val BELL_ENABLED = "bell_enabled"
 private const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 private const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
+private const val SELECTED_INPUT_MODES = "selected_input_modes"
 private const val IM_POPUP = "im_popup"
 private const val INSERT_ON_TAP = "insert_on_tap"
 private const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
@@ -108,16 +109,18 @@ class GameSettings(applicationContext: Context) {
         get() = preferences.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
     val isMoveCellSelectionOnPress
         get() = preferences.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
+    val selectedInputModes
+        get() = preferences.getStringSet(SELECTED_INPUT_MODES, setOf(IM_POPUP, INSERT_ON_TAP, SELECT_ON_TAP))
     val isPopupEnabled
-        get() = preferences.getBoolean(IM_POPUP, true)
+        get() = selectedInputModes?.contains(IM_POPUP) != false
     val isInsertOnTapEnabled
-        get() = preferences.getBoolean(INSERT_ON_TAP, true)
+        get() = selectedInputModes?.contains(INSERT_ON_TAP) != false
+    val isSelectOnTapEnabled
+        get() = selectedInputModes?.contains(SELECT_ON_TAP) != false
     val isBidirectionalSelection
         get() = preferences.getBoolean(BIDIRECTIONAL_SELECTION, true)
     val isHighlightSimilar
         get() = preferences.getBoolean(HIGHLIGHT_SIMILAR, true)
-    val isSelectOnTap
-        get() = preferences.getBoolean(SELECT_ON_TAP, true)
     val isShowNumberTotals
         get() = preferences.getBoolean(SHOW_NUMBER_TOTALS, false)
     val doubleMarksEnabled
