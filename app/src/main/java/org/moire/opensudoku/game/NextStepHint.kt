@@ -41,6 +41,7 @@ import org.moire.opensudoku.game.nextstep.NextStepNakedSingle
 import org.moire.opensudoku.game.nextstep.NextStepNakedTriple
 import org.moire.opensudoku.game.nextstep.NextStepObsoleteCandidate
 import org.moire.opensudoku.game.nextstep.NextStepPointingPairTriple
+import org.moire.opensudoku.game.nextstep.NextStepRemotePair
 import org.moire.opensudoku.game.nextstep.NextStepTurbot2StringKite
 import org.moire.opensudoku.game.nextstep.NextStepTurbotCrane
 import org.moire.opensudoku.game.nextstep.NextStepTurbotSkyscraper
@@ -145,6 +146,10 @@ class NextStepHint(private val context: Context,
 
 		// check for X-Wing -> Fish Basic Group with size 2
 		nextStep = NextStepFish2nXWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for Remote Pair
+		nextStep = NextStepRemotePair(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Turbot Skyscraper

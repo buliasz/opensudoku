@@ -380,6 +380,10 @@
     <string name="hint_strategy_empty_rectangle_pair"> ⊞ Pair ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_box"> ⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle_cell"> ⊞ Cell ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_remote_pair">Remote Pair</string>
+	<string name="hint_strategy_remote_pair_houses"> ⊞ Chain houses ➠ %1$s</string>
+	<string name="hint_strategy_remote_pair_chain"> ⊞ Chain cells ➠ %1$s</string>
+	<string name="hint_strategy_remote_pair_cells"> ⊞ Remote pair ➠ %1$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>

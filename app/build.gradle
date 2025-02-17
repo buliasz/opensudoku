@@ -17,53 +17,53 @@ apply plugin: 'org.jetbrains.kotlin.android'
 
 android {
 	defaultConfig {
-		applicationId 'org.moire.opensudoku'
-		minSdk 26
-		targetSdk 34
-		versionCode 20250227
-		versionName '4.3.11'
+		applicationId = 'org.moire.opensudoku'
+		minSdk = 26
+		targetSdk = 34
+		versionCode = 20250227
+		versionName = '4.3.11'
 
-		vectorDrawables.useSupportLibrary true
+		vectorDrawables.useSupportLibrary = true
 	}
 
 	buildTypes {
 		release {
 			// This is the release version
-			minifyEnabled true
-			shrinkResources true
+			minifyEnabled = true
+			shrinkResources = true
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-			ndk.debugSymbolLevel 'FULL'
+			ndk.debugSymbolLevel = 'FULL'
 		}
 		debug {
 			// This is a debug version
 			// - it will not override a release version
 			// - it can be installed in parallel to a release version on a device
 			// - it use the release applicationId, but with an suffix '-DEBUG'
-			minifyEnabled false
-			shrinkResources false
+			minifyEnabled = false
+			shrinkResources = false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-			versionNameSuffix '-DBG'
-			applicationIdSuffix '.debug'
+			versionNameSuffix = '-DBG'
+			applicationIdSuffix = '.debug'
 		}
 		demo {
 			// This is a demo version, can be also used for BETA or RC or TEST versions
 			// - it will not override a release version
 			// - it can be installed in parallel to a release version on a device
 			// - it use the release applicationId, but with an suffix '-DEMO'
-			minifyEnabled true
-			shrinkResources true
+			minifyEnabled = true
+			shrinkResources = true
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-			versionNameSuffix '-DMO'
-			applicationIdSuffix '.demo'
-			signingConfig signingConfigs.debug
+			versionNameSuffix = '-DMO'
+			applicationIdSuffix = '.demo'
+			signingConfig = signingConfigs.debug
 		}
 	}
 
 
 	compileOptions {
-		encoding 'UTF-8'
-		sourceCompatibility JavaVersion.VERSION_17
-		targetCompatibility JavaVersion.VERSION_17
+		encoding = 'UTF-8'
+		sourceCompatibility = JavaVersion.VERSION_17
+		targetCompatibility = JavaVersion.VERSION_17
 	}
 	kotlinOptions {
 		jvmTarget = '17'
@@ -77,14 +77,14 @@ android {
 		}
 	}
 
-	namespace 'org.moire.opensudoku'
+	namespace = 'org.moire.opensudoku'
 	lint {
-		checkReleaseBuilds false
+		checkReleaseBuilds = false
 	}
 	buildFeatures {
-		buildConfig true
+		buildConfig = true
 	}
-	compileSdk 34
+	compileSdk = 34
 }
 
 dependencies {
