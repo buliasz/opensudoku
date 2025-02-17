@@ -65,6 +65,7 @@
  * 	- Naked Quad -> Naked Group with size 4
  * 	- Hidden Quad -> Hidden Group with size 4
  * 	- X-Wing -> Fish Basic Group with size 2
+ * 	- Remote Pair
  *  - Turbot Skyscraper
  *  - Turbot 2-String-Kite
  *  - Turbot Crane
