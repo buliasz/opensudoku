@@ -174,6 +174,7 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 	}
 
 	override fun setTag(tag: Any) {
+		@Suppress("UsePropertyAccessSyntax")
 		super.setTag(tag)
 		invalidate()
 	}

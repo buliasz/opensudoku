@@ -236,7 +236,7 @@
     <string name="user_note_value">valor da nota do usuário</string>
     <string name="scan_puzzle">Puzzle de varredura</string>
     <plurals name="n_puzzles">
-        <item quantity="one">Um quebra-cabeça</item>
+        <item quantity="one">%d quebra-cabeça</item>
         <item quantity="many">%d de quebra-cabeças</item>
         <item quantity="other">%d quebra cabeças</item>
     </plurals>

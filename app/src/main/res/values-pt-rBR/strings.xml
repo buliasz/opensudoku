@@ -271,7 +271,7 @@
     <string name="puzzle_value_current">Valores atuais</string>
     <string name="sound">Som</string>
     <plurals name="n_puzzles">
-        <item quantity="one">Um quebra-cabeça</item>
+        <item quantity="one">%d quebra-cabeça</item>
         <item quantity="many">%d de quebra-cabeças</item>
         <item quantity="other">%d quebra-cabeças</item>
     </plurals>

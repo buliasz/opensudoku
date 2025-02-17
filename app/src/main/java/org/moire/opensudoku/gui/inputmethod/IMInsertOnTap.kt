@@ -25,7 +25,6 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.HintsQueue
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle

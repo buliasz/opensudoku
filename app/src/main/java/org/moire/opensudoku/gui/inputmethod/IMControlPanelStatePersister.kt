@@ -16,7 +16,6 @@ package org.moire.opensudoku.gui.inputmethod
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
-import kotlin.jvm.java
 
 /**
  * This class is responsible for persisting of control panel's state.
