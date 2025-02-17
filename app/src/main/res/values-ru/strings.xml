@@ -175,7 +175,7 @@
     <string name="fill_in_marks">Заполнить заметки</string>
     <string name="clear_all_marks">Очистить все заметки</string>
     <plurals name="n_puzzles">
-        <item quantity="one">Один пазл</item>
+        <item quantity="one">%d пазл</item>
         <item quantity="few">%d пазла</item>
         <item quantity="many">%d пазлов</item>
         <item quantity="other">%d пазлов</item>
