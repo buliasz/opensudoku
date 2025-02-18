@@ -23,7 +23,6 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.animation.AlphaAnimation
 import android.view.animation.Animation
-import androidx.annotation.ColorInt
 import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
@@ -91,19 +90,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	 * Callback invoked when cell is selected. Cell selection can change without user interaction.
 	 */
 	internal lateinit var onCellSelectedListener: (Cell?) -> Unit
-	private val linePaint = Paint()
-	private val sectorLinePaint = Paint()
-	private val text = Paint()
-	private val textReadOnly = Paint()
-	private val textSecondary = Paint()
-	private val textTouched = Paint()
-	private val textFocused = Paint()
-	private val textHighlighted = Paint()
-	private val textMark = Paint()
-	private val textMarkSecondary = Paint()
-	private val textMarkTouched = Paint()
-	private val textMarkFocused = Paint()
-	private val textMarkHighlighted = Paint()
 
 	/**
 	 * Stores the background and foreground paints for each cell so they can be drawn
@@ -115,20 +101,34 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	 * in the fourth ([3]) column.
 	 */
 	private var paints: Array<Array<Array<Paint>>>
+	val value = Paint()
+	val textMark = Paint()
+	val textFocused = Paint()
+	val textMarkFocused = Paint()
+	val textHighlighted = Paint()
+	val textMarkHighlighted = Paint()
+	val textReadOnly = Paint()
+	val textEvenCells = Paint()
+	val textEvenCellsMarks = Paint()
+	val textTouched = Paint()
+	val textTouchedMarks = Paint()
+	val textInvalid = Paint()
+	val background = Paint()
+	val backgroundEvenCells = Paint()
+	val backgroundReadOnly = Paint()
+	val backgroundTouched = Paint()
+	val backgroundHighlighted = Paint()
+	val backgroundInvalid = Paint()
+	val selectedCellFrame = Paint()
+	val line = Paint()
+	val sectorLine = Paint()
+
+	private val bounds = Rect()
+
 	private var numberLeft = 0
 	private var numberTop = 0
 	private var marksTop = 0f
 	private var sectorLineWidth = 0
-	private val background = Paint()
-	private val backgroundSecondary = Paint()
-	private val backgroundReadOnly = Paint()
-	private val backgroundTouched = Paint()
-	private val backgroundFocused = Paint()
-	private val backgroundHighlighted = Paint()
-	private val textInvalid = Paint()
-	private val backgroundInvalid = Paint()
-	private val bounds = Rect()
-	private val paint = Paint()
 
 	/** Move the cell focus to the right if a value (not mark) is entered  */
 	internal var moveCellSelectionOnPress = false
@@ -136,19 +136,19 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	init {
 		isFocusable = true
 		isFocusableInTouchMode = true
-		text.isAntiAlias = true
+		value.isAntiAlias = true
 		textReadOnly.isAntiAlias = true
 		textInvalid.isAntiAlias = true
-		textSecondary.isAntiAlias = true
+		textEvenCells.isAntiAlias = true
 		textTouched.isAntiAlias = true
 		textFocused.isAntiAlias = true
 		textHighlighted.isAntiAlias = true
 		textMark.isAntiAlias = true
-		textMarkSecondary.isAntiAlias = true
+		textEvenCellsMarks.isAntiAlias = true
 		textMarkFocused.isAntiAlias = true
-		textMarkTouched.isAntiAlias = true
+		textTouchedMarks.isAntiAlias = true
 		textMarkHighlighted.isAntiAlias = true
-		paints = Array(9) { Array(9) { arrayOf(background, text, textMark) } }
+		paints = Array(9) { Array(9) { arrayOf(background, value, textMark) } }
 		setAllColorsFromThemedContext(context)
 		contentDescription = context.getString(R.string.sudoku_board_widget)
 	}
@@ -168,7 +168,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// draw cells
 		var cellLeft: Int
 		var cellTop: Int
-		val numberAscent = text.ascent()
+		val numberAscent = value.ascent()
 		val marksAscent = textMark.ascent()
 		if (highlightIndirectlyWrongValues) {
 			board.solutionCount // make sure solution is known for cells to use for highlighting
@@ -177,20 +177,20 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			for (col in 0..8) {
 				// Default colours for ordinary cells
 				paints[row][col][0] = background
-				paints[row][col][1] = text
+				paints[row][col][1] = value
 				paints[row][col][2] = textMark
 				val cell = board.getCell(row, col)
 
 				// Even boxes
-				if (backgroundSecondary.color != Color.TRANSPARENT) {
+				if (backgroundEvenCells.color != Color.TRANSPARENT) {
 					val boxNumber = row / 3 + col / 3 + 1 // 1-based
 					if (boxNumber % 2 == 0) {
-						paints[row][col][0] = backgroundSecondary
-						paints[row][col][1] = textSecondary
-						paints[row][col][2] = textMarkSecondary
+						paints[row][col][0] = backgroundEvenCells
+						paints[row][col][1] = textEvenCells
+						paints[row][col][2] = textEvenCellsMarks
 					} else {
 						paints[row][col][0] = background
-						paints[row][col][1] = text
+						paints[row][col][1] = value
 						paints[row][col][2] = textMark
 					}
 				}
@@ -227,7 +227,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				) {
 					paints[row][col][0] = backgroundTouched
 					paints[row][col][1] = textTouched
-					paints[row][col][2] = textMarkTouched
+					paints[row][col][2] = textTouchedMarks
 				}
 
 				// Draw the cell background
@@ -289,14 +289,14 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 					// The stroke is drawn half inside and half outside the given cell. Compensate by adjusting the cell's bounds by half the
 					// stroke width to move it entirely inside the cell.
-					val halfStrokeWidth = backgroundFocused.strokeWidth / 2
-					backgroundFocused.alpha = 128
+					val halfStrokeWidth = selectedCellFrame.strokeWidth / 2
+					selectedCellFrame.alpha = 128
 					canvas.drawRect(
 						cellLeft + halfStrokeWidth,
 						cellTop + halfStrokeWidth,
 						cellLeft + cellWidth - halfStrokeWidth,
 						cellTop + cellHeight - halfStrokeWidth,
-						backgroundFocused
+						selectedCellFrame
 					)
 				}
 			}
@@ -305,13 +305,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// draw vertical lines
 		for (c in 0..9) {
 			val x = c * cellWidth + paddingLeft
-			canvas.drawLine(x, paddingTop.toFloat(), x, height.toFloat(), linePaint)
+			canvas.drawLine(x, paddingTop.toFloat(), x, height.toFloat(), line)
 		}
 
 		// draw horizontal lines
 		for (rowIndex in 0..9) {
 			val y = rowIndex * cellHeight + paddingTop
-			canvas.drawLine(paddingLeft.toFloat(), y, width.toFloat(), y, linePaint)
+			canvas.drawLine(paddingLeft.toFloat(), y, width.toFloat(), y, line)
 		}
 		val sectorLineWidth1 = sectorLineWidth / 2
 		val sectorLineWidth2 = sectorLineWidth1 + sectorLineWidth % 2
@@ -320,13 +320,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		var c = 0
 		while (c <= 9) {
 			val x = c * cellWidth + paddingLeft
-			canvas.drawRect(x - sectorLineWidth1, paddingTop.toFloat(), x + sectorLineWidth2, height.toFloat(), sectorLinePaint)
+			canvas.drawRect(x - sectorLineWidth1, paddingTop.toFloat(), x + sectorLineWidth2, height.toFloat(), sectorLine)
 			c += 3
 		}
 		var r = 0
 		while (r <= 9) {
 			val y = r * cellHeight + paddingTop
-			canvas.drawRect(paddingLeft.toFloat(), y - sectorLineWidth1, width.toFloat(), y + sectorLineWidth2, sectorLinePaint)
+			canvas.drawRect(paddingLeft.toFloat(), y - sectorLineWidth1, width.toFloat(), y + sectorLineWidth2, sectorLine)
 			r += 3
 		}
 	}
@@ -360,6 +360,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			return
 		}
 
+		val paint = Paint()
 		paint.set(paintSrc)
 		paint.textAlign = placement.textAlign
 		val marksText = marks.joinToString("")
@@ -400,130 +401,42 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 	fun setAllColorsFromThemedContext(context: Context) {
 		// Grid lines
-		setLineColor(MaterialColors.getColor(context, R.attr.colorLine, Color.BLACK))
-		setSectorLineColor(MaterialColors.getColor(context, R.attr.colorSectorLine, Color.BLACK))
+		line.color = MaterialColors.getColor(context, R.attr.colorLine, Color.BLACK)
+		sectorLine.color = MaterialColors.getColor(context, R.attr.colorSectorLine, Color.BLACK)
 
 		// Normal cell
-		setTextColor(MaterialColors.getColor(context, R.attr.colorText, Color.BLACK))
-		setTextColorMarks(MaterialColors.getColor(context, R.attr.colorMarksText, Color.BLACK))
+		value.color = MaterialColors.getColor(context, R.attr.colorValueText, Color.BLACK)
+		textMark.color = MaterialColors.getColor(context, R.attr.colorMarksText, Color.BLACK)
 		background.color = MaterialColors.getColor(context, R.attr.colorBackground, Color.WHITE)
 
 		// Default view behaviour is to highlight a view that has the focus. This highlights the entire board and leads to incorrect colours.
 		defaultFocusHighlightEnabled = false
 
 		// Read-only cell
-		colorReadOnlyText = MaterialColors.getColor(context, R.attr.colorReadOnlyText, Color.WHITE)
-		colorReadOnlyBackground = MaterialColors.getColor(context, R.attr.colorReadOnlyBackground, Color.RED)
+		textReadOnly.color = MaterialColors.getColor(context, R.attr.colorReadOnlyText, Color.WHITE)
+		backgroundReadOnly.color = MaterialColors.getColor(context, R.attr.colorReadOnlyBackground, Color.RED)
 
 		// Even 3x3 boxes
-		setTextColorEven(MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK))
-		setTextColorMarksEven(MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK))
-		setBackgroundColorEven(MaterialColors.getColor(context, R.attr.colorEvenBackground, Color.TRANSPARENT))
+		textEvenCells.color = MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK)
+		textEvenCellsMarks.color = MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK)
+		backgroundEvenCells.color = MaterialColors.getColor(context, R.attr.colorEvenBackground, Color.TRANSPARENT)
 
 		// Touched
-		setTextColorTouched(MaterialColors.getColor(context, R.attr.colorTouchedText, Color.BLACK))
-		setTextColorMarksTouched(MaterialColors.getColor(context, R.attr.colorTouchedMarksText, Color.BLACK))
-		setBackgroundColorTouched(MaterialColors.getColor(context, R.attr.colorTouchedBackground, Color.WHITE))
+		textTouched.color = MaterialColors.getColor(context, R.attr.colorTouchedText, Color.BLACK)
+		textTouchedMarks.color = MaterialColors.getColor(context, R.attr.colorTouchedMarksText, Color.BLACK)
+		backgroundTouched.color = MaterialColors.getColor(context, R.attr.colorTouchedBackground, Color.WHITE)
 
 		// Selected / focused
-		setBackgroundColorSelected(MaterialColors.getColor(context, R.attr.colorSelectedBackground, Color.WHITE))
+		selectedCellFrame.color = (MaterialColors.getColor(context, R.attr.colorSelectedCellFrame, Color.WHITE))
 
 		// Highlighted cell
-		colorHighlightedText = MaterialColors.getColor(context, R.attr.colorHighlightedText, Color.WHITE)
-		setTextColorMarksHighlighted(MaterialColors.getColor(context, R.attr.colorHighlightedMarksText, Color.WHITE))
-		colorHighlightedBackground = MaterialColors.getColor(context, R.attr.colorHighlightedBackground, Color.BLACK)
+		backgroundHighlighted.color = MaterialColors.getColor(context, R.attr.colorHighlightedBackground, Color.WHITE)
+		textHighlighted.color = MaterialColors.getColor(context, R.attr.colorHighlightedText, Color.BLACK)
+		textMarkHighlighted.color = MaterialColors.getColor(context, R.attr.colorHighlightedMarksText, Color.BLACK)
 
 		// Invalid values
-		setTextColorError(MaterialColors.getColor(context, R.attr.colorInvalidText, Color.WHITE))
-		setBackgroundColorError(MaterialColors.getColor(context, R.attr.colorInvalidBackground, Color.BLACK))
-	}
-
-	fun setLineColor(@ColorInt color: Int) {
-		linePaint.color = color
-	}
-
-	fun setSectorLineColor(@ColorInt color: Int) {
-		sectorLinePaint.color = color
-	}
-
-	fun setTextColor(@ColorInt color: Int) {
-		text.color = color
-	}
-
-	fun setTextColorMarks(@ColorInt color: Int) {
-		textMark.color = color
-	}
-
-	override fun setBackgroundColor(@ColorInt color: Int) {
-		background.color = color
-	}
-
-	@get:ColorInt
-	var colorReadOnlyText: Int
-		get() = textReadOnly.color
-		set(color) {
-			textReadOnly.color = color
-		}
-
-	fun setBackgroundColorEven(@ColorInt color: Int) {
-		backgroundSecondary.color = color
-	}
-
-	@get:ColorInt
-	var colorReadOnlyBackground: Int
-		get() = backgroundReadOnly.color
-		set(color) {
-			backgroundReadOnly.color = color
-		}
-
-	fun setBackgroundColorTouched(@ColorInt color: Int) {
-		backgroundTouched.color = color
-	}
-
-	fun setBackgroundColorSelected(@ColorInt color: Int) {
-		backgroundFocused.color = color
-	}
-
-	@get:ColorInt
-	var colorHighlightedBackground: Int
-		get() = backgroundHighlighted.color
-		set(color) {
-			backgroundHighlighted.color = color
-		}
-
-	@get:ColorInt
-	var colorHighlightedText: Int
-		get() = textHighlighted.color
-		set(color) {
-			textHighlighted.color = color
-		}
-
-	fun setTextColorMarksHighlighted(@ColorInt color: Int) {
-		textMarkHighlighted.color = color
-	}
-
-	fun setTextColorEven(@ColorInt color: Int) {
-		textSecondary.color = color
-	}
-
-	fun setTextColorMarksEven(@ColorInt color: Int) {
-		textMarkSecondary.color = color
-	}
-
-	fun setTextColorTouched(@ColorInt color: Int) {
-		textTouched.color = color
-	}
-
-	fun setTextColorMarksTouched(@ColorInt color: Int) {
-		textMarkTouched.color = color
-	}
-
-	fun setTextColorError(@ColorInt color: Int) {
-		textInvalid.color = color
-	}
-
-	fun setBackgroundColorError(@ColorInt color: Int) {
-		backgroundInvalid.color = color
+		textInvalid.color = MaterialColors.getColor(context, R.attr.colorInvalidText, Color.WHITE)
+		backgroundInvalid.color = MaterialColors.getColor(context, R.attr.colorInvalidBackground, Color.BLACK)
 	}
 
 	fun setGame(game: SudokuGame) {
@@ -601,29 +514,29 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		cellHeight = (height - paddingTop - paddingBottom) / 9.0f
 		setMeasuredDimension(width, height)
 		val cellTextSize = cellHeight * 0.75f
-		text.textSize = cellTextSize
+		value.textSize = cellTextSize
 		textReadOnly.textSize = cellTextSize
 		textInvalid.textSize = cellTextSize
-		textSecondary.textSize = cellTextSize
+		textEvenCells.textSize = cellTextSize
 		textTouched.textSize = cellTextSize
 		textFocused.textSize = cellTextSize
 		textHighlighted.textSize = cellTextSize
 
 		// compute offsets in each cell to center the rendered number
-		numberLeft = ((cellWidth - text.measureText("9")) / 2).toInt()
-		numberTop = ((cellHeight - text.textSize) / 2).toInt()
+		numberLeft = ((cellWidth - value.measureText("9")) / 2).toInt()
+		numberTop = ((cellHeight - value.textSize) / 2).toInt()
 
 		// add some offset because in some resolutions marks are cut-off in the top
 		marksTop = cellHeight / 50.0f
 		val marksTextSize = (cellHeight - marksTop * 2) / 3.0f
 		textMark.textSize = marksTextSize
-		textMarkSecondary.textSize = marksTextSize
+		textEvenCellsMarks.textSize = marksTextSize
 		textMarkFocused.textSize = marksTextSize
-		textMarkTouched.textSize = marksTextSize
+		textTouchedMarks.textSize = marksTextSize
 		textMarkHighlighted.textSize = marksTextSize
 		sectorLineWidth = computeSectorLineWidth(width, height)
-		backgroundFocused.style = Paint.Style.STROKE
-		backgroundFocused.strokeWidth = sectorLineWidth.toFloat()
+		selectedCellFrame.style = Paint.Style.STROKE
+		selectedCellFrame.strokeWidth = sectorLineWidth.toFloat()
 	}
 
 	private fun computeSectorLineWidth(widthInPx: Int, heightInPx: Int): Int {

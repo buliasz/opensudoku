@@ -69,9 +69,9 @@
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
-			android:defaultValue="@color/default_colorText"
-			android:key="custom_theme_colorText"
-			android:title="@string/default_colorText"
+			android:defaultValue="@color/default_colorValueText"
+			android:key="custom_theme_colorValueText"
+			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -96,7 +96,7 @@
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorReadOnlyText"
 			android:key="custom_theme_colorReadOnlyText"
-			android:title="@string/default_colorText"
+			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -116,7 +116,7 @@
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedText"
 			android:key="custom_theme_colorTouchedText"
-			android:title="@string/default_colorText"
+			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -154,7 +154,7 @@
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedText"
 			android:key="custom_theme_colorHighlightedText"
-			android:title="@string/default_colorText"
+			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -181,7 +181,7 @@
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorTextError"
 			android:key="custom_theme_colorTextError"
-			android:title="@string/default_colorText"
+			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
@@ -198,14 +198,14 @@
 		app:iconSpaceReserved="false">
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
-			android:defaultValue="@color/default_colorText"
+			android:defaultValue="@color/default_colorValueText"
 			android:key="custom_theme_colorEvenText"
-			android:title="@string/default_colorText"
+			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
-			android:defaultValue="@color/default_colorText"
+			android:defaultValue="@color/default_colorValueText"
 			android:key="custom_theme_colorEvenMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>

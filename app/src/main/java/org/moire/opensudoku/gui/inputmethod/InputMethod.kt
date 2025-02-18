@@ -18,7 +18,6 @@ import android.view.View
 import android.widget.Button
 import androidx.annotation.ColorInt
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
@@ -26,6 +25,8 @@ import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle
 import kotlin.math.ceil
+
+const val COLOR_DIM_FACTOR = 0.33
 
 /**
  * Base class for several input methods used to edit puzzle contents.
@@ -141,15 +142,13 @@ abstract class InputMethod {
 				intArrayOf()
 			)
 
-			// No more of this number should be entered, use the same color as given digits
-			val allNumbersPlacedColor = boardView.colorReadOnlyText
-
 			// The number being entered, or highlighted, so use the same colour as highlighted digits
-			val checkedColor = boardView.colorHighlightedText
-			val enabledColor = MaterialColors.getColor(boardView, com.google.android.material.R.attr.colorOnBackground)
-			val disabledColor: Int = setAlpha(MaterialColors.getColor(boardView, com.google.android.material.R.attr.colorOnSurface), 0.12f)
+			val allNumbersPlacedText = setAlpha(boardView.textReadOnly.color, COLOR_DIM_FACTOR)
+			val selectedText = boardView.textHighlighted.color
+			val notSelectedText = boardView.value.color
+			val disabledText: Int = setAlpha(boardView.textReadOnly.color, COLOR_DIM_FACTOR)
 			val colors = intArrayOf(
-				allNumbersPlacedColor, checkedColor, enabledColor, disabledColor
+				allNumbersPlacedText, selectedText, notSelectedText, disabledText
 			)
 			return ColorStateList(states, colors)
 		}
@@ -174,16 +173,12 @@ abstract class InputMethod {
 				intArrayOf()
 			)
 
-			// No more of this number should be entered, so use the same color as given digits
-			val allNumbersPlacedColor = boardView.colorReadOnlyBackground
-
 			// The number being entered, or highlighted, so use the same colour as highlighted digits
-			val checkedColor = boardView.colorHighlightedBackground
-			val enabledColor = MaterialColors.getColor(boardView, android.R.attr.colorBackground)
-			val disabledColor: Int = setAlpha(MaterialColors.getColor(boardView, com.google.android.material.R.attr.colorOnSurface), 0.12f)
-			val colors = intArrayOf(
-				allNumbersPlacedColor, checkedColor, enabledColor, disabledColor
-			)
+			val allNumbersPlacedBackground = boardView.backgroundReadOnly.color
+			val selectedBackground = boardView.backgroundHighlighted.color
+			val notSelectedBackground = boardView.backgroundReadOnly.color
+			val disabledBackground = boardView.background.color
+			val colors = intArrayOf(allNumbersPlacedBackground, selectedBackground, notSelectedBackground, disabledBackground)
 			return ColorStateList(states, colors)
 		}
 
@@ -195,10 +190,10 @@ abstract class InputMethod {
 		 * @return The adjusted color
 		 */
 		@ColorInt
-		private fun setAlpha(@ColorInt color: Int, @Suppress("SameParameterValue") alphaPct: Float): Int {
-			var alpha = color ushr 24
-			alpha = ceil((alpha * alphaPct).toDouble()).toInt()
-			return color and 0x00ffffff or (alpha shl 24)
+		private fun setAlpha(@ColorInt color: Int, @Suppress("SameParameterValue") alphaPct: Double): Int {
+			val colorOnly = color and 0x00ffffff
+			val alphaShifted = ceil(alphaPct * 0xFF).toInt() shl 24
+			return colorOnly or alphaShifted
 		}
 	}
 }

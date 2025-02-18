@@ -154,7 +154,7 @@
     <string name="screen_custom_theme_summary_disabled">Pro povolení této sekce je nutné vybrat \"Vlastní motiv\" v nastavení \"Motiv\"</string>
     <string name="default_colorLine">Mřížka</string>
     <string name="default_colorSectorLine">Okraj sektoru</string>
-    <string name="default_colorText">Text</string>
+    <string name="default_colorValueText">Text</string>
     <string name="default_colorMarksText">Poznámky</string>
     <string name="default_colorBackground">Hlavní pozadí</string>
     <string name="solve_puzzle">Ukázat řešení</string>

@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.gui.fragments
@@ -33,6 +28,8 @@ import androidx.preference.Preference
 import androidx.preference.Preference.SummaryProvider
 import androidx.preference.PreferenceFragmentCompat
 import org.moire.opensudoku.R
+import org.moire.opensudoku.utils.MODE_DARK
+import org.moire.opensudoku.utils.MODE_LIGHT
 import org.moire.opensudoku.utils.ThemeUtils
 
 class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnSharedPreferenceChangeListener {
@@ -92,11 +89,11 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 		when (key) {
 			getString(R.string.dark_mode_key) -> {
 				val mode = sharedPreferences.getString(key, "system")
-				if ("light" == mode) {
+				if (mode == MODE_LIGHT) {
 					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
 					return
 				}
-				if ("dark" == mode) {
+				if (mode == MODE_DARK) {
 					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
 					return
 				}
@@ -114,11 +111,11 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
 				} else {
 					when (sharedPreferences.getString("ui_mode", "system")) {
-						"light" -> {
+						MODE_LIGHT -> {
 							AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
 						}
 
-						"dark" -> {
+						MODE_DARK -> {
 							AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
 						}
 

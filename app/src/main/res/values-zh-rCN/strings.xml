@@ -150,7 +150,7 @@
     <string name="screen_custom_theme_summary_disabled">在上面的“主题”设置中选择“自定义主题”来启用这个功能。</string>
     <string name="default_colorLine">单元格界线</string>
     <string name="default_colorSectorLine">盒子界线</string>
-    <string name="default_colorText">文本</string>
+    <string name="default_colorValueText">文本</string>
     <string name="default_colorMarksText">笔记文本</string>
     <string name="default_colorBackground">原始背景</string>
     <string name="solve_puzzle">解开谜题</string>

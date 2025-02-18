@@ -149,7 +149,7 @@
     <string name="screen_custom_theme_summary_disabled">Wählen Sie \"Eigenes Thema\" in der Themenauswahl, um diese Einstellungen zu aktivieren.</string>
     <string name="default_colorLine">Zellrahmen</string>
     <string name="default_colorSectorLine">Boxrahmen</string>
-    <string name="default_colorText">Eingefügte Zahl</string>
+    <string name="default_colorValueText">Eingefügte Zahl</string>
     <string name="default_colorMarksText">Kandidatentext</string>
     <string name="default_colorBackground">Hintergrund</string>
     <string name="resume">Fortsetzen</string>

@@ -205,7 +205,7 @@
     <string name="highlight_similar_cells">ஒத்த செல்களை முன்னிலைப்படுத்தவும்</string>
     <string name="theme_inverted_high_contrast">தலைகீழ் உயர் மாறுபாடு</string>
     <string name="default_colorSectorLine">பெட்டி எல்லை</string>
-    <string name="default_colorText">உரை</string>
+    <string name="default_colorValueText">உரை</string>
     <string name="puzzle_has_no_solution">இந்த புதிருக்கு தீர்வு இல்லை.</string>
     <string name="puzzle_has_multiple_solutions">இது பல தீர்வுகளைக் கொண்டிருப்பதால் இது தவறான புதிர்.</string>
     <string name="hint_confirm">இது தேர்ந்தெடுக்கப்பட்ட கலத்திற்கான சரியான மதிப்பை நிரப்பும். நீங்கள் தொடர விரும்புகிறீர்களா?</string>

@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 @file:Suppress("HardCodedStringLiteral")
@@ -28,7 +23,6 @@ import android.graphics.Color
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
@@ -52,12 +46,15 @@ object CustomTheme {
 	const val COLOR_READ_ONLY_TEXT = "custom_theme_colorReadOnlyText"
 	const val COLOR_SECTOR_LINE = "custom_theme_colorSectorLine"
 	const val COLOR_SELECTED_BACKGROUND = "custom_theme_colorSelectedBackground"
-	const val COLOR_TEXT = "custom_theme_colorText"
+	const val COLOR_VALUE_TEXT = "custom_theme_colorText"
 	const val COLOR_TEXT_ERROR = "custom_theme_colorTextError"
 	const val COLOR_TOUCHED_BACKGROUND = "custom_theme_colorTouchedBackground"
 	const val COLOR_TOUCHED_MARKS_TEXT = "custom_theme_colorTouchedMarksText"
 	const val COLOR_TOUCHED_TEXT = "custom_theme_colorTouchedText"
 }
+
+const val MODE_LIGHT = "light"
+const val MODE_DARK = "dark"
 
 object ThemeUtils {
 	private val MATERIAL_COLORS = intArrayOf(
@@ -335,7 +332,7 @@ object ThemeUtils {
 			"ruby" -> R.style.AppTheme_Ruby
 			"paper" -> R.style.AppTheme_Paper
 			"graphpaper" -> R.style.AppTheme_GraphPaper
-			"light" -> R.style.AppTheme_Light
+			MODE_LIGHT -> R.style.AppTheme_Light
 			"paperlight" -> R.style.AppTheme_PaperLight
 			"graphpaperlight" -> R.style.AppTheme_GraphPaperLight
 			"highcontrast" -> R.style.AppTheme_HighContrast
@@ -352,7 +349,7 @@ object ThemeUtils {
 			"default", "amoled", "espresso", "honeybee", "midnight_blue", "forest", "ruby", "paper", "graphpaper", "highcontrast",
 			"custom" -> true
 
-			"opensudoku", "latte", "sunrise", "crystal", "emerald", "amethyst", "light", "paperlight", "graphpaperlight",
+			"opensudoku", "latte", "sunrise", "crystal", "emerald", "amethyst", MODE_LIGHT, "paperlight", "graphpaperlight",
 			"invertedhighcontrast", "custom_light" -> false
 
 			else -> false
@@ -370,7 +367,7 @@ object ThemeUtils {
 		val themeCode = sharedPreferences.getString("theme", "opensudoku")
 		val customTheme = "custom" == themeCode || "custom_light" == themeCode
 		val themeId: Int = if (customTheme) {
-			val light = "light" == sharedPreferences.getString("custom_theme_ui_mode", "light")
+			val light = MODE_LIGHT == sharedPreferences.getString("custom_theme_ui_mode", MODE_LIGHT)
 			if (light) {
 				getThemeResourceIdFromString("custom_light")
 			} else {
@@ -388,11 +385,11 @@ object ThemeUtils {
 			AppCompatDelegate.MODE_NIGHT_YES
 		} else {
 			when (sharedPreferences.getString("ui_mode", "system")) {
-				"light" -> {
+				MODE_LIGHT -> {
 					AppCompatDelegate.MODE_NIGHT_NO
 				}
 
-				"dark" -> {
+				MODE_DARK -> {
 					AppCompatDelegate.MODE_NIGHT_YES
 				}
 
@@ -439,102 +436,28 @@ object ThemeUtils {
 	 * Updates the colors of `board` to use colors defined by the `custom_theme_...` preferences.
 	 */
 	fun applyCustomThemeToSudokuBoardViewFromSharedPreferences(context: Context, board: SudokuBoardView) {
-		val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
-		board.setLineColor(
-			sharedPreferences.getInt(CustomTheme.COLOR_LINE, ContextCompat.getColor(context, R.color.default_colorLine))
-		)
-		board.setSectorLineColor(
-			sharedPreferences.getInt(CustomTheme.COLOR_SECTOR_LINE, ContextCompat.getColor(context, R.color.default_colorSectorLine))
-		)
-		board.setTextColor(
-			sharedPreferences.getInt(CustomTheme.COLOR_TEXT, ContextCompat.getColor(context, R.color.default_colorText))
-		)
-		board.setTextColorMarks(
-			sharedPreferences.getInt(CustomTheme.COLOR_MARKS_TEXT, ContextCompat.getColor(context, R.color.default_colorMarksText))
-		)
-		board.setBackgroundColor(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_BACKGROUND,
-				ContextCompat.getColor(context, R.color.default_colorBackground)
-			)
-		)
-		board.colorReadOnlyText =
-			sharedPreferences.getInt(CustomTheme.COLOR_READ_ONLY_TEXT, ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
-		board.colorReadOnlyBackground =
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_READ_ONLY_BACKGROUND,
-				ContextCompat.getColor(context, R.color.default_colorReadOnlyBackground)
-			)
-		board.setTextColorTouched(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_TOUCHED_TEXT,
-				ContextCompat.getColor(context, R.color.default_colorTouchedText)
-			)
-		)
-		board.setTextColorMarksTouched(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_TOUCHED_MARKS_TEXT,
-				ContextCompat.getColor(context, R.color.default_colorTouchedMarksText)
-			)
-		)
-		board.setBackgroundColorTouched(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_TOUCHED_BACKGROUND,
-				ContextCompat.getColor(context, R.color.default_colorTouchedBackground)
-			)
-		)
-		board.setBackgroundColorSelected(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_SELECTED_BACKGROUND,
-				ContextCompat.getColor(context, R.color.default_colorSelectedBackground)
-			)
-		)
-		board.colorHighlightedText =
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_HIGHLIGHTED_TEXT,
-				ContextCompat.getColor(context, R.color.default_colorHighlightedText)
-			)
-		board.setTextColorMarksHighlighted(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_HIGHLIGHTED_MARKS_TEXT,
-				ContextCompat.getColor(context, R.color.default_colorHighlightedMarksText)
-			)
-		)
-		board.colorHighlightedBackground =
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_HIGHLIGHTED_BACKGROUND,
-				ContextCompat.getColor(context, R.color.default_colorHighlightedBackground)
-			)
-		board.setTextColorEven(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_EVEN_TEXT,
-				ContextCompat.getColor(context, R.color.default_colorText)
-			)
-		)
-		board.setTextColorMarksEven(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_EVEN_MARKS_TEXT,
-				ContextCompat.getColor(context, R.color.default_colorText)
-			)
-		)
-		board.setBackgroundColorEven(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_EVEN_BACKGROUND,
-				ContextCompat.getColor(context, R.color.default_colorBackground)
-			)
-		)
-		board.setTextColorError(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_TEXT_ERROR,
-				ContextCompat.getColor(context, R.color.default_colorTextError)
-			)
-		)
-		board.setBackgroundColorError(
-			sharedPreferences.getInt(
-				CustomTheme.COLOR_BACKGROUND_ERROR,
-				ContextCompat.getColor(context, R.color.default_colorBackgroundError)
-			)
-		)
+		val preferences = ColorPreferences(context)
+		board.apply {
+			line.color = preferences.colorLine
+			sectorLine.color = preferences.colorSectorLine
+			value.color = preferences.colorValueText
+			textMark.color = preferences.colorMarkText
+			background.color = preferences.colorBackground
+			textReadOnly.color = preferences.colorReadOnlyText
+			backgroundReadOnly.color = preferences.colorReadOnlyBackground
+			textTouched.color = preferences.colorTouchedText
+			textTouchedMarks.color = preferences.colorTouchedMarksText
+			backgroundTouched.color = preferences.colorTouchedBackground
+			selectedCellFrame.color = preferences.colorSelectedCellFrame
+			textHighlighted.color = preferences.colorHighlightedText
+			textMarkHighlighted.color = preferences.colorMarkHighlightedText
+			backgroundHighlighted.color = preferences.colorHighlightedBackground
+			textEvenCells.color = preferences.colorEvenCellsText
+			textEvenCellsMarks.color = preferences.colorEvenCellsMarksText
+			backgroundEvenCells.color = preferences.colorEvenCellsBackground
+			textInvalid.color = preferences.colorInvalidText
+			backgroundInvalid.color = preferences.colorInvalidBackground
+		}
 	}
 
 	fun applyConfiguredThemeToSudokuBoardView(boardView: SudokuBoardView, context: Context) {
@@ -556,11 +479,11 @@ object ThemeUtils {
 			val configContext: Context
 
 			// Previewing a dark theme, or the user's preference is for dark mode, show it in dark mode
-			val config = if (isDarkTheme(theme) || mode == "dark") {
+			val config = if (isDarkTheme(theme) || mode == MODE_DARK) {
 				context.resources.configuration.apply {
 					uiMode = Configuration.UI_MODE_NIGHT_YES or (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
 				}
-			} else if (mode == "light") {
+			} else if (mode == MODE_LIGHT) {
 				context.resources.configuration.apply {
 					uiMode = Configuration.UI_MODE_NIGHT_NO or (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
 				}

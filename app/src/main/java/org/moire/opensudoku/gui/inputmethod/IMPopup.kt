@@ -123,6 +123,8 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		switchModeButton = imPanelView.findViewById<Button>(R.id.popup_switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
+			setTextColor(makeTextColorStateList(boardView))
+			backgroundTintList = makeBackgroundColorStateList(boardView)
 		}
 
 		return imPanelView

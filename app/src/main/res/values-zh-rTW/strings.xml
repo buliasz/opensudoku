@@ -76,7 +76,7 @@
     <string name="highlight_similar_cells_summary">突顯具有相同值的格子。</string>
     <string name="bidirectional_selection">雙向選擇</string>
     <string name="theme_light">淺色</string>
-    <string name="default_colorText">文字</string>
+    <string name="default_colorValueText">文字</string>
     <string name="default_colorBackground">背景</string>
     <string name="solve_cell">解決目前的格子</string>
     <string name="puzzle_has_no_solution">此謎題無解。</string>
