@@ -158,7 +158,7 @@
     <string name="screen_custom_theme_summary_disabled">Seleziona \"Tema personalizzato\" nelle impostazioni \"Tema\" per abilitare questa sezione.</string>
     <string name="default_colorLine">Linea</string>
     <string name="default_colorSectorLine">Linea di selezione</string>
-    <string name="default_colorText">Colore testo</string>
+    <string name="default_colorValueText">Colore testo</string>
     <string name="default_colorMarksText">Colore testo note</string>
     <string name="default_colorBackground">Sfondo primario</string>
     <string name="solve_puzzle">Risolvi rompicapo</string>

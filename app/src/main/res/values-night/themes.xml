@@ -1,19 +1,14 @@
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   -->
 
 <resources>
@@ -22,8 +17,7 @@
 		<item name="colorLine">?attr/colorOutline</item>
 		<item name="colorSectorLine">?attr/colorOutline</item>
 
-		<item name="colorText">@color/dimmable_white</item>
-		<item name="android:textColorHint">#AEAEAE</item>
+		<item name="colorValueText">?attr/colorOnSurface</item>
 		<item name="colorMarksText">?attr/colorOnSurface</item>
 		<item name="colorBackground">?attr/colorSurface</item>
 
@@ -34,7 +28,7 @@
 		<item name="colorTouchedMarksText">?attr/colorOnTertiaryContainer</item>
 		<item name="colorTouchedBackground">?attr/colorTertiaryContainer</item>
 
-		<item name="colorSelectedBackground">?attr/colorTertiaryContainer</item>
+		<item name="colorSelectedCellFrame">?attr/colorTertiaryContainer</item>
 
 		<item name="colorHighlightedText">?attr/colorOnSecondaryContainer</item>
 		<item name="colorHighlightedMarksText">?attr/colorOnSecondaryContainer</item>
@@ -47,6 +41,8 @@
 		<item name="colorEvenMarksText">?attr/colorOnSurfaceVariant</item>
 		<item name="colorEvenBackground">@android:color/transparent</item> <!-- Transparent color here disables the functionality by default -->
 
+		<item name="colorText">@color/dimmable_white</item>
+		<item name="android:textColorHint">#AEAEAE</item>
 		<item name="android:textColorLink">#7373FF</item>
 		<item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
 		<item name="android:itemTextAppearance">@style/myCustomMenuTextAppearance</item>

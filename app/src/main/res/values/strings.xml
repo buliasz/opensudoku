@@ -212,7 +212,7 @@
     <string name="screen_custom_theme_summary_disabled">Choose \“Custom Theme\” in the \“Theme\” setting above to enable this option.</string>
     <string name="default_colorLine">Cell border</string>
     <string name="default_colorSectorLine">Box border</string>
-    <string name="default_colorText">Text</string>
+    <string name="default_colorValueText">Cell value</string>
     <string name="default_colorMarksText">Pencil mark text</string>
     <string name="default_colorBackground">Background</string>
     <string name="solve_cell">Solve current cell</string>

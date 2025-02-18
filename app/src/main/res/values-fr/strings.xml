@@ -152,7 +152,7 @@
 	</string>
     <string name="default_colorLine">Bordure de la cellule</string>
     <string name="default_colorSectorLine">Bordure du bloc</string>
-    <string name="default_colorText">Couleur du texte</string>
+    <string name="default_colorValueText">Couleur du texte</string>
     <string name="default_colorMarksText">Couleur des notes</string>
     <string name="default_colorBackground">Arrière-plan</string>
     <string name="solve_puzzle">Résoudre la grille</string>

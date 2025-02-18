@@ -159,7 +159,7 @@
 	</string>
     <string name="default_colorLine">Cella keret</string>
     <string name="default_colorSectorLine">Szektor keret</string>
-    <string name="default_colorText">Szöveg</string>
+    <string name="default_colorValueText">Szöveg</string>
     <string name="default_colorMarksText">Megjegyzés szövege</string>
     <string name="default_colorBackground">Elsődleges háttérszín</string>
     <string name="solve_puzzle">Megfejtés</string>

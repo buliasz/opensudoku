@@ -153,7 +153,7 @@
     <string name="screen_custom_theme_summary_disabled">Bu bölümü etkinleştirmek için yukarıdaki \"Tema\" ayarında \"Özel Tema\" yı seçin.</string>
     <string name="default_colorLine">Satır</string>
     <string name="default_colorSectorLine">Sektör çizgisi</string>
-    <string name="default_colorText">Metin</string>
+    <string name="default_colorValueText">Metin</string>
     <string name="default_colorMarksText">Not metni</string>
     <string name="default_colorBackground">Birincil arka plan</string>
     <string name="solve_puzzle">Bulmacayı çöz</string>

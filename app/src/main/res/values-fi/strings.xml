@@ -191,7 +191,7 @@
     <string name="default_colorLine">Solun raja</string>
     <string name="highlight_completed_values_summary">Korosta painikkeet numeroille, joita on jo 9 kappaletta. Myös vilkuttaa numeroita laudalla hetkellisesti.</string>
     <string name="theme_high_contrast">Suuri kontrasti</string>
-    <string name="default_colorText">Teksti</string>
+    <string name="default_colorValueText">Teksti</string>
     <string name="create_from_single_color">Luo yhdestä väristä</string>
     <string name="reset_all_puzzles">Nollaa kaikki</string>
     <string name="scan_puzzle">Skannaa pulma</string>

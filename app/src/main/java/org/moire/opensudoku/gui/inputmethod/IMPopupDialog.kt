@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.moire.opensudoku.gui.inputmethod
 
@@ -125,7 +120,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		numberButtons[8] = keypad.findViewById(R.id.button_8)
 		numberButtons[9] = keypad.findViewById(R.id.button_9)
 
-		val colorText: ColorStateList = InputMethod.makeTextColorStateList(boardView)
+		val colorValueText: ColorStateList = InputMethod.makeTextColorStateList(boardView)
 		val colorBackground: ColorStateList = InputMethod.makeBackgroundColorStateList(boardView)
 
 		for ((key, b) in numberButtons) {
@@ -133,14 +128,14 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			b.setOnClickListener(numberButtonClicked)
 			b.enableAllNumbersPlaced = highlightCompletedValues
 			b.backgroundTintList = colorBackground
-			b.setTextColor(colorText)
+			b.setTextColor(colorValueText)
 		}
 
 		val clearButton = keypad.findViewById<MaterialButton>(R.id.button_clear)
 		clearButton.tag = 0
 		clearButton.setOnClickListener(clearButtonListener)
 		clearButton.backgroundTintList = colorBackground
-		clearButton.iconTint = colorText
+		clearButton.iconTint = colorValueText
 
 		/* Switch mode, and update the UI */
 		val modeButtonClicked = View.OnClickListener { v: View ->
@@ -152,21 +147,21 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			tag = InputMethod.MODE_EDIT_VALUE
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 		}
 
 		centralMarksButton = keypad.findViewById<MaterialButton>(R.id.central_mark).apply {
 			tag = InputMethod.MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 		}
 
 		cornerMarksButton = keypad.findViewById<MaterialButton>(R.id.corner_mark).apply {
 			tag = InputMethod.MODE_EDIT_CORNER_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 		}
 
 		val closeButton = keypad.findViewById<View>(R.id.button_close)

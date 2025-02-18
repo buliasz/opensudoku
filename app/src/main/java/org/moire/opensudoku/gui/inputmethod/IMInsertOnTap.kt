@@ -95,7 +95,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		numberButtons[7] = imPanelView.findViewById(R.id.button_7)
 		numberButtons[8] = imPanelView.findViewById(R.id.button_8)
 		numberButtons[9] = imPanelView.findViewById(R.id.button_9)
-		val colorText: ColorStateList = makeTextColorStateList(boardView)
+		val colorValueText: ColorStateList = makeTextColorStateList(boardView)
 		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
 		for ((key, button) in numberButtons) {
 			button.run {
@@ -104,7 +104,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 				showNumbersPlaced = this@IMInsertOnTap.controlPanel.showDigitCount
 				enableAllNumbersPlaced = this@IMInsertOnTap.controlPanel.highlightCompletedValues
 				backgroundTintList = colorBackground
-				setTextColor(colorText)
+				setTextColor(colorValueText)
 			}
 		}
 		digitButtons = numberButtons
@@ -113,21 +113,21 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			tag = 0
 			setOnClickListener(numberButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 		}
 
 		enterNumberButton = imPanelView.findViewById<MaterialButton>(R.id.enter_number).apply {
 			tag = MODE_EDIT_VALUE
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 		}
 
 		centralMarksButton = imPanelView.findViewById<MaterialButton>(R.id.central_mark).apply {
 			tag = MODE_EDIT_CENTRAL_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 			isEnabled = !boardView.board.isEditMode
 		}
 
@@ -135,7 +135,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			tag = MODE_EDIT_CORNER_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
-			iconTint = colorText
+			iconTint = colorValueText
 			isEnabled = !boardView.board.isEditMode
 			isVisible = this@IMInsertOnTap.controlPanel.isDoubleMarksEnabled
 		}
@@ -143,6 +143,8 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		switchModeButton = imPanelView.findViewById<Button>(R.id.single_number_switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
+			setTextColor(colorValueText)
+			backgroundTintList = colorBackground
 		}
 
 		return imPanelView
