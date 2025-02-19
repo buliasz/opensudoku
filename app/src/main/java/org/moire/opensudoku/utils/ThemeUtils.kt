@@ -25,6 +25,7 @@ import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.ActivityCompat
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.CUSTOM_THEME_UI_MODE
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
@@ -367,7 +368,7 @@ object ThemeUtils {
 		val themeCode = sharedPreferences.getString("theme", "opensudoku")
 		val customTheme = "custom" == themeCode || "custom_light" == themeCode
 		val themeId: Int = if (customTheme) {
-			val light = MODE_LIGHT == sharedPreferences.getString("custom_theme_ui_mode", MODE_LIGHT)
+			val light = MODE_LIGHT == sharedPreferences.getString(CUSTOM_THEME_UI_MODE, MODE_LIGHT)
 			if (light) {
 				getThemeResourceIdFromString("custom_light")
 			} else {

@@ -41,24 +41,16 @@ class IMControlPanel : LinearLayout {
 
 	internal var editMode = InputMethod.MODE_EDIT_VALUE
 		set(value) {
-			field = if (boardView.board.isEditMode) {
-				InputMethod.MODE_EDIT_VALUE
-			} else if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) {
-				InputMethod.MODE_EDIT_CENTRAL_MARKS
-			} else {
-				value
-			}
+			field = if (boardView.board.isEditMode) InputMethod.MODE_EDIT_VALUE
+				else if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) InputMethod.MODE_EDIT_CENTRAL_MARKS
+			 	else value
 		}
 
 	internal var showDigitCount = false
 		set(value) {
 			if (field != value) {
 				field = value
-				_inputMethods.forEach {
-					it.digitButtons?.values?.forEach { button ->
-						button.showNumbersPlaced = value
-					}
-				}
+				_inputMethods.forEach { m -> m.digitButtons?.values?.forEach { b -> b.showNumbersPlaced = value } }
 			}
 		}
 

@@ -28,8 +28,8 @@ data class SudokuPlayUiState(
 
 class SudokuPlayViewModel : DbKeeperViewModel() {
 	private val _uiState = MutableStateFlow(SudokuPlayUiState())
+	val uiState = _uiState.asStateFlow()
 
-	val uiState: StateFlow<SudokuPlayUiState> = _uiState.asStateFlow()
 	var isInitialized: Boolean = false
 		private set
 	lateinit var settings: GameSettings

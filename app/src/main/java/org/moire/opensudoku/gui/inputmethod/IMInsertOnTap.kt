@@ -173,7 +173,6 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		val valuesUseCount = game.board.valuesUseCount
 		digitButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
-			button.mode = controlPanel.editMode
 			if (selectedNumber == tag) {
 				button.isChecked = true
 				button.requestFocus()

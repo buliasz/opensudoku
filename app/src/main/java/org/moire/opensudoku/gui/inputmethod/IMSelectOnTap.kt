@@ -212,7 +212,6 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			// This has to come first, calling setChecked() later doesn't work if the button is
 			// not editable when setChecked() is called.
 			button.isEnabled = isInputAllowed
-			button.mode = controlPanel.editMode
 
 			// Check the button if necessary
 			button.isChecked = buttonsToCheck.contains(tag)
