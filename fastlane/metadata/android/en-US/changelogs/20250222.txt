@@ -1,0 +1,3 @@
+- New "Hint" strategy (Remote Pair) [Rainer Popella]
+- Keyboard UI changes [Bart Uliasz]
+- Translations updates [Bart Uliasz]

@@ -1,7 +1,8 @@
 **4.3**
 
-- New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane, Empty Rectangle). \[Rainer Popella\]
+- New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane, Empty Rectangle, Remote Pair). \[Rainer Popella\]
 - New Xmas Challenge (available only in December). \[Bart Uliasz\]
+- Keyboard UI updated. \[Bart Uliasz\]
 - Unsolvable puzzle alert. \[Bart Uliasz\]
 - Multiple bugfixes (landscape mode, puzzle editor, import/export, and many others). \[Bart Uliasz, Rainer Popella\]
 - Speedup folder list with big sets of puzzles. \[Bart Uliasz\]
