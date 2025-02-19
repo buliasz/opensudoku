@@ -17,6 +17,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 
+private const val ACTIVE_METHOD_INDEX_KEY = "activeMethodIndex"
+
 /**
  * This class is responsible for persisting of control panel's state.
  */
@@ -26,7 +28,7 @@ class IMControlPanelStatePersister(context: Context) {
 	fun saveState(controlPanel: IMControlPanel) {
 		// save state of control panel itself
 		val cpState = StateBundle(preferences, javaClass.name, true)
-		cpState.putInt("activeMethodIndex", controlPanel.activeMethodIndex)
+		cpState.putInt(ACTIVE_METHOD_INDEX_KEY, controlPanel.activeMethodIndex)
 		cpState.commit()
 
 		// save state of all input methods
@@ -40,7 +42,7 @@ class IMControlPanelStatePersister(context: Context) {
 	fun restoreState(controlPanel: IMControlPanel) {
 		// restore state of control panel itself
 		val cpState = StateBundle(preferences, javaClass.name, false)
-		val methodId = cpState.getInt("activeMethodIndex", 0)
+		val methodId = cpState.getInt(ACTIVE_METHOD_INDEX_KEY, 0)
 		if (methodId != -1) {
 			controlPanel.activateInputMethod(methodId)
 		}
