@@ -199,7 +199,6 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		}
 		for (button in numberButtons.values) {
 			val tag = button.tag as Int
-			button.mode = controlPanel.editMode
 
 			// Check the button if necessary
 			button.isChecked = buttonsToCheck.contains(tag)

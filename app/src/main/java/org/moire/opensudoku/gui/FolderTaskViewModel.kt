@@ -18,7 +18,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -40,9 +39,9 @@ data class TaskFinishedState(
 
 class FolderTaskViewModel : DbKeeperViewModel() {
     private val _uiState = MutableStateFlow(ProgressUiState())
-    val uiState: StateFlow<ProgressUiState> = _uiState.asStateFlow()
+    val uiState = _uiState.asStateFlow()
     private val _taskFinished = MutableStateFlow(TaskFinishedState())
-    val taskFinished: StateFlow<TaskFinishedState> get() = _taskFinished.asStateFlow()
+    val taskFinished = _taskFinished.asStateFlow()
 
     private var task: FolderTaskModel? = null
     private val handler = Handler(Looper.getMainLooper())

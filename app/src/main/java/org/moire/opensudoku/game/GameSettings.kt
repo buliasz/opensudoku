@@ -60,7 +60,7 @@ private const val THEME = "theme"
 private const val OPENSUDOKU = "opensudoku"
 private const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
 private const val VALUES = "values"
-private const val CUSTOM_THEME_UI_MODE = "custom_theme_ui_mode"
+const val CUSTOM_THEME_UI_MODE = "custom_theme_ui_mode"
 private const val SYSTEM = "system"
 
 class GameSettings(applicationContext: Context) {

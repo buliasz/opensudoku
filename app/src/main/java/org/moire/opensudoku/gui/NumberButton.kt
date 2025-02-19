@@ -20,7 +20,6 @@ import android.graphics.Rect
 import android.util.AttributeSet
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
-import org.moire.opensudoku.gui.inputmethod.InputMethod
 
 /**
  * A button that displays a number the user can enter in to the grid.
@@ -35,23 +34,8 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 	/** Paint when entering main numbers  */
 	private val enterNumberPaint: Paint = Paint()
 
-	/** Paint when entering central marks  */
-	private val centralMarksPaint: Paint = Paint()
-
-	/** Paint when entering corner marks  */
-	private val cornerMarksPaint: Paint = Paint()
-
 	/** Paint for "numbers placed" count  */
 	private val numbersPlacedPaint: Paint = Paint()
-
-	/** Mode used for displaying numbers  */
-	internal var mode: Int = InputMethod.MODE_EDIT_VALUE
-		set(value) {
-			if (field != value) {
-				field = value
-				invalidate()
-			}
-		}
 
 	/** True if the count of times the number is placed should be shown on the button  */
 	internal var showNumbersPlaced = false
@@ -73,8 +57,6 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 
 	init {
 		enterNumberPaint.isAntiAlias = true
-		centralMarksPaint.isAntiAlias = true
-		cornerMarksPaint.isAntiAlias = true
 		numbersPlacedPaint.isAntiAlias = true
 	}
 
@@ -84,8 +66,6 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 		// Adjust key text sizes
 		val third = h / 3f
 		enterNumberPaint.textSize = third * 2
-		centralMarksPaint.textSize = third * 1.5f
-		cornerMarksPaint.textSize = third * 1.5f
 		numbersPlacedPaint.textSize = third / 1.5f
 	}
 
@@ -99,58 +79,31 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 		var textHeight: Float
 		var textWidth: Float
 		var number = "$tag"
-		when (mode) {
-			InputMethod.MODE_EDIT_VALUE -> {
-				// Large numbers, vertically/horizontally centered, with optional small number at
-				// the right showing the placed count.
-				enterNumberPaint.color = currentTextColor
-				enterNumberPaint.getTextBounds(number, 0, 1, textBounds)
-				textHeight = textBounds.height().toFloat()
-				textWidth = enterNumberPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, enterNumberPaint)
-				if (showNumbersPlaced) {
-					// Initial offset is immediately to the right of the large number
-					val initialXOffset = midX + textWidth / 2
 
-					// It's possible to enter more than 9 copies of a number in to the grid. Rather
-					// than try and scale a 2 digit string, set it to "X", to both indicate an
-					// error, and because "X" is the Roman numeral for 10.
-					number = if (numbersPlaced <= 9) {
-						"$numbersPlaced"
-					} else {
-						"X"
-					}
-					numbersPlacedPaint.color = currentTextColor
-					if (isEnabled) {
-						numbersPlacedPaint.alpha = (255 * 0.68).toInt()
-					}
-					numbersPlacedPaint.getTextBounds(number, 0, 1, textBounds)
-					textHeight = textBounds.height().toFloat()
-					textWidth = numbersPlacedPaint.measureText(number, 0, 1)
+		// Large numbers, vertically/horizontally centered, with optional small number at
+		// the right showing the placed count.
+		enterNumberPaint.color = currentTextColor
+		enterNumberPaint.getTextBounds(number, 0, 1, textBounds)
+		textHeight = textBounds.height().toFloat()
+		textWidth = enterNumberPaint.measureText(number, 0, 1)
+		canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, enterNumberPaint)
 
-					// Draw the smaller number 1/4 of its width to the right of the large number
-					canvas.drawText(number, initialXOffset + textWidth / 4, midY + textHeight / 2, numbersPlacedPaint)
-				}
-			}
+		if (showNumbersPlaced) {
+			// Initial offset is immediately to the right of the large number
+			val initialXOffset = midX + textWidth / 2
 
-			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
-				centralMarksPaint.color = currentTextColor
-				// Small numbers, vertically/horizontally centered.
-				centralMarksPaint.getTextBounds(number, 0, 1, textBounds)
-				textHeight = textBounds.height().toFloat()
-				textWidth = centralMarksPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, centralMarksPaint)
-			}
+			// It's possible to enter more than 9 copies of a number in to the grid. Rather
+			// than try and scale a 2 digit string, set it to "X", to both indicate an
+			// error, and because "X" is the Roman numeral for 10.
+			number = if (numbersPlaced <= 9) "$numbersPlaced" else "X"
+			numbersPlacedPaint.color = currentTextColor
+			if (isEnabled) numbersPlacedPaint.alpha = (255 * 0.68).toInt()
+			numbersPlacedPaint.getTextBounds(number, 0, 1, textBounds)
+			textHeight = textBounds.height().toFloat()
+			textWidth = numbersPlacedPaint.measureText(number, 0, 1)
 
-			InputMethod.MODE_EDIT_CORNER_MARKS -> {
-				cornerMarksPaint.color = currentTextColor
-				// Small numbers, vertically/horizontally centered
-				cornerMarksPaint.getTextBounds(number, 0, 1, textBounds)
-				textHeight = textBounds.height().toFloat()
-				textWidth = cornerMarksPaint.measureText(number, 0, 1)
-				canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, cornerMarksPaint)
-			}
-
+			// Draw the smaller number 1/4 of its width to the right of the large number
+			canvas.drawText(number, initialXOffset + textWidth / 4, midY + textHeight / 2, numbersPlacedPaint)
 		}
 	}
 

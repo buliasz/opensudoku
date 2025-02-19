@@ -42,6 +42,7 @@ import androidx.preference.PreferenceFragmentCompat
 import net.margaritov.preference.colorpicker.ColorPickerDialog
 import net.margaritov.preference.colorpicker.ColorPickerPreference
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.CUSTOM_THEME_UI_MODE
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.gui.SudokuBoardView
@@ -64,7 +65,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 		settings = GameSettings(requireContext())
 		val themeCode = settings!!.theme
 
-		val uiModePref = findPreference<ListPreference>("custom_theme_ui_mode")
+		val uiModePref = findPreference<ListPreference>(CUSTOM_THEME_UI_MODE)
 		if (themeCode == "custom") {
 			uiModePref!!.value = MODE_DARK
 		}
@@ -294,9 +295,9 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 			// This is the theme changing when custom_theme_ui_mode changes, and can be ignored.
 			return
 		}
-		if (key == "custom_theme_ui_mode") {
+		if (key == CUSTOM_THEME_UI_MODE) {
 			setThemeCodeFromUiMode(sharedPreferences)
-			val mode = sharedPreferences.getString("custom_theme_ui_mode", "system")
+			val mode = sharedPreferences.getString(CUSTOM_THEME_UI_MODE, "system")
 			ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
 			if (mode == MODE_LIGHT) {
 				val editor = sharedPreferences.edit()
@@ -329,7 +330,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 	 * @param sharedPreferences shared preferences to edit
 	 */
 	private fun setThemeCodeFromUiMode(sharedPreferences: SharedPreferences) {
-		val mode = sharedPreferences.getString("custom_theme_ui_mode", "system")
+		val mode = sharedPreferences.getString(CUSTOM_THEME_UI_MODE, "system")
 		sharedPreferences.edit().apply {
 			if (mode == MODE_LIGHT) {
 				putString("theme", "custom_light")
