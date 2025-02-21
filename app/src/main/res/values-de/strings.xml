@@ -84,7 +84,7 @@
     <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten. Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
     <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
     <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie können einzelnen Eingabe-Modi in den Einstellungen deaktivieren. Sie können den Trackball oder die Tastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Zahl und gleichzeitig die Alt-Taste für die Haupt-Kandidaten und wenn eingeschaltet die Umschalt-Taste für die Zusatz-Kandidaten.</string>
-    <string name="help_text"><b>Tastatur-Steuerung</b> Verwenden Sie den Trackball, um zur gewünschten Zelle zu navigieren und drücken Sie dann eine Zahl auf der Tastatur. Um eine Kandidatenliste zu bearbeiten, drücken Sie <i>Shift-</i> oder <i>Alt-</i>Schaltfläche und die entsprechende Zahl.\n<b>Eingabe-Modi</b> Über die Schaltfläche in der rechten unteren Ecke können Sie zwischen verschiedenen Eingabe-Modi wechseln. Sie können jeden der Eingabe-Modi in den Einstellungen deaktivieren.\n<b>Popup-Modus</b> Tippen Sie die Zeile an, um diese in einem Dialogfeld zu bearbeiten.\n<b>Zuerst Zahl auswählen</b> Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.\n<b>Zuerst Zelle auswählen</b> Wählen Sie zunächst die Zelle aus. Dann tippen Sie auf die Zahl. welche Sie in die Zelle eintragen möchten.</string>
+    <string name="help_text"><b>Tastatur-Steuerung</b> Verwenden Sie den Trackball, um zur gewünschten Zelle zu navigieren und drücken Sie dann eine Zahl auf der Tastatur. Um eine Kandidatenliste zu bearbeiten, drücken Sie die Ziffer und <i>Alt (für Hauptkandidaten)</i> oder <i>Shift (für Zusatzkandidaten, wenn eingeschaltet)</i> um die Ziffer der Liste hinzuzufügen oder zu entfernen.\n<b>Eingabe-Modi</b> Über die Schaltfläche in der rechten unteren Ecke können Sie zwischen verschiedenen Eingabe-Modi wechseln. Sie können jeden der Eingabe-Modi in den Einstellungen deaktivieren.\n<b>Popup-Modus</b> Tippen Sie die Zeile an, um diese in einem Dialogfeld zu bearbeiten.\n<b>Zuerst Zahl auswählen</b> Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.\n<b>Zuerst Zelle auswählen</b> Wählen Sie zunächst die Zelle aus. Dann tippen Sie auf die Zahl. welche Sie in die Zelle eintragen möchten. In jedem Eingabe-Modus können sie zwischen der Bearbeitung der Zahlen und Kandidaten über die entsprechende Taste umschalten.</string>
     <string name="game">Weitere Spieleinstellungen</string>
     <string name="show_hints">Zeige Bedienungsanleitung</string>
     <string name="show_hints_summary">Zeige Hinweise zur Nutzung der Anwendungselemente.</string>
@@ -122,7 +122,7 @@
     <string name="current_developers_label">Open Sudoku Autoren (seit v.4)</string>
     <string name="enable_double_marks">Zwei Kandidatenlisten je Zelle</string>
     <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten. Die Haupt-Kandidatenliste wird in der mittleren Zeile und die Zusatz-Kandidatenliste wird in der oberen und unteren Zeile der Zelle angezeigt.</string>
-    <string name="fill_in_marks_summary">Menüpunkt \"Haupt-Kandidaten eintragen\" im Spielmenü aktivieren.</string>
+    <string name="fill_in_marks_summary">Menüpunkt \"Gültige Haupt-Kandidaten eintragen\" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
     <string name="old_developers_label">Ehemalige Autoren</string>
@@ -133,7 +133,7 @@
     <string name="undo_to_checkpoint_confirm">Sind Sie sicher, alle Eingaben bis zum letzten Sicherungspunkt zu verwerfen?</string>
     <string name="what_is_new">Was ist neu?</string>
     <string name="highlight_similar_cells">Hervorhebung ähnlicher Zellen</string>
-    <string name="highlight_similar_cells_summary">Hebe Zellen mit gleichen Zahlen hervor.</string>
+    <string name="highlight_similar_cells_summary">Hebe Zellen mit gleicher Zahl wie die ausgewählte Zelle hervor.</string>
     <string name="contributors_label">Andere Mitwirkende</string>
     <string name="bidirectional_selection">Bidirektionale Auswahl</string>
     <string name="bidirectional_selection_summary">Im EZ-Modus übernimmt die Auswahl einer festen Zahl die Zahl als nächste Eingabe.</string>
@@ -184,7 +184,7 @@
     <string name="copy_from_existing_theme">Von existierendem Schema kopieren</string>
     <string name="create_from_single_color">Aus einzelner Farbe erstellen</string>
     <string name="highlight_similar_marks">Gleiche Kandidaten hervorheben</string>
-    <string name="highlight_similar_marks_summary">Hebt Zellen mit gleichen Kandidaten hervor wie die ausgewählte Zelle</string>
+    <string name="highlight_similar_marks_summary">Hebt Zellen mit gleichen Kandidaten wie die ausgewählte Zelle hervor</string>
     <string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
     <string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %s.</string>
     <string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
@@ -237,8 +237,8 @@
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Rätsel scannen</string>
     <string name="hint_no_step_found">Keinen nächsten Schritt mit Hilfe der implementierten Strategien gefunden :-(</string>
-    <string name="values_only">Werte</string>
-    <string name="whole_cells">Zellen</string>
+    <string name="values_only">Hebe gleiche Werte hervor</string>
+    <string name="whole_cells">Hebe die gesamte Zellen hervor</string>
     <string name="off">Deaktiviert</string>
     <string name="permission_denied">Berechtigung VERWEIGERT</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Die Webseite kann nicht aufgerufen werden. Bitte öffnen Sie die Webseite von Hand: %1$s</string>
@@ -346,4 +346,9 @@
     <string name="app_features">Funktionen:\n\t• Ohne Werbung\n\t• Rätsel können aus dem Internet heruntergeladen, manuell eingegeben oder auf der Homepage des Projekts generiert werden\n\t• Spielstatistiken (Zeitaufwand, Fehler)\n\t• Hinweise zum nächsten Schritt mit mehreren Strategievorschlägen\n\t• Importieren und Exportieren in eine Datei\n\t• Visuelle Designs, einschließlich benutzerdefiniertem Designeditor\n\t• Mehrere Eingabemodi (Nummernblock, Popup, Tastatur usw.)\n\t• Zwei Kandidatenlisten\n… und vieles mehr.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="fill_in_marks_option">\"Gültige Haupt-Kandidaten eintragen\" Menü-Option</string>
+    <string name="hint_strategy_remote_pair">Remote Pair (Virtuelles Paar)</string>
+    <string name="hint_strategy_remote_pair_houses">⊞ Häuser in Kette ➠ %1$s</string>
+    <string name="hint_strategy_remote_pair_chain">⊞ Zellen in Kette ➠ %1$s</string>
+    <string name="hint_strategy_remote_pair_cells">⊞ Virtuelles Paar ➠ %1$s</string>
+    <string name="highlight_wrong_values">Hebe Zellen mit falschen Werten hervor</string>
 </resources>
