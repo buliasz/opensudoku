@@ -2,24 +2,18 @@
 
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   -->
 
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
@@ -38,9 +32,7 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_toEndOf="@id/board_view"
-		android:text="State"
 		android:textAppearance="?android:attr/textAppearanceMedium"
-		tools:ignore="HardcodedText"
 		/>
 
 	<TextView
@@ -50,9 +42,7 @@
 		android:layout_marginStart="8sp"
 		android:layout_toEndOf="@id/state"
 		android:gravity="end"
-		android:text="00:00"
 		android:textAppearance="?android:attr/textAppearanceMedium"
-		tools:ignore="HardcodedText"
 		/>
 
 	<TextView
@@ -60,10 +50,8 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/state"
-		android:layout_marginTop="4sp"
+		android:layout_marginTop="0sp"
 		android:layout_toEndOf="@id/board_view"
-		android:text="last_played"
-		tools:ignore="HardcodedText"
 		/>
 
 	<TextView
@@ -71,10 +59,8 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/last_played"
-		android:layout_marginTop="4sp"
+		android:layout_marginTop="0sp"
 		android:layout_toEndOf="@id/board_view"
-		android:text="created"
-		tools:ignore="HardcodedText"
 		/>
 
 	<TextView
@@ -82,10 +68,17 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_below="@+id/created"
-		android:layout_marginTop="4sp"
+		android:layout_marginTop="0sp"
 		android:layout_toEndOf="@id/board_view"
-		android:text="note"
-		tools:ignore="HardcodedText"
+		/>
+
+	<TextView
+		android:id="@+id/suid"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_below="@+id/user_note"
+		android:layout_marginTop="0sp"
+		android:layout_toEndOf="@id/board_view"
 		/>
 
 </RelativeLayout>

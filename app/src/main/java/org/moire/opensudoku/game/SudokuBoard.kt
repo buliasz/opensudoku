@@ -23,25 +23,24 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	private var onChangeEnabled = true
 	private val changeListeners: MutableList<() -> Unit> = ArrayList()
 
-	// Helper arrays, contains references to the groups of cells, which should contain unique
-	// numbers.
+	// Helper arrays, contains references to the groups of cells, which should contain unique numbers.
 	private lateinit var sectors: Array<CellGroup>
 	private lateinit var rows: Array<CellGroup>
 	private lateinit var columns: Array<CellGroup>
 
 	var originalValues: String = ""
 		get() {
-			if (field == "") field = serialize(DATA_VERSION_ORIGINAL)
+			if (isEditMode) field = serialize(DATA_VERSION_PLAIN) // in edit mode update always
+			else if (field == "") field = serialize(DATA_VERSION_ORIGINAL) // in normal play mode generate only once
 			return field
 		}
 
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				SudokuSolver(this@SudokuBoard).run {
-					field = solve()
-					if (field == 1 && !isEditMode) setSolution(validSolution)
-				}
+				val (solutionCount, validSolution) = SudokuSolver.solve(this@SudokuBoard)
+				field = solutionCount
+				if (validSolution != null && !isEditMode) setSolution(validSolution)
 			}
 			return field
 		}
@@ -141,6 +140,20 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		return valid
 	}
 
+	/* faster than validate() but doesn't mark flags inside the cells if they're valid or not */
+	fun isValid(): Boolean {
+		rows.forEach { row ->
+			if (!row.validate()) return@isValid false
+		}
+		columns.forEach { column ->
+			if (!column.validate()) return@isValid false
+		}
+		sectors.forEach { sector ->
+			if (!sector.validate()) return@isValid false
+		}
+		return true
+	}
+
 	val isSolved: Boolean
 		get() {
 			cells.forEach { row ->
@@ -215,6 +228,20 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 			}
 			return valuesUseCount
 		}
+
+	/**
+	 * Returns the first cell of given digit or null if no such cells are found
+	 */
+	fun getFirstCell(digit: Int): Cell? {
+		cells.forEach { row ->
+			row.forEach { cell ->
+				if (cell.value == digit) {
+					return cell
+				}
+			}
+		}
+		return null
+	}
 
 	/**
 	 * Returns how many times any non-empty value is used in `CellCollection`.
@@ -327,7 +354,17 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	}
 
 	fun copyOriginal(): SudokuBoard {
-		return fromString(originalValues, false)
+		val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
+		cells.forEachIndexed { rowIndex, row ->
+			row.forEachIndexed { colIndex, cell ->
+				val cellToCopy = this.cells[rowIndex][colIndex]
+				if (cellToCopy.value != 0 && (isEditMode || !cellToCopy.isEditable)) {
+					cell.value = cellToCopy.value
+					cell.isEditable = false
+				}
+			}
+		}
+		return SudokuBoard(cells, isEditMode)
 	}
 
 	companion object {

@@ -15,9 +15,9 @@ package org.moire.opensudoku.gui
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import java.time.Instant
@@ -94,20 +94,31 @@ class PuzzleEditViewModel : DbKeeperViewModel() {
 		return db!!.getFolderInfo(existingPuzzle.folderId)?.name
 	}
 
-	fun deserialize(clipDataText: String): Boolean {
+	fun deserialize(clipDataText: String): SudokuBoard? {
+		if (clipDataText.startsWith("SUID:")) {
+			try {
+				val plainData = SudokuEncoder().decode(clipDataText.substring(5).trim())
+				val (board, _) = SudokuBoard.deserialize(plainData, true)
+				return board
+			} catch (_: Exception) {
+				return null
+			}
+		}
 		val clipDataVersion = SudokuBoard.getDataVersion(clipDataText)
 		if (clipDataVersion >= SudokuBoard.DATA_VERSION_PLAIN) {
 			val board: SudokuBoard = try {
 				val (board, _) = SudokuBoard.deserialize(clipDataText, true)
 				board
 			} catch (_: Exception) {
-				return false
+				return null
 			}
-
-			newPuzzle!!.board.setCells(board.cells)
-			return true
+			return board
 		} else {
-			return false
+			return null
 		}
+	}
+
+	fun setCells(cells: Array<Array<Cell>>) {
+		newPuzzle!!.board.setCells(cells)
 	}
 }

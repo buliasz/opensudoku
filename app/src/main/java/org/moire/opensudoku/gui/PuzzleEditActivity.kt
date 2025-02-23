@@ -74,6 +74,17 @@ class PuzzleEditActivity : ThemedActivity() {
 					}
 				}
 
+				Intent.ACTION_PASTE -> { // requested to create a new puzzle
+					folderId = intent.getLongExtra(Tag.FOLDER_ID, -1L)
+					@Suppress("HardCodedStringLiteral") require(folderId >= 0L) { "Extra with key FOLDER_ID is required." }
+					intent.getStringExtra(Tag.CELL_COLLECTION)!!.let { collectionStr ->
+						board = deserialize(collectionStr)
+					}
+					if (board == null) {
+						finish()
+					}
+				}
+
 				else -> {
 					@Suppress("HardCodedStringLiteral") Log.e(javaClass.simpleName, "Unknown action ${intent.action}, exiting.")
 					finish()
@@ -154,7 +165,7 @@ class PuzzleEditActivity : ThemedActivity() {
 			}
 
 			OptionsMenuItems.PASTE.id -> {
-				pasteFromClipboard()
+				deserialize(getClipboard())?.let { board -> viewModel.setCells(board.cells) }
 				return true
 			}
 
@@ -275,27 +286,14 @@ class PuzzleEditActivity : ThemedActivity() {
 		Toast.makeText(applicationContext, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 	}
 
-	/**
-	 * Pastes puzzle from primary clipboard in any of the supported formats.
-	 *
-	 * @see SudokuBoard.serialize
-	 */
-	private fun pasteFromClipboard() {
-		val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-		if (!clipboard.hasPrimaryClip() || (
-				clipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) != true &&
-					clipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML) != true
-				)
-		) {
-			Toast.makeText(applicationContext, R.string.invalid_mime_type, Toast.LENGTH_LONG).show()
-			return
-		}
-
-		if (viewModel.deserialize(clipboard.primaryClip!!.getItemAt(0).text.toString())) {
+	private fun deserialize(serialized: String): SudokuBoard? {
+		val board = viewModel.deserialize(serialized)
+		if (board != null){
 			Toast.makeText(applicationContext, R.string.pasted_from_clipboard, Toast.LENGTH_SHORT).show()
 		} else {
 			Toast.makeText(applicationContext, R.string.invalid_puzzle_format, Toast.LENGTH_LONG).show()
 		}
+		return board
 	}
 
 	companion object {

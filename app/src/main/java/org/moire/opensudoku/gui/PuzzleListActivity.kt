@@ -39,6 +39,7 @@ import org.moire.opensudoku.gui.fragments.EditUserNoteDialogFragment
 import org.moire.opensudoku.gui.fragments.FilterDialogFragment
 import org.moire.opensudoku.gui.fragments.ResetAllDialogFragment
 import org.moire.opensudoku.gui.fragments.ResetPuzzleDialogFragment
+import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.fragments.SortDialogFragment
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
@@ -153,10 +154,20 @@ class PuzzleListActivity : ThemedActivity() {
 			val serializedValues: String
 			val puzzle = viewModel.db!!.getPuzzle(CopyToClpDialogFragment.puzzleID, false)!!
 			val selectedItem = resources.getStringArray(R.array.puzzle_value_types)[checkedItemIndex]
-			serializedValues = if (selectedItem == getString(R.string.puzzle_value_initial)) {
-				puzzle.board.originalValues
-			} else {
-				puzzle.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
+			serializedValues = when (selectedItem) {
+				getString(R.string.puzzle_value_current) -> puzzle.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
+				getString(R.string.puzzle_value_suid) -> {
+					if (puzzle.board.solutionCount == 0) {
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_no_solution)
+						return@setListener
+					} else if (puzzle.board.solutionCount > 1) {
+						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
+						return@setListener
+					} else {
+						"SUID: " + SudokuEncoder().encode(puzzle.board)
+					}
+				}
+				else -> puzzle.board.originalValues
 			}
 			val clipData = ClipData.newPlainText(getString(R.string.sudoku_puzzle), serializedValues)
 			with(getSystemService(CLIPBOARD_SERVICE) as ClipboardManager) {
@@ -290,6 +301,18 @@ class PuzzleListActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.PASTE.id -> { // Launch activity to insert a new item
+				val clipData = getClipboard()
+				if (clipData == "") return true
+				startActivity(
+					Intent(this, PuzzleEditActivity::class.java)
+						.setAction(Intent.ACTION_PASTE)
+						.putExtra(Tag.FOLDER_ID, folderID)    // we need to know folder in which the new puzzle will be stored
+						.putExtra(Tag.CELL_COLLECTION, clipData)
+				)
+				return true
+			}
+
 			OptionsMenuItems.SCAN.id -> { // Launch activity to insert a new item
 				scanActivityResult.launch(
 					Intent(this, SudokuScanActivity::class.java)
@@ -375,6 +398,7 @@ class PuzzleListActivity : ThemedActivity() {
 			SORT(R.string.sort, R.drawable.ic_sort, 's'),
 			FILTER(R.string.filter, R.drawable.ic_view, 'f'),
 			INSERT(R.string.add_puzzle, R.drawable.ic_add, 'i'),
+			PASTE(android.R.string.paste, R.drawable.ic_add, 'p'),
 			SCAN(R.string.scan_puzzle, R.drawable.ic_baseline_photo_camera, 'c'),
 			RESET_ALL(R.string.reset_all_puzzles, R.drawable.ic_eraser, 'r'),
 			EXPORT_FOLDER(R.string.export_folder, R.drawable.ic_share, 'e'),
