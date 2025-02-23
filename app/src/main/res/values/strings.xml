@@ -317,6 +317,7 @@
     <string name="copy_to_clp">Copy to clipboard</string>
     <string name="puzzle_value_initial">Initial values</string>
     <string name="puzzle_value_current">Current values</string>
+    <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Scan puzzle</string>
     <!-- Start of resources for hint / next step -->
@@ -431,4 +432,5 @@
     <string name="puzzle_already_saved">Puzzle already saved</string>
     <string name="in_order_to_create_your_own_puzzle">In order to create your own puzzle select this option from the target folder in which you want to the new puzzle to be saved.</string>
     <string name="highlight_wrong_values">Highlight cells with wrong values</string>
+    <string name="invalid_puzzle">Invalid puzzle</string>
 </resources>

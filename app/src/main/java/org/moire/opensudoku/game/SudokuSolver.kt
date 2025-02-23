@@ -19,13 +19,11 @@ private const val numValues = 9
 private const val numConstraints = 4
 private const val numCells = numRows * numCols
 
-class SudokuSolver(currentBoard: SudokuBoard) {
-	var validSolution = ArrayList<Array<Int>>()
-		private set
+class SudokuSolver private constructor(board: SudokuBoard, val saveSolution: Boolean, val maxSolutions: Int) {
+	private var validSolution = ArrayList<Array<Int>>()
 	private lateinit var linkedList: Array<Array<Node?>>
 	private lateinit var head: Node
-	private val board = currentBoard.copyOriginal()
-	private var solution: ArrayList<Node> = ArrayList()
+	private var temporaryResult: ArrayList<Node> = ArrayList()
 
 	init {
 		initializeNodesMatrix()
@@ -41,7 +39,7 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 		for (rowIndex in 0..8) {
 			for (columnIndex in 0..8) {
 				val cell = cells[rowIndex][columnIndex]
-				if (cell.isEditable) continue
+				if (cell.value == 0) continue
 
 				val matrixRow = cellToRow(rowIndex, columnIndex, cell.value - 1)
 				val matrixCol = 9 * rowIndex + columnIndex // calculates column of node based on cell constraint
@@ -55,19 +53,6 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 		}
 	}
 
-	fun solve(): Int {
-		if (!board.validate()) return 0
-		return dlx(0)
-	}
-
-	private fun saveSolution() {
-		solution.forEach { node ->
-			val rowColVal = matrixRowToRowColumnValue(node.rowID)
-			validSolution.add(rowColVal)
-		}
-	}
-
-	/* ---------------FUNCTIONS TO IMPLEMENT SOLVER--------------- */
 	private fun initializeNodesMatrix() {
 		linkedList = Array(numRows * numCols * numValues + 1) { arrayOfNulls(numCells * numConstraints) }
 
@@ -179,7 +164,7 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 	 */
 	private fun dlx(solutionCounter: Int): Int {
 		if (head.right === head) { // all nodes covered
-			if (solutionCounter == 0) saveSolution()
+			if (saveSolution && solutionCounter == 0) saveSolution() // save the first solution found
 			return solutionCounter + 1
 		}
 
@@ -189,7 +174,7 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 		var rowNode = colNode.down
 		var newSolutionCounter = solutionCounter
 		while (rowNode !== colNode) {
-			solution.add(rowNode)
+			temporaryResult.add(rowNode)
 			var rightNode = rowNode.right
 			while (rightNode !== rowNode) {
 				cover(rightNode)
@@ -197,10 +182,10 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 			}
 
 			newSolutionCounter = dlx(newSolutionCounter)
-			if (newSolutionCounter > 1) return  newSolutionCounter
+			if (newSolutionCounter >= maxSolutions) return  newSolutionCounter
 
 			// undo operations and try the next row
-			solution.removeAt(solution.size - 1)
+			temporaryResult.removeAt(temporaryResult.size - 1)
 			colNode = rowNode.columnHeader
 			var leftNode = rowNode.left
 			while (leftNode !== rowNode) {
@@ -213,7 +198,12 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 		return newSolutionCounter
 	}
 
-	/* ---------------UTILITY FUNCTIONS--------------- */
+	private fun saveSolution() {
+		temporaryResult.forEach { node ->
+			val rowColVal = matrixRowToRowColumnValue(node.rowID)
+			validSolution.add(rowColVal)
+		}
+	}
 
 	/**
 	 * Converts from puzzle cell to constraint matrix
@@ -291,5 +281,28 @@ class SudokuSolver(currentBoard: SudokuBoard) {
 			currentNode = currentNode.right
 		}
 		return bestNode
+	}
+
+	companion object {
+		/* ---------------PUBLIC FUNCTIONS--------------- */
+		fun solve(board: SudokuBoard): Pair<Int, ArrayList<Array<Int>>?> {
+			val originalBoard = if (board.isEditMode) board else board.copyOriginal()
+			if (!originalBoard.isValid()) return Pair(0, null)
+
+			val solver = SudokuSolver(originalBoard, true, 2)
+			return Pair(solver.dlx(0), solver.validSolution)
+		}
+
+		fun countSolutions(board: SudokuBoard, maxCount: Int): Int {
+			val originalBoard = if (board.isEditMode) board else board.copyOriginal()
+			if (!originalBoard.isValid()) return 0
+
+			val solver = SudokuSolver(originalBoard, false, maxCount)
+			return solver.dlx(0)
+		}
+
+		fun hasSolution(board: SudokuBoard): Boolean {
+			return countSolutions(board, 1) > 0
+		}
 	}
 }

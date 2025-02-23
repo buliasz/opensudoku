@@ -26,6 +26,7 @@
 	<string-array name="puzzle_value_types">
 		<item>@string/puzzle_value_current</item>
 		<item>@string/puzzle_value_initial</item>
+		<item>@string/puzzle_value_suid</item>
 	</string-array>
 
 	<string-array name="theme_names">
