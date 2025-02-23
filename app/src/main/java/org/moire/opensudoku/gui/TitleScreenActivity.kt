@@ -24,6 +24,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -46,6 +47,7 @@ private var firstOnCreate: Boolean = true
 class TitleScreenActivity : ThemedActivity() {
 	val viewModel: DbKeeperViewModel by viewModels()
 	private lateinit var resumeButton: Button
+	private lateinit var randomUnsolvedButton: Button
 	private lateinit var challengeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
 	private var isInitialized = false
@@ -54,6 +56,7 @@ class TitleScreenActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.activity_title_screen)
 		resumeButton = findViewById(R.id.resume_button)
+		randomUnsolvedButton = findViewById(R.id.random_unsolved_button)
 		challengeButton = findViewById(R.id.challenge_button)
 		val puzzleListButton = findViewById<Button>(R.id.puzzle_lists_button)
 		val settingsButton = findViewById<Button>(R.id.settings_button)
@@ -102,17 +105,31 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 	}
 
-	private fun setupResumeButton(db: SudokuDatabase) {
-		val puzzleID = GameSettings(applicationContext).recentlyPlayedPuzzleId
-		if (canResume(db, puzzleID)) {
+	// shows either resume button or random unsolved puzzle button. but never both at a time.
+	private fun setupResumeAndRandomButton(db: SudokuDatabase) {
+		val resumePuzzleID = GameSettings(applicationContext).recentlyPlayedPuzzleId
+		if (canResume(db, resumePuzzleID)) {
 			resumeButton.visibility = View.VISIBLE
 			resumeButton.setOnClickListener {
 				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
-				intentToPlay.putExtra(PUZZLE_ID, puzzleID)
+				intentToPlay.putExtra(PUZZLE_ID, resumePuzzleID)
 				startActivity(intentToPlay)
 			}
+			randomUnsolvedButton.visibility = View.GONE
 		} else {
 			resumeButton.visibility = View.GONE
+
+			val randomPuzzleID = db.getRandomPuzzleID(true)
+			if (randomPuzzleID == null) {
+				randomUnsolvedButton.visibility = View.GONE
+				return
+			}
+			randomUnsolvedButton.visibility = View.VISIBLE
+			randomUnsolvedButton.setOnClickListener {
+				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
+				intentToPlay.putExtra(PUZZLE_ID, randomPuzzleID)
+				startActivity(intentToPlay)
+			}
 		}
 	}
 
@@ -161,7 +178,7 @@ class TitleScreenActivity : ThemedActivity() {
 
 	fun updateView() {
 		viewModel.db!!.let { db -> // can be that the buttons showing changed in the meantime
-			setupResumeButton(db)
+			setupResumeAndRandomButton(db)
 			setupChallengeButton(db)
 		}
 	}

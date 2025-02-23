@@ -432,5 +432,6 @@
     <string name="puzzle_already_saved">Puzzle already saved</string>
     <string name="in_order_to_create_your_own_puzzle">In order to create your own puzzle select this option from the target folder in which you want to the new puzzle to be saved.</string>
     <string name="highlight_wrong_values">Highlight cells with wrong values</string>
+    <string name="random_unsolved_puzzle">Play random unsolved puzzle</string>
     <string name="invalid_puzzle">Invalid puzzle</string>
 </resources>
