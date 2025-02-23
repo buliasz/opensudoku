@@ -351,4 +351,5 @@
     <string name="hint_strategy_remote_pair_chain">⊞ Zellen in Kette ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Virtuelles Paar ➠ %1$s</string>
     <string name="highlight_wrong_values">Hebe Zellen mit falschen Werten hervor</string>
+    <string name="random_unsolved_puzzle">Zufällig ungelöstes Puzzle spielen</string>
 </resources>

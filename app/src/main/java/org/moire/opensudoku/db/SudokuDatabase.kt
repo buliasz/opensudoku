@@ -220,6 +220,27 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		return null
 	}
 
+	/**
+	 * Returns a random sudoku puzzle ID.
+	 *
+	 * @param unsolvedOnly Whether to return only unsolved puzzles (GAME_STATE_NOT_STARTED and GAME_STATE_PLAYING) or all puzzles including solved ones.
+	 */
+	@Suppress("SameReturnValue", "HardCodedStringLiteral")
+	internal fun getRandomPuzzleID(unsolvedOnly: Boolean): Long? {
+		val query = if (unsolvedOnly){
+			"SELECT ${Column.ID} FROM $PUZZLES_TABLE_NAME WHERE ${Column.STATE} != ${SudokuGame.GAME_STATE_COMPLETED} ORDER BY RANDOM() LIMIT 1"
+		}else{
+			"SELECT ${Column.ID} FROM $PUZZLES_TABLE_NAME WHERE ORDER BY RANDOM() LIMIT 1"
+		}
+
+		db.rawQuery(query, null).use { cursor ->
+			if(cursor.moveToFirst()){
+				return@getRandomPuzzleID cursor.id
+			}
+		}
+		return null
+	}
+
 	internal fun insertPuzzle(newGame: SudokuGame): Long {
 		val rowId = db.insert(PUZZLES_TABLE_NAME, null, newGame.contentValues)
 		if (rowId < 0) {

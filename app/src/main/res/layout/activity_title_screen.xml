@@ -49,6 +49,14 @@
 			/>
 
 		<Button
+			android:id="@+id/random_unsolved_button"
+			style="@style/Widget.Material3.Button"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="@string/random_unsolved_puzzle"
+			/>
+
+		<Button
 			android:id="@+id/resume_button"
 			style="@style/Widget.Material3.Button"
 			android:layout_width="match_parent"
