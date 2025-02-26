@@ -21,6 +21,7 @@ package org.moire.opensudoku.game
 import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.NextStepBUG
 import org.moire.opensudoku.game.nextstep.NextStepClaimingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepEmptyRectangle
 import org.moire.opensudoku.game.nextstep.NextStepFish3nSwordfish
@@ -178,6 +179,10 @@ class NextStepHint(private val context: Context,
 
 		// check for XYZ-Wing
 		nextStep = NextStepXYZWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for BUG
+		nextStep = NextStepBUG(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Jellyfish -> Fish Basic Group with size 4
