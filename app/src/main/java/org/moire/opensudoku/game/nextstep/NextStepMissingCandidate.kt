@@ -73,8 +73,8 @@ class NextStepMissingCandidate(
 						nextStepText +=
 							context.getString(
 								R.string.hint_strategy_missing_candidate_cell,
-								"[${missingCell.gridAddress}]\n\n"
-							)
+								"[${missingCell.gridAddress}]"
+							) + "\n\n"
 						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
 						cellsToHighlight[HintHighlight.CAUSE] =
 							listOf(missingCell.rowIndex to missingCell.columnIndex)
@@ -85,13 +85,13 @@ class NextStepMissingCandidate(
 						nextStepText +=
 							context.getString(
 								R.string.hint_strategy_missing_candidate_cell,
-								"[${missingCell.gridAddress}]\n"
-							)
+								"[${missingCell.gridAddress}]"
+							) + "\n"
 						nextStepText +=
 							context.getString(
 								R.string.hint_add_candidate_into,
-								"{$missingCandidate}","[${missingCell.gridAddress}]\n\n"
-							)
+								"{$missingCandidate}","[${missingCell.gridAddress}]"
+							) + "\n\n"
 						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
 						cellsToHighlight[HintHighlight.CAUSE] =
 							listOf(missingCell.rowIndex to missingCell.columnIndex)

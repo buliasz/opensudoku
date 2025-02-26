@@ -53,9 +53,6 @@ class NextStepRemotePair(
 		unusedCells: List<Cell> ): MutableList<Cell> {
 
 		val emptyCellList = mutableListOf<Cell>()
-
-//println("# ${chainCells.size} - chainCells = ${getCellsGridAddress(chainCells)} - unusedCells = ${getCellsGridAddress(unusedCells)}")
-
 		val cellA = chainCells.last()
 
 		// find all cells for cellA in the same houses (row.col,box)
@@ -67,7 +64,6 @@ class NextStepRemotePair(
 		if ( cells.size == 1) possibleCellsB.addAll(cells)
 		cells = unusedCells.filter { it.sectorIndex == cellA.sectorIndex }
 		if ( cells.size == 1) possibleCellsB.addAll(cells)
-//println("# possibleCellsB = ${getCellsGridAddress(possibleCellsB)}")
 		if ( possibleCellsB.isEmpty() ) return emptyCellList
 
 		// loop thru possible cells
@@ -82,12 +78,10 @@ class NextStepRemotePair(
 				val x = remotePairCellA.centralMarks.marksValues[0]
 				val y = remotePairCellA.centralMarks.marksValues[1]
 				val seenCells = getCellsSeenByAll(listOf(remotePairCellA,remotePairCellB))
-//println("# seenCells = ${getCellsGridAddress(seenCells)}")
 				val actionCells = seenCells
 					.filter { it !in newChainCells}
 					.filter { it.value == 0 }
 					.filter { (it.centralMarks.hasNumber(x) || it.centralMarks.hasNumber(y)) }
-//println("# actionCells = ${getCellsGridAddress(actionCells)}")
 				// remote pair with action needed found
 				if ( actionCells.isNotEmpty() ) return newChainCells
 			}

@@ -73,6 +73,7 @@
  * 	- Swordfish -> Fish Basic Group with size 3
  * 	- XY-Wing
  * 	- XYZ-Wing
+ * 	- BUG+1
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -80,10 +81,14 @@
  * 	- Leviathan -> Fish Basic Group with size 7
  *
  *
+ *
+ *
  * And this is currently the list with strategies which are waiting for implementation:
  *
- *  - remote pair
  *  - fishes extended
+ * 	- X-Wing
+ * 		- finned
+ * 		- sashimi finned
  *  - Grouped X-Chains / Grouped Turbot Fishes
  *  	- Grouped Skyscraper
  *  	- Grouped 2-String Kite
@@ -91,6 +96,23 @@
  *  - simple colouring
  *  - wxyz-wings extended
  *  - grouped 2-String Kite
+ *  - BUG (Bi-value Universal Grave)
+ *  	- BUG+2
+ *  	- BUG+3
+ *  - BUGLite 1-4
+ * 	- W-Wing (type 1-4)
+ * 	- Rectangle Elimination
+ * 	- Locked Cell Cycle
+ * 		- type 1 + 2
+ * 	- Unique Rectangle
+ * 		- type 1 - 6
+ * 	- Avoidable Rectangle
+ * 		- type 1 - 3
+ * 	- Chains
+ * 		- XY-Wing
+ *  	- singles
+ * 		- weak singles
+ * 		- pairs
  *
  */
 
