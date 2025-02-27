@@ -365,5 +365,5 @@
     <string name="hint_replace_value">✎ zamień %1$s na %2$s</string>
     <string name="fill_in_marks_option">Opcja \"Wypełnij poprawnie główne adnotacje\" w menu</string>
     <string name="highlight_wrong_values">Podświetlanie komórek zawierających błędne wartości</string>
-    <string name="changes_in_v4_3_10">\t• Łatka programowego znajdowania rozwiązania [Bart Uliasz]\n\t• Ostrzeżenie wyświetlane kiedy użytkownik uruchamia nierozwiązywalną łamigłówkę [Bart Uliasz]\n\t• Poprawki ekranu Ustawień [Bart Uliasz]\n\t• Poprawki kodu [Bart Uliasz, Rainer Popella]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
+    <string name="changes_in_v4_3_11">\t• Łatka programowego znajdowania rozwiązania [Bart Uliasz]\n\t• Ostrzeżenie wyświetlane kiedy użytkownik uruchamia nierozwiązywalną łamigłówkę [Bart Uliasz]\n\t• Poprawki ekranu Ustawień [Bart Uliasz]\n\t• Poprawki kodu [Bart Uliasz, Rainer Popella]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
 </resources>
