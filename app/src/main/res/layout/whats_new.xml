@@ -35,7 +35,7 @@
 			android:layout_marginBottom="2dp"
 			android:autoLink="all"
 			android:gravity="center_horizontal"
-			android:text="4.3.12"
+			android:text="4.4.0"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText" />
 
@@ -46,7 +46,7 @@
 			android:layout_marginBottom="6dp"
 			android:autoLink="all"
 			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_3_12"
+			android:text="@string/changes_in_v4_4_0"
 			/>
 
 		<TextView

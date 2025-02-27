@@ -353,7 +353,7 @@
     <string name="hint_strategy_remote_pair_houses">⊞ Ketjutalot ➠ %1$s</string>
     <string name="hint_strategy_remote_pair">Kaukainen Pari</string>
     <string name="changes_in_v4_3_11">\t• Ratkaisijan virheenkorjaus [Bart Uliasz]\n\t• Lisättiin ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n\t• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n\t• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n\t• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
-    <string name="changes_in_v4_3_12">\t• Uusi \"Vinkki\" strategia (Kaukainen pari) [Rainer Popella]\n\t• Näppäimistön käyttöliittymän muutoksia[Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz]</string>
+    <string name="changes_in_v4_4_0">\t• Uusi \"Vinkki\" strategia (Kaukainen pari) [Rainer Popella]\n\t• Näppäimistön käyttöliittymän muutoksia[Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz]</string>
     <string name="puzzle_value_suid">SUID (Sudokun uniikki ID)</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Ketjusolut ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Kaukainen pari ➠ %1$s</string>
