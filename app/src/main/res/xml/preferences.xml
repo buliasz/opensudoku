@@ -63,7 +63,7 @@
 			android:dialogTitle="@string/highlight_wrong_values_summary"
 			android:entries="@array/highlight_wrong_values_entries"
 			android:entryValues="@array/highlight_wrong_values_modes"
-			android:key="highlight_wrong_values"
+			android:key="highlight_wrong_values_mode"
 			app:useSimpleSummaryProvider="true"
 			android:title="@string/highlight_wrong_values"/>
 		<SwitchPreference

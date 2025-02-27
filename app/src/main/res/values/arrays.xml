@@ -109,14 +109,14 @@
 	</string-array>
 
 	<string-array name="highlight_wrong_values_entries">
-		<item>@string/off</item>
-		<item>@string/highlight_directly_wrong_values</item>
 		<item>@string/highlight_indirectly_wrong_values</item>
+		<item>@string/highlight_directly_wrong_values</item>
+		<item>@string/off</item>
 	</string-array>
 	<string-array name="highlight_wrong_values_modes" translatable="false">
-		<item>off</item>
-		<item>direct</item>
 		<item>indirect</item>
+		<item>direct</item>
+		<item>off</item>
 	</string-array>
 
 	<string-array name="input_modes_entries">

@@ -30,7 +30,7 @@ import org.moire.opensudoku.utils.CustomTheme
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 
 private const val DOUBLE_MARKS_ENABLED = "double_marks_enabled"
-private const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values"
+private const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
 private const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
 private const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
 private const val SHOW_NUMBER_TOTALS = "show_number_totals"
