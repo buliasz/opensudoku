@@ -1,9 +1,17 @@
+**4.4**
+
+- New SUID (Sudoku Unique ID) to identify any valid puzzle \[Bart Uliasz\]
+- New "Hint" strategies (Remote Pair, BUG: Bi-value Universal Grave) \[Rainer Popella\]
+- New "Play random unsolved puzzle" button if there's no resume \[ReisMiner\]
+- Unsolvable puzzle alert \[Bart Uliasz\]
+- Keyboard UI changes \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, Joonas Reinholm, Libor Rejč, Rainer Popella\]
+
 **4.3**
 
 - New "Hint" strategies implemented (WXYZ-Wing, Fish basic, Skyscraper, 2-string Kite, Turbot - Crane, Empty Rectangle, Remote Pair). \[Rainer Popella\]
 - New Xmas Challenge (available only in December). \[Bart Uliasz\]
 - Keyboard UI updated. \[Bart Uliasz\]
-- Unsolvable puzzle alert. \[Bart Uliasz\]
 - Multiple bugfixes (landscape mode, puzzle editor, import/export, and many others). \[Bart Uliasz, Rainer Popella\]
 - Speedup folder list with big sets of puzzles. \[Bart Uliasz\]
 - UI and application responsiveness improvements. \[Bart Uliasz\]

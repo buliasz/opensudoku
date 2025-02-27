@@ -367,7 +367,7 @@
     <string name="hint_strategy_remote_pair_houses">⊞ Seria obszarów ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Seria komórek ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Odległa para ➠ %1$s</string>
-    <string name="changes_in_v4_3_12">\t• Nowa strategia w \"Podpowiedzi\" (Odległa Para) [Rainer Popella]\n\t• Zmiany interfejsu klawiatury ekranowej [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz]</string>
+    <string name="changes_in_v4_4_0">\t• Nowa strategia w \"Podpowiedzi\" (Odległa Para) [Rainer Popella]\n\t• Zmiany interfejsu klawiatury ekranowej [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz]</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
     <string name="invalid_puzzle">Niepoprawna łamigłówka</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandydat ➠ %1$s</string>
