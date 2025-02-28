@@ -97,7 +97,7 @@ class PuzzleEditViewModel : DbKeeperViewModel() {
 	fun deserialize(clipDataText: String): SudokuBoard? {
 		if (clipDataText.startsWith("SUID:")) {
 			try {
-				val plainData = SudokuEncoder().decode(clipDataText.substring(5).trim())
+				val plainData = SuidGenerator3F().decode(clipDataText.substring(5).trim())
 				val (board, _) = SudokuBoard.deserialize(plainData, true)
 				return board
 			} catch (_: Exception) {

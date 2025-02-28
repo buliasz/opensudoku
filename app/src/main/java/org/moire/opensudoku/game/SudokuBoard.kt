@@ -353,7 +353,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		onChange()
 	}
 
-	fun copyOriginal(): SudokuBoard {
+	fun copyOriginal(setEditMode: Boolean): SudokuBoard {
 		val cells = Array(SUDOKU_SIZE) { Array(SUDOKU_SIZE) { Cell() } }
 		cells.forEachIndexed { rowIndex, row ->
 			row.forEachIndexed { colIndex, cell ->
@@ -364,7 +364,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 				}
 			}
 		}
-		return SudokuBoard(cells, isEditMode)
+		return SudokuBoard(cells, setEditMode)
 	}
 
 	companion object {
