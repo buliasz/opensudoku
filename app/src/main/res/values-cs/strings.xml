@@ -14,7 +14,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Upravit sudoku</string>
     <string name="version">Verze: %s</string>
-    <string name="current_developers_label">Současný vývojář</string>
+    <string name="current_developers_label">Současný vývojář (od v.4)</string>
     <string name="old_developers_label">Původní vývojáři</string>
     <string name="localization_contributors_label">Překladatelé</string>
     <string name="close">Zavřít</string>
@@ -42,7 +42,7 @@
     <string name="not_started">Nehrané</string>
     <string name="last_played_at">Naposledy hráno %s</string>
     <string name="created_at">Vytvořeno %s</string>
-    <string name="today_at_time">v %s</string>
+    <string name="today_at_time">dnes v %s</string>
     <string name="yesterday_at_time">včera v %s</string>
     <string name="on_date">%s</string>
     <string name="add_puzzle">Přidat sudoku</string>
@@ -236,4 +236,5 @@
     <string name="cell_value">Hodnota buňky</string>
     <string name="user_note_value">Hodnota poznámky uživatele</string>
     <string name="scan_puzzle">Skenovat puzzle</string>
+    <string name="homepage_introduction">Více informací (včetně toho, jak hlásit potíže nebo náměty) naleznete na domovské stránce projektu:</string>
 </resources>
