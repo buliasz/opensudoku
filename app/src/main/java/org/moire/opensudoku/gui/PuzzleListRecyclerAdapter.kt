@@ -115,8 +115,10 @@ internal class PuzzleListRecyclerAdapter(
 		holder.created.text = if (game.created != 0L) context.getString(R.string.created_at, getDateAndTimeForHumans(game.created)) else ""
 		if (game.userNote != "") holder.userNote.text = context.getString(R.string.note) + " " + game.userNote
 		holder.suid.apply {
-			if (game.solutionCount == 1) text = "SUID: " + SudokuEncoder().encode(game.board)
-			else {
+			if (game.solutionCount == 1) {
+				text = "SUID: " + SuidGenerator3F().encode(game.board)
+				setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorText))
+			} else {
 				text = context.getString(R.string.invalid_puzzle)
 				setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, com.google.android.material.R.attr.colorError))
 			}

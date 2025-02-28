@@ -30,7 +30,7 @@ class SudokuSolver private constructor(board: SudokuBoard, val saveSolution: Boo
 		initializeNodesLinks()
 		setPuzzle(board)
 	}
-	/* ---------------PUBLIC FUNCTIONS--------------- */
+
 	/**
 	 * Modifies linked list based on the original state of the board
 	 */
@@ -286,7 +286,7 @@ class SudokuSolver private constructor(board: SudokuBoard, val saveSolution: Boo
 	companion object {
 		/* ---------------PUBLIC FUNCTIONS--------------- */
 		fun solve(board: SudokuBoard): Pair<Int, ArrayList<Array<Int>>?> {
-			val originalBoard = if (board.isEditMode) board else board.copyOriginal()
+			val originalBoard = if (board.isEditMode) board else board.copyOriginal(false)
 			if (!originalBoard.isValid()) return Pair(0, null)
 
 			val solver = SudokuSolver(originalBoard, true, 2)
@@ -294,7 +294,7 @@ class SudokuSolver private constructor(board: SudokuBoard, val saveSolution: Boo
 		}
 
 		fun countSolutions(board: SudokuBoard, maxCount: Int): Int {
-			val originalBoard = if (board.isEditMode) board else board.copyOriginal()
+			val originalBoard = if (board.isEditMode) board else board.copyOriginal(false)
 			if (!originalBoard.isValid()) return 0
 
 			val solver = SudokuSolver(originalBoard, false, maxCount)

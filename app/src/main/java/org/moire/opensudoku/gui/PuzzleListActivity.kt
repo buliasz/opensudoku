@@ -164,7 +164,7 @@ class PuzzleListActivity : ThemedActivity() {
 						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 						return@setListener
 					} else {
-						"SUID: " + SudokuEncoder().encode(puzzle.board)
+						"SUID: " + SuidGenerator3F().encode(puzzle.board)
 					}
 				}
 				else -> puzzle.board.originalValues
