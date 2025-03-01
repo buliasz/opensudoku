@@ -61,9 +61,9 @@
     <string name="clear_all_marks_confirm">Haluatko varmasti poistaa kaikki apumerkinnät?</string>
     <string name="game_settings">Pelin asetukset</string>
     <string name="board_view_settings">Pelin avustajat</string>
-    <string name="highlight_indirectly_wrong_values">Korosta epäsuoraan väärät numerot</string>
+    <string name="highlight_indirectly_wrong_values">Ratkaisua vastaamattomat numerot</string>
     <string name="highlight_directly_wrong_values">Vain suoraan Sudokun sääntöjä rikkovat numerot</string>
-    <string name="highlight_wrong_values_summary">Korosta numerot, jotka eivät vastaa pulman ratkaisua (ei koske apumerkintöjä).</string>
+    <string name="highlight_wrong_values_summary">Korosta väärän numeron sisältävät solut (ei koske apumerkintöjä)</string>
     <string name="select_on_tap">Valitse solu ja syötä</string>
     <string name="insert_on_tap_abbr">Sijoita solun napautuksella</string>
     <string name="move_right_on_insert">Siirry oikealle numeron syöttämisen jälkeen</string>
@@ -75,7 +75,7 @@
     <string name="that_is_all">Siinä kaikki</string>
     <string name="im_select_on_tap_hint">Käytät tällä hetkellä <i>Valitse solu ja syötä</i> syöttötilaa. Napit toimivat kuten normaalissa näppäimistössä. Valitse ensin solu napauttamalla sitä ja paina sitten numeroa muokataksesi sen sisältöä. Paina kynämerkkejä ottaaksesi käyttöön solun apumerkintöjen muokkauksen.</string>
     <string name="im_disable_modes_hint">Muista, että kaikkia syöttömetodeja ei tarvitse käyttää. Jokaisen voi halutessaan poistaa käytöstä pelin asetuksista. Myös näppäimistöä ja hiirtä voi käyttää pelin ohjaamiseen. Mikäli haluat syöttää apumerkintöjä näppäimistöä käytettäessä, paina haluttua numeroa yhdessä Alt-näppäimen (ensisijainen merkintä) tai Shift-näppäimen (toissijainen merkintä, jos käytössä) kanssa.</string>
-    <string name="game">Peli</string>
+    <string name="game">Muut peliasetukset</string>
     <string name="show_hints">Ensimmäisen käytön vinkit</string>
     <string name="show_hints_summary">Näytä vinkkejä, jotka auttavat sovelluksen käytössä.</string>
     <string name="show_time">Näytä aika</string>
@@ -106,11 +106,11 @@
     <string name="difficulty_easy">Helppo</string>
     <string name="show_number_totals">Näytä numeroiden kokonaismäärä</string>
     <string name="enable_double_marks">Kaksoisapumerkinnät</string>
-    <string name="fill_in_marks_summary">Ota käyttöön \"Täytä ensisijaiset apumerkinnät\" valikkotoiminto.</string>
+    <string name="fill_in_marks_summary">Ottaa käyttöön \"Täytä ensisijaiset apumerkinnät\" valikkotoiminnon, joka täyttää pelkästään kelvot arvot ensisijaisiin apumerkintöihin.</string>
     <string name="set_checkpoint">Aseta paluupiste</string>
     <string name="undo_to_checkpoint">Kumoa paluupisteeseen asti</string>
-    <string name="highlight_similar_cells">Korosta samankaltaiset solut</string>
-    <string name="highlight_similar_cells_summary">Korosta solut joissa on samat arvot.</string>
+    <string name="highlight_similar_cells">Korosta saman numeron sisältävät solut</string>
+    <string name="highlight_similar_cells_summary">Korosta solut, joissa on sama numero kuin valitussa solussa.</string>
     <string name="bidirectional_selection">Kaksisuuntainen valitseminen</string>
     <string name="contributors_label">Muut koodin kirjoittajat</string>
     <string name="theme_paper">Paperi</string>
@@ -174,7 +174,7 @@
     <string name="restart">Aloita alusta</string>
     <string name="app_name">Avoin Sudoku</string>
     <string name="well_done">Hyvin tehty!</string>
-    <string name="input_methods">Syöttötilat</string>
+    <string name="input_methods">Syöttöasetukset</string>
     <string name="theme_graph_paper_light">Valoisa kaavapaperi</string>
     <string name="localization_contributors_label">Lokalisoinnin toteuttajat</string>
     <string name="save">Tallenna</string>
@@ -229,11 +229,11 @@
     <string name="sort_puzzles_by">Lajittele pulmat</string>
     <string name="undo_to_before_mistake">Kumoa takaisin virheeseen asti</string>
     <string name="import_strategy_clean">Puhdas: tuo pulma ilman edistystä tai historiaa</string>
-    <string name="highlight_similar_marks_summary">Korosta soluja, joissa on saman numeron apumerkintä kuin valitussa solussa</string>
+    <string name="highlight_similar_marks_summary">Korosta solut, joissa on saman numeron apumerkintä kuin valitussa solussa</string>
     <string name="puzzle_lists">Pulmalistat</string>
     <string name="theme_custom_light">Muokattu vaalea teema</string>
     <string name="pref_touched_summary">Solut \"valitsemisristissä\"</string>
-    <string name="values_only">Numerot</string>
+    <string name="values_only">Korosta pelkästään samat numerot</string>
     <string name="hint_strategy_turbot_crane">Turbot - Nosturi</string>
     <string name="import_strategy_clean_name">Puhdas</string>
     <string name="pref_touched_title">Kosketetut solut</string>
@@ -272,12 +272,12 @@
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Rivi ➠ %1$s ➠ %2$s</string>
     <string name="reset_all_puzzles_confirm">Haluatko varmasti nollata kaikki pulmat tässä kansiossa?</string>
     <string name="pref_border_summary">Solujen ja 3x3 laatikkojen rajavärit</string>
-    <string name="highlight_similar_marks">Korosta samanlaiset apumerkinnät</string>
+    <string name="highlight_similar_marks">Korosta saman numeron apumerkinnät</string>
     <string name="sort_play_time">Peliaika</string>
     <string name="hint_strategy_claiming_pair">Valtaava pari</string>
     <string name="import_strategy_sync_name">Synkronisoi</string>
     <string name="sound">Ääni</string>
-    <string name="whole_cells">Solut</string>
+    <string name="whole_cells">Korosta koko solut</string>
     <string name="hint_strategy_full_house">Viimeinen numero</string>
     <string name="hint_strategy_locked_pair">Lukittu pari</string>
     <string name="hint_strategy_hidden_quad">Piilotetut neloset</string>
@@ -315,7 +315,7 @@
     <string name="hint_strategy_turbot_crane_row">⊞ Rivi ➠ %1$s ➠ %2$s</string>
     <string name="invalid_format">Virheellinen formaatti; tuonti keskeytettiin</string>
     <string name="n_playing" tools:ignore="PluralsCandidate">%d kesken</string>
-    <string name="show_number_totals_summary">Näyttää jokaisen laitetun numeron määrän.</string>
+    <string name="show_number_totals_summary">Näyttää syötettyjen numeroiden määrän näppäimistössä.</string>
     <string name="solve_puzzle_confirm">Haluatko varmasti nähdä ratkaisun?</string>
     <string name="app_color_accent_title">Korostusväri</string>
     <string name="hint_strategy_turbot_skyscraper">Turbot - Pilvenpiirtäjä</string>
@@ -350,4 +350,17 @@
     <string name="hint_replace_value">✎ Korvaa kohta %1$s kohdalla %2$s</string>
     <string name="changes_in_v4_3_9">\t• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n\t• Korjattiin käytös, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n\t• Korjattiin samojen arvojen korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n\t• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n\t• Korjattiin muutamia muita harvinaisia virheitä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Joonas Reinholm]</string>
     <string name="fill_in_marks_option">\"Täytä ensisijaiset apumerkinnät\" valikkovalinta</string>
+    <string name="hint_strategy_remote_pair_houses">⊞ Ketjutalot ➠ %1$s</string>
+    <string name="hint_strategy_remote_pair">Kaukainen Pari</string>
+    <string name="changes_in_v4_3_11">\t• Ratkaisijan virheenkorjaus [Bart Uliasz]\n\t• Lisättiin ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n\t• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n\t• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n\t• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
+    <string name="changes_in_v4_3_12">\t• Uusi \"Vinkki\" strategia (Kaukainen pari) [Rainer Popella]\n\t• Näppäimistön käyttöliittymän muutoksia[Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz]</string>
+    <string name="puzzle_value_suid">SUID (Sudokun uniikki ID)</string>
+    <string name="hint_strategy_remote_pair_chain">⊞ Ketjusolut ➠ %1$s</string>
+    <string name="hint_strategy_remote_pair_cells">⊞ Kaukainen pari ➠ %1$s</string>
+    <string name="random_unsolved_puzzle">Pelaa satunnainen ratkaisematon pulma</string>
+    <string name="invalid_puzzle">Epäkelpo pulma</string>
+    <string name="hint_strategy_bug">BUGI</string>
+    <string name="hint_strategy_bug1_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_bug1_cell">⊞ Solu ➠ %1$s</string>
+    <string name="highlight_wrong_values">Korosta väärän numeron sisältävät solut</string>
 </resources>
