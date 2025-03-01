@@ -62,7 +62,7 @@
     <string name="game_settings">Pelin asetukset</string>
     <string name="board_view_settings">Pelin avustajat</string>
     <string name="highlight_indirectly_wrong_values">Korosta epäsuoraan väärät numerot</string>
-    <string name="highlight_directly_wrong_values">Korosta suoraan väärät numerot</string>
+    <string name="highlight_directly_wrong_values">Vain suoraan Sudokun sääntöjä rikkovat numerot</string>
     <string name="highlight_wrong_values_summary">Korosta numerot, jotka eivät vastaa pulman ratkaisua (ei koske apumerkintöjä).</string>
     <string name="select_on_tap">Valitse solu ja syötä</string>
     <string name="insert_on_tap_abbr">Sijoita solun napautuksella</string>
@@ -349,4 +349,5 @@
     <string name="hint_remove_candidate_from">✎ Poista kandidaatti %1$s kohdasta %2$s</string>
     <string name="hint_replace_value">✎ Korvaa kohta %1$s kohdalla %2$s</string>
     <string name="changes_in_v4_3_9">\t• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n\t• Korjattiin käytös, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n\t• Korjattiin samojen arvojen korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n\t• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n\t• Korjattiin muutamia muita harvinaisia virheitä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Joonas Reinholm]</string>
+    <string name="fill_in_marks_option">\"Täytä ensisijaiset apumerkinnät\" valikkovalinta</string>
 </resources>
