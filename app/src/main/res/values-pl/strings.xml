@@ -367,11 +367,12 @@
     <string name="hint_strategy_remote_pair_houses">⊞ Seria obszarów ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Seria komórek ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Odległa para ➠ %1$s</string>
-    <string name="changes_in_v4_4_0">\t• Nowa strategia w \"Podpowiedzi\" (Odległa Para) [Rainer Popella]\n\t• Zmiany interfejsu klawiatury ekranowej [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz]</string>
+    <string name="changes_in_v4_4_0">\t• SUID (\"Sudoku Unique ID\") - unikalny identyfikator dla dowolnej poprawnej łamigłówki Sudoku. Można też skopiować do schowka (przez długie przyciśnięcie łamigłówki na liście), i wkleić tę wartość (opcja menu w dowolnym katalogu oraz wbudowany edytorze łamigłówek) [Bart Uliasz]\n\t• Nowe strategie w \"Podpowiedzi\" (Odległa Para, BUG: Bi-value Universal Grave) [Rainer Popella]\n\t• Nowy przycisk \"Uruchom losową łamigłówkę\" jeśli nie ma innej do kontynuowania [ReisMiner]\n\t• Ostrzeżenie o nierozwiązywalnej łamigłówce przy uruchomieniu [Bart Uliasz]\n\t• Zmiany interfejsu klawiatury ekranowej [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Joonas Reinholm, Libor Rejč, Rainer Popella]</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
     <string name="invalid_puzzle">Niepoprawna łamigłówka</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandydat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Komórka ➠ %1$s</string>
     <string name="hint_strategy_bug">B.U.G.</string>
     <string name="random_unsolved_puzzle">Losowa nierozwiązana łamigłówka</string>
+    <string name="changes_in_dev">\t• Skanowanie łamigłówek z użyciem kamery [Bart Uliasz, Nik Clayton]\n\t• Aktualizacje tłumaczeń [Bart Uliasz]</string>
 </resources>
