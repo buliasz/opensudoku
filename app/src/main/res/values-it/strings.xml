@@ -65,9 +65,7 @@
     <string name="board_view_settings">Aiuti di gioco</string>
     <string name="highlight_directly_wrong_values">Evidenzia valori errati</string>
     <string name="highlight_indirectly_wrong_values">Evidenzia i valori indirettamente errati</string>
-    <string name="highlight_wrong_values_summary">Evidenzia i valori che non corrispondono alla soluzione finale del puzzle (le note vengono
-		ignorate).
-	</string>
+    <string name="highlight_wrong_values_summary">Evidenzia i valori che non corrispondono alla soluzione finale (le note vengono ignorate)</string>
     <string name="input_methods">Modalità inserimento</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Inserimento alla spina</string>
@@ -98,13 +96,14 @@
     <string name="puzzle_updated">Rompicapo aggiornato</string>
     <string name="checking_duplicates">Controllare i puzzle di Sudoku esistenti…</string>
     <plurals name="target_folders">
-        <item quantity="one">Rompicapi salvati nella cartella %s.</item>
+        <item quantity="one">Rompicapo salvato nella cartella %s.</item>
         <item quantity="many">Rompicapi salvati nella cartella %s.</item>
+        <item quantity="other">Rompicapi salvati nella cartella %s.</item>
     </plurals>
-    <string name="no_puzzles_found">Nessun rompicapo trovato.</string>
+    <string name="no_puzzles_found">Nessun rompicapo trovato</string>
     <string name="unknown_import_error">Errore sconosciuto durante importazione rompicapi, importazione annullata.
 	</string>
-    <string name="invalid_format">Formato non valido, importazione annullata.</string>
+    <string name="invalid_format">Formato non valido, importazione annullata</string>
     <string name="screen_border_size">Dimensione bordo schermo</string>
     <string name="screen_border_size_summary">Alcuni schermi non reagiscono al tocco negli angoli. Questo potrebbe
 		aiutare.
@@ -116,12 +115,12 @@
     <string name="export_all_folders">Esporta tutte le cartelle</string>
     <string name="exporting">Dalla cartella \'%s\'…</string>
     <string name="exported_num">Puzzle %1$d/%2$d esportati…</string>
-    <string name="unknown_export_error">Errore sconosciuto durante esportazione rompicapi.</string>
+    <string name="unknown_export_error">Errore sconosciuto durante l\'esportazione dei rompicapi</string>
     <string name="highlight_completed_values">Evidenzia numeri completati</string>
     <string name="highlight_completed_values_summary">Evidenzia tasti per numeri che sono stati inseriti 9 volte.</string>
     <string name="theme">Tema</string>
     <string name="select_theme">Seleziona tema</string>
-    <string name="puzzles_have_been_exported">Rompicapi esportati in %s.</string>
+    <string name="puzzles_have_been_exported">Rompicapi esportati con successo nel file %s</string>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Difficile</string>
     <string name="difficulty_medium">Medio</string>
@@ -140,7 +139,7 @@
     <string name="undo_to_checkpoint_confirm">Sei sicuro di voler annullare tutte le azioni effettuate dall\'ultimo punto di controllo?</string>
     <string name="what_is_new">Novità</string>
     <string name="highlight_similar_cells">Evidenzia celle simili</string>
-    <string name="highlight_similar_cells_summary">Evidenzia le celle con valori identici</string>
+    <string name="highlight_similar_cells_summary">Evidenzia le celle con valori identici.</string>
     <string name="contributors_label">Contributori</string>
     <string name="bidirectional_selection">Selezione bidirezionale</string>
     <string name="bidirectional_selection_summary">Nel pannello di immissione del numero singolo, la selezione di una cella non modificabile seleziona
@@ -195,7 +194,7 @@
     <string name="undo_to_before_mistake">Annulla fino al precedente errore</string>
     <string name="undo_to_before_mistake_confirm">Sei sicuro di voler annullare tutte le azioni fino ad uno stato di risolvibilità del rompicapo?</string>
     <string name="remove_marks_title">Rimuovi le note su inserimento di un numero</string>
-    <string name="remove_marks_summary">Rimuove automaticamente le note dalla stessa colonna, riga, riquadro quando viene inserito un numero</string>
+    <string name="remove_marks_summary">Rimuove automaticamente le note dalla stessa colonna, riga, riquadro quando viene inserito un numero.</string>
     <string name="create_from_single_color">Crea da colore singolo</string>
     <string name="show_puzzle_lists_on_startup_title">Mosta la lista dei Sudoku all\'avvio</string>
     <string name="show_puzzle_lists_on_startup_summary">Mosta la lista dei Sudoku all\'avvio e salta la schermata principale.</string>
@@ -228,8 +227,8 @@
     <string name="pref_error_summary">Celle contenenti valori non validi</string>
     <string name="pref_even_title">Cellule uniformi</string>
     <string name="pref_even_summary">Celle in caselle 3x3 pari</string>
-    <string name="do_you_want_to_save_anyway">Premere OK se si desidera salvarlo comunque.</string>
-    <string name="do_you_want_to_save">Premere OK per salvare il puzzle.</string>
+    <string name="do_you_want_to_save_anyway">Vuoi salvarlo comunque?</string>
+    <string name="do_you_want_to_save">Vuoi salvare le modifiche?</string>
     <string name="found_n_puzzles">Trovati %d puzzle…</string>
     <string name="folder_already_exists">La cartella con questo nome esiste già. Si prega di utilizzare un nome di cartella univoco.</string>
     <string name="sudoku_board_widget">Widget per la bacheca del Sudoku</string>
@@ -240,4 +239,49 @@
     <string name="cell_value">valore della cella</string>
     <string name="user_note_value">Valore della nota utente</string>
     <string name="scan_puzzle">Scansiona puzzle</string>
+    <string name="hint_level_4_title">Strategia, valori, celle e azioni</string>
+    <string name="hint_enter_value_into">✎ Inserisci il valore %1$s in %2$s</string>
+    <string name="values_only">Evidenzia solo i valori uguali</string>
+    <string name="off">Disabilitato</string>
+    <string name="sound">Suono</string>
+    <string name="puzzle_value_current">Valori attuali</string>
+    <string name="hint_strategy_full_house">Ultima cifra</string>
+    <string name="xmas_challenge">🎄🎅Sfida di Natale🎅🎄</string>
+    <string name="challenge">Sfida</string>
+    <string name="hint_strategy_wrong_value">Valore sbagliato</string>
+    <string name="changes_in_v4_3_6">\t• Nuova traduzione in finlandese! [Joonas Reinholm]\n\t• Nuova traduzione in tamil! [தமிழ்நேரம் (anishprabu.t)]\n\t• Aggiornate le finestre di dialogo \"Informazioni\" e \"Novità\" [Bart Uliasz]\n\t• Aggiornamenti delle traduzioni [Bart Uliasz, Óscar García Amor]</string>
+    <string name="changes_in_v4_3_8">\t• Risoluzione dei problemi di avvio [Bart Uliasz]\n\t• Velocizzazione dell\'elenco delle cartelle con grandi set di puzzle [Bart Uliasz]\n\t• Aggiornamenti delle traduzioni [Bart Uliasz, Óscar García Amor]</string>
+    <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
+    <string name="hint_replace_value">✎ Sostituisci %1$s con %2$s</string>
+    <string name="hint_remove_from">✎ Rimuovi %1$s da %2$s</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">Un puzzle</item>
+        <item quantity="many">%d puzzle</item>
+        <item quantity="other">%d puzzle</item>
+    </plurals>
+    <string name="homepage_introduction">Ulteriori informazioni (incluse le modalità per segnalare idee e problemi) sono disponibili nella home page del progetto:</string>
+    <string name="error_could_not_find_puzzle_in_database">Errore: puzzle non trovato nel database.</string>
+    <string name="home_page_label">Pagina iniziale</string>
+    <string name="short_app_description">Open Sudoku è un gioco open source.</string>
+    <string name="changes_in_v4_3_11">\t• Correzione di errori [Bart Uliasz]\n\t• Aggiunto avviso quando il giocatore inizia a giocare ad un puzzle irrisolvibile [Bart Uliasz]\n\t• Miglioramenti dell\'interfaccia utente delle impostazioni [Bart Uliasz]\n\t• Rifattorizzatori del codice [Bart Uliasz, Rainer Popella]\n\t• Aggiornamenti delle traduzioni [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
+    <string name="solve_cell">Risolvi la cella corrente</string>
+    <string name="hint_level_3_title">Strategia, valori e celle</string>
+    <string name="show_mistake_counter">Mostra il contatore degli errori</string>
+    <string name="permission_denied">Permesso NEGATO</string>
+    <string name="audio_service_is_not_available">Il servizio audio non è disponibile</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">%s puzzle sviluppato.</item>
+        <item quantity="many">%s puzzle sviluppati.</item>
+        <item quantity="other">%s puzzle sviluppati.</item>
+    </plurals>
+    <string name="hint_level_2_title">Strategia e valori</string>
+    <string name="hint_strategy_wrong_value_cell">⊞ Cella ➠ %1$s</string>
+    <string name="hint_strategy_missing_candidate_cell">⊞ Cella ➠ %1$s</string>
+    <string name="hint_strategy_obsolete_candidate_cell">⊞ Cella ➠ %1$s</string>
+    <string name="copy_to_clp">Copia negli appunti</string>
+    <string name="puzzle_value_initial">Valori iniziali</string>
+    <string name="hint_level_1_title">Solo strategia</string>
+    <string name="no_mistakes_found">Il puzzle è ancora risolvibile, non ci sono errori.</string>
+    <string name="app_features">Caratteristiche:\n\t• Senza pubblicità\n\t• I puzzle possono essere scaricati dal web, inseriti a mano o generati sulla homepage del progetto\n\t• Statistiche di gioco (tempo impiegato, errori)\n\t• Suggerimenti per i passaggi successivi con suggerimenti di strategie multiple\n\t• Importazione ed esportazione da un file\n\t• Temi visivi tra cui editor di temi personalizzati\n\t• Diverse modalità di input (tastierino numerico intuitivo, popup, tastiera ecc.)\n\t• Doppi segni di matita\n...e molto altro.</string>
+    <string name="changes_in_v4_3_9">\t• Correzioni dell\'editor di puzzle [Bart Uliasz]:\n\t\t• Corretti più puzzle creati su un nuovo puzzle Utilizzo dell\'opzione di salvataggio\n\t\t• Corretto il tema personalizzato non utilizzato nell\'editor (problema n. 107)\n\t\t• Corretta l\'incoerenza nelle finestre di dialogo di salvataggio (problema n. 127)\n\t• Corretto il comportamento quando l\'utente immette il valore della cella corrente (problema n. 125) [Bart Uliasz]\n\t• Corretto il valore immesso dalla tastiera fisica che non abilitava l\'evidenziazione di valori simili [Bart Uliasz]\n\t• Corretto l\'errore su alcuni dispositivi che non supportano correttamente ToneGenerator [Bart Uliasz]\n\t• Corretti alcuni altri errori che si verificavano in rare occasioni [Bart Uliasz]\n\t• Aggiornamenti delle traduzioni [Bart Uliasz, Joonas Reinholm]</string>
 </resources>
