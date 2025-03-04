@@ -282,7 +282,6 @@
     <string name="import_strategy_sync_name">Sincronizado</string>
     <string name="hint_level_2_title">estrategia y valores</string>
     <string name="hint_enter_value_into">✎ introducir valor %1$s en %2$s</string>
-    <string name="hint_remove_from">✎ eliminar %1$s de %2$s</string>
     <string name="hint_strategy_naked_single">Sencillo obvio</string>
     <string name="hint_strategy_hidden_single">Sencillo oculto</string>
     <string name="hint_strategy_naked_quad">Cuarteto obvio</string>

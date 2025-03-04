@@ -157,7 +157,7 @@ class NextStepXYWing(
 									"  XY = $candidatesPivotXY ➠ [${pivotCell.gridAddress}]\n" +
 									"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
 									"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n" +
-									context.getString(R.string.hint_remove_from,"{$candidateZ}",getCellsGridAddress(cellsToWorkOn))
+									context.getString(R.string.hint_remove_candidate_from,"{$candidateZ}",getCellsGridAddress(cellsToWorkOn))
 								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }

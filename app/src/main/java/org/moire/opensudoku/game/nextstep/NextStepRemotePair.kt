@@ -233,7 +233,7 @@ class NextStepRemotePair(
 							nextStepText += context.getString(R.string.hint_strategy_remote_pair_cells
 								,"${getCellsGridAddress(remotePairCells)}\n")
 							cellsToWorkOnMap.forEach { (number, cells) ->
-								nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellsGridAddress(cells))
+								nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cells))
 								nextStepText += "\n"
 							}
 							cellsToHighlight[HintHighlight.REGION] =

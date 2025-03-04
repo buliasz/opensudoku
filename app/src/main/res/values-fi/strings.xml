@@ -162,7 +162,6 @@
     <string name="copy_to_clp">Kopio leikepöydälle</string>
     <string name="hint_level_1_title">pelkkä strategia</string>
     <string name="hint_enter_value_into">✎ lisää numero %1$s kohtaan %2$s</string>
-    <string name="hint_remove_from">✎ poista %1$s kohdasta %2$s</string>
     <string name="sudoku_puzzle">Sudokupulma</string>
     <string name="import_strategy_title">Tuontistrategia</string>
     <string name="import_strategy_no_duplicates_name">Ei kopioita</string>

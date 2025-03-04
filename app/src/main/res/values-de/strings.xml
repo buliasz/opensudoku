@@ -278,7 +278,6 @@
     <string name="hint_level_2_title">Strategie und Werte</string>
     <string name="hint_level_dialog_title">Auswahl der Hinweisstufe</string>
     <string name="hint_level_3_title">Strategie, Werte und Zellen</string>
-    <string name="hint_remove_from">✎ entferne %1$s aus %2$s</string>
     <string name="hint_strategy_naked_pair">Naked Pair</string>
     <string name="hint_strategy_naked_triple">Naked Triple</string>
     <string name="hint_strategy_naked_quad">Naked Quad</string>

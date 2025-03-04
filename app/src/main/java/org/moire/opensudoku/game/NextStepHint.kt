@@ -46,6 +46,7 @@ import org.moire.opensudoku.game.nextstep.NextStepRemotePair
 import org.moire.opensudoku.game.nextstep.NextStepTurbot2StringKite
 import org.moire.opensudoku.game.nextstep.NextStepTurbotCrane
 import org.moire.opensudoku.game.nextstep.NextStepTurbotSkyscraper
+import org.moire.opensudoku.game.nextstep.NextStepUniqueRectangle1
 import org.moire.opensudoku.game.nextstep.NextStepWXYZWing
 import org.moire.opensudoku.game.nextstep.NextStepWrongValue
 import org.moire.opensudoku.game.nextstep.NextStepXYWing
@@ -183,6 +184,10 @@ class NextStepHint(private val context: Context,
 
 		// check for BUG
 		nextStep = NextStepBUG(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
+		// check for Unique Rectangle 1
+		nextStep = NextStepUniqueRectangle1(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Jellyfish -> Fish Basic Group with size 4

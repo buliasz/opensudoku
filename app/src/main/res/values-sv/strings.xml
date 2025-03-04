@@ -260,7 +260,6 @@
     <string name="hint_level_dialog_title">Välj hjälpnivå</string>
     <string name="hint_level_2_title">strategi och värden</string>
     <string name="hint_enter_value_into">✎ ange värde %1$s i %2$s</string>
-    <string name="hint_remove_from">✎ ta bort %1$s från %2$s</string>
     <string name="hint_strategy_full_house">Sista siffran</string>
     <string name="hint_strategy_naked_single">Naken singel</string>
     <string name="hint_strategy_hidden_single">Dold singel</string>

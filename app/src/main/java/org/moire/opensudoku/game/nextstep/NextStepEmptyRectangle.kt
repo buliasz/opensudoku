@@ -293,7 +293,7 @@ class NextStepEmptyRectangle(
 										"[${cellC.gridAddress}]"
 									) + "\n"
 									nextStepText += context.getString(
-										R.string.hint_remove_from,
+										R.string.hint_remove_candidate_from,
 										"{$candidateX}",
 										"[${cellC.gridAddress}]"
 									)
