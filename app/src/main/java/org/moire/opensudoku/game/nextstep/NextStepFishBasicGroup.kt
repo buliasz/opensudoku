@@ -280,7 +280,7 @@ open class NextStepFishBasicGroup(
 							) + "\n"
 							for ((k,v) in cellsToRemoveXLineMap) {
 								nextStepText += context.getString(
-									R.string.hint_remove_from,
+									R.string.hint_remove_candidate_from,
 									"{$candidateX}",
 									(if (orientationRow) "(c${k+1})" else "(r${k+1})") +
 										" ➠ " + getCellsGridAddress(v)
@@ -427,7 +427,7 @@ open class NextStepFishBasicGroup(
 							HintLevels.LEVEL4 -> {
 								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
 								cellsToWorkOn.forEach { entry ->
-									nextStepText += context.getString(R.string.hint_remove_from,"{$candidate}",getCellsGridAddress(entry.value))
+									nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$candidate}",getCellsGridAddress(entry.value))
 									nextStepText += "\n"
 								}
 								cellsToHighlight[HintHighlight.REGION] = baseCells.map { it.rowIndex to it.columnIndex }

@@ -244,7 +244,7 @@ class NextStepWXYZWing(
 											"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
 											"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n" +
 											context.getString(
-												R.string.hint_remove_from,
+												R.string.hint_remove_candidate_from,
 												"{$candidateZ}",
 												getCellsGridAddress(cellsToWorkOn)
 											)

@@ -74,6 +74,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
+ * 	- Unique Rectangle 1
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -105,7 +106,7 @@
  * 	- Locked Cell Cycle
  * 		- type 1 + 2
  * 	- Unique Rectangle
- * 		- type 1 - 6
+ * 		- type 2 - 7 (-10)
  * 	- Avoidable Rectangle
  * 		- type 1 - 3
  * 	- Chains
