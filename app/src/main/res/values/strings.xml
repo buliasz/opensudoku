@@ -329,16 +329,16 @@
     <string name="hint_no_step_found">No step found using the implemented strategies :-(</string>
     <string name="hint_strategy_wrong_value">Wrong value</string>
     <string name="hint_strategy_wrong_value_cell"> ⊞ Cell ➠ %1$s</string>
-    <string name="hint_strategy_missing_candidate">Missing Candidate in primary pencil marks</string>
-    <string name="hint_strategy_missing_candidate_cell"> ⊞ Cell ➠ %1$s</string>
-    <string name="hint_strategy_missing_candidate_note">Are your primary pencil marks valid?</string>
-    <string name="hint_strategy_obsolete_candidate">Obsolete Candidate</string>
-    <string name="hint_strategy_obsolete_candidate_cell"> ⊞ Cell ➠ %1$s</string>
-    <string name="hint_enter_value_into"> ✎ enter value %1$s into %2$s</string>
-    <string name="hint_add_candidate_into"> ✎ add candidate %1$s into %2$s</string>
-    <string name="hint_remove_from"> ✎ remove %1$s from %2$s</string>
-    <string name="hint_remove_candidate_from"> ✎ remove candidate %1$s from %2$s</string>
-    <string name="hint_replace_value"> ✎ replace %1$s with %2$s</string>
+	<string name="hint_strategy_missing_candidate">Missing Candidate in primary pencil marks</string>
+	<string name="hint_strategy_missing_candidate_cell"> ⊞ Cell ➠ %1$s</string>
+	<string name="hint_strategy_missing_candidate_note">Are your primary pencil marks valid?</string>
+	<string name="hint_strategy_obsolete_candidate">Obsolete Candidate</string>
+	<string name="hint_strategy_obsolete_candidate_cell"> ⊞ Cell ➠ %1$s</string>
+	<string name="hint_enter_value_into"> ✎ enter value %1$s into %2$s</string>
+	<string name="hint_add_candidate_into"> ✎ add candidate %1$s into %2$s</string>
+	<string name="hint_remove_candidate_from"> ✎ remove candidate %1$s from %2$s</string>
+	<string name="hint_remove_candidates_from"> ✎ remove candidates %1$s from %2$s</string>
+	<string name="hint_replace_value"> ✎ replace %1$s with %2$s</string>
     <string name="hint_strategy_full_house">Last Digit</string>
     <string name="hint_strategy_naked_single">Naked Single</string>
     <string name="hint_strategy_hidden_single">Hidden Single</string>
@@ -381,13 +381,18 @@
     <string name="hint_strategy_empty_rectangle_pair"> ⊞ Pair ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_box"> ⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle_cell"> ⊞ Cell ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_remote_pair">Remote Pair</string>
-    <string name="hint_strategy_remote_pair_houses"> ⊞ Chain houses ➠ %1$s</string>
-    <string name="hint_strategy_remote_pair_chain"> ⊞ Chain cells ➠ %1$s</string>
-    <string name="hint_strategy_remote_pair_cells"> ⊞ Remote pair ➠ %1$s</string>
-    <string name="hint_strategy_bug">BUG</string>
-    <string name="hint_strategy_bug1_candidate"> ⊞ Candidate ➠ %1$s</string>
-    <string name="hint_strategy_bug1_cell"> ⊞ Cell ➠ %1$s</string>
+	<string name="hint_strategy_remote_pair">Remote Pair</string>
+	<string name="hint_strategy_remote_pair_houses"> ⊞ Chain houses ➠ %1$s</string>
+	<string name="hint_strategy_remote_pair_chain"> ⊞ Chain cells ➠ %1$s</string>
+	<string name="hint_strategy_remote_pair_cells"> ⊞ Remote pair ➠ %1$s</string>
+	<string name="hint_strategy_bug">BUG</string>
+	<string name="hint_strategy_bug1_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_bug1_cell"> ⊞ Cell ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_n" translatable="false">Unique Rectangle Type %1$s</string>
+	<string name="hint_strategy_unique_rectangle_pair" translatable="false"> ⊞ UR-Pair ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_cells" translatable="false"> ⊞ UR-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_candidate" translatable="false"> ⊞ Extra-Candidate ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_unique_rectangle_candidates" translatable="false"> ⊞ Extra-Candidates ➠ %1$s ➠ %2$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>

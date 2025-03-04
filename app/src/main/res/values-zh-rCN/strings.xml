@@ -267,7 +267,6 @@
     <string name="hint_level_1_title">仅策略</string>
     <string name="hint_level_2_title">策略和数值</string>
     <string name="hint_level_4_title">策略、数值、单元格和操作</string>
-    <string name="hint_remove_from">✎ 从 %2$s 中移除 %1$s</string>
     <string name="hint_strategy_naked_single">显性唯一数</string>
     <string name="hint_strategy_turbot_skyscraper">多宝鱼 - 摩天大楼</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ 基础 ➠ %1$s ➠ %2$s</string>

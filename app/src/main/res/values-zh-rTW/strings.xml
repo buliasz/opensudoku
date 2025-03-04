@@ -277,7 +277,6 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">無法啟動網路活動。請手動開啟網頁：%1$s</string>
     <string name="theme_paper_light">淺色紙</string>
     <string name="hint_enter_value_into">輸入值 %1$s 到 %2$s</string>
-    <string name="hint_remove_from">從 %2$s 移除 %1$s</string>
     <string name="theme_forest">森林</string>
     <string name="theme_midnight_blue">午夜藍</string>
     <string name="hint_strategy_hidden_single">摒除</string>

@@ -156,7 +156,7 @@ open class NextStepHiddenGroup(
 							HintLevels.LEVEL4 -> {
 								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
 								removeCellsMap.forEach { (number, cells) ->
-									nextStepText += context.getString(R.string.hint_remove_from,"{$number}",getCellsGridAddress(cells))
+									nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cells))
 									nextStepText += "\n"
 								}
 								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }

@@ -280,7 +280,7 @@ class NextStepTurbotSkyscraper(
 								) + "\n"
 								for ((k,v) in cellsToRemoveXLineMap) {
 									nextStepText += context.getString(
-										R.string.hint_remove_from,
+										R.string.hint_remove_candidate_from,
 										"{$candidateX}",
 										"$k ➠ ${getCellsGridAddress(v)}"
 									) + "\n"

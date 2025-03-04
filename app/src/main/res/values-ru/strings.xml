@@ -252,7 +252,6 @@
     <string name="hint_level_3_title">стратегия, значения и клетки</string>
     <string name="hint_level_4_title">стратегия, значения, клетки и действия</string>
     <string name="hint_enter_value_into">✎ введите значение %1$s в %2$s</string>
-    <string name="hint_remove_from">✎ уберите %1$s из %2$s</string>
     <string name="hint_strategy_naked_single">Голые одиночки</string>
     <string name="hint_strategy_locked_pair">Заблокированные пары</string>
     <string name="popup">Всплывающее окно</string>

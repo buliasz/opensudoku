@@ -227,7 +227,6 @@
     <string name="hint_level_1_title">மூலோபாயம் மட்டுமே</string>
     <string name="hint_enter_value_into">✎ மதிப்பு %1$s %2$s இல் உள்ளிடவும்</string>
     <string name="hint_strategy_full_house">கடைசி இலக்க</string>
-    <string name="hint_remove_from">2 %2$s இலிருந்து %1$s ஐ அகற்று</string>
     <string name="hint_strategy_naked_single">நிர்வாண ஒற்றை</string>
     <string name="hint_strategy_hidden_single">மறைக்கப்பட்ட ஒற்றை</string>
     <string name="hint_strategy_naked_pair">நிர்வாண இணை</string>

@@ -268,7 +268,7 @@ open class NextStepNakedGroup(
 							nextStepText = "$strategyName: {${candidates}}" +
 								" ➠ (${houseAdrList}) ➠ ${getCellsGridAddress(cellsFound)}" + "\n"
 							for ((key, value) in removeDigitCellsMap.toSortedMap()) {
-								nextStepText += context.getString(R.string.hint_remove_from,"{$key}",getCellsGridAddress(value))
+								nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$key}",getCellsGridAddress(value))
 								nextStepText += "\n"
 							}
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
