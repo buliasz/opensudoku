@@ -17,13 +17,12 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Color
 import androidx.preference.PreferenceManager
-import org.moire.opensudoku.game.WrongValueHighlightMode.DIRECT
-import org.moire.opensudoku.game.WrongValueHighlightMode.INDIRECT
-import org.moire.opensudoku.game.WrongValueHighlightMode.OFF
 import org.moire.opensudoku.gui.PuzzleListSorter
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import org.moire.opensudoku.utils.CustomTheme
+import androidx.core.content.edit
+import org.moire.opensudoku.gui.inputmethod.InputMethod
 
 @Suppress("HardCodedStringLiteral")
 
@@ -62,6 +61,10 @@ private const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
 private const val VALUES = "values"
 const val CUSTOM_THEME_UI_MODE = "custom_theme_ui_mode"
 private const val SYSTEM = "system"
+private const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
+private const val INPUT_METHOD_LAST_GAME_ID = "input_method_last_game_id"
+private const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
+private const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
 
 class GameSettings(applicationContext: Context) {
     private val preferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
@@ -69,30 +72,42 @@ class GameSettings(applicationContext: Context) {
     // Int
     var schemaVersion
         get() = preferences.getInt(SCHEMA_VERSION, 20240205)
-        set(value) = preferences.edit().putInt(SCHEMA_VERSION, value).apply()
+        set(value) = preferences.edit { putInt(SCHEMA_VERSION, value) }
     val screenBorderSize
         get() = preferences.getInt(SCREEN_BORDER_SIZE, 0)
     var sortType
         get() = preferences.getInt(SORT_TYPE, PuzzleListSorter.SORT_BY_CREATED)
-        set(value) = preferences.edit().putInt(SORT_TYPE, value).apply()
+        set(value) = preferences.edit { putInt(SORT_TYPE, value) }
     var colorPrimary
         get() = preferences.getInt(CustomTheme.COLOR_PRIMARY, Color.WHITE)
-        set(value) = preferences.edit().putInt(CustomTheme.COLOR_PRIMARY, value).apply()
+        set(value) = preferences.edit { putInt(CustomTheme.COLOR_PRIMARY, value) }
     var colorAccent
         get() = preferences.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE)
-        set(value) = preferences.edit().putInt(CustomTheme.COLOR_ACCENT, value).apply()
+        set(value) = preferences.edit { putInt(CustomTheme.COLOR_ACCENT, value) }
+    var selectedInputMethod
+        get() = preferences.getInt(ACTIVE_INPUT_METHOD_INDEX, -1)
+        set(value) = preferences.edit { putInt(ACTIVE_INPUT_METHOD_INDEX, value) }
+    var keyboardGameId
+        get() = preferences.getLong(INPUT_METHOD_LAST_GAME_ID, -1)
+        set(value) = preferences.edit { putLong(INPUT_METHOD_LAST_GAME_ID, value) }
+    var keyboardSelectedNumber
+        get() = preferences.getInt(INPUT_METHOD_SELECTED_NUMBER, 0)
+        set(value) = preferences.edit { putInt(INPUT_METHOD_SELECTED_NUMBER, value) }
+    var keyboardEditMode
+        get() = preferences.getInt(INPUT_METHOD_EDIT_MODE, InputMethod.MODE_EDIT_VALUE)
+        set(value) = preferences.edit { putInt(INPUT_METHOD_EDIT_MODE, value) }
 
     // Long
     var recentlyPlayedPuzzleId
         get() = preferences.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
-        set(value) = preferences.edit().putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value).apply()
+        set(value) = preferences.edit { putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value) }
 
     // Boolean
     val fillInMarksEnabled
         get() = preferences.getBoolean(FILL_IN_MARKS_ENABLED, false)
     var bellEnabled
         get() = preferences.getBoolean(BELL_ENABLED, false)
-        set(value) = preferences.edit().putBoolean(BELL_ENABLED, value).apply()
+        set(value) = preferences.edit { putBoolean(BELL_ENABLED, value) }
     val highlightWrongValues
         get() = WrongValueHighlightMode.fromString(preferences.getString(HIGHLIGHT_WRONG_VALUES, ""))
     val isDoubleMarksEnabled
@@ -129,16 +144,16 @@ class GameSettings(applicationContext: Context) {
         get() = preferences.getBoolean(SHOW_HINTS, true)
     var isShowNotStarted
         get() = preferences.getBoolean(FILTER_STATE_NOT_STARTED, true)
-        set(value) = preferences.edit().putBoolean(FILTER_STATE_NOT_STARTED, value).apply()
+        set(value) = preferences.edit { putBoolean(FILTER_STATE_NOT_STARTED, value) }
     var isShowPlaying
         get() = preferences.getBoolean(FILTER_STATE_PLAYING, true)
-        set(value) = preferences.edit().putBoolean(FILTER_STATE_PLAYING, value).apply()
+        set(value) = preferences.edit { putBoolean(FILTER_STATE_PLAYING, value) }
     var isShowCompleted
         get() = preferences.getBoolean(FILTER_STATE_SOLVED, true)
-        set(value) = preferences.edit().putBoolean(FILTER_STATE_SOLVED, value).apply()
+        set(value) = preferences.edit { putBoolean(FILTER_STATE_SOLVED, value) }
     var isSortAscending
         get() = preferences.getBoolean(SORT_ORDER, false)
-        set(value) = preferences.edit().putBoolean(SORT_ORDER, value).apply()
+        set(value) = preferences.edit { putBoolean(SORT_ORDER, value) }
     val isShowPuzzleListOnStartup
         get() = preferences.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
 
@@ -147,7 +162,7 @@ class GameSettings(applicationContext: Context) {
         get() = preferences.getString(THEME, OPENSUDOKU) ?: OPENSUDOKU
     var uiMode
         get() = preferences.getString(CUSTOM_THEME_UI_MODE, SYSTEM) ?: SYSTEM
-        set(value) = preferences.edit().putString(CUSTOM_THEME_UI_MODE, value).apply()
+        set(value) = preferences.edit { putString(CUSTOM_THEME_UI_MODE, value) }
 
     // Custom types
     val importStrategy

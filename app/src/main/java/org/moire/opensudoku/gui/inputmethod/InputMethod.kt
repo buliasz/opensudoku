@@ -23,7 +23,6 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
-import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle
 import kotlin.math.ceil
 
 const val COLOR_DIM_FACTOR = 0.33
@@ -65,14 +64,10 @@ abstract class InputMethod {
 	}
 
 	/**
-	 * This should be called when activity is paused (so InputMethod can do some cleanup,
-	 * for example properly dismiss dialogs because of WindowLeaked exception).
+	 * This should be called when activity is paused (InputMethod can do some cleanup for example properly dismiss dialogs preventing WindowLeaked exception).
 	 */
-	fun pause() {
-		onPause()
-	}
+	open fun onPause() {}
 
-	protected open fun onPause() {}
 	abstract val nameResID: Int
 	abstract val helpResID: Int
 
@@ -102,6 +97,7 @@ abstract class InputMethod {
 	protected abstract fun createControlPanelView(abbrName: String): View
 	protected open fun onActivated() {}
 	protected open fun onDeactivated() {}
+	abstract fun update()
 
 	/**
 	 * Called when cell is selected. Please note that cell selection can change without direct user interaction.
@@ -112,8 +108,6 @@ abstract class InputMethod {
 	 * Called when cell is tapped.
 	 */
 	open fun onCellTapped(cell: Cell) {}
-	open fun onSaveState(outState: StateBundle) {}
-	open fun onRestoreState(savedState: StateBundle) {}
 
 	companion object {
 		const val MODE_EDIT_VALUE = 0

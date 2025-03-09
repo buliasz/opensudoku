@@ -46,7 +46,6 @@ import org.moire.opensudoku.gui.fragments.HintLevelDialogFragment
 import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
-import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister
 import org.moire.opensudoku.gui.inputmethod.IMInsertOnTap
 import org.moire.opensudoku.gui.inputmethod.IMPopup
 import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
@@ -64,7 +63,6 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var sudokuBoard: SudokuBoardView
 	private lateinit var optionsMenu: Menu
 	private lateinit var imControlPanel: IMControlPanel
-	private lateinit var imControlPanelStatePersister: IMControlPanelStatePersister
 	private lateinit var imPopup: IMPopup
 	private lateinit var imInsertOnTap: IMInsertOnTap
 	private lateinit var imSelectOnTap: IMSelectOnTap
@@ -140,7 +138,6 @@ class SudokuPlayActivity : ThemedActivity() {
 					playedGame.onInvalidDigitEnteredListener = ::onInvalidDigitEntryListener
 					hintsQueue.showOneTimeHint("welcome", R.string.welcome, R.string.first_run_hint)
 					imControlPanel.initialize(sudokuBoard, playedGame, hintsQueue)
-					imControlPanelStatePersister = IMControlPanelStatePersister(this@SudokuPlayActivity)
 					imPopup = imControlPanel.imPopup
 					imInsertOnTap = imControlPanel.imInsertOnTap
 					imSelectOnTap = imControlPanel.imSelectOnTap
@@ -306,7 +303,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		imControlPanel.highlightCompletedValues = isHighlightCompletedValues
 		imControlPanel.isDoubleMarksEnabled = viewModel.settings.doubleMarksEnabled
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
-		imControlPanelStatePersister.restoreState(imControlPanel)
+		viewModel.restoreInputState(imControlPanel)
 		if (!sudokuBoard.isReadOnlyPreview) {
 			sudokuBoard.invokeOnCellSelected()
 		}
@@ -318,9 +315,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		super.onPause()
 
 		pauseGame()
-		viewModel.updatePuzzle()
+		viewModel.updatePuzzleInDB()
 		imControlPanel.pause()
-		imControlPanelStatePersister.saveState(imControlPanel)
+		if (isViewInitFinished) viewModel.saveInputState(imControlPanel)
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {

@@ -81,6 +81,9 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		boardView.autoHideTouchedCellHint = true
 	}
 
+	override fun update() {
+	}
+
 	override fun onCellTapped(cell: Cell) {
 		selectedCell = cell
 		if (cell.isEditable || boardView.board.isEditMode) {
@@ -104,9 +107,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	override fun onPause() {
 		// release dialog resource (otherwise WindowLeaked exception is logged)
-		if (editCellDialog != null) {
-			editCellDialog!!.cancel()
-		}
+		editCellDialog?.cancel()
 	}
 
 	override val nameResID: Int
