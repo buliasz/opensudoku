@@ -15,12 +15,12 @@ package org.moire.opensudoku.gui
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 
 data class SudokuPlayUiState(
 	var playedGame: SudokuGame? = null
@@ -56,12 +56,20 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 		}
 	}
 
-	fun updatePuzzle() {
+	fun updatePuzzleInDB() {
 		game?.let { db?.updatePuzzle(it) }
 	}
 
 	override fun onCleared() {
-		updatePuzzle()
+		updatePuzzleInDB()
 		super.onCleared()
+	}
+
+	fun saveInputState(imControlPanel: IMControlPanel) {
+		imControlPanel.saveState(settings)
+	}
+
+	fun restoreInputState(imControlPanel: IMControlPanel) {
+		imControlPanel.restoreState(settings)
 	}
 }

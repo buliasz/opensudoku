@@ -15,11 +15,11 @@ package org.moire.opensudoku.gui.inputmethod
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
-import android.view.View.OnClickListener
 import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.HintsQueue
 import org.moire.opensudoku.gui.SudokuBoardView
@@ -35,9 +35,14 @@ class IMControlPanel : LinearLayout {
 	private val _inputMethods: MutableList<InputMethod> = ArrayList()
 	internal var highlightCompletedValues = true
 	private var hintsQueue: HintsQueue? = null
+	internal var selectedNumber = 0
 
 	var activeMethodIndex = -1
 		private set
+
+	val currentInputMethod: InputMethod? get() {
+		return if (activeMethodIndex >= 0) inputMethods[activeMethodIndex] else null
+	}
 
 	internal var editMode = InputMethod.MODE_EDIT_VALUE
 		set(value) {
@@ -181,7 +186,7 @@ class IMControlPanel : LinearLayout {
 	 */
 	fun pause() {
 		for (im in _inputMethods) {
-			im.pause()
+			im.onPause()
 		}
 	}
 
@@ -220,6 +225,28 @@ class IMControlPanel : LinearLayout {
 
 	fun onImEnabledChange() {
 		isSwitchModeButtonEnabled = _inputMethods.count(InputMethod::isEnabled) > 1
+	}
+
+	fun saveState(settings: GameSettings) {
+		settings.selectedInputMethod = activeMethodIndex
+		settings.keyboardGameId = game.id
+		settings.keyboardSelectedNumber = selectedNumber
+		settings.keyboardEditMode = editMode
+	}
+
+	fun restoreState(settings: GameSettings) {
+		// restore state of control panel itself
+		val methodId = settings.selectedInputMethod
+		if (methodId != -1) {
+			activateInputMethod(methodId)
+		}
+
+		if (game.id != settings.keyboardGameId) { // don't restore if it's a different game
+			return
+		}
+		selectedNumber = settings.keyboardSelectedNumber
+		editMode = settings.keyboardEditMode
+		currentInputMethod?.update()
 	}
 
 	companion object {

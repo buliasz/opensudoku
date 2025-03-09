@@ -27,7 +27,6 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
-import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle
 
 /**
  * This class represents following type of number input workflow: Number buttons are displayed
@@ -40,7 +39,6 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	 */
 	internal var bidirectionalSelection = true
 	internal var highlightSimilar = true
-	private var selectedNumber = 0
 
 	// Conceptually these behave like RadioButtons. However, it's difficult to style a RadioButton
 	// without re-implementing all the drawables, and they would require a custom parent layout
@@ -54,7 +52,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	override var cornerMarksButton: MaterialButton? = null
 
 	private val numberButtonClicked = View.OnClickListener { v: View ->
-		selectedNumber = v.tag as Int
+		controlPanel.selectedNumber = v.tag as Int
 		onSelectedNumberChanged()
 		update()
 	}
@@ -150,7 +148,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		return imPanelView
 	}
 
-	private fun update() {
+	override fun update() {
 		when (controlPanel.editMode) {
 			MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
@@ -173,7 +171,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		val valuesUseCount = game.board.valuesUseCount
 		digitButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
-			if (selectedNumber == tag) {
+			if (controlPanel.selectedNumber == tag) {
 				button.isChecked = true
 				button.requestFocus()
 			} else {
@@ -183,8 +181,8 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			// Update the count of numbers placed
 			button.setNumbersPlaced(valuesUseCount[tag])
 		}
-		clearButton.isChecked = selectedNumber == 0
-		boardView.highlightedValue = if (boardView.isReadOnlyPreview) 0 else selectedNumber
+		clearButton.isChecked = controlPanel.selectedNumber == 0
+		boardView.highlightedValue = if (boardView.isReadOnlyPreview) 0 else controlPanel.selectedNumber
 	}
 
 	override fun onActivated() {
@@ -195,23 +193,23 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 		super.onCellSelected(cell)
 		if (bidirectionalSelection && cell != null) {
 			val v = cell.value
-			if (v != 0 && v != selectedNumber) {
-				selectedNumber = cell.value
+			if (v != 0 && v != controlPanel.selectedNumber) {
+				controlPanel.selectedNumber = cell.value
 				update()
 			}
 		}
-		boardView.highlightedValue = selectedNumber
+		boardView.highlightedValue = controlPanel.selectedNumber
 	}
 
 	private fun onSelectedNumberChanged() {
 		if (highlightSimilar && !boardView.isReadOnlyPreview) {
-			onSelectedNumberChangedListener?.invoke(selectedNumber)
-			boardView.highlightedValue = selectedNumber
+			onSelectedNumberChangedListener?.invoke(controlPanel.selectedNumber)
+			boardView.highlightedValue = controlPanel.selectedNumber
 		}
 	}
 
 	override fun onCellTapped(cell: Cell) {
-		var selectedDigit = selectedNumber
+		var selectedDigit = controlPanel.selectedNumber
 		when (controlPanel.editMode) {
 			MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
 				game.setCellCentralMarks(cell, CellMarks.EMPTY, true)
@@ -242,23 +240,6 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 				}
 				game.setCellValue(cell, selectedDigit, true)
 			}
-		}
-	}
-
-	override fun onSaveState(outState: StateBundle) {
-		outState.putLong("gameId", game.id)
-		outState.putInt("selectedNumber", selectedNumber)
-		outState.putInt("editMode", controlPanel.editMode)
-	}
-
-	override fun onRestoreState(savedState: StateBundle) {
-		if (game.id != savedState.getLong("gameId", -1)) {
-			return
-		}
-		selectedNumber = savedState.getInt("selectedNumber", 0)
-		controlPanel.editMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
-		if (inputMethodView != null) {
-			update()
 		}
 	}
 }

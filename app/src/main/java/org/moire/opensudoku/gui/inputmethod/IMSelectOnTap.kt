@@ -28,7 +28,6 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.IconButton
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
-import org.moire.opensudoku.gui.inputmethod.IMControlPanelStatePersister.StateBundle
 
 
 class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
@@ -176,7 +175,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		update()
 	}
 
-	private fun update() {
+	override fun update() {
 		val isInputAllowed = selectedCell?.isEditable == true || boardView.board.isEditMode
 		clearButton.isEnabled = isInputAllowed
 
@@ -219,17 +218,6 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			// Update the count of numbers placed
 			val valueCount = valuesUseCount[tag]
 			button.setNumbersPlaced(valueCount)
-		}
-	}
-
-	override fun onSaveState(outState: StateBundle) {
-		outState.putInt("editMode", controlPanel.editMode)
-	}
-
-	override fun onRestoreState(savedState: StateBundle) {
-		controlPanel.editMode = savedState.getInt("editMode", MODE_EDIT_VALUE)
-		if (inputMethodView != null) {
-			update()
 		}
 	}
 }
