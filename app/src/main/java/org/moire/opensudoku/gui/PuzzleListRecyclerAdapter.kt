@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.gui
 
+import android.R.attr.colorError
 import android.annotation.SuppressLint
 import android.content.Context
 import android.database.Cursor
@@ -22,6 +23,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
 import org.moire.opensudoku.game.SudokuGame
@@ -67,60 +72,74 @@ internal class PuzzleListRecyclerAdapter(
 
 	@SuppressLint("SetTextI18n")
 	override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-		puzzlesCursor.moveToPosition(position)
-		val game: SudokuGame = with (extractSudokuGameFromCursorRow(puzzlesCursor, false)) {
-			if (this == null) {
-				Toast.makeText(context, R.string.error_could_not_find_puzzle_in_database, Toast.LENGTH_LONG).show()
-				return@onBindViewHolder
-			}
-			this
-		}
 		holder.itemView.contentDescription = context.getString(R.string.puzzle_selection_position, position)
-		holder.itemView.setOnClickListener { onClickListener(game.id) }
-		holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
-			selectedGameId = game.id
-			menu?.run { addAll(PuzzleListActivity.ContextMenuItems.entries) }
-		}
 
 		//          R.id.board_view
 		holder.boardView.isReadOnlyPreview = true
 		holder.boardView.isFocusable = false
-		holder.boardView.board = game.board
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(holder.boardView, context)
 
-		//          R.id.state
-		holder.state.apply {
-			when (game.state) {
-				SudokuGame.GAME_STATE_COMPLETED -> {
-					text = context.getString(R.string.solved)
-					setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorReadOnlyText))
+		CoroutineScope(Dispatchers.IO).launch {
+			// data processing
+			puzzlesCursor.moveToPosition(position)
+			val game: SudokuGame? = extractSudokuGameFromCursorRow(puzzlesCursor, false)
+			if (game == null) {
+				withContext(Dispatchers.Main) {
+					Toast.makeText(context, R.string.error_could_not_find_puzzle_in_database, Toast.LENGTH_LONG).show()
 				}
-				SudokuGame.GAME_STATE_PLAYING -> {
-					text = context.getString(R.string.playing)
-					setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorLine))
-				}
-				else -> {
-					text = context.getString(R.string.not_started)
-					setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorValueText))
-				}
+				return@launch
 			}
-		}
 
-		if (game.playingDuration != 0L) {
-			val durationText = playingDurationFormatter.format(game.playingDuration)
-			holder.mistakesAndDuration.text = (if (isShowMistakesCount) "\u2757${game.mistakeCounter}\t" else "") + (if (isShowTime) "\u231A${durationText}" else "")
-		}
+			// precalculate SUID out of UI scope for slow devices
+			val suid = if (game.solutionCount == 1) "SUID: " + SuidGenerator3F().encode(game.board) else null
 
-		holder.lastPlayed.text = if (game.lastPlayed != 0L) context.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed)) else ""
-		holder.created.text = if (game.created != 0L) context.getString(R.string.created_at, getDateAndTimeForHumans(game.created)) else ""
-		if (game.userNote != "") holder.userNote.text = context.getString(R.string.note) + " " + game.userNote
-		holder.suid.apply {
-			if (game.solutionCount == 1) {
-				text = "SUID: " + SuidGenerator3F().encode(game.board)
-				setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorText))
-			} else {
-				text = context.getString(R.string.invalid_puzzle)
-				setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, com.google.android.material.R.attr.colorError))
+			withContext(Dispatchers.Main) {
+				holder.itemView.setOnClickListener { onClickListener(game.id) }
+				holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
+					selectedGameId = game.id
+					menu?.run { addAll(PuzzleListActivity.ContextMenuItems.entries) }
+				}
+
+				holder.boardView.board = game.board
+
+				//          R.id.state
+				holder.state.apply {
+					when (game.state) {
+						SudokuGame.GAME_STATE_COMPLETED -> {
+							text = context.getString(R.string.solved)
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorReadOnlyText))
+						}
+
+						SudokuGame.GAME_STATE_PLAYING -> {
+							text = context.getString(R.string.playing)
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorLine))
+						}
+
+						else -> {
+							text = context.getString(R.string.not_started)
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorValueText))
+						}
+					}
+				}
+
+				if (game.playingDuration != 0L) {
+					val durationText = playingDurationFormatter.format(game.playingDuration)
+					holder.mistakesAndDuration.text =
+						(if (isShowMistakesCount) "\u2757${game.mistakeCounter}\t" else "") + (if (isShowTime) "\u231A${durationText}" else "")
+				}
+
+				holder.lastPlayed.text = if (game.lastPlayed != 0L) context.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed)) else ""
+				holder.created.text = if (game.created != 0L) context.getString(R.string.created_at, getDateAndTimeForHumans(game.created)) else ""
+				if (game.userNote != "") holder.userNote.text = context.getString(R.string.note) + " " + game.userNote
+				holder.suid.apply {
+					if (suid != null) {
+						text = suid
+						setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorText))
+					} else {
+						text = context.getString(R.string.invalid_puzzle)
+						setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, colorError))
+					}
+				}
 			}
 		}
 	}
