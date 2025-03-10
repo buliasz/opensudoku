@@ -31,6 +31,7 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
@@ -529,10 +530,16 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (!bellEnabled) {
 			return
 		}
-		val audioService = getSystemService(AUDIO_SERVICE)
-		if (audioService is AudioManager && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-			val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-			ToneGenerator(AudioManager.STREAM_MUSIC, volume).startTone(toneType, 300)
+		lifecycleScope.launch {
+			val audioService = getSystemService(AUDIO_SERVICE)
+			if (audioService is AudioManager && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
+				val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+				ToneGenerator(AudioManager.STREAM_MUSIC, volume).apply {
+					startTone(toneType, 300)
+					delay(300)
+					release()
+				}
+			}
 		}
 	}
 
