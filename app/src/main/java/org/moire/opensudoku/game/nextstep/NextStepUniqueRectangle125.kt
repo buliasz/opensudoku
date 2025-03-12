@@ -21,19 +21,19 @@ package org.moire.opensudoku.game.nextstep
 import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
-/** Strategy: Unique Rectangle Type 1
+/** Strategy: Unique Rectangle Type 1 / Type 2 / Type 5
  *
- *  The strategy "Unique Rectangle Type 1" is implemented in the package "Unique Rectangle Group".
+ *  These strategies are implemented in the package "Unique Rectangle Group".
  *
  */
-class NextStepUniqueRectangle1(
+class NextStepUniqueRectangle125(
 	context: Context,
 	board: SudokuBoard,
 	hintLevel: HintLevels ): NextStepUniqueRectangleGroup( context, board, hintLevel )
 {
 
 	override fun search(): Boolean {
-		return checkForUniqueRectangle1()
+		return checkForUniqueRectangle125()
 	}
 
 }

@@ -24,8 +24,8 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Unique Rectangle Group
  *
  * The strategies in the group "Unique Rectangle" (UR) are based on four cells.
- * These cells are located in exactly two row, two columns and two blocks.
- * All four cells have the same two candidates. (pure BVC/UR-Cells with UR-Candidates/UR-Pair)
+ * These cells are located in exactly two row, two columns and two boxes.
+ * All four cells have the same two candidates A and B. (pure BVC/UR-Cells with UR-Pair)
  *
  * 			AB - AB
  * 		    |    |
@@ -36,10 +36,13 @@ import org.moire.opensudoku.game.SudokuBoard
  * condition as a base for the strategies in this group.
  *
  * For all strategies there must be at least ONE PURE BVC of the four UR-Cells with only two
- * candidates (UR-Pair/UR-Candidates).
+ * candidates (UR-Pair).
  *
- *  the strategy package 'Unique Rectangle Group' contains the following strategies:
+ * The strategy package 'Unique Rectangle Group' contains the following strategies:
+ *
  *  - Unique Rectangle Type 1
+ *  - Unique Rectangle Type 2
+ *  - Unique Rectangle Type 5
  *  - ...
  *
  */
@@ -48,32 +51,38 @@ open class NextStepUniqueRectangleGroup(
 	private val board: SudokuBoard,
 	private val hintLevel: HintLevels ): NextStep() {
 
-	override fun search(): Boolean {
-		error("Methode 'search()' is not in use in this subclass 'NextStepUniqueRectangleGroup'!")
+	override  fun search(): Boolean {
+		// This methode is not implemented in this class!
 		return false
 	}
 
-	/** Strategy: Unique Rectangle Type 1
+
+	/** Strategy: Unique Rectangle Type 1 / 2 / 5
 	 *
-	 * In this strategy "Unique Rectangle Type 1" only one cell has more than two candidates.
 	 *
-	 * 			AB - AB
-	 * 		    |    |
-	 * 		    AB - ABx...
+	 *  - UR-Cells = list of the four corner cells of the Unique Rectangle
+	 *  - nonPureCells = list of cells with one or more additional candidates
+	 *  - AB = UR-Pair
+	 *  - X  = one or more additional candidates
+	 *  - x  = only one additional candidate
 	 *
-	 *  This cell can be in one of the four corners.
-	 *  If this cell (Unique Corner) has only one additional candidate, this candidate is the
-	 *  solution for this cell.
-	 *  IF this cell (Unique Corner) has more than one additional candidate, the two UR candidates
-	 *  can be removed from this cell. The result will be that the cell has only the additional candidates.
 	 *
-	 * Messages:
+	 * ** Unique Rectangle Type 1  ... 3 pure cells plus 1 cell with UR-Pair
+	 *    (UNIQUE CORNER)              and additional candidates
 	 *
-	 *  	"Unique Rectangle Type 1:"
-	 *  	" ⊞ UR-Pair ➠ {1,2}"
-	 *  	" ⊞ UR-Cells ➠ [ r1c1,r1c1,r1c1,r1c1 ]"
-	 *  	" ⊞ Extra-Candidate ➠ {3}"
-	 * 		" ✎ enter value {3} into [ r1c1 ]"
+	 * 		AB - AB+X     	AB - AB    	   AB --- AB      AB+X - AB
+	 * 		|    |          |    |         |      |       |      |
+	 * 		AB - AB         AB - AB+X      AB+X - AB      AB --- AB
+	 *
+	 * 	 Action: If there are only one additional candidate then
+	 * 	            this candidate is the solution value for the cell AB+X
+	 * 	            BUT!
+	 * 	            To make the handling in code easier for other types,
+	 * 	            we use the two step approach. First remove the candidates
+	 * 	            and then handle the "Naked Single"
+	 * 	         else
+	 * 	            the candidates AB can be removed from cells AB+X
+	 * 	Messages:
 	 *
 	 *  	"Unique Rectangle Type 1:"
 	 *  	" ⊞ UR-Pair ➠ {1,2}"
@@ -81,91 +90,149 @@ open class NextStepUniqueRectangleGroup(
 	 *  	" ⊞ Extra-Candidates ➠ {3,4}"
 	 * 		" ✎ remove candidates {1,2} from [ r1c1 ]"
 	 *
+	 *
+	 * ** Unique Rectangle Type 2  ... 2 pure cells plus 2 cells with UR-Pair
+	 *    (UNIQUE SIDE)                and 1 additional candidates
+	 *                                 and these cells are in 1 row or 1 column
+	 *
+	 * 		AB+x - AB+x		AB --- AB		AB+x - AB		AB - AB+x
+	 *      |      |		|      |		|      |		|    |
+	 *  	AB --- AB		AB+x - AB+x		AB+x - AB		AB - AB+x
+	 *
+	 * 	 Action: In all cells seen by the two cells with the additional candidate,
+	 * 	         the additional candidate can be removed.
+	 *
+	 *
+	 * ** Unique Rectangle Type 5  ... 2 pure cells plus 2 cells with UR-Pair
+	 *                                 and 1 additional candidates
+	 *                                 and the cells are diagonal
+	 *
+	 * ** Unique Rectangle Type 5+  ... 1 pure cells plus 3 cells with UR-Pair
+	 *                                  and 1 additional candidates
+     *
+	 *
 	 */
-	protected fun checkForUniqueRectangle1(): Boolean {
+	protected fun checkForUniqueRectangle125(): Boolean {
 
-		var strategyName = context.getString(R.string.hint_strategy_unique_rectangle_type_n,"1")
+		var strategyName = context.getString(R.string.hint_strategy_unique_rectangle_type_n,"?")
 
-		// loop over all cells to get the first pure Bi-Value-Cell (BVC)
-		for ( row in board.getHousesRows()) {
-			forCell@ for ( cell in row.cells) {
-				if ( cell.value != 0 ) continue@forCell // only empty cells
-				if ( cell.centralMarks.marksValues.size != 2 ) continue@forCell // must have two candidates
+		// create a list with all Bi-Values of the board
+		var allBiValues = mutableListOf<List<Int>>()
+		forRow@ for ( row in board.getHousesRows()) {
+			forCellInRow@ for (cell in row.cells) {
+				if (cell.value != 0) continue@forCellInRow // only empty cells
+				if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow // must have two candidates
+				allBiValues.add(cell.centralMarks.marksValues)
+			}
+		}
+		allBiValues = allBiValues.toSet().toList() as MutableList
 
-				// search for the next three cells
+		// check for each Bi-Value (UR-Candidates)
+		forURCandidates@ for ( urCandidates in allBiValues ) {
+			val urCellCombinations = generateAllURCellsCombination(urCandidates)
 
-				var urCells = mutableListOf<Cell>(cell)
-				val ab = urCells[0].centralMarks.marksValues
-				var abxFound = false
-				var cornerCell = Cell()
+			// check each combination
+			forCombination@ for ( urCells in urCellCombinations ) {
+				if ( !urCellsCombinationAreValid(urCandidates,urCells) ) continue@forCombination
 
-				// search the second cell in the row of the first cell
-				var cells = urCells[0].row!!.cells
-					.filter { it.value == 0 }
-					.filter { it != urCells[0] }
-					.filter { it.centralMarks.marksValues.containsAll(ab)}
-					.filter { it.centralMarks.marksValues.size > 1}
-				if ( cells.size != 1 ) continue@forCell // only one cell needed
-				if ( cells.first().centralMarks.marksValues.size > 2 )
-				{
-					if ( abxFound ) continue@forCell
-					abxFound = true
-					cornerCell = cells.first()
+				// check the count of additional candidates
+				val urCellsExtraCandidatesMap = mutableMapOf<Cell, List<Int>>()
+				val urExtraCandidateCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+				for (urCell in urCells) {
+					val cellExtraCandidates = urCell.centralMarks.marksValues
+						.filter { it !in urCandidates }
+					if ( cellExtraCandidates.isNotEmpty() ) {
+						urCellsExtraCandidatesMap[urCell] = cellExtraCandidates
+						for ( extraCandidate in cellExtraCandidates ) {
+							val mapEntryCells = urExtraCandidateCellsMap.getOrDefault(extraCandidate,mutableListOf() )
+							mapEntryCells.add(urCell)
+							urExtraCandidateCellsMap[extraCandidate] = mapEntryCells
+						}
+					}
 				}
-				urCells.add(cells.first())
 
-				// search the third cell in the column of the second cell
-				cells = urCells[1].column!!.cells
-					.filter { it.value == 0 }
-					.filter { it != urCells[1] }
-					.filter { it.centralMarks.marksValues.containsAll(ab)}
-					.filter { it.centralMarks.marksValues.size > 1}
-				if ( cells.size != 1 ) continue@forCell // only one cell needed
-				if ( cells.first().centralMarks.marksValues.size > 2 )
-				{
-					if ( abxFound ) continue@forCell
-					abxFound = true
-					cornerCell = cells.first()
+				// check for Type 1,2,5,5+
+				var urTypeFound = ""
+				var extraCells = listOf<Cell>()
+				var extraCandidates= listOf<Int>()
+				var actionCells = listOf<Cell>()
+				var actionCandidates= listOf<Int>()
+
+				// check for Type 1
+				if ( urTypeFound.isEmpty() ) {
+					if ( urCellsExtraCandidatesMap.size == 1 ) {
+						// one cell with extra candidates
+						urTypeFound = "1"
+						extraCells = urCellsExtraCandidatesMap.keys.toList()
+						extraCandidates = urCellsExtraCandidatesMap[extraCells.first()]!!
+						actionCells = extraCells
+						actionCandidates = urCandidates
+					}
 				}
-				urCells.add(cells.first())
 
-				// search the fourth cell in the row of the third cell
-				cells = urCells[2].row!!.cells
-					.filter { it.value == 0 }
-					.filter { it != urCells[2] }
-					.filter { it.centralMarks.marksValues.containsAll(ab)}
-					.filter { it.centralMarks.marksValues.size > 1}
-				if ( cells.size != 1 ) continue@forCell // only one cell needed
-				if ( cells.first().centralMarks.marksValues.size > 2 )
-				{
-					if ( abxFound ) continue@forCell
-					abxFound = true
-					cornerCell = cells.first()
+				// check for Type 2
+				if ( urTypeFound.isEmpty() ) {
+					if ( urExtraCandidateCellsMap.size == 1 ) {
+						// one extra candidate
+						extraCandidates = urExtraCandidateCellsMap.keys.toList()
+						extraCells = urExtraCandidateCellsMap[extraCandidates.first()]!!
+						if ( extraCells.size == 2 ) {
+							// only two cells
+							if ( (extraCells[0].rowIndex == extraCells[1].rowIndex)
+								|| (extraCells[0].columnIndex == extraCells[1].columnIndex) ) {
+								// both cells are in one row or one column
+								actionCandidates = extraCandidates
+								// UR Type 2 found
+								// cells seen by extraCells, without extraCells
+								actionCells = getCellsSeenByAll(extraCells)
+									.filter { cell -> cell !in extraCells }
+									.filter { cell -> cell.value == 0 }
+									.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
+								if ( actionCells.isNotEmpty() ) {
+									// UR Type 2 with action found
+									urTypeFound = "2"
+								}
+							}
+						}
+					}
 				}
-				urCells.add(cells.first())
+				if ( urTypeFound.isEmpty() ) continue@forCombination
 
-				// search the first cell in the column of the fourth cell only to check rectangle
-				cells = urCells[3].column!!.cells
-					.filter { it.value == 0 }
-					.filter { it != urCells[3] }
-					.filter { it.centralMarks.marksValues.containsAll(ab)}
-					.filter { it.centralMarks.marksValues.size > 1}
-				if ( cells.size != 1 ) continue@forCell // only one cell needed
+				// UR found -> build Message
 
-				if ( cells.first() != urCells[0] ) continue@forCell
+				// urCells , urCandidates
+				// extraCells , extraCandidates
+				// actionCells , actionCandidates
 
-				// check if UR cells are in two boxes
-				val boxes = urCells.map { it.sectorIndex }.toSet().toList()
-				if ( boxes.size != 2 ) continue@forCell
+				strategyName = strategyName.replace( "?" , urTypeFound)
 
-				// UR Type 1 found
+				var regionCells = mutableListOf<Cell>()
+				val rowIndexList = urCells.map { it.rowIndex }.toSet().toList()
+				for ( rowIndex in rowIndexList ) {
+					val cells = urCells.filter { it.rowIndex == rowIndex }
+					val mm = cells.map{ it.columnIndex }.toSortedSet()
+					regionCells.addAll(cells.first().row!!.cells
+						.filter { it.columnIndex >= mm.min() }
+						.filter { it.columnIndex <= mm.max() }
+					)
+				}
+				val columnIndexList = urCells.map { it.columnIndex }.toSet().toList()
+				for ( columnIndex in columnIndexList ) {
+					val cells = urCells.filter { it.columnIndex == columnIndex }
+					val mm = cells.map{ it.rowIndex }.toSortedSet()
+					regionCells.addAll(cells.first().column!!.cells
+						.filter { it.rowIndex >= mm.min() }
+						.filter { it.rowIndex <= mm.max() }
+					)
+				}
+				regionCells = regionCells.toSet().toList() as MutableList<Cell>
 
-				val extraCandidates = cornerCell.centralMarks.marksValues.filter { it !in ab }
-				val regionCells = mutableListOf<Cell>()
-				regionCells.addAll(urCells[0].row!!.cells)
-				regionCells.addAll(urCells[1].column!!.cells)
-				regionCells.addAll(urCells[2].row!!.cells)
-				regionCells.addAll(urCells[3].column!!.cells)
+				val causeCells = mutableListOf<Cell>()
+				causeCells.addAll(urCells)
+
+				var targetCells = mutableListOf<Cell>()
+				targetCells.addAll(actionCells)
+				targetCells = targetCells.toSet().toList() as MutableList<Cell>
 
 				when (hintLevel) {
 					HintLevels.LEVEL1 -> {
@@ -173,46 +240,103 @@ open class NextStepUniqueRectangleGroup(
 					}
 					HintLevels.LEVEL2 -> {
 						nextStepText = "$strategyName\n"
-						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_pair,formatCellMarks(ab)) + "\n"
+						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_pair
+							,formatCellMarks(urCandidates)) + "\n"
 					}
 					HintLevels.LEVEL3 -> {
 						nextStepText = "$strategyName\n"
-						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_pair,formatCellMarks(ab)) + "\n"
-						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_cells,getCellsGridAddress(urCells)) + "\n"
+						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_pair
+							,formatCellMarks(urCandidates)) + "\n"
+						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_cells
+							,getCellsGridAddress(urCells)) + "\n"
 						nextStepText += if ( extraCandidates.size == 1)
 							context.getString(R.string.hint_strategy_unique_rectangle_candidate,
-								formatCellMarks(extraCandidates),"[${cornerCell.gridAddress}]") + "\n"
+								formatCellMarks(extraCandidates),getCellsGridAddress(extraCells)) + "\n"
 						else
 							context.getString(R.string.hint_strategy_unique_rectangle_candidates,
-								formatCellMarks(extraCandidates),"[${cornerCell.gridAddress}]") + "\n"
-						cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.CAUSE] = urCells.map { it.rowIndex to it.columnIndex }
+								formatCellMarks(extraCandidates),getCellsGridAddress(extraCells)) + "\n"
+						cellsToHighlight[HintHighlight.REGION] = regionCells
+							.map { it.rowIndex to it.columnIndex }
+						cellsToHighlight[HintHighlight.CAUSE] = causeCells
+							.map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
 						nextStepText = "$strategyName\n"
-						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_pair,formatCellMarks(ab)) + "\n"
-						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_cells,getCellsGridAddress(urCells)) + "\n"
+						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_pair
+							,formatCellMarks(urCandidates)) + "\n"
+						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_cells
+							,getCellsGridAddress(urCells)) + "\n"
 						nextStepText += if ( extraCandidates.size == 1)
 							context.getString(R.string.hint_strategy_unique_rectangle_candidate,
-								formatCellMarks(extraCandidates),"[${cornerCell.gridAddress}]") + "\n"
+								formatCellMarks(extraCandidates),getCellsGridAddress(extraCells)) + "\n"
 						else
 							context.getString(R.string.hint_strategy_unique_rectangle_candidates,
-								formatCellMarks(extraCandidates),"[${cornerCell.gridAddress}]") + "\n"
-						nextStepText += if ( extraCandidates.size == 1)
-							context.getString(R.string.hint_enter_value_into,
-								formatCellMarks(extraCandidates),"[${cornerCell.gridAddress}]") + "\n"
+								formatCellMarks(extraCandidates),getCellsGridAddress(extraCells)) + "\n"
+						nextStepText += if ( actionCandidates.size == 1)
+							context.getString(R.string.hint_remove_candidate_from,
+								formatCellMarks(actionCandidates),getCellsGridAddress(actionCells)) + "\n"
 						else
 							context.getString(R.string.hint_remove_candidates_from,
-								formatCellMarks(ab),"[${cornerCell.gridAddress}]") + "\n"
-						cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.CAUSE] = urCells.map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.TARGET] = listOf(cornerCell).map { it.rowIndex to it.columnIndex }
+								formatCellMarks(actionCandidates),getCellsGridAddress(actionCells)) + "\n"
+						cellsToHighlight[HintHighlight.REGION] = regionCells
+							.map { it.rowIndex to it.columnIndex }
+						cellsToHighlight[HintHighlight.CAUSE] = causeCells
+							.map { it.rowIndex to it.columnIndex }
+						cellsToHighlight[HintHighlight.TARGET] = targetCells
+							.map { it.rowIndex to it.columnIndex }
 					}
 				}
 				return true
+			} // forCellInRow@
+		} // forRow@
+		return false // nothing found
+	}
+
+
+	/** generateAllURCellsCombination()
+	 *
+	 * This function generates a list with all possible combinations of the cells in the board
+	 * containing the BiValue. Is the combination of the cells is a valid UR-Cells combination
+	 * must be checked in a further step.
+	 *
+	 */
+	private fun generateAllURCellsCombination(biValue: List<Int>): List<List<Cell>> {
+		// create a list with all Bi-Values
+		val allPossibleURCells = mutableListOf<Cell>()
+		forRow@ for ( row in board.getHousesRows()) {
+			forCellInRow@ for (cell in row.cells) {
+				if (cell.value != 0) continue@forCellInRow // only empty cells
+				if (cell.centralMarks.marksValues.size < 2) continue@forCellInRow
+				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
+				allPossibleURCells.add(cell)
 			}
 		}
-		return false
+		if ( allPossibleURCells.size < 4 ) return listOf()
+		return combinations(allPossibleURCells,4).toList()
+	}
+
+
+	/** checkURCellsCombination
+	 *
+	 * This function checks if the urCells are valid or not.
+	 */
+	private fun urCellsCombinationAreValid(biValue: List<Int>, urCells: List<Cell>): Boolean {
+		var cellFound = false
+		for ( cell in urCells ) {
+			if ( cell.centralMarks.marksValues.size == biValue.size
+				&& cell.centralMarks.marksValues.toSet() == biValue.toSet() ) {
+				cellFound = true
+				break
+			}
+		}
+		if ( !cellFound ) return false // no pure cell found
+		val rowList = urCells.map { it.rowIndex }.toSet().toList()
+		if ( rowList.size != 2 ) return false // not only in two row
+		val colList = urCells.map { it.columnIndex }.toSet().toList()
+		if ( colList.size != 2 ) return false // not only in two columns
+		val boxList = urCells.map { it.sectorIndex }.toSet().toList()
+		if ( boxList.size != 2 ) return false // not only in two boxes
+		return true // valid
 	}
 
 }
