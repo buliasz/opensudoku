@@ -74,7 +74,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
- * 	- Unique Rectangle 1
+ * 	- Unique Rectangle ( Type 1 | Type 2 )
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -187,7 +187,7 @@ abstract class NextStep() {
 		fun getCellsSeenByAll(cellList: List<Cell>): List<Cell> {
 			var seenCells = setOf<Cell>()
 			for ((i,cell) in cellList.withIndex()) {
-				var seenCellsByCell = setOf<Cell>(*cell.row!!.cells, *cell.column!!.cells, *cell.sector!!.cells)
+				val seenCellsByCell = setOf<Cell>(*cell.row!!.cells, *cell.column!!.cells, *cell.sector!!.cells)
 				seenCells = if (i==0) seenCellsByCell else seenCells.intersect(seenCellsByCell)
 			}
 			return seenCells.toList()
