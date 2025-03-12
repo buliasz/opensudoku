@@ -33,7 +33,7 @@ open class NextStepHiddenGroup(
 	private val hintLevel: HintLevels ): NextStep() {
 
 	override fun search(): Boolean {
-		error("Methode 'search()' is not in use in this subclass 'NextStepHiddenGroup'!")
+		// This methode is not implemented in this class!
 		return false
 	}
 

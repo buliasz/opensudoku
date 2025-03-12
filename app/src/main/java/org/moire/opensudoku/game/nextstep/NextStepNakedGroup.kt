@@ -33,7 +33,7 @@ open class NextStepNakedGroup(
 	private val hintLevel: HintLevels ): NextStep() {
 
 	override fun search(): Boolean {
-		error("Methode 'search()' is not in use in this subclass 'NextStepNakedGroup'!")
+		// This methode is not implemented in this class!
 		return false
 	}
 
@@ -91,7 +91,6 @@ open class NextStepNakedGroup(
 
 		if (groupSize < 2 || groupSize > 4) {
 			error("groupSize must be between 2 and 4")
-			return false
 		}
 
 		// loop over all house types
@@ -219,7 +218,7 @@ open class NextStepNakedGroup(
 									.filter { it !in cellsFound }
 									.filter { it !in cellsToCheck }
 									.forEach(cellsToCheck::add)
-								removeDigitCellsMap = mutableMapOf<Int, MutableList<Cell>>()
+								removeDigitCellsMap = mutableMapOf()
 								for (cell in cellsToCheck) {
 									val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
 									for (candidate in candidates) {
