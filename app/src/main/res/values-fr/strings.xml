@@ -13,8 +13,8 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Éditer sudoku</string>
-    <string name="version">Version %s</string>
-    <string name="current_developers_label">Développeurs actuels</string>
+    <string name="version">Open Sudoku v.%s</string>
+    <string name="current_developers_label">Développeurs actuels de Open Sudoku (depuis la v.4)</string>
     <string name="old_developers_label">Anciens développeurs</string>
     <string name="localization_contributors_label">Contributeurs localisation</string>
     <string name="close">Fermer</string>
@@ -53,7 +53,7 @@
     <string name="reset_puzzle_confirm">Voulez-vous vraiment réinitialiser la grille sélectionnée ?</string>
     <string name="reset_puzzle">Réinitialiser la grille</string>
     <string name="delete_puzzle">Supprimer la grille</string>
-    <string name="filter_active">Filtré : %s</string>
+    <string name="filter_active">Montrer seulement : %s</string>
     <string name="undo">Défaire</string>
     <string name="clear_all_marks">Effacer toutes les notes</string>
     <string name="fill_in_marks">Remplir les notes</string>
@@ -244,4 +244,11 @@
     <string name="off">Désactivé</string>
     <string name="values_only">Valeurs uniquement</string>
     <string name="hint_no_step_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">Un puzzle</item>
+        <item quantity="many">%d puzzles</item>
+        <item quantity="other">%d puzzles</item>
+    </plurals>
+    <string name="homepage_introduction">Plus d\'informations sont trouvables sur la page d\'accueil du projet (y compris la manière de signaler des idées et des problèmes) :</string>
+    <string name="fill_in_marks_option">Option de menu \"Remplir les notes principales correctes\"</string>
 </resources>
