@@ -130,7 +130,7 @@ internal class PuzzleListRecyclerAdapter(
 
 				holder.lastPlayed.text = if (game.lastPlayed != 0L) context.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed)) else ""
 				holder.created.text = if (game.created != 0L) context.getString(R.string.created_at, getDateAndTimeForHumans(game.created)) else ""
-				if (game.userNote != "") holder.userNote.text = context.getString(R.string.note) + " " + game.userNote
+				holder.userNote.text = if (game.userNote != "") context.getString(R.string.note) + " " + game.userNote else ""
 				holder.suid.apply {
 					if (suid != null) {
 						text = suid
