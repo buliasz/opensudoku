@@ -229,9 +229,8 @@ class IMControlPanel : LinearLayout {
 
 	fun saveState(settings: GameSettings) {
 		settings.selectedInputMethod = activeMethodIndex
-		settings.keyboardGameId = game.id
-		settings.keyboardSelectedNumber = selectedNumber
-		settings.keyboardEditMode = editMode
+		settings.lastGameKeyboardSelectedNumber = selectedNumber
+		settings.lastGameKeyboardEditMode = editMode
 	}
 
 	fun restoreState(settings: GameSettings) {
@@ -241,11 +240,11 @@ class IMControlPanel : LinearLayout {
 			activateInputMethod(methodId)
 		}
 
-		if (game.id != settings.keyboardGameId) { // don't restore if it's a different game
+		if (game.id != settings.lastGamePuzzleId) { // don't restore if it's a different game
 			return
 		}
-		selectedNumber = settings.keyboardSelectedNumber
-		editMode = settings.keyboardEditMode
+		selectedNumber = settings.lastGameKeyboardSelectedNumber
+		editMode = settings.lastGameKeyboardEditMode
 		currentInputMethod?.update()
 	}
 
