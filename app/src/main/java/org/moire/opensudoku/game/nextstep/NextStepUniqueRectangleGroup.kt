@@ -42,7 +42,7 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  *  - Unique Rectangle Type 1
  *  - Unique Rectangle Type 2
- *  - Unique Rectangle Type 5
+ *  - Unique Rectangle Type 5 / 5+
  *  - ...
  *
  */
@@ -107,9 +107,23 @@ open class NextStepUniqueRectangleGroup(
 	 *                                 and 1 additional candidates
 	 *                                 and the cells are diagonal
 	 *
+	 * 		AB+x - AB		AB --- AB+x
+	 *      |      |		|      |
+	 *      AB --- AB+x		AB+x - AB
+	 *
+	 * 	 Action: In all cells seen by the two cells with the additional candidate,
+	 * 	         the additional candidate can be removed.
+	 *
+	 *
 	 * ** Unique Rectangle Type 5+  ... 1 pure cells plus 3 cells with UR-Pair
 	 *                                  and 1 additional candidates
-     *
+	 *
+	 * 		AB+x - AB+x		AB+x - AB+x		AB --- AB+x		AB+x - AB
+	 *      |      |		|      |		|      |		|      |
+	 *  	AB+x - AB		AB --- AB+x		AB+x - AB+x		AB+x - AB+x
+	 *
+	 * 	 Action: In all cells seen by the two cells with the additional candidate,
+	 * 	         the additional candidate can be removed.
 	 *
 	 */
 	protected fun checkForUniqueRectangle125(): Boolean {
@@ -158,6 +172,8 @@ open class NextStepUniqueRectangleGroup(
 				var actionCells = listOf<Cell>()
 				var actionCandidates= listOf<Int>()
 
+				// check each type by himself to avoid problem !
+
 				// check for Type 1
 				if ( urTypeFound.isEmpty() ) {
 					if ( urCellsExtraCandidatesMap.size == 1 ) {
@@ -173,13 +189,13 @@ open class NextStepUniqueRectangleGroup(
 				// check for Type 2
 				if ( urTypeFound.isEmpty() ) {
 					if ( urExtraCandidateCellsMap.size == 1 ) {
-						// one extra candidate
+						// only one extra candidate
 						extraCandidates = urExtraCandidateCellsMap.keys.toList()
 						extraCells = urExtraCandidateCellsMap[extraCandidates.first()]!!
 						if ( extraCells.size == 2 ) {
-							// only two cells
-							if ( (extraCells[0].rowIndex == extraCells[1].rowIndex)
-								|| (extraCells[0].columnIndex == extraCells[1].columnIndex) ) {
+							// extra candidate in only two cells
+							if ((extraCells[0].rowIndex == extraCells[1].rowIndex)
+								|| (extraCells[0].columnIndex == extraCells[1].columnIndex)	) {
 								// both cells are in one row or one column
 								actionCandidates = extraCandidates
 								// UR Type 2 found
@@ -188,7 +204,7 @@ open class NextStepUniqueRectangleGroup(
 									.filter { cell -> cell !in extraCells }
 									.filter { cell -> cell.value == 0 }
 									.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
-								if ( actionCells.isNotEmpty() ) {
+								if (actionCells.isNotEmpty()) {
 									// UR Type 2 with action found
 									urTypeFound = "2"
 								}
@@ -196,13 +212,66 @@ open class NextStepUniqueRectangleGroup(
 						}
 					}
 				}
+
+				// check for Type 5
+				if ( urTypeFound.isEmpty() ) {
+					if ( urExtraCandidateCellsMap.size == 1 ) {
+						// only one extra candidate
+						extraCandidates = urExtraCandidateCellsMap.keys.toList()
+						extraCells = urExtraCandidateCellsMap[extraCandidates.first()]!!
+						if ( extraCells.size == 2 ) {
+							// extra candidate in only two cells
+							if ((extraCells[0].rowIndex != extraCells[1].rowIndex)
+								&& (extraCells[0].columnIndex != extraCells[1].columnIndex)	) {
+								// both cells are diagonal, not in the same row or column
+								actionCandidates = extraCandidates
+								// UR Type 5 found
+								// cells seen by extraCells, without extraCells
+								actionCells = getCellsSeenByAll(extraCells)
+									.filter { cell -> cell !in extraCells }
+									.filter { cell -> cell.value == 0 }
+									.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
+								if ( actionCells.isNotEmpty() ) {
+									// UR Type 5 with action found
+									urTypeFound = "5"
+								}
+							}
+						}
+					}
+				}
+
+				// check for Type 5+
+				if ( urTypeFound.isEmpty() ) {
+					if ( urExtraCandidateCellsMap.size == 1 ) {
+						// only one extra candidate
+						extraCandidates = urExtraCandidateCellsMap.keys.toList()
+						extraCells = urExtraCandidateCellsMap[extraCandidates.first()]!!
+						if (extraCells.size == 3) {
+							// extra candidate in three cells
+							// three cells + one pure cell -> must be Type 5+
+							actionCandidates = extraCandidates
+							// UR Type 5+ found
+							// cells seen by extraCells, without extraCells
+							actionCells = getCellsSeenByAll(extraCells)
+								.filter { cell -> cell !in extraCells }
+								.filter { cell -> cell.value == 0 }
+								.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
+							if ( actionCells.isNotEmpty() ) {
+								// UR Type 5+ with action found
+								urTypeFound = "5+"
+							}
+						}
+					}
+				}
+
 				if ( urTypeFound.isEmpty() ) continue@forCombination
 
-				// UR found -> build Message
-
-				// urCells , urCandidates
-				// extraCells , extraCandidates
-				// actionCells , actionCandidates
+				/*
+					UR found -> build Message
+					urCells , urCandidates
+					extraCells , extraCandidates
+					actionCells , actionCandidates
+				*/
 
 				strategyName = strategyName.replace( "?" , urTypeFound)
 
