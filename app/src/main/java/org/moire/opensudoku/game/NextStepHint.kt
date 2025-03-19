@@ -88,7 +88,7 @@ class NextStepHint(private val context: Context,
 	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
 
 		//var nextStep: NextStep
-		var nextStep: Any? = null
+		var nextStep: Any?
 
 		// check for wrong values
 		nextStep = NextStepWrongValue(context,board,hintLevel)
