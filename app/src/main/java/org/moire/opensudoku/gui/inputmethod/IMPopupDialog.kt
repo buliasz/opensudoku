@@ -35,8 +35,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 	private val inflater: LayoutInflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 	val numberButtons: MutableMap<Int, NumberButton> = HashMap()
 
-	// selected number on "Select number" tab (0 if nothing is selected).
-	private var selectedNumber = 0
+	private var highlightedValue = 0
 	private val centralMarksSelectedNumbers: MutableSet<Int> = HashSet()
 	private val cornerMarksSelectedNumbers: MutableSet<Int> = HashSet()
 	private var showNumberTotals = false
@@ -58,8 +57,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		val number = v.tag as Int
 		when (controlPanel.editMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
-				selectedNumber = number
-				syncAndDismiss()
+				syncAndDismiss(number) // close the dialog in the value edit mode only
 			}
 
 			InputMethod.MODE_EDIT_CENTRAL_MARKS -> if ((v as MaterialButton).isChecked) {
@@ -83,8 +81,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		(v as MaterialButton).isChecked = false
 		when (controlPanel.editMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
-				selectedNumber = 0
-				syncAndDismiss()
+				syncAndDismiss(0) // close the dialog only in the value edit mode
 			}
 
 			InputMethod.MODE_EDIT_CENTRAL_MARKS ->                     // Clear the central marks. Dialog should stay visible
@@ -93,17 +90,17 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			InputMethod.MODE_EDIT_CORNER_MARKS ->                     // Clear the corner marks. Dialog should stay visible
 				setCornerMarks(emptyList())
 		}
-		update()
+		update() // don't close, update the view in the marks edit modes
 	}
 
 	/**
 	 * Occurs when user presses "Close" button.
 	 */
-	private val closeButtonListener = View.OnClickListener { _: View? -> syncAndDismiss() }
+	private val closeButtonListener = View.OnClickListener { _: View? -> syncAndDismiss(-1) }
 
 	/** Synchronises state with the hosting activity and dismisses the dialog  */
-	private fun syncAndDismiss() {
-		cellUpdateCallback(selectedNumber, centralMarksSelectedNumbers.toTypedArray(), cornerMarksSelectedNumbers.toTypedArray())
+	private fun syncAndDismiss(newValue: Int) {
+		cellUpdateCallback(newValue, centralMarksSelectedNumbers.toTypedArray(), cornerMarksSelectedNumbers.toTypedArray())
 		dismiss()
 	}
 
@@ -171,37 +168,37 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 
 	private fun update() {
 		// Determine which buttons to check, based on the value / marks in the selected cell
-		val buttonsToCheck: List<Int>
+		val buttonsToHighlight: List<Int>
 		when (controlPanel.editMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
 				centralMarksButton.isChecked = false
 				cornerMarksButton.isChecked = false
-				buttonsToCheck = listOf(selectedNumber)
+				buttonsToHighlight = listOf(highlightedValue)
 			}
 
 			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
 				enterNumberButton.isChecked = false
 				centralMarksButton.isChecked = true
 				cornerMarksButton.isChecked = false
-				buttonsToCheck = ArrayList(centralMarksSelectedNumbers)
+				buttonsToHighlight = ArrayList(centralMarksSelectedNumbers)
 			}
 
 			InputMethod.MODE_EDIT_CORNER_MARKS -> {
 				enterNumberButton.isChecked = false
 				centralMarksButton.isChecked = false
 				cornerMarksButton.isChecked = true
-				buttonsToCheck = ArrayList(cornerMarksSelectedNumbers)
+				buttonsToHighlight = ArrayList(cornerMarksSelectedNumbers)
 			}
 
 			else ->                 // Can't happen
-				buttonsToCheck = ArrayList()
+				buttonsToHighlight = ArrayList()
 		}
 		for (button in numberButtons.values) {
 			val tag = button.tag as Int
 
 			// Check the button if necessary
-			button.isChecked = buttonsToCheck.contains(tag)
+			button.isChecked = buttonsToHighlight.contains(tag)
 
 			// Update the count of numbers placed
 			if (valueCount.isNotEmpty()) {
@@ -230,23 +227,8 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		}
 	}
 
-	/**
-	 * Reset most of the state of the dialog (selected values, marks, etc).
-	 *
-	 * DO NOT reset the edit mode, for compatibility with the previous code that used a tab.
-	 * The selected tab (which was the edit mode) was retained if the dialog was dismissed on
-	 * one cell and opened on another.
-	 */
-	fun resetState() {
-		selectedNumber = 0
-		centralMarksSelectedNumbers.clear()
-		cornerMarksSelectedNumbers.clear()
-		valueCount.fill(0)
-		update()
-	}
-
-	fun setNumber(number: Int) {
-		selectedNumber = number
+	fun setHighlightedValue(value: Int) {
+		highlightedValue = value
 		update()
 	}
 
