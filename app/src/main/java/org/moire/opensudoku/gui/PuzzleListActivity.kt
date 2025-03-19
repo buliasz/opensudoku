@@ -105,7 +105,7 @@ class PuzzleListActivity : ThemedActivity() {
 			val isShowMistakesCount = settings.isShowMistakeCounter
 			val puzzlesCursor = db.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder)
 			adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount)
-			recyclerView = findViewById< RecyclerView?>(R.id.puzzle_list_recycler).apply {
+			recyclerView = findViewById<RecyclerView?>(R.id.puzzle_list_recycler).apply {
 				adapter = this@PuzzleListActivity.adapter
 				layoutManager = LinearLayoutManager(this@PuzzleListActivity)
 			}
