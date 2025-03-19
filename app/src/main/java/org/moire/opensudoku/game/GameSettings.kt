@@ -62,7 +62,8 @@ private const val VALUES = "values"
 const val CUSTOM_THEME_UI_MODE = "custom_theme_ui_mode"
 private const val SYSTEM = "system"
 private const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
-private const val INPUT_METHOD_LAST_GAME_ID = "input_method_last_game_id"
+private const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
+private const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 private const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
 private const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
 
@@ -84,23 +85,34 @@ class GameSettings(applicationContext: Context) {
     var colorAccent
         get() = preferences.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE)
         set(value) = preferences.edit { putInt(CustomTheme.COLOR_ACCENT, value) }
+    var lastGameSelectedRow
+        get() = preferences.getInt(LAST_GAME_SELECTED_ROW, -1)
+        set(value) = preferences.edit { putInt(LAST_GAME_SELECTED_ROW, value) }
+    var lastGameSelectedColumn
+        get() = preferences.getInt(LAST_GAME_SELECTED_COLUMN, -1)
+        set(value) = preferences.edit { putInt(LAST_GAME_SELECTED_COLUMN, value) }
     var selectedInputMethod
         get() = preferences.getInt(ACTIVE_INPUT_METHOD_INDEX, -1)
         set(value) = preferences.edit { putInt(ACTIVE_INPUT_METHOD_INDEX, value) }
-    var keyboardGameId
-        get() = preferences.getLong(INPUT_METHOD_LAST_GAME_ID, -1)
-        set(value) = preferences.edit { putLong(INPUT_METHOD_LAST_GAME_ID, value) }
-    var keyboardSelectedNumber
+    var lastGameKeyboardSelectedNumber
         get() = preferences.getInt(INPUT_METHOD_SELECTED_NUMBER, 0)
         set(value) = preferences.edit { putInt(INPUT_METHOD_SELECTED_NUMBER, value) }
-    var keyboardEditMode
+    var lastGameKeyboardEditMode
         get() = preferences.getInt(INPUT_METHOD_EDIT_MODE, InputMethod.MODE_EDIT_VALUE)
         set(value) = preferences.edit { putInt(INPUT_METHOD_EDIT_MODE, value) }
 
     // Long
-    var recentlyPlayedPuzzleId
-        get() = preferences.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
-        set(value) = preferences.edit { putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value) }
+    var lastGamePuzzleId: Long
+		get() = preferences.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0)
+        set(value) {
+            if (value != lastGamePuzzleId) {
+                preferences.edit { putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value) }
+                lastGameSelectedRow = -1
+                lastGameSelectedColumn = -1
+                lastGameKeyboardEditMode = InputMethod.MODE_EDIT_VALUE
+                lastGameKeyboardSelectedNumber = 0
+            }
+		}
 
     // Boolean
     val fillInMarksEnabled

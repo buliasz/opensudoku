@@ -45,7 +45,7 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 		super.initDb(context, false) {
 			db!!.getPuzzle(puzzleID, false)?.let { game ->
 				this.game = game
-				settings.recentlyPlayedPuzzleId = game.id
+				settings.lastGamePuzzleId = game.id
 				_uiState.update {
 					SudokuPlayUiState(
 						playedGame = game,

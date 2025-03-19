@@ -142,7 +142,14 @@ class SudokuPlayActivity : ThemedActivity() {
 					imPopup = imControlPanel.imPopup
 					imInsertOnTap = imControlPanel.imInsertOnTap
 					imSelectOnTap = imControlPanel.imSelectOnTap
-					playedGame.lastCommandCell?.let { if (!sudokuBoard.isReadOnlyPreview) selectCell(it) }
+
+					if (!sudokuBoard.isReadOnlyPreview) {
+						val previousCellRow = viewModel.settings.lastGameSelectedRow
+						val previousCellColumn = viewModel.settings.lastGameSelectedColumn
+						if (previousCellRow != -1) {
+							sudokuBoard.moveCellSelectionTo(previousCellRow, previousCellColumn)
+						} else playedGame.lastCommandCell?.let { selectCell(it) }
+					}
 
 					isViewInitFinished = true
 					registerDialogsListeners()
@@ -318,7 +325,14 @@ class SudokuPlayActivity : ThemedActivity() {
 		pauseGame()
 		viewModel.updatePuzzleInDB()
 		imControlPanel.pause()
-		if (isViewInitFinished) viewModel.saveInputState(imControlPanel)
+
+		if (isViewInitFinished) {
+			sudokuBoard.selectedCell?.let { selectedCell ->
+				viewModel.settings.lastGameSelectedRow = selectedCell.rowIndex
+				viewModel.settings.lastGameSelectedColumn = selectedCell.columnIndex
+			}
+			viewModel.saveInputState(imControlPanel)
+		}
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {

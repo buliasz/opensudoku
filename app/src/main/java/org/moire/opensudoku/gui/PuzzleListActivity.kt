@@ -125,9 +125,9 @@ class PuzzleListActivity : ThemedActivity() {
 			updateList()
 		}
 		DeletePuzzleDialogFragment.setListener(this) {
-			val mostRecentId = settings.recentlyPlayedPuzzleId
+			val mostRecentId = settings.lastGamePuzzleId
 			if (DeletePuzzleDialogFragment.puzzleId == mostRecentId) {
-				settings.recentlyPlayedPuzzleId = 0
+				settings.lastGamePuzzleId = 0
 			}
 			viewModel.db!!.deletePuzzle(DeletePuzzleDialogFragment.puzzleId)
 			updateList()
