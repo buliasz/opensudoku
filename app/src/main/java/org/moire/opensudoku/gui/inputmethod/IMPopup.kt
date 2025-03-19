@@ -88,8 +88,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		selectedCell = cell
 		if (cell.isEditable || boardView.board.isEditMode) {
 			ensureEditCellDialog()
-			editCellDialog!!.resetState()
-			editCellDialog!!.setNumber(cell.value)
+			editCellDialog!!.setHighlightedValue(cell.value)
 			editCellDialog!!.setCentralMarks(cell.centralMarks.marksValues)
 			editCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
 			val valuesUseCount = game.board.valuesUseCount
