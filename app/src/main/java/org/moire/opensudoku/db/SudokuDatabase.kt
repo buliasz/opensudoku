@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2024 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 @file:Suppress("HardCodedStringLiteral")
@@ -301,31 +296,45 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 }
 
 internal fun extractSudokuGameFromCursorRow(cursor: Cursor, isEditMode: Boolean): SudokuGame? {
-	val game: SudokuGame
+	return extractSudokuGameFromRawData(getRawGameData(cursor), isEditMode)
+}
+
+internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode: Boolean): SudokuGame? {
+	if (rawGameData == null) return null
+	val (board, dataVersion) = SudokuBoard.deserialize(rawGameData.cellsData, isEditMode)
+	return SudokuGame(board).apply {
+		id = rawGameData.id
+		created = rawGameData.created
+		lastPlayed = rawGameData.lastPlayed
+		state = rawGameData.state
+		mistakeCounter = rawGameData.mistakeCounter
+		playingDuration = rawGameData.playingDuration
+		userNote = rawGameData.userNote
+		folderId = rawGameData.folderId
+		commandStack.deserialize(rawGameData.commandStack, dataVersion)
+	}
+}
+
+internal fun getRawGameData(cursor: Cursor): RawGameData? {
 	try {
-		val cellsDataIndex = cursor.getColumnIndexOrThrow(Column.CELLS_DATA)
-		val (board, dataVersion) = SudokuBoard.deserialize(
-			cursor.getString(
-				if (!cursor.isNull(cellsDataIndex)) cellsDataIndex else cursor.getColumnIndexOrThrow(Column.ORIGINAL_VALUES),
-			),
-			isEditMode
+		val cellsDataColumnIndex = if (cursor.isNull(PuzzlesColumnIndex.CELLS_DATA)) PuzzlesColumnIndex.ORIGINAL_VALUES else PuzzlesColumnIndex.CELLS_DATA
+		val gameData = RawGameData(
+			id = cursor.getLong(PuzzlesColumnIndex.ID),
+			folderId = cursor.getLong(PuzzlesColumnIndex.FOLDER_ID),
+			created = cursor.getLong(PuzzlesColumnIndex.CREATED),
+			state = cursor.getInt(PuzzlesColumnIndex.STATE),
+			playingDuration = cursor.getLong(PuzzlesColumnIndex.TIME),
+			mistakeCounter = cursor.getInt(PuzzlesColumnIndex.MISTAKE_COUNTER),
+			lastPlayed = cursor.getLong(PuzzlesColumnIndex.LAST_PLAYED),
+			cellsData = cursor.getString(cellsDataColumnIndex),
+			commandStack = cursor.getString(PuzzlesColumnIndex.COMMAND_STACK),
+			userNote = cursor.getString(PuzzlesColumnIndex.USER_NOTE) ?: ""
 		)
-		game = SudokuGame(board).apply {
-			id = cursor.id
-			created = cursor.getLong(cursor.getColumnIndexOrThrow(Column.CREATED))
-			lastPlayed = cursor.getLong(cursor.getColumnIndexOrThrow(Column.LAST_PLAYED))
-			state = cursor.getInt(cursor.getColumnIndexOrThrow(Column.STATE))
-			mistakeCounter = cursor.getInt(cursor.getColumnIndexOrThrow(Column.MISTAKE_COUNTER))
-			playingDuration = cursor.getLong(cursor.getColumnIndexOrThrow(Column.TIME))
-			userNote = cursor.getString(cursor.getColumnIndexOrThrow(Column.USER_NOTE)) ?: ""
-			folderId = cursor.getLong(cursor.getColumnIndexOrThrow(Column.FOLDER_ID))
-			commandStack.deserialize(cursor.getString(cursor.getColumnIndexOrThrow(Column.COMMAND_STACK)), dataVersion)
-		}
+		return gameData
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
 		Log.e(DB_TAG, "Error extracting SudokuGame from cursor", e)
 		return null
 	}
-	return game
 }
 
 internal fun Cursor.forEach(callback: ((Cursor) -> Unit)) {

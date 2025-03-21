@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2024 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 @file:Suppress("HardCodedStringLiteral")
@@ -144,17 +139,17 @@ class DatabaseHelper internal constructor(private val context: Context)
 	private fun createPuzzlesTable(db: SQLiteDatabase) {
 		db.execSQL(
 			"CREATE TABLE $PUZZLES_TABLE_NAME (" +
-				"${Column.ID} INTEGER PRIMARY KEY," +
-				"${Column.FOLDER_ID} INTEGER," +
-				"${Column.CREATED} INTEGER," +
-				"${Column.STATE} INTEGER," +
-				"${Column.TIME} INTEGER," +
-				"${Column.MISTAKE_COUNTER} INTEGER DEFAULT 0," +
-				"${Column.LAST_PLAYED} INTEGER," +
-				"${Column.ORIGINAL_VALUES} Text NOT NULL," +
-				"${Column.CELLS_DATA} Text," +
-				"${Column.COMMAND_STACK} Text," +
-				"${Column.USER_NOTE} Text);"
+				"${Column.ID} INTEGER PRIMARY KEY," +				// 0
+				"${Column.FOLDER_ID} INTEGER," +					// 1
+				"${Column.CREATED} INTEGER," +						// 2
+				"${Column.STATE} INTEGER," +						// 3
+				"${Column.TIME} INTEGER," +							// 4
+				"${Column.MISTAKE_COUNTER} INTEGER DEFAULT 0," +	// 5
+				"${Column.LAST_PLAYED} INTEGER," +					// 6
+				"${Column.ORIGINAL_VALUES} Text NOT NULL," +		// 7
+				"${Column.CELLS_DATA} Text," +						// 8
+				"${Column.COMMAND_STACK} Text," +					// 9
+				"${Column.USER_NOTE} Text);"						// 10
 		)
 	}
 

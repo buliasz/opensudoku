@@ -28,7 +28,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
+import org.moire.opensudoku.db.RawGameData
+import org.moire.opensudoku.db.extractSudokuGameFromRawData
+import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
@@ -48,12 +50,6 @@ internal class PuzzleListRecyclerAdapter(
 	private var isShowTime: Boolean,
 	private var isShowMistakesCount: Boolean
 ) : RecyclerView.Adapter<PuzzleListRecyclerAdapter.ViewHolder?>(), Closeable {
-	private val localZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
-	var selectedGameId: Long = 0
-	private val playingDurationFormatter = PlayingDurationFormat()
-	private val dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
-	private val timeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
-
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 		val view = LayoutInflater.from(parent.context).inflate(R.layout.sudoku_list_item, parent, false)
 		return ViewHolder(view)
@@ -79,10 +75,14 @@ internal class PuzzleListRecyclerAdapter(
 		holder.boardView.isFocusable = false
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(holder.boardView, context)
 
+		puzzlesCursor.moveToPosition(position)
+		backgroundViewUpdates(holder, getRawGameData(puzzlesCursor))
+	}
+
+	fun backgroundViewUpdates(holder: ViewHolder, rawGameData: RawGameData?) {
 		CoroutineScope(Dispatchers.IO).launch {
 			// data processing
-			puzzlesCursor.moveToPosition(position)
-			val game: SudokuGame? = extractSudokuGameFromCursorRow(puzzlesCursor, false)
+			val game: SudokuGame? = extractSudokuGameFromRawData(rawGameData, false)
 			if (game == null) {
 				withContext(Dispatchers.Main) {
 					Toast.makeText(context, R.string.error_could_not_find_puzzle_in_database, Toast.LENGTH_LONG).show()
@@ -168,5 +168,14 @@ internal class PuzzleListRecyclerAdapter(
 
 	override fun close() {
 		puzzlesCursor.close()
+	}
+
+	companion object {
+		var selectedGameId: Long = 0
+
+		private val localZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
+		private val playingDurationFormatter = PlayingDurationFormat()
+		private val dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
+		private val timeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 	}
 }
