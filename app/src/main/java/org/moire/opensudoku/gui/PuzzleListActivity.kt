@@ -248,26 +248,26 @@ class PuzzleListActivity : ThemedActivity() {
 			ContextMenuItems.EDIT.id -> {
 				val i = Intent(this, PuzzleEditActivity::class.java)
                 i.action = Intent.ACTION_EDIT
-				i.putExtra(Tag.PUZZLE_ID, adapter!!.selectedGameId)
+				i.putExtra(Tag.PUZZLE_ID, PuzzleListRecyclerAdapter.selectedGameId)
 				startActivity(i)
 				return true
 			}
 
 			ContextMenuItems.DELETE.id -> {
-				DeletePuzzleDialogFragment.puzzleId = adapter!!.selectedGameId
+				DeletePuzzleDialogFragment.puzzleId = PuzzleListRecyclerAdapter.selectedGameId
 				DeletePuzzleDialogFragment().show(supportFragmentManager, ContextMenuItems.DELETE.name)
 				return true
 			}
 
 			ContextMenuItems.EDIT_USER_NOTE.id -> {
-				EditUserNoteDialogFragment.puzzleId = adapter!!.selectedGameId
+				EditUserNoteDialogFragment.puzzleId = PuzzleListRecyclerAdapter.selectedGameId
 				EditUserNoteDialogFragment.currentValue = viewModel.db!!.getPuzzle(EditUserNoteDialogFragment.puzzleId, false)!!.userNote
 				EditUserNoteDialogFragment().show(supportFragmentManager, ContextMenuItems.EDIT_USER_NOTE.name)
 				return true
 			}
 
 			ContextMenuItems.RESET.id -> {
-				ResetPuzzleDialogFragment.puzzleID = adapter!!.selectedGameId
+				ResetPuzzleDialogFragment.puzzleID = PuzzleListRecyclerAdapter.selectedGameId
 				ResetPuzzleDialogFragment().show(supportFragmentManager, null)
 				return true
 			}
@@ -276,13 +276,13 @@ class PuzzleListActivity : ThemedActivity() {
 				startActivity(
 					Intent(this, PuzzleExportActivity::class.java)
 						.putExtra(Tag.FOLDER_ID, folderID)
-						.putExtra(Tag.PUZZLE_ID, adapter!!.selectedGameId),
+						.putExtra(Tag.PUZZLE_ID, PuzzleListRecyclerAdapter.selectedGameId),
 				)
 				return true
 			}
 
 			ContextMenuItems.COPY_TO_CLP.id -> {
-				CopyToClpDialogFragment.puzzleID = adapter!!.selectedGameId
+				CopyToClpDialogFragment.puzzleID = PuzzleListRecyclerAdapter.selectedGameId
 				CopyToClpDialogFragment().show(supportFragmentManager, ContextMenuItems.COPY_TO_CLP.name)
 				return true
 			}
