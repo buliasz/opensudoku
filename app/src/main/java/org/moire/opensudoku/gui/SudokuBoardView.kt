@@ -39,8 +39,6 @@ import kotlin.math.roundToInt
  * Sudoku board widget.
  */
 class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
-	private var blinkingDigit: Int = 0
-	private val blinker = Blinker(this)
 	var selectedCell: Cell? = null
 		private set(value) {
 			if (field !== value) {
@@ -49,9 +47,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			}
 		}
 
-	private var cellWidth = 0f
-	private var cellHeight = 0f
-	private var touchedCell: Cell? = null
 	internal var highlightedValue = 0
 		set(value) {
 			field = value
@@ -76,9 +71,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	internal var isDoubleMarksEnabled: Boolean = true
 
-	private lateinit var game: SudokuGame
-	private lateinit var _board: SudokuBoard
-	private var isInitialized = false
 	var onReadonlyChangeListener: (() -> Unit)? = null
 
 	/**
@@ -100,7 +92,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	 * So [1][3][0] is the background ([0]) paint of the cell in the second ([1]) row
 	 * in the fourth ([3]) column.
 	 */
-	private var paints: Array<Array<Array<Paint>>>
 	val value = Paint()
 	val textMark = Paint()
 	val textFocused = Paint()
@@ -123,15 +114,23 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	val line = Paint()
 	val sectorLine = Paint()
 
-	private val bounds = Rect()
+	/** Move the cell focus to the right if a value (not mark) is entered  */
+	internal var moveCellSelectionOnPress = false
 
+	private var blinkingDigit: Int = 0
+	private val blinker = Blinker(this)
+	private var cellWidth = 0f
+	private var cellHeight = 0f
+	private var touchedCell: Cell? = null
+	private lateinit var game: SudokuGame
+	private lateinit var _board: SudokuBoard
+	private var isInitialized = false
+	private var paints: Array<Array<Array<Paint>>>
+	private val bounds = Rect()
 	private var numberLeft = 0
 	private var numberTop = 0
 	private var marksTop = 0f
 	private var sectorLineWidth = 0
-
-	/** Move the cell focus to the right if a value (not mark) is entered  */
-	internal var moveCellSelectionOnPress = false
 
 	init {
 		isFocusable = true
