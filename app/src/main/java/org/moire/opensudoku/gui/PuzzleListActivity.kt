@@ -104,7 +104,7 @@ class PuzzleListActivity : ThemedActivity() {
 			val isShowTime = settings.isShowTime
 			val isShowMistakesCount = settings.isShowMistakeCounter
 			val puzzlesCursor = db.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder)
-			adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount)
+			adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount, settings.highlightWrongValues)
 			recyclerView = findViewById<RecyclerView?>(R.id.puzzle_list_recycler).apply {
 				adapter = this@PuzzleListActivity.adapter
 				layoutManager = LinearLayoutManager(this@PuzzleListActivity)
@@ -365,7 +365,8 @@ class PuzzleListActivity : ThemedActivity() {
 		val settings = GameSettings(applicationContext)
 		val isShowTime = settings.isShowTime
 		val isShowMistakesCount = settings.isShowMistakeCounter
-		adapter!!.updateGameList(viewModel.db!!.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount)
+		val wrongValuesHighlightMode = settings.highlightWrongValues
+		adapter!!.updateGameList(viewModel.db!!.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount, wrongValuesHighlightMode)
 	}
 
 	private fun updateFilterStatus() {

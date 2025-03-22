@@ -32,6 +32,7 @@ import org.moire.opensudoku.db.RawGameData
 import org.moire.opensudoku.db.extractSudokuGameFromRawData
 import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
 import java.io.Closeable
@@ -48,7 +49,8 @@ internal class PuzzleListRecyclerAdapter(
 	private var puzzlesCursor: Cursor,
 	private val onClickListener: (Long) -> Unit,
 	private var isShowTime: Boolean,
-	private var isShowMistakesCount: Boolean
+	private var isShowMistakesCount: Boolean,
+	private var highlightWrongValuesMode: WrongValueHighlightMode,
 ) : RecyclerView.Adapter<PuzzleListRecyclerAdapter.ViewHolder?>(), Closeable {
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 		val view = LayoutInflater.from(parent.context).inflate(R.layout.sudoku_list_item, parent, false)
@@ -58,9 +60,10 @@ internal class PuzzleListRecyclerAdapter(
 	override fun getItemCount(): Int = puzzlesCursor.count
 
 	@SuppressLint("NotifyDataSetChanged")
-	fun updateGameList(newGames: Cursor, isShowTime: Boolean, isShowMistakesCount: Boolean) {
+	fun updateGameList(newGames: Cursor, isShowTime: Boolean, isShowMistakesCount: Boolean, wrongValuesHighlightMode: WrongValueHighlightMode) {
 		this.isShowTime = isShowTime
 		this.isShowMistakesCount = isShowMistakesCount
+		highlightWrongValuesMode = wrongValuesHighlightMode
 		puzzlesCursor.close()
 		puzzlesCursor = newGames
 		notifyDataSetChanged()
@@ -73,6 +76,8 @@ internal class PuzzleListRecyclerAdapter(
 		//          R.id.board_view
 		holder.boardView.isReadOnlyPreview = true
 		holder.boardView.isFocusable = false
+		holder.boardView.highlightDirectlyWrongValues = highlightWrongValuesMode != WrongValueHighlightMode.OFF
+		holder.boardView.highlightIndirectlyWrongValues = highlightWrongValuesMode == WrongValueHighlightMode.INDIRECT
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(holder.boardView, context)
 
 		puzzlesCursor.moveToPosition(position)
