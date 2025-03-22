@@ -16,16 +16,13 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.view.View
 import android.widget.Button
-import androidx.annotation.ColorInt
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
-import kotlin.math.ceil
-
-const val COLOR_DIM_FACTOR = 0.33
+import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
 
 /**
  * Base class for several input methods used to edit puzzle contents.
@@ -137,10 +134,10 @@ abstract class InputMethod {
 			)
 
 			// The number being entered, or highlighted, so use the same colour as highlighted digits
-			val allNumbersPlacedText = setAlpha(boardView.textReadOnly.color, COLOR_DIM_FACTOR)
+			val allNumbersPlacedText = dimmedColor(boardView.textReadOnly.color)
 			val selectedText = boardView.textHighlighted.color
 			val notSelectedText = boardView.value.color
-			val disabledText: Int = setAlpha(boardView.textReadOnly.color, COLOR_DIM_FACTOR)
+			val disabledText: Int = dimmedColor(boardView.textReadOnly.color)
 			val colors = intArrayOf(
 				allNumbersPlacedText, selectedText, notSelectedText, disabledText
 			)
@@ -174,20 +171,6 @@ abstract class InputMethod {
 			val disabledBackground = boardView.background.color
 			val colors = intArrayOf(allNumbersPlacedBackground, selectedBackground, notSelectedBackground, disabledBackground)
 			return ColorStateList(states, colors)
-		}
-
-		/**
-		 * Adjusts the alpha channel of the given color.
-		 *
-		 * @param color color to adjust
-		 * @param alphaPct percentage to adjust it by
-		 * @return The adjusted color
-		 */
-		@ColorInt
-		private fun setAlpha(@ColorInt color: Int, @Suppress("SameParameterValue") alphaPct: Double): Int {
-			val colorOnly = color and 0x00ffffff
-			val alphaShifted = ceil(alphaPct * 0xFF).toInt() shl 24
-			return colorOnly or alphaShifted
 		}
 	}
 }

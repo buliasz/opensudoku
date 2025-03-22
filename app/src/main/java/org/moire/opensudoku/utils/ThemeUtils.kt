@@ -20,6 +20,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
+import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.ActivityCompat
@@ -29,6 +30,7 @@ import org.moire.opensudoku.game.CUSTOM_THEME_UI_MODE
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.SudokuBoardView
 import kotlin.math.abs
+import kotlin.math.ceil
 
 object CustomTheme {
 	const val COLOR_ACCENT = "custom_theme_colorAccent"
@@ -56,6 +58,8 @@ object CustomTheme {
 
 const val MODE_LIGHT = "light"
 const val MODE_DARK = "dark"
+
+const val COLOR_DIM_FACTOR = 0.33
 
 object ThemeUtils {
 	private val MATERIAL_COLORS = intArrayOf(
@@ -317,6 +321,8 @@ object ThemeUtils {
 		-0xd9cdc8
 	)
 	var sTimestampOfLastThemeUpdate: Long = 0
+	private val alphaShifted = ceil(COLOR_DIM_FACTOR * 0xFF).toInt() shl 24
+
 	fun getThemeResourceIdFromString(theme: String?): Int {
 		return when (theme) {
 			"default" -> R.style.AppTheme_Default
@@ -559,4 +565,16 @@ object ThemeUtils {
 	private fun getColorPrimaryResourceId(context: Context, color: Int): Int = getColorResourceIdHelper(context, "colorPrimary_", color)
 
 	private fun getColorAccentResourceId(context: Context, color: Int): Int = getColorResourceIdHelper(context, "colorAccent_", color)
+
+	/**
+	 * Adjusts the alpha channel of the given color.
+	 *
+	 * @param color color to adjust
+	 * @return The adjusted color
+	 */
+	@ColorInt
+	fun dimmedColor(@ColorInt color: Int): Int {
+		val colorOnly = color and 0x00ffffff
+		return colorOnly or alphaShifted
+	}
 }
