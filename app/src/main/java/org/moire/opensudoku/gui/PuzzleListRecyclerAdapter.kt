@@ -34,6 +34,7 @@ import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.utils.ThemeUtils
+import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
 import org.moire.opensudoku.utils.addAll
 import java.io.Closeable
 import java.time.Instant
@@ -138,7 +139,7 @@ internal class PuzzleListRecyclerAdapter(
 				holder.suid.apply {
 					if (suid != null) {
 						text = suid
-						setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorText))
+						setTextColor(dimmedColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorText)))
 					} else {
 						text = context.getString(R.string.invalid_puzzle)
 						setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, colorError))
