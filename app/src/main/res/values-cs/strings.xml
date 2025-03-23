@@ -20,7 +20,7 @@
     <string name="close">Zavřít</string>
     <string name="clear">Smazat</string>
     <string name="save">Uložit</string>
-    <string name="discard">Odhodit</string>
+    <string name="discard">Odstranit</string>
     <string name="get_more_puzzles_online">Získejte více sudoku online.</string>
     <string name="name">Jméno:</string>
     <string name="note">Poznámka:</string>
@@ -34,7 +34,7 @@
     <string name="rename_folder_title">Přejmenovat %s</string>
     <string name="delete_folder_title">Smazat %s</string>
     <string name="delete_folder_confirm">Opravdu chcete smazat tuto složku?</string>
-    <string name="all_solved">všechna vyřešena</string>
+    <string name="all_solved">vše vyřešeno</string>
     <string name="n_unsolved">%d nevyřešeno</string>
     <string name="n_playing">%d rozehráno</string>
     <string name="solved">Vyřešeno</string>
@@ -58,7 +58,7 @@
     <string name="clear_all_marks">Smazat poznámky</string>
     <string name="fill_in_marks">Vyplnit poznámky</string>
     <string name="restart">Restartovat</string>
-    <string name="congrats">Gratuluji, vyřešil jste sudoku!</string>
+    <string name="congrats">Gratuluji, sudoku je vyřešené!</string>
     <string name="congrats_duration">\nTrvání: %s</string>
     <string name="congrats_mistakes">\nPočet chyb: %d</string>
     <string name="restart_confirm">Opravdu chcete restartovat vybrané sudoku?</string>
@@ -67,10 +67,9 @@
     <string name="settings">Nastavení</string>
     <string name="game_settings">Nastavení hry</string>
     <string name="board_view_settings">Pomocníci</string>
-    <string name="highlight_directly_wrong_values">Chybné hodnoty</string>
-    <string name="highlight_indirectly_wrong_values">Zvýrazněte nepřímo nesprávné hodnoty</string>
-    <string name="highlight_wrong_values_summary">Zvýrazněte hodnoty, které neodpovídají konečnému řešení křížovky (poznámky jsou ignorovány).
-	</string>
+    <string name="highlight_directly_wrong_values">Pouze hodnoty v rozporu s pravidly</string>
+    <string name="highlight_indirectly_wrong_values">Hodnoty znemožňující vyřešení</string>
+    <string name="highlight_wrong_values_summary">Zvýrazněte pole s nesprávnou hodnotou (poznámky jsou ignorovány).</string>
     <string name="input_methods">Vstupní módy</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Vložit na kohoutek</string>
@@ -237,4 +236,10 @@
     <string name="user_note_value">Hodnota poznámky uživatele</string>
     <string name="scan_puzzle">Skenovat puzzle</string>
     <string name="homepage_introduction">Více informací (včetně toho, jak hlásit potíže nebo náměty) naleznete na domovské stránce projektu:</string>
+    <plurals name="n_puzzles">
+        <item quantity="one">sudoku</item>
+        <item quantity="few">%d sudoku</item>
+        <item quantity="other">%d sudoku</item>
+    </plurals>
+    <string name="fill_in_marks_option">Povolit menu \"Vyplnit poznámky\"</string>
 </resources>
