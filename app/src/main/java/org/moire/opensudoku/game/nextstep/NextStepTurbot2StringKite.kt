@@ -103,10 +103,7 @@ class NextStepTurbot2StringKite(
 					if (!cellsOK) continue@forCol
 					// search for cells with removable candidate X
 					// cells seen by OR and OC, without OR and OC
-					val cellsToRemoveX = getCellsSeenByAll(listOf(cellOR,cellOC))
-						.filter { cell -> cell != cellOR }
-						.filter { cell -> cell != cellOC }
-						.filter { cell -> cell.value == 0 }
+					val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(cellOR,cellOC))
 						.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
 					if (cellsToRemoveX.isEmpty()) continue@forCol
 
