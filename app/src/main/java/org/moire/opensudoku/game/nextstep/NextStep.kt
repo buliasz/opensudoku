@@ -74,7 +74,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
- * 	- Unique Rectangle ( Type 1 | Type 2 )
+ * 	- Unique Rectangle ( Type 1 | Type 2 | Type 5 | Type 4 )
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -106,7 +106,7 @@
  * 	- Locked Cell Cycle
  * 		- type 1 + 2
  * 	- Unique Rectangle
- * 		- type 2 - 7 (-10)
+ * 		- type 3, 6, 7 (-10)
  * 	- Avoidable Rectangle
  * 		- type 1 - 3
  * 	- Chains
@@ -184,12 +184,16 @@ abstract class NextStep() {
 		fun formatCellMarks(cell: Cell): String = cell.centralMarks.marksValues.joinToString(",", "{", "}")
 		fun formatCellMarks(list: List<Int>): String = list.joinToString(",", "{", "}")
 
-		fun getCellsSeenByAll(cellList: List<Cell>): List<Cell> {
+		fun getUnsolvedCellsSeenByAll(cellList: List<Cell>): List<Cell> {
 			var seenCells = setOf<Cell>()
 			for ((i,cell) in cellList.withIndex()) {
 				val seenCellsByCell = setOf<Cell>(*cell.row!!.cells, *cell.column!!.cells, *cell.sector!!.cells)
 				seenCells = if (i==0) seenCellsByCell else seenCells.intersect(seenCellsByCell)
 			}
+			seenCells = seenCells
+				.filter { cell -> cell.value == 0 } // only unsolved cells
+				.filter { it !in cellList }         // only other cells
+				.toSet()
 			return seenCells.toList()
 		}
 

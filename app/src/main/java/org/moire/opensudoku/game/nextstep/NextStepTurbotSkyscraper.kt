@@ -175,10 +175,7 @@ class NextStepTurbotSkyscraper(
 
 						// search for cells with removable candidate X
 						// cells seen by r1 and r2, without r1 and r2
-						val cellsToRemoveX = getCellsSeenByAll(listOf(r1,r2))
-							.filter { cell -> cell != r1 }
-							.filter { cell -> cell != r2 }
-							.filter { cell -> cell.value == 0 }
+						val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(r1,r2))
 							.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
 						if (cellsToRemoveX.isEmpty()) continue@forWallLine2
 

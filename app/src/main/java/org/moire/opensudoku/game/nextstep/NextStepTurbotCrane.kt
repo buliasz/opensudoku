@@ -101,12 +101,11 @@ class NextStepTurbotCrane(
 							val cellNode4 = strongLink2Cells.first()
 							// search for cells with removable candidate X
 							// cells seen by cellNode1 and cellNode4, without cellNode2 and cellNode3
-							val cellsToRemoveX = getCellsSeenByAll(listOf(cellNode1,cellNode4))
+							val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(cellNode1,cellNode4))
 								.filter { cell -> cell != cellNode1 }
 								.filter { cell -> cell != cellNode2 }
 								.filter { cell -> cell != cellNode3 }
 								.filter { cell -> cell != cellNode4 }
-								.filter { cell -> cell.value == 0 }
 								.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
 							if (cellsToRemoveX.isEmpty()) continue@forStrongLink2
 
