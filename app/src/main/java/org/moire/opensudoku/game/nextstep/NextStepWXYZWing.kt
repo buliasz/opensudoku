@@ -190,9 +190,7 @@ class NextStepWXYZWing(
 								val groupCells = listOf(pivotCell, wingCellW, wingCellX, wingCellY)
 
 								// check for cells where Z can be removed
-								val cellsToWorkOn = getCellsSeenByAll(groupCells)
-									.filterNot { it in groupCells }
-									.filter { it.value < 1 }
+								val cellsToWorkOn = getUnsolvedCellsSeenByAll(groupCells)
 									.filter { it.centralMarks.hasNumber(candidateZ) }
 									.toSet().toList()
 								if (cellsToWorkOn.isEmpty()) continue@forWingCellY

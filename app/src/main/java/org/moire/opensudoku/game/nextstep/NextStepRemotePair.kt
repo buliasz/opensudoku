@@ -77,7 +77,7 @@ class NextStepRemotePair(
 				val remotePairCellB = newChainCells.last()
 				val x = remotePairCellA.centralMarks.marksValues[0]
 				val y = remotePairCellA.centralMarks.marksValues[1]
-				val seenCells = getCellsSeenByAll(listOf(remotePairCellA,remotePairCellB))
+				val seenCells = getUnsolvedCellsSeenByAll(listOf(remotePairCellA,remotePairCellB))
 				val actionCells = seenCells
 					.filter { it !in newChainCells}
 					.filter { it.value == 0 }
@@ -161,7 +161,7 @@ class NextStepRemotePair(
 					val remotePairCellB = chainCells.last()
 					val x = remotePairCellA.centralMarks.marksValues[0]
 					val y = remotePairCellA.centralMarks.marksValues[1]
-					val seenCellsByRemotePair = getCellsSeenByAll(listOf(remotePairCellA, remotePairCellB))
+					val seenCellsByRemotePair = getUnsolvedCellsSeenByAll(listOf(remotePairCellA, remotePairCellB))
 					val cellsToWorkOn = seenCellsByRemotePair
 						.filter { it !in chainCells}
 						.filter { it.value == 0 }
