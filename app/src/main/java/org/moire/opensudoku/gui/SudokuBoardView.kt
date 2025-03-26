@@ -550,7 +550,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	override fun onTouchEvent(event: MotionEvent): Boolean {
-		if (isReadOnlyPreview) return false
+		if (isReadOnlyPreview || !isInitialized) return false
 
 		val x = event.x.toInt()
 		val y = event.y.toInt()
