@@ -49,7 +49,7 @@ object CustomTheme {
 	const val COLOR_READ_ONLY_TEXT = "custom_theme_colorReadOnlyText"
 	const val COLOR_SECTOR_LINE = "custom_theme_colorSectorLine"
 	const val COLOR_SELECTED_BACKGROUND = "custom_theme_colorSelectedBackground"
-	const val COLOR_VALUE_TEXT = "custom_theme_colorText"
+	const val COLOR_VALUE_TEXT = "custom_theme_colorValueText"
 	const val COLOR_TEXT_ERROR = "custom_theme_colorTextError"
 	const val COLOR_TOUCHED_BACKGROUND = "custom_theme_colorTouchedBackground"
 	const val COLOR_TOUCHED_MARKS_TEXT = "custom_theme_colorTouchedMarksText"
