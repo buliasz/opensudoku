@@ -151,8 +151,9 @@ class SudokuPlayActivity : ThemedActivity() {
 						} else playedGame.lastCommandCell?.let { selectCell(it) }
 					}
 
-					isViewInitFinished = true
 					registerDialogsListeners()
+
+					isViewInitFinished = true
 					resumeGame()
 					updateView()
 				}
@@ -359,7 +360,8 @@ class SudokuPlayActivity : ThemedActivity() {
 	override fun onPrepareOptionsMenu(menu: Menu): Boolean {
 		super.onPrepareOptionsMenu(menu)
 
-		val isPlaying = (viewModel.game?.state == SudokuGame.GAME_STATE_PLAYING)
+		if (!isViewInitFinished) return false
+		val isPlaying = (viewModel.game?.state == SudokuGame.GAME_STATE_PLAYING) // just in case the puzzle is already solved
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && fillInMarksEnabled
