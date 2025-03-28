@@ -1,7 +1,7 @@
 **4.4**
 
 - New SUID (Sudoku Unique ID) to identify any valid puzzle \[Bart Uliasz\]
-- New "Hint" strategies (Remote Pair, BUG: Bi-value Universal Grave, Unique Rectangle 1, 2 and 5) \[Rainer Popella\]
+- New "Hint" strategies (Remote Pair, BUG: Bi-value Universal Grave, Unique Rectangle types 1, 2, 4 and 5) \[Rainer Popella\]
 - New "Play random unsolved puzzle" button if there's no resume \[ReisMiner\]
 - Unsolvable puzzle alert \[Bart Uliasz\]
 - Numerous bugfixes and improvements \[Bart Uliasz\]
