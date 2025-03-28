@@ -20,9 +20,9 @@ import androidx.core.text.isDigitsOnly
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.created
 import org.moire.opensudoku.db.forEach
-import org.moire.opensudoku.db.id
+import org.moire.opensudoku.db.gameCreated
+import org.moire.opensudoku.db.gameId
 import org.moire.opensudoku.db.originalValues
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
@@ -107,7 +107,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		titleParam = folderInfo.name
 
 		if (importStrategy== ImportStrategyTypes.NoDup) {
-			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		}
 
 		while (eventType != XmlPullParser.END_DOCUMENT && !isCancelled) {
@@ -123,7 +123,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						val folderId = ensureFolder(folderInfo)
 						existingPuzzles.clear()
 						database.getPuzzleListCursor(folderId).forEach { c ->
-								existingPuzzles[c.created.toString() + '#' + c.originalValues] = c.id }
+								existingPuzzles[c.gameCreated.toString() + '#' + c.originalValues] = c.gameId }
 					}
 				} else if (lastTag == Tag.GAME) {
 					val (newBoard, dataVersion) = SudokuBoard.deserialize(parser.getAttributeValue(null, Tag.CELLS_DATA), false)
@@ -224,7 +224,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 
 		if (importStrategy == ImportStrategyTypes.NoDup) {
-			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		}
 
 		while (eventType != XmlPullParser.END_DOCUMENT && !isCancelled) {
@@ -238,7 +238,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						val folderId = ensureFolder(folderInfo)
 						existingPuzzles.clear()
 						database.getPuzzleListCursor(folderId).forEach { c ->
-								existingPuzzles[c.created.toString() + '#' + c.originalValues] = c.id }
+								existingPuzzles[c.gameCreated.toString() + '#' + c.originalValues] = c.gameId }
 					}
 				} else if (lastTag == Tag.GAME) {
 					parser.getAttributeValue(null, "data")?.run {
@@ -316,16 +316,15 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 			eventType = parser.next()
 		}
 
-		@Suppress("UsePropertyAccessSyntax")
 		if (newPuzzlesOriginalValues.isEmpty()) return // nothing to do
 
 		// read the existing puzzles
 		if (importStrategy == ImportStrategyTypes.NoDup) {
-			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		} else {
 			val folderId = ensureFolder(folderInfo)
 			existingPuzzles.clear()
-			database.getPuzzleListCursor(folderId).forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor(folderId).forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		}
 
 		// loop over puzzle list

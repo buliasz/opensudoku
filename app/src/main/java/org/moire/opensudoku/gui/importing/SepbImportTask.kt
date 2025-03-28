@@ -20,7 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.forEach
-import org.moire.opensudoku.db.id
+import org.moire.opensudoku.db.gameId
 import org.moire.opensudoku.db.originalValues
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
@@ -78,17 +78,16 @@ class SepbImportTask(private val uri: Uri, importStrategy: ImportStrategyTypes) 
 			}
 		}
 
-		@Suppress("UsePropertyAccessSyntax")
 		if (newPuzzlesOriginalValues.isEmpty()) return // nothing to do
 
 		// read the existing puzzles
 		val existingPuzzles = HashMap<String, Long>()
 		if (importStrategy == ImportStrategyTypes.NoDup) {
-			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		} else {
 			val folderId = ensureFolder(folderInfo)
 			existingPuzzles.clear()
-			database.getPuzzleListCursor(folderId).forEach { c -> existingPuzzles[c.originalValues] = c.id }
+			database.getPuzzleListCursor(folderId).forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		}
 
 		// loop over puzzle list

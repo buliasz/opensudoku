@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.gui.importing
@@ -147,7 +142,7 @@ abstract class ImportTask(var importStrategy: ImportStrategyTypes) : FolderTaskM
 	private lateinit var folder: FolderInfo // currently processed folder
 	private var foldersUsed = HashSet<String>() // count of processed folders
 
-	override suspend fun run(context: Context, onImportFinished: (Long, Boolean, String) -> Unit) {
+	override suspend fun run(context: Context, onTaskFinished: (Long, Boolean, String) -> Unit) {
 		this.context = context
 		var isSuccess = false
 		withContext(Dispatchers.IO) {
@@ -157,7 +152,7 @@ abstract class ImportTask(var importStrategy: ImportStrategyTypes) : FolderTaskM
 				importError = context.getString(R.string.unknown_import_error)
 			}
 			withContext(Dispatchers.Main) {
-				onPostExecute(isSuccess, onImportFinished)
+				onPostExecute(isSuccess, onTaskFinished)
 			}
 		}
 	}

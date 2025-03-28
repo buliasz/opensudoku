@@ -14,7 +14,7 @@ package org.moire.opensudoku.game
 
 import android.content.ContentValues
 import android.os.SystemClock
-import org.moire.opensudoku.db.Column
+import org.moire.opensudoku.db.PuzzlesColumn
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
 import org.moire.opensudoku.game.command.CommandStack
@@ -81,16 +81,16 @@ class SudokuGame(board: SudokuBoard) {
 	val contentValues: ContentValues
 		get() {
 			return ContentValues().apply {
-				put(Column.ORIGINAL_VALUES, board.originalValues)
-				put(Column.CELLS_DATA, board.serialize())
-				put(Column.CREATED, created)
-				put(Column.LAST_PLAYED, lastPlayed)
-				put(Column.STATE, state)
-				put(Column.MISTAKE_COUNTER, mistakeCounter)
-				put(Column.TIME, playingDuration)
-				put(Column.USER_NOTE, userNote)
-				put(Column.COMMAND_STACK, commandStack.serialize())
-				put(Column.FOLDER_ID, folderId)
+				put(PuzzlesColumn.ORIGINAL_VALUES.col, board.originalValues)
+				put(PuzzlesColumn.CELLS_DATA.col, board.serialize())
+				put(PuzzlesColumn.CREATED.col, created)
+				put(PuzzlesColumn.LAST_PLAYED.col, lastPlayed)
+				put(PuzzlesColumn.STATE.col, state)
+				put(PuzzlesColumn.MISTAKE_COUNTER.col, mistakeCounter)
+				put(PuzzlesColumn.TIME.col, playingDuration)
+				put(PuzzlesColumn.USER_NOTE.col, userNote)
+				put(PuzzlesColumn.COMMAND_STACK.col, commandStack.serialize())
+				put(PuzzlesColumn.FOLDER_ID.col, folderId)
 			}
 		}
 

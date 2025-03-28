@@ -292,17 +292,5 @@ class SudokuSolver private constructor(board: SudokuBoard, val saveSolution: Boo
 			val solver = SudokuSolver(originalBoard, true, 2)
 			return Pair(solver.dlx(0), solver.validSolution)
 		}
-
-		fun countSolutions(board: SudokuBoard, maxCount: Int): Int {
-			val originalBoard = if (board.isEditMode) board else board.copyOriginal(false)
-			if (!originalBoard.isValid()) return 0
-
-			val solver = SudokuSolver(originalBoard, false, maxCount)
-			return solver.dlx(0)
-		}
-
-		fun hasSolution(board: SudokuBoard): Boolean {
-			return countSolutions(board, 1) > 0
-		}
 	}
 }
