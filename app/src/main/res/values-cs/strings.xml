@@ -72,9 +72,9 @@
     <string name="highlight_wrong_values_summary">Zvýrazněte pole s nesprávnou hodnotou (poznámky jsou ignorovány).</string>
     <string name="input_methods">Vstupní módy</string>
     <string name="popup">Popup</string>
-    <string name="insert_on_tap">Vložit na kohoutek</string>
-    <string name="select_on_tap">Vybrat klepnutím</string>
-    <string name="move_right_on_insert">Posun doprava</string>
+    <string name="insert_on_tap">Dotykem vložit do buňky</string>
+    <string name="select_on_tap">Dotykem vybrat buňku</string>
+    <string name="move_right_on_insert">Posunout vpravo po vložení</string>
     <string name="move_right_on_insert_summary">Posune buňku doprava po stisku klávesy.
 	</string>
     <string name="select_on_tap_abbr">Vybrat klepnutím</string>
