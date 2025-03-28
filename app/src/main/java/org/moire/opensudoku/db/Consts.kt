@@ -21,7 +21,7 @@ const val PUZZLES_TABLE_NAME = "puzzles"
 const val FOLDERS_TABLE_NAME = "folders"
 const val ALL_IDS: Long = -1 // all folders
 
-object Column : BaseColumns {
+internal object ColumnName : BaseColumns {
 	const val ID = BaseColumns._ID
 	const val FOLDER_ID = "folder_id"
 	const val CREATED = "created"
@@ -36,16 +36,42 @@ object Column : BaseColumns {
 	const val NAME = "name"
 }
 
-object PuzzlesColumnIndex {
-	const val ID = 0
-	const val FOLDER_ID = 1
-	const val CREATED = 2
-	const val STATE = 3
-	const val TIME = 4
-	const val MISTAKE_COUNTER = 5
-	const val LAST_PLAYED = 6
-	const val ORIGINAL_VALUES = 7
-	const val CELLS_DATA = 8
-	const val COMMAND_STACK = 9
-	const val USER_NOTE = 10
+enum class FoldersColumn(val col: String) {
+	ID(ColumnName.ID),
+	CREATED(ColumnName.CREATED),
+	NAME(ColumnName.NAME);
+
+	val idx = ordinal
+
+	override fun toString(): String {
+		return col
+	}
+
+	companion object {
+		val cols = FoldersColumn.entries.map { it -> it.col }.toTypedArray()
+	}
+}
+
+enum class PuzzlesColumn(val col: String) {
+	ID(ColumnName.ID),
+	FOLDER_ID(ColumnName.FOLDER_ID),
+	CREATED(ColumnName.CREATED),
+	STATE(ColumnName.STATE),
+	TIME(ColumnName.TIME),
+	MISTAKE_COUNTER(ColumnName.MISTAKE_COUNTER),
+	LAST_PLAYED(ColumnName.LAST_PLAYED),
+	ORIGINAL_VALUES(ColumnName.ORIGINAL_VALUES),
+	CELLS_DATA(ColumnName.CELLS_DATA),
+	COMMAND_STACK(ColumnName.COMMAND_STACK),
+	USER_NOTE(ColumnName.USER_NOTE);
+
+	val idx = ordinal
+
+	override fun toString(): String {
+		return col
+	}
+
+	companion object {
+		val cols = PuzzlesColumn.entries.map { it -> it.col }.toTypedArray()
+	}
 }

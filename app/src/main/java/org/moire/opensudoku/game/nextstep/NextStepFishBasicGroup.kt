@@ -247,15 +247,11 @@ open class NextStepFishBasicGroup(
 							nextStepText = "$strategyName: {$candidateX}\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_fish_basic_base_set,
-								( baseSetLineIndexList
-									.map { n ->  if (orientationRow) "r${n+1}" else "c${n+1}" }
-									.joinToString(",", "(", ")") )
+								(baseSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "r${n + 1}" else "c${n + 1}" })
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_fish_basic_cover_set,
-								( coverSetLineIndexList
-									.map { n ->  if (orientationRow) "c${n+1}" else "r${n+1}" }
-									.joinToString(",", "(", ")") )
+								(coverSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "c${n + 1}" else "r${n + 1}" })
 							) + "\n"
 
 							cellsToHighlight[HintHighlight.REGION] =
@@ -268,15 +264,11 @@ open class NextStepFishBasicGroup(
 							nextStepText = "$strategyName: {$candidateX}\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_fish_basic_base_set,
-								( baseSetLineIndexList
-									.map { n ->  if (orientationRow) "r${n+1}" else "c${n+1}" }
-									.joinToString(",", "(", ")") )
+								(baseSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "r${n + 1}" else "c${n + 1}" })
 							) + "\n"
 							nextStepText += context.getString(
 								R.string.hint_strategy_fish_basic_cover_set,
-								( coverSetLineIndexList
-									.map { n ->  if (orientationRow) "c${n+1}" else "r${n+1}" }
-									.joinToString(",", "(", ")") )
+								(coverSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "c${n + 1}" else "r${n + 1}" })
 							) + "\n"
 							for ((k,v) in cellsToRemoveXLineMap) {
 								nextStepText += context.getString(

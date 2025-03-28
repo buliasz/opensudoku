@@ -13,7 +13,7 @@
 
 package org.moire.opensudoku.gui
 
-import org.moire.opensudoku.db.Column
+import org.moire.opensudoku.db.ColumnName
 
 // Intent data names and XML tags for export and import
 object Tag {
@@ -21,15 +21,15 @@ object Tag {
 	const val GAME = "game"
 	const val PUZZLE_ID = "puzzle_id"
 	const val CELL_COLLECTION = "cell_collection"
-	const val FOLDER_ID = Column.FOLDER_ID
-	const val CREATED = Column.CREATED
-	const val STATE = Column.STATE
-	const val MISTAKE_COUNTER = Column.MISTAKE_COUNTER
-	const val TIME = Column.TIME
-	const val LAST_PLAYED = Column.LAST_PLAYED
-	const val CELLS_DATA = Column.CELLS_DATA
-	const val USER_NOTE = Column.USER_NOTE
-	const val COMMAND_STACK = Column.COMMAND_STACK
-	const val NAME = Column.NAME
+	const val FOLDER_ID = ColumnName.FOLDER_ID
+	const val CREATED = ColumnName.CREATED
+	const val STATE = ColumnName.STATE
+	const val MISTAKE_COUNTER = ColumnName.MISTAKE_COUNTER
+	const val TIME = ColumnName.TIME
+	const val LAST_PLAYED = ColumnName.LAST_PLAYED
+	const val CELLS_DATA = ColumnName.CELLS_DATA
+	const val USER_NOTE = ColumnName.USER_NOTE
+	const val COMMAND_STACK = ColumnName.COMMAND_STACK
+	const val NAME = ColumnName.NAME
 	const val IMPORT_STRATEGY = "import_strategy"
 }
