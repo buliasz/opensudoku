@@ -28,12 +28,14 @@ data class ProgressUiState(
     var folderName: String? = null,
     var maxValue: Int = Int.MIN_VALUE,
     var currentValue: Int = Int.MIN_VALUE,
+    val corruptedCount: Int = 0,
 )
 
 data class TaskFinishedState(
     val isFinished: Boolean = false,
     val folderId: Long = 0,
     val isSuccess: Boolean = false,
+    val corruptedCount: Int = 0,
     val message: String = "",
 )
 
@@ -69,6 +71,7 @@ class FolderTaskViewModel : DbKeeperViewModel() {
                 folderId = folderId,
                 isSuccess = isSuccess,
                 message = message,
+                corruptedCount = task?.corruptedCount ?: 0
             )
         }
     }
@@ -79,6 +82,7 @@ class FolderTaskViewModel : DbKeeperViewModel() {
                 folderName = task?.titleParam,
                 maxValue = task?.maxValue ?: 0,
                 currentValue = task?.currentValue ?: 0,
+                corruptedCount = task?.corruptedCount ?: 0,
             )
         }
     }
