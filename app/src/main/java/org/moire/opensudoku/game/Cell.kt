@@ -31,12 +31,6 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	// final solution of this cell
 	var solution: Int = 0
 
-	private val cellCollectionLock = Any()
-
-	// if cell is included in collection, here are some additional information
-	// about collection and cell's position in it
-	private var cellCollection: SudokuBoard? = null
-
 	var hintHighlight: HintHighlight = HintHighlight.NONE
 
 	/**
@@ -75,10 +69,6 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	var column: CellGroup? = null // column containing this cell
 		private set
 
-	// true if current value matches final solution (if exists)
-	val isCorrect: Boolean
-		get() = solution == 0 || value == solution
-
 	/**
 	 * Returns the address of the cell in a readable format "rNcN"
 	 */
@@ -102,6 +92,54 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 	 */
 	var sectorAddress: String = ""
 		private set
+	/**
+	 * Cell's value. Value can be 1-9 or 0 if cell is empty.
+	 */
+	var value: Int = value
+		set(value) {
+			@Suppress("HardCodedStringLiteral")
+			require(value in 0..9) { "Value must be between 0-9." }
+			field = value
+			onChange()
+		}
+
+	/**
+	 * Central marks attached to the cell.
+	 */
+	var centralMarks: CellMarks = centralMark
+		set(newValue) {
+			field = newValue
+			onChange()
+		}
+
+	/**
+	 * Corner marks attached to the cell
+	 */
+	var cornerMarks: CellMarks = cornerMark
+		set(newValue) {
+			field = newValue
+			onChange()
+		}
+
+	/**
+	 * True if cell can be edited.
+	 */
+	var isEditable: Boolean = true
+
+	/**
+	 * Returns true, if cell contains valid value according to Sudoku rules.
+	 */
+	var isValid: Boolean = true
+
+	// true if current value matches final solution (if exists)
+	val isCorrect: Boolean
+		get() = solution == 0 || value == solution
+
+	private val cellCollectionLock = Any()
+
+	// if cell is included in collection, here are some additional information
+	// about collection and cell's position in it
+	private var cellCollection: SudokuBoard? = null
 
 	/**
 	 * Creates empty editable cell.
@@ -139,54 +177,6 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		sectorAddress = SudokuBoard.ADDRESS_PREFIX_SECTOR + "${this.sectorIndex + 1}"
 		gridAddress = rowAddress + columnAddress
 	}
-
-	/**
-	 * Cell's value. Value can be 1-9 or 0 if cell is empty.
-	 */
-	var value: Int = value
-		set(value) {
-			@Suppress("HardCodedStringLiteral")
-			require(value in 0..9) { "Value must be between 0-9." }
-			field = value
-			onChange()
-		}
-
-	/**
-	 * Central marks attached to the cell.
-	 */
-	var centralMarks: CellMarks = centralMark
-		set(newValue) {
-			field = newValue
-			onChange()
-		}
-
-	/**
-	 * Corner marks attached to the cell
-	 */
-	var cornerMarks: CellMarks = cornerMark
-		set(newValue) {
-			field = newValue
-			onChange()
-		}
-
-	/**
-	 * True if cell can be edited.
-	 */
-	var isEditable: Boolean = true
-		get() = field || value == 0 // buggy imported puzzle from OS1 may have 0 value with editable disabled
-		set(editable) {
-			field = editable
-			onChange()
-		}
-
-	/**
-	 * Returns true, if cell contains valid value according to Sudoku rules.
-	 */
-	var isValid: Boolean = true
-		set(valid) {
-			field = valid
-			onChange()
-		}
 
 	/**
 	 * Appends string representation of this object to the given `StringBuilder`

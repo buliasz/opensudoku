@@ -52,12 +52,12 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			field = value
 			postInvalidate()
 		}
-	internal var highlightDirectlyWrongValues = true
+	internal var highlightDirectlyWrongValues = false
 		set(value) {
 			field = value
 			postInvalidate()
 		}
-	internal var highlightIndirectlyWrongValues = true
+	internal var highlightIndirectlyWrongValues = false
 		set(value) {
 			field = value
 			postInvalidate()
@@ -200,26 +200,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					paints[row][col][1] = textReadOnly
 				}
 
-				if (shouldHighlightCell(cell)) {
-					paints[row][col][0] = backgroundHighlighted
-					if (cell.isEditable) paints[row][col][1] = textHighlighted
-					paints[row][col][2] = textMarkHighlighted
-				}
-
-				// Seeing that a cell is invalid is more important than it being highlighted. Only mark editable cells as errors, there's no point
-				// marking a given cell with an error (partly because the user can't change it, and partly because then the user can't easily see which
-				// of the cells containing the error are editable).
-				if (highlightDirectlyWrongValues && cell.value != 0 && (cell.isEditable || board.isEditMode) && !cell.isValid) {
-					paints[row][col][0] = backgroundInvalid
-					paints[row][col][1] = textInvalid
-					paints[row][col][2] = textMark // Not read, set to avoid risk of NPEs
-				}
-				if (highlightIndirectlyWrongValues && cell.value != 0 && !cell.isCorrect) {
-					paints[row][col][0] = backgroundInvalid
-					paints[row][col][1] = textInvalid
-					paints[row][col][2] = textMark // Not read, set to avoid risk of NPEs
-				}
-
 				// Highlight this cell if (a) we're highlighting cells in the same row/column as the touched cell, and (b) this cell is in that row or column.
 				if ((highlightTouchedCell && (row == touchedCell?.rowIndex || col == touchedCell?.columnIndex))
 					|| (sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY && cell.hintHighlight == HintHighlight.CAUSE)
@@ -227,6 +207,17 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					paints[row][col][0] = backgroundTouched
 					paints[row][col][1] = textTouched
 					paints[row][col][2] = textTouchedMarks
+				}
+				// Seeing that a cell is invalid is more important than it being highlighted.
+				else if (shouldHighlightAsInvalid(cell)) {
+					paints[row][col][0] = backgroundInvalid
+					paints[row][col][1] = textInvalid
+					paints[row][col][2] = textMark // Not read, set to avoid risk of NPEs
+				}
+				else if (shouldHighlightCell(cell)) {
+					paints[row][col][0] = backgroundHighlighted
+					if (cell.isEditable) paints[row][col][1] = textHighlighted
+					paints[row][col][2] = textMarkHighlighted
 				}
 
 				// Draw the cell background
@@ -328,6 +319,22 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			canvas.drawRect(paddingLeft.toFloat(), y - sectorLineWidth1, width.toFloat(), y + sectorLineWidth2, sectorLine)
 			r += 3
 		}
+	}
+
+	// Only mark editable cells as errors, there's no point marking a given cell with an error (partly because the user can't change it, and partly
+	// because then the user can't easily see which of the cells containing the error are editable).
+	private fun shouldHighlightAsInvalid(cell: Cell): Boolean {
+		if (cell.value != 0 && (board.isEditMode || cell.isEditable)) {
+			if (board.isEditMode || highlightIndirectlyWrongValues) {
+				return !cell.isCorrect
+			}
+
+			if (highlightDirectlyWrongValues) {
+				board.validateAllCells()
+				return !cell.isValid
+			}
+		}
+		return false
 	}
 
 	private fun shouldHighlightCell(cell: Cell): Boolean {

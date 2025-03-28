@@ -20,13 +20,14 @@ import java.util.regex.Pattern
  * Collection of Sudoku cells. This class in fact represents one Sudoku board (9x9).
  */
 class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditMode: Boolean) {
-	private var onChangeEnabled = true
 	private val changeListeners: MutableList<() -> Unit> = ArrayList()
 
 	// Helper arrays, contains references to the groups of cells, which should contain unique numbers.
 	private lateinit var sectors: Array<CellGroup>
 	private lateinit var rows: Array<CellGroup>
 	private lateinit var columns: Array<CellGroup>
+	private var isAllValidated = false
+	private var lastAllValid = false
 
 	var originalValues: String = ""
 		get() {
@@ -103,14 +104,11 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	fun getHousesSectors(): Array<CellGroup> = sectors
 
 	private fun markAllCellsAsValid() {
-		onChangeEnabled = false
 		cells.forEach { row ->
 			row.forEach { cell ->
 				cell.isValid = true
 			}
 		}
-		onChangeEnabled = true
-		onChange()
 	}
 
 	/**
@@ -120,24 +118,25 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 *
 	 * @return True if validation is successful.
 	 */
-	fun validate(): Boolean {
+	fun validateAllCells(): Boolean {
+		if (isAllValidated) return lastAllValid
 		// first set all cells as valid
 		markAllCellsAsValid()
-		onChangeEnabled = false
 		// run validation in groups
-		var valid = true
+		var allValid = true
 		rows.forEach { row ->
-			valid = row.validate() && valid
+			allValid = row.validate() && allValid
 		}
 		columns.forEach { column ->
-			valid = column.validate() && valid
+			allValid = column.validate() && allValid
 		}
 		sectors.forEach { sector ->
-			valid = sector.validate() && valid
+			allValid = sector.validate() && allValid
 		}
-		onChangeEnabled = true
-		onChange()
-		return valid
+
+		isAllValidated = true
+		lastAllValid = allValid
+		return allValid
 	}
 
 	/* faster than validate() but doesn't mark flags inside the cells if they're valid or not */
@@ -230,20 +229,6 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		}
 
 	/**
-	 * Returns the first cell of given digit or null if no such cells are found
-	 */
-	fun getFirstCell(digit: Int): Cell? {
-		cells.forEach { row ->
-			row.forEach { cell ->
-				if (cell.value == digit) {
-					return cell
-				}
-			}
-		}
-		return null
-	}
-
-	/**
 	 * Returns how many times any non-empty value is used in `CellCollection`.
 	 */
 	val valuesCount: Int
@@ -331,11 +316,10 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 * Notify all registered listeners that something has changed.
 	 */
 	fun onChange() {
-		if (onChangeEnabled) {
-			synchronized(changeListeners) {
-				for (listener in changeListeners) {
-					listener()
-				}
+		isAllValidated = false
+		synchronized(changeListeners) {
+			for (listener in changeListeners) {
+				listener()
 			}
 		}
 		if (isEditMode) {

@@ -44,7 +44,7 @@ class SudokuGame(board: SudokuBoard) {
 	var board: SudokuBoard = board
 		internal set(newCells) {
 			field = newCells
-			newCells.validate()
+			newCells.validateAllCells()
 			commandStack = CommandStack(newCells)
 		}
 
@@ -115,7 +115,7 @@ class SudokuGame(board: SudokuBoard) {
 			cell.isEditable = false
 		}
 
-		board.validate()
+		board.validateAllCells()
 
 		if (isManual && value > 0) {
 			val isCorrect = if (isCheckIndirectErrors) cell.isCorrect else cell.isValid
@@ -263,7 +263,7 @@ class SudokuGame(board: SudokuBoard) {
 			}
 		}
 		commandStack = CommandStack(board)
-		board.validate()
+		board.validateAllCells()
 		mistakeCounter = 0
 		playingDuration = 0
 		lastPlayed = 0

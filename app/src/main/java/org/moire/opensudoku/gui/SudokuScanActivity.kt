@@ -337,7 +337,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		// Cells must be in a valid state. An invalid state (e.g., two of the same
 		// number in a row, column, or box) indicates failed text recognition.
 		val board = fromArray(values, false)
-		if (!board.validate()) {
+		if (!board.validateAllCells()) {
 			Log.d(TAG, "Skip frame, invalid board")
 			return
 		}
