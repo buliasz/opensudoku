@@ -85,7 +85,12 @@ class ExportTask(val exportParams: ExportTaskParams) : FolderTaskModel() {
 					maxValue = count
 					forEach { cursor ->
 						if (isCancelled) return@forEach
-						serializeGame(serializer, extractSudokuGameFromCursorRow(cursor, false)!!)
+						val game = extractSudokuGameFromCursorRow(cursor, false)
+						if (game == null) {
+							corruptedCount += 1
+						} else {
+							serializeGame(serializer, game)
+						}
 						currentValue += 1
 					}
 				}

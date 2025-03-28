@@ -1,19 +1,14 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2023 by original authors.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.gui
@@ -22,6 +17,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
@@ -61,6 +57,7 @@ class PuzzleExportActivity : ThemedActivity() {
 		val progressBar = findViewById<ProgressBar>(R.id.progress_bar)
 		val titleTextView = findViewById<TextView?>(R.id.progress_introduction)
 		val progressTextView = findViewById<TextView?>(R.id.progress_status_text)
+		val corruptedCountTextView = findViewById<TextView?>(R.id.corrupted_games_found)
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
 				viewModel.uiState.collect {
@@ -80,6 +77,12 @@ class PuzzleExportActivity : ThemedActivity() {
 							progressTextView?.text = getString(R.string.checking_duplicates)
 						}
 					}
+					if (it.corruptedCount > 0) {
+						corruptedCountTextView?.apply {
+							text = getString(R.string.corrupted_count, it.corruptedCount)
+							visibility = View.VISIBLE
+						}
+					}
 				}
 			}
 		}
@@ -88,7 +91,7 @@ class PuzzleExportActivity : ThemedActivity() {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
 				viewModel.taskFinished.collect {
 					if (it.isFinished) {
-						onExportFinished(it.isSuccess, it.message)
+						onExportFinished(it.isSuccess, it.corruptedCount, it.message)
 					}
 				}
 			}
@@ -136,9 +139,13 @@ class PuzzleExportActivity : ThemedActivity() {
 		}
 	}
 
-	private fun onExportFinished(isSuccess: Boolean, resultMessage: String) {
+	private fun onExportFinished(isSuccess: Boolean, corruptedCount: Int, resultMessage: String) {
 		if (isSuccess == true) {
-			finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported, resultMessage))
+			if (corruptedCount > 0) {
+				finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported_with_corrupted,corruptedCount))
+			} else {
+				finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported, resultMessage))
+			}
 		} else {
 			finishDialog.show(supportFragmentManager, R.string.unknown_export_error)
 		}

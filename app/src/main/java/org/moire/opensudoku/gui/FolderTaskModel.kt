@@ -18,6 +18,7 @@ import android.content.Context
 abstract class FolderTaskModel {
 	var maxValue = 0
 	var currentValue = 0
+	var corruptedCount = 0
 	var titleParam = ""
 	var isCancelled = false
 
