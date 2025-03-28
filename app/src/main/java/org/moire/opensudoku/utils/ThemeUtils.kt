@@ -528,7 +528,7 @@ object ThemeUtils {
 			getCell(0, 1).isEditable = true // the invalid value
 			getCell(0, 2).isEditable = true
 			fillInCentralMarks()
-			validate()
+			validateAllCells()
 		}
 		boardView.highlightDirectlyWrongValues = true
 	}

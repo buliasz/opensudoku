@@ -64,7 +64,7 @@ class CommandStack(private val board: SudokuBoard) {
 			}
 		} while (!isEmpty && lastCommand !is ManualActionCommand)
 
-		board.validate()
+		board.validateAllCells()
 		return cellUndone
 	}
 
@@ -85,7 +85,7 @@ class CommandStack(private val board: SudokuBoard) {
 			c.undo()
 			if (c is CheckpointCommand) break
 		}
-		board.validate()
+		board.validateAllCells()
 	}
 
 	fun undoToSolvableState() {
@@ -93,7 +93,7 @@ class CommandStack(private val board: SudokuBoard) {
 		while (!isEmpty && board.hasMistakes) {
 			undo()
 		}
-		board.validate()
+		board.validateAllCells()
 	}
 
 	val lastCommandCell: Cell?
