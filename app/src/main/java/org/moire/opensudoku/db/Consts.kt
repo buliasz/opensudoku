@@ -36,23 +36,23 @@ internal object ColumnName : BaseColumns {
 	const val NAME = "name"
 }
 
-enum class FoldersColumn(val col: String) {
+enum class FoldersColumn(val nme: String) {
 	ID(ColumnName.ID),
 	CREATED(ColumnName.CREATED),
 	NAME(ColumnName.NAME);
 
-	val idx = ordinal
+	var cid = ordinal
 
 	override fun toString(): String {
-		return col
+		return nme
 	}
 
 	companion object {
-		val cols = FoldersColumn.entries.map { it -> it.col }.toTypedArray()
+		var indexesUpdated = false
 	}
 }
 
-enum class PuzzlesColumn(val col: String) {
+enum class PuzzlesColumn(val nme: String) {
 	ID(ColumnName.ID),
 	FOLDER_ID(ColumnName.FOLDER_ID),
 	CREATED(ColumnName.CREATED),
@@ -65,13 +65,9 @@ enum class PuzzlesColumn(val col: String) {
 	COMMAND_STACK(ColumnName.COMMAND_STACK),
 	USER_NOTE(ColumnName.USER_NOTE);
 
-	val idx = ordinal
+	var cid = ordinal
 
 	override fun toString(): String {
-		return col
-	}
-
-	companion object {
-		val cols = PuzzlesColumn.entries.map { it -> it.col }.toTypedArray()
+		return nme
 	}
 }

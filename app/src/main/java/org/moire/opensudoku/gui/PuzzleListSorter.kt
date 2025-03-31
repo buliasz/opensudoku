@@ -25,10 +25,10 @@ class PuzzleListSorter(sortType: Int = SORT_BY_CREATED, var isAscending: Boolean
 	val sortOrder: String
 		get() {
 			val sortBy = when (sortType) {
-				SORT_BY_CREATED -> PuzzlesColumn.CREATED.col
-				SORT_BY_TIME -> PuzzlesColumn.TIME.col
-				SORT_BY_LAST_PLAYED -> PuzzlesColumn.LAST_PLAYED.col
-				else -> PuzzlesColumn.CREATED.col
+				SORT_BY_CREATED -> PuzzlesColumn.CREATED.nme
+				SORT_BY_TIME -> PuzzlesColumn.TIME.nme
+				SORT_BY_LAST_PLAYED -> PuzzlesColumn.LAST_PLAYED.nme
+				else -> PuzzlesColumn.CREATED.nme
 			}
 			val order = if (isAscending) " ASC" else " DESC"
 			return sortBy + order
