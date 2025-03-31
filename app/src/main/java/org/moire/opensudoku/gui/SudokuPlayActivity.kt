@@ -375,6 +375,8 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (!isViewInitFinished) return super.onOptionsItemSelected(item)
+
 		when (item.itemId) {
 			OptionsMenuItems.RESET.id -> {
 				resetGameDialog.show(supportFragmentManager)
@@ -456,6 +458,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 		}
+
 		return super.onOptionsItemSelected(item)
 	}
 

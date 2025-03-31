@@ -30,8 +30,25 @@ import java.time.Instant
 /**
  * This class helps open, create, and upgrade the database file.
  */
-class DatabaseHelper internal constructor(private val context: Context)
-	: SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+class DatabaseHelper internal constructor(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+	override fun onOpen(db: SQLiteDatabase?) {
+		super.onOpen(db)
+		if (db == null || FoldersColumn.indexesUpdated) return
+
+		db.query(PUZZLES_TABLE_NAME, null, null, null, null, null, null)?.use { cursor ->
+			PuzzlesColumn.entries.forEach { column ->
+				column.cid = cursor.getColumnIndex(column.nme)
+			}
+		}
+
+		db.query(FOLDERS_TABLE_NAME, null, null, null, null, null, null).use { cursor ->
+			FoldersColumn.entries.forEach { column ->
+				column.cid = cursor.getColumnIndex(column.nme)
+			}
+		}
+		FoldersColumn.indexesUpdated = true
+	}
+
 	override fun onCreate(db: SQLiteDatabase) {
 		createPuzzlesTable(db)
 		db.execSQL(
@@ -176,14 +193,14 @@ class DatabaseHelper internal constructor(private val context: Context)
 		createPuzzlesTable(db)
 
 		val oldColumns = arrayOf(
-			PuzzlesColumn.ID.col,           	// 0
-			PuzzlesColumn.FOLDER_ID.col,    	// 1
-			PuzzlesColumn.CREATED.col,      	// 2
-			PuzzlesColumn.STATE.col,        	// 3
-			PuzzlesColumn.TIME.col,         	// 4
-			PuzzlesColumn.LAST_PLAYED.col,  	// 5
+			PuzzlesColumn.ID.nme,           	// 0
+			PuzzlesColumn.FOLDER_ID.nme,    	// 1
+			PuzzlesColumn.CREATED.nme,      	// 2
+			PuzzlesColumn.STATE.nme,        	// 3
+			PuzzlesColumn.TIME.nme,         	// 4
+			PuzzlesColumn.LAST_PLAYED.nme,  	// 5
 			"data",               				// 6
-			PuzzlesColumn.COMMAND_STACK.col, 	// 7
+			PuzzlesColumn.COMMAND_STACK.nme, 	// 7
 			"puzzle_note"         				// 8
 		)
 
@@ -191,21 +208,21 @@ class DatabaseHelper internal constructor(private val context: Context)
 		qb.tables = "sudoku"
 		qb.query(db, oldColumns, null, null, null, null, null).forEach { cursor ->
 			db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
-				put(PuzzlesColumn.ID.col, cursor.getLong(0))
-				put(PuzzlesColumn.FOLDER_ID.col, cursor.getLong(1))
-				put(PuzzlesColumn.CREATED.col, cursor.getLong(2))
-				put(PuzzlesColumn.STATE.col, cursor.getInt(3))
-				put(PuzzlesColumn.TIME.col, cursor.getLong(4))
-				put(PuzzlesColumn.LAST_PLAYED.col, cursor.getLong(5))
+				put(PuzzlesColumn.ID.nme, cursor.getLong(0))
+				put(PuzzlesColumn.FOLDER_ID.nme, cursor.getLong(1))
+				put(PuzzlesColumn.CREATED.nme, cursor.getLong(2))
+				put(PuzzlesColumn.STATE.nme, cursor.getInt(3))
+				put(PuzzlesColumn.TIME.nme, cursor.getLong(4))
+				put(PuzzlesColumn.LAST_PLAYED.nme, cursor.getLong(5))
 				val cellsData = cursor.getString(6)
-				put(PuzzlesColumn.CELLS_DATA.col, cellsData)
-				put(PuzzlesColumn.COMMAND_STACK.col, cursor.getString(7))
-				put(PuzzlesColumn.USER_NOTE.col, cursor.getString(8))
+				put(PuzzlesColumn.CELLS_DATA.nme, cellsData)
+				put(PuzzlesColumn.COMMAND_STACK.nme, cursor.getString(7))
+				put(PuzzlesColumn.USER_NOTE.nme, cursor.getString(8))
 				if (cellsData.length == 81) {
-					put(PuzzlesColumn.ORIGINAL_VALUES.col, cellsData)
+					put(PuzzlesColumn.ORIGINAL_VALUES.nme, cellsData)
 				} else {
 					val (board, _) = SudokuBoard.deserialize(cellsData, false)
-					put(PuzzlesColumn.ORIGINAL_VALUES.col, board.originalValues)
+					put(PuzzlesColumn.ORIGINAL_VALUES.nme, board.originalValues)
 				}
 			})
 		}
@@ -220,15 +237,15 @@ class DatabaseHelper internal constructor(private val context: Context)
 
 	private fun insertPuzzle(db: SQLiteDatabase, folderId: Long, puzzleID: Long, originalValues: String) {
 		db.insert(PUZZLES_TABLE_NAME, null, ContentValues().apply {
-			put(PuzzlesColumn.ID.col, puzzleID)
-			put(PuzzlesColumn.FOLDER_ID.col, folderId)
-			put(PuzzlesColumn.CREATED.col, 0)
-			put(PuzzlesColumn.STATE.col, SudokuGame.GAME_STATE_NOT_STARTED)
-			put(PuzzlesColumn.MISTAKE_COUNTER.col, 0)
-			put(PuzzlesColumn.TIME.col, 0)
-			put(PuzzlesColumn.ORIGINAL_VALUES.col, originalValues)
-			put(PuzzlesColumn.USER_NOTE.col, "")
-			put(PuzzlesColumn.COMMAND_STACK.col, "")
+			put(PuzzlesColumn.ID.nme, puzzleID)
+			put(PuzzlesColumn.FOLDER_ID.nme, folderId)
+			put(PuzzlesColumn.CREATED.nme, 0)
+			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
+			put(PuzzlesColumn.MISTAKE_COUNTER.nme, 0)
+			put(PuzzlesColumn.TIME.nme, 0)
+			put(PuzzlesColumn.ORIGINAL_VALUES.nme, originalValues)
+			put(PuzzlesColumn.USER_NOTE.nme, "")
+			put(PuzzlesColumn.COMMAND_STACK.nme, "")
 		})
 	}
 
@@ -238,10 +255,10 @@ class DatabaseHelper internal constructor(private val context: Context)
 	}
 
 	private fun createFolderIDIndex(db: SQLiteDatabase) {
-		db.execSQL("create index " + PuzzlesColumn.FOLDER_ID.col + "_idx on " + PUZZLES_TABLE_NAME + " (" + PuzzlesColumn.FOLDER_ID.col + ");")
+		db.execSQL("create index " + PuzzlesColumn.FOLDER_ID.nme + "_idx on " + PUZZLES_TABLE_NAME + " (" + PuzzlesColumn.FOLDER_ID.nme + ");")
 	}
 
 	private fun createOriginalValuesIndex(db: SQLiteDatabase) {
-		db.execSQL("create index " + PuzzlesColumn.ORIGINAL_VALUES.col + "_idx on " + PUZZLES_TABLE_NAME + " (" + PuzzlesColumn.ORIGINAL_VALUES.col + ");")
+		db.execSQL("create index " + PuzzlesColumn.ORIGINAL_VALUES.nme + "_idx on " + PUZZLES_TABLE_NAME + " (" + PuzzlesColumn.ORIGINAL_VALUES.nme + ");")
 	}
 }

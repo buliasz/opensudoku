@@ -50,7 +50,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		val qb = SQLiteQueryBuilder()
 		val folderList: MutableList<FolderInfo> = LinkedList()
 		qb.tables = FOLDERS_TABLE_NAME
-		qb.query(db, FoldersColumn.cols, null, null, null, null, null).forEach { cursor ->
+		qb.query(db, null, null, null, null, null, null).forEach { cursor ->
 			val folderInfo = cursor.folderInfo
 			if (withCounts) {
 				folderInfo.apply { supplyCounts(this) }
@@ -79,7 +79,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	fun getFolderInfo(folderId: Long): FolderInfo? {
 		with(SQLiteQueryBuilder()) {
 			tables = FOLDERS_TABLE_NAME
-			query(db, FoldersColumn.cols,  "${FoldersColumn.ID}=$folderId", null, null, null, null).use { cursor ->
+			query(db, null,  "${FoldersColumn.ID}=$folderId", null, null, null, null).use { cursor ->
 				return@getFolderInfo if (cursor.moveToFirst()) cursor.folderInfo else null
 			}
 		}
@@ -93,7 +93,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	private fun getFolderInfo(folderName: String): FolderInfo? {
 		with(SQLiteQueryBuilder()) {
 			tables = FOLDERS_TABLE_NAME
-			query(db, FoldersColumn.cols, "${FoldersColumn.NAME}=?", arrayOf(folderName), null, null, null).use { cursor ->
+			query(db, null, "${FoldersColumn.NAME}=?", arrayOf(folderName), null, null, null).use { cursor ->
 				return@getFolderInfo if (cursor.moveToFirst()) cursor.folderInfo else null
 			}
 		}
@@ -149,9 +149,9 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		}
 		val created = if (createdOr0 > 0) createdOr0 else Instant.now().toEpochMilli()
 		val values = ContentValues()
-		values.put(FoldersColumn.CREATED.col, created)
-		values.put(FoldersColumn.NAME.col, name)
-		val rowId = db.insert(FOLDERS_TABLE_NAME, FoldersColumn.ID.col, values)
+		values.put(FoldersColumn.CREATED.nme, created)
+		values.put(FoldersColumn.NAME.nme, name)
+		val rowId = db.insert(FOLDERS_TABLE_NAME, FoldersColumn.ID.nme, values)
 		if (rowId < 0) {
 			throw SQLException("Failed to insert folder '$name'.")
 		}
@@ -166,7 +166,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	 */
 	fun renameFolder(folderId: Long, name: String) {
 		val values = ContentValues()
-		values.put(FoldersColumn.NAME.col, name)
+		values.put(FoldersColumn.NAME.nme, name)
 		db.update(FOLDERS_TABLE_NAME, values, "${FoldersColumn.ID}=$folderId", null)
 	}
 
@@ -194,7 +194,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	fun findPuzzle(originalValues: String, isEditMode: Boolean): SudokuGame? {
 		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
-			query(db, PuzzlesColumn.cols, "${PuzzlesColumn.ORIGINAL_VALUES}=?", arrayOf(originalValues), null, null, null)
+			query(db, null, "${PuzzlesColumn.ORIGINAL_VALUES}=?", arrayOf(originalValues), null, null, null)
 				.use { cursor -> if (cursor.moveToFirst()) return@findPuzzle extractSudokuGameFromCursorRow(cursor, isEditMode) }
 		}
 		return null
@@ -209,7 +209,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	internal fun getPuzzle(gameID: Long, isEditMode: Boolean): SudokuGame? {
 		SQLiteQueryBuilder().run {
 			tables = PUZZLES_TABLE_NAME
-			query(db, PuzzlesColumn.cols, "${PuzzlesColumn.ID}=$gameID", null, null, null, null)
+			query(db, null, "${PuzzlesColumn.ID}=$gameID", null, null, null, null)
 				.use { cursor -> if (cursor.moveToFirst()) return@getPuzzle extractSudokuGameFromCursorRow(cursor, isEditMode) }
 		}
 		return null
@@ -248,13 +248,13 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 
 	internal fun resetAllPuzzles(folderID: Long) {
 		val rowsCount = db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
-			putNull(PuzzlesColumn.CELLS_DATA.col)
-			put(PuzzlesColumn.LAST_PLAYED.col, 0)
-			put(PuzzlesColumn.STATE.col, SudokuGame.GAME_STATE_NOT_STARTED)
-			put(PuzzlesColumn.MISTAKE_COUNTER.col, 0)
-			put(PuzzlesColumn.TIME.col, 0)
-			put(PuzzlesColumn.USER_NOTE.col, "")
-			put(PuzzlesColumn.COMMAND_STACK.col, "")
+			putNull(PuzzlesColumn.CELLS_DATA.nme)
+			put(PuzzlesColumn.LAST_PLAYED.nme, 0)
+			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
+			put(PuzzlesColumn.MISTAKE_COUNTER.nme, 0)
+			put(PuzzlesColumn.TIME.nme, 0)
+			put(PuzzlesColumn.USER_NOTE.nme, "")
+			put(PuzzlesColumn.COMMAND_STACK.nme, "")
 		}, "${PuzzlesColumn.FOLDER_ID}=$folderID", null)
 
 		if (rowsCount <= 0) {
@@ -284,7 +284,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 				qb.appendWhere(" and " + PuzzlesColumn.STATE + "!=" + SudokuGame.GAME_STATE_PLAYING)
 			}
 		}
-		return qb.query(db, PuzzlesColumn.cols, null, null, null, null, sortOrder)
+		return qb.query(db, null, null, null, null, null, sortOrder)
 	}
 
 	fun folderExists(folderName: String): Boolean = getFolderInfo(folderName) != null
@@ -317,18 +317,18 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 
 internal fun getRawGameData(cursor: Cursor): RawGameData? {
 	try {
-		val cellsDataColumnIndex = if (cursor.isNull(PuzzlesColumn.CELLS_DATA.idx)) PuzzlesColumn.ORIGINAL_VALUES.idx else PuzzlesColumn.CELLS_DATA.idx
+		val cellsDataColumnIndex = if (cursor.isNull(PuzzlesColumn.CELLS_DATA.cid)) PuzzlesColumn.ORIGINAL_VALUES.cid else PuzzlesColumn.CELLS_DATA.cid
 		val gameData = RawGameData(
-			id = cursor.getLong(PuzzlesColumn.ID.idx),
-			folderId = cursor.getLong(PuzzlesColumn.FOLDER_ID.idx),
-			created = cursor.getLong(PuzzlesColumn.CREATED.idx),
-			state = cursor.getInt(PuzzlesColumn.STATE.idx),
-			playingDuration = cursor.getLong(PuzzlesColumn.TIME.idx),
-			mistakeCounter = cursor.getInt(PuzzlesColumn.MISTAKE_COUNTER.idx),
-			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.idx),
+			id = cursor.getLong(PuzzlesColumn.ID.cid),
+			folderId = cursor.getLong(PuzzlesColumn.FOLDER_ID.cid),
+			created = cursor.getLong(PuzzlesColumn.CREATED.cid),
+			state = cursor.getInt(PuzzlesColumn.STATE.cid),
+			playingDuration = cursor.getLong(PuzzlesColumn.TIME.cid),
+			mistakeCounter = cursor.getInt(PuzzlesColumn.MISTAKE_COUNTER.cid),
+			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.cid),
 			cellsData = cursor.getString(cellsDataColumnIndex),
-			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.idx),
-			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.idx) ?: ""
+			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",
+			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.cid) ?: ""
 		)
 		return gameData
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
@@ -348,22 +348,22 @@ internal fun Cursor.forEach(callback: ((Cursor) -> Unit)) {
 }
 
 internal val Cursor.originalValues: String
-	get() = getString(PuzzlesColumn.ORIGINAL_VALUES.idx)
+	get() = getString(PuzzlesColumn.ORIGINAL_VALUES.cid)
 
 internal val Cursor.gameId: Long
-	get() = getLong(PuzzlesColumn.ID.idx)
+	get() = getLong(PuzzlesColumn.ID.cid)
 
 internal val Cursor.folderId: Long
-	get() = getLong(FoldersColumn.ID.idx)
+	get() = getLong(FoldersColumn.ID.cid)
 
 internal val Cursor.name: String
-	get() = getString(FoldersColumn.NAME.idx) ?: ""
+	get() = getString(FoldersColumn.NAME.cid) ?: ""
 
 internal val Cursor.gameCreated: Long
-	get() = getLong(PuzzlesColumn.CREATED.idx)
+	get() = getLong(PuzzlesColumn.CREATED.cid)
 
 internal val Cursor.folderCreated: Long
-	get() = getLong(FoldersColumn.CREATED.idx)
+	get() = getLong(FoldersColumn.CREATED.cid)
 
 internal val Cursor.folderInfo: FolderInfo
 	get() = FolderInfo(folderId, name, folderCreated)

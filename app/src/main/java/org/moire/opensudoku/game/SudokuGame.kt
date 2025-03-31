@@ -81,16 +81,16 @@ class SudokuGame(board: SudokuBoard) {
 	val contentValues: ContentValues
 		get() {
 			return ContentValues().apply {
-				put(PuzzlesColumn.ORIGINAL_VALUES.col, board.originalValues)
-				put(PuzzlesColumn.CELLS_DATA.col, board.serialize())
-				put(PuzzlesColumn.CREATED.col, created)
-				put(PuzzlesColumn.LAST_PLAYED.col, lastPlayed)
-				put(PuzzlesColumn.STATE.col, state)
-				put(PuzzlesColumn.MISTAKE_COUNTER.col, mistakeCounter)
-				put(PuzzlesColumn.TIME.col, playingDuration)
-				put(PuzzlesColumn.USER_NOTE.col, userNote)
-				put(PuzzlesColumn.COMMAND_STACK.col, commandStack.serialize())
-				put(PuzzlesColumn.FOLDER_ID.col, folderId)
+				put(PuzzlesColumn.ORIGINAL_VALUES.nme, board.originalValues)
+				put(PuzzlesColumn.CELLS_DATA.nme, board.serialize())
+				put(PuzzlesColumn.CREATED.nme, created)
+				put(PuzzlesColumn.LAST_PLAYED.nme, lastPlayed)
+				put(PuzzlesColumn.STATE.nme, state)
+				put(PuzzlesColumn.MISTAKE_COUNTER.nme, mistakeCounter)
+				put(PuzzlesColumn.TIME.nme, playingDuration)
+				put(PuzzlesColumn.USER_NOTE.nme, userNote)
+				put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
+				put(PuzzlesColumn.FOLDER_ID.nme, folderId)
 			}
 		}
 
