@@ -441,6 +441,7 @@
     <string name="changes_in_v4_4_1">\t• New \"Hint\" strategies (Unique Rectangle 1, 2 and 5) [Rainer Popella]\n\t• Bunch of bugfixes and improvements [Bart Uliasz]\n\t• UI updates [Bart Uliasz]\n\t• Translations updates [AndyRn.t.me, Bart Uliasz, Lula Bye]</string>
     <string name="changes_in_v4_4_2">\t• Several bugs hotfix version [Bart Uliasz]</string>
     <string name="changes_in_v4_4_3">\t• New \"Hint\" strategy (Unique Rectangle type 4) [Rainer Popella]\n\t• Bugfixes and improvements [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Libor Rejč]</string>
+    <string name="changes_in_v4_4_4">\t• DB issue hotfix [Bart Uliasz]</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
     <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
     <string name="puzzle_already_saved">Puzzle already saved</string>
