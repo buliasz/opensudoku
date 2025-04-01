@@ -184,9 +184,9 @@
     <string name="theme_amethyst">Ametista</string>
     <string name="theme_ruby">Rubino</string>
     <string name="app_color_primary_title">Colore primario app</string>
-    <string name="app_color_primary_summary">Questo colore è utilizzato per lo sfondo della barra del titolo.</string>
+    <string name="app_color_primary_summary">Barra di stato, pulsanti, colorazione</string>
     <string name="app_color_accent_title">Colore evidenziazione</string>
-    <string name="app_color_accent_summary">Questo colore è utilizzato per evidenziare vari controlli dell\'interfaccia grafica.</string>
+    <string name="app_color_accent_summary">Interruttori e altri widget</string>
     <string name="highlight_similar_marks">Evidenzia note simili</string>
     <string name="highlight_similar_marks_summary">Evidenzia celle contenenti note simili</string>
     <string name="resume">Riprendi</string>
