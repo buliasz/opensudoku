@@ -81,16 +81,20 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var solvePuzzleDialog: SimpleDialog
 	private lateinit var solveOneCellValue: SimpleDialog
 	private lateinit var puzzleSolvedDialog: SimpleDialog
-	private var isAudioAvailable: Boolean? = null
 	private var isViewInitFinished = false
+	private var audioService: AudioManager? = null
+	private var maxVolume = 0
+	private var isAudioAvailable: Boolean? = null
 
-	private var bellEnabled: Boolean = true
+	private var bellEnabled: Boolean = false
 		set(newValue) {
 			if (newValue == true && isAudioAvailable == null) {
 				isAudioAvailable = false
-				if (getSystemService(AUDIO_SERVICE) != null) {
+				audioService = audioService ?: getSystemService(AUDIO_SERVICE) as? AudioManager
+				audioService?.apply {
 					try {
-						if (ToneGenerator(AudioManager.STREAM_MUSIC, ToneGenerator.MIN_VOLUME).audioSessionId != 0) isAudioAvailable = true
+						maxVolume = getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+						isAudioAvailable = maxVolume > 0 && (ToneGenerator(AudioManager.STREAM_MUSIC, ToneGenerator.MIN_VOLUME).audioSessionId != 0)
 					} catch (_: RuntimeException) { // some devices do not support TG and throw RuntimeException from the constructor
 					}
 				}
@@ -549,14 +553,16 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (!bellEnabled) {
 			return
 		}
-		lifecycleScope.launch {
-			val audioService = getSystemService(AUDIO_SERVICE)
-			if (audioService is AudioManager && !audioService.isStreamMute(AudioManager.STREAM_MUSIC) && audioService.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-				val volume = 100 * audioService.getStreamVolume(AudioManager.STREAM_MUSIC) / audioService.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-				ToneGenerator(AudioManager.STREAM_MUSIC, volume).apply {
-					startTone(toneType, 300)
-					delay(300)
-					release()
+		audioService?.apply {
+			val volume = getStreamVolume(AudioManager.STREAM_MUSIC)
+			if (volume > 0 && !isStreamMute(AudioManager.STREAM_MUSIC) && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
+				lifecycleScope.launch {
+					val volume = 100 * volume / maxVolume
+					ToneGenerator(AudioManager.STREAM_MUSIC, volume).apply {
+						startTone(toneType, 400)
+						delay(600)
+						release()
+					}
 				}
 			}
 		}
