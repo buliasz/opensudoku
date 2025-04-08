@@ -79,12 +79,14 @@ class CommandStack(private val board: SudokuBoard) {
 	fun hasCheckpoint(): Boolean = commandStack.any { it is CheckpointCommand }
 
 	fun undoToCheckpoint() {
+		if (isEmpty) return
+
 		var c: AbstractCommand
-		while (!isEmpty) {
+		do {
 			c = pop()
 			c.undo()
-			if (c is CheckpointCommand) break
-		}
+		} while (!isEmpty && commandStack.peek() !is CheckpointCommand)
+
 		board.validateAllCells()
 	}
 
