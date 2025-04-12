@@ -112,7 +112,7 @@ class SudokuGame(board: SudokuBoard) {
 		}
 
 		if (board.isEditMode) {
-			cell.isEditable = false
+			cell.isEditable = value == 0
 		}
 
 		board.validateAllCells()
