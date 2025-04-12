@@ -318,7 +318,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		viewModel.restoreInputState(imControlPanel)
 		if (!sudokuBoard.isReadOnlyPreview) {
-			sudokuBoard.invokeOnCellSelected()
+			sudokuBoard.onSelectedCellUpdate(sudokuBoard.selectedCell)
 		}
 		updateTime()
 		viewModel.highlightedCells?.let { highlightCellsAndSelectFirst(it) }
@@ -404,7 +404,10 @@ class SudokuPlayActivity : ThemedActivity() {
 
 			OptionsMenuItems.UNDO_ACTION.id -> {
 				val undoneCell = viewModel.game?.undo()
-				undoneCell?.let {selectCell(it)}
+				undoneCell?.let {
+					selectCell(it)
+					sudokuBoard.onSelectedCellUpdate(undoneCell) // we need additional call in case the undone cell is the same as previous, in this case calling selectCell won't update highlighted value
+				}
 				return true
 			}
 

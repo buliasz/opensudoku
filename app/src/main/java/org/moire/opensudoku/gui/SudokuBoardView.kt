@@ -43,7 +43,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		private set(value) {
 			if (field !== value) {
 				field = value
-				onCellSelectedListener(value)
+				onSelectedCellUpdate(value)
 			}
 		}
 
@@ -81,7 +81,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	/**
 	 * Callback invoked when cell is selected. Cell selection can change without user interaction.
 	 */
-	internal lateinit var onCellSelectedListener: (Cell?) -> Unit
+	internal lateinit var onSelectedCellUpdate: (Cell?) -> Unit
 
 	/**
 	 * Stores the background and foreground paints for each cell so they can be drawn
@@ -473,10 +473,6 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		postInvalidate()
 	}
 
-	fun invokeOnCellSelected() {
-		onCellSelectedListener(selectedCell)
-	}
-
 	override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
 		val widthMode = MeasureSpec.getMode(widthMeasureSpec)
 		val widthSize = MeasureSpec.getSize(widthMeasureSpec)
@@ -671,7 +667,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	 * @return True, if cell was successfully selected.
 	 */
 	fun moveCellSelectionTo(row: Int, col: Int): Boolean {
-		if (col >= 0 && col < SudokuBoard.SUDOKU_SIZE && row >= 0 && row < SudokuBoard.SUDOKU_SIZE) {
+		if ((col >= 0) && (col < SudokuBoard.SUDOKU_SIZE) && (row >= 0) && (row < SudokuBoard.SUDOKU_SIZE)) {
 			selectedCell = board.getCell(row, col)
 			postInvalidate()
 			return true

@@ -102,7 +102,7 @@ class IMControlPanel : LinearLayout {
 
 	fun initialize(board: SudokuBoardView, game: SudokuGame, hintsQueue: HintsQueue?) {
 		board.onCellTappedListener = onCellTapListener
-		board.onCellSelectedListener = onCellSelected
+		board.onSelectedCellUpdate = onCellSelected
 		boardView = board
 		this.game = game
 		this.hintsQueue = hintsQueue

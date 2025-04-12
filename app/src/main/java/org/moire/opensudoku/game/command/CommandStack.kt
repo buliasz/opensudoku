@@ -69,10 +69,7 @@ class CommandStack(private val board: SudokuBoard) {
 	}
 
 	fun setCheckpoint() {
-		if (!isEmpty) {
-			val c = commandStack.peek()
-			if (c is CheckpointCommand) return
-		}
+		if (!isEmpty && commandStack.peek() is CheckpointCommand) return // the checkpoint is already there
 		push(CheckpointCommand())
 	}
 
