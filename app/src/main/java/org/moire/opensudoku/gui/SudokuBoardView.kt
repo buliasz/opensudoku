@@ -347,7 +347,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				if (cell.value != 0) {
 					cell.value == highlightedValue
 				} else {
-					cell.centralMarks.hasNumber(highlightedValue) || cell.cornerMarks.hasNumber(highlightedValue)
+					cell.centralMarks.hasNumber(highlightedValue) || (isDoubleMarksEnabled && cell.cornerMarks.hasNumber(highlightedValue))
 				}
 			}
 
@@ -619,7 +619,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			val selNumber = keyCode - KeyEvent.KEYCODE_0
 			if (event.isAltPressed) {    // add or remove number in cell's central marks
 				game.setCellCentralMarks(selectedCell, selectedCell.centralMarks.toggleNumber(selNumber), true)
-			} else if (event.isShiftPressed) {    // add or remove number in cell's corner marks
+			} else if (isDoubleMarksEnabled && event.isShiftPressed) {    // add or remove number in cell's corner marks
 				game.setCellCornerMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
 			} else {  // enter number in cell
 				game.setCellValue(selectedCell, selNumber, true)
