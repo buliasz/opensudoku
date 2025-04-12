@@ -107,7 +107,7 @@ class CustomThemeFragment : PreferenceFragmentCompat(), OnSharedPreferenceChange
 
 	private fun prepareGamePreviewView(board: SudokuBoardView) {
 		board.sameValueHighlightMode = settings!!.sameValueHighlightMode
-		board.onCellSelectedListener = { cell: Cell? -> board.highlightedValue = cell?.value ?: 0 }
+		board.onSelectedCellUpdate = { cell: Cell? -> board.highlightedValue = cell?.value ?: 0 }
 		ThemeUtils.prepareBoardPreviewView(board)
 		updateThemePreview()
 	}
