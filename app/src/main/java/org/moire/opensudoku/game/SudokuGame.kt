@@ -36,6 +36,7 @@ class SudokuGame(board: SudokuBoard) {
 	private var isSolverUsed = false
 	internal var isRemoveMarksOnEntry = true
 	internal var isCheckIndirectErrors: Boolean = true
+	internal var isCheckDirectErrors: Boolean = true
 	internal var onPuzzleSolvedListener: (() -> Unit)? = null
 	internal var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
 	internal var onInvalidDigitEnteredListener: (() -> Unit)? = null
@@ -118,11 +119,11 @@ class SudokuGame(board: SudokuBoard) {
 		board.validateAllCells()
 
 		if (isManual && value > 0) {
-			val isCorrect = if (isCheckIndirectErrors) cell.isCorrect else cell.isValid
-			if (!isCorrect) {
+			val isErrorVisibleForCell = (isCheckIndirectErrors && !cell.isCorrect) || (isCheckDirectErrors && !cell.isValid)
+			if (isErrorVisibleForCell) {
 				onInvalidDigitEnteredListener?.invoke()
 				mistakeCounter += 1
-			} else if (board.valuesUseCount[value] == 9 && !board.hasMistakes) {
+			} else if (board.valuesUseCount[value] == 9) {
 				onDigitFinishedManuallyListener?.invoke(value)
 			}
 		}

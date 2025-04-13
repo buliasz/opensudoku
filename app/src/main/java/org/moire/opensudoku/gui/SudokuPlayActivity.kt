@@ -284,14 +284,16 @@ class SudokuPlayActivity : ThemedActivity() {
 		fillInMarksEnabled = viewModel.settings.fillInMarksEnabled
 		bellEnabled = viewModel.settings.bellEnabled
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(sudokuBoard, this)
-		val highlightWrongValuesMode = viewModel.settings.highlightWrongValues
-		sudokuBoard.highlightDirectlyWrongValues = highlightWrongValuesMode != WrongValueHighlightMode.OFF
-		val isCheckIndirectlyWrongValues = highlightWrongValuesMode == WrongValueHighlightMode.INDIRECT
+		val wrongValuesHighlightMode = viewModel.settings.highlightWrongValues
+		val isCheckDirectlyWrongValues = wrongValuesHighlightMode != WrongValueHighlightMode.OFF
+		sudokuBoard.highlightDirectlyWrongValues = isCheckDirectlyWrongValues
+		val isCheckIndirectlyWrongValues = wrongValuesHighlightMode == WrongValueHighlightMode.INDIRECT
 		sudokuBoard.highlightIndirectlyWrongValues = isCheckIndirectlyWrongValues
 		sudokuBoard.isDoubleMarksEnabled = viewModel.settings.isDoubleMarksEnabled
 		sudokuBoard.highlightTouchedCell = viewModel.settings.highlightTouchedCell
 		sudokuBoard.sameValueHighlightMode = viewModel.settings.sameValueHighlightMode
 		viewModel.game?.isRemoveMarksOnEntry = viewModel.settings.isRemoveMarksOnInput
+		viewModel.game?.isCheckDirectErrors = isCheckDirectlyWrongValues
 		viewModel.game?.isCheckIndirectErrors = isCheckIndirectlyWrongValues
 		isShowTime = viewModel.settings.isShowTime
 		isShowMistakeCounter = viewModel.settings.isShowMistakeCounter
