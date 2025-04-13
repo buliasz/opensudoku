@@ -14,11 +14,16 @@
 package org.moire.opensudoku.gui
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
+import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -32,9 +37,12 @@ import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
+import java.io.BufferedReader
+import java.io.IOException
+import java.io.InputStreamReader
 import java.time.Instant
 import java.time.LocalDate
-import kotlin.getValue
+import java.util.Date
 
 private var firstOnCreate: Boolean = true
 
@@ -45,6 +53,7 @@ class TitleScreenActivity : ThemedActivity() {
 	private lateinit var challengeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
 	private var isInitialized = false
+	private lateinit var logFileSelection: ActivityResultLauncher<Intent>
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -57,6 +66,14 @@ class TitleScreenActivity : ThemedActivity() {
 		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
 		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
 		aboutDialog = AboutDialogFragment()
+
+		logFileSelection = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+			if (result.resultCode == RESULT_OK) {
+				result.data?.data?.let(::saveLogsToFile)
+			} else if (result.resultCode == RESULT_CANCELED) {
+				Toast.makeText(applicationContext, R.string.operation_cancelled, Toast.LENGTH_LONG).show()
+			}
+		}
 
 		// check the preference to skip the title screen and launch the folder list activity directly
 		if (firstOnCreate) {
@@ -157,6 +174,11 @@ class TitleScreenActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.SAVE_LOGS.id -> {
+				saveLogs()
+				return true
+			}
+
 			OptionsMenuItems.ABOUT.id -> {
 				aboutDialog.show(supportFragmentManager, "AboutDialog")
 				return true
@@ -177,11 +199,49 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 	}
 
+	@Suppress("HardCodedStringLiteral")
+	internal fun saveLogs() {
+		val timestamp = DateFormat.format("yyyy-MM-dd_HH-mm-ss", Date()).toString()
+		val fileName = "opensudoku-log-$timestamp"
+
+		logFileSelection.launch(
+			Intent(Intent.ACTION_CREATE_DOCUMENT)
+				.addCategory(Intent.CATEGORY_OPENABLE)
+				.setType("text/plain")
+				.putExtra(Intent.EXTRA_TITLE, "$fileName.txt")
+		)
+	}
+
+	private fun saveLogsToFile(uri: Uri) {
+		val log = getLogcat()
+
+		contentResolver.openOutputStream(uri)?.use { outputStream ->
+			outputStream.write(log.toByteArray(Charsets.UTF_8))
+		} ?: throw IOException("Unable to open URI for writing")
+		Toast.makeText(applicationContext, R.string.logs_saved, Toast.LENGTH_LONG).show()
+	}
+
+	fun getLogcat(): String {
+		val log = StringBuilder()
+		try {
+			val process = Runtime.getRuntime().exec("logcat -d")
+			val reader = BufferedReader(InputStreamReader(process.inputStream))
+			var line: String?
+			while (reader.readLine().also { line = it } != null) {
+				log.append(line).append("\n")
+			}
+		} catch (e: Exception) {
+			log.append("Error reading logcat: ${e.message}")
+		}
+		return log.toString()
+	}
+
 	companion object {
 		enum class OptionsMenuItems(
 			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
 		) : OptionsMenuItem {
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
+			SAVE_LOGS(R.string.save_logs, R.drawable.ic_save, 'l'),
 			ABOUT(R.string.about, R.drawable.ic_info, 'h');
 
 			override val id = ordinal + Menu.FIRST
