@@ -380,4 +380,6 @@
     <string name="puzzles_have_been_exported_with_corrupted">Eksport się zakończył, ale niestety %d łamigłówek było uszkodzonych i pominiętych</string>
     <string name="corrupted_count">Pominięto %d uszkodzonych łamigłówek</string>
     <string name="changes_in_v4_4_3">\t• Nowa strategia w \"Podpowiedzi\": Unikalny Czworokąt typ 4) [Rainer Popella]\n\t• Poprawki i usprawnienia [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Libor Rejč]</string>
+    <string name="changes_in_v4_4_4">\t• Łatka błedu bazy danych [Bart Uliasz]</string>
+    <string name="changes_in_v4_4_5">\t• Kilka poprawek błędów aplikacji [Bart Uliasz]</string>
 </resources>
