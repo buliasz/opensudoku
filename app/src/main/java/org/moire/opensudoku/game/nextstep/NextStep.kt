@@ -74,7 +74,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
- * 	- Unique Rectangle ( Type 1 | Type 2 | Type 5 | Type 4 )
+ * 	- Unique Rectangle ( Type 1 | Type 2 | Type 5 | Type 4 | Type 7 )
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -106,7 +106,7 @@
  * 	- Locked Cell Cycle
  * 		- type 1 + 2
  * 	- Unique Rectangle
- * 		- type 3, 6, 7 (-10)
+ * 		- type 3, 6 (-10)
  * 	- Avoidable Rectangle
  * 		- type 1 - 3
  * 	- Chains
@@ -131,7 +131,7 @@ import kotlin.collections.forEach
  * - with candidates for each unsolved cell
  * - using different strategies implemented in subclasses
  */
-abstract class NextStep() {
+abstract class NextStep {
 
 	protected val boardSize =  SudokuBoard.SUDOKU_SIZE
 
