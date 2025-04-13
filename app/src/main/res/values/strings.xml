@@ -451,4 +451,7 @@
     <string name="highlight_wrong_values">Highlight cells with wrong values</string>
     <string name="random_unsolved_puzzle">Play random unsolved puzzle</string>
     <string name="invalid_puzzle">Invalid puzzle</string>
+    <string name="save_logs">Save Debug Logs</string>
+    <string name="logs_saved">Debug logs saved</string>
+    <string name="operation_cancelled">Operation cancelled</string>
 </resources>
