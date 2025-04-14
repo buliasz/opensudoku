@@ -360,4 +360,7 @@
     <string name="hint_strategy_bug1_candidate">⊞ Kandidat➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Zelle ➠ %1$s</string>
     <string name="puzzles_have_been_exported_with_corrupted">Export beendet. Es wurden %d defekte Rätsel nicht exportiert.</string>
+    <string name="operation_cancelled">Vorgang abgebrochen</string>
+    <string name="save_logs">Debug-Protokolle speichern</string>
+    <string name="logs_saved">Debug-Protokolle gespeichert</string>
 </resources>
