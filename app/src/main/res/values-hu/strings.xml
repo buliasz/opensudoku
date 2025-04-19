@@ -319,7 +319,6 @@
     <string name="hint_strategy_wrong_value">Hibás érték</string>
     <string name="hint_strategy_missing_candidate">Hiányzó jelölt az elsődleges megjegyzésekben</string>
     <string name="hint_enter_value_into">✎ írd a %2$s cellába a %1$s értéket</string>
-    <string name="hint_strategy_full_house"></string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Egy db új feladvány importálva.</item>
         <item quantity="other">%d db új feladvány importálva.</item>
