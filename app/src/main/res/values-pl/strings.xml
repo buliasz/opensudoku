@@ -382,4 +382,7 @@
     <string name="changes_in_v4_4_3">\t• Nowa strategia w \"Podpowiedzi\": Unikalny Czworokąt typ 4) [Rainer Popella]\n\t• Poprawki i usprawnienia [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [Bart Uliasz, Libor Rejč]</string>
     <string name="changes_in_v4_4_4">\t• Łatka błedu bazy danych [Bart Uliasz]</string>
     <string name="changes_in_v4_4_5">\t• Kilka poprawek błędów aplikacji [Bart Uliasz]</string>
+    <string name="save_logs">Zapisz dzienniki debugowania</string>
+    <string name="logs_saved">Zapisano dzienniki debugowania</string>
+    <string name="operation_cancelled">Anulowano zadanie</string>
 </resources>
