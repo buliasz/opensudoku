@@ -26,14 +26,14 @@ import org.moire.opensudoku.game.SudokuBoard
  *  These strategies are implemented in the package "Unique Rectangle Group".
  *
  */
-class NextStepUniqueRectangle12547(
+class NextStepUniqueRectangle125467(
 	context: Context,
 	board: SudokuBoard,
 	hintLevel: HintLevels ): NextStepUniqueRectangleGroup( context, board, hintLevel )
 {
 
 	override fun search(): Boolean {
-		return checkForUniqueRectangle12547()
+		return checkForUniqueRectangle125467()
 	}
 
 }
