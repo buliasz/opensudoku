@@ -42,7 +42,10 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  *  - Unique Rectangle Type 1
  *  - Unique Rectangle Type 2
+ *  - Unique Rectangle Type 4
  *  - Unique Rectangle Type 5 / 5+
+ *  - Unique Rectangle Type 6
+ *  - Unique Rectangle Type 7
  *  - ...
  *
  */
@@ -57,10 +60,16 @@ open class NextStepUniqueRectangleGroup(
 	}
 
 
-	/** Strategy: Unique Rectangle Type 1 | 2 | 5 | 4 | 7
+	/** Strategy: Unique Rectangle Type 1 | 2 | 5 | 4 | 6 | 7
 	 *
 	 *
 	 *  - UR-Cells = list of the four corner cells of the Unique Rectangle
+	 *  			  => they always arranged in
+	 *  					- 2 rows
+	 *  					- 2 columns
+	 *  					- 2 blocks
+	 *  			  => they must contain the 2 UR candidates (UR-Pair)
+	 *  			  => at least one of the four UR cells must contain only the UR-Pair
 	 *  - nonPureCells = list of cells with one or more additional candidates
 	 *  - AB = UR-Pair
 	 *  - X  = one or more additional candidates
@@ -179,6 +188,47 @@ open class NextStepUniqueRectangleGroup(
 	 * 		" ✎ remove candidate {6} from [ r4c3,r5c3 ]"
 	 *
 	 *
+	 * ** Unique Rectangle Type 6  ... 2 pure UR cells and 2 non-pure UR cells
+	 *    (UNIQUE CORNER)              the 2 pure UR cells are arranged diagonally
+	 *    							   the UR candidates are A and B
+	 *    							   the 2 non-pure UR cells can contain different additional
+	 *    							   candidates
+	 *
+	 * 		AB --- AB+X		AB+X - AB
+	 *      |      |		|	   |
+	 *  	AB+Y - AB		AB --- AB+Y
+	 *
+	 * 									check that UR candidate A not appear in the rows and columns
+	 * 									of both pure UR cells, except for the non-pure UR cells
+	 * 									(i.e. all UR cells) -> restrictedURCandidate -> this candidate
+	 * 									is restricted to the UR cells
+	 * 									check that UR candidate B does appear outside in the row or
+	 * 									column of each pure UR cell, except for the non-pure UR cells
+	 * 									(i.e. all UR cells) -> nonRestrictedURCandidate
+	 *
+	 *									if yes, then
+	 * 										- UR candidate A (restricted) can be removed from the
+	 * 									      non-pure UR Cells
+	 * 										- UR candidate B (non restricted)can be removed from
+	 * 									  	  the pure UR Cells
+	 *
+	 *									if not, perform the check using reversed UR candidates,
+	 *										B-A instead of A-B
+	 *
+	 * 	 Action: UR restrictedURCandidate can be removed from the non-pure UR Cells and
+	 * 	 		 nonRestrictedURCandidate can be removed from the pure UR Cells
+	 *
+	 * 	Messages:
+	 *
+	 *  	"Unique Rectangle Type 6"
+	 *  	" ⊞ UR-Pair ➠ {2,3}"
+	 *  	" ⊞ UR-Cells ➠ [ r4c7,r4c9,r9c7,r9c9 ]"
+	 *  	" ⊞ Extra-Candidates ➠ {}"
+	 *  	" ⊞ Extra-Cells ➠ []"
+	 * 		" ✎ remove candidate {2} from [ r4c7,r9c9 ]"
+	 * 		" ✎ remove candidate {3} from [ r4c9,r9c7 ]"
+	 *
+	 *
 	 * ** Unique Rectangle Type 7  ... 1 pure UR cell and in the opposite diagonal corner a non-pure
 	 *    (HIDDEN RECTANGLE)           cell (extra cell), the other two cells should be non-pure cells
 	 *                                 OR
@@ -218,7 +268,7 @@ open class NextStepUniqueRectangleGroup(
 	 *
 	 *
 	 */
-	protected fun checkForUniqueRectangle12547(): Boolean {
+	protected fun checkForUniqueRectangle125467(): Boolean {
 
 		var strategyName = context.getString(R.string.hint_strategy_unique_rectangle_type_n,"?")
 
@@ -260,12 +310,11 @@ open class NextStepUniqueRectangleGroup(
 					}
 				}
 
-				// check for Type 1,2,5,5+
+				// check for unique rectangle
 				var urTypeFound = ""
 				var extraCells = listOf<Cell>()
 				var extraCandidates = listOf<Int>()
-				var actionCells = listOf<Cell>()
-				var actionCandidates = listOf<Int>()
+				val actionCandidateCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 
 				// check each type by himself to avoid problem !
 
@@ -276,8 +325,8 @@ open class NextStepUniqueRectangleGroup(
 						urTypeFound = "1"
 						extraCells = urCellsExtraCandidatesMap.keys.toList()
 						extraCandidates = urCellsExtraCandidatesMap[extraCells.first()]!!
-						actionCells = extraCells
-						actionCandidates = urCandidates
+						actionCandidateCellsMap[urCandidates[0]] = extraCells as MutableList
+						actionCandidateCellsMap[urCandidates[1]] = extraCells
 					}
 				}
 
@@ -293,14 +342,17 @@ open class NextStepUniqueRectangleGroup(
 								|| (extraCells[0].columnIndex == extraCells[1].columnIndex)
 							) {
 								// both cells are in one row or one column
-								actionCandidates = extraCandidates
 								// UR Type 2 found
 								// cells seen by extraCells, without extraCells
-								actionCells = getUnsolvedCellsSeenByAll(extraCells)
+								val actionCells = getUnsolvedCellsSeenByAll(extraCells)
 									.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
 								if (actionCells.isNotEmpty()) {
 									// UR Type 2 with action found
 									urTypeFound = "2"
+									for (candidate in extraCandidates) {
+										actionCandidateCellsMap[candidate] =
+											actionCells as MutableList
+									}
 								}
 							}
 						}
@@ -319,14 +371,17 @@ open class NextStepUniqueRectangleGroup(
 								&& (extraCells[0].columnIndex != extraCells[1].columnIndex)
 							) {
 								// both cells are diagonal, not in the same row or column
-								actionCandidates = extraCandidates
 								// UR Type 5 found
 								// cells seen by extraCells, without extraCells
-								actionCells = getUnsolvedCellsSeenByAll(extraCells)
+								val actionCells = getUnsolvedCellsSeenByAll(extraCells)
 									.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
 								if (actionCells.isNotEmpty()) {
 									// UR Type 5 with action found
 									urTypeFound = "5"
+									for (candidate in extraCandidates) {
+										actionCandidateCellsMap[candidate] =
+											actionCells as MutableList
+									}
 								}
 							}
 						}
@@ -342,14 +397,17 @@ open class NextStepUniqueRectangleGroup(
 						if (extraCells.size == 3) {
 							// extra candidate in three cells
 							// three cells + one pure cell -> must be Type 5+
-							actionCandidates = extraCandidates
 							// UR Type 5+ found
 							// cells seen by extraCells, without extraCells
-							actionCells = getUnsolvedCellsSeenByAll(extraCells)
+							val actionCells = getUnsolvedCellsSeenByAll(extraCells)
 								.filter { cell -> cell.centralMarks.hasNumber(extraCandidates.first()) }
 							if (actionCells.isNotEmpty()) {
 								// UR Type 5+ with action found
 								urTypeFound = "5+"
+								for (candidate in extraCandidates) {
+									actionCandidateCellsMap[candidate] =
+										actionCells as MutableList
+								}
 							}
 						}
 					}
@@ -376,12 +434,49 @@ open class NextStepUniqueRectangleGroup(
 									.toList()
 								if (urCandidatesSeen.size == 1) {
 									// only one UR candidates was seen by the extra cells
-									actionCells = extraCells
-									actionCandidates = urCandidatesSeen
 									// UR Type 4 with action found
 									urTypeFound = "4"
+									actionCandidateCellsMap[urCandidatesSeen.first()] = extraCells as MutableList
 								}
 							}
+						}
+					}
+				}
+
+				// check for Type 6
+				if (urTypeFound.isEmpty()) {
+					val pureURCells =
+						urCells.filter { it.centralMarks.marksValues.size == 2 }.toList()
+					if (pureURCells.size == 2
+							&& pureURCells[0].rowIndex != pureURCells[1].rowIndex
+							&& pureURCells[0].columnIndex != pureURCells[1].columnIndex) {
+						// two diagonal pure UR cells
+						val nonPureURCells =
+							urCells.filter { it !in pureURCells }.toList()
+						forRestrictedURCandidate@ for (restrictedURCandidate in urCandidates) {
+							val nonRestrictedURCandidate = urCandidates
+								.filter{ it != restrictedURCandidate}
+								.toList().first()
+							forRestrictedCheck@ for (urCell in urCells) {
+								val outsideCells = urCell.row!!.cells
+									.plus(urCell.column!!.cells)
+									.filter { it.value == 0 }
+									.filter { it !in urCells }
+									.toList()
+								var cntCells = outsideCells
+									.filter { it.centralMarks.hasNumber(restrictedURCandidate) }
+									.size
+								if (cntCells > 0) continue@forRestrictedURCandidate
+								cntCells = outsideCells
+									.filter { it.centralMarks.hasNumber(nonRestrictedURCandidate) }
+									.size
+								if (cntCells == 0) continue@forRestrictedURCandidate
+							}
+							// UR Type 6 with action found
+							actionCandidateCellsMap[restrictedURCandidate] = nonPureURCells as MutableList
+							actionCandidateCellsMap[nonRestrictedURCandidate] = pureURCells as MutableList
+							urTypeFound = "6"
+							break@forRestrictedURCandidate
 						}
 					}
 				}
@@ -420,10 +515,9 @@ open class NextStepUniqueRectangleGroup(
 							if (urCandidateZero == 0 || urCandidateNonZero == 0)
 								continue@forPureURCell
 							extraCells = listOf(diagonalCell)
-							actionCells = listOf(diagonalCell)
-							actionCandidates = listOf(urCandidateNonZero)
 							// UR Type 7 with action found
 							urTypeFound = "7"
+							actionCandidateCellsMap[urCandidateNonZero] = listOf(diagonalCell) as MutableList
 						}
 					}
 				}
@@ -436,6 +530,7 @@ open class NextStepUniqueRectangleGroup(
 					urCells , urCandidates
 					extraCells , extraCandidates
 					actionCells , actionCandidates
+					actionCandidatesCellsMap
 				*/
 
 				when (urTypeFound) {
@@ -444,6 +539,7 @@ open class NextStepUniqueRectangleGroup(
 					"4" -> strategyName = strategyName.replace("?", "4 (SUBSET)")
 					"5" -> strategyName = strategyName.replace("?", "5 (DIAGONAL)")
 					"5+" -> strategyName = strategyName.replace("?", "5+ (DIAGONAL)")
+					"6" -> strategyName = strategyName.replace("?", "6 (CORNER)")
 					"7" -> strategyName = strategyName.replace("?", "7 (HIDDEN RECTANGLE)")
 				}
 
@@ -472,7 +568,8 @@ open class NextStepUniqueRectangleGroup(
 				causeCells.addAll(urCells)
 
 				var targetCells = mutableListOf<Cell>()
-				targetCells.addAll(actionCells)
+				//targetCells.addAll(actionCells)
+				targetCells.addAll(actionCandidateCellsMap.values.flatten())
 				targetCells = targetCells.toSet().toList() as MutableList<Cell>
 
 				when (hintLevel) {
@@ -517,12 +614,15 @@ open class NextStepUniqueRectangleGroup(
 								formatCellMarks(extraCandidates)) + "\n"
 						nextStepText += context.getString(R.string.hint_strategy_unique_rectangle_extra_cells
 							,getCellsGridAddress(extraCells)) + "\n"
-						nextStepText += if ( actionCandidates.size == 1)
-							context.getString(R.string.hint_remove_candidate_from,
-								formatCellMarks(actionCandidates),getCellsGridAddress(actionCells))
-						else
-							context.getString(R.string.hint_remove_candidates_from,
-								formatCellMarks(actionCandidates),getCellsGridAddress(actionCells))
+						for (actionCandidate in actionCandidateCellsMap.keys) {
+							nextStepText += context.getString(R.string.hint_remove_candidate_from,
+								"{$actionCandidate}",
+								getCellsGridAddress(actionCandidateCellsMap[actionCandidate]!!
+									.toList()))
+								if (actionCandidate != actionCandidateCellsMap.keys.last()) {
+										nextStepText += "\n"
+								}
+						}
 						cellsToHighlight[HintHighlight.REGION] = regionCells
 							.map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = causeCells
