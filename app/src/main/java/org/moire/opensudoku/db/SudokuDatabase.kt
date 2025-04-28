@@ -247,7 +247,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	internal fun updatePuzzle(game: SudokuGame): Int = db.update(PUZZLES_TABLE_NAME, game.contentValues, "${PuzzlesColumn.ID}=${game.id}", null)
 
 	internal fun resetAllPuzzles(folderID: Long) {
-		val rowsCount = db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
+		db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
 			putNull(PuzzlesColumn.CELLS_DATA.nme)
 			put(PuzzlesColumn.LAST_PLAYED.nme, 0)
 			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
@@ -256,10 +256,6 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
 		}, "${PuzzlesColumn.FOLDER_ID}=$folderID", null)
-
-		if (rowsCount <= 0) {
-			throw SQLException("Failed to update puzzles.")
-		}
 	}
 
 	/**
