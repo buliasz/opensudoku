@@ -120,17 +120,23 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { restartActivity() }
 
-		if (!viewModel.isInitialized) { // activity runs for the first time, read game from the database
+		if (!viewModel.initStarted) { // activity runs for the first time, read game from the database
 			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-			viewModel.init(applicationContext, sudokuGameID) {
-				alertIfGameIsNotSolvable()
+			viewModel.init(applicationContext, sudokuGameID)
+		}
+
+		if (!viewModel.initFinished.value) lifecycleScope.launch {
+			repeatOnLifecycle(Lifecycle.State.STARTED) {
+				viewModel.initFinished.collect {
+					alertIfGameIsNotSolvable()
+				}
 			}
 		}
 
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
-				viewModel.uiState.collect {
-					val playedGame = it.playedGame ?: return@collect
+				viewModel.uiState.collect { uiState ->
+					val playedGame = uiState.playedGame ?: return@collect
 
 					if (playedGame.state == SudokuGame.GAME_STATE_COMPLETED) {
 						sudokuBoard.isReadOnlyPreview = true
