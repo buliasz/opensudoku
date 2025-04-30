@@ -29,9 +29,11 @@ data class SudokuPlayUiState(
 class SudokuPlayViewModel : DbKeeperViewModel() {
 	private val _uiState = MutableStateFlow(SudokuPlayUiState())
 	val uiState = _uiState.asStateFlow()
-
-	var isInitialized: Boolean = false
+	var initStarted: Boolean = false
 		private set
+	private val _initFinishedState = MutableStateFlow(false)
+	val initFinished = _initFinishedState.asStateFlow()
+
 	lateinit var settings: GameSettings
 
 	var game: SudokuGame? = null
@@ -39,8 +41,8 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 	val lastCommandCell get() = game?.lastCommandCell
 	var highlightedCells: Map<HintHighlight, List<Pair<Int, Int>>>? = null
 
-	fun init(context: Context, puzzleID: Long, onInitFinished: ()->Unit) {
-		isInitialized = true
+	fun init(context: Context, puzzleID: Long) {
+		initStarted = true
 		settings = GameSettings(context)
 		super.initDb(context, false) {
 			db!!.getPuzzle(puzzleID, false)?.let { game ->
@@ -51,7 +53,7 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 						playedGame = game,
 					)
 				}
-				onInitFinished()
+				_initFinishedState.update { true }
 			}
 		}
 	}
