@@ -385,4 +385,5 @@
     <string name="save_logs">Zapisz dzienniki debugowania</string>
     <string name="logs_saved">Zapisano dzienniki debugowania</string>
     <string name="operation_cancelled">Anulowano zadanie</string>
+    <string name="changes_in_v4_4_6">\t• Nowe strategie \"Podpowiedzi\" (Unikalny Czworokąt 6 i 7) [Rainer Popella]\n\t• Nowe tłumaczenie na język rumuński! [Dragos Miron]\n\t• Nowa opcja menu strony tytułowej do zapisu logów [Bart Uliasz]\n\t• Poprawki błędów [Bart Uliasz]\n\t• Aktualizacje tłumaczeń [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
 </resources>
