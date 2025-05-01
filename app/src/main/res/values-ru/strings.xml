@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">Редактировать пазл</string>
-    <string name="version">Версия %s</string>
+    <string name="version">Открыть Судоку v. %s</string>
     <string name="localization_contributors_label">Переводчики</string>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_note">Редактировать заметку</string>
@@ -39,12 +39,12 @@
     <string name="delete_folder_confirm">Вы уверены, что хотите удалить эту папку?</string>
     <string name="delete_puzzle_confirm">Вы уверены, что хотите удалить выбранный пазл?</string>
     <string name="delete_puzzle">Удалить пазл</string>
-    <string name="current_developers_label">Автор Open Sudoku</string>
-    <string name="old_developers_label">Авторы Open Sudoku</string>
+    <string name="current_developers_label">Откройте Sudoku Author (начиная с версии 4)</string>
+    <string name="old_developers_label">Предыдущие авторы</string>
     <string name="name">Название:</string>
     <string name="solved">Решено</string>
     <string name="game_settings">Настройки игры</string>
-    <string name="input_methods">Режим ввода</string>
+    <string name="input_methods">Настройки ввода</string>
     <string name="settings">Настройки</string>
     <string name="today_at_time">сегодня в %s</string>
     <string name="values_only">Значения</string>
@@ -68,13 +68,13 @@
     <string name="hint">Подсказка</string>
     <string name="help">Помощь</string>
     <string name="that_is_all">Это все</string>
-    <string name="game">Игра</string>
+    <string name="game">Другие настройки игры</string>
     <string name="show_hints">Подсказки при первом запуске</string>
     <string name="show_hints_summary">Показывать подсказки, которые помогут вам сориентироваться в приложении.</string>
     <string name="show_time">Показывать время</string>
     <string name="show_time_summary">Показывать время во время игры.</string>
     <string name="puzzle_created">Новый пазл был сохранен</string>
-    <string name="puzzle_updated">Пазл обновлен</string>
+    <string name="puzzle_updated">Головоломка была обновлена</string>
     <string name="import_title">Импорт</string>
     <string name="found_n_puzzles">Найдено %d пазлов…</string>
     <string name="invalid_format">Неверный формат. Импорт отменен</string>
@@ -97,7 +97,7 @@
     <string name="difficulty_easy">Легко</string>
     <string name="set_checkpoint">Установить чекпоинт</string>
     <string name="undo_to_checkpoint_confirm">Вы точно хотите отменить все действия до последнего чекпоинта?</string>
-    <string name="highlight_similar_cells">Подсвечивать похожие клетки</string>
+    <string name="highlight_similar_cells">Выделять ячейки с одинаковыми значениями</string>
     <string name="theme_paper">Бумага</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_paper_light">Светлая бумага</string>
@@ -108,7 +108,7 @@
     <string name="default_colorValueText">Текст</string>
     <string name="solve_puzzle_confirm">Вы точно хотите увидеть решение этого пазла?</string>
     <string name="puzzle_has_no_solution">У этого пазла нет решений.</string>
-    <string name="do_you_want_to_save_anyway">Нажмите ОК, если все равно хотите его сохранить.</string>
+    <string name="do_you_want_to_save_anyway">Ты все равно хочешь это сохранить?</string>
     <string name="do_you_want_to_save">Нажмите ОК для сохранения пазла.</string>
     <string name="check_validity">Проверить правильность</string>
     <string name="puzzle_solvable">Пазл верный (у него только одно решение).</string>
@@ -150,7 +150,7 @@
     <string name="what_is_new">Что нового?</string>
     <string name="default_colorLine">Граница клетки</string>
     <string name="puzzle_has_multiple_solutions">Пазл неверный потому что у него множество решений.</string>
-    <string name="show_number_totals_summary">Показывать количество использований, для каждого числа.</string>
+    <string name="show_number_totals_summary">Отображает количество каждого числа, введенного на клавиатуре.</string>
     <string name="screen_custom_theme_summary_disabled">Выберите пользовательскую тему в настройках тем выше, чтобы активировать эту настройку.</string>
     <string name="default_colorSectorLine">Граница блока</string>
     <string name="solve_puzzle">Решить пазл</string>
@@ -170,9 +170,9 @@
     <string name="pref_highlighted_title">Подсвеченные</string>
     <string name="theme_emerald">Изумруд</string>
     <string name="folder_already_exists">Папка с таким названием уже существует. Пожалуйста, выберите уникальное название.</string>
-    <string name="highlight_directly_wrong_values">Подсвечивать нарушающие значения</string>
+    <string name="highlight_directly_wrong_values">Только значения, непосредственно нарушающие правила судоку</string>
     <string name="highlight_wrong_values_summary">Выделять значения, которые не удовлетворяют конечному решению (пометки игнорируются).</string>
-    <string name="fill_in_marks">Заполнить заметки</string>
+    <string name="fill_in_marks">Укажите допустимые основные отметки</string>
     <string name="clear_all_marks">Очистить все заметки</string>
     <plurals name="n_puzzles">
         <item quantity="one">%d пазл</item>
@@ -202,8 +202,8 @@
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="folder_name">Название папки</string>
     <string name="scan_puzzle">Сканировать пазл</string>
-    <string name="im_insert_on_tap_hint">Сейчас вы в режиме <i>вставить по нажатию на клетку</i>. Сперва выберите любую цифру. Затем нажмите на клетку, значение которой вы хотите изменить. Чтобы включить режим заметок, нажмите на <i>центральные</i> или <i>угловые</i> заметки.</string>
-    <string name="im_disable_modes_hint">Пожалуйста, помните, что вы не обязаны использовать все режимы. Вы можете отключить любой из них в настройках. А еще вы можете использовать клавиатуру и трекболл для управления. Если вы хотите вводить значения через клавиатуру, то нажимайте цифры с alt или shift.</string>
+    <string name="im_insert_on_tap_hint">Вы в режиме <i>Вставка по нажатию на ячейку</i>. Сначала выберите нужную кнопку-ключ, нажав на неё. Затем просто тапайте по ячейкам, куда хотите вставить выбранный ключ. Нажмите кнопку пометок карандашом, чтобы перейти в режим их редактирования.</string>
+    <string name="im_disable_modes_hint">Помните, что вам не обязательно использовать все режимы ввода. Любой из них можно отключить в настройках игры. Вы также можете управлять игрой с помощью клавиатуры и трекбола. Чтобы вводить пометки карандашом с клавиатуры, нажимайте цифры с Alt (основные) или Shift (второстепенные, если включены).</string>
     <plurals name="target_folders">
         <item quantity="one">Выбранная папка: %s.</item>
         <item quantity="few">Выбранные папки: %s.</item>
@@ -230,16 +230,16 @@
     <string name="import_strategy_no_duplicates">Без дубликатов: если пазл уже существуют в какой-либо из парок, он не будет импортирован</string>
     <string name="import_strategy_clean">Чистая: импортировать пазл без прогресса и истории</string>
     <string name="show_mistake_counter">Показывать счетчик ошибок</string>
-    <string name="enable_double_marks_summary">Включает два режима заметок: Центральные (основные) и угловые.</string>
-    <string name="fill_in_marks_summary">Включить пункт \"Запомнить заметки\" в меню.</string>
+    <string name="enable_double_marks_summary">Позволяет создавать два типа меток: центральную (как основную) и угловую (как второстепенную).</string>
+    <string name="fill_in_marks_summary">Включает пункт меню “Заполнить допустимые первичные пометки”, который позволяет вводить только допустимые значения в первичные пометки.</string>
     <string name="solve_cell">Решить текущую клетку</string>
     <string name="central_marks">центральные заметки</string>
     <string name="sound">Звук</string>
     <string name="hint_strategy_full_house">Последняя цифра</string>
     <string name="im_popup_hint">Сейчас вы в режиме <i>всплывающего окна</i>. Чтобы редактировать клетку, выберите ее нажав на нее. Обратите внимание ра кнопку в правом нижнем углу. Используйте ее, чтобы переключаться между режимами.</string>
     <string name="sudoku_puzzle">Пазл судоку</string>
-    <string name="highlight_similar_marks">Выделять такие же заметки</string>
-    <string name="highlight_similar_marks_summary">Выделять заметки с таким же значением</string>
+    <string name="highlight_similar_marks">Выделите пометки одинакового значения</string>
+    <string name="highlight_similar_marks_summary">Выделите карандашные пометки с таким же значением, как и в выбранной ячейке</string>
     <string name="remove_marks_title">Удалять заметки, при вводе числа</string>
     <string name="remove_marks_summary">Автоматически убирает заметки с выбранным числом из того же столбца, строки и блока.</string>
     <string name="fill_all_marks">Заполнить заметки всеми значениями</string>
@@ -260,10 +260,10 @@
     <string name="insert_on_tap_abbr">Вставлять при нажатии на клетку</string>
     <string name="first_run_hint">Есть несколько методов ввода, которые вы можете использовать для решения пазла. Приложение будет показывать вам подсказки по вводу, тобы помочь вам освоиться с ними. Вы можете отключить эти подсказки в настройках игры.</string>
     <string name="show_number_totals">Показывать количество использований</string>
-    <string name="highlight_similar_cells_summary">Подсвечивать клетки с такими же значениями.</string>
+    <string name="highlight_similar_cells_summary">Выделить ячейки с тем же значением, что и в выбранной ячейке.</string>
     <string name="bidirectional_selection">Двунаправленный выбор</string>
     <string name="bidirectional_selection_summary">В режиме \"вставлять по нажатию на клетку\", нажатие по не редактируемоц клетке, будет автоматически выбрано число из этой клетки.</string>
-    <string name="contributors_label">Помощники</string>
+    <string name="contributors_label">Другие разработчики кода</string>
     <string name="default_colorMarksText">Текст заметок</string>
     <string name="used_solver">Вы воспользовались просмотром решения!</string>
     <string name="hint_confirm">Это действие вставит верное значение в выбранную клетку. Вы точно хотите продолжить?</string>
@@ -289,4 +289,20 @@
         <item quantity="many">Пропущено %d существующих пазлов.</item>
         <item quantity="other">Пропущено %d существующих пазлов.</item>
     </plurals>
+    <string name="theme_graph_paper">Миллиметровая бумага</string>
+    <string name="theme_graph_paper_light">Свет из миллиметровой бумаги</string>
+    <string name="homepage_introduction">Более подробную информацию (в том числе о том, как сообщать об идеях и проблемах) можно найти на домашней странице проекта:</string>
+    <string name="im_select_on_tap_hint">Вы в режиме <i>Выбор по нажатию на ячейку</i>. Кнопки работают как стандартная клавиатура. Сначала выберите ячейку, нажав на неё, затем нажмите кнопку для изменения выбранной ячейки. Нажмите кнопку пометок карандашом, чтобы перейти в режим их редактирования.</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Обработана %s головоломка.</item>
+        <item quantity="few">Обработано %s головоломки.</item>
+        <item quantity="many">Обработано %s головоломок.</item>
+        <item quantity="other">Обработано %s головоломок.</item>
+    </plurals>
+    <string name="highlight_indirectly_wrong_values">Значения, не соответствующие окончательному решению</string>
+    <string name="enable_double_marks">Двойные карандашные пометки</string>
+    <string name="fill_in_marks_option">Пункт меню \"Заполнить действительные первичные отметки\"</string>
+    <string name="puzzles_have_been_exported_with_corrupted">Экспорт заданий завершён, но, к сожалению, %d головоломок оказались повреждены и были пропущены</string>
+    <string name="corrupted_count">Пропущено %d поврежденных игр</string>
+    <string name="help_text"><b>Настроки клавиатуры</b> Используйте трекбол для перемещения к нужной ячейке, затем нажмите цифру на клавиатуре, чтобы ввести значение. Для редактирования пометок карандашом используйте Alt+цифра (основные пометки) или Shift+цифра (дополнительные пометки, если включены).\n\n<b>Режимы ввода</b> Вы можете переключаться между различными режимами ввода с помощью кнопки в правом нижнем углу экрана. Любой режим ввода можно отключить в настройках игры, после чего он будет скрыт во время игры.\n\n<b>Режим всплывающего ввода</b> При нажатии на ячейку появляется всплывающее окно, в котором можно редактировать содержимое ячейки.\n\n<b>Режим вставки по нажатию</b> Сначала выберите цифру, нажав соответствующую кнопку, затем нажмите на ячейку, в которую хотите вставить выбранное число.\n\n<b>Режим выбора по нажатию</b> Кнопки работают как стандартная цифровая клавиатура.\n\nВо всех режимах нажмите кнопку пометок карандашом, чтобы переключиться на редактирование пометок.</string>
 </resources>
