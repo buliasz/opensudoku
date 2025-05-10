@@ -122,7 +122,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		if (!viewModel.initStarted) { // activity runs for the first time, read game from the database
 			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
-			viewModel.init(applicationContext, sudokuGameID)
+			viewModel.init(sudokuGameID)
 		}
 
 		if (!viewModel.initFinished.value) lifecycleScope.launch {

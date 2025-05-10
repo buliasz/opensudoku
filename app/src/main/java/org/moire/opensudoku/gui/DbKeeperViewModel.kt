@@ -13,23 +13,23 @@
 
 package org.moire.opensudoku.gui
 
-import android.content.Context
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.db.SudokuDatabase
 
-open class DbKeeperViewModel : ViewModel() {
+open class DbKeeperViewModel(application: Application) : AndroidViewModel(application) {
 	var db: SudokuDatabase? = null // TODO: make db protected once all it's usage is moved from View to ViewModel (applies also to the initDb function)
 
-	fun initDb(context: Context, readOnly: Boolean, onInitFinished: ((db: SudokuDatabase)->Unit)?) {
+	fun initDb(readOnly: Boolean, onInitFinished: ((db: SudokuDatabase)->Unit)?) {
 		if (db != null) {
 			onInitFinished?.invoke(db!!)
 		} else {
 			CoroutineScope(Dispatchers.IO).launch {
-				db = SudokuDatabase(context, readOnly)
+				db = SudokuDatabase(getApplication(), readOnly)
 				onInitFinished?.run {
 					withContext(Dispatchers.Main) {
 						invoke(db!!)

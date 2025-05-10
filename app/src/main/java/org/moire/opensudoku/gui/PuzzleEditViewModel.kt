@@ -13,7 +13,7 @@
 
 package org.moire.opensudoku.gui
 
-import android.content.Context
+import android.app.Application
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -26,7 +26,7 @@ data class PuzzleEditUiState(
 	var newPuzzle: SudokuGame? = null
 )
 
-class PuzzleEditViewModel : DbKeeperViewModel() {
+class PuzzleEditViewModel(application: Application) : DbKeeperViewModel(application) {
 	private val _uiState = MutableStateFlow(PuzzleEditUiState())
 	val uiState = _uiState.asStateFlow()
 
@@ -38,9 +38,9 @@ class PuzzleEditViewModel : DbKeeperViewModel() {
 	private val newPuzzle get() = _uiState.value.newPuzzle
 	private var savedOriginalValues: String = ""
 
-	fun init(context: Context, puzzleID: Long, targetFolderId: Long, initialBoard: SudokuBoard?) {
+	fun init(puzzleID: Long, targetFolderId: Long, initialBoard: SudokuBoard?) {
 		initialized = true
-		super.initDb(context, false) {
+		super.initDb(false) {
 			_uiState.update {
 				PuzzleEditUiState(
 					newPuzzle = if (puzzleID != -1L) { // editing existing puzzle, read it from the database
