@@ -87,7 +87,7 @@ class TitleScreenActivity : ThemedActivity() {
 			firstOnCreate = false
 		}
 
-		viewModel.initDb(this, true) { db ->
+		viewModel.initDb(true) { db ->
 			isInitialized = true
 			updateView()
 		}

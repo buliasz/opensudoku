@@ -92,7 +92,7 @@ class PuzzleEditActivity : ThemedActivity() {
 				}
 			}
 
-			viewModel.init(this, puzzleId, folderId, board)
+			viewModel.init(puzzleId, folderId, board)
 		}
 
 		// only SelectOnTap input method will be enabled

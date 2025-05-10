@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.gui
 
+import android.app.Application
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -39,7 +40,7 @@ data class TaskFinishedState(
     val message: String = "",
 )
 
-class FolderTaskViewModel : DbKeeperViewModel() {
+class FolderTaskViewModel(application: Application) : DbKeeperViewModel(application) {
     private val _uiState = MutableStateFlow(ProgressUiState())
     val uiState = _uiState.asStateFlow()
     private val _taskFinished = MutableStateFlow(TaskFinishedState())

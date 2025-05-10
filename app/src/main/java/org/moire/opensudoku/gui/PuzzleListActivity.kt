@@ -98,7 +98,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 		updateFilterStatus()
 
-		viewModel.initDb(applicationContext, true) { db ->
+		viewModel.initDb(true) { db ->
 			updateTitle()
 
 			val isShowTime = settings.isShowTime
