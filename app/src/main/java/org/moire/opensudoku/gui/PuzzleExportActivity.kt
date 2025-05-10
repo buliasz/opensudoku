@@ -118,7 +118,7 @@ class PuzzleExportActivity : ThemedActivity() {
 			}
 		}
 
-		viewModel.initDb(this, true) { db ->
+		viewModel.initDb(true) { db ->
 			val fileName = if (folderId == ALL_IDS) {
 				@Suppress("HardCodedStringLiteral") "all-folders-$timestamp"
 			} else {

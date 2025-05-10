@@ -86,7 +86,7 @@ class FolderListActivity : ThemedActivity() {
 
 		importLauncher = PuzzleImportActivity.register(this)
 
-		viewModel.initDb(applicationContext, true) { db ->
+		viewModel.initDb(true) { db ->
 			AddFolderDialogFragment.setListener(this@FolderListActivity) { newFolderName ->
 				db.insertFolder(newFolderName, 0)
 				updateList()

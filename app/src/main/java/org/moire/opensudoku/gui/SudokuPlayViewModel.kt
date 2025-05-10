@@ -13,7 +13,7 @@
 
 package org.moire.opensudoku.gui
 
-import android.content.Context
+import android.app.Application
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -26,7 +26,7 @@ data class SudokuPlayUiState(
 	var playedGame: SudokuGame? = null
 )
 
-class SudokuPlayViewModel : DbKeeperViewModel() {
+class SudokuPlayViewModel(application: Application) : DbKeeperViewModel(application) {
 	private val _uiState = MutableStateFlow(SudokuPlayUiState())
 	val uiState = _uiState.asStateFlow()
 	var initStarted: Boolean = false
@@ -41,10 +41,10 @@ class SudokuPlayViewModel : DbKeeperViewModel() {
 	val lastCommandCell get() = game?.lastCommandCell
 	var highlightedCells: Map<HintHighlight, List<Pair<Int, Int>>>? = null
 
-	fun init(context: Context, puzzleID: Long) {
+	fun init(puzzleID: Long) {
 		initStarted = true
-		settings = GameSettings(context)
-		super.initDb(context, false) {
+		settings = GameSettings(getApplication())
+		super.initDb(false) {
 			db!!.getPuzzle(puzzleID, false)?.let { game ->
 				this.game = game
 				settings.lastGamePuzzleId = game.id
