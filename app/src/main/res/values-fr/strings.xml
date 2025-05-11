@@ -56,7 +56,7 @@
     <string name="filter_active">Montrer seulement : %s</string>
     <string name="undo">Défaire</string>
     <string name="clear_all_marks">Effacer toutes les notes</string>
-    <string name="fill_in_marks">Remplir les notes</string>
+    <string name="fill_in_marks">Remplir les notes principales correctes</string>
     <string name="restart">Redémarrer</string>
     <string name="congrats">Félicitations, vous avez résolu la grille !</string>
     <string name="congrats_duration">\nDurée: %s</string>
