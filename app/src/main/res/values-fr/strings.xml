@@ -311,6 +311,5 @@
     <string name="hint_strategy_turbot_crane_row">⊞ File ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_bug1_candidate">⊞ Candidat ➠ %1$s</string>
     <string name="permission_denied">Permis REFUSÉ</string>
-    <string name="import_strategy_title"></string>
     <string name="import_strategy_summary">Définir stratégie d\'importation</string>
 </resources>
