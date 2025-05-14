@@ -74,8 +74,8 @@
     <string name="board_view_settings">Ayudas en el juego</string>
     <string name="highlight_directly_wrong_values">Resaltar valores erroneos</string>
     <string name="highlight_indirectly_wrong_values">Resaltar valores indirectamente erróneos</string>
-    <string name="highlight_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas).</string>
-    <string name="input_methods">Métodos de entrada</string>
+    <string name="highlight_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas)</string>
+    <string name="input_methods">Ajustes de entrada</string>
     <string name="popup">Ventana emergente</string>
     <string name="insert_on_tap">Insertar al tocar</string>
     <string name="select_on_tap">Seleccionar al tocar</string>
@@ -94,13 +94,13 @@
     <string name="im_select_on_tap_hint">Ahora te encuentras en el modo de entrada <i>seleccionar al tocar la celda</i>. Los botones actúan como un teclado estándar. Primero debes seleccionar la celda tocándola y, a continuación, pulsar el botón para modificar la celda seleccionada. Presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda.</string>
     <string name="im_disable_modes_hint">Por favor, recuerda que no tienes que utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego. También puedes usar el teclado y el trackball para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas).</string>
     <string name="help_text"><b>Controles del teclado</b> Utiliza el trackball para navegar hasta la celda deseada y, a continuación, pulsa un número en el teclado para rellenar el valor. Si quieres editar la anotación de la celda, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas). \n<b>Modos de entrada</b> Puedes cambiar entre los diferentes modos de entrada utilizando el botón situado en la esquina inferior derecha de la pantalla. También puedes desactivar cualquiera de estos modos en la configuración del juego y quedará oculto durante el mismo. \n<b>Modo de entrada de ventana emergente</b> Se muestra un cuadro de diálogo emergente al tocar la celda. Puedes editar el contenido de la misma mediante dicho cuadro. \n<b>Modo insertar en el toque de celda</b> Selecciona cualquier botón pulsándolo y, a continuación, pulsa la celda en la que quieres que se inserte el número seleccionado. \n<b>Modo seleccionar al tocar la celda</b> Los botones actúan como un teclado numérico estándar. \nEn cualquier modo, presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda..</string>
-    <string name="game">Juego</string>
+    <string name="game">Otros ajustes de juego</string>
     <string name="show_hints">Mostrar sugerencias</string>
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
     <string name="show_time_summary">Muestra el tiempo durante la resolución del puzle.</string>
     <string name="puzzle_created">Nuevo puzle guardado</string>
-    <string name="puzzle_updated">Puzle actualizado</string>
+    <string name="puzzle_updated">El puzle ha sido actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
     <plurals name="target_folders">
         <item quantity="one">Carpeta de destino: %s.</item>
@@ -132,7 +132,7 @@
     <string name="difficulty_medium">Medio</string>
     <string name="difficulty_easy">Fácil</string>
     <string name="show_number_totals">Mostrar totales</string>
-    <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número.</string>
+    <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número en el teclado.</string>
     <string name="what_is_new">Novedades</string>
     <string name="enable_double_marks">Anotaciones dobles</string>
     <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y de esquina (como secundarias).</string>
@@ -142,8 +142,8 @@
     <string name="undo_to_checkpoint_confirm">¿Estás seguro de querer deshacer todas las acciones
 		desde el último punto de control?
 	</string>
-    <string name="highlight_similar_cells">Resaltar celdas similares</string>
-    <string name="highlight_similar_cells_summary">Resaltar celdas con valores similares.</string>
+    <string name="highlight_similar_cells">Resaltar celdas con el mismo valor</string>
+    <string name="highlight_similar_cells_summary">Resaltar celdas con el mismo valor que la casilla seleccionada.</string>
     <string name="contributors_label">Colaboradores</string>
     <string name="bidirectional_selection">Selección bidireccional</string>
     <string name="bidirectional_selection_summary">En el método de entrada de número simple, la selección de una celda no editable automáticamente selecciona el
@@ -191,8 +191,8 @@
     <string name="app_color_primary_summary">Barra de estado, botones, tintado</string>
     <string name="app_color_accent_title">Color de acento de la aplicación</string>
     <string name="app_color_accent_summary">Conmutadores y otros widgets</string>
-    <string name="highlight_similar_marks">Resaltar notas similares</string>
-    <string name="highlight_similar_marks_summary">Resaltar celdas con valores de notas similares a la celda seleccionada</string>
+    <string name="highlight_similar_marks">Resaltar notas a lápiz del mismo valor</string>
+    <string name="highlight_similar_marks_summary">Resaltar notas a lápiz con el mismo valor que la celda seleccionada</string>
     <string name="resume">Continuar</string>
     <string name="puzzle_lists">Lista de Sudokus</string>
     <string name="undo_to_before_mistake">Deshacer a antes del error</string>
@@ -213,7 +213,7 @@
     <string name="invalid_mime_type">Tipo MIME no válido, comprueba el contenido del portapapeles</string>
     <string name="reset_all_puzzles">Reiniciar todo</string>
     <string name="reset_all_puzzles_confirm">¿Estas seguro de querer reiniciar todos los puzles de esta carpeta?</string>
-    <string name="fill_all_marks">Rellenar notas primarias con todos los valores</string>
+    <string name="fill_all_marks">Rellenar notas a lápiz con 1..9</string>
     <string name="dark_mode_light">Modo de luz</string>
     <string name="dark_mode_dark">Modo oscuro</string>
     <string name="dark_mode_system">Usar el modo claro/oscuro del sistema</string>
@@ -231,8 +231,8 @@
     <string name="pref_error_summary">Celdas que contienen valores no válidos</string>
     <string name="pref_even_title">Células uniformes</string>
     <string name="pref_even_summary">Celdas en cajas pares de 3x3</string>
-    <string name="do_you_want_to_save_anyway">Presione OK si desea guardarlo de todos modos.</string>
-    <string name="do_you_want_to_save">Presione OK para guardar el puzle.</string>
+    <string name="do_you_want_to_save_anyway">¿Desea guardarlo de todos modos?</string>
+    <string name="do_you_want_to_save">¿Desea guardar los cambios?</string>
     <string name="found_n_puzzles">Encontrados %d puzles…</string>
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
@@ -347,4 +347,22 @@
     <string name="hint_strategy_empty_rectangle_cell">⊞ Celda ➠ %1$s ➠ %2$s</string>
     <string name="changes_in_v4_3_7">\t• Nueva estrategia (Rectángulo vacío). [Rainer Popella]\n\t• Mejorada la capacidad de respuesta de la aplicación [Bart Uliasz]\n\t• Solucionados los problemas de rotación de pantalla en importar/exportar y la cancelación en el botón atrás [Bart Uliasz]\n\t• Corrección en la actualización de la lista de carpetas [Bart Uliasz]\n\t• Actualizaciones de las traducciones [Bart Uliasz]</string>
     <string name="fill_in_marks_option">Opción de menú \"Autorellenar anotaciones primarias\"</string>
+    <string name="hint_remove_candidates_from">✎ elimina candidatos %1$s de %2$s</string>
+    <string name="random_unsolved_puzzle">Jugar puzle aleatorio no resuelto</string>
+    <string name="changes_in_dev">\t• Escaneo de puzles usando la cámara [Bart Uliasz, Nik Clayton]</string>
+    <string name="puzzle_already_saved">Puzle ya guardado</string>
+    <string name="hint_replace_value">✎ cambia %1$s por %2$s</string>
+    <string name="puzzle_value_suid">SUID (Identificación única de sudoku)</string>
+    <string name="hint_strategy_missing_candidate_cell">⊞ Celda ➠ %1$s</string>
+    <string name="hint_strategy_obsolete_candidate">Candidato obsoleto</string>
+    <string name="hint_strategy_obsolete_candidate_cell">⊞ Celda ➠ %1$s</string>
+    <string name="hint_add_candidate_into">✎ añade candidato %1$s a %2$s</string>
+    <string name="hint_remove_candidate_from">✎ elimina candidato %1$s de %2$s</string>
+    <string name="changes_in_v4_3_6">\t• ¡Nueva traducción al finlandés! [Joonas Reinholm]\n\t• ¡Nueva traducción al tamil! [தமிழ்நேரம் (anishprabu.t)]\n\t• Diálogos «Sobre» y «Novedades» actualizados [Bart Uliasz]\n\t• Actualizaciones de traducción [Bart Uliasz, Óscar García Amor]</string>
+    <string name="hint_strategy_bug1_candidate">⊞ Candidato ➠ %1$s</string>
+    <string name="hint_strategy_bug1_cell">⊞ Casilla ➠ %1$s</string>
+    <string name="invalid_puzzle">Puzle no válido</string>
+    <string name="hint_strategy_wrong_value">Valor incorrecto</string>
+    <string name="hint_strategy_wrong_value_cell">⊞ Celda ➠ %1$s</string>
+    <string name="operation_cancelled">Operación cancelada</string>
 </resources>
