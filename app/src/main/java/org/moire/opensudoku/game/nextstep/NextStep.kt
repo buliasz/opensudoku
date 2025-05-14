@@ -74,7 +74,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
- * 	- Unique Rectangle ( Type 1 | Type 2 | Type 5 | Type 4 | Type 6 | Type 7 )
+ * 	- Unique Rectangle Type 1,2,3,4,5,6,7
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -86,6 +86,7 @@
  *
  * And this is currently the list with strategies which are waiting for implementation:
  *
+ * 	- Chute Remote Pairs ... next ... place after Remote Pair as a special case
  *  - fishes extended
  * 	- X-Wing
  * 		- finned
@@ -105,8 +106,6 @@
  * 	- Rectangle Elimination
  * 	- Locked Cell Cycle
  * 		- type 1 + 2
- * 	- Unique Rectangle
- * 		- type 3 (-10)
  * 	- Avoidable Rectangle
  * 		- type 1 - 3
  * 	- Chains
@@ -119,6 +118,8 @@
 
 package org.moire.opensudoku.game.nextstep
 
+import android.content.Context
+import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -131,9 +132,9 @@ import kotlin.collections.forEach
  * - with candidates for each unsolved cell
  * - using different strategies implemented in subclasses
  */
-abstract class NextStep {
+abstract class NextStep( private val context: Context ) {
 
-	protected val boardSize =  SudokuBoard.SUDOKU_SIZE
+	protected val boardSize = SudokuBoard.SUDOKU_SIZE
 
 	/** allowed digits for values and candidates
 	 */
@@ -144,6 +145,22 @@ abstract class NextStep {
 	 * Depending on the hint level more information will be given.
 	 */
 	var nextStepText = ""
+		protected set
+
+	/** nextStepActionSetValues
+	 * This variable contains the actions for the NextStep to set values.
+	 * It contains for each value the cells, where it should be set.
+	 * Is the variable empty, then there is nothing to SET.
+	 */
+	var nextStepActionSetValues = mutableMapOf<Int, MutableList<Cell>>() //TODO use in every subclass
+		protected set
+
+	/** nextStepActionRemoveCandidates
+	 * This variable  the actions for the NextStep to remove candidates.
+	 * It contains for each candidate (-number) the cells, where it should be removed.
+	 * Is the variable empty, then there is nothing to REMOVE.
+	 */
+	var nextStepActionRemoveCandidates = mutableMapOf<Int, MutableList<Cell>>() //TODO use in every subclass
 		protected set
 
 	/** cellsToHighlight
@@ -170,6 +187,32 @@ abstract class NextStep {
 	 */
 	abstract fun search(): Boolean
 
+	/** getNextStepActionRemoveCandidatesAsText
+	 * This function convert the action list to remove candidates to text.
+	*/
+	//TODO - implement this function in all strategies, it is the first step towards
+	//       a new button for level 4 "APPLY hint result"
+	//TODO - use in every subclass -> search for "string.hint_remove_candidate"
+	fun getNextStepActionRemoveCandidatesAsText(): String {
+		var text = ""
+		for (actionCandidate in nextStepActionRemoveCandidates.keys)
+		{
+			text += context.getString(
+				R.string.hint_remove_candidate_from,
+				"{$actionCandidate}",
+				getCellsGridAddress(
+					nextStepActionRemoveCandidates[actionCandidate]!!
+						.toList()
+				)
+			)
+			if (actionCandidate != nextStepActionRemoveCandidates.keys.last()) {
+				text += "\n"
+			}
+		}
+		return text
+	}
+
+
 	/*
 	 * helper
 	 */
@@ -187,7 +230,7 @@ abstract class NextStep {
 		fun getUnsolvedCellsSeenByAll(cellList: List<Cell>): List<Cell> {
 			var seenCells = setOf<Cell>()
 			for ((i,cell) in cellList.withIndex()) {
-				val seenCellsByCell = setOf<Cell>(*cell.row!!.cells, *cell.column!!.cells, *cell.sector!!.cells)
+				val seenCellsByCell = setOf(*cell.row!!.cells, *cell.column!!.cells, *cell.sector!!.cells)
 				seenCells = if (i==0) seenCellsByCell else seenCells.intersect(seenCellsByCell)
 			}
 			seenCells = seenCells
@@ -216,7 +259,6 @@ abstract class NextStep {
 					for (i in 0..<pool.size - (length-1))
 						for (j in i+1..<pool.size)
 							yield(listOf(pool[i], pool[j]))
-
 				}
 
 				3 -> {

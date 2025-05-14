@@ -21,11 +21,12 @@ import org.moire.opensudoku.game.SudokuBoard
 import kotlin.collections.addAll
 
 /** Strategy: Claiming Pair / Claiming Triple
+ * also: Locked Candidate Type 2 == Claiming
  */
 class NextStepClaimingPairTriple(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		return checkForClaimingPairTriple()
@@ -115,6 +116,7 @@ class NextStepClaimingPairTriple(
 						}
 						if (cellsToWorkOn.isNotEmpty()) {
 							regionCells.addAll(cells[0].sector!!.cells)
+							nextStepActionRemoveCandidates[number] = cellsToWorkOn as MutableList
 							val msgValues = "{$number}"
 							val msgCells = "(${HouseTypes.BOX.houseAdr(cells[0])},${houseType.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
 							when (hintLevel) {
@@ -127,7 +129,7 @@ class NextStepClaimingPairTriple(
 								}
 								HintLevels.LEVEL4 -> {
 									nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-									nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cellsToWorkOn))
+									nextStepText += getNextStepActionRemoveCandidatesAsText()
 									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
