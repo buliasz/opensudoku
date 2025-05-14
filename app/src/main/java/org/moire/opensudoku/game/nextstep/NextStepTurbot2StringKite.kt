@@ -24,7 +24,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepTurbot2StringKite(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		return checkForTurbot2StringKite()
@@ -106,6 +106,7 @@ class NextStepTurbot2StringKite(
 					val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(cellOR,cellOC))
 						.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
 					if (cellsToRemoveX.isEmpty()) continue@forCol
+					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 
 					// 2-string kite with action found
 					var regionCells = mutableListOf<Cell>()
@@ -164,11 +165,7 @@ class NextStepTurbot2StringKite(
 								"(c${cellOC.columnIndex+1})",
 								getCellsGridAddress(listOf(cellBC,cellOC))
 							) + "\n"
-							nextStepText += context.getString(
-								R.string.hint_remove_candidate_from,
-								"{$candidateX}",
-								getCellsGridAddress(cellsToRemoveX)
-							)
+							nextStepText += getNextStepActionRemoveCandidatesAsText()
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] =

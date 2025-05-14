@@ -24,7 +24,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepTurbotCrane(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		return checkForTurbotCrane()

@@ -23,7 +23,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepNakedSingle(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		return checkForNakedSingle()
@@ -39,8 +39,8 @@ class NextStepNakedSingle(
 	 */
 	private fun checkForNakedSingle(): Boolean {
 
-		forEachHouse@ board.cells.forEach {
-			it.forEach forEachCell@{ cell ->
+		board.cells.forEach { house ->
+			house.forEach forEachCell@{ cell ->
 				if (cell.value > 0) return@forEachCell // cell has already a value
 				if (cell.centralMarks.marksValues.size != 1) return@forEachCell // not only one candidate
 				val candidates = cell.centralMarks.marksValues
@@ -66,7 +66,7 @@ class NextStepNakedSingle(
 				}
 				return@checkForNakedSingle true
 			} // forEachCell@
-		} // forEachHouse@
+		} // forEach house
 		return false
 	}
 

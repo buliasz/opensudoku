@@ -390,12 +390,25 @@
 	<string name="hint_strategy_bug">BUG</string>
 	<string name="hint_strategy_bug1_candidate"> ⊞ Candidate ➠ %1$s</string>
 	<string name="hint_strategy_bug1_cell"> ⊞ Cell ➠ %1$s</string>
-	<string name="hint_strategy_unique_rectangle_type_n" translatable="false">Unique Rectangle Type %1$s</string>
-	<string name="hint_strategy_unique_rectangle_pair" translatable="false"> ⊞ UR-Pair ➠ %1$s</string>
-	<string name="hint_strategy_unique_rectangle_cells" translatable="false"> ⊞ UR-Cells ➠ %1$s</string>
-	<string name="hint_strategy_unique_rectangle_extra_candidate" translatable="false"> ⊞ Extra-Candidate ➠ %1$s</string>
-	<string name="hint_strategy_unique_rectangle_extra_candidates" translatable="false"> ⊞ Extra-Candidates ➠ %1$s</string>
-	<string name="hint_strategy_unique_rectangle_extra_cells" translatable="false"> ⊞ Extra-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_candidates"> ⊞ UR-Candidates ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_cells"> ⊞ UR-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_1">Unique Rectangle Type 1 (unique corner)</string>
+	<string name="hint_strategy_unique_rectangle_type_1_extra_text"> ⊞ Corner-Cell ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_2">Unique Rectangle Type 2 (unique side)</string>
+	<string name="hint_strategy_unique_rectangle_type_2_extra_text"> ⊞ Side-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_3">Unique Rectangle Type 3 (unique subset)</string>
+	<string name="hint_strategy_unique_rectangle_type_3_extra_text"> ⊞ Subset ➠ %1$s ➠ Cells ➠ %2$s</string>
+	<string name="hint_strategy_unique_rectangle_type_4">Unique Rectangle Type 4 (unique subset)</string>
+	<string name="hint_strategy_unique_rectangle_type_4_extra_text"> ⊞ Subset-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_5">Unique Rectangle Type 5 (unique diagonal)</string>
+	<string name="hint_strategy_unique_rectangle_type_5_extra_text"> ⊞ Diagonal-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_5p">Unique Rectangle Type 5+ (unique triple)</string>
+	<string name="hint_strategy_unique_rectangle_type_5p_extra_text"> ⊞ Triple-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_6">Unique Rectangle Type 6 (unique corner)</string>
+	<string name="hint_strategy_unique_rectangle_type_6_extra_text"> ⊞ Restricted candidate ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_7">Unique Rectangle Type 7 (hidden rectangle)</string>
+	<string name="hint_strategy_unique_rectangle_type_7_extra_text_1"> ⊞ Cells in focus ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_unique_rectangle_type_7_extra_text_2"> ⊞ Non-Restricted candidate ➠ %1$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
