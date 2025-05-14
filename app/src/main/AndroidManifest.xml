@@ -35,7 +35,7 @@
 		android:supportsRtl="true"
 		>
 		<activity
-			android:name=".gui.TitleScreenActivity"
+			android:name=".gui.screen.title.TitleScreenActivity"
 			android:exported="true"
 			>
 			<intent-filter>
