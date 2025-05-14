@@ -24,7 +24,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepTurbotSkyscraper(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		return checkForTurbotSkyscraper()
@@ -178,6 +178,7 @@ class NextStepTurbotSkyscraper(
 						val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(r1,r2))
 							.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
 						if (cellsToRemoveX.isEmpty()) continue@forWallLine2
+						nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 
 						// skyscraper with action found
 
@@ -219,9 +220,9 @@ class NextStepTurbotSkyscraper(
 						}
 						regionCells = regionCells.toSet().toList() as MutableList
 
-						val cellsToRemoveXLineMap = cellsToRemoveX
-							.groupBy { if (baseInRow) "(r${it.rowIndex+1})" else "(c${it.columnIndex+1})" }
-							.toSortedMap()
+						//val cellsToRemoveXLineMap = cellsToRemoveX
+						//	.groupBy { if (baseInRow) "(r${it.rowIndex+1})" else "(c${it.columnIndex+1})" }
+						//	.toSortedMap()
 
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> {
@@ -275,13 +276,7 @@ class NextStepTurbotSkyscraper(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellsGridAddress(listOf(r1,r2))
 								) + "\n"
-								for ((k,v) in cellsToRemoveXLineMap) {
-									nextStepText += context.getString(
-										R.string.hint_remove_candidate_from,
-										"{$candidateX}",
-										"$k ➠ ${getCellsGridAddress(v)}"
-									) + "\n"
-								}
+								nextStepText += getNextStepActionRemoveCandidatesAsText()
 								cellsToHighlight[HintHighlight.REGION] =
 									regionCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] =

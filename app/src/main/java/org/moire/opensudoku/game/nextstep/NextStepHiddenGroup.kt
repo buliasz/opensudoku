@@ -30,7 +30,7 @@ import org.moire.opensudoku.game.SudokuBoard
 open class NextStepHiddenGroup(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		// This methode is not implemented in this class!

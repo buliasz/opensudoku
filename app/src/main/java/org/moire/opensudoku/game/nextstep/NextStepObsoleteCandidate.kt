@@ -29,7 +29,7 @@ import org.moire.opensudoku.game.SudokuBoard
 class NextStepObsoleteCandidate(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep()
+	private val hintLevel: HintLevels ): NextStep(context)
 {
 
 	override fun search(): Boolean {
@@ -61,6 +61,7 @@ class NextStepObsoleteCandidate(
 							val obsoleteCell = cell
 							val obsoleteCandidate = candidate
 							val obsoleteGroup = group
+							nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
 									nextStepText = strategyName
@@ -91,11 +92,7 @@ class NextStepObsoleteCandidate(
 											R.string.hint_strategy_obsolete_candidate_cell,
 											"[${obsoleteCell.gridAddress}]\n"
 										)
-									nextStepText +=
-										context.getString(
-											R.string.hint_remove_candidate_from,
-											"{$obsoleteCandidate}","[${obsoleteCell.gridAddress}]"
-										)
+									nextStepText += getNextStepActionRemoveCandidatesAsText()
 									cellsToHighlight[HintHighlight.REGION] =
 										obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = obsoleteGroup.cells

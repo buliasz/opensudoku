@@ -25,7 +25,7 @@ import kotlin.collections.addAll
 class NextStepPointingPairTriple(
 	private val context: Context,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep() {
+	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
 		return checkForPointingPairTriple()
