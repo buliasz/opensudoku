@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.title
 
 import android.content.Intent
 import android.net.Uri
@@ -28,32 +28,28 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.moire.opensudoku.R
-import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.game.GameSettings
-import org.moire.opensudoku.game.SudokuBoard
-import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
+import org.moire.opensudoku.gui.Changelog
+import org.moire.opensudoku.gui.FolderListActivity
+import org.moire.opensudoku.gui.GameSettingsActivity
+import org.moire.opensudoku.gui.SudokuPlayActivity
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
-import java.io.BufferedReader
 import java.io.IOException
-import java.io.InputStreamReader
-import java.time.Instant
-import java.time.LocalDate
 import java.util.Date
 
-private var firstOnCreate: Boolean = true
-
 class TitleScreenActivity : ThemedActivity() {
-	val viewModel: DbKeeperViewModel by viewModels()
+
+	private val viewModel: TitleScreenViewModel by viewModels()
+
 	private lateinit var resumeButton: Button
 	private lateinit var randomUnsolvedButton: Button
 	private lateinit var challengeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
-	private var isInitialized = false
 	private lateinit var logFileSelection: ActivityResultLauncher<Intent>
+	private var isInitialized = false
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -76,50 +72,24 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 
 		// check the preference to skip the title screen and launch the folder list activity directly
-		if (firstOnCreate) {
-			val gameSettings = GameSettings(applicationContext)
-			val showPuzzleFolderListOnStartup = gameSettings.isShowPuzzleListOnStartup
-			if (showPuzzleFolderListOnStartup) {
+		if (savedInstanceState == null) {
+			if (viewModel.shouldShowPuzzleListOnStartup()) {
 				startActivity(Intent(this, FolderListActivity::class.java))
 			} else { // show changelog on first run
 				Changelog.showOnFirstRun(this)
 			}
-			firstOnCreate = false
 		}
 
-		viewModel.initDb(true) { db ->
+		viewModel.initScreen {
 			isInitialized = true
 			updateView()
 		}
 	}
 
-	private fun canResume(db: SudokuDatabase, sudokuGameID: Long): Boolean {
-		val sudokuGame = db.getPuzzle(sudokuGameID, false) ?: return false
-		return sudokuGame.state != SudokuGame.GAME_STATE_COMPLETED
-	}
-
-	private fun ensureDecemberChallengePuzzle(db: SudokuDatabase): Long {
-		val xmasPuzzleValues = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
-		val xmasPuzzle = db.findPuzzle(xmasPuzzleValues, false)
-		if (xmasPuzzle != null) {
-			return xmasPuzzle.id
-		}
-
-		val challengeFolderInfo = db.insertFolder(getString(R.string.challenge), 0)
-		val (newBoard, _) = SudokuBoard.deserialize(xmasPuzzleValues, false)
-		SudokuGame(newBoard).run {
-			state = GAME_STATE_NOT_STARTED
-			created = Instant.now().toEpochMilli()
-			userNote = getString(R.string.xmas_challenge)
-			folderId = challengeFolderInfo.id
-			return@ensureDecemberChallengePuzzle db.insertPuzzle(this)
-		}
-	}
-
 	// shows either resume button or random unsolved puzzle button. but never both at a time.
-	private fun setupResumeAndRandomButton(db: SudokuDatabase) {
-		val resumePuzzleID = GameSettings(applicationContext).lastGamePuzzleId
-		if (canResume(db, resumePuzzleID)) {
+	private fun setupResumeAndRandomButton() {
+		val resumePuzzleID = viewModel.getResumePuzzle()
+		if (resumePuzzleID != null) {
 			resumeButton.visibility = View.VISIBLE
 			resumeButton.setOnClickListener {
 				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
@@ -130,7 +100,7 @@ class TitleScreenActivity : ThemedActivity() {
 		} else {
 			resumeButton.visibility = View.GONE
 
-			val randomPuzzleID = db.getRandomPuzzleID(true)
+			val randomPuzzleID = viewModel.getRandomPuzzle()
 			if (randomPuzzleID == null) {
 				randomUnsolvedButton.visibility = View.GONE
 				return
@@ -144,9 +114,9 @@ class TitleScreenActivity : ThemedActivity() {
 		}
 	}
 
-	private fun setupChallengeButton(db: SudokuDatabase) {
-		if (LocalDate.now().month.value == 12) {
-			val puzzleID = ensureDecemberChallengePuzzle(db)
+	private fun setupChallengeButton() {
+		val puzzleID = viewModel.getChallengePuzzle()
+		if (puzzleID != null) {
 			challengeButton.text = getString(R.string.xmas_challenge)
 			challengeButton.visibility = View.VISIBLE
 			challengeButton.setOnClickListener {
@@ -192,15 +162,12 @@ class TitleScreenActivity : ThemedActivity() {
 		if (isInitialized) updateView()
 	}
 
-	fun updateView() {
-		viewModel.db!!.let { db -> // can be that the buttons showing changed in the meantime
-			setupResumeAndRandomButton(db)
-			setupChallengeButton(db)
-		}
+	private fun updateView() {
+		setupResumeAndRandomButton()
+		setupChallengeButton()
 	}
 
-	@Suppress("HardCodedStringLiteral")
-	internal fun saveLogs() {
+	private fun saveLogs() {
 		val timestamp = DateFormat.format("yyyy-MM-dd_HH-mm-ss", Date()).toString()
 		val fileName = "opensudoku-log-$timestamp"
 
@@ -213,7 +180,7 @@ class TitleScreenActivity : ThemedActivity() {
 	}
 
 	private fun saveLogsToFile(uri: Uri) {
-		val log = getLogcat()
+		val log = viewModel.getLogs()
 
 		contentResolver.openOutputStream(uri)?.use { outputStream ->
 			outputStream.write(log.toByteArray(Charsets.UTF_8))
@@ -221,24 +188,11 @@ class TitleScreenActivity : ThemedActivity() {
 		Toast.makeText(applicationContext, R.string.logs_saved, Toast.LENGTH_LONG).show()
 	}
 
-	fun getLogcat(): String {
-		val log = StringBuilder()
-		try {
-			val process = Runtime.getRuntime().exec("logcat -d")
-			val reader = BufferedReader(InputStreamReader(process.inputStream))
-			var line: String?
-			while (reader.readLine().also { line = it } != null) {
-				log.append(line).append("\n")
-			}
-		} catch (e: Exception) {
-			log.append("Error reading logcat: ${e.message}")
-		}
-		return log.toString()
-	}
-
 	companion object {
 		enum class OptionsMenuItems(
-			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
+			@StringRes override val titleRes: Int,
+			@DrawableRes override val iconRes: Int,
+			override val shortcutKey: Char
 		) : OptionsMenuItem {
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
 			SAVE_LOGS(R.string.save_logs, R.drawable.ic_save, 'l'),
