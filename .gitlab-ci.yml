@@ -18,13 +18,13 @@ variables:
   PACKAGE_APK_IDSIG: "opensudoku-${CI_COMMIT_TAG}.apk.idsig"
 
 stages:
-  - Assemble
+  - Assemble and check
   - APK
   - Publish
   - Release
 
 Assemble Debug:
-  stage: Assemble
+  stage: Assemble and check
   script: ./gradlew assembleDebug
   artifacts:
     name: opensudoku-debug-${CI_COMMIT_SHA}
@@ -32,12 +32,16 @@ Assemble Debug:
       - app/build/outputs/apk/debug/app-debug.apk
 
 Assemble Release:
-  stage: Assemble
+  stage: Assemble and check
   script: ./gradlew assembleRelease
   artifacts:
     name: opensudoku-release-unsigned-${CI_COMMIT_SHA}
     paths:
       - app/build/outputs/apk/release/app-release-unsigned.apk
+
+Check:
+    stage: Assemble and check
+    script: ./gradlew testDebug
 
 Generate Signed Develop APK:
   stage: APK

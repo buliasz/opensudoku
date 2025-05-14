@@ -81,6 +81,10 @@ android {
 	}
 }
 
+tasks.withType<Test> {
+	useJUnitPlatform()
+}
+
 dependencies {
 	implementation("androidx.preference:preference:1.2.1")
 	implementation("com.google.android.material:material:1.12.0")
@@ -95,4 +99,7 @@ dependencies {
 	// dependencies needed for Sudoku scanning
 	implementation("org.opencv:opencv:4.11.0") // camera view
 	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
+
+	testImplementation(kotlin("test"))
+	testImplementation("io.kotest:kotest-assertions-core:5.9.1")
 }
