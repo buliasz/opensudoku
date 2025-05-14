@@ -65,7 +65,7 @@
     <string name="board_view_settings">Spiel-Hilfen</string>
     <string name="highlight_directly_wrong_values">Nur Werte, welche gegen die Sudoku-Regeln verstoßen</string>
     <string name="highlight_indirectly_wrong_values">Nur Zahlen, welche nicht der Lösung entsprechen</string>
-    <string name="highlight_wrong_values_summary">Zahlen hervorheben, welche nicht mit der endgültigen Lösung des Rätsels übereinstimmen (Kandidaten werden ignoriert).</string>
+    <string name="highlight_wrong_values_summary">Zahlen hervorheben, welche nicht mit der endgültigen Lösung des Rätsels übereinstimmen (Kandidaten werden ignoriert)</string>
     <string name="input_methods">Eingabe-Methoden</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Zuerst eine Zahl auswählen</string>
@@ -131,7 +131,7 @@
     <string name="show_number_totals_summary">Zeigt auf der Tastatur, wie oft die jeweilige Zahl schon gesetzt wurde.</string>
     <string name="undo_to_checkpoint">Zurück zu Sicherungspunkt</string>
     <string name="undo_to_checkpoint_confirm">Sind Sie sicher, alle Eingaben bis zum letzten Sicherungspunkt zu verwerfen?</string>
-    <string name="what_is_new">Was ist neu?</string>
+    <string name="what_is_new">Letze Änderungen</string>
     <string name="highlight_similar_cells">Hervorhebung ähnlicher Zellen</string>
     <string name="highlight_similar_cells_summary">Hebe Zellen mit gleicher Zahl wie die ausgewählte Zelle hervor.</string>
     <string name="contributors_label">Andere Mitwirkende</string>
@@ -221,7 +221,7 @@
     <string name="pref_even_title">Gleichmäßige Zellen</string>
     <string name="pref_even_summary">Zellen in geraden 3x3-Kästchen</string>
     <string name="do_you_want_to_save_anyway">Wollen Sie es trotzdem speichern?</string>
-    <string name="do_you_want_to_save">Klicken Sie auf OK, um das Rätsel zu speichern.</string>
+    <string name="do_you_want_to_save">Wollen sie die Änderungen speichern?</string>
     <string name="found_n_puzzles">%d Rätsel gefunden…</string>
     <string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
     <string name="sudoku_board_widget">Sudoku-Board-Widget</string>
@@ -363,4 +363,24 @@
     <string name="operation_cancelled">Vorgang abgebrochen</string>
     <string name="save_logs">Debug-Protokolle speichern</string>
     <string name="logs_saved">Debug-Protokolle gespeichert</string>
+    <string name="hint_strategy_unique_rectangle_cells">⊞ UR-Zellen ➠ %1$s</string>
+    <string name="changes_in_v4_3_6">\t• Neue Übersetzung in Finisch! [Joonas Reinholm]\n\t• Neue Übersetzung in Tamil! [தமிழ்நேரம் (anishprabu.t)]\n\t• Update der Dialoge \"About\" und \"What\'s new\" [Bart Uliasz]\n\t• Updates von Übersetzungen [Bart Uliasz, Óscar García Amor]</string>
+    <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Eck-Zelle ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_2">Unique Rectangle Type 2 (unique side)</string>
+    <string name="hint_strategy_unique_rectangle_type_3">Unique Rectangle Type 3 (unique subset)</string>
+    <string name="hint_strategy_unique_rectangle_type_3_extra_text">⊞ Subset ➠ %1$s ➠ Zellen ➠ %2$s</string>
+    <string name="hint_strategy_unique_rectangle_type_4">Unique Rectangle Type 4 (unique subset)</string>
+    <string name="hint_strategy_unique_rectangle_type_4_extra_text">⊞ Subset-Zellen ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_5">Unique Rectangle Type 5 (unique diagonal)</string>
+    <string name="hint_strategy_unique_rectangle_type_5p_extra_text">⊞ Triple-Zellen ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_7_extra_text_1">⊞ Zellen im Fokus ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_unique_rectangle_type_7_extra_text_2">⊞ Nicht-Eingeschränkter Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_5p">Unique Rectangle Type 5+ (unique triple)</string>
+    <string name="hint_strategy_unique_rectangle_type_2_extra_text">⊞ Seiten-Zellen ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_6">Unique Rectangle Type 6 (unique corner)</string>
+    <string name="hint_strategy_unique_rectangle_type_7">Unique Rectangle Type 7 (hidden rectangle)</string>
+    <string name="hint_strategy_unique_rectangle_candidates">⊞ UR-Kandidaten ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_1">Unique Rectangle Type 1 (unique corner)</string>
+    <string name="hint_strategy_unique_rectangle_type_5_extra_text">⊞ Diagonal-Zellen ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_6_extra_text">⊞ Eingeschränkter Kandidat ➠ %1$s</string>
 </resources>
