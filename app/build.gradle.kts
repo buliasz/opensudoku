@@ -28,6 +28,7 @@ android {
 		versionCode = 20250430
 		versionName = "4.4.6"
 
+		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables.useSupportLibrary = true
 	}
 
@@ -102,4 +103,7 @@ dependencies {
 
 	testImplementation(kotlin("test"))
 	testImplementation("io.kotest:kotest-assertions-core:5.9.1")
+
+	androidTestImplementation("androidx.test.ext:junit-ktx:1.2.1")
+	androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
 }
