@@ -1,12 +1,14 @@
-Open Sudoku es un juego de sudoku de código abierto y libre.
+Open Sudoku es un juego de sudoku de código abierto.
 
 Características:
-	* Sin publicidad
-	* Basado en el código original de Roman Mašek
-	* Varios métodos de entrada (amigable tanto con las pantallas táctiles como con teclado)
-	* Nuevos puzzles pueden descargarse desde la web, ser introducidos manualmente o generados con GNOME Sudoku
-	* Tiempo de juego e historial
-	* Posibilidad de exportar los puzzles a la sdcard
-	* Temas
+	• Sin publicidad
+	• Los puzzles pueden descargarse de la web, introducirse a mano o generarse en la página principal del proyecto
+	• Estadísticas del juego (tiempo empleado, errores)
+	• Sugerencias para el siguiente paso con múltiples estrategias
+	• Importación y exportación desde un archivo
+	• Temas visuales, incluido un editor de temas personalizado
+	• Varios modos de entrada (teclado numérico fácil de usar con los dedos, emergente, teclado físico, etc.)
+	• Anotaciones dobles
+...y mucho más.
 
-¿Tienes alguna sugerencia? Ve a http://opensudoku.moire.org, tu feedback es bienvenido.
+Encontrarás más información (incluido cómo dar ideas e informar de problemas) en la página de inicio del proyecto: http://opensudoku.moire.org.
