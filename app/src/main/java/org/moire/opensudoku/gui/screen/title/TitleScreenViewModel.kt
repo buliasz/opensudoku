@@ -7,10 +7,10 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
 import org.moire.opensudoku.gui.DbKeeperViewModel
+import org.moire.opensudoku.utils.TimeProvider
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.time.Instant
-import java.time.LocalDate
 
 class TitleScreenViewModel(application: Application) : DbKeeperViewModel(application) {
 
@@ -33,7 +33,8 @@ class TitleScreenViewModel(application: Application) : DbKeeperViewModel(applica
 	}
 
 	fun getChallengePuzzle(): Long? {
-		if (LocalDate.now().month.value != 12) return null
+		val now = TimeProvider.getCurrentLocalTime()
+		if (now.month.value != 12) return null
 
 		val xmasPuzzleValues = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
 		val xmasPuzzle = db!!.findPuzzle(xmasPuzzleValues, false)
