@@ -54,7 +54,7 @@ class NextStepPointingPairTriple(
 	 */
 	private fun checkForPointingPairTriple(): Boolean {
 
-		var strategyName = "Pointing Pair/Triple"
+		var strategyName = "Locked Candidate Type 1 - Pointing Pair / Triple"
 
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
@@ -89,72 +89,87 @@ class NextStepPointingPairTriple(
 				.toMap() as MutableMap<Int, MutableList<Cell>>
 
 			// loop over number sorted by count (single,pair,triple)
-			for ((number, cells) in numberCellsMap) {
-				strategyName = when (cells.size) {
+			forCount@ for ((pointingCandidate, pointingCells) in numberCellsMap) {
+				strategyName = when (pointingCells.size) {
 					2 -> context.getString(R.string.hint_strategy_pointing_pair)
 					3 -> context.getString(R.string.hint_strategy_pointing_triple)
-					else-> "Pointing Group with size ${cells.size}"
+					else-> "Pointing Group with size ${pointingCells.size}"
 				}
+
+				var stepFound = false
+				val msgBox = "(${houseType.houseAdr(pointingCells[0])})"
+				var msgLine = ""
+				var cellsToWorkOn = listOf<Cell>()
+
 				// all cells in the same row?
-				if (cells.map(Cell::rowIndex).toSet().size == 1) {
-					val cellsToWorkOn = cells[0].row!!.cells
-						.filter { it !in cells }
+				if (pointingCells.map(Cell::rowIndex).toSet().size == 1) {
+					msgLine = "(${HouseTypes.ROW.houseAdr(pointingCells[0])})"
+					cellsToWorkOn = pointingCells[0].row!!.cells
+						.filter { it !in pointingCells }
 						.filter { it.value == 0 }
-						.filter { it.centralMarks.hasNumber(number) }
-					if (cellsToWorkOn.isNotEmpty()) {cells.size
-						regionCells.addAll(cells[0].row!!.cells)
-						val msgValues = "{$number}"
-						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.ROW.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { nextStepText = strategyName }
-							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
-							HintLevels.LEVEL3 -> {
-								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
-							}
-						}
-						return true
-					}
-				}
-				// all cells in the same column?
-				if (cells.map(Cell::columnIndex).toSet().size == 1) {
-					val cellsToWorkOn = cells[0].column!!.cells
-						.filter { it !in cells }
-						.filter { it.value == 0 }
-						.filter { it.centralMarks.hasNumber(number) }
+						.filter { it.centralMarks.hasNumber(pointingCandidate) }
 					if (cellsToWorkOn.isNotEmpty()) {
-						regionCells.addAll(cells[0].column!!.cells)
-						val msgValues = "{$number}"
-						val msgCells = "(${houseType.houseAdr(cells[0])},${HouseTypes.COL.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
-						when (hintLevel) {
-							HintLevels.LEVEL1 -> { nextStepText = strategyName }
-							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
-							HintLevels.LEVEL3 -> {
-								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells"
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-							}
-							HintLevels.LEVEL4 -> {
-								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cellsToWorkOn))
-								cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
-								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
-							}
-						}
-						return true
+						pointingCells.size
+						regionCells.addAll(pointingCells[0].row!!.cells)
+						nextStepActionRemoveCandidates[pointingCandidate] = cellsToWorkOn as MutableList
+						stepFound = true
 					}
 				}
-			}
-		}
+
+				// all cells in the same column?
+				if (pointingCells.map(Cell::columnIndex).toSet().size == 1) {
+					msgLine = "(${HouseTypes.COL.houseAdr(pointingCells[0])})"
+					cellsToWorkOn = pointingCells[0].column!!.cells
+						.filter { it !in pointingCells }
+						.filter { it.value == 0 }
+						.filter { it.centralMarks.hasNumber(pointingCandidate) }
+					if (cellsToWorkOn.isNotEmpty()) {
+						pointingCells.size
+						regionCells.addAll(pointingCells[0].column!!.cells)
+						nextStepActionRemoveCandidates[pointingCandidate] = cellsToWorkOn as MutableList
+						stepFound = true
+					}
+				}
+
+				if (stepFound) {
+					when (hintLevel) {
+						HintLevels.LEVEL1 -> {
+							nextStepText = strategyName
+						}
+						HintLevels.LEVEL2 -> {
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
+								"{$pointingCandidate}")
+						}
+						HintLevels.LEVEL3 -> {
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
+								"{$pointingCandidate}")
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_cells,
+								getCellsGridAddress(pointingCells))
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_extra,
+								msgBox,msgLine)
+							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = pointingCells.map { it.rowIndex to it.columnIndex }
+						}
+						HintLevels.LEVEL4 -> {
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
+								"{$pointingCandidate}")
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_cells,
+								getCellsGridAddress(pointingCells))
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_extra,
+								msgBox,msgLine)
+							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
+							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = pointingCells.map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
+						}
+					}
+					return true
+				}
+			} // forCount@
+		} // forHouse@
 		return false
 	}
 
