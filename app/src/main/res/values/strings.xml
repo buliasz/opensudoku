@@ -353,9 +353,9 @@
     <string name="hint_strategy_hidden_triple">Hidden Triple</string>
     <string name="hint_strategy_hidden_quad">Hidden Quad</string>
     <string name="hint_strategy_pointing_pair">Locked Candidate Type 1 - Pointing Pair</string>
-    <string name="hint_strategy_pointing_triple">Pointing Triple</string>
-    <string name="hint_strategy_claiming_pair">Claiming Pair</string>
-    <string name="hint_strategy_claiming_triple">Claiming Triple</string>
+    <string name="hint_strategy_pointing_triple">Locked Candidate Type 1 - Pointing Triple</string>
+    <string name="hint_strategy_claiming_pair">Locked Candidate Type 2 - Claiming Pair</string>
+    <string name="hint_strategy_claiming_triple">Locked Candidate Type 2 - Claiming Triple</string>
     <string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
