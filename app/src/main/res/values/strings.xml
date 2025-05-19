@@ -354,9 +354,15 @@
     <string name="hint_strategy_hidden_quad">Hidden Quad</string>
     <string name="hint_strategy_pointing_pair">Locked Candidate Type 1 - Pointing Pair</string>
     <string name="hint_strategy_pointing_triple">Locked Candidate Type 1 - Pointing Triple</string>
-    <string name="hint_strategy_claiming_pair">Locked Candidate Type 2 - Claiming Pair</string>
+	<string name="hint_strategy_pointing_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_pointing_cells"> ⊞ Cells ➠ %1$s</string>
+	<string name="hint_strategy_pointing_extra"> ⊞ Box %1$s ➠ Line %2$s</string>
+	<string name="hint_strategy_claiming_pair">Locked Candidate Type 2 - Claiming Pair</string>
     <string name="hint_strategy_claiming_triple">Locked Candidate Type 2 - Claiming Triple</string>
-    <string name="hint_strategy_xy_wing">XY-Wing</string>
+	<string name="hint_strategy_claiming_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_claiming_cells"> ⊞ Cells ➠ %1$s</string>
+	<string name="hint_strategy_claiming_extra"> ⊞ Line %1$s ➠ Box %2$s</string>
+	<string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>

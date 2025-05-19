@@ -55,7 +55,7 @@ class NextStepClaimingPairTriple(
 	 */
 	private fun checkForClaimingPairTriple(): Boolean {
 
-		var strategyName = "Claiming Pair/Triple"
+		var strategyName = "Locked Candidate Type 2 - Claiming Pair/Triple"
 
 		// loop over all house types , not BOX
 		forHouseType@ for (houseType in HouseTypes.entries) {
@@ -117,19 +117,38 @@ class NextStepClaimingPairTriple(
 						if (cellsToWorkOn.isNotEmpty()) {
 							regionCells.addAll(cells[0].sector!!.cells)
 							nextStepActionRemoveCandidates[number] = cellsToWorkOn as MutableList
-							val msgValues = "{$number}"
-							val msgCells = "(${HouseTypes.BOX.houseAdr(cells[0])},${houseType.houseAdr(cells[0])}) / ${getCellsGridAddress(cells)}"
+							val msgCandidate = "{$number}"
+							val msgLine = "(${houseType.houseAdr(cells[0])})"
+							val msgBox = "(${HouseTypes.BOX.houseAdr(cells[0])})"
 							when (hintLevel) {
-								HintLevels.LEVEL1 -> { nextStepText = strategyName }
-								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
+								HintLevels.LEVEL1 -> {
+									nextStepText = strategyName
+								}
+								HintLevels.LEVEL2 -> {
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
+										msgCandidate)
+								}
 								HintLevels.LEVEL3 -> {
-									nextStepText = "$strategyName: $msgValues \u27A0 $msgCells"
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
+										msgCandidate)
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_cells,
+										getCellsGridAddress(cells))
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_extra,
+										msgLine,msgBox)
 									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
-									nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-									nextStepText += getNextStepActionRemoveCandidatesAsText()
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
+										msgCandidate)
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_cells,
+										getCellsGridAddress(cells))
+									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_extra,
+										msgLine,msgBox)
+									nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
