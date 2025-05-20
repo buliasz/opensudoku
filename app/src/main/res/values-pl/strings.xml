@@ -297,10 +297,10 @@
     <string name="hint_strategy_hidden_pair">Ukryta Para</string>
     <string name="hint_strategy_hidden_triple">Ukryta Trójka</string>
     <string name="hint_strategy_hidden_quad">Ukryta Czwórka</string>
-    <string name="hint_strategy_pointing_pair">Wskazująca Para</string>
-    <string name="hint_strategy_pointing_triple">Wskazująca Trójka</string>
-    <string name="hint_strategy_claiming_pair">Żądająca Para</string>
-    <string name="hint_strategy_claiming_triple">Żądająca Trójka</string>
+    <string name="hint_strategy_pointing_pair">Zablokowany Kandydat Typ 1 - Wskazująca Para</string>
+    <string name="hint_strategy_pointing_triple">Zablokowany Kandydat Typ 1 - Wskazująca Trójka</string>
+    <string name="hint_strategy_claiming_pair">Zablokowany Kandydat Typ 2 - Żądająca Para</string>
+    <string name="hint_strategy_claiming_triple">Zablokowany Kandydat Typ 2 - Żądająca Trójka</string>
     <string name="hint_strategy_xy_wing">Układ XY</string>
     <string name="hint_strategy_xyz_wing">Układ XYZ</string>
     <string name="hint_strategy_wxyz_wing">Układ WXYZ</string>
@@ -405,4 +405,10 @@
     <string name="hint_strategy_unique_rectangle_type_7_extra_text_2">⊞ Nieograniczony kandydat ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_3">Unikalny Prostokąt Typ 3 (unikalny podzbiór)</string>
     <string name="hint_strategy_unique_rectangle_cells">⊞ UR-Komórki ➠ %1$s</string>
+    <string name="hint_strategy_pointing_candidate">⊞ Kandydat ➠ %1$s</string>
+    <string name="hint_strategy_pointing_cells">⊞ Komórki ➠ %1$s</string>
+    <string name="hint_strategy_pointing_extra">⊞ Obszar %1$s ➠ Linia %2$s</string>
+    <string name="hint_strategy_claiming_candidate">⊞ Kandydat ➠ %1$s</string>
+    <string name="hint_strategy_claiming_cells">⊞ Komórki ➠ %1$s</string>
+    <string name="hint_strategy_claiming_extra">⊞ Linia %1$s ➠ Obszar %2$s</string>
 </resources>
