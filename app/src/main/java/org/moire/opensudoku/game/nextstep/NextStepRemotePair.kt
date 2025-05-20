@@ -56,9 +56,8 @@ class NextStepRemotePair(
 		val cellA = chainCells.last()
 
 		// find all cells for cellA in the same houses (row.col,box)
-		var possibleCellsB = mutableListOf<Cell>()
-		var cells = listOf<Cell>()
-		cells = unusedCells.filter { it.rowIndex == cellA.rowIndex }
+		val possibleCellsB = mutableListOf<Cell>()
+		var cells = unusedCells.filter { it.rowIndex == cellA.rowIndex }
 		if ( cells.size == 1) possibleCellsB.addAll(cells)
 		cells = unusedCells.filter { it.columnIndex == cellA.columnIndex }
 		if ( cells.size == 1) possibleCellsB.addAll(cells)
@@ -68,7 +67,7 @@ class NextStepRemotePair(
 
 		// loop thru possible cells
 		forCellB@ for ( cellB in possibleCellsB ) {
-			var newChainCells = mutableListOf<Cell>()
+			val newChainCells = mutableListOf<Cell>()
 			newChainCells.addAll(chainCells)
 			newChainCells.add(cellB)
 			// check remote pair for needed action
@@ -85,15 +84,12 @@ class NextStepRemotePair(
 				// remote pair with action needed found
 				if ( actionCells.isNotEmpty() ) return newChainCells
 			}
-			var newUnusedCells = listOf<Cell>()
-			newUnusedCells = unusedCells.filter { it != cellB }
+			val newUnusedCells = unusedCells.filter { it != cellB }
 			// find next cells in chain
 			val foundChainCells = findNextChainCell(newChainCells,newUnusedCells)
 			if ( foundChainCells.isNotEmpty() ) return foundChainCells
 		}//forCellB@
-
 		return emptyCellList
-
 	}
 
 	/*** Remote Pair
@@ -151,7 +147,7 @@ class NextStepRemotePair(
 		forXY@ for ( (xy, xyCells) in xyCellsAllMap.iterator() ) {
 			forStartCell@ for ( startCell in xyCells ) {
 				val unusedCells = xyCells.filter { it != startCell }
-				var chainCells = mutableListOf<Cell>(startCell)
+				var chainCells = mutableListOf(startCell)
 
 				chainCells = findNextChainCell(chainCells,unusedCells)
 				if ( chainCells.isEmpty() ) continue@forStartCell
@@ -179,6 +175,9 @@ class NextStepRemotePair(
 						}
 					}
 					cellsToWorkOnMap = cellsToWorkOnMap.toSortedMap()
+					cellsToWorkOnMap.forEach { (number, cells) ->
+						nextStepActionRemoveCandidates[number] = cells as MutableList
+					}
 
 					val remotePairCells = listOf(remotePairCellA,remotePairCellB)
 					val remotePairCandidates = formatCellMarks(remotePairCellA)
@@ -209,33 +208,36 @@ class NextStepRemotePair(
 							nextStepText = strategyName
 						}
 						HintLevels.LEVEL2 -> {
-							nextStepText = "$strategyName: $remotePairCandidates"
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
+								,remotePairCandidates)
 						}
 						HintLevels.LEVEL3 -> {
-							nextStepText = "$strategyName: $remotePairCandidates\n"
-							nextStepText += context.getString(R.string.hint_strategy_remote_pair_houses
-								,"$chainHouses\n")
-							nextStepText += context.getString(R.string.hint_strategy_remote_pair_chain
-								,"${getCellsGridAddress(chainCells)}\n")
-							nextStepText += context.getString(R.string.hint_strategy_remote_pair_cells
-								,"${getCellsGridAddress(remotePairCells)}\n")
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
+								,remotePairCandidates)
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_houses
+								,chainHouses)
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_chain
+								,getCellsGridAddress(chainCells))
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_cells
+								,getCellsGridAddress(remotePairCells))
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] =
 								chainCells.map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
-							nextStepText = "$strategyName: $remotePairCandidates\n"
-							nextStepText += context.getString(R.string.hint_strategy_remote_pair_houses
-								,"$chainHouses\n")
-							nextStepText += context.getString(R.string.hint_strategy_remote_pair_chain
-								,"${getCellsGridAddress(chainCells)}\n")
-							nextStepText += context.getString(R.string.hint_strategy_remote_pair_cells
-								,"${getCellsGridAddress(remotePairCells)}\n")
-							cellsToWorkOnMap.forEach { (number, cells) ->
-								nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cells))
-								nextStepText += "\n"
-							}
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
+								,remotePairCandidates)
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_houses
+								,chainHouses)
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_chain
+								,getCellsGridAddress(chainCells))
+							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_cells
+								,getCellsGridAddress(remotePairCells))
+							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] =

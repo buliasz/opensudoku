@@ -390,6 +390,7 @@
     <string name="hint_strategy_empty_rectangle_box"> ⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle_cell"> ⊞ Cell ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_remote_pair">Remote Pair</string>
+	<string name="hint_strategy_remote_pair_candidates"> ⊞ Candidates ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_houses"> ⊞ Chain houses ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain"> ⊞ Chain cells ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells"> ⊞ Remote pair ➠ %1$s</string>
