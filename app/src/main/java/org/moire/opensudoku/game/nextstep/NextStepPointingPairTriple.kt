@@ -46,15 +46,22 @@ class NextStepPointingPairTriple(
 	 *
 	 * Message:
 	 *
-	 * 		"Pointing Pair: {8} ➠ (b2,c4) / [ r1c4,r3c4 ]"
-	 * 	    " ✎ remove {8} from [ r6c4 ]"
-	 * 		"Pointing Triple: {8} ➠ (b2,c4] / [ r1c4,r2c4,r3c4 ]"
-	 * 	    " ✎ remove {8} from [ r4c4,r5c4,r6c4 ]"
+	 * 	"Locked Candidate Type 1 - Pointing Pair"
+	 *  " ⊞ Candidate ➠ {8}"
+	 *  " ⊞ Cells ➠ [ r1c4,r3c4 ]"
+	 *  " ⊞ Box ➠ (b2) ➠ Line (c4)"
+	 * 	" ✎ remove candidate {8} from [ r6c4 ]"
+	 *
+	 * 	"Locked Candidate Type 1 - Pointing Triple"
+	 *  " ⊞ Candidate ➠ {8}"
+	 *  " ⊞ Cells ➠ [ r1c4,r2c4,r3c4 ]"
+	 *  " ⊞ Box ➠ (b2) ➠ Line (c4)"
+	 * 	" ✎ remove candidate {8} from [ r4c4,r5c4,r6c4 ]"
 	 *
 	 */
 	private fun checkForPointingPairTriple(): Boolean {
 
-		var strategyName = "Locked Candidate Type 1 - Pointing Pair / Triple"
+		var strategyName = "Locked Candidate Type 1 - Pointing Pair / Pointing Triple"
 
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
