@@ -115,12 +115,12 @@ class NextStepRemotePair(
 	 *
 	 * Message:
 	 *
-	 *  "Remote Pair: {2,5}"
-	 *  " ⊞ Chain houses ➠ (r1,b2,c5)"
-	 *  " ⊞ Chain cells ➠ [ r1c9,r1c6,r3c5,r6c5 ]"
-	 *  " ⊞ Remote Pair ➠ [ r1c9,r6c5 ]"
-	 * 	" ✎ remove {2} from [ r6c9 ]"
-	 * 	" ✎ remove {5} from [ r6c9 ]"
+	 *  "Remote Pair"
+	 *  " ⊞ Candidates ➠ {4,7}"
+	 *  " ⊞ Chain houses ➠ (b1,r2,c4,r4,c6,r9,c8)"
+	 *  " ⊞ Chain cells ➠ [ r1c1,r2c3,r2c4,r4c4,r4c6,r9c6,r9c8,r8c8 ]"
+	 *  " ⊞ Remote Pair ➠ [ r1c1,r5c8 ]"
+	 * 	" ✎ remove candidate {7} from [ r5c1 ]"
 	 *
 	 */
 	private fun checkForRemotePair(): Boolean {

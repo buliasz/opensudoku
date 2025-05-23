@@ -47,11 +47,18 @@ class NextStepClaimingPairTriple(
 	 *
 	 * Message:
 	 *
-	 *		"Claiming Pair: {4} ➠ (b1,c3) / [ r1c3,r2c3 ]
-	 *      " ✎ remove {4} from [ r1c2,r2c2 ]
-	 * 		"Claiming Triple: {4} ➠ (b2,r1) / [ r1c4,r1c5,r1c6 ]
-	 * 	    " ✎ remove {4} from [ r2c4,r3c4 ]
-
+	 *	"Locked Candidate Type 2 - Claiming Pair"
+	 *  " ⊞ Candidate ➠ {4}"
+	 *  " ⊞ Cells ➠ [ r1c3,r2c3 ]"
+	 *  " ⊞ Line ➠ (c3) ➠ Box (b1)"
+	 *  " ✎ remove candidate {4} from [ r1c2,r2c2 ]
+	 *
+	 * 	"Locked Candidate Type 2 - Claiming Triple"
+	 *  " ⊞ Candidate ➠ {4}"
+	 *  " ⊞ Cells ➠ [ r1c4,r1c5,r1c6 ]"
+	 *  " ⊞ Line ➠ (r1) ➠ Box (b2)"
+	 * 	" ✎ remove candidate {4} from [ r2c4,r3c4 ]
+     *
 	 */
 	private fun checkForClaimingPairTriple(): Boolean {
 

@@ -363,6 +363,10 @@
 	<string name="hint_strategy_claiming_cells"> ⊞ Cells ➠ %1$s</string>
 	<string name="hint_strategy_claiming_extra"> ⊞ Line %1$s ➠ Box %2$s</string>
 	<string name="hint_strategy_xy_wing">XY-Wing</string>
+	<string name="hint_strategy_xy_wing_candidates"> ⊞ Candidates XY+Z ➠ %1$s</string>
+	<string name="hint_strategy_xy_wing_pivot"> ⊞ Pivot XY ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_xy_wing_wing_x"> ⊞ Wing X ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_xy_wing_wing_y"> ⊞ Wing Y ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>

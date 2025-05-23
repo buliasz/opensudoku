@@ -45,11 +45,12 @@ class NextStepXYWing(
 	 *
 	 * Messages:
 	 *
-	 *  "XY-Wing: {3,8} + {4}"
-	 *  "  XY = {3,8} ➠ [ r1c2 ]"
-	 *  "  XZ = {3,4} ➠ [ r9c2 ]"
-	 *  "  YZ = {8,4} ➠ [ r2c3 ]"
-	 *  " ✎ remove {4} from [ r8c3 ]"
+	 *  "XY-Wing:"
+	 *  " ⊞ Candidates XY+Z ➠ {6,9} + {4}"
+	 *  " ⊞ Pivot XY ➠ {6,9} ➠ [ r2c3 ]"
+	 *  " ⊞ Wing X ➠ {6,4} ➠ [ r2c8 ]"
+	 *  " ⊞ Wing Y ➠ {9,4} ➠ [ r6c3 ]"
+	 *  " ✎ remove candidate {4} from [ r6c8 ]"
 	 *
 	 * Logic:
 	 *
@@ -126,7 +127,7 @@ class NextStepXYWing(
 						visibleCellsWingY.addAll(wingCellY.row!!.cells.toList())
 						visibleCellsWingY.addAll(wingCellY.column!!.cells.toList())
 						visibleCellsWingY.addAll(wingCellY.sector!!.cells.toList())
-						visibleCells = visibleCells.intersect(visibleCellsWingY).toMutableList()
+						visibleCells = visibleCells.intersect(visibleCellsWingY.toSet()).toMutableList()
 						visibleCellsWingY = visibleCellsWingY
 							.filterNot { it in listOf(wingCellX, wingCellY) }
 							.filter { it.value < 1 }
@@ -134,30 +135,47 @@ class NextStepXYWing(
 							.toSet()
 							.toMutableList()
 						// create one list from visibleCellsWingX and visibleCellsWingY
-						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY).toList()
+						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY.toSet()).toList()
 						if (cellsToWorkOn.isEmpty()) continue@forWingCellY
 						// we have found an y-wing with work to do
+						nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 						val candidatesPivot = formatCellMarks(pivotCell)
 						val candidatesPivotXY = "{$candidateX,$candidateY}"
 						val candidatesWingX = "{$candidateX,$candidateZ}"
 						val candidatesWingY = "{$candidateY,$candidateZ}"
 						when (hintLevel) {
-							HintLevels.LEVEL1 -> { nextStepText = strategyName }
-							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}" }
+							HintLevels.LEVEL1 -> {
+								nextStepText = strategyName
+							}
+							HintLevels.LEVEL2 -> {
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
+									,"$candidatesPivot + {$candidateZ}")
+							}
 							HintLevels.LEVEL3 -> {
-								nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-									"  XY = $candidatesPivotXY ➠ [${pivotCell.gridAddress}]\n" +
-									"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
-									"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n"
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
+									,"$candidatesPivot + {$candidateZ}")
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_pivot
+									,candidatesPivotXY, "[${pivotCell.gridAddress}]")
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_x
+									,candidatesWingX, "[${wingCellX.gridAddress}]")
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_y
+									,candidatesWingY, "[${wingCellY.gridAddress}]")
 								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
-								nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-									"  XY = $candidatesPivotXY ➠ [${pivotCell.gridAddress}]\n" +
-									"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
-									"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n" +
-									context.getString(R.string.hint_remove_candidate_from,"{$candidateZ}",getCellsGridAddress(cellsToWorkOn))
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
+									,"$candidatesPivot + {$candidateZ}")
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_pivot
+									,candidatesPivotXY, "[${pivotCell.gridAddress}]")
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_x
+									,candidatesWingX, "[${wingCellX.gridAddress}]")
+								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_y
+									,candidatesWingY, "[${wingCellY.gridAddress}]")
+								nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.TARGET] = cellsToWorkOn.map { it.rowIndex to it.columnIndex }
