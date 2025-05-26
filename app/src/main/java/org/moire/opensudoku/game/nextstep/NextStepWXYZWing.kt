@@ -67,12 +67,14 @@ class NextStepWXYZWing(
 	 *
 	 * Messages:
 	 *
-	 *   "WXYZ-Wing: {1,2,3,4} + {1}"
-	 *   " WXYZ = {1,2,3,4} ➠ [ r8c8 ]"
-	 *   " WZ = {2,1} ➠ [ r7c8 ]"
-	 *   " XZ = {3,1} ➠ [ r7c9 ]"
-	 *   " YZ = {4,1} ➠ [ r8c5 ]"
-	 *   " ✎ remove {1} from [ r8c9 ]"
+	 *   "WXYZ-Wing"
+	 *  " ⊞ Candidates Pivot , Z ➠ {2,3,4,5} , {2}"
+	 *  " ⊞ Pivot WXYZ ➠ {3,5,4,2} ➠ [ r5c6 ]"
+	 *  " ⊞ Wing W ➠ {3,2} ➠ [ r4c6 ]"
+	 *  " ⊞ Wing X ➠ {5,2} ➠ [ r1c6 ]"
+	 *  " ⊞ Wing Y ➠ {4,2} ➠ [ r6c5 ]"
+	 *  " ✎ remove candidate {2} from [ r6c6 ]"
+	 *
 	 */
 	private fun checkForWXYZWing(): Boolean {
 
@@ -138,8 +140,7 @@ class NextStepWXYZWing(
 				forCandidateZ@ for (candidateZ in wingCellW.centralMarks.marksValues) {
 					// wingCellW
 					// candidateZ
-					val candidateW = wingCellW.centralMarks.marksValues
-						.filter{ it != candidateZ }.first()
+					val candidateW = wingCellW.centralMarks.marksValues.first { it != candidateZ }
 
 					// cellList for wingX, could be in the box or row/column
 					val wingCellsRowBoxX = (wingCellsRow + wingCellsBox)
@@ -154,15 +155,13 @@ class NextStepWXYZWing(
 						.filter { it != wingCellW}
 						.filter { candidateZ in it.centralMarks.marksValues}
 						.filterNot { candidateW in it.centralMarks.marksValues}
-					val wingCellsMapX =
-						mapOf<HouseTypes, List<Cell>>(
+					val wingCellsMapX = mapOf(
 							HouseTypes.ROW to wingCellsRowBoxX,
-							HouseTypes.COL to wingCellsColBoxX
-						)
+							HouseTypes.COL to wingCellsColBoxX )
 
 					forListInWingCellsLists@ for (entry in wingCellsMapX.iterator()) {
 						val wingCellsHouseType = entry.key
-						var wingCellsX = entry.value
+						val wingCellsX = entry.value
 						if (wingCellsX.isEmpty())
 							continue@forListInWingCellsLists
 						if (wingCellsX.size < 2)
@@ -171,8 +170,8 @@ class NextStepWXYZWing(
 						// loop over cells for Wing X
 						forWingCellX@ for (wingCellX in wingCellsX) {
 							// wingCellW, candidateZ, candidateW, wingCellX
-							val candidateX = wingCellX.centralMarks.marksValues
-								.filter{ it != candidateZ }.first()
+							val candidateX =
+								wingCellX.centralMarks.marksValues.first { it != candidateZ }
 
 							val wingCellsY = wingCellsX
 								.filter { it != wingCellX}
@@ -183,8 +182,8 @@ class NextStepWXYZWing(
 							// loop over cells for Wing Y
 							forWingCellY@ for (wingCellY in wingCellsY) {
 								// wingCellW, candidateZ, candidateW, wingCellX, candidateX, wingCellY
-								val candidateY = wingCellY.centralMarks.marksValues
-									.filter{ it != candidateZ }.first()
+								val candidateY =
+									wingCellY.centralMarks.marksValues.first { it != candidateZ }
 
 								// pivot and wings W,X,Y found with common Z
 								val groupCells = listOf(pivotCell, wingCellW, wingCellX, wingCellY)
@@ -194,11 +193,12 @@ class NextStepWXYZWing(
 									.filter { it.centralMarks.hasNumber(candidateZ) }
 									.toSet().toList()
 								if (cellsToWorkOn.isEmpty()) continue@forWingCellY
+								nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 
 								// found cells where Z can be removed
 
 								//var regionCells = listOf<Cell>()
-								var regionCells = if (wingCellsHouseType  == HouseTypes.ROW) {
+								val regionCells = if (wingCellsHouseType  == HouseTypes.ROW) {
 									(pivotCell.sector!!.cells + pivotCell.row!!.cells).toSet()
 										.toList()
 								} else {
@@ -207,11 +207,11 @@ class NextStepWXYZWing(
 								}
 
 								// Cells with there candidates in 'right' order
-								var candidatesPivot = formatCellMarks(pivotCell)
-								var candidatesPivotWXYZ = formatCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
-								var candidatesWingW = formatCellMarks(listOf(candidateW,candidateZ))
-								var candidatesWingX = formatCellMarks(listOf(candidateX,candidateZ))
-								var candidatesWingY = formatCellMarks(listOf(candidateY,candidateZ))
+								val candidatesPivot = formatCellMarks(pivotCell)
+								val candidatesPivotWXYZ = formatCellMarks(listOf(candidateW,candidateX,candidateY,candidateZ))
+								val candidatesWingW = formatCellMarks(listOf(candidateW,candidateZ))
+								val candidatesWingX = formatCellMarks(listOf(candidateX,candidateZ))
+								val candidatesWingY = formatCellMarks(listOf(candidateY,candidateZ))
 
 								when (hintLevel) {
 									HintLevels.LEVEL1 -> {
@@ -219,16 +219,23 @@ class NextStepWXYZWing(
 									}
 
 									HintLevels.LEVEL2 -> {
-										nextStepText =
-											"$strategyName: $candidatesPivot + {$candidateZ}"
+										nextStepText = strategyName
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
+											,"$candidatesPivot , {$candidateZ}")
 									}
 
 									HintLevels.LEVEL3 -> {
-										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-											"  WXYZ = $candidatesPivotWXYZ ➠ [${pivotCell.gridAddress}]\n" +
-											"  WZ = $candidatesWingW ➠ [${wingCellW.gridAddress}]\n" +
-											"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
-											"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n"
+										nextStepText = strategyName
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
+											,"$candidatesPivot , {$candidateZ}")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_pivot
+											,candidatesPivotWXYZ , "[${pivotCell.gridAddress}]")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_w
+											,candidatesWingW, "[${wingCellW.gridAddress}]")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_x
+											,candidatesWingX, "[${wingCellX.gridAddress}]")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_y
+											,candidatesWingY, "[${wingCellY.gridAddress}]")
 										cellsToHighlight[HintHighlight.REGION] =
 											regionCells.map { it.rowIndex to it.columnIndex }
 										cellsToHighlight[HintHighlight.CAUSE] =
@@ -236,16 +243,18 @@ class NextStepWXYZWing(
 									}
 
 									HintLevels.LEVEL4 -> {
-										nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n" +
-											"  WXYZ = $candidatesPivotWXYZ ➠ [${pivotCell.gridAddress}]\n" +
-											"  WZ = $candidatesWingW ➠ [${wingCellW.gridAddress}]\n" +
-											"  XZ = $candidatesWingX ➠ [${wingCellX.gridAddress}]\n" +
-											"  YZ = $candidatesWingY ➠ [${wingCellY.gridAddress}]\n" +
-											context.getString(
-												R.string.hint_remove_candidate_from,
-												"{$candidateZ}",
-												getCellsGridAddress(cellsToWorkOn)
-											)
+										nextStepText = strategyName
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
+											,"$candidatesPivot , {$candidateZ}")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_pivot
+											,candidatesPivotWXYZ , "[${pivotCell.gridAddress}]")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_w
+											,candidatesWingW, "[${wingCellW.gridAddress}]")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_x
+											,candidatesWingX, "[${wingCellX.gridAddress}]")
+										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_y
+											,candidatesWingY, "[${wingCellY.gridAddress}]")
+										nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 										cellsToHighlight[HintHighlight.REGION] =
 											regionCells.map { it.rowIndex to it.columnIndex }
 										cellsToHighlight[HintHighlight.CAUSE] =
