@@ -368,7 +368,12 @@
 	<string name="hint_strategy_xy_wing_wing_x"> ⊞ Wing X ➠ %1$s ➠ %2$s</string>
 	<string name="hint_strategy_xy_wing_wing_y"> ⊞ Wing Y ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
-    <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
+    <string name="hint_strategy_wxyz_wing">WXYZ-Wing (basic)</string>
+	<string name="hint_strategy_wxyz_wing_candidates"> ⊞ Candidates Pivot , Z ➠ %1$s</string>
+	<string name="hint_strategy_wxyz_wing_pivot"> ⊞ Pivot WXYZ ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_wxyz_wing_wing_w"> ⊞ Wing W ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_wxyz_wing_wing_x"> ⊞ Wing X ➠ %1$s ➠ %2$s</string>
+	<string name="hint_strategy_wxyz_wing_wing_y"> ⊞ Wing Y ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_3n">Swordfish</string>
     <string name="hint_strategy_fish_basic_4n">Jellyfish</string>
