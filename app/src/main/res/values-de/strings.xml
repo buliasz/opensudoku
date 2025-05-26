@@ -295,7 +295,7 @@
     <string name="hint_strategy_claiming_triple">Locked Candidate Type 2 - Claiming Triple</string>
     <string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
-    <string name="hint_strategy_wxyz_wing">WXYZ-Wing</string>
+    <string name="hint_strategy_wxyz_wing">WXYZ-Wing (Basic)</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_3n">Swordfish (Schwertfisch)</string>
     <string name="hint_strategy_fish_basic_4n">Jellyfish (Qualle)</string>
@@ -319,8 +319,8 @@
     <string name="hint_strategy_turbot_crane">Turbot - Crane (Kranich)</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Verarbeitet: %s Rätsel.</item>
-        <item quantity="other">Verarbeitet: %s Rätsel.</item>
+        <item quantity="one">%s verarbeitetes Rätsel.</item>
+        <item quantity="other">%s verarbeitete Rätsel.</item>
     </plurals>
     <string name="hint_strategy_turbot_crane_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle">Empty Rectangle (Leeres Rechteck)</string>
@@ -357,7 +357,7 @@
     <string name="hint_remove_candidates_from">✎ lösche Kandidaten %1$s aus %2$s</string>
     <string name="corrupted_count">%d fehlerhafte Rätsel übersprungen</string>
     <string name="hint_strategy_bug">BUG</string>
-    <string name="hint_strategy_bug1_candidate">⊞ Kandidat➠ %1$s</string>
+    <string name="hint_strategy_bug1_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Zelle ➠ %1$s</string>
     <string name="puzzles_have_been_exported_with_corrupted">Export beendet. Es wurden %d defekte Rätsel nicht exportiert</string>
     <string name="operation_cancelled">Vorgang abgebrochen</string>
@@ -393,4 +393,15 @@
     <string name="hint_strategy_claiming_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="changes_in_v4_3_9">\t• Puzzle Editor fixes [Bart Uliasz]:\n\t\t• Fixed multiple puzzles crated on a new puzzle Save option usage\n\t\t• Fixed custom theme not being used in editor (Issue #107)\n\t\t• Fixed inconsistency in Save dialogs (Issue #127)\n\t• Fixed behaviour when user inputs current cell value (Issue #125) [Bart Uliasz]\n\t• Fixed physical keyboard value input did not enable highlighting of similar values [Bart Uliasz]\n\t• Fixed error on some devices that don\'t support ToneGenerator correctly [Bart Uliasz]\n\t• Fixed few other errors that would happen on rare occasions [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Joonas Reinholm]</string>
     <string name="changes_in_v4_3_7">\t• Neue Strategie: Empty Rectangle [Rainer Popella]\n\t• Verbesserung des Antwortzeitverhaltens der Anwendung [Bart Uliasz]\n\t• Fix: Import/export Problem bei Bildschirmdrehung und Abbruch des Zurück-Buttons [Bart Uliasz]\n\t• Fix: Aktualisierung der Ordnerliste [Bart Uliasz]\n\t• Übersetzung angepasst [Bart Uliasz]</string>
+    <string name="hint_strategy_xy_wing_candidates">⊞ Kandidaten XY+Z ➠ %1$s</string>
+    <string name="hint_strategy_xy_wing_pivot">⊞ Pivot XY ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_xy_wing_wing_x">⊞ Wing X ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_xy_wing_wing_y">⊞ Wing Y ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_pivot">⊞ Pivot WXYZ ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_x">⊞ Wing X ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_y">⊞ Wing Y ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_remote_pair_candidates">⊞ Kandidaten ➠ %1$s</string>
+    <string name="hint_strategy_wxyz_wing_candidates">⊞ Kandidaten Pivot , Z ➠ %1$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_w">⊞ Wing W ➠ %1$s ➠ %2$s</string>
+    <string name="changes_in_dev">\t• Räsel-Erfassung mittels Kamera [Bart Uliasz, Nik Clayton]</string>
 </resources>
