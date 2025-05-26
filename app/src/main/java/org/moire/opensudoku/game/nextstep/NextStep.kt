@@ -96,7 +96,7 @@
  *  	- Grouped 2-String Kite
  *  - rectangle elimination (includes empty rectangles)
  *  - simple colouring
- *  - wxyz-wings extended
+ *  - wxyz-wings extended, pivot cell with only 3 candidates
  *  - grouped 2-String Kite
  *  - BUG (Bi-value Universal Grave)
  *  	- BUG+2
