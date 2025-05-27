@@ -25,6 +25,7 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  *  The strategy "X-Wing" is implemented in the package "Fish Basic Group".
  *  It is a "Fish Basic Group" with size 2.
+ *
  */
 class NextStepFish2nXWing(
 	context: Context,
@@ -33,10 +34,7 @@ class NextStepFish2nXWing(
 {
 
 	override fun search(): Boolean {
-		// TODO: after testing the new function the old once can be removed
-		//return checkForFishBasicGroup(2)
-		if (checkForFishBasicGroup(2)) return true
-		return checkForXWing()
+		return checkForFishBasicGroup(2)
 	}
 
 }
