@@ -308,7 +308,7 @@
     <string name="privacy_policy">Tietosuojakäytäntö</string>
     <string name="hint_strategy_hidden_triple">Piilotetut kolmoset</string>
     <string name="hint_strategy_claiming_triple">Lukittu Kandidaatti Tyyppi 2 -Valtaavat kolmoset</string>
-    <string name="hint_strategy_wxyz_wing">WXYZ-siipi</string>
+    <string name="hint_strategy_wxyz_wing">WXYZ-Siipi (perus)</string>
     <string name="hint_strategy_fish_basic_6n">Valas</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ PerusSetti ➠ %1$s</string>
     <string name="hint_strategy_turbot_crane_row">⊞ Rivi ➠ %1$s ➠ %2$s</string>
@@ -405,4 +405,9 @@
     <string name="hint_strategy_remote_pair_candidates">⊞ Kandidaatit ➠ %1$s</string>
     <string name="hint_strategy_xy_wing_candidates">⊞ Kandidaatit XY+Z ➠ %1$s</string>
     <string name="hint_strategy_xy_wing_wing_y">⊞ Siipi Y ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_w">⊞ Siipi W ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_x">⊞ Siipi X ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_y">⊞ Siipi Y ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_wxyz_wing_candidates">⊞ Kandidaattien sarana , Z ➠ %1$s</string>
+    <string name="hint_strategy_wxyz_wing_pivot">⊞ Sarana WXYZ ➠ %1$s ➠ %2$s</string>
 </resources>
