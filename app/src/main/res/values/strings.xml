@@ -380,7 +380,9 @@
     <string name="hint_strategy_fish_basic_5n">Squirmbag or Starfish</string>
     <string name="hint_strategy_fish_basic_6n">Whale</string>
     <string name="hint_strategy_fish_basic_7n">Leviathan</string>
-    <string name="hint_strategy_fish_basic_base_set"> ⊞ BaseSet ➠ %1$s</string>
+	<string name="hint_strategy_fish_basic_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_fish_basic_cells"> ⊞ Cells ➠ %1$s</string>
+	<string name="hint_strategy_fish_basic_base_set"> ⊞ BaseSet ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_cover_set"> ⊞ CoverSet ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper">Turbot - Skyscraper</string>
     <string name="hint_strategy_turbot_skyscraper_base"> ⊞ Base ➠ %1$s ➠ %2$s</string>
