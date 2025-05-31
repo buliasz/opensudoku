@@ -393,6 +393,7 @@
     <string name="hint_strategy_turbot_2_string_kite_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane">Turbot - Crane</string>
+	<string name="hint_strategy_turbot_crane_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_turbot_crane_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>

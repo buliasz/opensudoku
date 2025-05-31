@@ -34,7 +34,8 @@ class NextStepTurbotCrane(
 	 *
 	 * Messages:
 	 *
-	 *  	"Turbot - Crane: {2}"
+	 *  	"Turbot - Crane"
+	 *  	" ⊞ Candidate ➠ {2}"
 	 *  	" ⊞ Box ➠ (b9) ➠ [ r9c9,r8c7 ]"
 	 *  	" ⊞ Row ➠ (r8) ➠ [ r8c7,r8c4 ]"
 	 *  	" ⊞ Column ➠ (c4) ➠ [ r8c4,r3c4 ]"
@@ -77,46 +78,47 @@ class NextStepTurbotCrane(
 				if (boxCells[0].columnIndex == boxCells[1].columnIndex) continue@forBox
 				// search for weak link in row/column
 				forWeakLinkInRow@ for (weakLinkInRow in listOf(true,false)) {
-					var cellNode1 = Cell()
-					var cellNode2 = Cell()
+					var cellNode1: Cell
+					var cellNode2: Cell
 					forNode2@ for (cell in boxCells) {
 						cellNode1 = cell
 						cellNode2 = boxCells.filterNot { it == cellNode1 }.first()
 						val line1 = if (weakLinkInRow) cellNode2.row else cellNode2.column
 						val weakLinkCells = line1!!.cells
-							.filter { cell -> cell != cellNode2 }
-							.filter { cell -> cell.value == 0 }
-							.filter { cell -> candidateX in cell.centralMarks.marksValues }
+							.filter { it != cellNode2 }
+							.filter { it.value == 0 }
+							.filter { candidateX in it.centralMarks.marksValues }
 							.toList()
 						if (weakLinkCells.isEmpty()) continue@forNode2 // 2x == special case
 						// search for second strong link in column/row
 						forStrongLink2@ for (cellNode3 in weakLinkCells) {
 							val line2 = if (weakLinkInRow) cellNode3.column else cellNode3.row
 							val strongLink2Cells = line2!!.cells
-								.filter { cell -> cell != cellNode3 }
-								.filter { cell -> cell.value == 0 }
-								.filter { cell -> candidateX in cell.centralMarks.marksValues }
+								.filter { it != cellNode3 }
+								.filter { it.value == 0 }
+								.filter { candidateX in it.centralMarks.marksValues }
 								.toList()
 							if (strongLink2Cells.size != 1) continue@forStrongLink2
 							val cellNode4 = strongLink2Cells.first()
 							// search for cells with removable candidate X
 							// cells seen by cellNode1 and cellNode4, without cellNode2 and cellNode3
 							val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(cellNode1,cellNode4))
-								.filter { cell -> cell != cellNode1 }
-								.filter { cell -> cell != cellNode2 }
-								.filter { cell -> cell != cellNode3 }
-								.filter { cell -> cell != cellNode4 }
-								.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
+								.filter { it != cellNode1 }
+								.filter { it != cellNode2 }
+								.filter { it != cellNode3 }
+								.filter { it != cellNode4 }
+								.filter { it.centralMarks.hasNumber(candidateX) }
 							if (cellsToRemoveX.isEmpty()) continue@forStrongLink2
 
 							// crane with needed user action found
+							nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX.toMutableList()
 
 							// setup regionCells
 							var regionCells = mutableListOf<Cell>()
 							regionCells.addAll(cellNode1.sector!!.cells)
 							if (weakLinkInRow) {
-								var mm = setOf(0,8)
-								mm = listOf(cellNode2,cellNode3).map{ it.columnIndex }.toSortedSet()
+								var mm: Set<Int> =
+									listOf(cellNode2,cellNode3).map{ it.columnIndex }.toSortedSet()
 								regionCells.addAll(cellNode2.row!!.cells
 									.filter { it.columnIndex >= mm.min() }
 									.filter { it.columnIndex <= mm.max() }
@@ -127,8 +129,7 @@ class NextStepTurbotCrane(
 									.filter { it.rowIndex <= mm.max() }
 								)
 							} else {
-								var mm = setOf(0,8)
-								mm = listOf(cellNode2,cellNode3).map{ it.rowIndex }.toSortedSet()
+								var mm: Set<Int> = listOf(cellNode2,cellNode3).map{ it.rowIndex }.toSortedSet()
 								regionCells.addAll(cellNode2.column!!.cells
 									.filter { it.rowIndex >= mm.min() }
 									.filter { it.rowIndex <= mm.max() }
@@ -143,82 +144,87 @@ class NextStepTurbotCrane(
 
 							// setup message
 							when (hintLevel) {
-
-								HintLevels.LEVEL1 -> { nextStepText = strategyName }
-
-								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {$candidateX}" }
-
+								HintLevels.LEVEL1 -> {
+									nextStepText = strategyName
+								}
+								HintLevels.LEVEL2 -> {
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(
+										R.string.hint_strategy_turbot_crane_candidate,
+										"{$candidateX}")
+								}
 								HintLevels.LEVEL3 -> {
-									nextStepText = "$strategyName: {$candidateX}\n"
-									nextStepText += context.getString(
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(
+										R.string.hint_strategy_turbot_crane_candidate,
+										"{$candidateX}")
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_turbot_crane_box,
 										"(b${cellNode1.sectorIndex+1})",
 										getCellsGridAddress(listOf(cellNode1,cellNode2))
-									) + "\n"
+									)
 									if (weakLinkInRow) {
-										nextStepText += context.getString(
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode2.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
-										) + "\n"
-										nextStepText += context.getString(
+										)
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode3.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
-										) + "\n"
+										)
 									} else {
-										nextStepText += context.getString(
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode2.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
-										) + "\n"
-										nextStepText += context.getString(
+										)
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode3.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
-										) + "\n"
+										)
 									}
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] =
 										listOf(cellNode1,cellNode2,cellNode3,cellNode4).map { it.rowIndex to it.columnIndex }
 								}
-
 								HintLevels.LEVEL4 -> {
-									nextStepText = "$strategyName: {$candidateX}\n"
-									nextStepText += context.getString(
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(
+										R.string.hint_strategy_turbot_crane_candidate,
+										"{$candidateX}")
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_turbot_crane_box,
 										"(b${cellNode1.sectorIndex+1})",
 										getCellsGridAddress(listOf(cellNode1,cellNode2))
-									) + "\n"
+									)
 									if (weakLinkInRow) {
-										nextStepText += context.getString(
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode2.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
-										) + "\n"
-										nextStepText += context.getString(
+										)
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode3.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
-										) + "\n"
+										)
 									} else {
-										nextStepText += context.getString(
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode2.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
-										) + "\n"
-										nextStepText += context.getString(
+										)
+										nextStepText += "\n" + context.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode3.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
-										) + "\n"
+										)
 									}
-									nextStepText += context.getString(
-										R.string.hint_remove_candidate_from,
-										"{$candidateX}",
-										getCellsGridAddress(cellsToRemoveX)
-									)
+									nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] =
