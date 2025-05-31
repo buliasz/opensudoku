@@ -410,4 +410,6 @@
     <string name="hint_strategy_wxyz_wing_wing_y">⊞ Siipi Y ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_wxyz_wing_candidates">⊞ Kandidaattien sarana , Z ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_pivot">⊞ Sarana WXYZ ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_fish_basic_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_fish_basic_cells">⊞ Solut ➠ %1$s</string>
 </resources>
