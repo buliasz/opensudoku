@@ -344,6 +344,12 @@
     <string name="hint_strategy_full_house">Last Digit</string>
     <string name="hint_strategy_naked_single">Naked Single</string>
     <string name="hint_strategy_hidden_single">Hidden Single</string>
+	<string name="hint_strategy_naked_group_candidates"> ⊞ Candidates ➠ %1$s</string>
+	<plurals name="hint_strategy_naked_group_house">
+		<item quantity="one"> ⊞ House ➠ %1$s</item>
+		<item quantity="other"> ⊞ Houses ➠ %1$s</item>
+	</plurals>
+	<string name="hint_strategy_naked_group_cells"> ⊞ Cells ➠ %1$s</string>
     <string name="hint_strategy_naked_pair">Naked Pair</string>
     <string name="hint_strategy_naked_triple">Naked Triple</string>
     <string name="hint_strategy_naked_quad">Naked Quad</string>
@@ -398,7 +404,8 @@
     <string name="hint_strategy_turbot_crane_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle">Empty Rectangle</string>
-    <string name="hint_strategy_empty_rectangle_pair"> ⊞ Pair ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_empty_rectangle_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_empty_rectangle_pair"> ⊞ Pair ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_box"> ⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle_cell"> ⊞ Cell ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_remote_pair">Remote Pair</string>
