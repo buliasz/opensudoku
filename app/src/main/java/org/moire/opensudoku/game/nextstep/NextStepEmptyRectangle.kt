@@ -67,13 +67,15 @@ class NextStepEmptyRectangle(
 	 *
 	 * Messages:
 	 *
-	 *		"Empty Rectangle (R): {7}"
+	 *		"Empty Rectangle (R)"
+	 *      " ⊞ Candidate ➠ {7}"
 	 *      " ⊞ Pair ➠ (r8) ➠ [r8c2,r8c6]"
 	 *      " ⊞ Box ➠ (c2) ➠ (b1) ➠ (r2)"
 	 *      " ⊞ Cell ➠ (r2) ➠ [ r2c6 ]"
 	 *      " ✎ remove {7} from [ r2c6 ]"
 	 *
 	 *		"Empty Rectangle (C): {9}"
+	 *      " ⊞ Candidate ➠ {9}"
 	 *      " ⊞ Pair ➠ (c2) ➠ [r5c2,r8c2]"
 	 *      " ⊞ Box ➠ (r5) ➠ (b6) ➠ (c7)"
 	 *      " ⊞ Cell ➠ (c7) ➠ [ r8c7 ]"
@@ -143,9 +145,9 @@ class NextStepEmptyRectangle(
 					if (pairLineCells[0].sectorIndex == pairLineCells[1].sectorIndex) continue@forPairLine
 
 					// find cells in cross line for each pair cells
-					var crossLinesCells =  ArrayList<List<Cell>>()
+					val crossLinesCells =  ArrayList<List<Cell>>()
 					for (pairCell in pairLineCells) {
-						var lineCells = (if (pairInRow) pairCell.column!!.cells else pairCell.row!!.cells)
+						val lineCells = (if (pairInRow) pairCell.column!!.cells else pairCell.row!!.cells)
 							.filter { cell -> cell.value == 0 }
 							.filter { cell -> candidateX in cell.centralMarks.marksValues }
 							.filter { cell -> cell.sectorIndex != pairCell.sectorIndex }
@@ -182,14 +184,17 @@ class NextStepEmptyRectangle(
 							if (cellC.value != 0) continue@forBox
 							if (!cellC.centralMarks.hasNumber(candidateX)) continue@forBox
 
+							// Empty Rectangle with action found
+
 							strategyName += if (pairInRow) " (R)" else " (C)"
+							nextStepActionRemoveCandidates[candidateX] = listOf(cellC).toMutableList()
 
 							// setup regionCells
 							var regionCells = mutableListOf<Cell>()
 							regionCells.addAll(board.getHousesSectors()[boxIndex].cells.toList())
 							if (pairInRow) {
-								var mm = setOf(0,8)
-								mm = listOf(pairCellA,pairCellB).map{ it.columnIndex }.toSortedSet()
+								var mm: Set<Int> =
+									listOf(pairCellA,pairCellB).map{ it.columnIndex }.toSortedSet()
 								regionCells.addAll(pairCellA.row!!.cells
 									.filter { it.columnIndex >= mm.min() }
 									.filter { it.columnIndex <= mm.max() }
@@ -210,8 +215,8 @@ class NextStepEmptyRectangle(
 									.filter { it.columnIndex <= mm.max() }
 								)
 							} else {
-								var mm = setOf(0,8)
-								mm = listOf(pairCellA,pairCellB).map{ it.rowIndex }.toSortedSet()
+								var mm: Set<Int> =
+									listOf(pairCellA,pairCellB).map{ it.rowIndex }.toSortedSet()
 								regionCells.addAll(pairCellA.column!!.cells
 									.filter { it.rowIndex >= mm.min() }
 									.filter { it.rowIndex <= mm.max() }
@@ -245,58 +250,63 @@ class NextStepEmptyRectangle(
 
 							// setup message
 							when (hintLevel) {
-
-								HintLevels.LEVEL1 -> { nextStepText = strategyName }
-
-								HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {$candidateX}" }
-
+								HintLevels.LEVEL1 -> {
+									nextStepText = strategyName
+								}
+								HintLevels.LEVEL2 -> {
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(
+										R.string.hint_strategy_empty_rectangle_candidate,
+										"{$candidateX}")
+								}
 								HintLevels.LEVEL3 -> {
-									nextStepText = "$strategyName: {$candidateX}\n"
-									nextStepText += context.getString(
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(
+										R.string.hint_strategy_empty_rectangle_candidate,
+										"{$candidateX}")
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_empty_rectangle_pair,
 										"(${(if (pairInRow) pairCellA.rowAddress else pairCellA.columnAddress)})",
 										getCellsGridAddress(listOf(pairCellA,pairCellB))
-									) + "\n"
-									nextStepText += context.getString(
+									)
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_empty_rectangle_box,
 										"(${(if (pairInRow) pairCellA.columnAddress else pairCellA.rowAddress)})",
 										"(${boxCellsLineA.first().sectorAddress})",
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
-									) + "\n"
-									nextStepText += context.getString(
+									)
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_empty_rectangle_cell,
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 										"[${cellC.gridAddress}]"
-									) + "\n"
+									)
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] =
 										causeCells.map { it.rowIndex to it.columnIndex }
 								}
-
 								HintLevels.LEVEL4 -> {
-									nextStepText = "$strategyName: {$candidateX}\n"
-									nextStepText += context.getString(
+									nextStepText = strategyName
+									nextStepText += "\n" + context.getString(
+										R.string.hint_strategy_empty_rectangle_candidate,
+										"{$candidateX}")
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_empty_rectangle_pair,
 										"(${(if (pairInRow) pairCellA.rowAddress else pairCellA.columnAddress)})",
 										getCellsGridAddress(listOf(pairCellA,pairCellB))
-									) + "\n"
-									nextStepText += context.getString(
+									)
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_empty_rectangle_box,
 										"(${(if (pairInRow) pairCellA.columnAddress else pairCellA.rowAddress)})",
 										"(${boxCellsLineA.first().sectorAddress})",
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
-									) + "\n"
-									nextStepText += context.getString(
+									)
+									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_empty_rectangle_cell,
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 										"[${cellC.gridAddress}]"
-									) + "\n"
-									nextStepText += context.getString(
-										R.string.hint_remove_candidate_from,
-										"{$candidateX}",
-										"[${cellC.gridAddress}]"
 									)
+									nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 									cellsToHighlight[HintHighlight.REGION] =
 										regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] =

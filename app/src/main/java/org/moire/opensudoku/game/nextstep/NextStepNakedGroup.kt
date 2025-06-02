@@ -44,27 +44,21 @@ open class NextStepNakedGroup(
 	 *
 	 * Message:
 	 *
-	 * 	- naked pair / locked pair
-	 * 			"Naked Pair: {1,3} -> (r4) / [r4c1,r4c4]"
-	 * 			"-> remove {1} from [r4c2,r4c9]"
-	 * 			"-> remove {3} from [r4c5,r4c9]"
-	 * 			"Locked Pair: {1,3} -> (r4,b4) / [r4c1,r4c3]"
-	 * 			"-> remove {1} from [r4c2,r4c9,r5c1]"
-	 * 			"-> remove {3} from [r4c5,r4c9]"
+	 * 	- naked ...
+	 * 		"Naked Pair"
+	 *  	" ⊞ Candidates ➠ {1,3}"
+	 *  	" ⊞ House ➠ (r4)"
+	 *  	" ⊞ Cells ➠ [ r4c1,r4c4 ]"
+	 *  	" ✎ remove {1} from [ r4c2,r4c9 ]"
+	 *  	" ✎ remove {3} from [ r4c5,r4c9 ]"
 	 *
-	 * 	- naked triple / locked triple
-	 * 			"Naked Triple: {1,2,3} -> (r4) / [r4c1,r4c2,r4c3]"
-	 * 			"-> remove {2} from [r4c5,r4c7]"
-	 * 			"-> remove {3} from [ r4c8 ]"
-	 * 			"Locked Triple: {1,2,3} -> (r4,b4) / [r4c1,r4c2,r4c3]"
-	 * 			"-> remove {1} from [r4c6,r4c9,r5c1]"
-	 * 			"-> remove {3} from [r4c5,r6c1]"
-	 *
-	 * 	- naked quads
-	 * 			"Naked Quad: {1,5,6,8} -> (b1) / [ r1c1,r2c1,r2c2,r3c1 ]"
-	 * 			"-> remove {5} from [ r1c2,r1c3,r2c3 ]"
-	 * 			"-> remove {6} from [ r2c3,r3c3 ]"
-	 * 			"-> remove {8} from [ r2c3 ]"
+	 * 	- locked ...
+	 * 		"Locked Pair"
+	 *  	" ⊞ Candidates ➠ {1,3}"
+	 *  	" ⊞ Houses ➠ (r4,b4)"
+	 *  	" ⊞ Cells ➠ [ r4c1,r4c3 ]"
+	 *  	" ✎ remove {1} from [ r4c2,r4c9,r5c1 ]"
+	 *  	" ✎ remove {3} from [ r4c5,r4c9 ]"
 	 *
 	 * Logic:
 	 *  1. search all possible candidates for the unsolved cells in a house
@@ -207,7 +201,8 @@ open class NextStepNakedGroup(
 						if (extraHouseFound) {
 							val extraCellsToWorkOn = extraCellsFound
 								.filter { it.value == 0 }
-								.filter { it.centralMarks.marksValues.intersect(groupCombination).isNotEmpty() }
+								.filter { it.centralMarks.marksValues.intersect(
+									groupCombination.toSet()).isNotEmpty() }
 							if (extraCellsToWorkOn.isNotEmpty()) {
 								regionCells.addAll(extraHouseCells.filter { it !in regionCells })
 								houseAdrList = "$houseAdr,$extraHousesAdr"
@@ -233,6 +228,10 @@ open class NextStepNakedGroup(
 
 					// user action needed
 
+					for ((candidate, cells) in removeDigitCellsMap.toSortedMap()) {
+						nextStepActionRemoveCandidates[candidate] = cells
+					}
+
 					val strategyName = if (groupTypeName=="Naked") {
 						when(groupSize) {
 							2 -> context.getString(R.string.hint_strategy_naked_pair)
@@ -251,25 +250,41 @@ open class NextStepNakedGroup(
 					val candidates = groupCombination.joinToString(",")
 
 					when(hintLevel) {
-
-						HintLevels.LEVEL1 -> { nextStepText = strategyName }
-
-						HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${candidates}}" }
-
+						HintLevels.LEVEL1 -> {
+							nextStepText = strategyName
+						}
+						HintLevels.LEVEL2 -> {
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_naked_group_candidates,
+								"{${candidates}}")
+						}
 						HintLevels.LEVEL3 -> {
-							nextStepText =  "$strategyName: {${candidates}}" +
-								" ➠ (${houseAdrList}) ➠ ${getCellsGridAddress(cellsFound)}"
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_naked_group_candidates,
+								"{${candidates}}")
+							nextStepText += "\n" + context.resources.getQuantityString(
+								R.plurals.hint_strategy_naked_group_house,((houseAdrList.length-1)),
+								"(${houseAdrList})")
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_naked_group_cells,
+								getCellsGridAddress(cellsFound))
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 						}
-
 						HintLevels.LEVEL4 -> {
-							nextStepText = "$strategyName: {${candidates}}" +
-								" ➠ (${houseAdrList}) ➠ ${getCellsGridAddress(cellsFound)}" + "\n"
-							for ((key, value) in removeDigitCellsMap.toSortedMap()) {
-								nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$key}",getCellsGridAddress(value))
-								nextStepText += "\n"
-							}
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_naked_group_candidates,
+								"{${candidates}}")
+							nextStepText += "\n" + context.resources.getQuantityString(
+								R.plurals.hint_strategy_naked_group_house,(houseAdrList.length-1),
+								"(${houseAdrList})")
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_naked_group_cells,
+								getCellsGridAddress(cellsFound))
+							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.TARGET] = removeDigitCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
