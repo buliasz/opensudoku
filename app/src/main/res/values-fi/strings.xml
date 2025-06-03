@@ -413,4 +413,11 @@
     <string name="hint_strategy_fish_basic_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_cells">⊞ Solut ➠ %1$s</string>
     <string name="hint_strategy_turbot_crane_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_naked_group_candidates">⊞ Kandidaatit ➠ %1$s</string>
+    <plurals name="hint_strategy_naked_group_house">
+        <item quantity="one">⊞ Talo ➠ %1$s</item>
+        <item quantity="other">⊞ Talot ➠ %1$s</item>
+    </plurals>
+    <string name="hint_strategy_naked_group_cells">⊞ Solut ➠ %1$s</string>
+    <string name="hint_strategy_empty_rectangle_candidate">⊞ Kandidaatti ➠ %1$s</string>
 </resources>
