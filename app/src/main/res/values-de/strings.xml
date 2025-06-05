@@ -404,4 +404,14 @@
     <string name="hint_strategy_wxyz_wing_candidates">⊞ Kandidaten Pivot , Z ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_wing_w">⊞ Wing W ➠ %1$s ➠ %2$s</string>
     <string name="changes_in_dev">\t• Räsel-Erfassung mittels Kamera [Bart Uliasz, Nik Clayton]</string>
+    <string name="hint_strategy_fish_basic_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_fish_basic_cells">⊞ Zellen ➠ %1$s</string>
+    <string name="hint_strategy_naked_group_candidates">⊞ Kandidaten ➠ %1$s</string>
+    <plurals name="hint_strategy_naked_group_house">
+        <item quantity="one">⊞ Haus ➠ %1$s</item>
+        <item quantity="other">⊞ Häuser ➠ %1$s</item>
+    </plurals>
+    <string name="hint_strategy_naked_group_cells">⊞ Zellen ➠ %1$s</string>
+    <string name="hint_strategy_turbot_crane_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_empty_rectangle_candidate">⊞ Kandidat ➠ %1$s</string>
 </resources>
