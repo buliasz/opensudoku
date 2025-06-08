@@ -34,11 +34,12 @@ class NextStepTurbot2StringKite(
 	 *
 	 * Messages:
 	 *
-	 *  	"Turbot - 2-string kite: {3}"
+	 *  	"Turbot - 2-string kite"
+	 *  	" ⊞ Candidate ➠ {3}"
 	 *  	" ⊞ Row ➠ (r8) ➠ [ r9c1.r9c5 ]"
 	 *  	" ⊞ Box ➠ (b8) ➠ [ r9c5,r8c4 ]"
 	 *  	" ⊞ Column ➠ (c4) ➠ [ r8c4,r2c4 ]"
-	 *   	" ✎ remove {3} from [ r2c1 ]"
+	 *   	" ✎ remove candidate {3} from [ r2c1 ]"
 	 *
 	 * Logic:
 	 *
@@ -81,7 +82,7 @@ class NextStepTurbot2StringKite(
 						.toList()
 					if (colCells.size != 2) continue@forCol // only 2 cells for the strong link
 					if (colCells[0].sectorIndex == colCells[1].sectorIndex) continue@forCol // not in the same box
-					if (rowCells.intersect(colCells).toList().isNotEmpty()) continue@forCol // no common cells
+					if (rowCells.intersect(colCells.toSet()).toList().isNotEmpty()) continue@forCol // no common cells
 					// search for cells in box and outside
 					var cellBR = Cell()
 					var cellBC = Cell()
@@ -121,27 +122,32 @@ class NextStepTurbot2StringKite(
 						}
 
 						HintLevels.LEVEL2 -> {
-							nextStepText =
-								"$strategyName: {$candidateX}"
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_turbot_2_string_kite_candidate,
+								"{$candidateX}")
 						}
 
 						HintLevels.LEVEL3 -> {
-							nextStepText = "$strategyName: {$candidateX}\n"
-							nextStepText += context.getString(
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_turbot_2_string_kite_candidate,
+								"{$candidateX}")
+							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
 								getCellsGridAddress(listOf(cellOR,cellBR))
-							) + "\n"
-							nextStepText += context.getString(
+							)
+							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
 								getCellsGridAddress(listOf(cellBR,cellBC))
-							) + "\n"
-							nextStepText += context.getString(
+							)
+							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
 								getCellsGridAddress(listOf(cellBC,cellOC))
-							) + "\n"
+							)
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] =
@@ -149,23 +155,26 @@ class NextStepTurbot2StringKite(
 						}
 
 						HintLevels.LEVEL4 -> {
-							nextStepText = "$strategyName: {$candidateX}\n"
-							nextStepText += context.getString(
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_turbot_2_string_kite_candidate,
+								"{$candidateX}")
+							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
 								getCellsGridAddress(listOf(cellOR,cellBR))
-							) + "\n"
-							nextStepText += context.getString(
+							)
+							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
 								getCellsGridAddress(listOf(cellBR,cellBC))
-							) + "\n"
-							nextStepText += context.getString(
+							)
+							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
 								getCellsGridAddress(listOf(cellBC,cellOC))
-							) + "\n"
-							nextStepText += getNextStepActionRemoveCandidatesAsText()
+							)
+							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] =

@@ -72,14 +72,14 @@ class NextStepEmptyRectangle(
 	 *      " ⊞ Pair ➠ (r8) ➠ [r8c2,r8c6]"
 	 *      " ⊞ Box ➠ (c2) ➠ (b1) ➠ (r2)"
 	 *      " ⊞ Cell ➠ (r2) ➠ [ r2c6 ]"
-	 *      " ✎ remove {7} from [ r2c6 ]"
+	 *      " ✎ remove candidate {7} from [ r2c6 ]"
 	 *
 	 *		"Empty Rectangle (C): {9}"
 	 *      " ⊞ Candidate ➠ {9}"
 	 *      " ⊞ Pair ➠ (c2) ➠ [r5c2,r8c2]"
 	 *      " ⊞ Box ➠ (r5) ➠ (b6) ➠ (c7)"
 	 *      " ⊞ Cell ➠ (c7) ➠ [ r8c7 ]"
-	 *      " ✎ remove {9} from [ r8c7 ]"
+	 *      " ✎ remove candidate {9} from [ r8c7 ]"
 	 *
 	 *
 	 * Logic:

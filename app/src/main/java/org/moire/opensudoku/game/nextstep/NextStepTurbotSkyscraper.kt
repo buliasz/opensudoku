@@ -34,14 +34,16 @@ class NextStepTurbotSkyscraper(
 	 *
 	 * Messages:
 	 *
-	 *  "Turbot - Skyscraper (R): {5}"
+	 *  "Turbot - Skyscraper (R)"
+	 *  " ⊞ Candidate ➠ {5}"
 	 *  " ⊞ Base ➠ (r8) ➠ [ r8c1.r8c4 ]"
 	 *  " ⊞ Walls ➠ (c1,c4)
 	 *  " ⊞ Roofs ➠ [r5c1,r4c4]"
 	 *	" ✎ remove {5} from (r4) ➠ [ r4c2 ]"
 	 * 	" ✎ remove {5} from (r5) ➠ [ r5c6 ]"
 	 *
-	 *  "Turbot - Skyscraper (C): {1}"
+	 *  "Turbot - Skyscraper (C)"
+	 *  " ⊞ Candidate ➠ {1}"
 	 *  " ⊞ Base ➠ (c9) ➠ [ r2c9,r7c9 ]"
 	 *  " ⊞ Walls ➠ (r2r7)
 	 *  " ⊞ Roofs ➠ [ r2c4,r7c5 ]"
@@ -99,8 +101,8 @@ class NextStepTurbotSkyscraper(
 		 */
 
 		val baseStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
-		var strategyName = baseStrategyName
-		var baseInRow = true
+		var strategyName: String
+		var baseInRow: Boolean
 
 		// loop over orientations Horizontal/Vertical
 		forOrientation@ for (orientation in listOf(HouseTypes.ROW, HouseTypes.COL)) {
@@ -115,7 +117,7 @@ class NextStepTurbotSkyscraper(
 			// loop over all possible candidates
 			forCandidateX@ for (candidateX in allowedDigits) {
 				// get all possible wall lines
-				var wallLines: ArrayList<List<Cell>> = ArrayList()
+				val wallLines: ArrayList<List<Cell>> = ArrayList()
 				var cntLinesWithX = 0
 				val houses = if (baseInRow)
 					board.getHousesColumns()
@@ -184,8 +186,7 @@ class NextStepTurbotSkyscraper(
 
 						var regionCells = mutableListOf<Cell>()
 						if (baseInRow) {
-							var mm = setOf(0,8)
-							mm = listOf(b1,b2).map{ it.columnIndex }.toSortedSet()
+							var mm: Set<Int> = listOf(b1,b2).map{ it.columnIndex }.toSortedSet()
 							regionCells.addAll(b1.row!!.cells
 								.filter { it.columnIndex >= mm.min() }
 								.filter { it.columnIndex <= mm.max() }
@@ -201,8 +202,7 @@ class NextStepTurbotSkyscraper(
 								.filter { it.rowIndex <= mm.max() }
 							)
 						} else {
-							var mm = setOf(0,8)
-							mm = listOf(b1,b2).map{ it.rowIndex }.toSortedSet()
+							var mm: Set<Int> = listOf(b1,b2).map{ it.rowIndex }.toSortedSet()
 							regionCells.addAll(b1.column!!.cells
 								.filter { it.rowIndex >= mm.min() }
 								.filter { it.rowIndex <= mm.max() }
@@ -230,28 +230,33 @@ class NextStepTurbotSkyscraper(
 							}
 
 							HintLevels.LEVEL2 -> {
-								nextStepText =
-									"$strategyName: {$candidateX}"
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_turbot_skyscraper_candidate,
+									"{$candidateX}")
 							}
 
 							HintLevels.LEVEL3 -> {
-								nextStepText = "$strategyName: {$candidateX}\n"
-								nextStepText += context.getString(
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_turbot_skyscraper_candidate,
+									"{$candidateX}")
+								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
 									getCellsGridAddress(listOf(b1,b2))
-								) + "\n"
-								nextStepText += context.getString(
+								)
+								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_turbot_skyscraper_walls,
 									if (baseInRow)
 										"(c${r1.columnIndex+1},c${r2.columnIndex+1})"
 									else
 										"(r${r1.rowIndex+1},r${r2.rowIndex+1})",
-								) + "\n"
-								nextStepText += context.getString(
+								)
+								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellsGridAddress(listOf(r1,r2))
-								) + "\n"
+								)
 								cellsToHighlight[HintHighlight.REGION] =
 									regionCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] =
@@ -259,24 +264,27 @@ class NextStepTurbotSkyscraper(
 							}
 
 							HintLevels.LEVEL4 -> {
-								nextStepText = "$strategyName: {$candidateX}\n"
-								nextStepText += context.getString(
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_turbot_skyscraper_candidate,
+									"{$candidateX}")
+								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
 									getCellsGridAddress(listOf(b1,b2))
-								) + "\n"
-								nextStepText += context.getString(
+								)
+								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_turbot_skyscraper_walls,
 									if (baseInRow)
 										"(c${r1.columnIndex+1},c${r2.columnIndex+1})"
 									else
 										"(r${r1.rowIndex+1},r${r2.rowIndex+1})",
-								) + "\n"
-								nextStepText += context.getString(
+								)
+								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellsGridAddress(listOf(r1,r2))
-								) + "\n"
-								nextStepText += getNextStepActionRemoveCandidatesAsText()
+								)
+								nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 								cellsToHighlight[HintHighlight.REGION] =
 									regionCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] =

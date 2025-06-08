@@ -190,12 +190,10 @@ abstract class NextStep( private val context: Context ) {
 	/** getNextStepActionRemoveCandidatesAsText
 	 * This function convert the action list to remove candidates to text.
 	*/
-	//TODO - implement this function in all strategies, it is the first step towards
-	//       a new button for level 4 "APPLY hint result"
-	//TODO - use in every subclass -> search for "string.hint_remove_candidate"
 	fun getNextStepActionRemoveCandidatesAsText(): String {
 		var text = ""
-		for (actionCandidate in nextStepActionRemoveCandidates.keys)
+		val actionCandidates = nextStepActionRemoveCandidates.keys.sorted()
+		for (actionCandidate in actionCandidates)
 		{
 			text += context.getString(
 				R.string.hint_remove_candidate_from,
@@ -205,7 +203,7 @@ abstract class NextStep( private val context: Context ) {
 						.toList()
 				)
 			)
-			if (actionCandidate != nextStepActionRemoveCandidates.keys.last()) {
+			if (actionCandidate != actionCandidates.last()) {
 				text += "\n"
 			}
 		}
