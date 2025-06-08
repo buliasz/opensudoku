@@ -48,26 +48,23 @@ open class NextStepHiddenGroup(
 	 *
 	 * Messages:
 	 *
-	 * 		"Hidden Pair: {2,4} -> (c3) / [ r4c3,r5c3 ]"
-	 * 		"-> remove 3 from [ r5c3 ]"
-	 * 		"-> remove 5 from [ r4c3 ]"
-	 * 		"-> remove 6 from [ r4c3,r5c3 ]"
-	 * 		"-> remove 7 from [ r5c3 ]"
+	 * 		"Hidden Pair"
+	 *  	" ⊞ Candidates ➠ {2,4}"
+	 *  	" ⊞ House ➠ (c3)"
+	 *  	" ⊞ Cells ➠ [ r4c3,r5c3 ]"
+	 * 		" ✎ remove candidate {3} from [ r5c3 ]"
+	 * 		" ✎ remove candidate {5} from [ r4c3 ]"
+	 * 		" ✎ remove candidate {6} from [ r4c3,r5c3 ]"
+	 * 		" ✎ remove candidate {7} from [ r5c3 ]"
 	 *
-	 * 		"Hidden Triple: {2,4,5} -> (b7) / [ r8c2,r9c2,r9c3 ]"
-	 * 		"-> remove 1 from [ r9c2 ]"
-	 * 		"-> remove 6 from [ r9c3 ]"
-	 *
-	 *		"Hidden Quad: {2,4,5,8} -> (b8) / [ r7c5,r7c6,r8c5r8c6 ]"
-	 *		"-> remove {3} from [ r7c5 ]"
-	 *		"-> remove {6} from [ r7c5,r8c5 ]"
-	 *
+	 * 		Hidden Triple ... see Hidden Pair
+	 *		Hidden Quad ...  see Hidden Pair
 	 *
 	 */
 	protected fun checkForHiddenGroup(groupSize: Int): Boolean {
 
 		if (groupSize < 2 || groupSize > 4) {
-			error("groupSize must be between 2 and 4")
+			//error("groupSize must be between 2 and 4")
 			return false
 		}
 
@@ -136,6 +133,7 @@ open class NextStepHiddenGroup(
 							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf())
 							removeCells.add(cell)
 							removeCellsMap[candidate] = removeCells
+							nextStepActionRemoveCandidates[candidate] = removeCells
 						}
 					}
 
@@ -144,21 +142,44 @@ open class NextStepHiddenGroup(
 					if (removeCellsMap.isNotEmpty()) {
 						// User can remove candidates
 						val msgValues = "{${groupCombination.joinToString(",")}}"
-						val msgCells = "(${houseType.houseAdr(houseCells.cells[0])}) / ${getCellsGridAddress(cellsFound)}"
+						val msgHouse = "(${houseType.houseAdr(houseCells.cells[0])})"
+						val msgCells = getCellsGridAddress(cellsFound)
 						when (hintLevel) {
-							HintLevels.LEVEL1 -> { nextStepText = strategyName }
-							HintLevels.LEVEL2 -> { nextStepText = "$strategyName: $msgValues" }
+							HintLevels.LEVEL1 -> {
+								nextStepText = strategyName
+							}
+							HintLevels.LEVEL2 -> {
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_candidates,
+									msgValues)
+							}
 							HintLevels.LEVEL3 -> {
-								nextStepText =  "$strategyName: $msgValues \u27A0 $msgCells"
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_candidates,
+									msgValues)
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_house,
+									msgHouse)
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_cells,
+									msgCells)
 								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
-								nextStepText = "$strategyName: $msgValues \u27A0 $msgCells\n"
-								removeCellsMap.forEach { (number, cells) ->
-									nextStepText += context.getString(R.string.hint_remove_candidate_from,"{$number}",getCellsGridAddress(cells))
-									nextStepText += "\n"
-								}
+								nextStepText = strategyName
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_candidates,
+									msgValues)
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_house,
+									msgHouse)
+								nextStepText += "\n" + context.getString(
+									R.string.hint_strategy_hidden_group_cells,
+									msgCells)
+								nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.TARGET] = removeCellsMap.values.flatten().map { it.rowIndex to it.columnIndex }
