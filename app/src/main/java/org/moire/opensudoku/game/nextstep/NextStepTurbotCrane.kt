@@ -39,7 +39,7 @@ class NextStepTurbotCrane(
 	 *  	" ⊞ Box ➠ (b9) ➠ [ r9c9,r8c7 ]"
 	 *  	" ⊞ Row ➠ (r8) ➠ [ r8c7,r8c4 ]"
 	 *  	" ⊞ Column ➠ (c4) ➠ [ r8c4,r3c4 ]"
-	 *  	" ✎ remove {2} from [ r3c9 ]"
+	 *  	" ✎ remove candidate {2} from [ r3c9 ]"
 	 *
 	 * Logic:
 	 *

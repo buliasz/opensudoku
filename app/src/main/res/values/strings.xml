@@ -358,6 +358,9 @@
     <string name="hint_strategy_hidden_pair">Hidden Pair</string>
     <string name="hint_strategy_hidden_triple">Hidden Triple</string>
     <string name="hint_strategy_hidden_quad">Hidden Quad</string>
+	<string name="hint_strategy_hidden_group_candidates"> ⊞ Candidates ➠ %1$s</string>
+	<string name="hint_strategy_hidden_group_house"> ⊞ House ➠ %1$s</string>
+	<string name="hint_strategy_hidden_group_cells"> ⊞ Cells ➠ %1$s</string>
     <string name="hint_strategy_pointing_pair">Locked Candidate Type 1 - Pointing Pair</string>
     <string name="hint_strategy_pointing_triple">Locked Candidate Type 1 - Pointing Triple</string>
 	<string name="hint_strategy_pointing_candidate"> ⊞ Candidate ➠ %1$s</string>
@@ -391,10 +394,12 @@
 	<string name="hint_strategy_fish_basic_base_set"> ⊞ BaseSet ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_cover_set"> ⊞ CoverSet ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper">Turbot - Skyscraper</string>
+	<string name="hint_strategy_turbot_skyscraper_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_base"> ⊞ Base ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_skyscraper_walls"> ⊞ Walls ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_roofs"> ⊞ Roofs ➠ %1$s</string>
     <string name="hint_strategy_turbot_2_string_kite">Turbot - 2-String Kite</string>
+	<string name="hint_strategy_turbot_2_string_kite_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_turbot_2_string_kite_row"> ⊞ Row ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_box"> ⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col"> ⊞ Column ➠ %1$s ➠ %2$s</string>
