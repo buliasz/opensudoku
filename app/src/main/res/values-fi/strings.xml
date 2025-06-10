@@ -420,4 +420,9 @@
     </plurals>
     <string name="hint_strategy_naked_group_cells">⊞ Solut ➠ %1$s</string>
     <string name="hint_strategy_empty_rectangle_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_cells">⊞ Solut ➠ %1$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_house">⊞ Talo ➠ %1$s</string>
+    <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_candidates">⊞ Kandidaatit ➠ %1$s</string>
 </resources>
