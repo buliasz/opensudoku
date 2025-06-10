@@ -34,8 +34,12 @@ class NextStepNakedSingle(
 	 * Find a cell with only one candidate
 	 *
 	 * Message:
-	 * 			"Naked Single: {5} -> [ r5c2 ]"
-	 * 			"-> enter value {5} into [ r5c2 ]"
+	 *
+	 * 		"Naked Single"
+	 *  	" ⊞ Candidate ➠ {5}"
+	 *  	" ⊞ Cell ➠ [ r5c2 ]"
+	 * 		" ✎ enter value {5} into [ r5c2 ]"
+	 *
 	 */
 	private fun checkForNakedSingle(): Boolean {
 
@@ -43,22 +47,39 @@ class NextStepNakedSingle(
 			house.forEach forEachCell@{ cell ->
 				if (cell.value > 0) return@forEachCell // cell has already a value
 				if (cell.centralMarks.marksValues.size != 1) return@forEachCell // not only one candidate
-				val candidates = cell.centralMarks.marksValues
+				val actionCandidate = cell.centralMarks.marksValues.first()
+				nextStepActionSetValues[actionCandidate] = mutableListOf(cell)
 				val strategyName = context.getString(R.string.hint_strategy_naked_single)
 				when(hintLevel) {
-					HintLevels.LEVEL1 -> { nextStepText = strategyName }
-					HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${candidates[0]}}" }
+					HintLevels.LEVEL1 -> {
+						nextStepText = strategyName
+					}
+					HintLevels.LEVEL2 -> {
+						nextStepText = strategyName
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_naked_single_candidate,
+							"{$actionCandidate}")
+					}
 					HintLevels.LEVEL3 -> {
-						nextStepText =  "$strategyName: {${candidates[0]}}" +
-							" \u27A0 [${cell.gridAddress}]"
+						nextStepText = strategyName
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_naked_single_candidate,
+							"{$actionCandidate}")
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_naked_single_cell,
+							"[${cell.gridAddress}]")
 						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
-						nextStepText =  "$strategyName: {${candidates[0]}}" +
-							" \u27A0 [${cell.gridAddress}]" + "\n" +
-							context.getString(R.string.hint_enter_value_into,
-								"{${candidates[0]}}", "[${cell.gridAddress}]")
+						nextStepText = strategyName
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_naked_single_candidate,
+							"{$actionCandidate}")
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_naked_single_cell,
+							"[${cell.gridAddress}]")
+						nextStepText += "\n" + getNextStepSetValuesAsText()
 						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
