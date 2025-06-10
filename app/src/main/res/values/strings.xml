@@ -342,8 +342,15 @@
     <string name="hint_remove_candidates_from"> ✎ remove candidates %1$s from %2$s</string>
     <string name="hint_replace_value"> ✎ replace %1$s with %2$s</string>
     <string name="hint_strategy_full_house">Last Digit</string>
+	<string name="hint_strategy_full_house_value"> ⊞ Value ➠ %1$s</string>
+	<string name="hint_strategy_full_house_house"> ⊞ House ➠ %1$s</string>
     <string name="hint_strategy_naked_single">Naked Single</string>
+	<string name="hint_strategy_naked_single_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_naked_single_cell"> ⊞ Cell ➠ %1$s</string>
     <string name="hint_strategy_hidden_single">Hidden Single</string>
+	<string name="hint_strategy_hidden_single_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_hidden_single_house"> ⊞ House ➠ %1$s</string>
+	<string name="hint_strategy_hidden_single_cell"> ⊞ Cell ➠ %1$s</string>
 	<string name="hint_strategy_naked_group_candidates"> ⊞ Candidates ➠ %1$s</string>
 	<plurals name="hint_strategy_naked_group_house">
 		<item quantity="one"> ⊞ House ➠ %1$s</item>
@@ -421,6 +428,7 @@
     <string name="hint_strategy_bug">BUG</string>
     <string name="hint_strategy_bug1_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell"> ⊞ Cell ➠ %1$s</string>
+	<string name="hint_strategy_bug1_cells_involved"> ⊞ Cells involved ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_candidates"> ⊞ UR-Candidates ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_cells"> ⊞ UR-Cells ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1">Unique Rectangle Type 1 (unique corner)</string>

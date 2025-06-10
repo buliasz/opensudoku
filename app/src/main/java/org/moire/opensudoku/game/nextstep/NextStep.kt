@@ -160,7 +160,7 @@ abstract class NextStep( private val context: Context ) {
 	 * It contains for each candidate (-number) the cells, where it should be removed.
 	 * Is the variable empty, then there is nothing to REMOVE.
 	 */
-	var nextStepActionRemoveCandidates = mutableMapOf<Int, MutableList<Cell>>() //TODO use in every subclass
+	var nextStepActionRemoveCandidates = mutableMapOf<Int, MutableList<Cell>>()
 		protected set
 
 	/** cellsToHighlight
@@ -187,9 +187,28 @@ abstract class NextStep( private val context: Context ) {
 	 */
 	abstract fun search(): Boolean
 
+	/** getNextStepSetValuesAsText
+	 * This function convert the action list to set values to text.
+	*/
+	fun getNextStepSetValuesAsText(): String {
+		var text = ""
+		val setValues = nextStepActionSetValues.keys.sorted()
+		for (setValue in setValues)
+		{
+			text += context.getString(R.string.hint_enter_value_into,
+				"{$setValue}",
+				getCellsGridAddress( nextStepActionSetValues[setValue]!!.toList() )
+			)
+			if (setValue != setValues.last()) {
+				text += "\n"
+			}
+		}
+		return text
+	}
+
 	/** getNextStepActionRemoveCandidatesAsText
 	 * This function convert the action list to remove candidates to text.
-	*/
+	 */
 	fun getNextStepActionRemoveCandidatesAsText(): String {
 		var text = ""
 		val actionCandidates = nextStepActionRemoveCandidates.keys.sorted()
@@ -209,7 +228,6 @@ abstract class NextStep( private val context: Context ) {
 		}
 		return text
 	}
-
 
 	/*
 	 * helper

@@ -34,8 +34,10 @@ class NextStepFullHouse(
 	 * Find last cell in a house (row, column or box) without a value
 	 *
 	 * Message:
-	 * 			"Full House: {4} -> (b5)"
-	 * 		    "-> enter value {4} into [ r5c5 ]"
+	 * 		"Last Digit"
+	 *  	" ⊞ Value ➠ {4}"
+	 *  	" ⊞ House ➠ (b5)"
+	 * 		" ✎ enter value {4} into [ r5c5 ]"
 	 */
 	private fun checkForFullHouse(): Boolean {
 
@@ -55,20 +57,38 @@ class NextStepFullHouse(
 				if (cellsToCheck.size != 1) continue@forHouse
 				val emptyCell = cellsToCheck.elementAt(0)
 				val strategyName = context.getString(R.string.hint_strategy_full_house)
+				val setValue = emptyCell.solution
+				nextStepActionSetValues[setValue] = mutableListOf(emptyCell)
 				when(hintLevel) {
-					HintLevels.LEVEL1 -> { nextStepText = strategyName }
-					HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${emptyCell.solution}}" }
+					HintLevels.LEVEL1 -> {
+						nextStepText = strategyName
+					}
+					HintLevels.LEVEL2 -> {
+						nextStepText = strategyName
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_full_house_value,
+							"{$setValue}")
+					}
 					HintLevels.LEVEL3 -> {
-						nextStepText = "$strategyName: {${emptyCell.solution}}" +
-							" \u27A0 (${houseType.houseAdr(emptyCell)})"
+						nextStepText = strategyName
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_full_house_value,
+							"{$setValue}")
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_full_house_house,
+							"(${houseType.houseAdr(emptyCell)})")
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
-						nextStepText = "$strategyName: {${emptyCell.solution}}" +
-							" \u27A0 (${houseType.houseAdr(emptyCell)})" + "\n" +
-							context.getString(R.string.hint_enter_value_into,
-								"{${emptyCell.solution}}", "[${emptyCell.gridAddress}]")
+						nextStepText = strategyName
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_full_house_value,
+							"{$setValue}")
+						nextStepText += "\n" + context.getString(
+							R.string.hint_strategy_full_house_house,
+							"(${houseType.houseAdr(emptyCell)})")
+						nextStepText += "\n" + getNextStepSetValuesAsText()
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }

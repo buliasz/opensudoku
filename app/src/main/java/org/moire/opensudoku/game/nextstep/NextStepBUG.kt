@@ -52,10 +52,11 @@ class NextStepBUG(
 	 *
 	 * Messages:
 	 *
-	 *  "BUG (+1): {1}"
-	 *  " ⊞ Candidate ➠ {1}"
-	 *  " ⊞ Cell ➠ [ r1c1 ]"
-	 * 	" ✎ enter value {1} into [ r1c1 ]"
+	 *  "BUG (+1): {4}"
+	 *  " ⊞ Candidate ➠ {4}"
+	 *  " ⊞ Cell ➠ [ r3c4 ]"
+	 *  " ⊞ Cells involved ➠ [ r2c5,r3c4,r3c6,r3c8,r6c4,r7c4 ]"
+	 * 	" ✎ enter value {4} into [ r3c4 ]"
 	 *
 	 * Logic:
 	 *
@@ -101,36 +102,43 @@ class NextStepBUG(
 
 		// all check done -> valid BUG+1 found
 
-		var regionCells = mutableListOf<Cell>() // hole board -> no display needed
+		val regionCells = mutableListOf<Cell>() // hole board -> no display needed
 		// causeCells
-		var targetCells = mutableListOf(targetCell)
+		val targetCells = mutableListOf(targetCell)
+
+		nextStepActionSetValues[targetCandidate] = mutableListOf(targetCell)
 
 		when(hintLevel) {
 			HintLevels.LEVEL1 -> {
 				nextStepText = strategyName
 			}
 			HintLevels.LEVEL2 -> {
-				nextStepText = "$strategyName: {$targetCandidate}"
+				nextStepText = strategyName
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
+					,"{$targetCandidate}")
 			}
 			HintLevels.LEVEL3 -> {
-				nextStepText = "$strategyName: {$targetCandidate}\n"
-				nextStepText += context.getString(R.string.hint_strategy_bug1_candidate
-					,"{$targetCandidate}") + "\n"
-				nextStepText += context.getString(R.string.hint_strategy_bug1_cell
-					, "[${targetCell.gridAddress}]" ) + "\n"
+				nextStepText = strategyName
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
+					,"{$targetCandidate}")
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cell
+					, "[${targetCell.gridAddress}]" )
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cells_involved
+					, getCellsGridAddress(causeCells.toSet().sortedBy { it.gridAddress }.toList()) )
 				cellsToHighlight[HintHighlight.REGION] =
 					regionCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.CAUSE] =
 					causeCells.map { it.rowIndex to it.columnIndex }
 			}
 			HintLevels.LEVEL4 -> {
-				nextStepText = "$strategyName: {$targetCandidate}\n"
-				nextStepText += context.getString(R.string.hint_strategy_bug1_candidate
-					,"{$targetCandidate}") + "\n"
-				nextStepText += context.getString(R.string.hint_strategy_bug1_cell
-					, "[${targetCell.gridAddress}]" ) + "\n"
-				nextStepText += context.getString(R.string.hint_enter_value_into
-					,"{$targetCandidate}" ,"[${targetCell.gridAddress}]" ) + "\n"
+				nextStepText = strategyName
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
+					,"{$targetCandidate}")
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cell
+					, "[${targetCell.gridAddress}]" )
+				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cells_involved
+					, getCellsGridAddress(causeCells.toSet().sortedBy { it.gridAddress }.toList()) )
+				nextStepText += "\n" + getNextStepSetValuesAsText()
 				cellsToHighlight[HintHighlight.REGION] =
 					regionCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.CAUSE] =
@@ -145,7 +153,7 @@ class NextStepBUG(
 	/** checkPuzzle4BUG
 	 *  check for that all candidate occurs only twice, exclude the candidates in the target cells
 	 */
-	fun checkPuzzle4BUG(targetCandidate: Int, targetCell: Cell): Boolean {
+	private fun checkPuzzle4BUG(targetCandidate: Int, targetCell: Cell): Boolean {
 
 		forHouseType@ for ( houseType in HouseTypes.entries) {
 			val houses = when (houseType) {
@@ -179,7 +187,7 @@ class NextStepBUG(
 	/** findTargetCandidate4BUG1
 	 * check for each candidate of the target cell the count in each house of the target cell
 	 */
-	fun findTargetCandidate4BUG1(targetCell: Cell): Pair<Int, List<Cell>> {
+	private fun findTargetCandidate4BUG1(targetCell: Cell): Pair<Int, List<Cell>> {
 		val candidateHouseAdrMap = mutableMapOf<Int, MutableList<Cell>>()
 		for (candidate in targetCell.centralMarks.marksValues) {
 			for (houseType in HouseTypes.entries) {

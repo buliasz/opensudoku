@@ -36,8 +36,11 @@ class NextStepHiddenSingle(
 	 * The cell with this single candidate can contain more than one other candidates.
 	 *
 	 * Message:
-	 * 			"Hidden Single: {5} -> (r5) / [ r5c2 ]"
-	 * 			"-> enter value {5} into [ r5c2 ]"
+	 * 		"Hidden Single"
+	 *  	" ⊞ Candidate ➠ {5}"
+	 *  	" ⊞ House ➠ (r5)"
+	 *  	" ⊞ Cell ➠ [ r5c2 ]"
+	 * 		" ✎ enter value {5} into [ r5c2 ]"
 	 *
 	 * How to search:
 	 *  Create a list with the count of all candidate numbers for a house.
@@ -74,29 +77,52 @@ class NextStepHiddenSingle(
 				val numberCountMapSingle = numberCountMap.filter { it.value == 1 }
 				if (numberCountMapSingle.isNotEmpty()) {
 					val strategyName = context.getString(R.string.hint_strategy_hidden_single)
-					val candidate = numberCountMapSingle.keys.toIntArray()[0]
-					val cell = numberCellMap[candidate]!!
+					val actionCandidate = numberCountMapSingle.keys.toIntArray()[0]
+					val actionCell = numberCellMap[actionCandidate]!!
+					nextStepActionSetValues[actionCandidate] = mutableListOf(actionCell)
 					when(hintLevel) {
-						HintLevels.LEVEL1 -> { nextStepText = strategyName }
-						HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${candidate}}" }
+						HintLevels.LEVEL1 -> {
+							nextStepText = strategyName
+						}
+						HintLevels.LEVEL2 -> {
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_candidate,
+								"{$actionCandidate}")
+						}
 						HintLevels.LEVEL3 -> {
-							nextStepText =  "$strategyName: {${candidate}}" +
-								" \u27A0 (${houseType.houseAdr(cell)}) / [${cell.gridAddress}]"
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_candidate,
+								"{$actionCandidate}")
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_house,
+								"(${houseType.houseAdr(actionCell)})")
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_cell,
+								"[${actionCell.gridAddress}]")
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
-								.filterNot { it == cell }
+								.filterNot { it == actionCell }
 								.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = listOf(actionCell).map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
-							nextStepText =  "$strategyName: {${candidate}}" +
-								" \u27A0 (${houseType.houseAdr(cell)}) / [${cell.gridAddress}]" + "\n" +
-								context.getString(R.string.hint_enter_value_into,
-									"{${candidate}}", "[${cell.gridAddress}]")
+							nextStepText = strategyName
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_candidate,
+								"{$actionCandidate}")
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_house,
+								"(${houseType.houseAdr(actionCell)})")
+							nextStepText += "\n" + context.getString(
+								R.string.hint_strategy_hidden_single_cell,
+								"[${actionCell.gridAddress}]")
+							nextStepText += "\n" + getNextStepSetValuesAsText()
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
-								.filterNot { it == cell }
+								.filterNot { it == actionCell }
 								.map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-							cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.CAUSE] = listOf(actionCell).map { it.rowIndex to it.columnIndex }
+							cellsToHighlight[HintHighlight.TARGET] = listOf(actionCell).map { it.rowIndex to it.columnIndex }
 						}
 					}
 					return true
