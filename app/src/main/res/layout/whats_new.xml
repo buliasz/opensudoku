@@ -33,7 +33,25 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
-			android:autoLink="all"
+			android:gravity="center_horizontal"
+			android:text="4.4.7"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText" />
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:gravity="fill_horizontal"
+			android:text="@string/changes_in_v4_4_7"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
 			android:gravity="center_horizontal"
 			android:text="IN DEVELOPMENT"
 			android:textStyle="bold"
@@ -65,7 +83,6 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="6dp"
-			android:autoLink="all"
 			android:gravity="fill_horizontal"
 			android:text="@string/changes_in_v4_4_6"
 			/>
@@ -75,9 +92,8 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
-			android:autoLink="all"
 			android:gravity="center_horizontal"
-			android:text="4.4.5"
+			android:text="4.4"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText" />
 
@@ -86,9 +102,8 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="6dp"
-			android:autoLink="all"
 			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_5"
+			android:text="@string/changes_in_v4_4"
 			/>
 
 		<TextView
@@ -96,9 +111,8 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
-			android:autoLink="all"
 			android:gravity="center_horizontal"
-			android:text="4.4.4"
+			android:text="4.3"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText" />
 
@@ -107,198 +121,8 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="6dp"
-			android:autoLink="all"
 			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_4"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.4.3"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_3"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.4.2"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_2"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.4.1"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_1"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.4.0"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_0"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.3.11"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_3_11"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.3.9"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_3_9"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.3.8"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_3_8"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.3.7"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_3_7"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:autoLink="all"
-			android:gravity="center_horizontal"
-			android:text="4.3.6"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:autoLink="all"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_3_6"
+			android:text="@string/changes_in_v4_3"
 			/>
 
 		<TextView
