@@ -323,19 +323,16 @@
         <item quantity="other">Tuotiin %d uutta pulmaa.</item>
     </plurals>
     <string name="help_text"><b>Näppäimistöohje</b> Käytä hiirtä navigoidaksesi haluttuun soluun ja paina sitten numeroa näppäimistöllä syöttääksesi arvon. Jos haluat tehdä apumerkinnän, paina numeron kanssa Alt-näppäintä (ensisijaiselle merkinnälle) tai Shift-näppäintä (toissijaiselle merkinnälle, jos käytössä).\n<b>Syöttötilat</b> Voit vaihtaa useiden syöttötilojen välillä käyttäen näytön oikeassa alakulmassa olevaa painiketta. Voit myös poistaa minkä tahansa syöttötilan käytöstä pelin asetuksista, ja se piilotetaan pelin ajaksi.\n<b>Ikkuna-syöttötila</b> Ikkuna avautuu joka kerta, kun napautat solua. Voit muokata solun sisältöä käyttäen ilmestyvää dialogia.\n<b>Sijoita solun napautuksella -syöttötila</b> Valitse ensin numero painamalla ja sijoita se sitten kohdesoluun napauttamalla sitä.\n<b>Valitse solu ja syötä -syöttötila</b> Painikkeet toimivat kuten normaalissa näppäimistössä.\nPaina kynäpainikkeita missä tahansa syöttötilassa käyttääksesi tai poistaaksesi käytöstä apumerkintöjen muokkaustilan.</string>
-    <string name="changes_in_v4_3_6">\t• Uusi käännos suomeksi! [Joonas Reinholm]\n\t• Uusi käännös tamiliksi! [தமிழ்நேரம் (anishprabu.t)]\n\t• Päivityksiä \"Tietoja\" sekä \"Mitä uutta\" dialogeihin [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Óscar García Amor]</string>
     <string name="full_change_log">Muutoslokin koko version edellisille versioille saatavilla CHANGELOG.md -tiedostossa internetissä:</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Laatikko ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <plurals name="puzzle_processed_status">
         <item quantity="one">Prosessoitiin %s pulma.</item>
         <item quantity="other">Prosessoitiin %s pulmaa.</item>
     </plurals>
-    <string name="changes_in_v4_3_8">\t• Pienoispäivitys käynnistysongelmiin [Bart Uliasz]\n\t• Nopeutettu kansiolistaa suurten pulmasettien yhteydessä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Óscar García Amor]</string>
     <string name="hint_strategy_empty_rectangle">Tyhjä Suorakulmio</string>
     <string name="puzzle_already_saved">Pulma on jo tallennettu</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Solu ➠ %1$s ➠ %2$s</string>
     <string name="in_order_to_create_your_own_puzzle">Luodaksesi oman pulmasi, valitse tämä toiminto kohdekansiosta johon haluat tallentaa uuden pulman.</string>
-    <string name="changes_in_v4_3_7">\t• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n\t• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n\t• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisinpainonäppäimellä korjattu [Bart Uliasz]\n\t• Kansiolistan päivityskorjaus [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz]</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Pari ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_wrong_value">Väärä arvo</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Solu ➠ %1$s</string>
@@ -347,12 +344,20 @@
     <string name="hint_add_candidate_into">✎ Lisää kandidaatti %1$s kohtaan %2$s</string>
     <string name="hint_remove_candidate_from">✎ Poista kandidaatti %1$s kohdasta %2$s</string>
     <string name="hint_replace_value">✎ Korvaa kohta %1$s kohdalla %2$s</string>
-    <string name="changes_in_v4_3_9">\t• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n\t• Korjattiin käytös, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n\t• Korjattiin samojen arvojen korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n\t• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n\t• Korjattiin muutamia muita harvinaisia virheitä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Joonas Reinholm]</string>
     <string name="fill_in_marks_option">\"Täytä ensisijaiset apumerkinnät\" valikkovalinta</string>
     <string name="hint_strategy_remote_pair_houses">⊞ Ketjutalot ➠ %1$s</string>
     <string name="hint_strategy_remote_pair">Kaukainen Pari</string>
-    <string name="changes_in_v4_3_11">\t• Ratkaisijan virheenkorjaus [Bart Uliasz]\n\t• Lisättiin ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n\t• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n\t• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n\t• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
-    <string name="changes_in_v4_4_0">\t• Uusi SUID (Sudokun Uniikki ID) minkä tahansa kelvollisen pulman tunnistamiseen. Sen voi kopioida leikepöydälle (paina pulmaa pitkään kopioidaksesi sen listasta) sekä liittää leikepöydältä (kansiossa tai sisäänrakennetussa pulmamuokkaajassa) [Bart Uliasz]\n\t• Uusi \"Vinkki\" strategia (Kaukainen pari, BUGI: Kaksoisarvon Universaali Hauta) [Rainer Popella]\n\t• Uusi \"Pelaa satunnainen ratkaisematon pulma\" painike jos jatkettavaa pulmaa ei ole [ReisMiner]\n\t• Varoitus mahdottomista pulmista [Bart Uliasz]\n\t• Näppäimistön käyttöliittymän muutoksia [Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz, Joonas Reinholm, Libor Rejč, Rainer Popella]</string>
+    <string name="changes_in_v4_3">\t• Uusi käännos suomeksi! [Joonas Reinholm]\n\t• Uusi käännös tamiliksi! [தமிழ்நேரம் (anishprabu.t)]\n\t• Päivityksiä \"Tietoja\" sekä \"Mitä uutta\" dialogeihin [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Óscar García Amor]\n
+    \t• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n\t• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n\t• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisinpainonäppäimellä korjattu [Bart Uliasz]\n\t• Kansiolistan päivityskorjaus [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz]\n
+    \t• Pienoispäivitys käynnistysongelmiin [Bart Uliasz]\n\t• Nopeutettu kansiolistaa suurten pulmasettien yhteydessä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Óscar García Amor]\n
+    \t• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n\t• Korjattiin käytös, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n\t• Korjattiin samojen arvojen korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n\t• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n\t• Korjattiin muutamia muita harvinaisia virheitä [Bart Uliasz]\n\t• Käännöspäivityksiä [Bart Uliasz, Joonas Reinholm]\n
+    \t• Ratkaisijan virheenkorjaus [Bart Uliasz]\n\t• Lisättiin ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n\t• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n\t• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n\t• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
+    <string name="changes_in_v4_4">\t• Uusia \"Vinkki\" strategioita (Uniikki Suorakulmio 1, 2 ja 5) [Rainer Popella]\n\t• Liuta virheenkorjauksia sekä parannuksia [Bart Uliasz]\n\t• Käyttöliittymän päivityksiä [Bart Uliasz]\n\t• Käännöksien päivityksiä [AndyRn.t.me, Bart Uliasz, Lula Bye]\n
+    \t• Useiden virheekorjauksien pienoispäivitys [Bart Uliasz]\n
+    \t• Uusi \"Vinkki\" strategia (Uniikki Suorakulmio Tyyppi 4) [Rainer Popella]\n\t• Virheenkorjauksia sekä parannuksia [Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz, Libor Rejč]\n
+    \t• DB-virheen korjauksen pienoispäivitys [Bart Uliasz]\n
+    \t• Liuta virheenkorjauksia [Bart Uliasz]\n
+    \t• Uusi SUID (Sudokun Uniikki ID) minkä tahansa kelvollisen pulman tunnistamiseen. Sen voi kopioida leikepöydälle (paina pulmaa pitkään kopioidaksesi sen listasta) sekä liittää leikepöydältä (kansiossa tai sisäänrakennetussa pulmamuokkaajassa) [Bart Uliasz]\n\t• Uusi \"Vinkki\" strategia (Kaukainen pari, BUGI: Kaksoisarvon Universaali Hauta) [Rainer Popella]\n\t• Uusi \"Pelaa satunnainen ratkaisematon pulma\" painike jos jatkettavaa pulmaa ei ole [ReisMiner]\n\t• Varoitus mahdottomista pulmista [Bart Uliasz]\n\t• Näppäimistön käyttöliittymän muutoksia [Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz, Joonas Reinholm, Libor Rejč, Rainer Popella]</string>
     <string name="puzzle_value_suid">SUID (Sudokun uniikki ID)</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Ketjusolut ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Kaukainen pari ➠ %1$s</string>
@@ -362,9 +367,7 @@
     <string name="hint_strategy_bug1_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Solu ➠ %1$s</string>
     <string name="highlight_wrong_values">Korosta väärän numeron sisältävät solut</string>
-    <string name="changes_in_v4_4_4">\t• DB-virheen korjauksen pienoispäivitys [Bart Uliasz]</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ US-Kandidaatit ➠ %1$s</string>
-    <string name="changes_in_v4_4_1">\t• Uusia \"Vinkki\" strategioita (Uniikki Suorakulmio 1, 2 ja 5) [Rainer Popella]\n\t• Liuta virheenkorjauksia sekä parannuksia [Bart Uliasz]\n\t• Käyttöliittymän päivityksiä [Bart Uliasz]\n\t• Käännöksien päivityksiä [AndyRn.t.me, Bart Uliasz, Lula Bye]</string>
     <string name="changes_in_dev">\t• Pulman skannaaminen kameraa käyttäen [Bart Uliasz, Nik Clayton]</string>
     <string name="hint_strategy_pointing_extra">⊞ Laatikko %1$s ➠ Rivi %2$s</string>
     <string name="hint_strategy_claiming_extra">⊞ Rivi %1$s ➠ Laatikko %2$s</string>
@@ -392,14 +395,11 @@
     <string name="hint_strategy_unique_rectangle_type_5_extra_text">⊞ Lävistäjä-Solut ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_6_extra_text">⊞ Rajoitettu kandidaatti ➠ %1$s</string>
     <string name="changes_in_v4_4_6">\t• Uusia \"Vinkki\" strategioita (Uniikki Suorakulmio tyypit 6 ja 7) [Rainer Popella]\n\t• Uusi käännös romaniaksi! [Dragos Miron]\n\t• Uusi päänäytön asetusvalinta lokien tallentamiseksi [Bart Uliasz]\n\t• Virheenkorjauksia [Bart Uliasz]\n\t• Käännöksien päivityksiä [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
-    <string name="changes_in_v4_4_5">\t• Liuta virheenkorjauksia [Bart Uliasz]</string>
     <string name="save_logs">Tallenna virheenkorjauslokeja</string>
     <string name="logs_saved">Virheenkorjauslokit tallennettu</string>
     <string name="operation_cancelled">Operaatio keskeytetty</string>
     <string name="puzzles_have_been_exported_with_corrupted">Vienti toteutettiin, mutta valitettavasti %d pulmaa oli korruptoitunut ja ne ohitettiin</string>
     <string name="corrupted_count">Ohitettiin %d korruptoitunutta peliä</string>
-    <string name="changes_in_v4_4_2">\t• Useiden virheekorjauksien pienoispäivitys [Bart Uliasz]</string>
-    <string name="changes_in_v4_4_3">\t• Uusi \"Vinkki\" strategia (Uniikki Suorakulmio Tyyppi 4) [Rainer Popella]\n\t• Virheenkorjauksia sekä parannuksia [Bart Uliasz]\n\t• Käännösten päivityksiä [Bart Uliasz, Libor Rejč]</string>
     <string name="hint_strategy_xy_wing_pivot">⊞ Sarana XY ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_xy_wing_wing_x">⊞ Siipi X ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_remote_pair_candidates">⊞ Kandidaatit ➠ %1$s</string>

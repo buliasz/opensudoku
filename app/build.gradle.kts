@@ -25,8 +25,8 @@ android {
 		applicationId = "org.moire.opensudoku"
 		minSdk = 26
 		targetSdk = 34
-		versionCode = 20250430
-		versionName = "4.4.6"
+		versionCode = 20250610
+		versionName = "4.4.7"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables.useSupportLibrary = true
@@ -96,10 +96,6 @@ dependencies {
 	// GitHub. Gradle source dependencies do not support specifying a git ref or tag, so for
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
 	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
-
-	// dependencies needed for Sudoku scanning
-	implementation("org.opencv:opencv:4.11.0") // camera view
-	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
 
 	testImplementation(kotlin("test"))
 	testImplementation("io.kotest:kotest-assertions-core:5.9.1")
