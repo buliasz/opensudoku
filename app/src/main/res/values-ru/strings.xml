@@ -314,7 +314,7 @@
     <string name="hint_strategy_fish_basic_4n">Медуза</string>
     <string name="hint_strategy_turbot_2_string_kite">Turbot - Двухстропный воздушный змей</string>
     <string name="hint_strategy_fish_basic_2n">X-крыло</string>
-    <string name="changes_in_dev">\t• Puzzle scanning using camera [Bart Uliasz, Nik Clayton]</string>
+    <string name="changes_in_dev">• Puzzle scanning using camera [Bart Uliasz, Nik Clayton]</string>
     <string name="invalid_puzzle">Неправильная головоломка</string>
     <string name="pref_selected_summary">Индикатор фокуса выбранных ячеек</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ УП кандидаты ➠ %1$s</string>
@@ -358,25 +358,16 @@
     <string name="pref_touched_summary">Ячейки в «выборном перекрестии»</string>
     <string name="app_features">Возможности:\n\t• Без рекламы\n\t• Головоломки могут быть скачаны из интернета, введены вручную или сгенерированы на домашней странице проекта\n\t• Статистика игр (потраченное время, ошибки)\n\t• Подсказки следующего шага с несколькими предложениями по стратегиям\n\t• Импорт в файл и экспорт из него\n\t• Различные темы оформления, включая пользовательский редактор темы\n\t• Несколько режимов ввода (удобная для пальцев цифровая клавиатура, всплывашка, клавиатура и т.д.)\n\t• Двойные пометки\n...и многое другое.</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Угловая-Ячейка ➠ %1$s</string>
-    <string name="changes_in_v4_4">\t• New \"Hint\" strategies (Unique Rectangle 1, 2 and 5) [Rainer Popella]\n\t• Bunch of bugfixes and improvements [Bart Uliasz]\n\t• UI updates [Bart Uliasz]\n\t• Translations updates [AndyRn.t.me, Bart Uliasz, Lula Bye]\n
-    \t• Several bugs hotfix version [Bart Uliasz]\n
-    \t• New \"Hint\" strategy (Unique Rectangle type 4) [Rainer Popella]\n\t• Bugfixes and improvements [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Libor Rejč]\n
-    \t• DB issue hotfix [Bart Uliasz]\n
-    \t• Bunch of bugfixes [Bart Uliasz]\n
-    \t• New SUID (Sudoku Unique ID) to identify any valid puzzle. You can copy it to clipboard (long-press puzzle to copy from list) and paste (within a folder or in the built-in puzzle editor) [Bart Uliasz]\n\t• New \"Hint\" strategies (Remote Pair, BUG: Bi-value Universal Grave) [Rainer Popella]\n\t• New \"Play random unsolved puzzle\" button if there\'s no resume [ReisMiner]\n\t• Unsolvable puzzle alert [Bart Uliasz]\n\t• Keyboard UI changes [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Joonas Reinholm, Libor Rejč, Rainer Popella]</string>
+    <string name="changes_in_v4_4">• New \"Hint\" strategies: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 and 5 [Rainer Popella]\n• New \"Play random unsolved puzzle\" button if there\'s no resume [ReisMiner]\n• New SUID (Sudoku Unique ID) to identify any valid puzzle. You can copy it to clipboard (long-press puzzle to copy from list) and paste (within a folder or in the built-in puzzle editor) [Bart Uliasz]\n• Bugfixes and improvements [Bart Uliasz]\n• UI updates [Bart Uliasz]\n• Translations updates [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
     <string name="hint_strategy_unique_rectangle_type_1">Уникальный Прямоугольник Тип 1 (уникальный уголок)</string>
     <string name="home_page_label">Домашняя страница</string>
     <string name="error_could_not_find_puzzle_in_database">Ошибка: Не удалось найти головоломку в базе данных.</string>
     <string name="import_strategy_sync">Синхронизация: используется для сохранения головоломок, состояния прогресса и истории</string>
     <string name="import_strategy_sync_name">Синхронизация</string>
-    <string name="changes_in_v4_3">\t• New translation to Finnish! [Joonas Reinholm]\n\t• New translation to Tamil! [தமிழ்நேரம் (anishprabu.t)]\n\t• Updated \"About\" and \"What\'s new\" dialogs [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Óscar García Amor]\n
-    \t• New \"Hint\" strategy (Empty Rectangle) [Rainer Popella]\n\t• Application responsiveness improved [Bart Uliasz]\n\t• Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n\t• Folder list update fix [Bart Uliasz]\n\t• Translations updates [Bart Uliasz]\n
-    \t• Hotfix startup issues [Bart Uliasz]\n\t• Speed up folder list with big sets of puzzles [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Óscar García Amor]\n
-    \t• Puzzle Editor fixes [Bart Uliasz]:\n\t\t• Fixed multiple puzzles crated on a new puzzle Save option usage\n\t\t• Fixed custom theme not being used in editor (Issue #107)\n\t\t• Fixed inconsistency in Save dialogs (Issue #127)\n\t• Fixed behaviour when user inputs current cell value (Issue #125) [Bart Uliasz]\n\t• Fixed physical keyboard value input did not enable highlighting of similar values [Bart Uliasz]\n\t• Fixed error on some devices that don\'t support ToneGenerator correctly [Bart Uliasz]\n\t• Fixed few other errors that would happen on rare occasions [Bart Uliasz]\n\t• Translations updates [Bart Uliasz, Joonas Reinholm]\n
-    \t• Solver bugfix [Bart Uliasz]\n\t• Added alert when player starts playing an unsolvable puzzle [Bart Uliasz]\n\t• Settings UI improvements [Bart Uliasz]\n\t• Code refactors [Bart Uliasz, Rainer Popella]\n\t• Translations updates [Bart Uliasz, Joonas Reinholm, Rainer Popella]</string>
+    <string name="changes_in_v4_3">• New \"Empty Rectangle\" \"Hint\" strategy [Rainer Popella]\n• New translation to Finnish! [Joonas Reinholm]\n• New translation to Tamil! [தமிழ்நேரம் (anishprabu.t)]\n• New alert when player starts playing an unsolvable puzzle [Bart Uliasz]\n• Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n• Puzzle Editor fixes [Bart Uliasz]:\n\t• Fixed multiple puzzles crated on a new puzzle Save option usage\n\t• Fixed custom theme not being used in editor (Issue #107)\n\t• Fixed inconsistency in Save dialogs (Issue #127)\n• Fixed behaviour when user inputs current cell value (Issue #125) [Bart Uliasz]\n• Fixed physical keyboard value input did not enable highlighting of similar values [Bart Uliasz]\n• Fixed error on some devices that don\'t support ToneGenerator correctly [Bart Uliasz]\n• Solver fixes [Bart Uliasz]\n• Application responsiveness improved [Bart Uliasz]\n• Updated \"About\" and \"What\'s new\" dialogs [Bart Uliasz]\n• Settings UI improvements [Bart Uliasz]\n• Code refactors [Bart Uliasz, Rainer Popella]\n• Translations updates [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="hint_strategy_unique_rectangle_type_3">Уникальный Прямоугольник Тип 3 (уникальное подмножество)</string>
     <string name="operation_cancelled">Операция отменена</string>
-    <string name="changes_in_v4_4_6">\t• New Hint strategy (Unique Rectangle types 6 and 7) [Rainer Popella]\n\t• New translation to Romanian! [Dragos Miron]\n\t• New title screen menu option to save Logs [Bart Uliasz]\n\t• Bugfixes [Bart Uliasz]\n\t• Translations updates [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
+    <string name="changes_in_v4_4_6">• New Hint strategies: Unique Rectangle types 6 and 7 [Rainer Popella]\n• New translation to Romanian! [Dragos Miron]\n• New title screen menu option to save Logs [Bart Uliasz]\n• Bugfixes [Bart Uliasz]\n• Translations updates [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
     <string name="logs_saved">Журнал отладки сохранён</string>
     <string name="save_logs">Сохранять журнал отладки</string>
     <string name="challenge">Испытание</string>
@@ -406,4 +397,5 @@
     <string name="audio_service_is_not_available">Служба аудио не доступна</string>
     <string name="hint_strategy_claiming_pair">Требовательная пара</string>
     <string name="full_change_log">Полный журнал изменений предыдущих версий доступен в CHANGELOG.md:</string>
+    <string name="changes_in_v4_4_7">• New \"Hint\" strategy (Unique Rectangle type 3) [Rainer Popella] \n• Existing \"Hint\" strategies improvements [Rainer Popella] \n• Bugfixes and code improvements [ILikeYourHat] \n• Translations updates [AndyRn.t.me, Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
 </resources>
