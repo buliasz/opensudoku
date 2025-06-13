@@ -364,7 +364,7 @@
     <string name="save_logs">Debug-Protokolle speichern</string>
     <string name="logs_saved">Debug-Protokolle gespeichert</string>
     <string name="hint_strategy_unique_rectangle_cells">⊞ UR-Zellen ➠ %1$s</string>
-    <string name="changes_in_v4_3">• New \"Empty Rectangle\" \"Hint\" strategy [Rainer Popella]\n• Neue Übersetzung in Finisch! [Joonas Reinholm]\n• Neue Übersetzung in Tamil! [தமிழ்நேரம் (anishprabu.t)]\n• New alert when player starts playing an unsolvable puzzle [Bart Uliasz]\n• Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n• Puzzle Editor fixes [Bart Uliasz]:\n\t• Fixed multiple puzzles crated on a new puzzle Save option usage\n\t• Fixed custom theme not being used in editor (Issue #107)\n\t• Fixed inconsistency in Save dialogs (Issue #127)\n• Fixed behaviour when user inputs current cell value (Issue #125) [Bart Uliasz]\n• Fixed physical keyboard value input did not enable highlighting of similar values [Bart Uliasz]\n• Fixed error on some devices that don\'t support ToneGenerator correctly [Bart Uliasz]\n• Solver fixes [Bart Uliasz]\n• Application responsiveness improved [Bart Uliasz]\n• Update der Dialoge \"About\" und \"What\'s new\" [Bart Uliasz]\n• Settings UI improvements [Bart Uliasz]\n• Code refactors [Bart Uliasz, Rainer Popella]\n• Updates von Übersetzungen [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
+    <string name="changes_in_v4_3">• Neue \"Hinweis\"-Strategie \"Empty Rectangle\" [Rainer Popella]\n• Neue Übersetzung in Finnisch! [Joonas Reinholm]\n• Neue Übersetzung in Tamil! [தமிழ்நேரம் (anishprabu.t)]\n• Neue Warnmeldung wenn ein Spieler ein unlösbares Rätsel startet [Bart Uliasz]\n• Behebung von Problemen bei der Drehung des Bildschirmes und des Zurück-Buttons [Bart Uliasz]\n• Behebung von Problemen mit dem Rätseleditors [Bart Uliasz]:\n\t• Speichern von neuen Rätseln\n\t• Benutzung von eigenen Themes im Editor (Issue #107)\n\t• Behebung von Problem im Speicher-Dialog (Issue #127)\n• Behebung von Problemen bei der Eingabe von Werten in die aktuelle Zelle (Issue #125) [Bart Uliasz]\n• Über die physikalische Tastatur kann jetzt die Hervorhebung von gleichen Werte eingeschaltet werden [Bart Uliasz]\n• Behebung von Problemen mit dem Tongenerator bei einigen Gerätetypen [Bart Uliasz]\n• Behebung von Problem mit dem Solver [Bart Uliasz]\n• Application responsiveness improved [Bart Uliasz]\n• Update der Dialoge \"About\" und \"What\'s new\" [Bart Uliasz]\n• Verbesserung des Userinterfaces für die Einstellungen [Bart Uliasz]\n• Überarbeitung des Sourcecodes [Bart Uliasz, Rainer Popella]\n• Übersetzungen [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Eck-Zelle ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_2">Unique Rectangle Type 2 (unique side)</string>
     <string name="hint_strategy_unique_rectangle_type_3">Unique Rectangle Type 3 (unique subset)</string>
@@ -410,4 +410,20 @@
     <string name="hint_strategy_naked_group_cells">⊞ Zellen ➠ %1$s</string>
     <string name="hint_strategy_turbot_crane_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_empty_rectangle_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_house">⊞ Haus ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_candidates">⊞ Kandidaten ➠ %1$s</string>
+    <string name="changes_in_v4_4_6">• Neue \"Hinweis\"-Strategien: Unique Rectangle types 6 and 7 [Rainer Popella]\n• Neue Übersetzung: Rumänisch! [Dragos Miron]\n• Neue Option \"Speichere Logs\" in Startbildschirm [Bart Uliasz]\n• Fehlerbehebungen [Bart Uliasz]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
+    <string name="hint_strategy_full_house_house">⊞ Haus ➠ %1$s</string>
+    <string name="hint_strategy_naked_single_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_naked_single_cell">⊞ Zelle ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_cell">⊞ Zelle ➠ %1$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_cells">⊞ Zellen ➠ %1$s</string>
+    <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_full_house_value">⊞ Zahl ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_house">⊞ Haus ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_bug1_cells_involved">⊞ beteiligte Zellen ➠ %1$s</string>
+    <string name="changes_in_v4_4_7">• neue \"Hinweis\"-Strategie (Unique Rectangle type 3) [Rainer Popella]\n• Vorhandene \"Hinweis\"-Strategien verbessert [Rainer Popella]\n• Fehlerbebungen und Code-Verbesserungen [ILikeYourHat]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
+    <string name="changes_in_v4_4">• Neue \"Hinweis\"-Strategien: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 and 5 [Rainer Popella]\n• Neuer Button um ein zufälliges Rätsel zu starten, wenn kein Rätsel fortgesetzt werden kann [ReisMiner]\n• Neue SUID (Sudoku Unique ID) zur Kennzeichnung eines gültigen Rätsels. Kann bei Copy und Paste genutzt werden.[Bart Uliasz]\n• Fehlerbehebungen und Verbesserungen [Bart Uliasz]\n• Updates des Userinterfaces [Bart Uliasz]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
 </resources>
