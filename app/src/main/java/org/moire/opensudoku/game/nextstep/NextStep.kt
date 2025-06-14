@@ -152,7 +152,7 @@ abstract class NextStep( private val context: Context ) {
 	 * It contains for each value the cells, where it should be set.
 	 * Is the variable empty, then there is nothing to SET.
 	 */
-	var nextStepActionSetValues = mutableMapOf<Int, MutableList<Cell>>() //TODO use in every subclass
+	var nextStepActionSetValues = mutableMapOf<Int, MutableList<Cell>>()
 		protected set
 
 	/** nextStepActionRemoveCandidates
