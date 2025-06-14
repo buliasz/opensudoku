@@ -433,6 +433,8 @@
     <string name="hint_strategy_unique_rectangle_cells"> ⊞ UR-Cells ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1">Unique Rectangle Type 1 (unique corner)</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text"> ⊞ Corner-Cell ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_1m">Unique Rectangle Type 1- (incomplete unique corner)</string>
+	<string name="hint_strategy_unique_rectangle_type_1m_extra_text"> ⊞ Corner-Cell ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_2">Unique Rectangle Type 2 (unique side)</string>
     <string name="hint_strategy_unique_rectangle_type_2_extra_text"> ⊞ Side-Cells ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_3">Unique Rectangle Type 3 (unique subset)</string>
