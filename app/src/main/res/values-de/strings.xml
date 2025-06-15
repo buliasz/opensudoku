@@ -426,4 +426,6 @@
     <string name="hint_strategy_bug1_cells_involved">⊞ beteiligte Zellen ➠ %1$s</string>
     <string name="changes_in_v4_4_7">• neue \"Hinweis\"-Strategie (Unique Rectangle type 3) [Rainer Popella]\n• Vorhandene \"Hinweis\"-Strategien verbessert [Rainer Popella]\n• Fehlerbebungen und Code-Verbesserungen [ILikeYourHat]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_4">• Neue \"Hinweis\"-Strategien: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 and 5 [Rainer Popella]\n• Neuer Button um ein zufälliges Rätsel zu starten, wenn kein Rätsel fortgesetzt werden kann [ReisMiner]\n• Neue SUID (Sudoku Unique ID) zur Kennzeichnung eines gültigen Rätsels. Kann bei Copy und Paste genutzt werden.[Bart Uliasz]\n• Fehlerbehebungen und Verbesserungen [Bart Uliasz]\n• Updates des Userinterfaces [Bart Uliasz]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
+    <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Eckzelle ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_1m">Unique Rectangle Type 1- (incomplete unique corner)</string>
 </resources>
