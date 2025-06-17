@@ -49,7 +49,7 @@
     <string name="reset_puzzle_confirm">Sei sicuro di voler reimpostare i rompicapi selezionati?</string>
     <string name="reset_puzzle">Reimposta rompicapo</string>
     <string name="delete_puzzle">Elimina rompicapo</string>
-    <string name="filter_active">Filtrato: %s</string>
+    <string name="filter_active">Mostra solo: %s</string>
     <string name="undo">Annulla</string>
     <string name="clear_all_marks">Rimuovi tutte le note</string>
     <string name="fill_in_marks">Riempi le note valide</string>
@@ -66,7 +66,7 @@
     <string name="highlight_directly_wrong_values">Solo i valori che infrangono direttamente le regole del Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Valori non corrispondenti alla soluzione finale</string>
     <string name="highlight_wrong_values_summary">Evidenzia i valori che non corrispondono alla soluzione finale (le note vengono ignorate)</string>
-    <string name="input_methods">Modalità inserimento</string>
+    <string name="input_methods">Impostazioni di inserimento</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Inserimento alla spina</string>
     <string name="select_on_tap">Seleziona alla spina</string>
@@ -126,9 +126,9 @@
     <string name="difficulty_medium">Medio</string>
     <string name="difficulty_easy">Facile</string>
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
-    <string name="enable_double_marks">Abilita note centrali</string>
+    <string name="enable_double_marks">Doppi segni</string>
     <string name="enable_double_marks_summary">Abilita le note centrali come secondo tipo di note. Se abilitato, tutte le note d\'angolo verranno visualizzate nella parte superiore e inferiore di una cella e le note centrali al centro.</string>
-    <string name="fill_in_marks_summary">Abilita il menu \"Riempi nelle note\".</string>
+    <string name="fill_in_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
     <string name="old_developers_label">Sviluppatori precedenti</string>
@@ -187,8 +187,8 @@
     <string name="app_color_primary_summary">Barra di stato, pulsanti, colorazione</string>
     <string name="app_color_accent_title">Colore evidenziazione</string>
     <string name="app_color_accent_summary">Interruttori e altri widget</string>
-    <string name="highlight_similar_marks">Evidenzia note simili</string>
-    <string name="highlight_similar_marks_summary">Evidenzia celle contenenti note simili</string>
+    <string name="highlight_similar_marks">Evidenzia le note uguali</string>
+    <string name="highlight_similar_marks_summary">Evidenzia le note con un valore uguale a quello della cella selezionata</string>
     <string name="resume">Riprendi</string>
     <string name="puzzle_lists">Lista Sudoku</string>
     <string name="undo_to_before_mistake">Annulla fino al precedente errore</string>
@@ -209,7 +209,7 @@
     <string name="invalid_mime_type">Tipo MIME non valido, verificare contenuto appunti</string>
     <string name="reset_all_puzzles">Azzera tutto</string>
     <string name="reset_all_puzzles_confirm">Sei sicuro di voler azzerare tutti i rompicapo di questa cartella?</string>
-    <string name="fill_all_marks">Compila le note con tutti i valori</string>
+    <string name="fill_all_marks">Compila le note con i valori da 1 a 9</string>
     <string name="dark_mode_light">Modalità luce</string>
     <string name="dark_mode_dark">Modalità scura</string>
     <string name="dark_mode_system">Usa la modalità luce/buio del sistema</string>
@@ -310,4 +310,12 @@
     <string name="puzzles_have_been_exported_with_corrupted">L\'attività di esportazione è terminata, ma sfortunatamente %d puzzle si sono danneggiati e sono stati saltati</string>
     <string name="corrupted_count">Saltati %d giochi corrotti</string>
     <string name="import_strategy_clean">Pulisci: importa il puzzle senza stato di avanzamento e cronologia</string>
+    <plurals name="hint_strategy_naked_group_house">
+        <item quantity="one">⊞ Casa ➠ %1$s</item>
+        <item quantity="many">⊞ Case ➠ %1$s</item>
+        <item quantity="other">⊞ Case ➠ %1$s</item>
+    </plurals>
+    <string name="whole_cells">Evidenzia le celle intere</string>
+    <string name="fill_in_marks_option">Opzione di menu \"Inserisci valori validi\"</string>
+    <string name="hint_level_dialog_title">Scegli il livello di suggerimento</string>
 </resources>
