@@ -66,6 +66,7 @@
  * 	- Hidden Quad -> Hidden Group with size 4
  * 	- X-Wing -> Fish Basic Group with size 2
  * 	- Remote Pair
+ * 	- Chute Remote Pair (Single/Double/Bonus)
  *  - Turbot Skyscraper
  *  - Turbot 2-String-Kite
  *  - Turbot Crane
@@ -74,7 +75,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
- * 	- Unique Rectangle Type 1,2,3,4,5,6,7
+ * 	- Unique Rectangle Type 1,1-,2,3,4,5,5+,6,7
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -86,7 +87,6 @@
  *
  * And this is currently the list with strategies which are waiting for implementation:
  *
- * 	- Chute Remote Pairs ... next ... place after Remote Pair as a special case
  *  - fishes extended
  * 	- X-Wing
  * 		- finned
@@ -233,6 +233,25 @@ abstract class NextStep( private val context: Context ) {
 	 * helper
 	 */
 	companion object {
+
+		/** getBoardBiValues
+		 *
+		 * This function return a list of all BI-Values that the cells of board contains.
+		 * - the cell is unsolved
+		 * - the cell contains only to candidates
+		 *
+		 */
+		fun getBoardBiValues(board: SudokuBoard): List<List<Int>> {
+			val allBiValues = mutableListOf<List<Int>>()
+			forRow@ for ( row in board.getHousesRows()) {
+				forCellInRow@ for (cell in row.cells) {
+					if (cell.value != 0) continue@forCellInRow
+					if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow
+					allBiValues.add(cell.centralMarks.marksValues)
+				}
+			}
+			return allBiValues.toSet().toList()
+		}
 
 		fun getCellsGridAddress(cells: List<Cell>): String {
 			val cellAdrList = ArrayList<String>()

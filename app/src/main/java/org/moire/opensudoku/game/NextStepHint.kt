@@ -23,7 +23,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStepBUG
 import org.moire.opensudoku.game.nextstep.NextStepClaimingPairTriple
-import org.moire.opensudoku.game.nextstep.NextStepEmptyRectangle
+import org.moire.opensudoku.game.nextstep.NextStepChuteRemotePair
 import org.moire.opensudoku.game.nextstep.NextStepFish3nSwordfish
 import org.moire.opensudoku.game.nextstep.NextStepFish2nXWing
 import org.moire.opensudoku.game.nextstep.NextStepFish4nJellyfish
@@ -154,6 +154,10 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepRemotePair(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
+		// check for Chute Remote Pair
+		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+
 		// check for Turbot Skyscraper
 		nextStep = NextStepTurbotSkyscraper(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
@@ -167,7 +171,7 @@ class NextStepHint(private val context: Context,
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Empty Rectangle
-		nextStep = NextStepEmptyRectangle(context,board,hintLevel)
+		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
 
 		// check for Swordfish -> Fish Basic Group with size 3
