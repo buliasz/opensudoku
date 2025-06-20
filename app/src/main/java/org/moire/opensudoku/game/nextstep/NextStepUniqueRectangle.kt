@@ -101,15 +101,7 @@ open class NextStepUniqueRectangle(
 	private fun checkForUniqueRectangle(): Boolean {
 
 		// create a list with all Bi-Values of the board
-		var allBiValues = mutableListOf<List<Int>>()
-		forRow@ for ( row in board.getHousesRows()) {
-			forCellInRow@ for (cell in row.cells) {
-				if (cell.value != 0) continue@forCellInRow // only empty cells
-				if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow // must have two candidates
-				allBiValues.add(cell.centralMarks.marksValues)
-			}
-		}
-		allBiValues = allBiValues.toSet().toList() as MutableList
+		val allBiValues = getBoardBiValues(board)
 
 		// check for each Bi-Value (UR-Candidates)
 		forURCandidates@ for ( urCandidates in allBiValues ) {
