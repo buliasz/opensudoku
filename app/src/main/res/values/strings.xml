@@ -450,6 +450,13 @@
     <string name="hint_strategy_unique_rectangle_type_7">Unique Rectangle Type 7 (hidden rectangle)</string>
     <string name="hint_strategy_unique_rectangle_type_7_extra_text_1"> ⊞ Cells in focus ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_7_extra_text_2"> ⊞ Non-Restricted candidate ➠ %1$s</string>
+	<string name="hint_strategy_chute_remote_pair_single">Chute Remote Pair (single)</string>
+	<string name="hint_strategy_chute_remote_pair_double">Chute Remote Pair (double)</string>
+	<string name="hint_strategy_chute_remote_pair_bonus">Chute Remote Pair (double with bonus)</string>
+	<string name="hint_strategy_chute_remote_pair_candidates"> ⊞ Candidates ➠ %1$s</string>
+	<string name="hint_strategy_chute_remote_pair_chute"> ⊞ Chute ➠ %1$s</string>
+	<string name="hint_strategy_chute_remote_pair_pair"> ⊞ Remote Pair ➠ %1$s</string>
+	<string name="hint_strategy_chute_remote_pair_check"> ⊞ Check cells ➠ %1$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
