@@ -8,7 +8,7 @@
 - Numerous bugfixes and improvements \[Bart Uliasz, ILikeYourHat\]
 - UI updates \[Bart Uliasz\]
 - New translation to Romanian! \[Dragos Miron\]
-- Translations updates \[AndyRn.t.me, Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page\]
+- Translations updates \[AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page\]
 
 **4.3**
 

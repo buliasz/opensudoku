@@ -70,7 +70,7 @@
 			android:minHeight="48dp"
 			android:layout_marginTop="2dp"
 			android:layout_marginBottom="6dp"
-			android:autoLink="all"
+			android:autoLink="web"
 			android:gravity="center"
 			android:text="@string/homepage"
 			/>
@@ -91,7 +91,7 @@
 			android:minHeight="48dp"
 			android:layout_marginTop="2dp"
 			android:layout_marginBottom="6dp"
-			android:autoLink="all"
+			android:autoLink="web"
 			android:gravity="center"
 			android:text="@string/privacy_policy_url"
 			/>
