@@ -428,4 +428,11 @@
     <string name="changes_in_v4_4">• Neue \"Hinweis\"-Strategien: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 and 5 [Rainer Popella]\n• Neuer Button um ein zufälliges Rätsel zu starten, wenn kein Rätsel fortgesetzt werden kann [ReisMiner]\n• Neue SUID (Sudoku Unique ID) zur Kennzeichnung eines gültigen Rätsels. Kann bei Copy und Paste genutzt werden.[Bart Uliasz]\n• Fehlerbehebungen und Verbesserungen [Bart Uliasz]\n• Updates des Userinterfaces [Bart Uliasz]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
     <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Eckzelle ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1m">Unique Rectangle Type 1- (incomplete unique corner)</string>
+    <string name="hint_strategy_chute_remote_pair_single">CRP - Remote Paar in Bahn (Einzel)</string>
+    <string name="hint_strategy_chute_remote_pair_bonus">CRP - Remote Paar in Bahn (Doppel mit Bonus)</string>
+    <string name="hint_strategy_chute_remote_pair_candidates">⊞ Kandidaten ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_chute">⊞ Bahn ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_pair">⊞ Remote Paar ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_check">⊞ Prüfzellen ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_double">CRP - Remote Paar in Bahn (Doppel)</string>
 </resources>
