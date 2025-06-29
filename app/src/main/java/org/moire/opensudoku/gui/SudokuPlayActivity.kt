@@ -611,7 +611,6 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	private fun onSelectedNumberChangedListener(value: Int) {
 		sudokuBoard.highlightedValue = value
-		sudokuBoard.clearCellSelection()
 	}
 
 	companion object {
