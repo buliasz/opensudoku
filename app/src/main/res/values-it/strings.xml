@@ -117,7 +117,7 @@
     <string name="exported_num">Puzzle %1$d/%2$d esportati…</string>
     <string name="unknown_export_error">Errore sconosciuto durante l\'esportazione dei rompicapi</string>
     <string name="highlight_completed_values">Evidenzia numeri completati</string>
-    <string name="highlight_completed_values_summary">Evidenzia tasti per numeri che sono stati inseriti 9 volte.</string>
+    <string name="highlight_completed_values_summary">Evidenzia i tasti per i numeri che sono stati inseriti 9 volte. Lampeggiano anche i numeri sulla griglia.</string>
     <string name="theme">Tema</string>
     <string name="select_theme">Seleziona tema</string>
     <string name="puzzles_have_been_exported">Rompicapi esportati con successo nel file %s</string>
@@ -127,7 +127,7 @@
     <string name="difficulty_easy">Facile</string>
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
     <string name="enable_double_marks">Doppi segni</string>
-    <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e d\'angolo (come secondarie)</string>
+    <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e d\'angolo (come secondarie).</string>
     <string name="fill_in_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
@@ -209,7 +209,7 @@
     <string name="invalid_mime_type">Tipo MIME non valido, verificare contenuto appunti</string>
     <string name="reset_all_puzzles">Azzera tutto</string>
     <string name="reset_all_puzzles_confirm">Sei sicuro di voler azzerare tutti i rompicapo di questa cartella?</string>
-    <string name="fill_all_marks">Compila le note con i valori da 1 a 9</string>
+    <string name="fill_all_marks">Riempi le celle con i valori da 1 a 9</string>
     <string name="dark_mode_light">Modalità luce</string>
     <string name="dark_mode_dark">Modalità scura</string>
     <string name="dark_mode_system">Usa la modalità luce/buio del sistema</string>
@@ -265,7 +265,7 @@
     <string name="hint_level_3_title">Strategia, valori e celle</string>
     <string name="show_mistake_counter">Mostra il contatore degli errori</string>
     <string name="permission_denied">Permesso NEGATO</string>
-    <string name="audio_service_is_not_available">Il servizio audio non è disponibile</string>
+    <string name="audio_service_is_not_available">L\'audio non è disponibile</string>
     <plurals name="puzzle_processed_status">
         <item quantity="one">%s puzzle sviluppato.</item>
         <item quantity="many">%s puzzle sviluppati.</item>
