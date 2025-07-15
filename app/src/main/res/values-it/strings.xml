@@ -127,7 +127,7 @@
     <string name="difficulty_easy">Facile</string>
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
     <string name="enable_double_marks">Doppi segni</string>
-    <string name="enable_double_marks_summary">Abilita le note centrali come secondo tipo di note. Se abilitato, tutte le note d\'angolo verranno visualizzate nella parte superiore e inferiore di una cella e le note centrali al centro.</string>
+    <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e d\'angolo (come secondarie)</string>
     <string name="fill_in_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
