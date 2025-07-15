@@ -334,7 +334,7 @@
     <string name="hint_strategy_empty_rectangle_cell">⊞ Solu ➠ %1$s ➠ %2$s</string>
     <string name="in_order_to_create_your_own_puzzle">Luodaksesi oman pulmasi, valitse tämä toiminto kohdekansiosta johon haluat tallentaa uuden pulman.</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Pari ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_wrong_value">Väärä arvo</string>
+    <string name="hint_strategy_wrong_value">Väärä numero</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Solu ➠ %1$s</string>
     <string name="hint_strategy_missing_candidate">Puuttuvia kandidaatteja ensisijaisissa apumerkinnöissä</string>
     <string name="hint_strategy_missing_candidate_cell">⊞ Solu ➠ %1$s</string>
@@ -416,4 +416,5 @@
     <string name="hint_strategy_hidden_group_house">⊞ Talo ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_candidates">⊞ Kandidaatit ➠ %1$s</string>
+    <string name="hint_strategy_full_house_value">⊞ Arvo ➠ %1$s</string>
 </resources>
