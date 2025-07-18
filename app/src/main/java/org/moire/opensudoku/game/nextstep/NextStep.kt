@@ -75,7 +75,7 @@
  * 	- XY-Wing
  * 	- XYZ-Wing
  * 	- BUG+1
- * 	- Unique Rectangle Type 1,1-,2,3,4,5,5+,6,7
+ * 	- Unique Rectangle Type 1,1- | 2 | 3 | 4,4- | 5,5+ | 6 | 7
  * 	- Jellyfish -> Fish Basic Group with size 4
  * 	- WXYZ-Wing
  * 	- Starfish -> Fish Basic Group with size 5
@@ -87,6 +87,7 @@
  *
  * And this is currently the list with strategies which are waiting for implementation:
  *
+ *  - Sue-De-Coq
  *  - fishes extended
  * 	- X-Wing
  * 		- finned
@@ -133,8 +134,6 @@ import kotlin.collections.forEach
  * - using different strategies implemented in subclasses
  */
 abstract class NextStep( private val context: Context ) {
-
-	protected val boardSize = SudokuBoard.SUDOKU_SIZE
 
 	/** allowed digits for values and candidates
 	 */

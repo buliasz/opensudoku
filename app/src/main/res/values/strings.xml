@@ -441,6 +441,8 @@
     <string name="hint_strategy_unique_rectangle_type_3_extra_text"> ⊞ Subset ➠ %1$s ➠ Cells ➠ %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_4">Unique Rectangle Type 4 (unique subset)</string>
     <string name="hint_strategy_unique_rectangle_type_4_extra_text"> ⊞ Subset-Cells ➠ %1$s</string>
+	<string name="hint_strategy_unique_rectangle_type_4m">Unique Rectangle Type 4- (incomplete unique subset)</string>
+	<string name="hint_strategy_unique_rectangle_type_4m_extra_text"> ⊞ Subset-Cells ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_5">Unique Rectangle Type 5 (unique diagonal)</string>
     <string name="hint_strategy_unique_rectangle_type_5_extra_text"> ⊞ Diagonal-Cells ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_5p">Unique Rectangle Type 5+ (unique triple)</string>
