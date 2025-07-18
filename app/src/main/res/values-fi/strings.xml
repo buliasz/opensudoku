@@ -334,7 +334,7 @@
     <string name="hint_strategy_empty_rectangle_cell">⊞ Solu ➠ %1$s ➠ %2$s</string>
     <string name="in_order_to_create_your_own_puzzle">Luodaksesi oman pulmasi, valitse tämä toiminto kohdekansiosta johon haluat tallentaa uuden pulman.</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Pari ➠ %1$s ➠ %2$s</string>
-    <string name="hint_strategy_wrong_value">Väärä arvo</string>
+    <string name="hint_strategy_wrong_value">Väärä numero</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Solu ➠ %1$s</string>
     <string name="hint_strategy_missing_candidate">Puuttuvia kandidaatteja ensisijaisissa apumerkinnöissä</string>
     <string name="hint_strategy_missing_candidate_cell">⊞ Solu ➠ %1$s</string>
@@ -347,7 +347,7 @@
     <string name="fill_in_marks_option">\"Täytä ensisijaiset apumerkinnät\" valikkovalinta</string>
     <string name="hint_strategy_remote_pair_houses">⊞ Ketjutalot ➠ %1$s</string>
     <string name="hint_strategy_remote_pair">Kaukainen Pari</string>
-    <string name="changes_in_v4_3">• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n• Uusi käännos suomeksi! [Joonas Reinholm]\n• Uusi käännös tamiliksi! [தமிழ்நேரம் (anishprabu.t)]\n• Päivityksiä \"Tietoja\" sekä \"Mitä uutta\" dialogeihin [Bart Uliasz]\n• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisinpainonäppäimellä korjattu [Bart Uliasz]\n• Kansiolistan päivityskorjaus [Bart Uliasz]\n• Pienoispäivitys käynnistysongelmiin [Bart Uliasz]\n• Nopeutettu kansiolistaa suurten pulmasettien yhteydessä [Bart Uliasz]\n• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n• Korjattiin käytös, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n• Korjattiin samojen arvojen korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n• Korjattiin muutamia muita harvinaisia virheitä [Bart Uliasz]\n• Ratkaisijan virheenkorjaus [Bart Uliasz]\n• Lisättiin ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
+    <string name="changes_in_v4_3">• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n• Uusi käännos suomeksi! [Joonas Reinholm]\n• Uusi käännös tamiliksi! [தமிழ்நேரம் (anishprabu.t)]\n• Uusi ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisin-näppäimellä korjattu [Bart Uliasz]\n• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n• Korjattiin toiminta, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n• Korjattiin samojen numeroiden korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n• Sudokuratkaisijan virheenkorjauksia [Bart Uliasz]\n• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n• Päivityksiä \"Tietoja\" sekä \"Mitä uutta\" dialogeihin [Bart Uliasz]\n• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">• Uusia \"Vinkki\" strategioita (Kaukainen pari, BUGI: Kaksoisarvon Universaali Hauta, Uniikki Suorakulmio 1, 2, 4 ja 5) [Rainer Popella]\n• Uusi \"Pelaa satunnainen ratkaisematon pulma\" painike jos jatkettavaa pulmaa ei ole [ReisMiner]\n• Uusi SUID (Sudokun Uniikki ID) minkä tahansa kelvollisen pulman tunnistamiseen. Sen voi kopioida leikepöydälle (paina pulmaa pitkään kopioidaksesi sen listasta) sekä liittää leikepöydältä (kansiossa tai sisäänrakennetussa pulmamuokkaajassa) [Bart Uliasz]\n• Liuta virheenkorjauksia sekä parannuksia [Bart Uliasz]\n• Näppäimistön käyttöliittymän muutoksia [Bart Uliasz]\n• Käännösten päivityksiä [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
     <string name="puzzle_value_suid">SUID (Sudokun uniikki ID)</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Ketjusolut ➠ %1$s</string>
@@ -416,4 +416,22 @@
     <string name="hint_strategy_hidden_group_house">⊞ Talo ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_candidates">⊞ Kandidaatit ➠ %1$s</string>
+    <string name="hint_strategy_full_house_value">⊞ Numero ➠ %1$s</string>
+    <string name="hint_strategy_full_house_house">⊞ Talo ➠ %1$s</string>
+    <string name="hint_strategy_naked_single_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_naked_single_cell">⊞ Solu ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_candidate">⊞ Kandidaatti ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_house">⊞ Talo ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_cell">⊞ Solu ➠ %1$s</string>
+    <string name="hint_strategy_bug1_cells_involved">⊞ Kohdesolut ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Kulmasolu ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_single">KKP - Kaukainen kuilupari (yksinäinen)</string>
+    <string name="hint_strategy_chute_remote_pair_double">KKP - Kaukainen kuilupari (tupla)</string>
+    <string name="hint_strategy_chute_remote_pair_bonus">KKP - Kaukainen kuilupari (tupla bonuksella)</string>
+    <string name="hint_strategy_chute_remote_pair_candidates">⊞ Kandidaatit ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_chute">⊞ Kuilu ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_pair">⊞ Kaukainen pari ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_check">⊞ Tarkista solut ➠ %1$s</string>
+    <string name="changes_in_v4_4_7">• Uusi \"Vinkki\" strategia (Uniikki suorakulmio tyyppi 3) [Rainer Popella]\n• Vanhojen \"Vinkki\" strategioiden parannuksia [Rainer Popella]\n• Virheenkorjauksia ja koodin parannuksia [ILikeYourHat]\n• Käännösten päivityksiä [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
+    <string name="hint_strategy_unique_rectangle_type_1m">Uniikki suorakulmio tyyppi 1- (vajaa uniikki kulma)</string>
 </resources>

@@ -45,7 +45,7 @@ import org.moire.opensudoku.game.SudokuBoard
  *  - Unique Rectangle Type 1 / 1-
  *  - Unique Rectangle Type 2
  *  - Unique Rectangle Type 3
- *  - Unique Rectangle Type 4
+ *  - Unique Rectangle Type 4 / 4-
  *  - Unique Rectangle Type 5 / 5+
  *  - Unique Rectangle Type 6
  *  - Unique Rectangle Type 7
@@ -173,9 +173,14 @@ open class NextStepUniqueRectangle(
 			// instead of two (UR1m)
 			if (checkForUniqueRectangleType1m(urCandidates)) return true
 
+			// check for UR4 with incomplete line cells with only one/two UR-candidates
+			// instead of two (UR4m)
+			if (checkForUniqueRectangleType4m(urCandidates)) return true
+
 		} // forURCandidates@
 		return false // nothing found
 	}
+
 
 	/** buildNextStepMessage()
 	 *
@@ -310,7 +315,7 @@ open class NextStepUniqueRectangle(
 	 *
 	 * 	 Messages:
 	 *
-	 *  	"Unique Rectangle Type 1m (incomplete unique corner"
+	 *  	"Unique Rectangle Type 1m (incomplete unique corner)"
 	 *  	" ⊞ UR-Candidates ➠ {6,9}"
 	 *  	" ⊞ UR-Cells ➠ [ r4c2,r4c5,r6c2,r6c5 ]"
 	 *  	" ⊞ Corner-Cells ➠ [ r4c2 ]"
@@ -334,6 +339,7 @@ open class NextStepUniqueRectangle(
 			val colInd = if (ur1mCells.filter{ it.columnIndex == colList[0] }.size == 1) colList[0] else colList[1]
 			val cornerCell = board.cells[rowInd][colInd]
 			// check corner cell
+			if (cornerCell.value != 0) continue@forUR1mCombination // should be an empty cell
 			val actionCandidates = cornerCell.centralMarks.marksValues.filter { it in urCandidates }
 			if (actionCandidates.size != 1) continue@forUR1mCombination // not only one UR candidate found
 			val extraCandidates = cornerCell.centralMarks.marksValues.filter { it !in urCandidates }
@@ -551,13 +557,13 @@ open class NextStepUniqueRectangle(
 	 * 	    - one of the UR candidates must be in the cells seen by the non-pure UR cells
 	 * 	    - the other UR candidate must not be in the cells seen by the non-pre UR Cells
 	 *
-	 * 		AB+X - AB+Y		AB+X - AB
+	 *  	AB --- AB		AB --- AB+X
 	 *      |      |		|	   |
-	 *  	AB --- AB		AB+Y - AB
+	 * 		AB+X - AB+Y		AB --- AB+Y
 	 *
 	 * 	 Action:
 	 *
-	 * 	 	- the UR candidates who are present as a candidate in the cells seen by the
+	 * 	 	- the UR candidate who is present as a candidate in the cells seen by the
 	 * 	 	  non-pure UR cells, can be removed from the non-pure UR cells
 	 *
 	 * 	 Messages:
@@ -589,6 +595,94 @@ open class NextStepUniqueRectangle(
 		ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_4_extra_text,
 			getCellsGridAddress(ur.nonPureURCells))
 		nextStepActionRemoveCandidates[urCandidatesSeen.first()] = ur.nonPureURCells as MutableList
+	}
+
+
+	/** checkForUniqueRectangleType4m()
+	 *
+	 * ** Unique Rectangle Type 4m (incomplete unique subset)
+	 *
+	 * 	Logic:
+	 *
+	 * 		- 3 UR cells and 1 UR cell with a missing UR candidate
+	 * 		- 2 pure UR cells in a row (or column)
+	 * 		- 2 non-pure UR cells in the opposite row (or column)
+	 * 			- 1 non-pure UR cell
+	 * 			- 1 non-pure UR cell with only one UR candidate
+	 * 			- both cells must have at least one additional candidate
+	 * 			- both cells can have different additional candidates
+	 * 	    	- the missing UR candidate must be in the cells seen by the non-pure UR cells
+	 * 	    	- the other UR candidate must not be in the cells seen by the non-pre UR Cells
+	 *
+	 *  	AB ------ AB		AB --- (A|B)+X
+	 *      |         |		    |	   |
+	 * 		(A|B)+X - AB+Y		AB --- AB+Y
+	 *
+	 * 	 Action:
+	 *
+	 * 	 	- the missing UR candidate who is present as a candidate in the cells seen by the
+	 * 	 	  non-pure UR cells, can be removed from the non-pure UR cells
+	 *
+	 * 	 Messages:
+	 *
+	 *  	"Unique Rectangle Type 4m (incomplete unique subset)"
+	 *  	" ⊞ UR-Candidates ➠ {1,6}"
+	 *  	" ⊞ UR-Cells ➠ [ r4c3,r4c5,r5c3,r5c5 ]"
+	 *  	" ⊞ Subset-Cells ➠ [ r4c3,r5c3 ]"
+	 * 		" ✎ remove candidate {6} from [ r5c3 ]"
+	 *
+	 */
+	private fun checkForUniqueRectangleType4m(urCandidates: List<Int>): Boolean {
+		// get all combinations for the 3 UR-Cells
+		val ur4mCellCombinations = generateAllUR4mCellsCombination(urCandidates)
+		// loop over all combinations
+		forUR4mCombination@ for ( ur4mCells in ur4mCellCombinations ) {
+			// check UR conditions: 2 rows, 2 columns, 2 boxes
+			val rowList = ur4mCells.map { it.rowIndex }.toSet().toList()
+			if ( rowList.size != 2 ) continue@forUR4mCombination // not only in two row
+			val colList = ur4mCells.map { it.columnIndex }.toSet().toList()
+			if ( colList.size != 2 ) continue@forUR4mCombination // not only in two columns
+			val boxList = ur4mCells.map { it.sectorIndex }.toSet().toList()
+			if ( boxList.size != 2 ) continue@forUR4mCombination // not only in two boxes
+			// check for two pure UR cells in a row or column
+			val pureURCells = ur4mCells
+				.filter { it.centralMarks.marksValues.size == 2 }
+			if ( pureURCells.size != 2 ) continue@forUR4mCombination
+			if ( (pureURCells[0].rowIndex != pureURCells[1].rowIndex)
+				&& (pureURCells[0].columnIndex != pureURCells[1].columnIndex) )
+				continue@forUR4mCombination
+			// find the missing corner cell -> incomplete non-pure UR cell
+			val rowInd = if (ur4mCells.filter{ it.rowIndex == rowList[0] }.size == 1) rowList[0] else rowList[1]
+			val colInd = if (ur4mCells.filter{ it.columnIndex == colList[0] }.size == 1) colList[0] else colList[1]
+			val cornerCell = board.cells[rowInd][colInd]
+			if (cornerCell.value != 0) continue@forUR4mCombination // should be an empty cell
+			val actionCandidates = cornerCell.centralMarks.marksValues.filter { it in urCandidates }
+			if (actionCandidates.size != 1) continue@forUR4mCombination // not only one UR candidate found
+			val extraCandidates = cornerCell.centralMarks.marksValues.filter { it !in urCandidates }
+			if (extraCandidates.isEmpty()) continue@forUR4mCombination // no extra candidate found
+			val urCells = ur4mCells + cornerCell
+			val nonPureURCells = urCells.filter { it !in pureURCells }
+			// check correct use of UR candidates
+			val urCandidateToKeep = actionCandidates.first()
+			val urCandidateToRemove = urCandidates.first { it != urCandidateToKeep }
+			val cellsSeen = getUnsolvedCellsSeenByAll(nonPureURCells)
+			if (cellsSeen.any { it.centralMarks.hasNumber(urCandidateToKeep) })
+				continue@forUR4mCombination
+			if (cellsSeen.none { it.centralMarks.hasNumber(urCandidateToRemove) })
+				continue@forUR4mCombination
+			// UR4- found
+			val ur = UR(urCandidates,urCells)
+			ur.urTypeFound = "4-"
+			ur.strategyName = context.getString(R.string.hint_strategy_unique_rectangle_type_4m)
+			ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_4m_extra_text,
+				getCellsGridAddress(ur.nonPureURCells))
+			nextStepActionRemoveCandidates[urCandidateToRemove] =
+				ur.nonPureURCells.filter { it.centralMarks.hasNumber(urCandidateToRemove) } as MutableList
+			buildNextStepMessage(ur)
+			return true
+		} // forUR4mCombination@
+		// no UR1m found
+		return false
 	}
 
 
@@ -920,6 +1014,7 @@ open class NextStepUniqueRectangle(
 		return true // valid
 	}
 
+
 	/** generateAllUR1mCellsCombination()
 	 *
 	 * This function generates a list with all possible combinations of the cells in the board
@@ -933,6 +1028,28 @@ open class NextStepUniqueRectangle(
 			forCellInRow@ for (cell in row.cells) {
 				if (cell.value != 0) continue@forCellInRow // only empty cells
 				if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow
+				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
+				allPossibleURCells.add(cell)
+			}
+		}
+		if ( allPossibleURCells.size < 3 ) return listOf()
+		return combinations(allPossibleURCells,3).toList()
+	}
+
+
+	/** generateAllUR4mCellsCombination()
+	 *
+	 * This function generates a list with all possible combinations of the cells in the board
+	 * containing the BiValue for UR4 with an incomplete corner cell.
+	 *
+	 */
+	private fun generateAllUR4mCellsCombination(biValue: List<Int>): List<List<Cell>> {
+		// create a list of cells containing the Bi-Values
+		val allPossibleURCells = mutableListOf<Cell>()
+		forRow@ for ( row in board.getHousesRows()) {
+			forCellInRow@ for (cell in row.cells) {
+				if (cell.value != 0) continue@forCellInRow // only empty cells
+				if (cell.centralMarks.marksValues.size < 2) continue@forCellInRow
 				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
 				allPossibleURCells.add(cell)
 			}
