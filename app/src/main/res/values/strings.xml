@@ -320,6 +320,8 @@
     <string name="puzzle_value_initial">Initial values</string>
     <string name="puzzle_value_current">Current values</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
+	<string name="rating">Rating</string>
+	<string name="rating_puzzle">Rating for puzzle</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Scan puzzle</string>
     <!-- Start of resources for hint / next step -->

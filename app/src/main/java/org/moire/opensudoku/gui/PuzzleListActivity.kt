@@ -286,6 +286,15 @@ class PuzzleListActivity : ThemedActivity() {
 				CopyToClpDialogFragment().show(supportFragmentManager, ContextMenuItems.COPY_TO_CLP.name)
 				return true
 			}
+
+			ContextMenuItems.RATING_PUZZLE.id -> {
+				startActivity(
+					Intent(this, PuzzleRatingActivity::class.java)
+						.putExtra(Tag.PUZZLE_ID, PuzzleListRecyclerAdapter.selectedGameId),
+				)
+				Toast.makeText(this, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
+				return true
+			}
 		}
 		return false
 	}
@@ -416,7 +425,8 @@ class PuzzleListActivity : ThemedActivity() {
 		RESET(R.string.reset_puzzle),
 		EDIT_USER_NOTE(R.string.edit_note),
 		EXPORT_GAME(R.string.export),
-		COPY_TO_CLP(R.string.copy_to_clp);
+		COPY_TO_CLP(R.string.copy_to_clp),
+		RATING_PUZZLE(R.string.rating_puzzle);
 
 		override val id = ordinal + Menu.FIRST
 	}
