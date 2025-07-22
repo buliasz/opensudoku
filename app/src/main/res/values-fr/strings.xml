@@ -19,7 +19,7 @@
     <string name="localization_contributors_label">Contributeurs localisation</string>
     <string name="close">Fermer</string>
     <string name="clear">Effacer</string>
-    <string name="save">Sauver</string>
+    <string name="save">Enregistrer</string>
     <string name="discard">Annuler</string>
     <string name="get_more_puzzles_online">Obtenir plus de grilles en ligne</string>
     <string name="name">Nom :</string>
@@ -54,7 +54,7 @@
     <string name="reset_puzzle">Réinitialiser la grille</string>
     <string name="delete_puzzle">Supprimer la grille</string>
     <string name="filter_active">Montrer seulement : %s</string>
-    <string name="undo">Défaire</string>
+    <string name="undo">Annuler</string>
     <string name="clear_all_marks">Effacer toutes les notes</string>
     <string name="fill_in_marks">Remplir les notes principales correctes</string>
     <string name="restart">Redémarrer</string>
@@ -67,7 +67,7 @@
     <string name="settings">Paramètres</string>
     <string name="game_settings">Paramètres de jeu</string>
     <string name="board_view_settings">Aides de jeu</string>
-    <string name="highlight_directly_wrong_values">Surligner les valeurs erronées</string>
+    <string name="highlight_directly_wrong_values">Seules les valeurs qui enfreignent directement les règles du Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Valeurs qui ne correspondent pas à la solution finale</string>
     <string name="highlight_wrong_values_summary">Mettez en surbrillance les valeurs qui ne correspondent pas à la solution finale du puzzle (les notes sont ignorées)</string>
     <string name="input_methods">Paramètres de saisie</string>
@@ -116,7 +116,7 @@
     <string name="exported_num">Puzzles %1$d/%2$d exportés…</string>
     <string name="unknown_export_error">Erreur inconnue lors de l\'exportation des grilles</string>
     <string name="highlight_completed_values">Surligner les nombres complétés</string>
-    <string name="highlight_completed_values_summary">Surligne les boutons des nombres ayant été introduit 9 fois.</string>
+    <string name="highlight_completed_values_summary">Surligne les boutons des nombres ayant été entré 9 fois. Clignoter aussi les chiffres sur le plateau.</string>
     <string name="theme">Thème</string>
     <string name="select_theme">Selection du thème</string>
     <string name="puzzles_have_been_exported">Les grilles ont été exportées vers \'%s\'</string>
@@ -129,7 +129,7 @@
     <string name="what_is_new">Quoi de neuf ?</string>
     <string name="enable_double_marks">Activer \"Notes centrées\"</string>
     <string name="enable_double_marks_summary">Active deux types de notes : Centrées (principales) et Dans les coins (secondaires).</string>
-    <string name="fill_in_marks_summary">Activer l\'élément de menu \"Remplir des notes\".</string>
+    <string name="fill_in_marks_summary">Activer l\'élément de menu « Remplir les notes primaires valides » qui remplit uniquement les valeurs valides dans les notes primaires.</string>
     <string name="set_checkpoint">Établir un point de contrôle</string>
     <string name="undo_to_checkpoint">Annuler jusqu\'au point de contrôle</string>
     <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment annuler toutes les actions depuis le dernier point de contrôle ?</string>
@@ -312,4 +312,46 @@
     <string name="hint_strategy_bug1_candidate">⊞ Candidat ➠ %1$s</string>
     <string name="permission_denied">Permis REFUSÉ</string>
     <string name="import_strategy_summary">Définir stratégie d\'importation</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">Traité %s puzzle.</item>
+        <item quantity="many">Traité %s puzzles.</item>
+        <item quantity="other">Traité %s puzzles.</item>
+    </plurals>
+    <string name="puzzles_have_been_exported_with_corrupted">Exportation terminée mais malheureusement %d puzzles ont été corrompus et ignorés</string>
+    <string name="corrupted_count">%d jeux corrompus ignorés</string>
+    <string name="hint_strategy_missing_candidate">Candidat manquant dans les notes primaires</string>
+    <string name="hint_strategy_obsolete_candidate">Candidat obsolète</string>
+    <string name="hint_strategy_full_house_value">⊞ Valeur ➠ %1$s</string>
+    <string name="hint_strategy_empty_rectangle_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_fish_basic_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_fish_basic_cells">⊞ Cellules ➠ %1$s</string>
+    <string name="hint_strategy_wxyz_wing_wing_y">⊞ Wing Y ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Candidat ➠ %1$s</string>
+    <plurals name="hint_strategy_naked_group_house">
+        <item quantity="one">⊞ Maison ➠ %1$s</item>
+        <item quantity="many">⊞ Maisons ➠ %1$s</item>
+        <item quantity="other">⊞ Maisons ➠ %1$s</item>
+    </plurals>
+    <string name="hint_strategy_hidden_single_house">⊞ Maison ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_full_house_house">⊞ Maison ➠ %1$s</string>
+    <string name="hint_strategy_naked_single_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_naked_single_cell">⊞ Cellule ➠ %1$s</string>
+    <string name="hint_strategy_naked_group_candidates">⊞ Candidats ➠ %1$s</string>
+    <string name="hint_strategy_hidden_single_cell">⊞ Cellule ➠ %1$s</string>
+    <string name="hint_strategy_naked_group_cells">⊞ Cellules ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_candidates">⊞ Candidats ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_house">⊞ Maison ➠ %1$s</string>
+    <string name="hint_strategy_hidden_group_cells">⊞ Cellules ➠ %1$s</string>
+    <string name="hint_strategy_pointing_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_pointing_cells">⊞ Cellules ➠ %1$s</string>
+    <string name="hint_strategy_pointing_extra">⊞ Case %1$s ➠ Ligne %2$s</string>
+    <string name="hint_strategy_claiming_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_claiming_cells">⊞ Cellules ➠ %1$s</string>
+    <string name="hint_strategy_claiming_extra">⊞ Ligne %1$s ➠ Case %2$s</string>
+    <string name="hint_strategy_xy_wing_candidates">⊞ Candidats XY+Z ➠ %1$s</string>
+    <string name="hint_strategy_xy_wing_pivot"></string>
+    <string name="hint_strategy_turbot_crane_candidate">⊞ Candidat ➠ %1$s</string>
+    <string name="hint_strategy_remote_pair_candidates">⊞ Candidats ➠ %1$s</string>
 </resources>
