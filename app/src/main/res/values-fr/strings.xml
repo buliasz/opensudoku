@@ -351,7 +351,6 @@
     <string name="hint_strategy_claiming_cells">⊞ Cellules ➠ %1$s</string>
     <string name="hint_strategy_claiming_extra">⊞ Ligne %1$s ➠ Case %2$s</string>
     <string name="hint_strategy_xy_wing_candidates">⊞ Candidats XY+Z ➠ %1$s</string>
-    <string name="hint_strategy_xy_wing_pivot"></string>
     <string name="hint_strategy_turbot_crane_candidate">⊞ Candidat ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_candidates">⊞ Candidats ➠ %1$s</string>
 </resources>
