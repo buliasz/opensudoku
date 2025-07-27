@@ -437,9 +437,17 @@
         <item quantity="many">⊞ Obszarów ➠ %1$s</item>
         <item quantity="other">⊞ Obszarów ➠ %1$s</item>
     </plurals>
-    <string name="changes_in_v4_4_7">• Nowa strategia \"Podpowiedzi\": Unikalny Prostokąt typ 3 [Rainer Popella]\n• Usprawnienia istniejących strategii podpowiedzi [Rainer Popella]\n• Łatki i usprawnienia [ILikeYourHat]\n• Aktualizacje tłumaczeń [AndyRn.t.me, Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
+    <string name="changes_in_v4_4_7">• Nowa strategia \"Podpowiedzi\": Unikalny Prostokąt typ 3 [Rainer Popella]\n• Usprawnienia istniejących strategii podpowiedzi [Rainer Popella]\n• Łatki i usprawnienia [ILikeYourHat]\n• Aktualizacje tłumaczeń [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="hint_strategy_unique_rectangle_type_1m">Unikalny Prostokąt Typ 1- (niekompletny unikalny narożnik)</string>
     <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Narożna-Komórka ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_4m">Unikalny Prostokąt Typ 4- (niekompletny unikalny podzbiór)</string>
     <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Podzbiór-Komórki ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_single">OPR - Odległa Para \"Rynna\" (pojedyncza)</string>
+    <string name="hint_strategy_chute_remote_pair_double">OPR - Odległa Para \"Rynna\" (podwójna)</string>
+    <string name="hint_strategy_chute_remote_pair_bonus">OPR - Odległa Para \"Rynna\" (podwójna z dodatkiem)</string>
+    <string name="hint_strategy_chute_remote_pair_candidates">⊞ Kandydaci ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_chute">⊞ Rynna ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_pair">⊞ Odległa Para ➠ %1$s</string>
+    <string name="hint_strategy_chute_remote_pair_check">⊞ Sprawdź komórki ➠ %1$s</string>
+    <string name="changes_in_v4_4_9">- Nowe strategie \"Podpowiedzi\" (Unikalny Prostokąt 1-, Odległa Para \"Rynna\") [Rainer Popella]\n- Inne usprawnienia funkcji \"Podpowiedzi\" [Rainer Popella]\n- Zaznaczenie nie jest już usuwane przy zmianie przycisku w trybie \"Wstaw przez kliknięcie pola\" [Bart Uliasz]\n- Aktualizacje tłumaczeń [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
 </resources>
