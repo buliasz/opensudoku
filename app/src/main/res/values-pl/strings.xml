@@ -438,4 +438,8 @@
         <item quantity="other">⊞ Obszarów ➠ %1$s</item>
     </plurals>
     <string name="changes_in_v4_4_7">• Nowa strategia \"Podpowiedzi\": Unikalny Prostokąt typ 3 [Rainer Popella]\n• Usprawnienia istniejących strategii podpowiedzi [Rainer Popella]\n• Łatki i usprawnienia [ILikeYourHat]\n• Aktualizacje tłumaczeń [AndyRn.t.me, Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
+    <string name="hint_strategy_unique_rectangle_type_1m">Unikalny Prostokąt Typ 1- (niekompletny unikalny narożnik)</string>
+    <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Narożna-Komórka ➠ %1$s</string>
+    <string name="hint_strategy_unique_rectangle_type_4m">Unikalny Prostokąt Typ 4- (niekompletny unikalny podzbiór)</string>
+    <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Podzbiór-Komórki ➠ %1$s</string>
 </resources>
