@@ -1,14 +1,14 @@
 **4.4**
 
 - New SUID (Sudoku Unique ID) to identify any valid puzzle \[Bart Uliasz\]
-- New "Hint" strategies (Remote Pair, BUG: Bi-value Universal Grave, Unique Rectangle types 1..7) \[Rainer Popella\]
+- New "Hint" strategies (Remote Pair, Chute Remote Pair, BUG: Bi-value Universal Grave, Unique Rectangles) \[Rainer Popella\]
 - New "Play random unsolved puzzle" button if there's no resume \[ReisMiner\]
 - New title screen menu option to save Logs \[Bart Uliasz\]
 - Unsolvable puzzle alert \[Bart Uliasz\]
 - Numerous bugfixes and improvements \[Bart Uliasz, ILikeYourHat\]
 - UI updates \[Bart Uliasz\]
 - New translation to Romanian! \[Dragos Miron\]
-- Translations updates \[AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page\]
+- Translations updates \[AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Maksim_220 Кабанов, Manuel Tassi, michte, Óscar García Amor, Rainer Popella, Yurt Page\]
 
 **4.3**
 
