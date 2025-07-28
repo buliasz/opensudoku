@@ -18,6 +18,7 @@ import android.util.Log
 import android.util.Xml
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.db.ALL_IDS
 import org.moire.opensudoku.db.SudokuDatabase
@@ -32,6 +33,7 @@ import java.io.BufferedWriter
 import java.io.IOException
 import java.io.OutputStreamWriter
 import java.io.Writer
+import kotlin.concurrent.thread
 
 /*** My Doc *** ToDo: delete
 
@@ -41,9 +43,30 @@ import java.io.Writer
 */
 class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 
-	private fun ratePuzzle(ratingParams: RatingTaskParams, context: Context): Boolean {
+	private suspend fun ratePuzzle(ratingParams: RatingTaskParams, context: Context): Boolean {
 		var isSuccess = true
-println("ratePuzzle - puzzleId = ${ratingParams.puzzleId}")
+
+		println("ratePuzzle - START - puzzleId = ${ratingParams.puzzleId}")
+
+		//ProgressUiState
+		maxValue = 91
+		currentValue = 77
+		/*folderName*/ titleParam = "folderName"
+		corruptedCount = 0
+
+		for (i in 0..100) {
+				delay(200L)
+		}
+
+		//TaskFinishedState
+		// isFinished
+		// folderId
+		// isSuccess
+		// corruptedCount
+		// message
+
+		println("ratePuzzle - ENDE - puzzleId = ${ratingParams.puzzleId}")
+
 		return isSuccess
 	}
 
