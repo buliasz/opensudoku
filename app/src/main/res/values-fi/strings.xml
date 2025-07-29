@@ -274,7 +274,7 @@
     <string name="highlight_similar_marks">Korosta saman numeron apumerkinnät</string>
     <string name="sort_play_time">Peliaika</string>
     <string name="hint_strategy_claiming_pair">Lukittu Kandidaatti Tyyppi 2 - Valtaava pari</string>
-    <string name="import_strategy_sync_name">Synkronisoi</string>
+    <string name="import_strategy_sync_name">Synkronoi</string>
     <string name="sound">Ääni</string>
     <string name="whole_cells">Korosta koko solut</string>
     <string name="hint_strategy_full_house">Viimeinen numero</string>
@@ -436,4 +436,5 @@
     <string name="hint_strategy_unique_rectangle_type_1m">Uniikki suorakulmio tyyppi 1- (vajaa uniikki kulma)</string>
     <string name="hint_strategy_unique_rectangle_type_4m">Uniikki suorakulmio tyyppi 4- (vajaa uniikki osajoukko)</string>
     <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Osajoukkosolut ➠ %1$s</string>
+    <string name="changes_in_v4_4_9">- Uusia \"Vinkki\" strategioita (Uniikki suorakulmio 1-, Kaukainen kuilupari) [Rainer Popella]\n- Olemassaolevien \"Vinkki\" strategioiden parannuksia [Rainer Popella]\n- Poistettiin tarpeeton solun valinnan katoaminen numeron painamisen yhteydessä Sijoita solun napautuksella -tilassa [Bart Uliasz]\n- Käännöksien päivityksiä [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
 </resources>
