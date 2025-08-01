@@ -1,22 +1,7 @@
-/*
- * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
- *
- * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
- * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
- * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
- */
+package org.moire.opensudoku.gui.rating
 
-package org.moire.opensudoku.gui
-
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.text.format.DateFormat
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -28,14 +13,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.ALL_IDS
-import org.moire.opensudoku.gui.exporting.ExportTask
+import org.moire.opensudoku.gui.FolderTaskViewModel
+import org.moire.opensudoku.gui.Tag
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
-import org.moire.opensudoku.gui.rating.RatingTask
-import org.moire.opensudoku.gui.rating.RatingTaskParams
-import org.moire.opensudoku.utils.getFileName
-import java.io.FileNotFoundException
-import kotlin.getValue
 
 class PuzzleRatingActivity : ThemedActivity() {
 	private lateinit var ratingParams: RatingTaskParams
@@ -59,11 +41,13 @@ class PuzzleRatingActivity : ThemedActivity() {
 		val progressTextView = findViewById<TextView?>(R.id.progress_status_text)
 		val corruptedCountTextView = findViewById<TextView?>(R.id.corrupted_games_found)
 
+println("singleRunPuzzleRating - 1") //TODO
+
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
 				viewModel.uiState.collect {
 					titleTextView?.text = if (it.folderName != null) {
-						getString(R.string.exporting, it.folderName)
+						getString(R.string.rating_puzzle_name, it.folderName)
 					} else ""
 					if (it.currentValue >= 0) {
 						progressBar.isIndeterminate = false
@@ -87,6 +71,7 @@ class PuzzleRatingActivity : ThemedActivity() {
 				}
 			}
 		}
+		println("singleRunPuzzleRating - 2") //TODO
 
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -97,6 +82,7 @@ class PuzzleRatingActivity : ThemedActivity() {
 				}
 			}
 		}
+		println("singleRunPuzzleRating - 3") //TODO
 
 		// get parameter puzzle_id
 		if (!intent.hasExtra(Tag.PUZZLE_ID)) return
@@ -105,15 +91,27 @@ class PuzzleRatingActivity : ThemedActivity() {
 		ratingParams.puzzleId = puzzleId
 		intent.removeExtra(Tag.PUZZLE_ID) // make sure rating will not execute again...
 
+		println("singleRunPuzzleRating - 4") //TODO
+
 		@Suppress("HardCodedStringLiteral")
 
-		val fileSelection = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+		/*
+		val fileSelection = registerForActivityResult(ActivityResultContracts.StartActivityForResult())
+		{ result ->
+			println("singleRunPuzzleRating - 4.1") //TODO
 			if (result.resultCode == RESULT_OK) {
+				println("singleRunPuzzleRating - 4.2") //TODO
 				result.data?.data?.let(::startRatingTask)
 			} else if (result.resultCode == RESULT_CANCELED) {
+				println("singleRunPuzzleRating - 4.3") //TODO
 				finish()
 			}
 		}
+*/
+		val ratingTask = RatingTask(ratingParams)
+		viewModel.init(applicationContext, ratingTask)
+
+		println("singleRunPuzzleRating - 5") //TODO
 
 		/*
 		viewModel.initDb(true) { db ->
@@ -154,10 +152,4 @@ class PuzzleRatingActivity : ThemedActivity() {
 		finishDialog = SimpleDialog(DialogParams().apply { resultKey = "PuzzleRatingResult" })
 		finishDialog.registerOnDismissCallback(this) { finish() }
 	}
-
-	private fun startRatingTask() {
-		val ratingTask = RatingTask(ratingParams)
-		viewModel.init(applicationContext, ratingTask)
-	}
 }
-

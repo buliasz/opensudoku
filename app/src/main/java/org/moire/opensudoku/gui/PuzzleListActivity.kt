@@ -41,6 +41,7 @@ import org.moire.opensudoku.gui.fragments.ResetAllDialogFragment
 import org.moire.opensudoku.gui.fragments.ResetPuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.fragments.SortDialogFragment
+import org.moire.opensudoku.gui.rating.PuzzleRatingActivity
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
@@ -292,7 +293,6 @@ class PuzzleListActivity : ThemedActivity() {
 					Intent(this, PuzzleRatingActivity::class.java)
 						.putExtra(Tag.PUZZLE_ID, PuzzleListRecyclerAdapter.selectedGameId),
 				)
-				Toast.makeText(this, R.string.copied_to_clipboard, Toast.LENGTH_SHORT).show()
 				return true
 			}
 		}

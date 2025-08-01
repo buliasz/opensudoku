@@ -25,4 +25,7 @@ class RatingTaskParams {
 	 * Id of the puzzle to rate.
 	 */
 	var puzzleId: Long? = null
+
+	var fileName: String? = null
+
 }

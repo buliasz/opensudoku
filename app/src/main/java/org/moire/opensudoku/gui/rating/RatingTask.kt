@@ -18,22 +18,18 @@ import android.util.Log
 import android.util.Xml
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.db.ALL_IDS
 import org.moire.opensudoku.db.SudokuDatabase
-import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
-import org.moire.opensudoku.db.forEach
-import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.FolderTaskModel
-import org.moire.opensudoku.gui.Tag
-import org.xmlpull.v1.XmlSerializer
+import org.moire.opensudoku.gui.exporting.ExportTaskParams
+import org.moire.opensudoku.gui.exporting.FILE_EXPORT_VERSION
 import java.io.BufferedWriter
 import java.io.IOException
 import java.io.OutputStreamWriter
 import java.io.Writer
-import kotlin.concurrent.thread
 
 /*** My Doc *** ToDo: delete
 
@@ -41,12 +37,22 @@ import kotlin.concurrent.thread
  	-> startActivity( ... PuzzleRatingActivity ...)
  		-> RatingTask
 */
+
 class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 
-	private suspend fun ratePuzzle(ratingParams: RatingTaskParams, context: Context): Boolean {
+	private fun ratePuzzle(ratingParams: RatingTaskParams, context: Context): Boolean {
+
 		var isSuccess = true
+		val board: SudokuBoard
 
 		println("ratePuzzle - START - puzzleId = ${ratingParams.puzzleId}")
+
+		// open database
+		val db = SudokuDatabase(context, true)
+
+		// read puzzle from db
+		val game  = db.getPuzzle(ratingParams.puzzleId, false)
+
 
 		//ProgressUiState
 		maxValue = 91
@@ -54,9 +60,9 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 		/*folderName*/ titleParam = "folderName"
 		corruptedCount = 0
 
-		for (i in 0..100) {
-				delay(200L)
-		}
+		//for (i in 0..100) {
+		//		delay(200L)
+		//}
 
 		//TaskFinishedState
 		// isFinished
@@ -66,6 +72,8 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 		// message
 
 		println("ratePuzzle - ENDE - puzzleId = ${ratingParams.puzzleId}")
+
+		ratingParams.fileName = "ratingParams.msg"
 
 		return isSuccess
 	}
@@ -159,8 +167,8 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 
 	override suspend fun run(context: Context, onTaskFinished: (Long, Boolean, String) -> Unit) {
 		CoroutineScope(Dispatchers.IO).launch {
-			val ratingDone = ratePuzzle(ratingParams, context)
-			onTaskFinished(0, ratingDone, /*exportParams.filename!!*/"rating result")
+		val ratingDone = ratePuzzle(ratingParams, context)
+		onTaskFinished(0, ratingDone, ratingParams.fileName!!)
 		}
 	}
 
