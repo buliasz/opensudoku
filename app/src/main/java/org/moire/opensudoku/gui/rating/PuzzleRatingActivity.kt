@@ -1,11 +1,9 @@
 package org.moire.opensudoku.gui.rating
 
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -41,8 +39,6 @@ class PuzzleRatingActivity : ThemedActivity() {
 		val progressTextView = findViewById<TextView?>(R.id.progress_status_text)
 		val corruptedCountTextView = findViewById<TextView?>(R.id.corrupted_games_found)
 
-println("singleRunPuzzleRating - 1") //TODO
-
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
 				viewModel.uiState.collect {
@@ -71,7 +67,6 @@ println("singleRunPuzzleRating - 1") //TODO
 				}
 			}
 		}
-		println("singleRunPuzzleRating - 2") //TODO
 
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -82,16 +77,13 @@ println("singleRunPuzzleRating - 1") //TODO
 				}
 			}
 		}
-		println("singleRunPuzzleRating - 3") //TODO
 
-		// get parameter puzzle_id
+		// get parameter puzzleId
 		if (!intent.hasExtra(Tag.PUZZLE_ID)) return
 		ratingParams = RatingTaskParams()
 		val puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, ALL_IDS)
 		ratingParams.puzzleId = puzzleId
 		intent.removeExtra(Tag.PUZZLE_ID) // make sure rating will not execute again...
-
-		println("singleRunPuzzleRating - 4") //TODO
 
 		@Suppress("HardCodedStringLiteral")
 
@@ -110,8 +102,6 @@ println("singleRunPuzzleRating - 1") //TODO
 */
 		val ratingTask = RatingTask(ratingParams)
 		viewModel.init(applicationContext, ratingTask)
-
-		println("singleRunPuzzleRating - 5") //TODO
 
 		/*
 		viewModel.initDb(true) { db ->
