@@ -63,8 +63,6 @@ class NextStepTurbot2StringKite(
 	 */
 	private fun checkForTurbot2StringKite(): Boolean {
 
-		val strategyName = context.getString(R.string.hint_strategy_turbot_2_string_kite)
-
 		// loop over all possible candidates
 		forCandidateX@ for (candidateX in allowedDigits) {
 			// loop over all rows
@@ -110,6 +108,9 @@ class NextStepTurbot2StringKite(
 					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 
 					// 2-string kite with action found
+					nextStepStrategyId = StrategyIds.TURBOT_2_STRING_KITE
+					nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_2_string_kite)
+
 					var regionCells = mutableListOf<Cell>()
 					regionCells.addAll(cellBR.row!!.cells)
 					regionCells.addAll(cellBC.column!!.cells)
@@ -118,18 +119,18 @@ class NextStepTurbot2StringKite(
 
 					when (hintLevel) {
 						HintLevels.LEVEL1 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 						}
 
 						HintLevels.LEVEL2 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_candidate,
 								"{$candidateX}")
 						}
 
 						HintLevels.LEVEL3 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_candidate,
 								"{$candidateX}")
@@ -155,7 +156,7 @@ class NextStepTurbot2StringKite(
 						}
 
 						HintLevels.LEVEL4 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_turbot_2_string_kite_candidate,
 								"{$candidateX}")

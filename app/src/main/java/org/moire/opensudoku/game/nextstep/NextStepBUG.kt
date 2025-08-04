@@ -70,8 +70,6 @@ class NextStepBUG(
   	 */
 	private fun checkForBUG(): Boolean {
 
-		var strategyName = context.getString(R.string.hint_strategy_bug)
-
 		// check if there are unsolved cells with only 2 or 3 candidates
 		// and build a list with all cells with three candidates
 		val targetCellList = mutableListOf<Cell>()
@@ -90,7 +88,6 @@ class NextStepBUG(
 		if ( targetCellList.size != 1) return false
 
 		// go on for BUG+1
-		strategyName += " (+1)"
 		val targetCell = targetCellList.first()
 
 		// search target candidate
@@ -101,6 +98,9 @@ class NextStepBUG(
 		if ( !checkPuzzle4BUG(targetCandidate,targetCell) ) return false
 
 		// all check done -> valid BUG+1 found
+		nextStepStrategyId = StrategyIds.BUG
+		nextStepStrategyName = context.getString(R.string.hint_strategy_bug)
+		val strategyName = "$nextStepStrategyName (+1)"
 
 		val regionCells = mutableListOf<Cell>() // hole board -> no display needed
 		// causeCells

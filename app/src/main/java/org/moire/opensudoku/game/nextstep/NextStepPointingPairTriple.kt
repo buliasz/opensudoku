@@ -61,8 +61,6 @@ class NextStepPointingPairTriple(
 	 */
 	private fun checkForPointingPairTriple(): Boolean {
 
-		var strategyName = "Locked Candidate Type 1 - Pointing Pair / Pointing Triple"
-
 		// get all houses from type BOX
 		val houseType = HouseTypes.BOX
 		val houseCellsArray = board.getHousesSectors()
@@ -97,10 +95,15 @@ class NextStepPointingPairTriple(
 
 			// loop over number sorted by count (single,pair,triple)
 			forCount@ for ((pointingCandidate, pointingCells) in numberCellsMap) {
-				strategyName = when (pointingCells.size) {
+				nextStepStrategyId = when (pointingCells.size) {
+					2 -> StrategyIds.POINTING_PAIR
+					3 -> StrategyIds.POINTING_TRIPLE
+					else-> StrategyIds.POINTING_GROUP
+				}
+				nextStepStrategyName = when (pointingCells.size) {
 					2 -> context.getString(R.string.hint_strategy_pointing_pair)
 					3 -> context.getString(R.string.hint_strategy_pointing_triple)
-					else-> "Pointing Group with size ${pointingCells.size}"
+					else-> "LOCKED Candidate Type 1 - Pointing Group with size ${pointingCells.size}"
 				}
 
 				var stepFound = false
@@ -141,15 +144,15 @@ class NextStepPointingPairTriple(
 				if (stepFound) {
 					when (hintLevel) {
 						HintLevels.LEVEL1 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 						}
 						HintLevels.LEVEL2 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
 								"{$pointingCandidate}")
 						}
 						HintLevels.LEVEL3 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
 								"{$pointingCandidate}")
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_cells,
@@ -160,7 +163,7 @@ class NextStepPointingPairTriple(
 							cellsToHighlight[HintHighlight.CAUSE] = pointingCells.map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
 								"{$pointingCandidate}")
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_cells,

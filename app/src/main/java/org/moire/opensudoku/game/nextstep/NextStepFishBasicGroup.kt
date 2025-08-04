@@ -111,7 +111,17 @@ open class NextStepFishBasicGroup(
 
 		if (fishSize !in listOf(2,3,4,5,6,7)) { return false } // allowed sizes
 
-		val baseStrategyName =
+		nextStepStrategyId =
+			when(fishSize) {
+				2 -> StrategyIds.BASIC_FISH_2N_X_WING
+				3 -> StrategyIds.BASIC_FISH_3N_SWORDFISH
+				4 -> StrategyIds.BASIC_FISH_4N_JELLYFISH
+				5 -> StrategyIds.BASIC_FISH_5N_STARFISH
+				6 -> StrategyIds.BASIC_FISH_6N_WHALE
+				7 -> StrategyIds.BASIC_FISH_7N_LEVIATHAN
+				else -> StrategyIds.BASIC_FISH_GROUP
+			}
+		nextStepStrategyName =
 			when(fishSize) {
 				2 -> context.getString(R.string.hint_strategy_fish_basic_2n)
 				3 -> context.getString(R.string.hint_strategy_fish_basic_3n)
@@ -143,10 +153,10 @@ open class NextStepFishBasicGroup(
 		forOrientation@ for (orientation in listOf(HouseTypes.ROW, HouseTypes.COL)) {
 			if (orientation == HouseTypes.ROW) {
 				orientationRow = true
-				strategyName = "$baseStrategyName (R)"
+				strategyName = "$nextStepStrategyName (R)"
 			} else {
 				orientationRow = false
-				strategyName = "$baseStrategyName (C)"
+				strategyName = "$nextStepStrategyName (C)"
 			}
 			// loop over all possible candidates
 			forCandidateX@ for (candidateX in allowedDigits) {
