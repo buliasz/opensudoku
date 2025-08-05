@@ -272,7 +272,7 @@
     <string name="hint_level_4_title">Strategie, Werte, Zellen und Aktionen</string>
     <string name="hint_enter_value_into">✎ trage Wert %1$s in %2$s ein</string>
     <string name="hint_strategy_hidden_single">Hidden Single (Versteckte Einzelzahl)</string>
-    <string name="hint_strategy_naked_single">Naked Single</string>
+    <string name="hint_strategy_naked_single">Naked Single (Nackte Einzelzahl)</string>
     <string name="hint_strategy_locked_pair">Locked Pair</string>
     <string name="hint_level_1_title">nur Strategie</string>
     <string name="hint_level_2_title">Strategie und Werte</string>
@@ -283,10 +283,10 @@
     <string name="hint_strategy_naked_quad">Naked Quad (Nackter Vierling)</string>
     <string name="hint_strategy_locked_triple">Locked Triple</string>
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
-    <string name="hint_strategy_full_house">Last Digit (letzte Ziffer)</string>
+    <string name="hint_strategy_full_house">Last Digit (Letzte Zahl)</string>
     <string name="show_mistake_counter_summary">Anzahl der falschen Eingaben beim Lösen des Rätsels anzeigen.</string>
     <string name="show_mistake_counter">Fehlerzähler anzeigen</string>
-    <string name="hint_strategy_hidden_pair">Hidden Pair (verstecktes Paar)</string>
+    <string name="hint_strategy_hidden_pair">Hidden Pair (Verstecktes Paar)</string>
     <string name="hint_strategy_hidden_triple">Hidden Triple (Versteckter Drilling)</string>
     <string name="hint_strategy_hidden_quad">Hidden Quad (Versteckter Vierling)</string>
     <string name="hint_strategy_pointing_pair">Locked Candidate Type 1 - Pointing Pair</string>
