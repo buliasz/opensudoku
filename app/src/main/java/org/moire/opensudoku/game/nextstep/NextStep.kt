@@ -124,7 +124,6 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
-import kotlin.collections.forEach
 
 /**
  * Abstract class for the computing of a next step for:
