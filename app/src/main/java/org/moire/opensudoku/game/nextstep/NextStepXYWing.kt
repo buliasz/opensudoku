@@ -108,7 +108,7 @@ class NextStepXYWing(
 						if (!((pivotCell.rowIndex == wingCellY.rowIndex) ||
 								(pivotCell.columnIndex == wingCellY.columnIndex) ||
 								(pivotCell.sectorIndex == wingCellY.sectorIndex))
-						) continue@forWingCellX
+						) continue@forWingCellY
 						// Y-Wing found
 						// search for cells to work on for Z witch can be removed
 						var visibleCells = mutableListOf<Cell>()
