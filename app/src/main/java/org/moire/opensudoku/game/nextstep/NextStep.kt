@@ -139,7 +139,7 @@ abstract class NextStep( private val context: Context ) {
 	protected val allowedDigits = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 	/** nextStepUsedStrategy...
-	 * These two variables contain the Id and the text of the strategy used for the NextStep.
+	 * These two variables contain the Id and the text of the strategy found for the NextStep.
 	 */
 	var nextStepStrategyId: StrategyIds = StrategyIds.NONE
 		protected set
@@ -147,7 +147,7 @@ abstract class NextStep( private val context: Context ) {
 		protected set
 
 	/** nextStepText
-	 * This variable contains the NextStep. It contains information about the strategy to be used.
+	 * This variable contains the NextStep. It contains information about the strategy found.
 	 * Depending on the hint level more information will be given.
 	 */
 	var nextStepText = ""
