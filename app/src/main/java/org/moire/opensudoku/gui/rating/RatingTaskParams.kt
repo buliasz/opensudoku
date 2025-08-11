@@ -18,8 +18,6 @@
 
 package org.moire.opensudoku.gui.rating
 
-import java.io.OutputStream
-
 class RatingTaskParams {
 	/**
 	 * Id of the puzzle to rate.
