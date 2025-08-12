@@ -78,6 +78,7 @@ class NextStepHiddenSingle(
 				if (numberCountMapSingle.isNotEmpty()) {
 					val actionCandidate = numberCountMapSingle.keys.toIntArray()[0]
 					val actionCell = numberCellMap[actionCandidate]!!
+					nextStepState = NextStepStates.StepFound
 					nextStepStrategyId = StrategyIds.HIDDEN_SINGLE
 					nextStepStrategyName = context.getString(R.string.hint_strategy_hidden_single)
 					nextStepActionSetValues[actionCandidate] = mutableListOf(actionCell)

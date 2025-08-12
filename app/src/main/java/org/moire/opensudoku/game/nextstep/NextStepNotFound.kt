@@ -23,12 +23,12 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepNotFound(
-	private val context: Context,
-	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context)
-{
+	context: Context,
+	@Suppress("unused") private val board: SudokuBoard,
+	@Suppress("unused") private val hintLevel: HintLevels ): NextStep(context) {
 
 	init {
+		nextStepState = NextStepStates.StepNotFound
 		nextStepText = context.getString(R.string.hint_no_step_found)
 	}
 

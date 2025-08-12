@@ -75,17 +75,6 @@ class NextStepHint(private val context: Context,
 				   private val board: SudokuBoard,
 	               private val hintLevel: HintLevels) {
 
-	/** cellsToHighlight
-		cellsToHighlight contains for each map all cells even if they are also in another map
-	    Example for "hidden pairs":
-		- the REGION-map contains all cells including the CAUSE-cells and the TARGET-cells
-		- the CAUSE-map contains the TARGET-cells too
-		- the TARGET-map contains only the TARGET-cells
-		The program logic to highlight the cells must take care of this.
-	*/
-	private var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
-
-	//fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
 	fun getNextStepHint(): NextStep {
 
 		//var nextStep: NextStep

@@ -125,6 +125,16 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 
+/** NextStepStates
+ *
+ * This enum defines the possible states of the search for a next step.
+ */
+enum class NextStepStates() {
+	StepNotFound,
+	StepFound,
+	ProblemFound,
+}
+
 /**
  * Abstract class for the computing of a next step for:
  * - a classic sudoku puzzle
@@ -137,6 +147,11 @@ abstract class NextStep( private val context: Context ) {
 	/** allowed digits for values and candidates
 	 */
 	protected val allowedDigits = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+	/** nextStepState
+	 *  This variable contain a state information about the search for a next step
+	 */
+	var nextStepState = NextStepStates.StepNotFound
 
 	/** nextStepUsedStrategy...
 	 * These two variables contain the Id and the text of the strategy found for the NextStep.

@@ -153,6 +153,7 @@ class NextStepXYZWing(
 								.toSet().toList()
 							if (cellsToWorkOn.isEmpty()) continue@forWingYCell
 							// found cells where Z can be removed
+							nextStepState = NextStepStates.StepFound
 							nextStepStrategyId = StrategyIds.XYZ_WING
 							nextStepStrategyName = context.getString(R.string.hint_strategy_xyz_wing)
 							nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList

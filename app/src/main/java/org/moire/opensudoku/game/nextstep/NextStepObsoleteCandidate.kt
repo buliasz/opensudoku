@@ -61,6 +61,7 @@ class NextStepObsoleteCandidate(
 							val obsoleteCell = cell
 							val obsoleteCandidate = candidate
 							val obsoleteGroup = group
+							nextStepState = NextStepStates.ProblemFound
 							nextStepStrategyId = StrategyIds.OBSOLETE_CANDIDATES
 							nextStepStrategyName = strategyName
 							nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)

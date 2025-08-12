@@ -231,7 +231,7 @@ open class NextStepNakedGroup(
 					for ((candidate, cells) in removeDigitCellsMap.toSortedMap()) {
 						nextStepActionRemoveCandidates[candidate] = cells
 					}
-
+					nextStepState = NextStepStates.StepFound
 					nextStepStrategyId = if (groupTypeName=="Naked") {
 						when(groupSize) {
 							2 -> StrategyIds.NAKED_PAIR

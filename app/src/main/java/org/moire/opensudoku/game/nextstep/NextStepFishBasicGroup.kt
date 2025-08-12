@@ -213,6 +213,8 @@ open class NextStepFishBasicGroup(
 						cellsToRemoveX.addAll(cells)
 					}
 					if ( cellsToRemoveX.isEmpty() ) continue@forBaseSet
+
+					nextStepState = NextStepStates.StepFound
 					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX
 
 					// *** fish found ***

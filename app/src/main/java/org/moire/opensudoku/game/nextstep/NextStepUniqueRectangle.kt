@@ -291,6 +291,7 @@ open class NextStepUniqueRectangle(
 			"[${ur.nonPureURCells.first().gridAddress}]")
 		nextStepActionRemoveCandidates[ur.urCandidates[0]] = ur.nonPureURCells as MutableList
 		nextStepActionRemoveCandidates[ur.urCandidates[1]] = ur.nonPureURCells
+		nextStepState = NextStepStates.StepFound
 		nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_1
 		nextStepStrategyName = ur.strategyName
 	}
@@ -353,6 +354,7 @@ open class NextStepUniqueRectangle(
 			ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_1m_extra_text,
 				"[${ur.nonPureURCells.first().gridAddress}]")
 			nextStepActionRemoveCandidates[actionCandidates.first()] = ur.nonPureURCells as MutableList
+			nextStepState = NextStepStates.StepFound
 			nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_1M
 			nextStepStrategyName = ur.strategyName
 			buildNextStepMessage(ur)
@@ -418,6 +420,7 @@ open class NextStepUniqueRectangle(
 		ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_2_extra_text,
 			getCellsGridAddress(ur.nonPureURCells))
 		nextStepActionRemoveCandidates[additionalCandidates.first()] = actionCells as MutableList
+		nextStepState = NextStepStates.StepFound
 		nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_2
 		nextStepStrategyName = ur.strategyName
 	}
@@ -543,6 +546,7 @@ open class NextStepUniqueRectangle(
 						R.string.hint_strategy_unique_rectangle_type_3_extra_text,
 						formatCellMarks(subsetCandidates),
 						"${getCellsGridAddress(subsetCells)} + ${getCellsGridAddress(ur.nonPureURCells)}")
+					nextStepState = NextStepStates.StepFound
 					nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_3
 					nextStepStrategyName = ur.strategyName
 					return
@@ -603,6 +607,7 @@ open class NextStepUniqueRectangle(
 		ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_4_extra_text,
 			getCellsGridAddress(ur.nonPureURCells))
 		nextStepActionRemoveCandidates[urCandidatesSeen.first()] = ur.nonPureURCells as MutableList
+		nextStepState = NextStepStates.StepFound
 		nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_4
 		nextStepStrategyName = ur.strategyName
 	}
@@ -688,6 +693,7 @@ open class NextStepUniqueRectangle(
 				getCellsGridAddress(ur.nonPureURCells))
 			nextStepActionRemoveCandidates[urCandidateToRemove] =
 				ur.nonPureURCells.filter { it.centralMarks.hasNumber(urCandidateToRemove) } as MutableList
+			nextStepState = NextStepStates.StepFound
 			nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_4M
 			nextStepStrategyName = ur.strategyName
 			buildNextStepMessage(ur)
@@ -754,6 +760,7 @@ open class NextStepUniqueRectangle(
 		ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_5_extra_text,
 			getCellsGridAddress(ur.nonPureURCells))
 		nextStepActionRemoveCandidates[additionalCandidates.first()] = actionCells as MutableList
+		nextStepState = NextStepStates.StepFound
 		nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_5
 		nextStepStrategyName = ur.strategyName
 	}
@@ -812,6 +819,7 @@ open class NextStepUniqueRectangle(
 		ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_5p_extra_text,
 			getCellsGridAddress(ur.nonPureURCells))
 		nextStepActionRemoveCandidates[additionalCandidates.first()] = actionCells as MutableList
+		nextStepState = NextStepStates.StepFound
 		nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_5P
 		nextStepStrategyName = ur.strategyName
 	}
@@ -893,6 +901,7 @@ open class NextStepUniqueRectangle(
 		ur.strategyName = context.getString(R.string.hint_strategy_unique_rectangle_type_6)
 		ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_6_extra_text,
 			"{$restrictedURCandidate}")
+		nextStepState = NextStepStates.StepFound
 		nextStepActionRemoveCandidates[restrictedURCandidate] = ur.nonPureURCells as MutableList
 		nextStepActionRemoveCandidates[nonRestrictedURCandidate] = ur.pureURCells as MutableList
 		nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_6
@@ -981,6 +990,7 @@ open class NextStepUniqueRectangle(
 			ur.extraNextStepText += context.getString(R.string.hint_strategy_unique_rectangle_type_7_extra_text_2,
 				"{$nonRestrictedURCandidate}")
 			nextStepActionRemoveCandidates[nonRestrictedURCandidate] = listOf(checkURCell) as MutableList
+			nextStepState = NextStepStates.StepFound
 			nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_7
 			nextStepStrategyName = ur.strategyName
 			break@forPureURCell
