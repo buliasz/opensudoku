@@ -78,7 +78,6 @@ class NextStepWXYZWing(
 	 */
 	private fun checkForWXYZWing(): Boolean {
 
-		val strategyName = context.getString(R.string.hint_strategy_wxyz_wing)
 		val cells = board.cells
 
 		val pivotCells = mutableListOf<Cell>()
@@ -196,6 +195,9 @@ class NextStepWXYZWing(
 								nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 
 								// found cells where Z can be removed
+								nextStepState = NextStepStates.STEP_FOUND
+								nextStepStrategyId = StrategyIds.WXYZ_WING
+								nextStepStrategyName = context.getString(R.string.hint_strategy_wxyz_wing)
 
 								//var regionCells = listOf<Cell>()
 								val regionCells = if (wingCellsHouseType  == HouseTypes.ROW) {
@@ -215,17 +217,17 @@ class NextStepWXYZWing(
 
 								when (hintLevel) {
 									HintLevels.LEVEL1 -> {
-										nextStepText = strategyName
+										nextStepText = nextStepStrategyName
 									}
 
 									HintLevels.LEVEL2 -> {
-										nextStepText = strategyName
+										nextStepText = nextStepStrategyName
 										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
 											,"$candidatesPivot , {$candidateZ}")
 									}
 
 									HintLevels.LEVEL3 -> {
-										nextStepText = strategyName
+										nextStepText = nextStepStrategyName
 										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
 											,"$candidatesPivot , {$candidateZ}")
 										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_pivot
@@ -243,7 +245,7 @@ class NextStepWXYZWing(
 									}
 
 									HintLevels.LEVEL4 -> {
-										nextStepText = strategyName
+										nextStepText = nextStepStrategyName
 										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
 											,"$candidatesPivot , {$candidateZ}")
 										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_pivot

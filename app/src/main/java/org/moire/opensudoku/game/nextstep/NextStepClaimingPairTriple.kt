@@ -62,8 +62,6 @@ class NextStepClaimingPairTriple(
 	 */
 	private fun checkForClaimingPairTriple(): Boolean {
 
-		var strategyName = "Locked Candidate Type 2 - Claiming Pair/Triple"
-
 		// loop over all house types , not BOX
 		forHouseType@ for (houseType in HouseTypes.entries) {
 
@@ -116,12 +114,18 @@ class NextStepClaimingPairTriple(
 							.filter { it !in cells }
 							.filter { it.value == 0 }
 							.filter { it.centralMarks.hasNumber(number) }
-						strategyName = when (cells.size) {
+						nextStepStrategyId = when (cells.size) {
+							2 -> StrategyIds.CLAIMING_PAIR
+							3 -> StrategyIds.CLAIMING_TRIPLE
+							else-> StrategyIds.CLAIMING_GROUP
+						}
+						nextStepStrategyName = when (cells.size) {
 							2 -> context.getString(R.string.hint_strategy_claiming_pair)
 							3 -> context.getString(R.string.hint_strategy_claiming_triple)
 							else-> "Claiming Group with size ${cells.size}"
 						}
 						if (cellsToWorkOn.isNotEmpty()) {
+							nextStepState = NextStepStates.STEP_FOUND
 							regionCells.addAll(cells[0].sector!!.cells)
 							nextStepActionRemoveCandidates[number] = cellsToWorkOn as MutableList
 							val msgCandidate = "{$number}"
@@ -129,15 +133,15 @@ class NextStepClaimingPairTriple(
 							val msgBox = "(${HouseTypes.BOX.houseAdr(cells[0])})"
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 								}
 								HintLevels.LEVEL2 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
 										msgCandidate)
 								}
 								HintLevels.LEVEL3 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
 										msgCandidate)
 									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_cells,
@@ -148,7 +152,7 @@ class NextStepClaimingPairTriple(
 									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
 										msgCandidate)
 									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_cells,

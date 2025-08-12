@@ -67,7 +67,6 @@ class NextStepXYZWing(
 	 */
 	private fun checkForXYZWing(): Boolean {
 
-		val strategyName = context.getString(R.string.hint_strategy_xyz_wing)
 		val cells = board.cells
 
 		// loop over all cells with three candidates
@@ -154,6 +153,9 @@ class NextStepXYZWing(
 								.toSet().toList()
 							if (cellsToWorkOn.isEmpty()) continue@forWingYCell
 							// found cells where Z can be removed
+							nextStepState = NextStepStates.STEP_FOUND
+							nextStepStrategyId = StrategyIds.XYZ_WING
+							nextStepStrategyName = context.getString(R.string.hint_strategy_xyz_wing)
 							nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 							val candidateX = pivotCell.centralMarks.marksValues
 								.toSet().subtract(wingYCell.centralMarks.marksValues.toSet()).first()
@@ -163,13 +165,13 @@ class NextStepXYZWing(
 							val candidatesWingY = "{$candidateY,$candidateZ}"
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 								}
 								HintLevels.LEVEL2 -> {
-									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}"
+									nextStepText = "$nextStepStrategyName: $candidatesPivot + {$candidateZ}"
 								}
 								HintLevels.LEVEL3 -> {
-									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n"
+									nextStepText = "$nextStepStrategyName: $candidatesPivot + {$candidateZ}\n"
 									nextStepText += "  XYZ = $candidatesPivotXYZ ➠ [${pivotCell.gridAddress}]\n"
 									nextStepText += "  XZ = $candidatesWingX ➠ [${wingXCell.gridAddress}]\n"
 									nextStepText += "  YZ = $candidatesWingY ➠ [${wingYCell.gridAddress}]\n"
@@ -177,7 +179,7 @@ class NextStepXYZWing(
 									cellsToHighlight[HintHighlight.CAUSE] = listOf(wingXCell, wingYCell, pivotCell).map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
-									nextStepText = "$strategyName: $candidatesPivot + {$candidateZ}\n"
+									nextStepText = "$nextStepStrategyName: $candidatesPivot + {$candidateZ}\n"
 									nextStepText += "  XYZ = $candidatesPivotXYZ ➠ [${pivotCell.gridAddress}]\n"
 									nextStepText += "  XZ = $candidatesWingX ➠ [${wingXCell.gridAddress}]\n"
 									nextStepText += "  YZ = $candidatesWingY ➠ [${wingYCell.gridAddress}]\n"

@@ -66,7 +66,6 @@ class NextStepXYWing(
 	 */
 	private fun checkForXYWing(): Boolean {
 
-		val strategyName = context.getString(R.string.hint_strategy_xy_wing)
 		val cells = board.cells
 
 		// create a list with all cells with two candidates
@@ -138,6 +137,9 @@ class NextStepXYWing(
 						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY.toSet()).toList()
 						if (cellsToWorkOn.isEmpty()) continue@forWingCellY
 						// we have found an y-wing with work to do
+						nextStepState = NextStepStates.STEP_FOUND
+						nextStepStrategyId = StrategyIds.XY_WING
+						nextStepStrategyName = context.getString(R.string.hint_strategy_xy_wing)
 						nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 						val candidatesPivot = formatCellMarks(pivotCell)
 						val candidatesPivotXY = "{$candidateX,$candidateY}"
@@ -145,15 +147,15 @@ class NextStepXYWing(
 						val candidatesWingY = "{$candidateY,$candidateZ}"
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 							}
 							HintLevels.LEVEL2 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
 									,"$candidatesPivot + {$candidateZ}")
 							}
 							HintLevels.LEVEL3 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
 									,"$candidatesPivot + {$candidateZ}")
 								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_pivot
@@ -166,7 +168,7 @@ class NextStepXYWing(
 								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
 									,"$candidatesPivot + {$candidateZ}")
 								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_pivot

@@ -96,23 +96,10 @@ class NextStepTurbotSkyscraper(
 	 */
 	private fun checkForTurbotSkyscraper(): Boolean {
 
-		/** turbot - skyscraper
-		 *
-		 */
-
-		val baseStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
-		var strategyName: String
-		var baseInRow: Boolean
-
 		// loop over orientations Horizontal/Vertical
 		forOrientation@ for (orientation in listOf(HouseTypes.ROW, HouseTypes.COL)) {
-			if (orientation == HouseTypes.ROW) {
-				baseInRow = true
-				strategyName = "$baseStrategyName (R)"
-			} else {
-				baseInRow = false
-				strategyName = "$baseStrategyName (C)"
-			}
+
+			val baseInRow = orientation == HouseTypes.ROW
 
 			// loop over all possible candidates
 			forCandidateX@ for (candidateX in allowedDigits) {
@@ -183,6 +170,14 @@ class NextStepTurbotSkyscraper(
 						nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 
 						// skyscraper with action found
+						nextStepState = NextStepStates.STEP_FOUND
+						nextStepStrategyId = StrategyIds.TURBOT_SKYSCRAPER
+						nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
+						val strategyName = if (orientation == HouseTypes.ROW) {
+							"$nextStepStrategyName (R)"
+						} else {
+							"$nextStepStrategyName (C)"
+						}
 
 						var regionCells = mutableListOf<Cell>()
 						if (baseInRow) {

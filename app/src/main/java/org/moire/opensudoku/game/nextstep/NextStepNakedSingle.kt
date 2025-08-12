@@ -48,20 +48,22 @@ class NextStepNakedSingle(
 				if (cell.value > 0) return@forEachCell // cell has already a value
 				if (cell.centralMarks.marksValues.size != 1) return@forEachCell // not only one candidate
 				val actionCandidate = cell.centralMarks.marksValues.first()
+				nextStepState = NextStepStates.STEP_FOUND
+				nextStepStrategyId = StrategyIds.NAKED_SINGLE
+				nextStepStrategyName = context.getString(R.string.hint_strategy_naked_single)
 				nextStepActionSetValues[actionCandidate] = mutableListOf(cell)
-				val strategyName = context.getString(R.string.hint_strategy_naked_single)
 				when(hintLevel) {
 					HintLevels.LEVEL1 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 					}
 					HintLevels.LEVEL2 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(
 							R.string.hint_strategy_naked_single_candidate,
 							"{$actionCandidate}")
 					}
 					HintLevels.LEVEL3 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(
 							R.string.hint_strategy_naked_single_candidate,
 							"{$actionCandidate}")
@@ -72,7 +74,7 @@ class NextStepNakedSingle(
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(
 							R.string.hint_strategy_naked_single_candidate,
 							"{$actionCandidate}")

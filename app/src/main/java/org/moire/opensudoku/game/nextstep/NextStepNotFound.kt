@@ -15,22 +15,24 @@ package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 
 /** NextStepNotFound
  *
- * Dummy Class to get only the state that no further step was found!
+ * This class is used to signal that not further step was found.
  *
  */
 class NextStepNotFound(
-	private val context: Context,
-	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context)
-{
+	context: Context,
+	@Suppress("unused") private val board: SudokuBoard,
+	@Suppress("unused") private val hintLevel: HintLevels ): NextStep(context) {
+
+	init {
+		nextStepState = NextStepStates.STEP_NOT_FOUND
+		nextStepText = context.getString(R.string.hint_no_step_found)
+	}
 
 	override fun search(): Boolean {
-		nextStepText = context.getString(R.string.hint_no_step_found)
 		return true
 	}
 

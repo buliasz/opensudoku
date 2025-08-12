@@ -124,7 +124,17 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
-import kotlin.collections.forEach
+
+/** NextStepStates
+ *
+ * This enum defines the possible states of the search for a next step.
+ */
+enum class NextStepStates() {
+	NONE,
+	STEP_NOT_FOUND,
+	STEP_FOUND,
+	PROBLEM_FOUND,
+}
 
 /**
  * Abstract class for the computing of a next step for:
@@ -139,8 +149,21 @@ abstract class NextStep( private val context: Context ) {
 	 */
 	protected val allowedDigits = setOf(1, 2, 3, 4, 5, 6, 7, 8, 9)
 
+	/** nextStepState
+	 *  This variable contain a state information about the search for a next step
+	 */
+	var nextStepState = NextStepStates.NONE
+
+	/** nextStepUsedStrategy...
+	 * These two variables contain the Id and the text of the strategy found for the NextStep.
+	 */
+	var nextStepStrategyId: StrategyIds = StrategyIds.NONE
+		protected set
+	var nextStepStrategyName = ""
+		protected set
+
 	/** nextStepText
-	 * This variable contains the NextStep. It contains information about the strategy to be used.
+	 * This variable contains the NextStep. It contains information about the strategy found.
 	 * Depending on the hint level more information will be given.
 	 */
 	var nextStepText = ""

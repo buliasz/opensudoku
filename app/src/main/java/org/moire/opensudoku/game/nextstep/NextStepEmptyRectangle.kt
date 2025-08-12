@@ -128,8 +128,6 @@ class NextStepEmptyRectangle(
 	 */
 	private fun checkForEmptyRectangle(): Boolean {
 
-		var strategyName = context.getString(R.string.hint_strategy_empty_rectangle)
-
 		// loop over all possible candidates
 		forCandidateX@ for (candidateX in allowedDigits) {
 			// loop over orientation
@@ -158,7 +156,7 @@ class NextStepEmptyRectangle(
 					// search ER box
 					forPairCell@ for ( pairCellIndex in pairLineCells.indices ) {
 						val pairCellA = pairLineCells[pairCellIndex]
-						val pairCellB = pairLineCells.filter { it != pairCellA }.first()
+						val pairCellB = pairLineCells.first { it != pairCellA }
 
 						// get boxCellMap
 						val boxCellsMap = crossLinesCells[pairCellIndex]
@@ -185,8 +183,10 @@ class NextStepEmptyRectangle(
 							if (!cellC.centralMarks.hasNumber(candidateX)) continue@forBox
 
 							// Empty Rectangle with action found
-
-							strategyName += if (pairInRow) " (R)" else " (C)"
+							nextStepState = NextStepStates.STEP_FOUND
+							nextStepStrategyId = StrategyIds.EMPTY_RECTANGLE
+							nextStepStrategyName = context.getString(R.string.hint_strategy_empty_rectangle)
+							val strategyName = nextStepStrategyName + if (pairInRow) " (R)" else " (C)"
 							nextStepActionRemoveCandidates[candidateX] = listOf(cellC).toMutableList()
 
 							// setup regionCells

@@ -46,7 +46,6 @@ class NextStepWrongValue(
 	 * 			" ✎ replace {4} with {8}"
 	 */
 	private fun checkCellsForWrongValue(): Boolean {
-		val strategyName = context.getString(R.string.hint_strategy_wrong_value)
 		board.cells.forEach {
 			it.forEach forCells@{ cell ->
 				if (!cell.isEditable) return@forCells // cell was given
@@ -56,18 +55,21 @@ class NextStepWrongValue(
 				val wrongCell = cell
 				val wrongValue = wrongCell.value
 				val correctValue = wrongCell.solution
+				nextStepState = NextStepStates.PROBLEM_FOUND
+				nextStepStrategyId = StrategyIds.WRONG_VALUES
+				nextStepStrategyName  = context.getString(R.string.hint_strategy_wrong_value)
 				when (hintLevel) {
-				   HintLevels.LEVEL1 -> { nextStepText = strategyName }
-				   HintLevels.LEVEL2 -> { nextStepText = "$strategyName: {${wrongValue}}" }
+				   HintLevels.LEVEL1 -> { nextStepText = nextStepStrategyName }
+				   HintLevels.LEVEL2 -> { nextStepText = "$nextStepStrategyName: {${wrongValue}}" }
 				   HintLevels.LEVEL3 -> {
-					   nextStepText = "$strategyName: {${wrongValue}}\n"
+					   nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
 					   nextStepText +=
 						   context.getString(R.string.hint_strategy_wrong_value_cell,
 							   "[${wrongCell.gridAddress}]")
 					   cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
 				   }
 				   HintLevels.LEVEL4 -> {
-					   nextStepText = "$strategyName: {${wrongValue}}\n"
+					   nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
 					   nextStepText +=
 						   context.getString(R.string.hint_strategy_wrong_value_cell,
 							   "[${wrongCell.gridAddress}]\n")

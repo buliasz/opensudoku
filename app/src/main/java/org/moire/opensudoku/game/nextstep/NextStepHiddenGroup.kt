@@ -68,7 +68,15 @@ open class NextStepHiddenGroup(
 			return false
 		}
 
-		val strategyName =
+		nextStepStrategyId =
+			when(groupSize) {
+				2 -> StrategyIds.HIDDEN_PAIR
+				3 -> StrategyIds.HIDDEN_TRIPLE
+				4 -> StrategyIds.HIDDEN_QUAD
+				else -> StrategyIds.HIDDEN_GROUP
+			}
+
+		nextStepStrategyName =
 			when(groupSize) {
 				2 -> context.getString(R.string.hint_strategy_hidden_pair)
 				3 -> context.getString(R.string.hint_strategy_hidden_triple)
@@ -141,21 +149,22 @@ open class NextStepHiddenGroup(
 
 					if (removeCellsMap.isNotEmpty()) {
 						// User can remove candidates
+						nextStepState = NextStepStates.STEP_FOUND
 						val msgValues = "{${groupCombination.joinToString(",")}}"
 						val msgHouse = "(${houseType.houseAdr(houseCells.cells[0])})"
 						val msgCells = getCellsGridAddress(cellsFound)
 						when (hintLevel) {
 							HintLevels.LEVEL1 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 							}
 							HintLevels.LEVEL2 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_hidden_group_candidates,
 									msgValues)
 							}
 							HintLevels.LEVEL3 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_hidden_group_candidates,
 									msgValues)
@@ -169,7 +178,7 @@ open class NextStepHiddenGroup(
 								cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
-								nextStepText = strategyName
+								nextStepText = nextStepStrategyName
 								nextStepText += "\n" + context.getString(
 									R.string.hint_strategy_hidden_group_candidates,
 									msgValues)

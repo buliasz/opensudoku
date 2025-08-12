@@ -125,8 +125,6 @@ class NextStepRemotePair(
 	 */
 	private fun checkForRemotePair(): Boolean {
 
-		val strategyName = context.getString(R.string.hint_strategy_remote_pair)
-
 		// build a list of all BVCs
 		val xyCellsAll = mutableListOf<Cell>()
 		board.cells.forEach { row ->
@@ -202,18 +200,21 @@ class NextStepRemotePair(
 					chainHouses += ")"
 
 					regionCells = regionCells.toSet().toMutableList()
+					nextStepState = NextStepStates.STEP_FOUND
+					nextStepStrategyId = StrategyIds.REMOTE_PAIR
+					nextStepStrategyName = context.getString(R.string.hint_strategy_remote_pair)
 
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 						}
 						HintLevels.LEVEL2 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
 								,remotePairCandidates)
 						}
 						HintLevels.LEVEL3 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
 								,remotePairCandidates)
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_houses
@@ -228,7 +229,7 @@ class NextStepRemotePair(
 								chainCells.map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
 								,remotePairCandidates)
 							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_houses

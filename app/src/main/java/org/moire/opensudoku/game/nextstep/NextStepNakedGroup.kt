@@ -231,8 +231,23 @@ open class NextStepNakedGroup(
 					for ((candidate, cells) in removeDigitCellsMap.toSortedMap()) {
 						nextStepActionRemoveCandidates[candidate] = cells
 					}
+					nextStepState = NextStepStates.STEP_FOUND
+					nextStepStrategyId = if (groupTypeName=="Naked") {
+						when(groupSize) {
+							2 -> StrategyIds.NAKED_PAIR
+							3 -> StrategyIds.NAKED_TRIPLE
+							4 -> StrategyIds.NAKED_QUAD
+							else -> StrategyIds.NAKED_GROUP
+						}
+					} else {
+						when(groupSize) {
+							2 -> StrategyIds.LOCKED_PAIR
+							3 -> StrategyIds.LOCKED_TRIPLE
+							else -> StrategyIds.LOCKED_GROUP
+						}
+					}
 
-					val strategyName = if (groupTypeName=="Naked") {
+					nextStepStrategyName = if (groupTypeName=="Naked") {
 						when(groupSize) {
 							2 -> context.getString(R.string.hint_strategy_naked_pair)
 							3 -> context.getString(R.string.hint_strategy_naked_triple)
@@ -251,16 +266,16 @@ open class NextStepNakedGroup(
 
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 						}
 						HintLevels.LEVEL2 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_naked_group_candidates,
 								"{${candidates}}")
 						}
 						HintLevels.LEVEL3 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_naked_group_candidates,
 								"{${candidates}}")
@@ -274,7 +289,7 @@ open class NextStepNakedGroup(
 							cellsToHighlight[HintHighlight.CAUSE] = cellsFound.map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_naked_group_candidates,
 								"{${candidates}}")

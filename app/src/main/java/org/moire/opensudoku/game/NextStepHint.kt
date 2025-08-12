@@ -24,6 +24,7 @@ import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepBUG
 import org.moire.opensudoku.game.nextstep.NextStepClaimingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepChuteRemotePair
+import org.moire.opensudoku.game.nextstep.NextStepEmptyRectangle
 import org.moire.opensudoku.game.nextstep.NextStepFish3nSwordfish
 import org.moire.opensudoku.game.nextstep.NextStepFish2nXWing
 import org.moire.opensudoku.game.nextstep.NextStepFish4nJellyfish
@@ -74,24 +75,7 @@ class NextStepHint(private val context: Context,
 				   private val board: SudokuBoard,
 	               private val hintLevel: HintLevels) {
 
-	//private var hintMessage = ""
-
-	/** cellsToHighlight
-		cellsToHighlight contains for each map all cells even if they are also in another map
-	    Example for "hidden pairs":
-		- the REGION-map contains all cells including the CAUSE-cells and the TARGET-cells
-		- the CAUSE-map contains the TARGET-cells too
-		- the TARGET-map contains only the TARGET-cells
-		The program logic to highlight the cells must take care of this.
-	*/
-	//private var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
-
-	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
-		val nextStep = getNextStepHintObject()
-		return nextStep.nextStepText to nextStep.cellsToHighlight
-	}
-
-	fun getNextStepHintObject(): NextStep {
+	fun getNextStepHint(): NextStep {
 
 		//var nextStep: NextStep
 		var nextStep: Any?
@@ -177,7 +161,7 @@ class NextStepHint(private val context: Context,
 		if ( nextStep.search() ) return nextStep
 
 		// check for Empty Rectangle
-		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
+		nextStep = NextStepEmptyRectangle(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Swordfish -> Fish Basic Group with size 3
@@ -221,10 +205,7 @@ class NextStepHint(private val context: Context,
 		if ( nextStep.search() ) return nextStep
 
 		// no next step found
-		//nextStep.nextStepText = context.getString(R.string.hint_no_step_found)
-		//hintMessage = context.getString(R.string.hint_no_step_found)
 		nextStep = NextStepNotFound(context,board,hintLevel)
-		nextStep.search()
 		return nextStep
 	}
 
