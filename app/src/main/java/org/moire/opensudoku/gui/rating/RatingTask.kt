@@ -1,26 +1,14 @@
-/*
- * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
- *
- * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
- * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
- * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
- */
-
 package org.moire.opensudoku.gui.rating
 
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.db.SudokuDatabase
+import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.gui.FolderTaskModel
 import org.moire.opensudoku.gui.SuidGenerator3F
 
@@ -33,14 +21,14 @@ import org.moire.opensudoku.gui.SuidGenerator3F
 
 class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 
-	private suspend fun ratePuzzle(ratingParams: RatingTaskParams, context: Context): Boolean {
+	private fun ratePuzzle(ratingParams: RatingTaskParams, context: Context): Boolean {
 
 		var isSuccess = true
 		val game: SudokuGame
 
 		// set values for ProgressUiState
 		corruptedCount = 0
-		maxValue = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
+		maxValue = SudokuBoard.Companion.SUDOKU_SIZE * SudokuBoard.Companion.SUDOKU_SIZE
 		currentValue = 0
 		/*folderName*/ titleParam = "${ratingParams.puzzleId}"
 		ratingParams.fileName = "rating result"
@@ -64,7 +52,7 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 		board.fillInCentralMarks()
 
 		// the next block will be replaced by the function to solve the puzzle by using next step
-		if (true) {
+		if (false) {
 			currentValue = board.valuesCount
 			for (row in board.getHousesRows()) {
 				for (rowCell in row.cells) {
@@ -74,7 +62,6 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 						println("${rowCell.gridAddress} = ${rowCell.value} - Solution ${rowCell.solution}")
 						currentValue = board.valuesCount
 					}
-					delay(100)
 				}
 			}
 			ratingParams.fileName =
@@ -91,6 +78,20 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 				➠ 001 * Unique Rectangle 6
 				➠ 001 * Unique Rectangle 7
 			""".trimIndent()
+		} else {
+			ratingParams.fileName = ""
+				for (i in 0..5) {
+					val nextStepHint = NextStepHint(context, board, HintLevels.LEVEL4)
+					val nextStep = nextStepHint.getNextStepHintObject()
+					ratingParams.fileName += "\n$i\n" + nextStep.nextStepText
+					if (nextStep.nextStepActionSetValues.isNotEmpty()) {
+						for (valueCells in nextStep.nextStepActionSetValues) {
+							for (cell in valueCells.value) {
+								game.setCellValue(cell,valueCells.key, false)
+							}
+						}
+					}
+				}
 		}
 
 		return isSuccess

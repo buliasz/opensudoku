@@ -19,8 +19,8 @@
 package org.moire.opensudoku.game
 
 import android.content.Context
-import org.moire.opensudoku.R
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepBUG
 import org.moire.opensudoku.game.nextstep.NextStepClaimingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepChuteRemotePair
@@ -40,6 +40,7 @@ import org.moire.opensudoku.game.nextstep.NextStepNakedPair
 import org.moire.opensudoku.game.nextstep.NextStepNakedQuad
 import org.moire.opensudoku.game.nextstep.NextStepNakedSingle
 import org.moire.opensudoku.game.nextstep.NextStepNakedTriple
+import org.moire.opensudoku.game.nextstep.NextStepNotFound
 import org.moire.opensudoku.game.nextstep.NextStepObsoleteCandidate
 import org.moire.opensudoku.game.nextstep.NextStepPointingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepRemotePair
@@ -73,7 +74,7 @@ class NextStepHint(private val context: Context,
 				   private val board: SudokuBoard,
 	               private val hintLevel: HintLevels) {
 
-	private var hintMessage = ""
+	//private var hintMessage = ""
 
 	/** cellsToHighlight
 		cellsToHighlight contains for each map all cells even if they are also in another map
@@ -83,140 +84,148 @@ class NextStepHint(private val context: Context,
 		- the TARGET-map contains only the TARGET-cells
 		The program logic to highlight the cells must take care of this.
 	*/
-	private var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
+	//private var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
 
 	fun getNextStepHint(): Pair<String, Map<HintHighlight, List<Pair<Int, Int>>>> {
+		val nextStep = getNextStepHintObject()
+		return nextStep.nextStepText to nextStep.cellsToHighlight
+	}
+
+	fun getNextStepHintObject(): NextStep {
 
 		//var nextStep: NextStep
 		var nextStep: Any?
 
 		// check for wrong values
 		nextStep = NextStepWrongValue(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for missing candidates
 		nextStep = NextStepMissingCandidate(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for obsolete candidates
 		nextStep = NextStepObsoleteCandidate(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Full House (Last Digit)
 		nextStep = NextStepFullHouse(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Single
 		nextStep = NextStepNakedSingle(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Single
 		nextStep = NextStepHiddenSingle(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Pair / Locked Pair -> Naked Group with size 2
 		nextStep = NextStepNakedPair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Pair -> Hidden Group with size 2
 		nextStep = NextStepHiddenPair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Pointing Pair / Pointing Triple
 		nextStep = NextStepPointingPairTriple(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Claiming Pair / Claiming Triple
 		nextStep = NextStepClaimingPairTriple(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Triple / Locked Triple -> Naked Group with size 3
 		nextStep = NextStepNakedTriple(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Triple -> Hidden Group with size 3
 		nextStep = NextStepHiddenTriple(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Quad -> Naked Group with size 4
 		nextStep = NextStepNakedQuad(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Quad -> Hidden Group with size 4
 		nextStep = NextStepHiddenQuad(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for X-Wing -> Fish Basic Group with size 2
 		nextStep = NextStepFish2nXWing(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Remote Pair
 		nextStep = NextStepRemotePair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Chute Remote Pair
 		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot Skyscraper
 		nextStep = NextStepTurbotSkyscraper(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot 2-String-Kite
 		nextStep = NextStepTurbot2StringKite(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot Crane
 		nextStep = NextStepTurbotCrane(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Empty Rectangle
 		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Swordfish -> Fish Basic Group with size 3
 		nextStep = NextStepFish3nSwordfish(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for XY-Wing
 		nextStep = NextStepXYWing(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for XYZ-Wing
 		nextStep = NextStepXYZWing(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for BUG
 		nextStep = NextStepBUG(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Unique Rectangle Type 1-7
 		nextStep = NextStepUniqueRectangle(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Jellyfish -> Fish Basic Group with size 4
 		nextStep = NextStepFish4nJellyfish(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for WXYZ-Wing
 		nextStep = NextStepWXYZWing(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Starfish -> Fish Basic Group with size 5
 		nextStep = NextStepFish5nStarfish(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Whale -> Fish Basic Group with size 6
 		nextStep = NextStepFish6nWhale(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// check for Leviathan -> Fish Basic Group with size 7
 		nextStep = NextStepFish7nLeviathan(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep.nextStepText to nextStep.cellsToHighlight
+		if ( nextStep.search() ) return nextStep
 
 		// no next step found
-		hintMessage = context.getString(R.string.hint_no_step_found)
-		return hintMessage to cellsToHighlight
+		//nextStep.nextStepText = context.getString(R.string.hint_no_step_found)
+		//hintMessage = context.getString(R.string.hint_no_step_found)
+		nextStep = NextStepNotFound(context,board,hintLevel)
+		nextStep.search()
+		return nextStep
 	}
 
 }
