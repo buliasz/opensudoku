@@ -195,7 +195,7 @@ class NextStepWXYZWing(
 								nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 
 								// found cells where Z can be removed
-								nextStepState = NextStepStates.StepFound
+								nextStepState = NextStepStates.STEP_FOUND
 								nextStepStrategyId = StrategyIds.WXYZ_WING
 								nextStepStrategyName = context.getString(R.string.hint_strategy_wxyz_wing)
 

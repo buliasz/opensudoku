@@ -149,7 +149,7 @@ open class NextStepHiddenGroup(
 
 					if (removeCellsMap.isNotEmpty()) {
 						// User can remove candidates
-						nextStepState = NextStepStates.StepFound
+						nextStepState = NextStepStates.STEP_FOUND
 						val msgValues = "{${groupCombination.joinToString(",")}}"
 						val msgHouse = "(${houseType.houseAdr(houseCells.cells[0])})"
 						val msgCells = getCellsGridAddress(cellsFound)

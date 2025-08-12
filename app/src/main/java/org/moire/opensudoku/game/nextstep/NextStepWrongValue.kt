@@ -55,7 +55,7 @@ class NextStepWrongValue(
 				val wrongCell = cell
 				val wrongValue = wrongCell.value
 				val correctValue = wrongCell.solution
-				nextStepState = NextStepStates.ProblemFound
+				nextStepState = NextStepStates.PROBLEM_FOUND
 				nextStepStrategyId = StrategyIds.WRONG_VALUES
 				nextStepStrategyName  = context.getString(R.string.hint_strategy_wrong_value)
 				when (hintLevel) {

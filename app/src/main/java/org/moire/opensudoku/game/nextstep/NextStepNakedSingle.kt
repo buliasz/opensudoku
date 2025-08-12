@@ -48,7 +48,7 @@ class NextStepNakedSingle(
 				if (cell.value > 0) return@forEachCell // cell has already a value
 				if (cell.centralMarks.marksValues.size != 1) return@forEachCell // not only one candidate
 				val actionCandidate = cell.centralMarks.marksValues.first()
-				nextStepState = NextStepStates.StepFound
+				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = StrategyIds.NAKED_SINGLE
 				nextStepStrategyName = context.getString(R.string.hint_strategy_naked_single)
 				nextStepActionSetValues[actionCandidate] = mutableListOf(cell)

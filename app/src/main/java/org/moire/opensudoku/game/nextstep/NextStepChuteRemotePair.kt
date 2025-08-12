@@ -206,7 +206,7 @@ class NextStepChuteRemotePair(
 						.toMutableList()
 				}
 				// CRP with action found
-				nextStepState = NextStepStates.StepFound
+				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = when (crpType) {
 					"S" -> StrategyIds.CHUTE_REMOTE_PAIR_SINGLE
 					"D" -> StrategyIds.CHUTE_REMOTE_PAIR_DOUBLE

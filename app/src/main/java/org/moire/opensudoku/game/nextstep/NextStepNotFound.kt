@@ -28,7 +28,7 @@ class NextStepNotFound(
 	@Suppress("unused") private val hintLevel: HintLevels ): NextStep(context) {
 
 	init {
-		nextStepState = NextStepStates.StepNotFound
+		nextStepState = NextStepStates.STEP_NOT_FOUND
 		nextStepText = context.getString(R.string.hint_no_step_found)
 	}
 

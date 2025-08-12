@@ -200,7 +200,7 @@ class NextStepRemotePair(
 					chainHouses += ")"
 
 					regionCells = regionCells.toSet().toMutableList()
-					nextStepState = NextStepStates.StepFound
+					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.REMOTE_PAIR
 					nextStepStrategyName = context.getString(R.string.hint_strategy_remote_pair)
 

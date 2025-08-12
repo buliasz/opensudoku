@@ -183,7 +183,7 @@ class NextStepEmptyRectangle(
 							if (!cellC.centralMarks.hasNumber(candidateX)) continue@forBox
 
 							// Empty Rectangle with action found
-							nextStepState = NextStepStates.StepFound
+							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.EMPTY_RECTANGLE
 							nextStepStrategyName = context.getString(R.string.hint_strategy_empty_rectangle)
 							val strategyName = nextStepStrategyName + if (pairInRow) " (R)" else " (C)"

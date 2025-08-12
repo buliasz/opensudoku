@@ -170,7 +170,7 @@ class NextStepTurbotSkyscraper(
 						nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 
 						// skyscraper with action found
-						nextStepState = NextStepStates.StepFound
+						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.TURBOT_SKYSCRAPER
 						nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
 						val strategyName = if (orientation == HouseTypes.ROW) {
