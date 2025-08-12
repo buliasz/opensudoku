@@ -266,9 +266,9 @@ class SudokuPlayActivity : ThemedActivity() {
 				else -> HintLevels.LEVEL4
 			}
 			val nextStepHint = NextStepHint(applicationContext, game.board, hintLevel)
-			val (message, cellsToHighlight) = nextStepHint.getNextStepHint()
-			highlightCellsAndSelectFirst(cellsToHighlight)
-			NextStepHintDialogFragment().showMessage(supportFragmentManager, message)
+			val nextStep = nextStepHint.getNextStepHint()
+			highlightCellsAndSelectFirst(nextStep.cellsToHighlight)
+			NextStepHintDialogFragment().showMessage(supportFragmentManager, nextStep.nextStepText)
 		}
 		NextStepHintDialogFragment.onDialogFinished = ::disableHighlight
 	}
