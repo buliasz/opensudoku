@@ -32,6 +32,6 @@ package org.moire.opensudoku.game.nextstep
  *
  */
 enum class HintLevels() {
-	LEVEL1, LEVEL2,	LEVEL3,	LEVEL4;
+	LEVEL1, LEVEL2,	LEVEL3,	LEVEL4,
 }
 

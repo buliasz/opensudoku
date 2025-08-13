@@ -63,8 +63,6 @@ class NextStepTurbotCrane(
 	 */
 	private fun checkForTurbotCrane(): Boolean {
 
-		val strategyName = context.getString(R.string.hint_strategy_turbot_crane)
-
 		// loop over all possible candidates
 		forCandidateX@ for (candidateX in allowedDigits) {
 			// loop over all boxes
@@ -111,6 +109,8 @@ class NextStepTurbotCrane(
 							if (cellsToRemoveX.isEmpty()) continue@forStrongLink2
 
 							// crane with needed user action found
+							nextStepStrategyId = StrategyIds.TURBOT_CRANE
+							nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_crane)
 							nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX.toMutableList()
 
 							// setup regionCells
@@ -145,16 +145,16 @@ class NextStepTurbotCrane(
 							// setup message
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 								}
 								HintLevels.LEVEL2 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_turbot_crane_candidate,
 										"{$candidateX}")
 								}
 								HintLevels.LEVEL3 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_turbot_crane_candidate,
 										"{$candidateX}")
@@ -192,7 +192,7 @@ class NextStepTurbotCrane(
 										listOf(cellNode1,cellNode2,cellNode3,cellNode4).map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 									nextStepText += "\n" + context.getString(
 										R.string.hint_strategy_turbot_crane_candidate,
 										"{$candidateX}")

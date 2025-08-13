@@ -61,6 +61,8 @@ class NextStepObsoleteCandidate(
 							val obsoleteCell = cell
 							val obsoleteCandidate = candidate
 							val obsoleteGroup = group
+							nextStepStrategyId = StrategyIds.OBSOLETE_CANDIDATES
+							nextStepStrategyName = strategyName
 							nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
