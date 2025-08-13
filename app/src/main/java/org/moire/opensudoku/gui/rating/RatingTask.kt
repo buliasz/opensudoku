@@ -4,13 +4,16 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.gui.FolderTaskModel
 import org.moire.opensudoku.gui.SuidGenerator3F
+import org.moire.opensudoku.gui.fragments.SimpleDialog
 
 /*** My Doc *** ToDo: delete
 
@@ -45,8 +48,15 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 		// reset game, set board cells to given values
 		game.reset()
 
-		// compute for all unsolved cell the solution
+		// compute for all unsolved cell the solution and check the count solutions
 		val solutionCount = game.solutionCount
+		if (solutionCount == 0) {
+			ratingParams.fileName = context.getString(R.string.puzzle_has_no_solution)
+			return false
+		} else if (solutionCount > 1) {
+			ratingParams.fileName = context.getString(R.string.puzzle_has_multiple_solutions)
+			return false
+		}
 
 		// fill board with central pencil marks
 		board.fillInCentralMarks()
@@ -80,15 +90,50 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 			""".trimIndent()
 		} else {
 			ratingParams.fileName = ""
-				for (i in 0..5) {
+			currentValue = board.valuesCount
+				for (i in 0..100) {
 					val nextStepHint = NextStepHint(context, board, HintLevels.LEVEL4)
-					val nextStep = nextStepHint.getNextStepHintObject()
-					ratingParams.fileName += "\n$i\n" + nextStep.nextStepText
-					if (nextStep.nextStepActionSetValues.isNotEmpty()) {
-						for (valueCells in nextStep.nextStepActionSetValues) {
-							for (cell in valueCells.value) {
-								game.setCellValue(cell,valueCells.key, false)
+					val nextStep = nextStepHint.getNextStepHint()
+					when(nextStep.nextStepState) {
+						NextStepStates.PROBLEM_FOUND -> {
+							ratingParams.fileName = nextStep.nextStepText
+							isSuccess = false
+							break
+						}
+						NextStepStates.STEP_NOT_FOUND -> {
+							ratingParams.fileName = nextStep.nextStepText
+							isSuccess = false
+							break
+						}
+						NextStepStates.STEP_FOUND -> {
+							ratingParams.fileName += "\n$i\n" + nextStep.nextStepText
+							if (nextStep.nextStepActionSetValues.isNotEmpty()) {
+								for (valueCells in nextStep.nextStepActionSetValues) {
+									for (cell in valueCells.value) {
+										game.setCellValue(cell,valueCells.key, false)
+									}
+								}
 							}
+							if (nextStep.nextStepActionRemoveCandidates.isNotEmpty()) {
+								for (candidateCells in nextStep.nextStepActionRemoveCandidates) {
+									for (cell in candidateCells.value) {
+										game.removeNumberFromCellCentralMarks(cell,candidateCells.key, false)
+									}
+								}
+							}
+							// solved?
+							currentValue = board.valuesCount
+							if (currentValue >= SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE) {
+								// solved
+								ratingParams.fileName += "\nSOLVED\n"
+								isSuccess = true
+								//break
+							}
+						}
+						else -> {
+							ratingParams.fileName += "Illegal nextStepState -> check coding\n"
+							isSuccess = false
+							break
 						}
 					}
 				}

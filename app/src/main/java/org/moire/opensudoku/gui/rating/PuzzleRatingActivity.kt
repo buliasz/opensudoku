@@ -128,18 +128,16 @@ class PuzzleRatingActivity : ThemedActivity() {
 
 	private fun onRatingFinished(isSuccess: Boolean, corruptedCount: Int, resultMessage: String) {
 		if (isSuccess == true) {
-			if (corruptedCount > 0) {
-				finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported_with_corrupted,corruptedCount))
-			} else {
-				finishDialog.show(supportFragmentManager, getString(R.string.puzzles_have_been_exported, resultMessage))
-			}
+			val msg = "Result of the rating:\n\n$resultMessage"
+			finishDialog.show(supportFragmentManager, msg)  //TODO
 		} else {
-			finishDialog.show(supportFragmentManager, R.string.unknown_export_error)
+			val msg = "An error occurred while rating the puzzle !\n\n$resultMessage" //TODO
+			finishDialog.show(supportFragmentManager, msg)
 		}
 	}
 
 	private fun registerDialogsListeners() {
-		finishDialog = SimpleDialog(DialogParams().apply { resultKey = "PuzzleRatingResult" })
+		finishDialog = SimpleDialog(DialogParams().apply { title = "Rating"; resultKey = "PuzzleRatingResult" }) //TODO
 		finishDialog.registerOnDismissCallback(this) { finish() }
 	}
 }
