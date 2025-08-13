@@ -58,6 +58,8 @@ class NextStepFullHouse(
 				val emptyCell = cellsToCheck.elementAt(0)
 				val strategyName = context.getString(R.string.hint_strategy_full_house)
 				val setValue = emptyCell.solution
+				nextStepStrategyId = StrategyIds.FULL_HOUSE
+				nextStepStrategyName = strategyName
 				nextStepActionSetValues[setValue] = mutableListOf(emptyCell)
 				when(hintLevel) {
 					HintLevels.LEVEL1 -> {

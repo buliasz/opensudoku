@@ -206,12 +206,20 @@ class NextStepChuteRemotePair(
 						.toMutableList()
 				}
 				// CRP with action found
-				val strategyName = when (crpType) {
+
+				nextStepStrategyId = when (crpType) {
+					"S" -> StrategyIds.CHUTE_REMOTE_PAIR_SINGLE
+					"D" -> StrategyIds.CHUTE_REMOTE_PAIR_DOUBLE
+					"B" -> StrategyIds.CHUTE_REMOTE_PAIR_BONUS
+					else -> StrategyIds.CHUTE_REMOTE_PAIR
+				}
+				nextStepStrategyName = when (crpType) {
 					"S" -> context.getString(R.string.hint_strategy_chute_remote_pair_single)
 					"D" -> context.getString(R.string.hint_strategy_chute_remote_pair_double)
 					"B" -> context.getString(R.string.hint_strategy_chute_remote_pair_bonus)
 					else -> "Chute Remote Pair (unknown)"
 				}
+
 				val chuteBoxesText = "(${chuteBoxes.joinToString { "b${it+1}" }.replace(" ","")})"
 				val regionCells = mutableListOf<Cell>()
 				for (box in chuteBoxes)
@@ -223,15 +231,15 @@ class NextStepChuteRemotePair(
 				targetCells.addAll(actionCells)
 				when (hintLevel) {
 					HintLevels.LEVEL1 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 					}
 					HintLevels.LEVEL2 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_candidates
 							,formatCellMarks(biValue))
 					}
 					HintLevels.LEVEL3 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_candidates
 							,formatCellMarks(biValue))
 						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_chute
@@ -246,7 +254,7 @@ class NextStepChuteRemotePair(
 							.map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_candidates
 							,formatCellMarks(biValue))
 						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_chute
