@@ -134,5 +134,4 @@ class NextStepHiddenSingle(
 		return false
 	}
 
-
 }
