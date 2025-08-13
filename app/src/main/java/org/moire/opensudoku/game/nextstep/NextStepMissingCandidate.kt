@@ -57,6 +57,8 @@ class NextStepMissingCandidate(
 				// missing candidate found
 				val missingCell = cell
 				val missingCandidate = missingCell.solution
+				nextStepStrategyId = StrategyIds.MISSING_CANDIDATES
+				nextStepStrategyName = strategyName
 				when (hintLevel) {
 					HintLevels.LEVEL1 -> {
 						nextStepText = "$strategyName\n\n"

@@ -76,22 +76,23 @@ class NextStepHiddenSingle(
 				}
 				val numberCountMapSingle = numberCountMap.filter { it.value == 1 }
 				if (numberCountMapSingle.isNotEmpty()) {
-					val strategyName = context.getString(R.string.hint_strategy_hidden_single)
 					val actionCandidate = numberCountMapSingle.keys.toIntArray()[0]
 					val actionCell = numberCellMap[actionCandidate]!!
+					nextStepStrategyId = StrategyIds.HIDDEN_SINGLE
+					nextStepStrategyName = context.getString(R.string.hint_strategy_hidden_single)
 					nextStepActionSetValues[actionCandidate] = mutableListOf(actionCell)
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 						}
 						HintLevels.LEVEL2 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_hidden_single_candidate,
 								"{$actionCandidate}")
 						}
 						HintLevels.LEVEL3 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_hidden_single_candidate,
 								"{$actionCandidate}")
@@ -107,7 +108,7 @@ class NextStepHiddenSingle(
 							cellsToHighlight[HintHighlight.CAUSE] = listOf(actionCell).map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
-							nextStepText = strategyName
+							nextStepText = nextStepStrategyName
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_hidden_single_candidate,
 								"{$actionCandidate}")
