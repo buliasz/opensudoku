@@ -6,11 +6,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
+import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStepStates
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.FolderTaskModel
 import org.moire.opensudoku.gui.SuidGenerator3F
 import org.moire.opensudoku.gui.fragments.SimpleDialog
@@ -31,7 +33,7 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 
 		// set values for ProgressUiState
 		corruptedCount = 0
-		maxValue = SudokuBoard.Companion.SUDOKU_SIZE * SudokuBoard.Companion.SUDOKU_SIZE
+		maxValue = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
 		currentValue = 0
 		/*folderName*/ titleParam = "${ratingParams.puzzleId}"
 		ratingParams.fileName = "rating result"
@@ -61,83 +63,72 @@ class RatingTask(val ratingParams: RatingTaskParams) : FolderTaskModel() {
 		// fill board with central pencil marks
 		board.fillInCentralMarks()
 
-		// the next block will be replaced by the function to solve the puzzle by using next step
-		if (false) {
-			currentValue = board.valuesCount
-			for (row in board.getHousesRows()) {
-				for (rowCell in row.cells) {
-					println("${rowCell.gridAddress} = ${rowCell.value} - ${rowCell.centralMarks.marksValues}")
-					if (rowCell.value == 0) {
-						game.setCellValue(rowCell, rowCell.solution, false)
-						println("${rowCell.gridAddress} = ${rowCell.value} - Solution ${rowCell.solution}")
-						currentValue = board.valuesCount
+		// new rating function
+
+		var protocolStepTexts =  ""
+		var protocolLastStepText =  "???"
+		var protocolUsedStrategiesText = mutableMapOf<StrategyIds, String>()
+		var protocolUsedStrategiesCount = mutableMapOf<StrategyIds, Int>()
+		ratingParams.fileName = ""
+		currentValue = board.valuesCount
+		for (i in 1..1000) {
+			val nextStepHint = NextStepHint(context, board, HintLevels.LEVEL4)
+			val nextStep = nextStepHint.getNextStepHint()
+			when(nextStep.nextStepState) {
+				NextStepStates.PROBLEM_FOUND -> {
+					ratingParams.fileName = nextStep.nextStepText
+					isSuccess = false
+					break
+				}
+				NextStepStates.STEP_NOT_FOUND -> {
+					ratingParams.fileName = nextStep.nextStepText
+					ratingParams.fileName += "\n\nLast Step:\n" + protocolLastStepText //TODO
+					isSuccess = false
+					break
+				}
+				NextStepStates.STEP_FOUND -> {
+					protocolLastStepText = "\n=> Step $i\n" + nextStep.nextStepText + "\n"
+					protocolStepTexts += protocolLastStepText
+					protocolUsedStrategiesText[nextStep.nextStepStrategyId] = nextStep.nextStepStrategyName
+					val cnt = protocolUsedStrategiesCount.getOrDefault(nextStep.nextStepStrategyId,0)
+					protocolUsedStrategiesCount[nextStep.nextStepStrategyId] = cnt + 1
+					if (nextStep.nextStepActionSetValues.isNotEmpty()) {
+						for (valueCells in nextStep.nextStepActionSetValues) {
+							for (cell in valueCells.value) {
+								game.setCellValue(cell,valueCells.key, false)
+							}
+						}
 					}
+					if (nextStep.nextStepActionRemoveCandidates.isNotEmpty()) {
+						for (candidateCells in nextStep.nextStepActionRemoveCandidates) {
+							for (cell in candidateCells.value) {
+								game.removeNumberFromCellCentralMarks(cell,candidateCells.key, false)
+							}
+						}
+					}
+					// solved?
+					currentValue = board.valuesCount
+					if (currentValue >= maxValue) {
+						// solved
+						protocolUsedStrategiesText = protocolUsedStrategiesText.toSortedMap()
+						var txt = ""
+						for (e in protocolUsedStrategiesText) {
+							val c = protocolUsedStrategiesCount[e.key]
+							txt += "${"%3d".format(c)} * ${e.value} \n"
+						}
+						ratingParams.fileName = txt + "\n"
+						ratingParams.fileName += protocolStepTexts + "\n\n=> PUZZLE SOLVED with $i steps\n" //TODO
+						isSuccess = true
+						break
+					}
+				}
+				else -> {
+					ratingParams.fileName += "Illegal nextStepState -> check coding\n" //TODO
+					isSuccess = false
+					break
 				}
 			}
-			ratingParams.fileName =
-				"""
-				The puzzle can be solved by using:
-				➠ 001 * Full House
-				➠ 011 * Naked Single
-				➠ 111 * Hidden Single
-				➠ 001 * Unique Rectangle 1
-				➠ 001 * Unique Rectangle 2
-				➠ 001 * Unique Rectangle 3
-				➠ 001 * Unique Rectangle 4
-				➠ 001 * Unique Rectangle 5
-				➠ 001 * Unique Rectangle 6
-				➠ 001 * Unique Rectangle 7
-			""".trimIndent()
-		} else {
-			ratingParams.fileName = ""
-			currentValue = board.valuesCount
-				for (i in 0..100) {
-					val nextStepHint = NextStepHint(context, board, HintLevels.LEVEL4)
-					val nextStep = nextStepHint.getNextStepHint()
-					when(nextStep.nextStepState) {
-						NextStepStates.PROBLEM_FOUND -> {
-							ratingParams.fileName = nextStep.nextStepText
-							isSuccess = false
-							break
-						}
-						NextStepStates.STEP_NOT_FOUND -> {
-							ratingParams.fileName = nextStep.nextStepText
-							isSuccess = false
-							break
-						}
-						NextStepStates.STEP_FOUND -> {
-							ratingParams.fileName += "\n$i\n" + nextStep.nextStepText
-							if (nextStep.nextStepActionSetValues.isNotEmpty()) {
-								for (valueCells in nextStep.nextStepActionSetValues) {
-									for (cell in valueCells.value) {
-										game.setCellValue(cell,valueCells.key, false)
-									}
-								}
-							}
-							if (nextStep.nextStepActionRemoveCandidates.isNotEmpty()) {
-								for (candidateCells in nextStep.nextStepActionRemoveCandidates) {
-									for (cell in candidateCells.value) {
-										game.removeNumberFromCellCentralMarks(cell,candidateCells.key, false)
-									}
-								}
-							}
-							// solved?
-							currentValue = board.valuesCount
-							if (currentValue >= SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE) {
-								// solved
-								ratingParams.fileName += "\nSOLVED\n"
-								isSuccess = true
-								//break
-							}
-						}
-						else -> {
-							ratingParams.fileName += "Illegal nextStepState -> check coding\n"
-							isSuccess = false
-							break
-						}
-					}
-				}
-		}
+		}// for
 
 		return isSuccess
 	}
