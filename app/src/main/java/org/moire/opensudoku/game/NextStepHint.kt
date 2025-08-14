@@ -77,7 +77,6 @@ class NextStepHint(private val context: Context,
 
 	fun getNextStepHint(): NextStep {
 
-		//var nextStep: NextStep
 		var nextStep: Any?
 
 		// check for wrong values

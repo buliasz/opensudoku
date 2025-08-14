@@ -153,6 +153,7 @@ abstract class NextStep( private val context: Context ) {
 	 *  This variable contain a state information about the search for a next step
 	 */
 	var nextStepState = NextStepStates.NONE
+		protected set
 
 	/** nextStepUsedStrategy...
 	 * These two variables contain the Id and the text of the strategy found for the NextStep.

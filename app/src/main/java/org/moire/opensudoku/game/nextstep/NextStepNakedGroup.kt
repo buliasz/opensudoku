@@ -246,7 +246,6 @@ open class NextStepNakedGroup(
 							else -> StrategyIds.LOCKED_GROUP
 						}
 					}
-
 					nextStepStrategyName = if (groupTypeName=="Naked") {
 						when(groupSize) {
 							2 -> context.getString(R.string.hint_strategy_naked_pair)
