@@ -102,7 +102,7 @@ dependencies {
 	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
 
 	testImplementation(kotlin("test"))
-	testImplementation("io.kotest:kotest-assertions-core:5.9.1")
+	testImplementation("io.kotest:kotest-assertions-core:6.0.0")
 
 	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")
 	androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
