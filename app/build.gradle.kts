@@ -25,8 +25,8 @@ android {
 		applicationId = "org.moire.opensudoku"
 		minSdk = 26
 		targetSdk = 34
-		versionCode = 20250727
-		versionName = "4.4.9"
+		versionCode = 20250819
+		versionName = "4.4.10"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables.useSupportLibrary = true
