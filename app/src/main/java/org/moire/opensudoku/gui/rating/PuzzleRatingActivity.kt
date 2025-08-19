@@ -1,5 +1,19 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2009-2025 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 package org.moire.opensudoku.gui.rating
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import android.widget.ProgressBar
@@ -18,9 +32,15 @@ import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 
 class PuzzleRatingActivity : ThemedActivity() {
-	private lateinit var ratingParams: RatingTaskParams
+	private lateinit var puzzleRatingParams: PuzzleRatingTaskParams
 	private lateinit var finishDialog: SimpleDialog
 	val viewModel: FolderTaskViewModel by viewModels()
+
+	// use of FolderTaskViewModel.ProgressUiState
+	//	  folderName ... U..ID of the puzzle //TODO
+	//    maxValue ... count of the cells of the board
+	//    currentValue ... count of the solved cells of the board
+	//    corruptedCount ... not in use
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -33,6 +53,7 @@ class PuzzleRatingActivity : ThemedActivity() {
 		singleRunPuzzleRating()
 	}
 
+	@SuppressLint("SetTextI18n")
 	private fun singleRunPuzzleRating() {
 		val progressBar = findViewById<ProgressBar>(R.id.progress_bar)
 		val titleTextView = findViewById<TextView?>(R.id.progress_introduction)
@@ -49,18 +70,18 @@ class PuzzleRatingActivity : ThemedActivity() {
 						progressBar.isIndeterminate = false
 						progressBar.max = it.maxValue
 						progressBar.progress = it.currentValue
-						progressTextView?.text = getString(R.string.exported_num, it.currentValue, it.maxValue)
+						progressTextView?.text = "${it.currentValue} cells solved of ${it.maxValue}" //TODO
 					} else {
 						progressBar.isIndeterminate = true
 						if (it.maxValue > 0) {
-							progressTextView?.text = getString(R.string.found_n_puzzles, it.maxValue)
+							progressTextView?.text = "Board has ${it.maxValue} cells" // TODO
 						} else {
-							progressTextView?.text = getString(R.string.checking_duplicates)
+							progressTextView?.text = "Check Puzzle..." // TODO
 						}
 					}
 					if (it.corruptedCount > 0) {
 						corruptedCountTextView?.apply {
-							text = getString(R.string.corrupted_count, it.corruptedCount)
+							text = "not in use" //TODO
 							visibility = View.VISIBLE
 						}
 					}
@@ -80,58 +101,24 @@ class PuzzleRatingActivity : ThemedActivity() {
 
 		// get parameter puzzleId
 		if (!intent.hasExtra(Tag.PUZZLE_ID)) return
-		ratingParams = RatingTaskParams()
+		puzzleRatingParams = PuzzleRatingTaskParams()
 		val puzzleId = intent.getLongExtra(Tag.PUZZLE_ID, ALL_IDS)
-		ratingParams.puzzleId = puzzleId
+		puzzleRatingParams.puzzleId = puzzleId
 		intent.removeExtra(Tag.PUZZLE_ID) // make sure rating will not execute again...
 
 		@Suppress("HardCodedStringLiteral")
 
-		/*
-		val fileSelection = registerForActivityResult(ActivityResultContracts.StartActivityForResult())
-		{ result ->
-			println("singleRunPuzzleRating - 4.1") //TODO
-			if (result.resultCode == RESULT_OK) {
-				println("singleRunPuzzleRating - 4.2") //TODO
-				result.data?.data?.let(::startRatingTask)
-			} else if (result.resultCode == RESULT_CANCELED) {
-				println("singleRunPuzzleRating - 4.3") //TODO
-				finish()
-			}
-		}
-*/
-		val ratingTask = RatingTask(ratingParams)
+		val ratingTask = PuzzleRatingTask(puzzleRatingParams)
 		viewModel.init(applicationContext, ratingTask)
 
-		/*
-		viewModel.initDb(true) { db ->
-			val fileName = if (folderId == ALL_IDS) {
-				@Suppress("HardCodedStringLiteral") "all-folders-$timestamp"
-			} else {
-				val folderName = db.getFolderInfo(folderId).let { folder ->
-					@Suppress("HardCodedStringLiteral") require(folder != null) { "Folder with id $folderId not found, exiting." }
-					folder.name
-				}
-				if (puzzleId != ALL_IDS) "$folderName-$puzzleId-$timestamp" else "$folderName-$timestamp"
-			}
-
-			fileSelection.launch(
-				@Suppress("HardCodedStringLiteral")
-				Intent(Intent.ACTION_CREATE_DOCUMENT)
-					.addCategory(Intent.CATEGORY_OPENABLE)
-					.setType("application/x-opensudoku")
-					.putExtra(Intent.EXTRA_TITLE, "$fileName.opensudoku")
-			)
-		}
-		*/
 	}
 
 	private fun onRatingFinished(isSuccess: Boolean, corruptedCount: Int, resultMessage: String) {
-		if (isSuccess == true) {
+		if (isSuccess) {
 			val msg = "Result of the rating:\n\n$resultMessage"
 			finishDialog.show(supportFragmentManager, msg)  //TODO
 		} else {
-			val msg = "An error occurred while rating the puzzle !\n\n$resultMessage" //TODO
+			val msg = "An problem occurred while rating the puzzle !\n\n$resultMessage" //TODO
 			finishDialog.show(supportFragmentManager, msg)
 		}
 	}

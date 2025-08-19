@@ -18,7 +18,7 @@
 
 package org.moire.opensudoku.gui.rating
 
-class RatingTaskParams {
+class PuzzleRatingTaskParams {
 	/**
 	 * Id of the puzzle to rate.
 	 */

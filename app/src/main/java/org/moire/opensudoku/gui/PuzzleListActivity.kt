@@ -42,7 +42,6 @@ import org.moire.opensudoku.gui.fragments.ResetPuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.fragments.SortDialogFragment
 import org.moire.opensudoku.gui.rating.PuzzleRatingActivity
-import org.moire.opensudoku.gui.rating.RatingTaskParams
 import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
