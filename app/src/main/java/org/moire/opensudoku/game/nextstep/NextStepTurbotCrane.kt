@@ -109,6 +109,7 @@ class NextStepTurbotCrane(
 							if (cellsToRemoveX.isEmpty()) continue@forStrongLink2
 
 							// crane with needed user action found
+							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.TURBOT_CRANE
 							nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_crane)
 							nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX.toMutableList()

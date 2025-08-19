@@ -99,6 +99,7 @@ class NextStepBUG(
 		if ( !checkPuzzle4BUG(targetCandidate,targetCell) ) return false
 
 		// all check done -> valid BUG+1 found
+		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.BUG1
 		nextStepStrategyName = context.getString(R.string.hint_strategy_bug)
 		val strategyName = "$nextStepStrategyName (+1)"

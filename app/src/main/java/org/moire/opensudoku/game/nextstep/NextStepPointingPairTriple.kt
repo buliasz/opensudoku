@@ -95,6 +95,7 @@ class NextStepPointingPairTriple(
 
 			// loop over number sorted by count (single,pair,triple)
 			forCount@ for ((pointingCandidate, pointingCells) in numberCellsMap) {
+				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = when (pointingCells.size) {
 					2 -> StrategyIds.POINTING_PAIR
 					3 -> StrategyIds.POINTING_TRIPLE

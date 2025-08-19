@@ -125,6 +125,7 @@ class NextStepClaimingPairTriple(
 							else-> "Claiming Group with size ${cells.size}"
 						}
 						if (cellsToWorkOn.isNotEmpty()) {
+							nextStepState = NextStepStates.STEP_FOUND
 							regionCells.addAll(cells[0].sector!!.cells)
 							nextStepActionRemoveCandidates[number] = cellsToWorkOn as MutableList
 							val msgCandidate = "{$number}"
