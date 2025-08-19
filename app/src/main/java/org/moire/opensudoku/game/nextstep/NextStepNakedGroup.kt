@@ -231,7 +231,7 @@ open class NextStepNakedGroup(
 					for ((candidate, cells) in removeDigitCellsMap.toSortedMap()) {
 						nextStepActionRemoveCandidates[candidate] = cells
 					}
-
+					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = if (groupTypeName=="Naked") {
 						when(groupSize) {
 							2 -> StrategyIds.NAKED_PAIR
@@ -246,7 +246,6 @@ open class NextStepNakedGroup(
 							else -> StrategyIds.LOCKED_GROUP
 						}
 					}
-
 					nextStepStrategyName = if (groupTypeName=="Naked") {
 						when(groupSize) {
 							2 -> context.getString(R.string.hint_strategy_naked_pair)
