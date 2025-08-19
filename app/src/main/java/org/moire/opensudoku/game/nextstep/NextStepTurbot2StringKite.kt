@@ -108,6 +108,7 @@ class NextStepTurbot2StringKite(
 					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 
 					// 2-string kite with action found
+					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.TURBOT_2_STRING_KITE
 					nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_2_string_kite)
 

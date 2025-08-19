@@ -137,6 +137,7 @@ class NextStepXYWing(
 						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY.toSet()).toList()
 						if (cellsToWorkOn.isEmpty()) continue@forWingCellY
 						// we have found an y-wing with work to do
+						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.XY_WING
 						nextStepStrategyName = context.getString(R.string.hint_strategy_xy_wing)
 						nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList

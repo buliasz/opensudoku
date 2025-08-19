@@ -213,9 +213,10 @@ open class NextStepFishBasicGroup(
 						cellsToRemoveX.addAll(cells)
 					}
 					if ( cellsToRemoveX.isEmpty() ) continue@forBaseSet
-					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX
 
-					// *** fish found ***
+					// *** fish with action found ***
+					nextStepState = NextStepStates.STEP_FOUND
+					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX
 
 					var regionCells = mutableListOf<Cell>()
 					for (k in baseSetLineCellsMap.keys)
