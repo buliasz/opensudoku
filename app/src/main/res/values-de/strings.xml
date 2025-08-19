@@ -420,7 +420,7 @@
     <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_cells">⊞ Zellen ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidat ➠ %1$s</string>
-    <string name="hint_strategy_full_house_value">⊞ Zahl ➠ %1$s</string>
+    <string name="hint_strategy_full_house_value">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_house">⊞ Haus ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ beteiligte Zellen ➠ %1$s</string>
