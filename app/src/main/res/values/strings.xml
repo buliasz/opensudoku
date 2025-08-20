@@ -222,7 +222,7 @@
     <string name="solve_puzzle_confirm">Are you sure you want to see the solution?</string>
     <string name="used_solver">You have used the solver to see the solution!</string>
     <string name="puzzle_has_no_solution">This puzzle has no solution.</string>
-    <string name="puzzle_has_multiple_solutions">This is invalid puzzle because it has multiple solutions.</string>
+    <string name="puzzle_has_multiple_solutions">This is an invalid puzzle because it has multiple solutions.</string>
     <string name="puzzle_already_exists">This puzzle already exists in the %s folder.</string>
     <string name="do_you_want_to_save_anyway">Do you want to save it anyway?</string>
     <string name="do_you_want_to_save">Do you want to save the changes?</string>
@@ -331,7 +331,8 @@
     <string name="hint_level_2_title">strategy and values</string>
     <string name="hint_level_3_title">strategy, values and cells</string>
     <string name="hint_level_4_title">strategy, values, cells and actions</string>
-    <string name="hint_no_step_found">No step found using the implemented strategies :-(</string>
+    <string name="hint_no_step_found">No next step found using the implemented strategies :-(</string>
+	<string name="hint_strategy_no_step_found">Next step not found</string>
     <string name="hint_strategy_wrong_value">Wrong value</string>
     <string name="hint_strategy_wrong_value_cell"> ⊞ Cell ➠ %1$s</string>
     <string name="hint_strategy_missing_candidate">Missing Candidate in primary pencil marks</string>

@@ -24,17 +24,32 @@ import org.moire.opensudoku.game.nextstep.StrategyIds
 import kotlin.collections.iterator
 import kotlin.collections.set
 
-enum class RatingResultState(){
+
+enum class RatingResultState() {
+	NONE,
 	PROBLEM_FOUND,
+	RATING_INCOMPLETE,
 	RATING_FINISHED,
 }
+
+
+class PuzzleRatingStepData(){
+	var ratingStepNBr = 0
+	var nextStepText = ""
+	var nextStepStrategyId = StrategyIds.NONE
+	var nextStepStrategyName = ""
+}
+
 
 class PuzzleRating(val game: SudokuGame, val context: Context) {
 
 	val boardCellsCount = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
-	var resultText = ""
+	private var ratingResultState = RatingResultState.NONE
+	private var stepDataList = mutableListOf<PuzzleRatingStepData>()
 
 	fun startRatingOriginal(): RatingResultState {
+		ratingResultState = RatingResultState.NONE
+		stepDataList.clear()
 		// reset game, set board cells to given values
 		game.reset()
 		// fill board with central pencil marks
@@ -44,45 +59,44 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 
 	fun startRatingCurrent(): RatingResultState {
 
-		var nextStepTextLast = ""
-		var nextStepTextAll = ""
-
-		var usedStrategiesTextMap = mutableMapOf<StrategyIds, String>()
-		var usedStrategiesCountMap = mutableMapOf<StrategyIds, Int>()
+		stepDataList.clear()
+		ratingResultState = RatingResultState.NONE
 
 		// compute for all unsolved cell the solution and check the count solutions
 		val solutionCount = game.solutionCount
 		if (solutionCount == 0) {
-			resultText = context.getString(R.string.puzzle_has_no_solution)
-			return RatingResultState.PROBLEM_FOUND
+			stepDataList.add(PuzzleRatingStepData())
+			stepDataList.last().ratingStepNBr = 0
+			stepDataList.last().nextStepText = context.getString(R.string.puzzle_has_no_solution)
+			ratingResultState = RatingResultState.PROBLEM_FOUND
+			return ratingResultState
 		} else if (solutionCount > 1) {
-			resultText = context.getString(R.string.puzzle_has_multiple_solutions)
-			return RatingResultState.PROBLEM_FOUND
+			stepDataList.add(PuzzleRatingStepData())
+			stepDataList.last().ratingStepNBr = 0
+			stepDataList.last().nextStepText = context.getString(R.string.puzzle_has_multiple_solutions)
+			ratingResultState = RatingResultState.PROBLEM_FOUND
+			return ratingResultState
 		}
 
 		// try to solve the puzzle step by step
 		for (stepNbr in 1..1000) {
+			stepDataList.add(PuzzleRatingStepData())
+			stepDataList.last().ratingStepNBr = stepNbr
 			val nextStepHint = NextStepHint(context, game.board, HintLevels.LEVEL4)
 			val nextStep = nextStepHint.getNextStepHint()
+			stepDataList.last().nextStepText = nextStep.nextStepText
+			stepDataList.last().nextStepStrategyId = nextStep.nextStepStrategyId
+			stepDataList.last().nextStepStrategyName = nextStep.nextStepStrategyName
 			when(nextStep.nextStepState) {
 				NextStepStates.PROBLEM_FOUND -> {
-					resultText = nextStep.nextStepText
-					if(stepNbr > 1)
-						resultText += "\n\n$(stepNbr-1) Steps done before:\n$nextStepTextAll" //TODO
-					return RatingResultState.PROBLEM_FOUND
+					ratingResultState = RatingResultState.PROBLEM_FOUND
+					return ratingResultState
 				}
 				NextStepStates.STEP_NOT_FOUND -> {
-					resultText = nextStep.nextStepText
-					if(stepNbr > 1)
-						resultText += "\n\n$(stepNbr-1) Steps done before:\n$nextStepTextAll" //TODO
-					return RatingResultState.PROBLEM_FOUND
+					ratingResultState = RatingResultState.RATING_INCOMPLETE
+					return ratingResultState
 				}
 				NextStepStates.STEP_FOUND -> {
-					nextStepTextLast = "\n=> Step $stepNbr\n" + nextStep.nextStepText + "\n"
-					nextStepTextAll += nextStepTextLast
-					usedStrategiesTextMap[nextStep.nextStepStrategyId] = nextStep.nextStepStrategyName
-					val cnt = usedStrategiesCountMap.getOrDefault(nextStep.nextStepStrategyId,0)
-					usedStrategiesCountMap[nextStep.nextStepStrategyId] = cnt + 1
 					if (nextStep.nextStepActionSetValues.isNotEmpty()) {
 						for (valueCells in nextStep.nextStepActionSetValues) {
 							for (cell in valueCells.value) {
@@ -101,25 +115,89 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 					val valueCount = game.board.valuesCount
 					if (valueCount >= boardCellsCount) {
 						// solved
-						usedStrategiesTextMap = usedStrategiesTextMap.toSortedMap()
-						var txt = ""
-						for (e in usedStrategiesTextMap) {
-							val c = usedStrategiesCountMap[e.key]
-							txt += "${"%3d".format(c)} * ${e.value} \n"
-						}
-						resultText = "$txt\n"
-						resultText += "Solved with $stepNbr steps:\n$nextStepTextAll" //TODO
-						return RatingResultState.RATING_FINISHED
+						ratingResultState = RatingResultState.RATING_FINISHED
+						return ratingResultState
 					}
 				}
 				else -> {
-					resultText += "Illegal nextStepState -> check coding\n" //TODO
-					return RatingResultState.PROBLEM_FOUND
+					stepDataList.last().nextStepText = "Illegal nextStepState -> check coding\n" //TODO
+					ratingResultState = RatingResultState.PROBLEM_FOUND
+					return ratingResultState
 				}
 			}
 		}// for
-		resultText = "Rating stopped after 1000 steps ..."
-		return RatingResultState.PROBLEM_FOUND
+
+		stepDataList.add(PuzzleRatingStepData())
+		stepDataList.last().nextStepText = "Rating stopped after 1000 steps ..."
+		ratingResultState = RatingResultState.PROBLEM_FOUND
+		return ratingResultState
+	}
+
+	private fun buildStrategyUsedTable(): String{
+		var txt = ""
+		val strategyTextMap = mutableMapOf<StrategyIds, String>()
+		val strategyCountMap = mutableMapOf<StrategyIds, Int>()
+		for (stepData in stepDataList) {
+			strategyTextMap[stepData.nextStepStrategyId] = stepData.nextStepStrategyName
+			val cnt = strategyCountMap.getOrDefault(stepData.nextStepStrategyId,0)
+			strategyCountMap[stepData.nextStepStrategyId] = cnt + 1
+		}
+		for (e in strategyTextMap.toSortedMap()) {
+			val c = strategyCountMap[e.key]
+			txt += "${"%3d".format(c)} * ${e.value} \n"
+		}
+		return txt
+	}
+
+	private fun buildSolvingPath(): String{
+		var txt = ""
+		for (stepData in stepDataList) {
+			txt += "\n(${"%03d".format(stepData.ratingStepNBr)}) " + stepData.nextStepText + "\n"
+		}
+		return txt
+	}
+
+	fun getProblemText(): String {
+		return if (ratingResultState != RatingResultState.PROBLEM_FOUND) {
+			"Last rating did not run into a problem!" // TODO
+		} else {
+			var txt = stepDataList.last().nextStepText
+			if(stepDataList.last().ratingStepNBr > 1) {
+				txt += "\n\n${stepDataList.last().ratingStepNBr - 1} Steps done before:\n" //TODO
+				txt += buildSolvingPath()
+			}
+			txt
+		}
+	}
+
+	fun getIncompleteRatingText(): String {
+		return if (ratingResultState != RatingResultState.RATING_INCOMPLETE) {
+			"Last rating run was not incomplete!" // TODO
+		} else {
+			var txt = "Rating stopped with step ${stepDataList.last().ratingStepNBr}!" + "\n\n" //TODO
+			txt += stepDataList.last().nextStepText + "\n\n"
+			txt += ">>> Used strategies:" + "\n\n" //TODO
+			txt += buildStrategyUsedTable() + "\n"
+			if(stepDataList.last().ratingStepNBr > 1) {
+				txt += ">>> Steps done:\n" //TODO
+				txt += buildSolvingPath()
+			}
+			txt
+		}
+	}
+
+	fun getRatingText(): String {
+		return if (ratingResultState != RatingResultState.RATING_FINISHED) {
+			"Last rating run did not finished!" // TODO
+		} else {
+			var txt = ">>> Used strategies:" + "\n\n" //TODO
+			txt += buildStrategyUsedTable() + "\n"
+			if(stepDataList.last().ratingStepNBr > 1) {
+				txt += ">>> Puzzle solved with ${stepDataList.count()} steps:" + "\n" //TODO
+				txt += buildSolvingPath()
+			}
+			txt
+		}
 	}
 
 }

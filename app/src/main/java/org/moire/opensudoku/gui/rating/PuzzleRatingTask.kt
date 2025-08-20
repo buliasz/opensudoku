@@ -17,6 +17,7 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
@@ -34,7 +35,7 @@ class PuzzleRatingTask(val puzzleRatingParams: PuzzleRatingTaskParams) : FolderT
 		maxValue = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
 		currentValue = 0
 		/*folderName*/ titleParam = "${puzzleRatingParams.puzzleId}"
-		puzzleRatingParams.fileName = "rating result"
+		puzzleRatingParams.fileName = "... waiting for rating result ..." //TODO
 
 		// use database to get the data for the puzzle
 		SudokuDatabase(context, true).use { db ->
@@ -42,19 +43,28 @@ class PuzzleRatingTask(val puzzleRatingParams: PuzzleRatingTaskParams) : FolderT
 		}
 
 		titleParam = SuidGenerator3F().encode(game.board)
-		if (game.userNote.isNotEmpty()) titleParam += "\nNote: " + game.userNote
+		if (game.userNote.isNotEmpty())
+			titleParam += "\n" + context.getString(R.string.note) + game.userNote
 
 		val puzzleRating = PuzzleRating(game, context)
 		val puzzleRatingState = puzzleRating.startRatingOriginal()
 
 		when(puzzleRatingState) {
 			RatingResultState.PROBLEM_FOUND -> {
-				puzzleRatingParams.fileName = puzzleRating.resultText
+				puzzleRatingParams.fileName = puzzleRating.getProblemText()
 				return false
 			}
 			RatingResultState.RATING_FINISHED -> {
-				puzzleRatingParams.fileName = puzzleRating.resultText
+				puzzleRatingParams.fileName = puzzleRating.getRatingText()
 				return true
+			}
+			RatingResultState.RATING_INCOMPLETE -> {
+				puzzleRatingParams.fileName = puzzleRating.getIncompleteRatingText()
+				return false
+			}
+			else -> {
+				puzzleRatingParams.fileName = "Illegal RatingResultState -> check coding!" //TODO
+				return false
 			}
 		}
 

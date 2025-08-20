@@ -115,11 +115,9 @@ class PuzzleRatingActivity : ThemedActivity() {
 
 	private fun onRatingFinished(isSuccess: Boolean, corruptedCount: Int, resultMessage: String) {
 		if (isSuccess) {
-			val msg = "Result of the rating:\n\n$resultMessage"
-			finishDialog.show(supportFragmentManager, msg)  //TODO
+			finishDialog.show(supportFragmentManager, resultMessage)
 		} else {
-			val msg = "An problem occurred while rating the puzzle !\n\n$resultMessage" //TODO
-			finishDialog.show(supportFragmentManager, msg)
+			finishDialog.show(supportFragmentManager, resultMessage)
 		}
 	}
 
