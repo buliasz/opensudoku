@@ -12,6 +12,7 @@
  */
 package org.moire.opensudoku.gui
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.DialogInterface
@@ -44,6 +45,7 @@ import org.moire.opensudoku.utils.ContextMenuItem
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import kotlin.getValue
+import androidx.core.net.toUri
 
 const val storagePermissionCode = 1
 
@@ -112,8 +114,9 @@ class FolderListActivity : ThemedActivity() {
 		Changelog.showOnFirstRun(this)
 	}
 
+	@SuppressLint("UnsafeImplicitIntentLaunch")
 	private fun openWebpage(url: String) {
-		val webpage = Uri.parse(url)
+		val webpage = url.toUri()
 		try {
 			startActivity(Intent(Intent.ACTION_VIEW, webpage))
 		} catch (_: ActivityNotFoundException) {

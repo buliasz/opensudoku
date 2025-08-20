@@ -12,8 +12,9 @@
   -->
 
 <resources>
-
-	<style name="AppTheme" parent="Theme.Material3.DayNight">
+	<style name="AppTheme" parent="AppThemeCommon">
+	</style>
+	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
 		<item name="colorValueText">?attr/colorOnSurface</item>
 		<item name="colorMarksText">?attr/colorOnSurface</item>
 		<item name="colorBackground">?attr/colorSurface</item>
