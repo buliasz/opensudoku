@@ -268,6 +268,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			val nextStepHint = NextStepHint(applicationContext, game.board, hintLevel)
 			val nextStep = nextStepHint.getNextStepHint()
 			highlightCellsAndSelectFirst(nextStep.cellsToHighlight)
+			game.hintCounter = game.hintCounter?.plus(1)
 			NextStepHintDialogFragment().showMessage(supportFragmentManager, nextStep.nextStepText)
 		}
 		NextStepHintDialogFragment.onDialogFinished = ::disableHighlight
@@ -592,7 +593,9 @@ class SudokuPlayActivity : ThemedActivity() {
 		} else {
 			var message = getString(R.string.congrats)
 			if (isShowTime) message += getString(R.string.congrats_duration, playingDurationFormatter.format(viewModel.game?.playingDuration ?: 0))
-			if (isShowMistakeCounter) message += getString(R.string.congrats_mistakes, viewModel.game?.mistakeCounter)
+			if (isShowMistakeCounter) message = message +
+					(viewModel.game?.mistakeCounter?.let { getString(R.string.congrats_mistakes, it) } ?: "") +
+					(viewModel.game?.hintCounter?.let { getString(R.string.congrats_hints, it) } ?: "" )
 			puzzleSolvedDialog.show(supportFragmentManager, message)
 		}
 	}

@@ -131,7 +131,8 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						created = parser.getAttributeValue(null, Tag.CREATED).toLong()
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
-						mistakeCounter = parser.getAttributeValue(null, Tag.MISTAKE_COUNTER)?.toInt() ?: 0
+						mistakeCounter = parser.getAttributeValue(null, Tag.MISTAKE_COUNTER)?.toInt()
+						hintCounter = parser.getAttributeValue(null, Tag.HINT_COUNTER)?.toInt()
 						playingDuration = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)

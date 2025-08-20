@@ -22,6 +22,7 @@ import android.database.SQLException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteQueryBuilder
 import android.util.Log
+import androidx.core.database.getIntOrNull
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
@@ -252,6 +253,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			put(PuzzlesColumn.LAST_PLAYED.nme, 0)
 			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
 			put(PuzzlesColumn.MISTAKE_COUNTER.nme, 0)
+			put(PuzzlesColumn.HINT_COUNTER.nme, 0)
 			put(PuzzlesColumn.TIME.nme, 0)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
@@ -304,6 +306,7 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		lastPlayed = rawGameData.lastPlayed
 		state = rawGameData.state
 		mistakeCounter = rawGameData.mistakeCounter
+		hintCounter = rawGameData.hintCounter
 		playingDuration = rawGameData.playingDuration
 		userNote = rawGameData.userNote
 		folderId = rawGameData.folderId
@@ -320,7 +323,8 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			created = cursor.getLong(PuzzlesColumn.CREATED.cid),
 			state = cursor.getInt(PuzzlesColumn.STATE.cid),
 			playingDuration = cursor.getLong(PuzzlesColumn.TIME.cid),
-			mistakeCounter = cursor.getInt(PuzzlesColumn.MISTAKE_COUNTER.cid),
+			mistakeCounter = cursor.getIntOrNull(PuzzlesColumn.MISTAKE_COUNTER.cid),
+			hintCounter = cursor.getIntOrNull(PuzzlesColumn.HINT_COUNTER.cid),
 			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.cid),
 			cellsData = cursor.getString(cellsDataColumnIndex),
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",
