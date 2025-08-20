@@ -19,14 +19,14 @@ plugins {
 
 android {
 	namespace = "org.moire.opensudoku"
-	compileSdk = 34
+	compileSdk = 35
 
 	defaultConfig {
 		applicationId = "org.moire.opensudoku"
 		minSdk = 26
-		targetSdk = 34
+		targetSdk = 35
 		versionCode = 20250819
-		versionName = "4.4.10"
+		versionName = "4.4.11"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables.useSupportLibrary = true
