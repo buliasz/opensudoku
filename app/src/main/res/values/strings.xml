@@ -101,6 +101,7 @@
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %s</string>
     <string name="congrats_mistakes">\nMistake count: %d</string>
+    <string name="congrats_hints">\nHints count: %d</string>
     <string name="restart_confirm">Are you sure you want to restart this game?</string>
     <string name="well_done">Well done!</string>
     <string name="clear_all_marks_confirm">Are you sure you want to clear all pencil marks?</string>
@@ -244,9 +245,9 @@
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_ruby">Ruby</string>
     <string name="app_color_primary_title">Primary app Color</string>
-    <string name="app_color_primary_summary">Status bar, buttons, tinting</string>
+    <string name="app_color_primary_summary">Status bar, buttons, tinting.</string>
     <string name="app_color_accent_title">Accent Color</string>
-    <string name="app_color_accent_summary">Switches and other widgets</string>
+    <string name="app_color_accent_summary">Switches and other widgets.</string>
     <string name="highlight_similar_marks">Highlight same value pencil marks</string>
     <string name="highlight_similar_marks_summary">Highlight pencil marks with an equal value as the selected cell</string>
     <string name="resume">Resume</string>
@@ -293,17 +294,17 @@
     <string name="off">Disabled</string>
     <string name="theme_custom_light">Custom Light Theme</string>
     <string name="pref_border_title">Cell borders</string>
-    <string name="pref_border_summary">Border colors around cells and 3x3 boxes</string>
+    <string name="pref_border_summary">Border colors around cells and 3x3 boxes.</string>
     <string name="pref_touched_title">Touched cells</string>
-    <string name="pref_touched_summary">Cells in the “selection cross”</string>
+    <string name="pref_touched_summary">Cells in the “selection cross”.</string>
     <string name="pref_selected_title">Selected cell</string>
-    <string name="pref_selected_summary">The selected cell\’s focus indicator</string>
+    <string name="pref_selected_summary">The selected cell\’s focus indicator.</string>
     <string name="pref_highlighted_title">Highlighted</string>
-    <string name="pref_highlighted_summary">Cells identical to the selected cell</string>
+    <string name="pref_highlighted_summary">Cells identical to the selected cell.</string>
     <string name="pref_error_title">Invalid values</string>
-    <string name="pref_error_summary">Cells containing invalid values</string>
+    <string name="pref_error_summary">Cells containing invalid values.</string>
     <string name="pref_even_title">Even cells</string>
-    <string name="pref_even_summary">Cells in even-numbered 3x3 boxes</string>
+    <string name="pref_even_summary">Cells in even-numbered 3x3 boxes.</string>
     <string name="theme_emerald">Emerald</string>
     <string name="sudocue" translatable="false">SudoCue</string>
     <string name="sudoku_exchange_puzzle_bank" translatable="false">Sudoku Exchange \"Puzzle Bank\"</string>
@@ -486,8 +487,8 @@
     <string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
     <string name="import_strategy_sync_name">Synchronize</string>
     <string name="import_strategy_used">Used import strategy: %1$s</string>
-    <string name="show_mistake_counter_summary">Show number of incorrect inputs made during solving the puzzle.</string>
-    <string name="show_mistake_counter">Show mistake counter</string>
+    <string name="show_mistake_counter_summary">Show number of incorrect inputs and hints showed during solving the puzzle.</string>
+    <string name="show_mistake_counter">Show mistake and hint counters</string>
     <string name="audio_service_is_not_available">Audio service is not available</string>
     <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
     <string name="challenge">Challenge</string>
