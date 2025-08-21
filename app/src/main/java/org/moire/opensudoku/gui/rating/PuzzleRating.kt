@@ -25,6 +25,15 @@ import kotlin.collections.iterator
 import kotlin.collections.set
 
 
+/** TODO
+ *
+ * - write a callback function to update the values for lifecycleScope
+ * - use text resources to allow translation
+ * - add copy to clipboard for the rating result
+ * - compute rating value for puzzle
+ *
+ */
+
 enum class RatingResultState() {
 	NONE,
 	PROBLEM_FOUND,
