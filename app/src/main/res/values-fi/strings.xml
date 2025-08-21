@@ -54,7 +54,7 @@
     <string name="filter_active">Näytetään vain: %s</string>
     <string name="undo">Kumoa</string>
     <string name="clear_all_marks">Poista kaikki apumerkinnät</string>
-    <string name="fill_in_marks">Täytä ensisijaiset apumerkinnät</string>
+    <string name="fill_in_valid_marks">Täytä ensisijaiset apumerkinnät</string>
     <string name="congrats">Onnittelut, ratkaisit pulman!</string>
     <string name="congrats_duration">\nKesto: %s</string>
     <string name="restart_confirm">Haluatko varmasti aloittaa tämän pulman alusta?</string>
@@ -106,7 +106,7 @@
     <string name="difficulty_easy">Helppo</string>
     <string name="show_number_totals">Näytä numeroiden kokonaismäärä</string>
     <string name="enable_double_marks">Kaksoisapumerkinnät</string>
-    <string name="fill_in_marks_summary">Ottaa käyttöön \"Täytä ensisijaiset apumerkinnät\" valikkotoiminnon, joka täyttää pelkästään kelvot arvot ensisijaisiin apumerkintöihin.</string>
+    <string name="fill_in_valid_marks_summary">Ottaa käyttöön \"Täytä ensisijaiset apumerkinnät\" valikkotoiminnon, joka täyttää pelkästään kelvot arvot ensisijaisiin apumerkintöihin.</string>
     <string name="set_checkpoint">Aseta paluupiste</string>
     <string name="undo_to_checkpoint">Kumoa paluupisteeseen asti</string>
     <string name="highlight_similar_cells">Korosta saman numeron sisältävät solut</string>
@@ -344,7 +344,7 @@
     <string name="hint_add_candidate_into">✎ Lisää kandidaatti %1$s kohtaan %2$s</string>
     <string name="hint_remove_candidate_from">✎ Poista kandidaatti %1$s kohdasta %2$s</string>
     <string name="hint_replace_value">✎ Korvaa kohta %1$s kohdalla %2$s</string>
-    <string name="fill_in_marks_option">\"Täytä ensisijaiset apumerkinnät\" valikkovalinta</string>
+    <string name="fill_in_valid_marks_option">\"Täytä ensisijaiset apumerkinnät\" valikkovalinta</string>
     <string name="hint_strategy_remote_pair_houses">⊞ Ketjutalot ➠ %1$s</string>
     <string name="hint_strategy_remote_pair">Kaukainen Pari</string>
     <string name="changes_in_v4_3">• Uusi \"Vinkki\" strategia (Tyhjä Suorakulmio) [Rainer Popella]\n• Uusi käännos suomeksi! [Joonas Reinholm]\n• Uusi käännös tamiliksi! [தமிழ்நேரம் (anishprabu.t)]\n• Uusi ilmoitus, kun pelaaja alkaa pelaamaan mahdotonta pulmaa [Bart Uliasz]\n• Tuonti/vienti -näytön kääntöongelmien ja peruutus takaisin-näppäimellä korjattu [Bart Uliasz]\n• Pulmamuokkaimen korjauksia [Bart Uliasz]:\n\t• Korjattiin useiden pulmien luonti uuden pulman tallennuksen yhteydessä\n\t• Korjattiin oman teeman käyttämättömyys muokkaajassa (Issue #107)\n\t• Korjattiin epäjohdonmukaisuudet Tallennus-dialogissa (Issue #127)\n• Korjattiin toiminta, kun käyttäjä syöttää solun nykyisen arvon (Issue #125) [Bart Uliasz]\n• Korjattiin samojen numeroiden korostuksen puute fyysisellä näppäimistöllä syötettäessä [Bart Uliasz]\n• Korjattiin virhe tietyillä laitteilla, jotka eivät tue ToneGenerator:ia oikein [Bart Uliasz]\n• Sudokuratkaisijan virheenkorjauksia [Bart Uliasz]\n• Sovelluksen vastausaikaa parannettu [Bart Uliasz]\n• Päivityksiä \"Tietoja\" sekä \"Mitä uutta\" dialogeihin [Bart Uliasz]\n• Asetusten käyttöliittymän parannuksia [Bart Uliasz]\n• Koodin uudelleenjärjestämistä [Bart Uliasz, Rainer Popella]\n• Käännöksien päivityksiä [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>

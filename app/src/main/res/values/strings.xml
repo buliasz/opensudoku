@@ -98,8 +98,8 @@
     <string name="filter_active">Showing only: %s</string>
     <string name="undo">Undo</string>
     <string name="clear_all_marks">Clear all pencil marks</string>
-    <string name="fill_in_marks">Fill in valid primary marks</string>
-    <string name="fill_in_marks_option">\"Fill in valid primary marks\" menu option</string>
+    <string name="fill_in_valid_marks">Fill in valid primary marks</string>
+    <string name="fill_in_valid_marks_option">\"Fill in valid primary marks\" menu option</string>
     <string name="restart">Restart</string>
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %s</string>
@@ -181,7 +181,7 @@
     <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
     <string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as primary) and Corner (as secondary).</string>
-    <string name="fill_in_marks_summary">Enables “Fill in valid primary marks” menu item which will fill only the valid values into the primary pencil marks.</string>
+    <string name="fill_in_valid_marks_summary">“Fill in valid primary marks” menu item will fill only the valid values into the primary pencil marks.</string>
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the

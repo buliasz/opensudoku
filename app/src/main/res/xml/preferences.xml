@@ -147,8 +147,8 @@
 			app:iconSpaceReserved="false"
 			android:defaultValue="false"
 			android:key="fill_in_marks_enabled"
-			android:summary="@string/fill_in_marks_summary"
-			android:title="@string/fill_in_marks_option"/>
+			android:summary="@string/fill_in_valid_marks_summary"
+			android:title="@string/fill_in_valid_marks_option"/>
 		<SwitchPreference
 			app:iconSpaceReserved="false"
 			android:defaultValue="true"

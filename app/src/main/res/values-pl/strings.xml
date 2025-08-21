@@ -55,7 +55,7 @@
     <string name="filter_active">Filtr widoku: %s</string>
     <string name="undo">Cofnij</string>
     <string name="clear_all_marks">Wyczyść wszystkie adnotacje</string>
-    <string name="fill_in_marks">Wypełnij poprawnie główne adnotacje</string>
+    <string name="fill_in_valid_marks">Wypełnij poprawnie główne adnotacje</string>
     <string name="restart">Zrestartuj</string>
     <string name="congrats">Gratulacje, rozwiązałeś tę łamigłówkę!</string>
     <string name="congrats_duration">\nCałkowity czas: %s</string>
@@ -129,7 +129,7 @@
     <string name="what_is_new">Ostatnie zmiany</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
     <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i Narożne (jako dodatkowe).</string>
-    <string name="fill_in_marks_summary">Włącza pozycję \"Wypełnij poprawnie główne adnotacje\" w menu gry która wstawia tylko poprawne wartości do głównych adnotacji.</string>
+    <string name="fill_in_valid_marks_summary">Włącza pozycję \"Wypełnij poprawnie główne adnotacje\" w menu gry która wstawia tylko poprawne wartości do głównych adnotacji.</string>
     <string name="set_checkpoint">Zapisz punkt kontrolny</string>
     <string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
     <string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>
@@ -355,7 +355,7 @@
     <string name="hint_add_candidate_into">✎ dodaj kandydata %1$s do %2$s</string>
     <string name="hint_remove_candidate_from">✎ usuń kandydata %1$s z %2$s</string>
     <string name="hint_replace_value">✎ zamień %1$s na %2$s</string>
-    <string name="fill_in_marks_option">Opcja \"Wypełnij poprawnie główne adnotacje\" w menu</string>
+    <string name="fill_in_valid_marks_option">Opcja \"Wypełnij poprawnie główne adnotacje\" w menu</string>
     <string name="highlight_wrong_values">Podświetlanie komórek zawierających błędne wartości</string>
     <string name="changes_in_v4_3">• Nowa strategia w funkcji \"Podpowiedź\": Pusty prostokąt. [Rainer Popella]\n• Nowe tłumaczenie na język fiński [Joonas Reinholm]\n• Nowe tłumaczenie na język tamilski [தமிழ்நேரம் (anishprabu.t)]\n• Ostrzeżenie wyświetlane kiedy użytkownik uruchamia nierozwiązywalną łamigłówkę [Bart Uliasz]\n• Naprawa problemów Importu/eksportu przy obrocie ekranu i anulowaniu akcji przyciskiem wstecz [Bart Uliasz]\n• Poprawki edytora łamigłówek [Bart Uliasz]:\n\t• Poprawka tworzenia wielu nowych zapisów w przypadku nowej łamigłówki\n\t• Poprawka nie używania motywu wizualnego użytkownika (zgłoszenie #107)\n\t• Poprawka różnicy w zachowaniu dialogów Zapisu (zgłoszenie #127)\n• Poprawka zachowania przy wprowadzeniu aktualnej wartości pola (zgłoszenie #125) [Bart Uliasz]\n• Poprawka braku podświetlenia podobnych wartości przy wprowadzaniu z klawiatury fizycznej [Bart Uliasz]\n• Zapobieganie błędu na niektórych urządzeniach nie wspomagających usługi ToneGenerator [Bart Uliasz]\n• Łatka programowego znajdowania rozwiązania [Bart Uliasz]\n• Poprawa reaktywności aplikacji [Bart Uliasz]\n• Zaktualizowane okna dialogowe \"O aplikacji\" i \"Co nowego\" [Bart Uliasz]\n• Poprawki ekranu Ustawień [Bart Uliasz]\n• Poprawki kodu [Bart Uliasz, Rainer Popella]\n• Aktualizacje tłumaczeń [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="hint_strategy_remote_pair">Odległa Para</string>
