@@ -291,7 +291,7 @@
     <string name="xmas_challenge">🎄🎅Karácsonyi kihívás🎅🎄</string>
     <string name="home_page_label">Weboldal</string>
     <string name="full_change_log">Az előző verziókban eszközöl változtatások teljes leírása a CHANGELOG.md fájlban található, online:</string>
-    <string name="random_unsolved_puzzle">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
+    <string name="play_random_puzzle">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
     <string name="import_strategy_no_duplicates_name">Duplikátumok kihagyása</string>
     <string name="import_strategy_clean">Tiszta: feladvány importálása játék-állapot és előzmények nélkül</string>
     <plurals name="puzzle_processed_status">

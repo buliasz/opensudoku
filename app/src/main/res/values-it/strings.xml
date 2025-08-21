@@ -287,7 +287,7 @@
         <item quantity="many">Importati %d nuovi puzzle.</item>
         <item quantity="other">Importati %d nuovi puzzle.</item>
     </plurals>
-    <string name="random_unsolved_puzzle">Gioca a un puzzle irrisolto casuale</string>
+    <string name="play_random_puzzle">Gioca a un puzzle irrisolto casuale</string>
     <string name="operation_cancelled">Operazione cancellata</string>
     <string name="import_strategy_used">Strategia di importazione utilizzata: %1$s</string>
     <string name="import_strategy_no_duplicates">Nessun duplicato: se il puzzle esiste già in una qualsiasi cartella, non verrà importato</string>

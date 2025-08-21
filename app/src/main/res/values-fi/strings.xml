@@ -352,7 +352,7 @@
     <string name="puzzle_value_suid">SUID (Sudokun uniikki ID)</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Ketjusolut ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Kaukainen pari ➠ %1$s</string>
-    <string name="random_unsolved_puzzle">Pelaa satunnainen ratkaisematon pulma</string>
+    <string name="play_random_puzzle">Pelaa satunnainen ratkaisematon pulma</string>
     <string name="invalid_puzzle">Epäkelpo pulma</string>
     <string name="hint_strategy_bug">BUGI</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidaatti ➠ %1$s</string>
