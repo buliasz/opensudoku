@@ -191,7 +191,7 @@
         <item quantity="other">跳過 %d 個已存在的謎題。</item>
     </plurals>
     <string name="clear_all_marks">清除所有鉛筆標記</string>
-    <string name="fill_in_marks">填寫鉛筆標記</string>
+    <string name="fill_in_valid_marks">填寫鉛筆標記</string>
     <string name="clear_all_marks_confirm">你確定要清除所有鉛筆標記嗎？</string>
     <string name="highlight_wrong_values_summary">突顯不符合最終謎題解法的值（忽略鉛筆標記）。</string>
     <string name="insert_on_tap">點按格子輸入</string>
@@ -207,7 +207,7 @@
     <string name="im_disable_modes_hint">請記住，你不需要使用所有的輸入模式。你可以在遊戲設定中停用任何模式。你也可以使用鍵盤和軌跡球控制遊戲。如果你想用鍵盤輸入鉛筆標記，按住 alt 或 shift 鍵，再同時按下數字鍵。</string>
     <string name="highlight_completed_values_summary">突顯已輸入 9 次數字的按鈕。也在數獨板中閃爍數字。</string>
     <string name="enable_double_marks">雙重鉛筆標記</string>
-    <string name="fill_in_marks_summary">啟用「填寫鉛筆標記」選單項目。</string>
+    <string name="fill_in_valid_marks_summary">啟用「填寫鉛筆標記」選單項目。</string>
     <string name="bidirectional_selection_summary">在「點按格子輸入」輸入模式，點按不可編輯的格子會自動選取格子的值。</string>
     <string name="theme_inverted_high_contrast">反相高對比</string>
     <string name="screen_custom_theme_summary_disabled">在上面的佈景主題設定選擇自訂佈景主題來啟用此選項。</string>

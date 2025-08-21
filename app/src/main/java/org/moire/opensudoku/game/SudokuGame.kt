@@ -31,7 +31,8 @@ class SudokuGame(board: SudokuBoard) {
 	var folderId: Long = -1
 	var created: Long = 0
 	var state: Int
-	var mistakeCounter: Int = 0
+	var mistakeCounter: Int? = 0
+	var hintCounter: Int? = 0
 	var userNote: String = ""
 	private var isSolverUsed = false
 	internal var isRemoveMarksOnEntry = true
@@ -88,6 +89,7 @@ class SudokuGame(board: SudokuBoard) {
 				put(PuzzlesColumn.LAST_PLAYED.nme, lastPlayed)
 				put(PuzzlesColumn.STATE.nme, state)
 				put(PuzzlesColumn.MISTAKE_COUNTER.nme, mistakeCounter)
+				put(PuzzlesColumn.HINT_COUNTER.nme, hintCounter)
 				put(PuzzlesColumn.TIME.nme, playingDuration)
 				put(PuzzlesColumn.USER_NOTE.nme, userNote)
 				put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
@@ -122,7 +124,7 @@ class SudokuGame(board: SudokuBoard) {
 			val isErrorVisibleForCell = (isCheckIndirectErrors && !cell.isCorrect) || (isCheckDirectErrors && !cell.isValid)
 			if (isErrorVisibleForCell) {
 				onInvalidDigitEnteredListener?.invoke()
-				mistakeCounter += 1
+				mistakeCounter = mistakeCounter?.plus(1)
 			} else if (board.valuesUseCount[value] == 9) {
 				onDigitFinishedManuallyListener?.invoke(value)
 			}
@@ -200,6 +202,8 @@ class SudokuGame(board: SudokuBoard) {
 	 * Start game-play.
 	 */
 	fun start() {
+		mistakeCounter = 0
+		hintCounter = 0
 		state = GAME_STATE_PLAYING
 		resume()
 	}
@@ -278,6 +282,7 @@ class SudokuGame(board: SudokuBoard) {
 		commandStack = CommandStack(board)
 		board.validateAllCells()
 		mistakeCounter = 0
+		hintCounter = 0
 		playingDuration = 0
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED

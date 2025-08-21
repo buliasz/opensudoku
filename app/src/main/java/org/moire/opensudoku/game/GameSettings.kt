@@ -36,6 +36,9 @@ private const val SHOW_NUMBER_TOTALS = "show_number_totals"
 private const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
 private const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
 private const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
+private const val RANDOM_ONLY_UNSOLVED = "random_only_unsolved"
+private const val RANDOM_ONLY_WITH_MISTAKES = "random_only_with_mistakes"
+private const val RANDOM_ONLY_WITH_HINTS = "random_only_with_hints"
 private const val SORT_TYPE = "sort_type"
 private const val SORT_ORDER = "sort_order"
 private const val SHOW_TIME = "show_time"
@@ -44,7 +47,7 @@ private const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
 private const val SCHEMA_VERSION = "schema_version"
 private const val SCREEN_BORDER_SIZE = "screen_border_size"
 private const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
-private const val FILL_IN_MARKS_ENABLED = "fill_in_marks_enabled"
+private const val FILL_IN_VALID_MARKS_ENABLED = "fill_in_marks_enabled"
 private const val BELL_ENABLED = "bell_enabled"
 private const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 private const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
@@ -116,7 +119,7 @@ class GameSettings(applicationContext: Context) {
 
     // Boolean
     val fillInMarksEnabled
-        get() = preferences.getBoolean(FILL_IN_MARKS_ENABLED, false)
+        get() = preferences.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)
     var bellEnabled
         get() = preferences.getBoolean(BELL_ENABLED, false)
         set(value) = preferences.edit { putBoolean(BELL_ENABLED, value) }
@@ -154,6 +157,8 @@ class GameSettings(applicationContext: Context) {
         get() = preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
     val isShowHints
         get() = preferences.getBoolean(SHOW_HINTS, true)
+
+    // puzzle filter saved checkboxes states
     var isShowNotStarted
         get() = preferences.getBoolean(FILTER_STATE_NOT_STARTED, true)
         set(value) = preferences.edit { putBoolean(FILTER_STATE_NOT_STARTED, value) }
@@ -163,6 +168,18 @@ class GameSettings(applicationContext: Context) {
     var isShowCompleted
         get() = preferences.getBoolean(FILTER_STATE_SOLVED, true)
         set(value) = preferences.edit { putBoolean(FILTER_STATE_SOLVED, value) }
+
+    // random puzzle filter saved checkboxes states
+    var randomOnlyUnsolved
+        get() = preferences.getBoolean(RANDOM_ONLY_UNSOLVED, true)
+        set(value) = preferences.edit { putBoolean(RANDOM_ONLY_UNSOLVED, value) }
+    var randomOnlyWithMistakes
+        get() = preferences.getBoolean(RANDOM_ONLY_WITH_MISTAKES, false)
+        set(value) = preferences.edit { putBoolean(RANDOM_ONLY_WITH_MISTAKES, value) }
+    var randomOnlyWithHints
+        get() = preferences.getBoolean(RANDOM_ONLY_WITH_HINTS, false)
+        set(value) = preferences.edit { putBoolean(RANDOM_ONLY_WITH_HINTS, value) }
+
     var isSortAscending
         get() = preferences.getBoolean(SORT_ORDER, false)
         set(value) = preferences.edit { putBoolean(SORT_ORDER, value) }

@@ -130,7 +130,7 @@ internal class PuzzleListRecyclerAdapter(
 
 				holder.mistakesAndDuration.text = if (game.playingDuration != 0L) {
 					val durationText = playingDurationFormatter.format(game.playingDuration)
-					(if (isShowMistakesCount) "\u2757${game.mistakeCounter}\t" else "") + (if (isShowTime) "\u231A${durationText}" else "")
+					(if (isShowMistakesCount) "\u270B${game.hintCounter ?: "?"}\t\u2757${game.mistakeCounter ?: "?"}\t" else "") + (if (isShowTime) "\u231A${durationText}" else "")
 				} else ""
 
 				holder.lastPlayed.text = if (game.lastPlayed != 0L) context.getString(R.string.last_played_at, getDateAndTimeForHumans(game.lastPlayed)) else ""

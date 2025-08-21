@@ -25,6 +25,7 @@ object Tag {
 	const val CREATED = ColumnName.CREATED
 	const val STATE = ColumnName.STATE
 	const val MISTAKE_COUNTER = ColumnName.MISTAKE_COUNTER
+	const val HINT_COUNTER = ColumnName.HINT_COUNTER
 	const val TIME = ColumnName.TIME
 	const val LAST_PLAYED = ColumnName.LAST_PLAYED
 	const val CELLS_DATA = ColumnName.CELLS_DATA

@@ -52,7 +52,7 @@
     <string name="filter_active">Zeige nur: %s</string>
     <string name="undo">Rückgängig</string>
     <string name="clear_all_marks">Alle Kandidaten löschen</string>
-    <string name="fill_in_marks">Gültige Haupt-Kandidaten eintragen</string>
+    <string name="fill_in_valid_marks">Gültige Haupt-Kandidaten eintragen</string>
     <string name="restart">Spiel neu starten</string>
     <string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst!</string>
     <string name="congrats_duration">\nDauer: %s</string>
@@ -122,7 +122,7 @@
     <string name="current_developers_label">Open Sudoku Autoren (seit v.4)</string>
     <string name="enable_double_marks">Zwei Kandidatenlisten je Zelle</string>
     <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten. Die Haupt-Kandidatenliste wird in der mittleren Zeile und die Zusatz-Kandidatenliste wird in der oberen und unteren Zeile der Zelle angezeigt.</string>
-    <string name="fill_in_marks_summary">Menüpunkt \"Gültige Haupt-Kandidaten eintragen\" im Spielmenü aktivieren.</string>
+    <string name="fill_in_valid_marks_summary">Menüpunkt \"Gültige Haupt-Kandidaten eintragen\" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
     <string name="old_developers_label">Ehemalige Autoren</string>
@@ -344,13 +344,13 @@
     <string name="short_app_description">Open Sudoku ist ein Open Source Sudoku Spiel.</string>
     <string name="app_features">Funktionen:\n\t• Ohne Werbung\n\t• Rätsel können aus dem Internet heruntergeladen, manuell eingegeben oder auf der Homepage des Projekts generiert werden\n\t• Spielstatistiken (Zeitaufwand, Fehler)\n\t• Hinweise zum nächsten Schritt mit mehreren Strategievorschlägen\n\t• Importieren und Exportieren in eine Datei\n\t• Visuelle Designs, einschließlich benutzerdefiniertem Designeditor\n\t• Mehrere Eingabemodi (Nummernblock, Popup, Tastatur usw.)\n\t• Zwei Kandidatenlisten\n… und vieles mehr.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Box ➠ %1$s ➠ %2$s</string>
-    <string name="fill_in_marks_option">\"Gültige Haupt-Kandidaten eintragen\" Menü-Option</string>
+    <string name="fill_in_valid_marks_option">\"Gültige Haupt-Kandidaten eintragen\" Menü-Option</string>
     <string name="hint_strategy_remote_pair">Remote Pair (Virtuelles Paar)</string>
     <string name="hint_strategy_remote_pair_houses">⊞ Häuser in Kette ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Zellen in Kette ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Virtuelles Paar ➠ %1$s</string>
     <string name="highlight_wrong_values">Hebe Zellen mit falschen Werten hervor</string>
-    <string name="random_unsolved_puzzle">Zufällig ungelöstes Puzzle spielen</string>
+    <string name="play_random_puzzle">Zufällig ungelöstes Puzzle spielen</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
     <string name="invalid_puzzle">Ungültiges Rätsel</string>
     <string name="full_change_log">Das Änderungsprotokoll aller Vorgängerversionen ist in der Datei CHANGELOG.md online verfügbar:</string>

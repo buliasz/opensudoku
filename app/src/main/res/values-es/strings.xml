@@ -61,7 +61,7 @@
     <string name="filter_active">Mostrar sólo: %s</string>
     <string name="undo">Deshacer</string>
     <string name="clear_all_marks">Eliminar todas las anotaciones</string>
-    <string name="fill_in_marks">Autorellenar anotaciones primarias</string>
+    <string name="fill_in_valid_marks">Autorellenar anotaciones primarias</string>
     <string name="restart">Reiniciar</string>
     <string name="congrats">Felicidades, has resuelto el puzle!</string>
     <string name="congrats_duration">\nDuración: %s</string>
@@ -136,7 +136,7 @@
     <string name="what_is_new">Novedades</string>
     <string name="enable_double_marks">Anotaciones dobles</string>
     <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y de esquina (como secundarias).</string>
-    <string name="fill_in_marks_summary">Habilitar el elemento del menú “Autorellenar anotaciones primarias” que permite que las anotaciones primarias se cubran de forma automática solamente con valores válidos.</string>
+    <string name="fill_in_valid_marks_summary">Habilitar el elemento del menú “Autorellenar anotaciones primarias” que permite que las anotaciones primarias se cubran de forma automática solamente con valores válidos.</string>
     <string name="set_checkpoint">Crear punto de control</string>
     <string name="undo_to_checkpoint">Deshacer al punto de control</string>
     <string name="undo_to_checkpoint_confirm">¿Estás seguro de querer deshacer todas las acciones
@@ -345,9 +345,9 @@
     <string name="hint_strategy_empty_rectangle_box">⊞ Casilla ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle">Rectángulo vacío</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Celda ➠ %1$s ➠ %2$s</string>
-    <string name="fill_in_marks_option">Opción de menú \"Autorellenar anotaciones primarias\"</string>
+    <string name="fill_in_valid_marks_option">Opción de menú \"Autorellenar anotaciones primarias\"</string>
     <string name="hint_remove_candidates_from">✎ elimina candidatos %1$s de %2$s</string>
-    <string name="random_unsolved_puzzle">Jugar puzle aleatorio no resuelto</string>
+    <string name="play_random_puzzle">Jugar puzle aleatorio no resuelto</string>
     <string name="changes_in_dev">• Escaneo de puzles usando la cámara [Bart Uliasz, Nik Clayton]</string>
     <string name="puzzle_already_saved">Puzle ya guardado</string>
     <string name="hint_replace_value">✎ cambia %1$s por %2$s</string>

@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Puzzel wijzigen</string>
@@ -49,8 +62,8 @@
     <string name="filter_active">Toont slechts: %s</string>
     <string name="undo">Annuleren</string>
     <string name="clear_all_marks">Alle kandidaten wissen</string>
-    <string name="fill_in_marks">Vul geldige nummers in</string>
-    <string name="fill_in_marks_option">\"Vul geldige nummers in\" menu optie</string>
+    <string name="fill_in_valid_marks">Vul geldige nummers in</string>
+    <string name="fill_in_valid_marks_option">\"Vul geldige nummers in\" menu optie</string>
     <string name="restart">Opnieuw</string>
     <string name="congrats">Gefeliciteerd, je hebt de puzzel opgelost !</string>
     <string name="congrats_duration">\nDuur: %s</string>
@@ -129,7 +142,7 @@
     <string name="show_number_totals_summary">Toont het aantal van elk nummer dat op het toetsenbord is geplaatst.</string>
     <string name="enable_double_marks">Dubbele kandidaten</string>
     <string name="enable_double_marks_summary">Maakt twee soorten kandidaten mogelijk: Centraal (als primair) en Hoek (als secundair).</string>
-    <string name="fill_in_marks_summary">Schakelt het menu-item “Geldige primaire kandidaten invullen” in, waardoor alleen de geldige waarden in de primaire kandidaten worden ingevuld.</string>
+    <string name="fill_in_valid_marks_summary">Schakelt het menu-item “Geldige primaire kandidaten invullen” in, waardoor alleen de geldige waarden in de primaire kandidaten worden ingevuld.</string>
     <string name="set_checkpoint">Checkpoint instellen</string>
     <string name="undo_to_checkpoint">Terug naar checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Weet je zeker dat je alles wilt annuleren tot de laatste checkpoint ?</string>
@@ -420,7 +433,7 @@
     <string name="puzzle_already_saved">Puzzel al opgeslagen</string>
     <string name="in_order_to_create_your_own_puzzle">Om je eigen puzzel te maken, selecteer je deze optie in de doelmap waarin je de nieuwe puzzel wilt opslaan.</string>
     <string name="highlight_wrong_values">Cellen met foute nummers accentueren</string>
-    <string name="random_unsolved_puzzle">Speel willekeurige onopgeloste puzzel</string>
+    <string name="play_random_puzzle">Speel willekeurige onopgeloste puzzel</string>
     <string name="invalid_puzzle">Ongeldige puzzel</string>
     <string name="save_logs">Debug-logboeken opslaan</string>
     <string name="logs_saved">Debug-logboeken opgeslagen</string>

@@ -28,6 +28,7 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.gui.Changelog
 import org.moire.opensudoku.gui.FolderListActivity
 import org.moire.opensudoku.gui.GameSettingsActivity
@@ -35,6 +36,8 @@ import org.moire.opensudoku.gui.SudokuPlayActivity
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
+import org.moire.opensudoku.gui.fragments.RandomPuzzleDialogFragment
+import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import java.io.IOException
@@ -62,6 +65,9 @@ class TitleScreenActivity : ThemedActivity() {
 		puzzleListButton.setOnClickListener { startActivity(Intent(this, FolderListActivity::class.java)) }
 		settingsButton.setOnClickListener { startActivity(Intent(this, GameSettingsActivity::class.java)) }
 		aboutDialog = AboutDialogFragment()
+		RandomPuzzleDialogFragment.init(this, GameSettings(applicationContext)) {
+			playRandomPuzzle()
+		}
 
 		logFileSelection = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
 			if (result.resultCode == RESULT_OK) {
@@ -96,22 +102,26 @@ class TitleScreenActivity : ThemedActivity() {
 				intentToPlay.putExtra(PUZZLE_ID, resumePuzzleID)
 				startActivity(intentToPlay)
 			}
-			randomUnsolvedButton.visibility = View.GONE
 		} else {
 			resumeButton.visibility = View.GONE
-
-			val randomPuzzleID = viewModel.getRandomPuzzle()
-			if (randomPuzzleID == null) {
-				randomUnsolvedButton.visibility = View.GONE
-				return
-			}
-			randomUnsolvedButton.visibility = View.VISIBLE
-			randomUnsolvedButton.setOnClickListener {
-				val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
-				intentToPlay.putExtra(PUZZLE_ID, randomPuzzleID)
-				startActivity(intentToPlay)
-			}
 		}
+
+		randomUnsolvedButton.setOnClickListener {
+			RandomPuzzleDialogFragment().show(supportFragmentManager)
+		}
+	}
+
+	// shows either resume button or random unsolved puzzle button. but never both at a time.
+	private fun playRandomPuzzle() {
+		val randomPuzzleID = viewModel.getRandomPuzzle()
+		if (randomPuzzleID == null) {
+			SimpleDialog().show(supportFragmentManager, R.string.could_not_find_any_puzzle_matching_the_criteria)
+			return
+		}
+
+		val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
+		intentToPlay.putExtra(PUZZLE_ID, randomPuzzleID)
+		startActivity(intentToPlay)
 	}
 
 	private fun setupChallengeButton() {
@@ -190,8 +200,8 @@ class TitleScreenActivity : ThemedActivity() {
 
 	companion object {
 		enum class OptionsMenuItems(
-			@StringRes override val titleRes: Int,
-			@DrawableRes override val iconRes: Int,
+			@field:StringRes override val titleRes: Int,
+			@field:DrawableRes override val iconRes: Int,
 			override val shortcutKey: Char
 		) : OptionsMenuItem {
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),

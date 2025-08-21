@@ -13,6 +13,11 @@
   -->
 
 <resources>
+	<string-array name="random_puzzle_filter">
+		<item>@string/unsolved</item>
+		<item>@string/with_mistakes</item>
+		<item>@string/with_hints</item>
+	</string-array>
 	<string-array name="game_states">
 		<item>@string/not_started</item>
 		<item>@string/playing</item>

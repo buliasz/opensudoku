@@ -1,3 +1,16 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2025 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 package org.moire.opensudoku.gui.screen.title
 
 import android.app.Application
@@ -7,6 +20,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
 import org.moire.opensudoku.gui.DbKeeperViewModel
+import org.moire.opensudoku.gui.fragments.RandomPuzzleDialogFragment.Companion.randomFilter
 import org.moire.opensudoku.utils.TimeProvider
 import java.io.BufferedReader
 import java.io.InputStreamReader
@@ -29,7 +43,7 @@ class TitleScreenViewModel(application: Application) : DbKeeperViewModel(applica
 	}
 
 	fun getRandomPuzzle(): Long? {
-		return db!!.getRandomPuzzleID(true)
+		return db!!.getRandomPuzzleID(randomFilter)
 	}
 
 	fun getChallengePuzzle(): Long? {

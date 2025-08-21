@@ -56,7 +56,7 @@
     <string name="filter_active">Aktív szűrő(k): %s</string>
     <string name="undo">Visszavonás</string>
     <string name="clear_all_marks">Minden megjegyzés törlése</string>
-    <string name="fill_in_marks">Megjegyzések generálása</string>
+    <string name="fill_in_valid_marks">Megjegyzések generálása</string>
     <string name="restart">Újrakezdés</string>
     <string name="congrats">Gratulálok!</string>
     <string name="congrats_duration">\nTeljes játékidő: %s</string>
@@ -134,7 +134,7 @@
     <string name="what_is_new">Újdonságok</string>
     <string name="enable_double_marks">A középső jegyzetek engedélyezése</string>
     <string name="enable_double_marks_summary">A Jegyzetek középső beállítása második típusú jegyzetként. Ha engedélyezve van, az összes sarokjegyzet megjelenik a cella tetején és alján, a középső jegyzetek pedig középen.</string>
-    <string name="fill_in_marks_summary">\"Megjegyzések generálása\" menüpont engedélyezése.</string>
+    <string name="fill_in_valid_marks_summary">\"Megjegyzések generálása\" menüpont engedélyezése.</string>
     <string name="set_checkpoint">Állapot mentése</string>
     <string name="undo_to_checkpoint">Mentett állapot visszaállítása</string>
     <string name="undo_to_checkpoint_confirm">Biztosan vissza akarsz vonni minden módosítást, ami a mentés után történt?</string>
@@ -243,7 +243,7 @@
     <string name="scan_puzzle">Rejtvény beolvasása</string>
     <string name="hint_remove_candidates_from">✎ távolítsd el a %2$s cellából a következő jelölteket: %1$s</string>
     <string name="import_strategy_used">Felhasznált importálási stratégia: %1$s</string>
-    <string name="fill_in_marks_option">\"Megjegyzések generálása\" menüpont</string>
+    <string name="fill_in_valid_marks_option">\"Megjegyzések generálása\" menüpont</string>
     <string name="short_app_description">Az Open Sudoku egy nyílt forráskódú Sudoku játék.</string>
     <string name="import_strategy_no_duplicates">Duplukátumok kihagyása: ha már létezik a feladvány bármely mappában, akkor nem importáljuk</string>
     <string name="hint_level_2_title">stratégia és értékek</string>
@@ -291,7 +291,7 @@
     <string name="xmas_challenge">🎄🎅Karácsonyi kihívás🎅🎄</string>
     <string name="home_page_label">Weboldal</string>
     <string name="full_change_log">Az előző verziókban eszközöl változtatások teljes leírása a CHANGELOG.md fájlban található, online:</string>
-    <string name="random_unsolved_puzzle">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
+    <string name="play_random_puzzle">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
     <string name="import_strategy_no_duplicates_name">Duplikátumok kihagyása</string>
     <string name="import_strategy_clean">Tiszta: feladvány importálása játék-állapot és előzmények nélkül</string>
     <plurals name="puzzle_processed_status">

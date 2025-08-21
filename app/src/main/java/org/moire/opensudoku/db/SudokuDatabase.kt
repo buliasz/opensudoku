@@ -22,10 +22,12 @@ import android.database.SQLException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteQueryBuilder
 import android.util.Log
+import androidx.core.database.getIntOrNull
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.PuzzleListFilter
+import org.moire.opensudoku.gui.RandomPuzzleFilter
 import java.io.Closeable
 import java.time.Instant
 import java.util.LinkedList
@@ -218,16 +220,22 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	/**
 	 * Returns a random sudoku puzzle ID.
 	 *
-	 * @param unsolvedOnly Whether to return only unsolved puzzles (GAME_STATE_NOT_STARTED and GAME_STATE_PLAYING) or all puzzles including solved ones.
+	 * @param filter Return only puzzles matching the filter.
 	 */
 	@Suppress("SameReturnValue", "HardCodedStringLiteral")
-	internal fun getRandomPuzzleID(unsolvedOnly: Boolean): Long? {
-		val query = if (unsolvedOnly) {
-			"SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_COMPLETED} ORDER BY RANDOM() LIMIT 1"
-		} else {
-			"SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE ORDER BY RANDOM() LIMIT 1"
+	internal fun getRandomPuzzleID(filter: RandomPuzzleFilter): Long? {
+		var where = "TRUE"
+		if (filter.unsolved) {
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_COMPLETED}"
+		}
+		if (filter.withMistakes) {
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.MISTAKE_COUNTER} IS NULL OR ${PuzzlesColumn.MISTAKE_COUNTER} > 0)"
+		}
+		if (filter.withHints) {
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.HINT_COUNTER} IS NULL OR ${PuzzlesColumn.HINT_COUNTER} > 0)"
 		}
 
+		val query = "SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE $where ORDER BY RANDOM() LIMIT 1"
 		db.rawQuery(query, null).use { cursor ->
 			if (cursor.moveToFirst()) {
 				return@getRandomPuzzleID cursor.getLong(0)
@@ -252,6 +260,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			put(PuzzlesColumn.LAST_PLAYED.nme, 0)
 			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
 			put(PuzzlesColumn.MISTAKE_COUNTER.nme, 0)
+			put(PuzzlesColumn.HINT_COUNTER.nme, 0)
 			put(PuzzlesColumn.TIME.nme, 0)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
@@ -304,6 +313,7 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		lastPlayed = rawGameData.lastPlayed
 		state = rawGameData.state
 		mistakeCounter = rawGameData.mistakeCounter
+		hintCounter = rawGameData.hintCounter
 		playingDuration = rawGameData.playingDuration
 		userNote = rawGameData.userNote
 		folderId = rawGameData.folderId
@@ -320,7 +330,8 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			created = cursor.getLong(PuzzlesColumn.CREATED.cid),
 			state = cursor.getInt(PuzzlesColumn.STATE.cid),
 			playingDuration = cursor.getLong(PuzzlesColumn.TIME.cid),
-			mistakeCounter = cursor.getInt(PuzzlesColumn.MISTAKE_COUNTER.cid),
+			mistakeCounter = cursor.getIntOrNull(PuzzlesColumn.MISTAKE_COUNTER.cid),
+			hintCounter = cursor.getIntOrNull(PuzzlesColumn.HINT_COUNTER.cid),
 			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.cid),
 			cellsData = cursor.getString(cellsDataColumnIndex),
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",

@@ -75,7 +75,7 @@ class PuzzleListActivity : ThemedActivity() {
 		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
 		val settings = GameSettings(applicationContext)
-		listFilter = PuzzleListFilter(applicationContext).apply {
+		listFilter = PuzzleListFilter().apply {
 			showStateNotStarted = settings.isShowNotStarted
 			showStatePlaying = settings.isShowPlaying
 			showStateCompleted = settings.isShowCompleted

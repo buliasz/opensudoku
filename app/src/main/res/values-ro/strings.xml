@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="select_on_tap">Selecteaza pe atingere celula</string>
     <string name="highlight_directly_wrong_values">Doar valori care incalca regulile Sudoku</string>
@@ -51,8 +64,8 @@
     <string name="filter_active">Se arata doar: %s</string>
     <string name="undo">Inapoi</string>
     <string name="clear_all_marks">Sterge toate notitele</string>
-    <string name="fill_in_marks">Introdu toate notitele valide</string>
-    <string name="fill_in_marks_option">\"Introdu toate notitele valide\" optiune meniu</string>
+    <string name="fill_in_valid_marks">Introdu toate notitele valide</string>
+    <string name="fill_in_valid_marks_option">\"Introdu toate notitele valide\" optiune meniu</string>
     <string name="restart">Restart</string>
     <string name="congrats">Felicitari, ai rezolvat puzzle-ul!</string>
     <string name="congrats_duration">\nDurata: %s</string>
