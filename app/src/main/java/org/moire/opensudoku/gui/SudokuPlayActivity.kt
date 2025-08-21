@@ -72,7 +72,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private var isHighlightCompletedValues = true
 	private var gameTimer: GameTimerUpdater? = null
 	private val playingDurationFormatter = PlayingDurationFormat()
-	private var fillInMarksEnabled = false
+	private var fillInValidMarksEnabled = false
 	private lateinit var hintsQueue: HintsQueue
 	private lateinit var resetGameDialog: SimpleDialog
 	private lateinit var clearAllMarksDialog: SimpleDialog
@@ -288,7 +288,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		// read game settings
 		val screenPadding = viewModel.settings.screenBorderSize
 		rootLayout.setPadding(screenPadding, screenPadding, screenPadding, screenPadding)
-		fillInMarksEnabled = viewModel.settings.fillInMarksEnabled
+		fillInValidMarksEnabled = viewModel.settings.fillInMarksEnabled
 		bellEnabled = viewModel.settings.bellEnabled
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(sudokuBoard, this)
 		val wrongValuesHighlightMode = viewModel.settings.highlightWrongValues
@@ -356,7 +356,8 @@ class SudokuPlayActivity : ThemedActivity() {
 		menu.addAll(OptionsMenuItems.entries)
 		updateUndoButtonState()
 		optionsMenu.findItem(OptionsMenuItems.SOUND_ACTION.id)?.setIcon(if (bellEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off)
-		optionsMenu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isVisible = fillInMarksEnabled
+		optionsMenu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isVisible = !fillInValidMarksEnabled
+		optionsMenu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_VALID_VALUES.id)?.isVisible = fillInValidMarksEnabled
 
 		// Generate any additional actions that can be performed on the
 		// overall list.  In a normal install, there are no additional
@@ -377,7 +378,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		val isPlaying = (viewModel.game?.state == SudokuGame.GAME_STATE_PLAYING) // just in case the puzzle is already solved
 		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_ALL_VALUES.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.CLEAR_ALL_MARKS.id)?.isEnabled = isPlaying
-		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS.id)?.isEnabled = isPlaying && fillInMarksEnabled
+		menu.findItem(OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_VALID_VALUES.id)?.isEnabled = isPlaying && fillInValidMarksEnabled
 		menu.findItem(OptionsMenuItems.SET_CHECKPOINT.id)?.isEnabled = isPlaying
 		menu.findItem(OptionsMenuItems.UNDO_TO_CHECKPOINT.id)?.isEnabled = isPlaying && (viewModel.game?.hasUndoCheckpoint() == true)
 		menu.findItem(OptionsMenuItems.UNDO_TO_BEFORE_MISTAKE.id)?.isEnabled = isPlaying
@@ -401,7 +402,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
-			OptionsMenuItems.FILL_IN_MAIN_MARKS.id -> {
+			OptionsMenuItems.FILL_IN_MAIN_MARKS_WITH_VALID_VALUES.id -> {
 				viewModel.game?.fillInMarksManual()
 				return true
 			}
@@ -625,7 +626,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		) : OptionsMenuItem {
 			SOUND_ACTION(R.string.sound, R.drawable.ic_sound_off, Char(0), true),
 			UNDO_ACTION(R.string.undo, R.drawable.ic_undo, Char(0), true),
-			FILL_IN_MAIN_MARKS(R.string.fill_in_marks, R.drawable.ic_edit),
+			FILL_IN_MAIN_MARKS_WITH_VALID_VALUES(R.string.fill_in_valid_marks, R.drawable.ic_edit),
 			FILL_IN_MAIN_MARKS_WITH_ALL_VALUES(R.string.fill_all_marks, R.drawable.ic_edit),
 			CLEAR_ALL_MARKS(R.string.clear_all_marks, R.drawable.ic_delete),
 			SET_CHECKPOINT(R.string.set_checkpoint),

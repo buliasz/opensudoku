@@ -56,7 +56,7 @@
     <string name="filter_active">Montrer seulement : %s</string>
     <string name="undo">Annuler</string>
     <string name="clear_all_marks">Effacer toutes les notes</string>
-    <string name="fill_in_marks">Remplir les notes principales correctes</string>
+    <string name="fill_in_valid_marks">Remplir les notes principales correctes</string>
     <string name="restart">Redémarrer</string>
     <string name="congrats">Félicitations, vous avez résolu la grille !</string>
     <string name="congrats_duration">\nDurée : %s</string>
@@ -129,7 +129,7 @@
     <string name="what_is_new">Quoi de neuf ?</string>
     <string name="enable_double_marks">Activer \"Notes centrées\"</string>
     <string name="enable_double_marks_summary">Active deux types de notes : Centrées (principales) et Dans les coins (secondaires).</string>
-    <string name="fill_in_marks_summary">Activer l\'élément de menu « Remplir les notes primaires valides » qui remplit uniquement les valeurs valides dans les notes primaires.</string>
+    <string name="fill_in_valid_marks_summary">Activer l\'élément de menu « Remplir les notes primaires valides » qui remplit uniquement les valeurs valides dans les notes primaires.</string>
     <string name="set_checkpoint">Établir un point de contrôle</string>
     <string name="undo_to_checkpoint">Annuler jusqu\'au point de contrôle</string>
     <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment annuler toutes les actions depuis le dernier point de contrôle ?</string>
@@ -249,7 +249,7 @@
         <item quantity="other">%d puzzles</item>
     </plurals>
     <string name="homepage_introduction">Plus d\'informations sont trouvables sur la page d\'accueil du projet (y compris la manière de signaler des idées et des problèmes) :</string>
-    <string name="fill_in_marks_option">Option de menu \"Remplir les notes principales correctes\"</string>
+    <string name="fill_in_valid_marks_option">Option de menu \"Remplir les notes principales correctes\"</string>
     <string name="hint_remove_candidates_from">✎ supprimer candidats %1$s de %2$s</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_3n">Swordfish (Espadon)</string>

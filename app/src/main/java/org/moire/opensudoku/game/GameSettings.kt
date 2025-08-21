@@ -47,7 +47,7 @@ private const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
 private const val SCHEMA_VERSION = "schema_version"
 private const val SCREEN_BORDER_SIZE = "screen_border_size"
 private const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
-private const val FILL_IN_MARKS_ENABLED = "fill_in_marks_enabled"
+private const val FILL_IN_VALID_MARKS_ENABLED = "fill_in_marks_enabled"
 private const val BELL_ENABLED = "bell_enabled"
 private const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 private const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
@@ -119,7 +119,7 @@ class GameSettings(applicationContext: Context) {
 
     // Boolean
     val fillInMarksEnabled
-        get() = preferences.getBoolean(FILL_IN_MARKS_ENABLED, false)
+        get() = preferences.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)
     var bellEnabled
         get() = preferences.getBoolean(BELL_ENABLED, false)
         set(value) = preferences.edit { putBoolean(BELL_ENABLED, value) }

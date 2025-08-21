@@ -62,8 +62,8 @@
     <string name="filter_active">Toont slechts: %s</string>
     <string name="undo">Annuleren</string>
     <string name="clear_all_marks">Alle kandidaten wissen</string>
-    <string name="fill_in_marks">Vul geldige nummers in</string>
-    <string name="fill_in_marks_option">\"Vul geldige nummers in\" menu optie</string>
+    <string name="fill_in_valid_marks">Vul geldige nummers in</string>
+    <string name="fill_in_valid_marks_option">\"Vul geldige nummers in\" menu optie</string>
     <string name="restart">Opnieuw</string>
     <string name="congrats">Gefeliciteerd, je hebt de puzzel opgelost !</string>
     <string name="congrats_duration">\nDuur: %s</string>
@@ -142,7 +142,7 @@
     <string name="show_number_totals_summary">Toont het aantal van elk nummer dat op het toetsenbord is geplaatst.</string>
     <string name="enable_double_marks">Dubbele kandidaten</string>
     <string name="enable_double_marks_summary">Maakt twee soorten kandidaten mogelijk: Centraal (als primair) en Hoek (als secundair).</string>
-    <string name="fill_in_marks_summary">Schakelt het menu-item “Geldige primaire kandidaten invullen” in, waardoor alleen de geldige waarden in de primaire kandidaten worden ingevuld.</string>
+    <string name="fill_in_valid_marks_summary">Schakelt het menu-item “Geldige primaire kandidaten invullen” in, waardoor alleen de geldige waarden in de primaire kandidaten worden ingevuld.</string>
     <string name="set_checkpoint">Checkpoint instellen</string>
     <string name="undo_to_checkpoint">Terug naar checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Weet je zeker dat je alles wilt annuleren tot de laatste checkpoint ?</string>

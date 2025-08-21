@@ -52,7 +52,7 @@
     <string name="filter_active">Visar bara: %s</string>
     <string name="undo">Ångra</string>
     <string name="clear_all_marks">Ta bort alla anteckningar</string>
-    <string name="fill_in_marks">Fyll i anteckningar</string>
+    <string name="fill_in_valid_marks">Fyll i anteckningar</string>
     <string name="restart">Starta om</string>
     <string name="congrats">Grattis, du har löst pusslet!</string>
     <string name="congrats_duration">\nVaraktighet: %s</string>
@@ -128,7 +128,7 @@
     <string name="current_developers_label">Current Developer</string>
     <string name="enable_double_marks">Dubbla blyertsmarkeringar</string>
     <string name="enable_double_marks_summary">Aktiverar Centrera anteckningar som en andra typ av anteckningar. Om det här alternativet är aktiverat visas alla hörnanteckningar högst upp och längst ned i cellen och de mittersta anteckningarna i mitten.</string>
-    <string name="fill_in_marks_summary">Aktivera menyalternativet Fyll i anteckningar.</string>
+    <string name="fill_in_valid_marks_summary">Aktivera menyalternativet Fyll i anteckningar.</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Översättning</string>
     <string name="old_developers_label">Old Developers</string>

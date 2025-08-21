@@ -56,7 +56,7 @@
     <string name="filter_active">仅显示：%s</string>
     <string name="undo">撤销</string>
     <string name="clear_all_marks">清除所有笔记</string>
-    <string name="fill_in_marks">填写笔记</string>
+    <string name="fill_in_valid_marks">填写笔记</string>
     <string name="restart">重新开始</string>
     <string name="congrats">恭喜你，你已经解决了这个难题！</string>
     <string name="congrats_duration">\n用时： %s</string>
@@ -129,7 +129,7 @@
     <string name="what_is_new">最新消息</string>
     <string name="enable_double_marks">启用中心备注</string>
     <string name="enable_double_marks_summary">启用中心注释作为第二种类型的注释。如果启用，所有角注释将显示在单元格的顶部和底部，中间将显示中心注释。</string>
-    <string name="fill_in_marks_summary">启用“填充笔记”菜单。</string>
+    <string name="fill_in_valid_marks_summary">启用“填充笔记”菜单。</string>
     <string name="set_checkpoint">设置检查点</string>
     <string name="undo_to_checkpoint">撤销到检查点</string>
     <string name="undo_to_checkpoint_confirm">你确定想撤销从上次检查点开始的所有操作吗？</string>

@@ -52,7 +52,7 @@
     <string name="filter_active">Mostra solo: %s</string>
     <string name="undo">Annulla</string>
     <string name="clear_all_marks">Rimuovi tutte le note</string>
-    <string name="fill_in_marks">Riempi le note valide</string>
+    <string name="fill_in_valid_marks">Riempi le note valide</string>
     <string name="restart">Riavvia</string>
     <string name="congrats">Congratulazioni, hai risolto il rompicapo!</string>
     <string name="congrats_duration">\nDurata: %s</string>
@@ -128,7 +128,7 @@
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
     <string name="enable_double_marks">Doppi segni</string>
     <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e d\'angolo (come secondarie).</string>
-    <string name="fill_in_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
+    <string name="fill_in_valid_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
     <string name="old_developers_label">Sviluppatori precedenti</string>
@@ -316,7 +316,7 @@
         <item quantity="other">⊞ Case ➠ %1$s</item>
     </plurals>
     <string name="whole_cells">Evidenzia le caselle intere</string>
-    <string name="fill_in_marks_option">Opzione di menu \"Inserisci valori validi\"</string>
+    <string name="fill_in_valid_marks_option">Opzione di menu \"Inserisci valori validi\"</string>
     <string name="hint_level_dialog_title">Scegli il livello di suggerimento</string>
     <string name="hint_no_step_found">Nessun passaggio trovato con le strategie implementate :-(</string>
     <string name="hint_strategy_full_house_value">⊞ Valore ➠ %1$s</string>
