@@ -78,6 +78,9 @@
     <string name="n_playing" tools:ignore="PluralsCandidate">%d playing</string>
     <string name="solved">Solved</string>
     <string name="playing">Playing</string>
+    <string name="with_mistakes">With mistakes</string>
+    <string name="with_hints">With hints</string>
+    <string name="unsolved">Unsolved</string>
     <string name="not_started">Not started</string>
     <string name="last_played_at">Last played %s</string>
     <string name="created_at">Created %s</string>
@@ -507,9 +510,10 @@
     <string name="puzzle_already_saved">Puzzle already saved</string>
     <string name="in_order_to_create_your_own_puzzle">In order to create your own puzzle select this option from the target folder in which you want to the new puzzle to be saved.</string>
     <string name="highlight_wrong_values">Highlight cells with wrong values</string>
-    <string name="random_unsolved_puzzle">Play random unsolved puzzle</string>
+    <string name="play_random_puzzle">Play random puzzle</string>
     <string name="invalid_puzzle">Invalid puzzle</string>
     <string name="save_logs">Save Debug Logs</string>
     <string name="logs_saved">Debug logs saved</string>
     <string name="operation_cancelled">Operation cancelled</string>
+    <string name="could_not_find_any_puzzle_matching_the_criteria">Could not find any puzzle matching the criteria.</string>
 </resources>

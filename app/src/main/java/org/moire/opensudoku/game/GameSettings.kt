@@ -36,6 +36,9 @@ private const val SHOW_NUMBER_TOTALS = "show_number_totals"
 private const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
 private const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
 private const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
+private const val RANDOM_ONLY_UNSOLVED = "random_only_unsolved"
+private const val RANDOM_ONLY_WITH_MISTAKES = "random_only_with_mistakes"
+private const val RANDOM_ONLY_WITH_HINTS = "random_only_with_hints"
 private const val SORT_TYPE = "sort_type"
 private const val SORT_ORDER = "sort_order"
 private const val SHOW_TIME = "show_time"
@@ -154,6 +157,8 @@ class GameSettings(applicationContext: Context) {
         get() = preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
     val isShowHints
         get() = preferences.getBoolean(SHOW_HINTS, true)
+
+    // puzzle filter saved checkboxes states
     var isShowNotStarted
         get() = preferences.getBoolean(FILTER_STATE_NOT_STARTED, true)
         set(value) = preferences.edit { putBoolean(FILTER_STATE_NOT_STARTED, value) }
@@ -163,6 +168,18 @@ class GameSettings(applicationContext: Context) {
     var isShowCompleted
         get() = preferences.getBoolean(FILTER_STATE_SOLVED, true)
         set(value) = preferences.edit { putBoolean(FILTER_STATE_SOLVED, value) }
+
+    // random puzzle filter saved checkboxes states
+    var randomOnlyUnsolved
+        get() = preferences.getBoolean(RANDOM_ONLY_UNSOLVED, true)
+        set(value) = preferences.edit { putBoolean(RANDOM_ONLY_UNSOLVED, value) }
+    var randomOnlyWithMistakes
+        get() = preferences.getBoolean(RANDOM_ONLY_WITH_MISTAKES, false)
+        set(value) = preferences.edit { putBoolean(RANDOM_ONLY_WITH_MISTAKES, value) }
+    var randomOnlyWithHints
+        get() = preferences.getBoolean(RANDOM_ONLY_WITH_HINTS, false)
+        set(value) = preferences.edit { putBoolean(RANDOM_ONLY_WITH_HINTS, value) }
+
     var isSortAscending
         get() = preferences.getBoolean(SORT_ORDER, false)
         set(value) = preferences.edit { putBoolean(SORT_ORDER, value) }

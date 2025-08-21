@@ -442,7 +442,7 @@
     <string name="puzzle_already_saved">Puzzle déjà enregistré</string>
     <string name="in_order_to_create_your_own_puzzle">Pour créer votre propre puzzle, sélectionnez cette option dans le dossier cible dans lequel vous souhaitez enregistrer le nouveau puzzle.</string>
     <string name="highlight_wrong_values">Mettre en évidence les cellules présentant des valeurs erronées</string>
-    <string name="random_unsolved_puzzle">Jouer à un puzzle aléatoire non résolu</string>
+    <string name="play_random_puzzle">Jouer à un puzzle aléatoire non résolu</string>
     <string name="invalid_puzzle">Puzzle invalide</string>
     <string name="save_logs">Télécharger les logs de débogage</string>
     <string name="logs_saved">Logs de débogage téléchargés</string>

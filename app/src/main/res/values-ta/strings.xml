@@ -415,7 +415,7 @@
     <string name="hint_strategy_unique_rectangle_type_3">தனித்துவமான செவ்வக வகை 3 (தனிப்பட்ட துணைக்குழு)</string>
     <string name="hint_strategy_unique_rectangle_type_4_extra_text">⊞ துணைக்குழு-அறைகள் ➠ %1$s</string>
     <string name="puzzle_already_saved">புதிர் ஏற்கனவே சேமிக்கப்பட்டது</string>
-    <string name="random_unsolved_puzzle">சீரற்ற தீர்க்கப்படாத புதிரை விளையாடுங்கள்</string>
+    <string name="play_random_puzzle">சீரற்ற தீர்க்கப்படாத புதிரை விளையாடுங்கள்</string>
     <string name="fill_in_marks_option">\"செல்லுபடியாகும் முதன்மை குறிப்புகளை நிரப்பு\" பட்டியல் விருப்பம்</string>
     <string name="highlight_wrong_values">தவறான மதிப்புகளைக் கொண்ட கலங்களை முன்னிலைப்படுத்து</string>
     <string name="hint_strategy_missing_candidate_cell">⊞ அறை ➠ %1$s</string>

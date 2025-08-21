@@ -372,7 +372,7 @@
     <string name="save_logs">Сохранять журнал отладки</string>
     <string name="challenge">Испытание</string>
     <string name="short_app_description">Свободная игра в судоку — головоломка с числами.</string>
-    <string name="random_unsolved_puzzle">Случайная нерешённая головоломка</string>
+    <string name="play_random_puzzle">Случайная нерешённая головоломка</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Колонка ➠ %1$s ➠ %2$s</string>
     <string name="puzzle_selection_position">Позиция выбора судоку %d</string>
     <string name="hint_strategy_obsolete_candidate">Неактуальный кандидат</string>

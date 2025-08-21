@@ -27,6 +27,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.PuzzleListFilter
+import org.moire.opensudoku.gui.RandomPuzzleFilter
 import java.io.Closeable
 import java.time.Instant
 import java.util.LinkedList
@@ -219,16 +220,22 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	/**
 	 * Returns a random sudoku puzzle ID.
 	 *
-	 * @param unsolvedOnly Whether to return only unsolved puzzles (GAME_STATE_NOT_STARTED and GAME_STATE_PLAYING) or all puzzles including solved ones.
+	 * @param filter Return only puzzles matching the filter.
 	 */
 	@Suppress("SameReturnValue", "HardCodedStringLiteral")
-	internal fun getRandomPuzzleID(unsolvedOnly: Boolean): Long? {
-		val query = if (unsolvedOnly) {
-			"SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_COMPLETED} ORDER BY RANDOM() LIMIT 1"
-		} else {
-			"SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE ORDER BY RANDOM() LIMIT 1"
+	internal fun getRandomPuzzleID(filter: RandomPuzzleFilter): Long? {
+		var where = "TRUE"
+		if (filter.unsolved) {
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_COMPLETED}"
+		}
+		if (filter.withMistakes) {
+			where += " AND ${PuzzlesColumn.MISTAKE_COUNTER} > 0"
+		}
+		if (filter.withHints) {
+			where += " AND ${PuzzlesColumn.HINT_COUNTER} > 0"
 		}
 
+		val query = "SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE $where ORDER BY RANDOM() LIMIT 1"
 		db.rawQuery(query, null).use { cursor ->
 			if (cursor.moveToFirst()) {
 				return@getRandomPuzzleID cursor.getLong(0)

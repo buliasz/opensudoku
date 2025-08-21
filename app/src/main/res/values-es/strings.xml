@@ -347,7 +347,7 @@
     <string name="hint_strategy_empty_rectangle_cell">⊞ Celda ➠ %1$s ➠ %2$s</string>
     <string name="fill_in_marks_option">Opción de menú \"Autorellenar anotaciones primarias\"</string>
     <string name="hint_remove_candidates_from">✎ elimina candidatos %1$s de %2$s</string>
-    <string name="random_unsolved_puzzle">Jugar puzle aleatorio no resuelto</string>
+    <string name="play_random_puzzle">Jugar puzle aleatorio no resuelto</string>
     <string name="changes_in_dev">• Escaneo de puzles usando la cámara [Bart Uliasz, Nik Clayton]</string>
     <string name="puzzle_already_saved">Puzle ya guardado</string>
     <string name="hint_replace_value">✎ cambia %1$s por %2$s</string>
