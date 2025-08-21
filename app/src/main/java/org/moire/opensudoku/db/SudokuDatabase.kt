@@ -229,10 +229,10 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_COMPLETED}"
 		}
 		if (filter.withMistakes) {
-			where += " AND ${PuzzlesColumn.MISTAKE_COUNTER} > 0"
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.MISTAKE_COUNTER} IS NULL OR ${PuzzlesColumn.MISTAKE_COUNTER} > 0)"
 		}
 		if (filter.withHints) {
-			where += " AND ${PuzzlesColumn.HINT_COUNTER} > 0"
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.HINT_COUNTER} IS NULL OR ${PuzzlesColumn.HINT_COUNTER} > 0)"
 		}
 
 		val query = "SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE $where ORDER BY RANDOM() LIMIT 1"
