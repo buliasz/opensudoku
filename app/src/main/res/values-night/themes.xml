@@ -12,52 +12,13 @@
   -->
 
 <resources>
+	<style name="AppTheme" parent="AppThemeCommonNight" />
 
-	<style name="AppTheme" parent="Theme.Material3.DayNight">
-		<item name="colorLine">?attr/colorOutline</item>
-		<item name="colorSectorLine">?attr/colorOutline</item>
-
-		<item name="colorValueText">?attr/colorOnSurface</item>
-		<item name="colorMarksText">?attr/colorOnSurface</item>
-		<item name="colorBackground">?attr/colorSurface</item>
-
+	<style name="AppThemeCommonNight" parent="AppThemeCommon">
 		<item name="colorReadOnlyText">?attr/colorPrimary</item>
-		<item name="colorReadOnlyBackground">?attr/colorPrimaryContainer</item>
-
-		<item name="colorTouchedText">?attr/colorOnTertiaryContainer</item>
-		<item name="colorTouchedMarksText">?attr/colorOnTertiaryContainer</item>
-		<item name="colorTouchedBackground">?attr/colorTertiaryContainer</item>
-
-		<item name="colorSelectedCellFrame">?attr/colorTertiaryContainer</item>
-
-		<item name="colorHighlightedText">?attr/colorOnSecondaryContainer</item>
-		<item name="colorHighlightedMarksText">?attr/colorOnSecondaryContainer</item>
-		<item name="colorHighlightedBackground">?attr/colorSecondaryContainer</item>
-
-		<item name="colorInvalidText">?attr/colorOnErrorContainer</item>
-		<item name="colorInvalidBackground">?attr/colorErrorContainer</item>
-
-		<item name="colorEvenText">?attr/colorOnSurfaceVariant</item>
-		<item name="colorEvenMarksText">?attr/colorOnSurfaceVariant</item>
-		<item name="colorEvenBackground">@android:color/transparent</item> <!-- Transparent color here disables the functionality by default -->
-
 		<item name="colorText">@color/dimmable_white</item>
 		<item name="android:textColorHint">#AEAEAE</item>
 		<item name="android:textColorLink">#7373FF</item>
-		<item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
-		<item name="android:itemTextAppearance">@style/myCustomMenuTextAppearance</item>
-		<item name="android:textAppearancePopupMenuHeader">@style/myPopupHeader</item>
-	</style>
-
-	<style name="myCustomMenuTextAppearance" parent="@android:style/TextAppearance.Widget.IconMenu.Item">
-		<item name="android:textColor">?attr/colorText</item>
-		<item name="android:textSize">17sp</item>
-	</style>
-
-
-	<style name="myPopupHeader" parent="TextAppearance.AppCompat.Widget.PopupMenu.Header">
-		<item name="android:textSize">17sp</item>
-		<item name="android:textColor">?attr/colorOnPrimaryContainer</item>
 	</style>
 
 	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">

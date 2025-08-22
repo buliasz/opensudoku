@@ -12,8 +12,8 @@
   -->
 
 <resources>
-	<style name="AppTheme" parent="AppThemeCommon">
-	</style>
+	<style name="AppTheme" parent="AppThemeCommon" />
+
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
 		<item name="colorValueText">?attr/colorOnSurface</item>
 		<item name="colorMarksText">?attr/colorOnSurface</item>
@@ -60,7 +60,7 @@
 		<item name="android:textColor">?attr/colorOnPrimaryContainer</item>
 	</style>
 
-	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
 		<item name="colorOnPrimary">?attr/colorText</item>
 		<item name="android:textColorLink">#3737FF</item>
 	</style>
