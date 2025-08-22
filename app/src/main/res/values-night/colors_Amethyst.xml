@@ -1,0 +1,31 @@
+<resources>
+    <style name="AppTheme.Amethyst">
+        <item name="colorPrimary">#ff0000</item>
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimaryDark">#6a1b9a</item>
+        <item name="colorPrimaryContainer">#400000</item>
+        <item name="colorOnPrimaryContainer">#ffffff</item>
+        <item name="colorSecondary">#ffb4a8</item>
+        <item name="colorOnSecondary">#690001</item>
+        <item name="colorSecondaryContainer">#b0120a</item>
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorTertiary">#c41411</item>
+        <item name="colorOnTertiary">#ffffff</item>
+        <item name="colorTertiaryContainer">#ff2d6f</item>
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorError">#ffb4ab</item>
+        <item name="colorErrorContainer">#93000a</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorOnErrorContainer">#ffb4ab</item>
+        <item name="android:colorBackground">#201a19</item>
+        <item name="colorOnBackground">#ede0dd</item>
+        <item name="colorSurface">#000000</item>
+        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorSurfaceVariant">#000000</item>
+        <item name="colorOnSurfaceVariant">#ffffff</item>
+        <item name="colorOutline">#dd191d</item>
+        <item name="colorOnSurfaceInverse">#362f2e</item>
+        <item name="colorSurfaceInverse">#ede0dd</item>
+        <item name="colorPrimaryInverse">#c00100</item>
+    </style>
+</resources>

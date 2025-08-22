@@ -1,0 +1,31 @@
+<resources>
+    <style name="AppTheme.HoneyBee">
+        <item name="colorPrimary">#fdd835</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="colorPrimaryDark">#f57c00</item>
+        <item name="colorPrimaryContainer">#263238</item>
+        <item name="colorOnPrimaryContainer">#ffffff</item>
+        <item name="colorSecondary">#ffb5a0</item>
+        <item name="colorOnSecondary">#601400</item>
+        <item name="colorSecondaryContainer">#d84315</item>
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorTertiary">#e64a19</item>
+        <item name="colorOnTertiary">#ffffff</item>
+        <item name="colorTertiaryContainer">#fdd835</item>
+        <item name="colorOnTertiaryContainer">#000000</item>
+        <item name="colorError">#ffb4ab</item>
+        <item name="colorErrorContainer">#93000a</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorOnErrorContainer">#ffb4ab</item>
+        <item name="android:colorBackground">#1d1b16</item>
+        <item name="colorOnBackground">#e8e2d9</item>
+        <item name="colorSurface">#000000</item>
+        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorSurfaceVariant">#000000</item>
+        <item name="colorOnSurfaceVariant">#ffffff</item>
+        <item name="colorOutline">#ff8a65</item>
+        <item name="colorOnSurfaceInverse">#33302a</item>
+        <item name="colorSurfaceInverse">#e8e2d9</item>
+        <item name="colorPrimaryInverse">#705d00</item>
+    </style>
+</resources>

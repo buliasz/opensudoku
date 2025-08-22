@@ -1,6 +1,6 @@
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
+  ~ Copyright (C) 2025 by Open Sudoku authors.
   ~
   ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
   ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -12,73 +12,33 @@
   -->
 
 <resources>
-	<!-- seed: #00b8d4, is_content: true -->
-	<color name="Crystal_md_theme_light_surface">#ffffff</color>
-	<color name="Crystal_md_theme_light_onSurface">#000000</color>
-	<color name="Crystal_md_theme_light_surfaceVariant">#ffffff</color>
-	<color name="Crystal_md_theme_light_onSurfaceVariant">#000000</color>
-	<color name="Crystal_md_theme_light_inverseSurface">#2e3132</color>
-	<color name="Crystal_md_theme_light_inverseOnSurface">#eff1f2</color>
-
-	<color name="Crystal_md_theme_light_primary">#00b8d4</color>
-	<color name="Crystal_md_theme_light_onPrimary">#000000</color>
-	<color name="Crystal_md_theme_light_primaryDark">#039be5</color>
-	<color name="Crystal_md_theme_light_primaryContainer">#e1f5fe</color>
-	<color name="Crystal_md_theme_light_onPrimaryContainer">#000000</color>
-	<color name="Crystal_md_theme_light_inversePrimary">#49d7f4</color>
-
-	<color name="Crystal_md_theme_light_secondary">#006685</color>
-	<color name="Crystal_md_theme_light_onSecondary">#ffffff</color>
-	<color name="Crystal_md_theme_light_secondaryContainer">#81d4fa</color>
-	<color name="Crystal_md_theme_light_onSecondaryContainer">#000000</color>
-
-	<color name="Crystal_md_theme_light_tertiary">#4fc3f7</color>
-	<color name="Crystal_md_theme_light_onTertiary">#000000</color>
-	<color name="Crystal_md_theme_light_tertiaryContainer">#d500f9</color>
-	<color name="Crystal_md_theme_light_onTertiaryContainer">#ffffff</color>
-
-	<color name="Crystal_md_theme_light_error">#ba1a1a</color>
-	<color name="Crystal_md_theme_light_onError">#ffffff</color>
-	<color name="Crystal_md_theme_light_errorContainer">#ffdad6</color>
-	<color name="Crystal_md_theme_light_onErrorContainer">#410002</color>
-
-	<color name="Crystal_md_theme_light_background">#fbfcfd</color>
-	<color name="Crystal_md_theme_light_onBackground">#191c1d</color>
-
-	<color name="Crystal_md_theme_light_outline">#03a9f4</color>
-
-	<!--DARK-->
-	<color name="Crystal_md_theme_dark_surface">#000000</color>
-	<color name="Crystal_md_theme_dark_onSurface">#ffffff</color>
-	<color name="Crystal_md_theme_dark_surfaceVariant">#000000</color>
-	<color name="Crystal_md_theme_dark_onSurfaceVariant">#ffffff</color>
-	<color name="Crystal_md_theme_dark_inverseSurface">#e2e2e5</color>
-	<color name="Crystal_md_theme_dark_inverseOnSurface">#2e3133</color>
-
-	<color name="Crystal_md_theme_dark_primary">#00b0ff</color>
-	<color name="Crystal_md_theme_dark_onPrimary">#000000</color>
-	<color name="Crystal_md_theme_dark_primaryDark">#039be5</color>
-	<color name="Crystal_md_theme_dark_primaryContainer">#1a237e</color>
-	<color name="Crystal_md_theme_dark_onPrimaryContainer">#ffffff</color>
-	<color name="Crystal_md_theme_dark_inversePrimary">#006493</color>
-
-	<color name="Crystal_md_theme_dark_secondary">#90cdff</color>
-	<color name="Crystal_md_theme_dark_onSecondary">#003350</color>
-	<color name="Crystal_md_theme_dark_secondaryContainer">#039be5</color>
-	<color name="Crystal_md_theme_dark_onSecondaryContainer">#000000</color>
-
-	<color name="Crystal_md_theme_dark_tertiary">#03a9f4</color>
-	<color name="Crystal_md_theme_dark_onTertiary">#000000</color>
-	<color name="Crystal_md_theme_dark_tertiaryContainer">#81d4fa</color>
-	<color name="Crystal_md_theme_dark_onTertiaryContainer">#000000</color>
-
-	<color name="Crystal_md_theme_dark_error">#ffb4ab</color>
-	<color name="Crystal_md_theme_dark_onError">#690005</color>
-	<color name="Crystal_md_theme_dark_errorContainer">#93000a</color>
-	<color name="Crystal_md_theme_dark_onErrorContainer">#ffb4ab</color>
-
-	<color name="Crystal_md_theme_dark_background">#1a1c1e</color>
-	<color name="Crystal_md_theme_dark_onBackground">#e2e2e5</color>
-
-	<color name="Crystal_md_theme_dark_outline">#7986cb</color>
+	<style name="AppTheme.Crystal">
+		<item name="colorSurface">#ffffff</item>
+		<item name="colorOnSurface">#000000</item>
+		<item name="colorSurfaceVariant">#ffffff</item>
+		<item name="colorOnSurfaceVariant">#000000</item>
+		<item name="colorSurfaceInverse">#2e3132</item>
+		<item name="colorOnSurfaceInverse">#eff1f2</item>
+		<item name="colorPrimary">#00b8d4</item>
+		<item name="colorOnPrimary">#000000</item>
+		<item name="colorPrimaryDark">#039be5</item>
+		<item name="colorPrimaryContainer">#e1f5fe</item>
+		<item name="colorOnPrimaryContainer">#000000</item>
+		<item name="colorPrimaryInverse">#49d7f4</item>
+		<item name="colorSecondary">#006685</item>
+		<item name="colorOnSecondary">#ffffff</item>
+		<item name="colorSecondaryContainer">#81d4fa</item>
+		<item name="colorOnSecondaryContainer">#000000</item>
+		<item name="colorTertiary">#4fc3f7</item>
+		<item name="colorOnTertiary">#000000</item>
+		<item name="colorTertiaryContainer">#d500f9</item>
+		<item name="colorOnTertiaryContainer">#ffffff</item>
+		<item name="colorError">#ba1a1a</item>
+		<item name="colorOnError">#ffffff</item>
+		<item name="colorErrorContainer">#ffdad6</item>
+		<item name="colorOnErrorContainer">#410002</item>
+		<item name="android:colorBackground">#fbfcfd</item>
+		<item name="colorOnBackground">#191c1d</item>
+		<item name="colorOutline">#03a9f4</item>
+	</style>
 </resources>
