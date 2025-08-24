@@ -1,3 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">سودوكو المفتوحة</string>
+    <string name="edit_puzzle">تعديل اللغز</string>
+    <string name="version">Open Sudoku الإصدار %s</string>
+    <string name="homepage_introduction">يمكن العثور على مزيد من المعلومات (بما في ذلك كيفية إرسال الأفكار والمشاكل) على الصفحة الرئيسية للمشروع:http://opensudoku.moire.org</string>
+    <string name="current_developers_label">مؤلف Open Sudoku (منذ الإصدار 4)</string>
+    <string name="old_developers_label">المؤلفون السابقون</string>
+    <string name="localization_contributors_label">المساهمون في الترجمة</string>
+    <string name="close">إغلاق</string>
+    <string name="clear">مسح</string>
+    <string name="save">حفظ</string>
+    <string name="discard">تجاهل</string>
+    <string name="get_more_puzzles_online">احصل على المزيد من الألغاز عبر الإنترنت</string>
+    <string name="name">الاسم:</string>
+    <string name="note">ملاحظة:</string>
+    <string name="edit_note">تعديل الملاحظة</string>
+    <string name="add_folder">إضافة مجلد</string>
+    <string name="about">حول</string>
+    <string name="error">خطأ</string>
+    <string name="rename_folder">إعادة تسمية المجلد</string>
+    <string name="delete_folder">حذف المجلد</string>
+    <string name="rename_folder_title">إعادة تسمية %s</string>
+    <string name="delete_folder_title">حذف %s</string>
+    <string name="delete_folder_confirm">هل أنت متأكد أنك تريد حذف هذا المجلد؟</string>
+    <plurals name="n_puzzles">
+        <item quantity="zero">لا يوجد ألغاز</item>
+        <item quantity="one">لغز واحد</item>
+        <item quantity="two">لغزان</item>
+        <item quantity="few">ألغاز %d</item>
+        <item quantity="many">لغزًا %d</item>
+        <item quantity="other">لغز %d</item>
+    </plurals>
+    <string name="all_solved">تم حل الكل</string>
+    <string name="n_unsolved" tools:ignore="PluralsCandidate">عدد غير محلولة %d</string>
+    <string name="n_playing" tools:ignore="PluralsCandidate">يلعبون %d</string>
+    <string name="solved">تم الحل</string>
+    <string name="playing">قيد اللعب</string>
+    <string name="with_mistakes">مع أخطاء</string>
+    <string name="with_hints">مع تلميحات</string>
+    <string name="unsolved">غير محلول</string>
+    <string name="not_started">لم يتم البدء</string>
+    <string name="last_played_at">آخر من لعب: %s</string>
+    <string name="created_at">تم الإنشاء %s</string>
+    <string name="today_at_time">اليوم الساعة %s</string>
+    <string name="yesterday_at_time">أمس الساعة %s</string>
+    <string name="on_date">في %s</string>
+    <string name="add_puzzle">إضافة لغز</string>
+    <string name="filter">تصفية</string>
+    <string name="filter_by_game_state">تصفية حسب حالة اللعبة</string>
+    <string name="folders">مجلدات</string>
+    <string name="delete_puzzle_confirm">هل أنت متأكد من رغبتك في حذف اللغز المحدد؟</string>
+    <string name="reset_puzzle_confirm">هل أنت متأكد أنك تريد إعادة ضبط اللغز المحدد؟</string>
+    <string name="reset_puzzle">إعادة ضبط اللغز</string>
+    <string name="delete_puzzle">حذف اللغز</string>
+    <string name="filter_active">عرض فقط: %s</string>
+    <string name="undo">تراجع</string>
+    <string name="clear_all_marks">مسح جميع العلامات بقلم الرصاص</string>
+    <string name="fill_in_valid_marks">تعبئة القيم الأساسية الصحيحة</string>
+    <string name="fill_in_valid_marks_option">تعبئة العلامات الأساسية الصحيحة</string>
+    <string name="restart">إعادة البدء</string>
+    <string name="congrats">تهانينا، لقد قمت بحل اللغز!</string>
+    <string name="congrats_duration">\nالمدة: %s</string>
+    <string name="congrats_mistakes">\nعدد الأخطاء: %d</string>
 </resources>
