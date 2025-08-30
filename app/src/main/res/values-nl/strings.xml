@@ -129,7 +129,7 @@
     <string name="unknown_export_error">Er is een onbekende fout opgetreden tijdens het exporteren van puzzels</string>
     <string name="highlight_completed_values">Voltooide nummers accentueren</string>
     <string name="highlight_completed_values_summary">Knoppen accentueren voor nummers die 9 keer zijn ingevoerd. Ook de nummers op het bord accentueren.</string>
-    <string name="theme">Thema</string>
+    <string name="light_theme">Thema</string>
     <string name="select_theme">Thema kiezen</string>
     <string name="puzzles_have_been_exported">De puzzels zijn succesvol geëxporteerd naar het bestand %s</string>
     <string name="puzzles_have_been_exported_with_corrupted">De exporttaak is voltooid, maar helaas zijn %d puzzels beschadigd en overgeslagen</string>
@@ -158,9 +158,9 @@
     <string name="theme_graph_paper_light">Rasterpapier licht</string>
     <string name="theme_high_contrast">Hoog contrast</string>
     <string name="theme_inverted_high_contrast">Omgekeerd hoog contrast</string>
-    <string name="theme_custom">Thema aanpassen</string>
-    <string name="screen_custom_theme">Thema kleuren aanpassen</string>
-    <string name="screen_custom_theme_summary_disabled">Kies Thema Aanpassen in de Thema-instellingen om deze sectie te activeren.</string>
+    <string name="theme_custom_dark">Thema aanpassen</string>
+    <string name="light_theme_colors_title">Thema kleuren aanpassen</string>
+    <string name="custom_theme_disabled_summary">Kies Thema Aanpassen in de Thema-instellingen om deze sectie te activeren.</string>
     <string name="default_colorLine">Vakjes rand</string>
     <string name="default_colorSectorLine">Vierkant rand</string>
     <string name="default_colorValueText">Nummer text</string>
@@ -184,7 +184,7 @@
     <string name="theme_latte">Caramel Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Zonsopgang</string>
-    <string name="theme_honeybee">Honing Bij</string>
+    <string name="theme_honey_bee">Honing Bij</string>
     <string name="theme_crystal">Kristal</string>
     <string name="theme_midnight_blue">Nachtblauw</string>
     <string name="theme_forest">Bos</string>
@@ -218,7 +218,7 @@
     <string name="reset_all_puzzles">Alles resetten</string>
     <string name="reset_all_puzzles_confirm">Weet je zeker dat je alle puzzels in deze map wilt resetten ?</string>
     <string name="fill_all_marks">Vul primaire kandidaten in met 1..9</string>
-    <string name="dark_mode_title">Interfacemodus</string>
+    <string name="ui_mode_title">Interfacemodus</string>
     <string name="dark_mode_light">Lichte modus</string>
     <string name="dark_mode_dark">Donkere modus</string>
     <string name="dark_mode_system">Gebruik systeem licht/donker modus</string>

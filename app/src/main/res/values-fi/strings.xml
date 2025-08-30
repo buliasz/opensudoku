@@ -98,7 +98,7 @@
     <string name="exported_num">Vietiin %1$d/%2$d pulmaa…</string>
     <string name="highlight_touched_cell_summary">Korostaa kosketetun solun rivin ja pylvään.</string>
     <string name="highlight_completed_values">Korosta täydet numerot</string>
-    <string name="theme">Teema</string>
+    <string name="light_theme">Teema</string>
     <string name="select_theme">Valitse teema</string>
     <string name="puzzles_have_been_exported">Vietiin pulmat onnistuneesti tiedostoon %s</string>
     <string name="difficulty_hard">Vaikea</string>
@@ -118,8 +118,8 @@
     <string name="theme_light">Valo</string>
     <string name="theme_paper_light">Valoisa paperi</string>
     <string name="theme_inverted_high_contrast">Käännetty suuri kontrasti</string>
-    <string name="theme_custom">Mukautettu teema</string>
-    <string name="screen_custom_theme_summary_disabled">Valitse Mukautettu teema ylemmistä teema-asetuksista ottaaksesi tämän asetuksen käyttöön.</string>
+    <string name="theme_custom_dark">Mukautettu teema</string>
+    <string name="custom_theme_disabled_summary">Valitse Mukautettu teema ylemmistä teema-asetuksista ottaaksesi tämän asetuksen käyttöön.</string>
     <string name="default_colorMarksText">Apumerkintöjen teksti</string>
     <string name="default_colorBackground">Tausta</string>
     <string name="solve_cell">Ratkaise nykyinen solu</string>
@@ -134,7 +134,7 @@
     <string name="theme_latte">Karamelli-Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Auringonnousu</string>
-    <string name="theme_honeybee">Kimalainen</string>
+    <string name="theme_honey_bee">Kimalainen</string>
     <string name="theme_crystal">Kristalli</string>
     <string name="theme_midnight_blue">Sininen keskiyö</string>
     <string name="theme_forest">Metsä</string>
@@ -182,7 +182,7 @@
     <string name="add_folder">Lisää kansio</string>
     <string name="congrats_mistakes">\nVirheitä: %d</string>
     <string name="filter">Suodata</string>
-    <string name="screen_custom_theme">Mukautetun teeman värit</string>
+    <string name="light_theme_colors_title">Mukautetun teeman värit</string>
     <string name="playing">Kesken</string>
     <string name="reset_puzzle">Nollaa pulma</string>
     <string name="delete_puzzle">Poista pulma</string>
@@ -223,7 +223,7 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Pylväs ➠ %1$s ➠ %2$s</string>
     <string name="app_color_accent_summary">Kytkimet ja muut vimpaimet</string>
     <string name="dark_mode_dark">Tumma tila</string>
-    <string name="dark_mode_title">Käyttöliittymätila</string>
+    <string name="ui_mode_title">Käyttöliittymätila</string>
     <string name="remove_marks_title">Poista apumerkinnät numeron syötön jälkeen</string>
     <string name="sort_puzzles_by">Lajittele pulmat</string>
     <string name="undo_to_before_mistake">Kumoa takaisin virheeseen asti</string>

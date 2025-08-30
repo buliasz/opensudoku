@@ -118,7 +118,7 @@
     <string name="unknown_export_error">Bulmacalar dışa aktarılırken bilinmeyen bir hata oluştu</string>
     <string name="highlight_completed_values">Tamamlanan Rakamları Göster</string>
     <string name="highlight_completed_values_summary">9 defa kullanılan rakamları gösterir.</string>
-    <string name="theme">Tema</string>
+    <string name="light_theme">Tema</string>
     <string name="select_theme">Tema Seç</string>
     <string name="puzzles_have_been_exported">Bulmacalar dışarı aktarıldı: %s</string>
     <!-- localization of default folder names -->
@@ -148,9 +148,9 @@
     <string name="theme_graph_paper_light">Grafik Kağıdı Işığı</string>
     <string name="theme_high_contrast">Yüksek kontrast</string>
     <string name="theme_inverted_high_contrast">Ters Çevrilmiş Yüksek Kontrast</string>
-    <string name="theme_custom">Özel Tema</string>
-    <string name="screen_custom_theme">Özel Tema renkleri</string>
-    <string name="screen_custom_theme_summary_disabled">Bu bölümü etkinleştirmek için yukarıdaki \"Tema\" ayarında \"Özel Tema\" yı seçin.</string>
+    <string name="theme_custom_dark">Özel Tema</string>
+    <string name="light_theme_colors_title">Özel Tema renkleri</string>
+    <string name="custom_theme_disabled_summary">Bu bölümü etkinleştirmek için yukarıdaki \"Tema\" ayarında \"Özel Tema\" yı seçin.</string>
     <string name="default_colorLine">Satır</string>
     <string name="default_colorSectorLine">Sektör çizgisi</string>
     <string name="default_colorValueText">Metin</string>
@@ -171,7 +171,7 @@
     <string name="theme_latte">Karamelli Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Gündoğumu</string>
-    <string name="theme_honeybee">Balarısı</string>
+    <string name="theme_honey_bee">Balarısı</string>
     <string name="theme_crystal">Kristal</string>
     <string name="theme_midnight_blue">Gece yarısı mavisi</string>
     <string name="theme_emerald">Zümrüt</string>
@@ -205,7 +205,7 @@
     <string name="reset_all_puzzles">Hepsini sıfırla</string>
     <string name="reset_all_puzzles_confirm">Bu klasördeki tüm bulmacaları sıfırlamak istediğinizden emin misiniz?</string>
     <string name="fill_all_marks">Notları tüm değerlerle doldurun</string>
-    <string name="dark_mode_title">Arayüz Modu</string>
+    <string name="ui_mode_title">Arayüz Modu</string>
     <string name="dark_mode_light">Işık modu</string>
     <string name="dark_mode_dark">Karanlık mod</string>
     <string name="dark_mode_system">Sistemin açık/karanlık modunu kullanma</string>

@@ -118,7 +118,7 @@
     <string name="unknown_export_error">Wystąpił nieznany błąd w trakcie eksportu łamigłówek</string>
     <string name="highlight_completed_values">Podświetl kompletne cyfry</string>
     <string name="highlight_completed_values_summary">Podświetla przyciski dla cyfr które zostały wprowadzone 9 razy. Także mruga tą cyfrą na tablicy.</string>
-    <string name="theme">Motyw</string>
+    <string name="light_theme">Motyw</string>
     <string name="select_theme">Wybierz motyw kolorów</string>
     <string name="puzzles_have_been_exported">Eksport łamigłówek do pliku \'%s\' zakończył się powodzeniem</string>
     <string name="difficulty_hard">Trudne</string>
@@ -145,9 +145,9 @@
     <string name="theme_graph_paper_light">Jasny papier milimetrowy</string>
     <string name="theme_high_contrast">Wysoki kontrast</string>
     <string name="theme_inverted_high_contrast">Odwrócony Wysoki Kontrast</string>
-    <string name="theme_custom">Motyw użytkownika</string>
-    <string name="screen_custom_theme">Kolory użytkownika</string>
-    <string name="screen_custom_theme_summary_disabled">Wybierz \"Kolory użytkownika\" w sekcji \"Motyw\" ustawień aby włączyć tę opcję.</string>
+    <string name="theme_custom_dark">Motyw użytkownika</string>
+    <string name="light_theme_colors_title">Kolory użytkownika</string>
+    <string name="custom_theme_disabled_summary">Wybierz \"Kolory użytkownika\" w sekcji \"Motyw\" ustawień aby włączyć tę opcję.</string>
     <string name="default_colorLine">Brzegi pól</string>
     <string name="default_colorSectorLine">Obramowanie bloku 3x3</string>
     <string name="default_colorValueText">Kolor wartości</string>
@@ -171,7 +171,7 @@
     <string name="theme_latte">Karmelowa latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Wschód słońca</string>
-    <string name="theme_honeybee">Pszczoła</string>
+    <string name="theme_honey_bee">Pszczoła</string>
     <string name="theme_crystal">Kryształ</string>
     <string name="theme_midnight_blue">Nocny błękit</string>
     <string name="theme_forest">Leśny</string>
@@ -204,7 +204,7 @@
     <string name="reset_all_puzzles">Zresetuj wszystkie</string>
     <string name="reset_all_puzzles_confirm">Czy na pewno chcesz zresetować wszystkie łamigłówki w tym katalogu?</string>
     <string name="fill_all_marks">Wypełnij adnotacje wartościami 1..9</string>
-    <string name="dark_mode_title">Tryb interfejsu</string>
+    <string name="ui_mode_title">Tryb interfejsu</string>
     <string name="dark_mode_light">Tryb jasny</string>
     <string name="dark_mode_dark">Tryb ciemny</string>
     <string name="dark_mode_system">Synchronizuj tryb jasny/ciemny z systemem</string>

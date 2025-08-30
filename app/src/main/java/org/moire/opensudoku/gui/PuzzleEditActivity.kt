@@ -101,8 +101,8 @@ class PuzzleEditActivity : ThemedActivity() {
 
 		lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
-				viewModel.uiState.collect {
-					it.newPuzzle?.let { game ->
+				viewModel.uiState.collect { newState ->
+					newState.newPuzzle?.let { game ->
 						boardView.setGame(game)
 						inputMethodsView.initialize(boardView, game, null)
 						inputMethodsView.inputMethods.forEach { it.isEnabled = false }
@@ -298,7 +298,7 @@ class PuzzleEditActivity : ThemedActivity() {
 
 	companion object {
 		enum class OptionsMenuItems(
-			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int = 0, override val shortcutKey: Char = Char(0)
+			@param:StringRes override val titleRes: Int, @param:DrawableRes override val iconRes: Int = 0, override val shortcutKey: Char = Char(0)
 		) : OptionsMenuItem {
 			COPY(android.R.string.copy),
 			PASTE(android.R.string.paste),

@@ -54,9 +54,9 @@
     <string name="theme_paper_light">காகித ஒளி</string>
     <string name="theme_graph_paper_light">வரைபட காகித ஒளி</string>
     <string name="theme_high_contrast">உயர் வேறுபாடு</string>
-    <string name="theme_custom">தனிப்பயன் கருப்பொருள்</string>
-    <string name="screen_custom_theme">தனிப்பயன் கருப்பொருள் நிறங்கள்</string>
-    <string name="screen_custom_theme_summary_disabled">இந்த விருப்பத்தை இயக்க மேலே உள்ள கருப்பொருள் அமைப்பில் தனிப்பயன் கருப்பொருளைத் தேர்வுசெய்க.</string>
+    <string name="theme_custom_dark">தனிப்பயன் கருப்பொருள்</string>
+    <string name="light_theme_colors_title">தனிப்பயன் கருப்பொருள் நிறங்கள்</string>
+    <string name="custom_theme_disabled_summary">இந்த விருப்பத்தை இயக்க மேலே உள்ள கருப்பொருள் அமைப்பில் தனிப்பயன் கருப்பொருளைத் தேர்வுசெய்க.</string>
     <string name="default_colorLine">அறை எல்லை</string>
     <string name="default_colorMarksText">எழுதுகோல் குறி உரை</string>
     <string name="default_colorBackground">பின்னணி</string>
@@ -71,7 +71,7 @@
     <string name="theme_sunrise">ஞாயிறு தோன்றுகை</string>
     <string name="theme_midnight_blue">நள்ளிரவு நீலம்</string>
     <string name="theme_forest">காடு</string>
-    <string name="theme_honeybee">தேனீ</string>
+    <string name="theme_honey_bee">தேனீ</string>
     <string name="theme_ruby">ரூபி</string>
     <string name="app_color_primary_title">முதன்மை பயன்பாட்டு நிறம்</string>
     <string name="app_color_accent_title">உச்சரிப்பு நிறம்</string>
@@ -220,7 +220,7 @@
     <string name="app_color_primary_summary">நிலை பட்டி, பொத்தான்கள், சாயல்</string>
     <string name="remove_marks_title">எண் உள்ளீட்டில் எழுதுகோல் குறிப்புகளை அகற்று</string>
     <string name="sort_last_played">கடைசியாக விளையாடியது</string>
-    <string name="dark_mode_title">இடைமுக முறை</string>
+    <string name="ui_mode_title">இடைமுக முறை</string>
     <string name="copy_to_clp">இடைநிலைப்பலகைக்கு நகலெடு</string>
     <string name="puzzle_value_initial">தொடக்க மதிப்புகள்</string>
     <string name="hint_level_dialog_title">குறிப்பு நிலையைத் தேர்வுசெய்க</string>
@@ -302,7 +302,7 @@
     <string name="unknown_export_error">புதிர்களை ஏற்றுமதி செய்யும் போது அறியப்படாத பிழை ஏற்பட்டது</string>
     <string name="highlight_completed_values">நிறைவு செய்யப்பட்ட எண்களை முன்னிலைப்படுத்து</string>
     <string name="highlight_completed_values_summary">9 முறை உள்ளிடப்பட்ட எண்களுக்கான பொத்தான்களை முன்னிலைப்படுத்து. பலகையில் எண்களையும் ஒளிரச் செய்.</string>
-    <string name="theme">கருப்பொருள்</string>
+    <string name="light_theme">கருப்பொருள்</string>
     <string name="select_theme">கருப்பொருள் தேர்ந்தெடு</string>
     <string name="puzzles_have_been_exported">புதிர்கள் வெற்றிகரமாக %s கோப்பிற்கு ஏற்றுமதி செய்யப்பட்டுள்ளன</string>
     <string name="difficulty_hard">கடினம்</string>

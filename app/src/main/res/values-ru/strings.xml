@@ -90,7 +90,7 @@
     <string name="unknown_export_error">Произошла неизвестная ошибка во время экспортирования пазлов</string>
     <string name="highlight_completed_values">Подсвечивать завершенные числа</string>
     <string name="highlight_completed_values_summary">Подсвечивать кнопки для чисел, которые были использованы 9 раз. Так же выделяет число на поле.</string>
-    <string name="theme">Тема</string>
+    <string name="light_theme">Тема</string>
     <string name="select_theme">Выбрать тему</string>
     <string name="difficulty_hard">Сложно</string>
     <string name="difficulty_medium">Средне</string>
@@ -103,8 +103,8 @@
     <string name="theme_paper_light">Светлая бумага</string>
     <string name="theme_high_contrast">Высокий контраст</string>
     <string name="theme_inverted_high_contrast">Инвертированный высокий контраст</string>
-    <string name="theme_custom">Пользовательская тема</string>
-    <string name="screen_custom_theme">Пользовательские цвета темы</string>
+    <string name="theme_custom_dark">Пользовательская тема</string>
+    <string name="light_theme_colors_title">Пользовательские цвета темы</string>
     <string name="default_colorValueText">Текст</string>
     <string name="solve_puzzle_confirm">Вы точно хотите увидеть решение этого пазла?</string>
     <string name="puzzle_has_no_solution">У этого пазла нет решений.</string>
@@ -117,7 +117,7 @@
     <string name="theme_latte">Карамельное Латте</string>
     <string name="theme_espresso">Эспрессо</string>
     <string name="theme_sunrise">Рассвет</string>
-    <string name="theme_honeybee">Медовая пчела</string>
+    <string name="theme_honey_bee">Медовая пчела</string>
     <string name="theme_crystal">Кристал</string>
     <string name="theme_midnight_blue">Полночная синяя</string>
     <string name="theme_forest">Лес</string>
@@ -140,7 +140,7 @@
     <string name="sort_last_played">Дате последней игры</string>
     <string name="pasted_from_clipboard">Вставлено из буфера обмена</string>
     <string name="reset_all_puzzles_confirm">Вы точно хотите сбросить все пазлы в этой папке?</string>
-    <string name="dark_mode_title">Режим интерфейса</string>
+    <string name="ui_mode_title">Режим интерфейса</string>
     <string name="dark_mode_light">Светлый режим</string>
     <string name="pref_border_title">Границы ячейки</string>
     <string name="well_done">Так держать!</string>
@@ -151,7 +151,7 @@
     <string name="default_colorLine">Граница ячейки</string>
     <string name="puzzle_has_multiple_solutions">Пазл неверный потому что у него множество решений.</string>
     <string name="show_number_totals_summary">Отображает количество каждого числа, введенного на клавиатуре.</string>
-    <string name="screen_custom_theme_summary_disabled">Выберите пользовательскую тему в настройках тем выше, чтобы активировать эту настройку.</string>
+    <string name="custom_theme_disabled_summary">Выберите пользовательскую тему в настройках тем выше, чтобы активировать эту настройку.</string>
     <string name="default_colorSectorLine">Граница блока</string>
     <string name="solve_puzzle">Решить пазл</string>
     <string name="undo_to_checkpoint">Вернуться к чекпоинту</string>

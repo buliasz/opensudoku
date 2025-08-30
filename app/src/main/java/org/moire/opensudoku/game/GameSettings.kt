@@ -15,14 +15,18 @@ package org.moire.opensudoku.game
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.graphics.Color
+import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.gui.PuzzleListSorter
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.importing.ImportStrategyTypes
-import org.moire.opensudoku.utils.CustomTheme
 import androidx.core.content.edit
+import org.moire.opensudoku.R
+import org.moire.opensudoku.gui.fragments.UI_MODE_KEY
 import org.moire.opensudoku.gui.inputmethod.InputMethod
+import org.moire.opensudoku.utils.Colors
 
 @Suppress("HardCodedStringLiteral")
 
@@ -58,22 +62,26 @@ private const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
 private const val HIGHLIGHT_SIMILAR = "highlight_similar"
 private const val SELECT_ON_TAP = "select_on_tap"
 private const val SHOW_HINTS = "show_hints"
-private const val THEME = "theme"
-private const val OPENSUDOKU = "opensudoku"
+const val LIGHT_THEME_KEY = "light_theme"
+const val DARK_THEME_KEY = "dark_theme"
+const val THEME_OPENSUDOKU = "opensudoku"
+const val THEME_AMOLED = "amoled"
 private const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
 private const val VALUES = "values"
-const val CUSTOM_THEME_UI_MODE = "custom_theme_ui_mode"
-private const val SYSTEM = "system"
+const val UI_MODE_SYSTEM = "system"
+const val UI_MODE_LIGHT = "light"
+const val UI_MODE_DARK = "dark"
 private const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
 private const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
 private const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 private const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
 private const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
 
-class GameSettings(applicationContext: Context) {
-    private val preferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+class GameSettings(val context: Context) {
+    private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+    val customLightColors = CustomColorsPreferences(true)
+    val customDarkColors = CustomColorsPreferences(false)
 
-    // Int
     var schemaVersion
         get() = preferences.getInt(SCHEMA_VERSION, 20240205)
         set(value) = preferences.edit { putInt(SCHEMA_VERSION, value) }
@@ -82,12 +90,6 @@ class GameSettings(applicationContext: Context) {
     var sortType
         get() = preferences.getInt(SORT_TYPE, PuzzleListSorter.SORT_BY_CREATED)
         set(value) = preferences.edit { putInt(SORT_TYPE, value) }
-    var colorPrimary
-        get() = preferences.getInt(CustomTheme.COLOR_PRIMARY, Color.WHITE)
-        set(value) = preferences.edit { putInt(CustomTheme.COLOR_PRIMARY, value) }
-    var colorAccent
-        get() = preferences.getInt(CustomTheme.COLOR_ACCENT, Color.WHITE)
-        set(value) = preferences.edit { putInt(CustomTheme.COLOR_ACCENT, value) }
     var lastGameSelectedRow
         get() = preferences.getInt(LAST_GAME_SELECTED_ROW, -1)
         set(value) = preferences.edit { putInt(LAST_GAME_SELECTED_ROW, value) }
@@ -186,12 +188,15 @@ class GameSettings(applicationContext: Context) {
     val isShowPuzzleListOnStartup
         get() = preferences.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
 
-    // String
-    val theme
-        get() = preferences.getString(THEME, OPENSUDOKU) ?: OPENSUDOKU
+    val theme: String
+		get() {
+            val currentUIMode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+            return if (currentUIMode != Configuration.UI_MODE_NIGHT_YES) preferences.getString(LIGHT_THEME_KEY, THEME_OPENSUDOKU)!!
+                else preferences.getString(DARK_THEME_KEY, THEME_AMOLED) ?: THEME_AMOLED
+		}
     var uiMode
-        get() = preferences.getString(CUSTOM_THEME_UI_MODE, SYSTEM) ?: SYSTEM
-        set(value) = preferences.edit { putString(CUSTOM_THEME_UI_MODE, value) }
+        get() = preferences.getString(UI_MODE_KEY, UI_MODE_SYSTEM)!!
+        set(value) = preferences.edit { putString(UI_MODE_KEY, value) }
 
     // Custom types
     val importStrategy
@@ -212,6 +217,57 @@ class GameSettings(applicationContext: Context) {
 
     fun unregisterOnSharedPreferenceChangeListener(function: SharedPreferences. OnSharedPreferenceChangeListener) {
         preferences.unregisterOnSharedPreferenceChangeListener(function)
+    }
+
+    fun customColors(isLightTheme: Boolean): CustomColorsPreferences {
+        return if (isLightTheme) customLightColors else customDarkColors
+    }
+
+    inner class CustomColorsPreferences(val isLightTheme: Boolean) {
+        var colorPrimary
+            get() = preferences.getInt(Colors.PRIMARY.key(isLightTheme), Color.WHITE)
+            set(value) = preferences.edit { putInt(Colors.PRIMARY.key(isLightTheme), value) }
+        var colorAccent
+            get() = preferences.getInt(Colors.ACCENT.key(isLightTheme), Color.WHITE)
+            set(value) = preferences.edit { putInt(Colors.ACCENT.key(isLightTheme), value) }
+        val colorLine
+            get() = preferences.getInt(Colors.LINE.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorLine))
+        val colorSectorLine
+            get() = preferences.getInt(Colors.SECTOR_LINE.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorSectorLine))
+        val colorValueText
+            get() = preferences.getInt(Colors.VALUE_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorValueText))
+        val colorMarkText
+            get() = preferences.getInt(Colors.MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorMarksText))
+        val colorBackground
+            get() = preferences.getInt(Colors.BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorBackground))
+        val colorReadOnlyText
+            get() = preferences.getInt(Colors.READ_ONLY_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
+        val colorReadOnlyBackground
+            get() = preferences.getInt(Colors.READ_ONLY_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorReadOnlyBackground))
+        val colorTouchedText
+            get() = preferences.getInt(Colors.TOUCHED_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTouchedText))
+        val colorTouchedMarksText
+            get() = preferences.getInt(Colors.TOUCHED_MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTouchedMarksText))
+        val colorTouchedBackground
+            get() = preferences.getInt(Colors.TOUCHED_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTouchedBackground))
+        val colorSelectedCellFrame
+            get() = preferences.getInt(Colors.SELECTED_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorSelectedBackground))
+        val colorHighlightedText
+            get() = preferences.getInt(Colors.HIGHLIGHTED_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorHighlightedText))
+        val colorMarkHighlightedText
+            get() = preferences.getInt(Colors.HIGHLIGHTED_MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorHighlightedMarksText))
+        val colorHighlightedBackground
+            get() = preferences.getInt(Colors.HIGHLIGHTED_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorHighlightedBackground))
+        val colorEvenCellsText
+            get() = preferences.getInt(Colors.EVEN_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorValueText))
+        val colorEvenCellsMarksText
+            get() = preferences.getInt(Colors.EVEN_MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorValueText))
+        val colorEvenCellsBackground
+            get() = preferences.getInt(Colors.EVEN_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorBackground))
+        val colorInvalidText
+            get() = preferences.getInt(Colors.TEXT_ERROR.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTextError))
+        val colorInvalidBackground
+            get() = preferences.getInt(Colors.BACKGROUND_ERROR.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorBackgroundError))
     }
 }
 

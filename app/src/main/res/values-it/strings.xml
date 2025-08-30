@@ -118,7 +118,7 @@
     <string name="unknown_export_error">Errore sconosciuto durante l\'esportazione dei rompicapi</string>
     <string name="highlight_completed_values">Evidenzia numeri completati</string>
     <string name="highlight_completed_values_summary">Evidenzia i tasti per i numeri che sono stati inseriti 9 volte. Lampeggiano anche i numeri sulla griglia.</string>
-    <string name="theme">Tema</string>
+    <string name="light_theme">Tema</string>
     <string name="select_theme">Seleziona tema</string>
     <string name="puzzles_have_been_exported">Rompicapi esportati con successo nel file %s</string>
     <!-- localization of default folder names -->
@@ -152,9 +152,9 @@
     <string name="theme_graph_paper_light">Carta millimetrata chiara</string>
     <string name="theme_high_contrast">Alto contrasto</string>
     <string name="theme_inverted_high_contrast">Alto contrasto rovesciato</string>
-    <string name="theme_custom">Tema personalizzato</string>
-    <string name="screen_custom_theme">Colori del tema personalizzato</string>
-    <string name="screen_custom_theme_summary_disabled">Seleziona \"Tema personalizzato\" nelle impostazioni \"Tema\" per abilitare questa sezione.</string>
+    <string name="theme_custom_dark">Tema personalizzato</string>
+    <string name="light_theme_colors_title">Colori del tema personalizzato</string>
+    <string name="custom_theme_disabled_summary">Seleziona \"Tema personalizzato\" nelle impostazioni \"Tema\" per abilitare questa sezione.</string>
     <string name="default_colorLine">Linea</string>
     <string name="default_colorSectorLine">Linea di selezione</string>
     <string name="default_colorValueText">Colore testo</string>
@@ -175,10 +175,10 @@
     <string name="theme_latte">Caffè latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Alva</string>
-    <string name="theme_honeybee">Ape</string>
+    <string name="theme_honey_bee">Ape</string>
     <string name="theme_crystal">Cristallo</string>
     <string name="theme_midnight_blue">Blu notte</string>
-    <string name="dark_mode_title">Modalità interfaccia</string>
+    <string name="ui_mode_title">Modalità interfaccia</string>
     <string name="theme_emerald">Smeraldo</string>
     <string name="theme_forest">Foresta</string>
     <string name="theme_amethyst">Ametista</string>
