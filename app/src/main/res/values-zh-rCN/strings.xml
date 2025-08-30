@@ -117,7 +117,7 @@
     <string name="unknown_export_error">导出谜题时发生未知错误</string>
     <string name="highlight_completed_values">高亮完成的数字</string>
     <string name="highlight_completed_values_summary">高亮输入了9次的数字按钮。键盘上的数字也会闪烁。</string>
-    <string name="theme">主题</string>
+    <string name="light_theme">主题</string>
     <string name="select_theme">选择主题</string>
     <string name="puzzles_have_been_exported">谜题被导出到%s</string>
     <!-- localization of default folder names -->
@@ -145,9 +145,9 @@
     <string name="theme_graph_paper_light">浅色图纸</string>
     <string name="theme_high_contrast">高对比度</string>
     <string name="theme_inverted_high_contrast">反向高对比度</string>
-    <string name="theme_custom">自定义主题</string>
-    <string name="screen_custom_theme">自定义主题颜色</string>
-    <string name="screen_custom_theme_summary_disabled">在上面的“主题”设置中选择“自定义主题”来启用这个功能。</string>
+    <string name="theme_custom_dark">自定义主题</string>
+    <string name="light_theme_colors_title">自定义主题颜色</string>
+    <string name="custom_theme_disabled_summary">在上面的“主题”设置中选择“自定义主题”来启用这个功能。</string>
     <string name="default_colorLine">单元格界线</string>
     <string name="default_colorSectorLine">盒子界线</string>
     <string name="default_colorValueText">文本</string>
@@ -168,10 +168,10 @@
     <string name="theme_latte">焦糖色</string>
     <string name="theme_espresso">深咖啡色</string>
     <string name="theme_sunrise">日出</string>
-    <string name="theme_honeybee">蜂蜜色</string>
+    <string name="theme_honey_bee">蜂蜜色</string>
     <string name="theme_crystal">水晶</string>
     <string name="theme_midnight_blue">午夜蓝</string>
-    <string name="dark_mode_title">界面模式</string>
+    <string name="ui_mode_title">界面模式</string>
     <string name="theme_emerald">翠绿色</string>
     <string name="theme_forest">森林</string>
     <string name="theme_amethyst">紫水晶</string>

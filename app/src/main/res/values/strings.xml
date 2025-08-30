@@ -168,7 +168,8 @@
     <string name="unknown_export_error">An unknown error occurred while exporting puzzles</string>
     <string name="highlight_completed_values">Highlight completed numbers</string>
     <string name="highlight_completed_values_summary">Highlight buttons for numbers which have been entered 9 times. Also blink the numbers on the board.</string>
-    <string name="theme">Theme</string>
+    <string name="light_theme">Light Theme</string>
+    <string name="dark_theme">Dark Theme</string>
     <string name="select_theme">Select theme</string>
     <string name="puzzles_have_been_exported">Puzzles have been successfully exported to the \‘%s\’ file</string>
     <string name="puzzles_have_been_exported_with_corrupted">Export task finished but unfortunately %d puzzles were corrupted and skipped</string>
@@ -208,14 +209,10 @@
     </string>
     <string name="theme_paper">Paper</string>
     <string name="theme_graph_paper">Graph Paper</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_paper_light">Paper Light</string>
-    <string name="theme_graph_paper_light">Graph Paper Light</string>
     <string name="theme_high_contrast">High Contrast</string>
     <string name="theme_inverted_high_contrast">Inverted High Contrast</string>
-    <string name="theme_custom">Custom Theme</string>
-    <string name="screen_custom_theme">Custom theme colors</string>
-    <string name="screen_custom_theme_summary_disabled">Choose \“Custom Theme\” in the \“Theme\” setting above to enable this option.</string>
+    <string name="light_theme_colors_title">Light Theme Colors</string>
+    <string name="dark_theme_colors_title">Dark Theme Colors</string>
     <string name="default_colorLine">Cell border</string>
     <string name="default_colorSectorLine">Box border</string>
     <string name="default_colorValueText">Cell value</string>
@@ -235,13 +232,11 @@
     <string name="check_validity">Check validity</string>
     <string name="puzzle_solvable">This puzzle is valid (has only one solution).</string>
     <string name="copy_from_existing_theme">Copy from existing theme</string>
-    <string name="theme_default">Dark</string>
-    <string name="theme_amoled" translatable="false">AMOLED
-    </string>
+    <string name="theme_amoled" translatable="false">AMOLED</string>
     <string name="theme_latte">Caramel Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Sunrise</string>
-    <string name="theme_honeybee">Honey Bee</string>
+    <string name="theme_honey_bee">Honey Bee</string>
     <string name="theme_crystal">Crystal</string>
     <string name="theme_midnight_blue">Midnight Blue</string>
     <string name="theme_forest">Forest</string>
@@ -284,8 +279,7 @@
     </string>
     <string name="sort_order_descending" translatable="false">DESC
     </string>
-    <string name="dark_mode_key" translatable="false">ui_mode</string>
-    <string name="dark_mode_title">Interface Mode</string>
+    <string name="ui_mode_title">Interface Mode</string>
     <!-- Options when selecting dark mode -->
     <string name="dark_mode_light">Light mode</string>
     <string name="dark_mode_dark">Dark mode</string>
@@ -295,7 +289,7 @@
     <string name="values_only">Highlight equal values only</string>
     <string name="whole_cells">Highlight whole cells</string>
     <string name="off">Disabled</string>
-    <string name="theme_custom_light">Custom Light Theme</string>
+    <string name="custom">Custom</string>
     <string name="pref_border_title">Cell borders</string>
     <string name="pref_border_summary">Border colors around cells and 3x3 boxes.</string>
     <string name="pref_touched_title">Touched cells</string>

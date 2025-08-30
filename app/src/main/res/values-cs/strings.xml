@@ -118,7 +118,7 @@
     <string name="unknown_export_error">Při exportu sudoku došlo k neznámé chybě.</string>
     <string name="highlight_completed_values">Zvýrazni dokončená čísla</string>
     <string name="highlight_completed_values_summary">Zvýrazní tlačítka čísel, která byla zadána víc než 9-krát.</string>
-    <string name="theme">Motiv</string>
+    <string name="light_theme">Motiv</string>
     <string name="select_theme">Vyberte téma</string>
     <string name="puzzles_have_been_exported">Sudoku byla exportována do %s.</string>
     <!-- localization of default folder names -->
@@ -143,14 +143,9 @@
     <string name="contributors_label">Přispěvovatelé</string>
     <string name="theme_paper">Papír</string>
     <string name="theme_graph_paper">Milimetrový papír</string>
-    <string name="theme_light">Světlý</string>
-    <string name="theme_paper_light">Světlý papír</string>
-    <string name="theme_graph_paper_light">Větlý milimetrový papír</string>
     <string name="theme_high_contrast">Vysoký kontrast</string>
     <string name="theme_inverted_high_contrast">Obrácený vysoký kontrast</string>
-    <string name="theme_custom">Vlastní motiv</string>
-    <string name="screen_custom_theme">Vlastní barvy motivu</string>
-    <string name="screen_custom_theme_summary_disabled">Pro povolení této sekce je nutné vybrat \"Vlastní motiv\" v nastavení \"Motiv\"</string>
+    <string name="light_theme_colors_title">Vlastní barvy motivu</string>
     <string name="default_colorLine">Mřížka</string>
     <string name="default_colorSectorLine">Okraj sektoru</string>
     <string name="default_colorValueText">Text</string>
@@ -171,10 +166,10 @@
     <string name="theme_latte">Karamelové latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Svítání</string>
-    <string name="theme_honeybee">Včelí med</string>
+    <string name="theme_honey_bee">Včelí med</string>
     <string name="theme_crystal">Křišťál</string>
     <string name="theme_midnight_blue">Půlnoční modrá</string>
-    <string name="dark_mode_title">Režim rozhraní</string>
+    <string name="ui_mode_title">Režim rozhraní</string>
     <string name="theme_emerald">Smaragd</string>
     <string name="theme_forest">Les</string>
     <string name="theme_amethyst">Ametyst</string>

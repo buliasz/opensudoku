@@ -64,7 +64,7 @@
     <string name="highlight_touched_cell_summary">突顯碰觸的格子所在的行與列。</string>
     <string name="unknown_export_error">匯出謎題時發生未知錯誤</string>
     <string name="highlight_completed_values">突顯完成的數字</string>
-    <string name="theme">佈景主題</string>
+    <string name="light_theme">佈景主題</string>
     <string name="select_theme">選擇佈景主題</string>
     <string name="difficulty_hard">困難</string>
     <string name="difficulty_medium">中等</string>
@@ -93,7 +93,7 @@
     <string name="invalid_mime_type">無效的 MIME 類型，請檢查剪貼簿內容</string>
     <string name="reset_all_puzzles">全部重置</string>
     <string name="reset_all_puzzles_confirm">你確定要重置此資料夾中的所有謎題嗎？</string>
-    <string name="dark_mode_title">介面模式</string>
+    <string name="ui_mode_title">介面模式</string>
     <string name="dark_mode_light">淺色模式</string>
     <string name="dark_mode_dark">深色模式</string>
     <string name="dark_mode_system">使用系統淺色/深色模式</string>
@@ -148,8 +148,8 @@
     <string name="highlight_similar_cells">突顯相同的格子</string>
     <string name="contributors_label">貢獻者</string>
     <string name="theme_high_contrast">高對比</string>
-    <string name="theme_custom">自訂佈景主題</string>
-    <string name="screen_custom_theme">自訂佈景主題顏色</string>
+    <string name="theme_custom_dark">自訂佈景主題</string>
+    <string name="light_theme_colors_title">自訂佈景主題顏色</string>
     <string name="solve_puzzle_confirm">你確定要看解法嗎？</string>
     <string name="solve_puzzle">解決謎題</string>
     <string name="used_solver">你使用了求解器看解法！</string>
@@ -210,7 +210,7 @@
     <string name="fill_in_valid_marks_summary">啟用「填寫鉛筆標記」選單項目。</string>
     <string name="bidirectional_selection_summary">在「點按格子輸入」輸入模式，點按不可編輯的格子會自動選取格子的值。</string>
     <string name="theme_inverted_high_contrast">反相高對比</string>
-    <string name="screen_custom_theme_summary_disabled">在上面的佈景主題設定選擇自訂佈景主題來啟用此選項。</string>
+    <string name="custom_theme_disabled_summary">在上面的佈景主題設定選擇自訂佈景主題來啟用此選項。</string>
     <string name="default_colorMarksText">鉛筆標記文字</string>
     <string name="app_color_accent_title">強調色</string>
     <string name="highlight_similar_marks_summary">突顯具有相同鉛筆標記值的格子</string>
@@ -245,7 +245,7 @@
     <string name="theme_latte">焦糖拿鐵</string>
     <string name="theme_espresso">濃縮咖啡</string>
     <string name="theme_sunrise">日出</string>
-    <string name="theme_honeybee">蜜蜂</string>
+    <string name="theme_honey_bee">蜜蜂</string>
     <string name="theme_crystal">水晶</string>
     <string name="theme_amethyst">紫水晶</string>
     <string name="theme_ruby">紅寶石</string>

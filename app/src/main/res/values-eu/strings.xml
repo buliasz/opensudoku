@@ -122,7 +122,7 @@
     <string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>
     <string name="highlight_completed_values">Nabarmendu osatutako balioak</string>
     <string name="highlight_completed_values_summary">9 aldiz sartutako zenbakien botoiak nabarmentzen ditu</string>
-    <string name="theme">Itxura</string>
+    <string name="light_theme">Itxura</string>
     <string name="select_theme">Hautatu itxura</string>
     <string name="puzzles_have_been_exported">Sudokuak \'%s\' direktoriora esportatu dira</string>
     <!-- localization of default folder names -->
@@ -152,9 +152,9 @@
     <string name="theme_graph_paper_light">Paper grafiko argia</string>
     <string name="theme_high_contrast">Kontraste handia</string>
     <string name="theme_inverted_high_contrast">Kontraste handi alderantzikatua</string>
-    <string name="theme_custom">Itxura pertsonalizatua</string>
-    <string name="screen_custom_theme">Itxura pertsonalizatuaren koloreak</string>
-    <string name="screen_custom_theme_summary_disabled">Ezarpen hau gaitzeko, aukeratu \"Itxura pertsonalizatua\" gaineko \"Itxura\" atalean
+    <string name="theme_custom_dark">Itxura pertsonalizatua</string>
+    <string name="light_theme_colors_title">Itxura pertsonalizatuaren koloreak</string>
+    <string name="custom_theme_disabled_summary">Ezarpen hau gaitzeko, aukeratu \"Itxura pertsonalizatua\" gaineko \"Itxura\" atalean
 	</string>
     <string name="default_colorLine">Ingerada</string>
     <string name="default_colorSectorLine">Sektore-ingerada</string>
@@ -176,10 +176,10 @@
     <string name="theme_latte">Latte karamelo</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Egunsentia</string>
-    <string name="theme_honeybee">Ezti-erlea</string>
+    <string name="theme_honey_bee">Ezti-erlea</string>
     <string name="theme_crystal">Kristala</string>
     <string name="theme_midnight_blue">Gauerdiko urdina</string>
-    <string name="dark_mode_title">Interfaze modua</string>
+    <string name="ui_mode_title">Interfaze modua</string>
     <string name="theme_emerald">Esmeralda</string>
     <string name="theme_forest">Oihana</string>
     <string name="theme_amethyst">Ametista</string>

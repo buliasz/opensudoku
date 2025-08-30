@@ -118,7 +118,7 @@
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
     <string name="highlight_completed_values">Destacar números finalizados</string>
     <string name="highlight_completed_values_summary">Destaca botões dos números que já foram usados 9 vezes.</string>
-    <string name="theme">Tema</string>
+    <string name="light_theme">Tema</string>
     <string name="select_theme">Selecionar tema</string>
     <string name="puzzles_have_been_exported">Os jogos foram exportados para %s.</string>
     <!-- localization of default folder names -->
@@ -148,9 +148,9 @@
     <string name="theme_graph_paper_light">Graph Paper Light</string>
     <string name="theme_high_contrast">High Contrast</string>
     <string name="theme_inverted_high_contrast">Inverted High Contrast</string>
-    <string name="theme_custom">Custom Theme</string>
-    <string name="screen_custom_theme">Custom Theme colors</string>
-    <string name="screen_custom_theme_summary_disabled">Choose \"Custom Theme\" in \"Theme\" setting above to enable this section.</string>
+    <string name="theme_custom_dark">Custom Theme</string>
+    <string name="light_theme_colors_title">Custom Theme colors</string>
+    <string name="custom_theme_disabled_summary">Choose \"Custom Theme\" in \"Theme\" setting above to enable this section.</string>
     <string name="default_colorLine">Line</string>
     <string name="default_colorSectorLine">Sector line</string>
     <string name="default_colorValueText">Text</string>
@@ -171,7 +171,7 @@
     <string name="theme_latte">Café com leite caramelo</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Nascer do sol</string>
-    <string name="theme_honeybee">Mel de abelha</string>
+    <string name="theme_honey_bee">Mel de abelha</string>
     <string name="theme_crystal">Cristal</string>
     <string name="theme_midnight_blue">Azul da meia noite</string>
     <string name="theme_emerald">Esmeralda</string>
@@ -205,7 +205,7 @@
     <string name="reset_all_puzzles">Reiniciar tudo</string>
     <string name="reset_all_puzzles_confirm">Tem certeza de que deseja redefinir todos os quebra-cabeças desta pasta?</string>
     <string name="fill_all_marks">Preencha notas com todos os valores</string>
-    <string name="dark_mode_title">Modo de interface</string>
+    <string name="ui_mode_title">Modo de interface</string>
     <string name="dark_mode_light">Modo claro</string>
     <string name="dark_mode_dark">Modo escuro</string>
     <string name="dark_mode_system">Use o modo claro/escuro do sistema</string>

@@ -112,7 +112,7 @@
     <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
     <string name="highlight_completed_values">Markiere vollständige Zahlen</string>
     <string name="highlight_completed_values_summary">Hervorgehobene Schaltflächen für Zahlen, die 9 Mal eingegeben wurden. Außerdem blinken die Zahlen auf dem Brett.</string>
-    <string name="theme">Farbschema</string>
+    <string name="light_theme">Farbschema</string>
     <string name="select_theme">Farbschema auswählen</string>
     <string name="puzzles_have_been_exported">Rätsel wurden erfolgreich in die Datei %s exportiert</string>
     <!-- localization of default folder names -->
@@ -144,9 +144,9 @@
     <string name="theme_graph_paper_light">Karopapier Hell</string>
     <string name="theme_high_contrast">Hoher Kontrast</string>
     <string name="theme_inverted_high_contrast">Invertierter hoher Kontrast</string>
-    <string name="theme_custom">Eigenes Thema</string>
-    <string name="screen_custom_theme">Eigene Themenfarben</string>
-    <string name="screen_custom_theme_summary_disabled">Wählen Sie \"Eigenes Thema\" in der Themenauswahl, um diese Einstellungen zu aktivieren.</string>
+    <string name="theme_custom_dark">Eigenes Thema</string>
+    <string name="light_theme_colors_title">Eigene Themenfarben</string>
+    <string name="custom_theme_disabled_summary">Wählen Sie \"Eigenes Thema\" in der Themenauswahl, um diese Einstellungen zu aktivieren.</string>
     <string name="default_colorLine">Zellrahmen</string>
     <string name="default_colorSectorLine">Boxrahmen</string>
     <string name="default_colorValueText">Eingefügte Zahl</string>
@@ -169,10 +169,10 @@
     <string name="theme_default">Dunkel</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_forest">Wald</string>
-    <string name="theme_honeybee">Honigbiene</string>
+    <string name="theme_honey_bee">Honigbiene</string>
     <string name="theme_latte">Karamelllatte</string>
     <string name="theme_midnight_blue">Mitternachtsblau</string>
-    <string name="dark_mode_title">Schnittstellen-Modus</string>
+    <string name="ui_mode_title">Schnittstellen-Modus</string>
     <string name="theme_emerald">Smaragd</string>
     <string name="theme_ruby">Rubin</string>
     <string name="theme_sunrise">Sonnenaufgang</string>

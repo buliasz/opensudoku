@@ -117,7 +117,7 @@
     <string name="unknown_export_error">Erreur inconnue lors de l\'exportation des grilles</string>
     <string name="highlight_completed_values">Surligner les nombres complétés</string>
     <string name="highlight_completed_values_summary">Surligne les boutons des nombres ayant été entré 9 fois. Clignoter aussi les chiffres sur le plateau.</string>
-    <string name="theme">Thème</string>
+    <string name="light_theme">Thème</string>
     <string name="select_theme">Selection du thème</string>
     <string name="puzzles_have_been_exported">Les grilles ont été exportées vers \'%s\'</string>
     <!-- localization of default folder names -->
@@ -145,9 +145,9 @@
     <string name="theme_graph_paper_light">Papier quadrillé clair</string>
     <string name="theme_high_contrast">Contraste élevé</string>
     <string name="theme_inverted_high_contrast">Contraste élevé inversé</string>
-    <string name="theme_custom">Thème personnalisé</string>
-    <string name="screen_custom_theme">Couleurs du thème personnalisé</string>
-    <string name="screen_custom_theme_summary_disabled">Choisir \"Thème personnalisé\" dans le paramètre \"Thème\" ci-dessus pour activer cette section.
+    <string name="theme_custom_dark">Thème personnalisé</string>
+    <string name="light_theme_colors_title">Couleurs du thème personnalisé</string>
+    <string name="custom_theme_disabled_summary">Choisir \"Thème personnalisé\" dans le paramètre \"Thème\" ci-dessus pour activer cette section.
 	</string>
     <string name="default_colorLine">Bordure de la cellule</string>
     <string name="default_colorSectorLine">Bordure du bloc</string>
@@ -169,10 +169,10 @@
     <string name="theme_latte">Caramel Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Aube</string>
-    <string name="theme_honeybee">Abeille</string>
+    <string name="theme_honey_bee">Abeille</string>
     <string name="theme_crystal">Cristal</string>
     <string name="theme_midnight_blue">Bleu Minuit</string>
-    <string name="dark_mode_title">Mode d’interface</string>
+    <string name="ui_mode_title">Mode d’interface</string>
     <string name="theme_emerald">Émeraude</string>
     <string name="theme_forest">Forest</string>
     <string name="theme_amethyst">Améthyste</string>

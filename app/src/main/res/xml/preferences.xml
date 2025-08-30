@@ -19,25 +19,39 @@
 		<ListPreference
 			app:iconSpaceReserved="false"
 			android:defaultValue="system"
-			android:dialogTitle="@string/dark_mode_title"
-			android:entries="@array/dark_mode_names"
-			android:entryValues="@array/dark_mode_codes"
-			android:key="@string/dark_mode_key"
+			android:dialogTitle="@string/ui_mode_title"
+			android:entries="@array/ui_mode_names"
+			android:entryValues="@array/ui_mode_codes"
+			android:key="ui_mode"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/dark_mode_title"/>
+			android:title="@string/ui_mode_title"/>
 		<ListPreference
 			app:iconSpaceReserved="false"
 			android:defaultValue="opensudoku"
-			android:entries="@array/theme_names"
-			android:entryValues="@array/theme_codes"
-			android:key="theme"
+			android:entries="@array/light_theme_names"
+			android:entryValues="@array/light_theme_codes"
+			android:key="light_theme"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/theme"/>
+			android:title="@string/light_theme"
+			/>
 		<Preference
 			app:iconSpaceReserved="false"
-			app:fragment="org.moire.opensudoku.gui.fragments.CustomThemeFragment"
-			android:key="screen_custom_theme"
-			android:title="@string/screen_custom_theme"/>
+			app:fragment="org.moire.opensudoku.gui.fragments.CustomLightThemeFragment"
+			android:key="light_theme_colors"
+			android:title="@string/light_theme_colors_title"/>
+		<ListPreference
+			app:iconSpaceReserved="false"
+			android:defaultValue="amoled"
+			android:entries="@array/dark_theme_names"
+			android:entryValues="@array/dark_theme_codes"
+			android:key="dark_theme"
+			app:useSimpleSummaryProvider="true"
+			android:title="@string/dark_theme"/>
+		<Preference
+			app:iconSpaceReserved="false"
+			app:fragment="org.moire.opensudoku.gui.fragments.CustomDarkThemeFragment"
+			android:key="dark_theme_colors"
+			android:title="@string/dark_theme_colors_title"/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/board_view_settings"

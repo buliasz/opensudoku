@@ -17,7 +17,6 @@ package org.moire.opensudoku.gui.fragments
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Bundle
-import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,44 +24,27 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.preference.DialogPreference.TargetFragment
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.Preference.SummaryProvider
 import androidx.preference.PreferenceFragmentCompat
 import org.moire.opensudoku.R
-import org.moire.opensudoku.utils.MODE_DARK
-import org.moire.opensudoku.utils.MODE_LIGHT
+import org.moire.opensudoku.game.DARK_THEME_KEY
+import org.moire.opensudoku.game.LIGHT_THEME_KEY
+import org.moire.opensudoku.game.THEME_AMOLED
+import org.moire.opensudoku.game.THEME_OPENSUDOKU
+import org.moire.opensudoku.game.UI_MODE_DARK
+import org.moire.opensudoku.game.UI_MODE_LIGHT
+import org.moire.opensudoku.game.UI_MODE_SYSTEM
+import org.moire.opensudoku.utils.DARK_THEMES
+import org.moire.opensudoku.utils.LIGHT_THEMES
 import org.moire.opensudoku.utils.ThemeUtils
 
-class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnSharedPreferenceChangeListener {
-	private inner class ThemeSummaryProvider : SummaryProvider<ListPreference?> {
-		override fun provideSummary(preference: ListPreference): CharSequence? {
-			return if (TextUtils.isEmpty(preference.entry)) {
-				getString(R.string.theme_custom)
-			} else {
-				preference.entry
-			}
-		}
-	}
+const val UI_MODE_KEY = "ui_mode"
+const val THEME_CUSTOM_LIGHT = "custom_light"
+const val THEME_CUSTOM_DARK = "custom_dark"
 
+class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnSharedPreferenceChangeListener {
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(R.xml.preferences, rootKey)
-		val themePref = findPreference<ListPreference>("theme")!!
-		themePref.summaryProvider = ThemeSummaryProvider()
-		val themeName = themePref.value
-
-		// Disable selection of the light/dark mode if the selected theme forces the mode
-		if (ThemeUtils.isDarkTheme(themeName) || themeName == "custom" || themeName == "custom_light") {
-			val uiModePref = findPreference<ListPreference>(getString(R.string.dark_mode_key))!!
-			uiModePref.isEnabled = false
-			uiModePref.summaryProvider = null
-			uiModePref.setSummary(R.string.disabled_by_theme)
-		}
-
-		// Disable the custom theme colors preference if a custom theme is not selected.
-		if (themeName != "custom" && themeName != "custom_light") {
-			val screenCustomTheme = findPreference<Preference>("screen_custom_theme")!!
-			screenCustomTheme.isEnabled = false
-			screenCustomTheme.setSummary(R.string.screen_custom_theme_summary_disabled)
-		}
+		updateThemeKeysVisibility()
 	}
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -71,72 +53,73 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 	}
 
 	override fun onDisplayPreferenceDialog(preference: Preference) {
-		if (preference.key != "theme") {
+		if (preference.key != LIGHT_THEME_KEY && preference.key != DARK_THEME_KEY) {
 			super.onDisplayPreferenceDialog(preference)
 			return
 		}
-		val f: ThemePreferenceDialogFragment = ThemePreferenceDialogFragment.newInstance(preference.key)
 
+		val f: ThemePreferenceDialogFragment = ThemePreferenceDialogFragment.newInstance(preference.key)
 		@Suppress("DEPRECATION")    // known bug in Preferences library https://stackoverflow.com/a/74230035/7926219
 		f.setTargetFragment(this, 0)
-
 		f.show(parentFragmentManager, javaClass.simpleName)
 	}
 
-	override fun <T : Preference?> findPreference(key: CharSequence): T? = super.findPreference(key)
-
 	override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
 		when (key) {
-			getString(R.string.dark_mode_key) -> {
-				val mode = sharedPreferences.getString(key, "system")
-				if (mode == MODE_LIGHT) {
-					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-					return
-				}
-				if (mode == MODE_DARK) {
-					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-					return
-				}
-				// Default behaviour (including if the value is unrecognised) is to follow
-				// the system.
-				AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-				return
-			}
+			UI_MODE_KEY -> {
+				val uiMode = sharedPreferences.getString(key, UI_MODE_SYSTEM)
+				when (uiMode) {
+					UI_MODE_LIGHT -> {
+						AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+					}
 
-			"theme" -> {
-				// A dark theme overrides the UI mode, and is always in night mode. Otherwise,
-				// follow the user's preference.
-				val themeName = sharedPreferences.getString(key, "opensudoku")
-				if (ThemeUtils.isDarkTheme(themeName)) {
-					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-				} else {
-					when (sharedPreferences.getString("ui_mode", "system")) {
-						MODE_LIGHT -> {
-							AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-						}
+					UI_MODE_DARK -> {
+						AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+					}
 
-						MODE_DARK -> {
-							AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-						}
-
-						else -> { // default behaviour is to follow the system
-							AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-						}
+					// Default behaviour (including if the value is unrecognised) is to follow
+					// the system.
+					else -> {
+						AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
 					}
 				}
+				updateThemeKeysVisibility()
+			}
 
-				val screenCustomTheme = findPreference<Preference>("screen_custom_theme")!!
-				if (themeName == "custom" || themeName == "custom_light") {
-					screenCustomTheme.isEnabled = true
-					screenCustomTheme.summary = ""
-				} else {
-					screenCustomTheme.isEnabled = false
-					screenCustomTheme.setSummary(R.string.screen_custom_theme_summary_disabled)
-				}
-
+			LIGHT_THEME_KEY -> {
+				val themeName = sharedPreferences.getString(key, THEME_OPENSUDOKU)
+				val customThemePreference = findPreference<Preference>("light_theme_colors")!!
+				customThemePreference.isVisible = themeName == THEME_CUSTOM_LIGHT
 				ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
+				activity?.recreate()
+			}
+
+			DARK_THEME_KEY -> {
+				val themeName = sharedPreferences.getString(key, THEME_AMOLED)
+				val customThemePreference = findPreference<Preference>("dark_theme_colors")!!
+				customThemePreference.isVisible = themeName == THEME_CUSTOM_DARK
+				ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
+				activity?.recreate()
 			}
 		}
+	}
+
+	// update visibility of theme preference buttons
+	private fun updateThemeKeysVisibility() {
+		val uiMode = findPreference<ListPreference>(UI_MODE_KEY)?.value
+		val isLightThemeEnabled = uiMode != UI_MODE_DARK
+
+		val lightThemePref = findPreference<ListPreference>(LIGHT_THEME_KEY)!!
+		if (!LIGHT_THEMES.contains(lightThemePref.value)) lightThemePref.value = THEME_OPENSUDOKU
+		lightThemePref.isVisible = isLightThemeEnabled
+		val lightColorsPreference = findPreference<Preference>("light_theme_colors")!!
+		lightColorsPreference.isVisible = isLightThemeEnabled && lightThemePref.value == THEME_CUSTOM_LIGHT
+
+		val darkThemePref = findPreference<ListPreference>(DARK_THEME_KEY)!!
+		if (!DARK_THEMES.contains(darkThemePref.value)) darkThemePref.value = THEME_AMOLED
+		darkThemePref.isVisible = uiMode != UI_MODE_LIGHT
+		val darkColorsPreference = findPreference<Preference>("dark_theme_colors")!!
+		darkColorsPreference.isVisible = uiMode != UI_MODE_LIGHT && darkThemePref.value == THEME_CUSTOM_DARK
 	}
 
 	override fun onResume() {

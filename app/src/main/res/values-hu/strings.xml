@@ -122,7 +122,7 @@
     <string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>
     <string name="highlight_completed_values">Elfogyott számok jelzése</string>
     <string name="highlight_completed_values_summary">Megjelöli azon számok gombjait, melyek már 9-szer fel lettek használva.</string>
-    <string name="theme">Téma</string>
+    <string name="light_theme">Téma</string>
     <string name="select_theme">Téma kiválasztása</string>
     <string name="puzzles_have_been_exported">Feladványok exportálva a(z) \"%s\" mappába</string>
     <!-- localization of default folder names -->
@@ -152,9 +152,9 @@
     <string name="theme_graph_paper_light">Világos milliméterpapír</string>
     <string name="theme_high_contrast">Kontrasztos</string>
     <string name="theme_inverted_high_contrast">Kontrasztos, invertált</string>
-    <string name="theme_custom">Egyéni</string>
-    <string name="screen_custom_theme">Egyéni téma színei</string>
-    <string name="screen_custom_theme_summary_disabled">
+    <string name="theme_custom_dark">Egyéni</string>
+    <string name="light_theme_colors_title">Egyéni téma színei</string>
+    <string name="custom_theme_disabled_summary">
 		Válaszd az \"Egyéni\" opciót a fenti \"Téma\" menüpontban, hogy aktiválódjon!
 	</string>
     <string name="default_colorLine">Cella keret</string>
@@ -177,10 +177,10 @@
     <string name="theme_latte">Caramel Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Napkelte</string>
-    <string name="theme_honeybee">Méhecske</string>
+    <string name="theme_honey_bee">Méhecske</string>
     <string name="theme_crystal">Kristály</string>
     <string name="theme_midnight_blue">Éjkék</string>
-    <string name="dark_mode_title">Interfész mód</string>
+    <string name="ui_mode_title">Interfész mód</string>
     <string name="theme_emerald">Smaragd</string>
     <string name="theme_forest">Erdő</string>
     <string name="theme_amethyst">Ametiszt</string>
