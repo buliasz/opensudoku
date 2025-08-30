@@ -441,4 +441,6 @@
     <string name="hint_strategy_pointing_candidate">⊞ Кандидат ➠ %1$s</string>
     <string name="hint_strategy_claiming_extra">⊞ линия %1$s ➠ Блок %2$s</string>
     <string name="hint_strategy_claiming_cells">⊞ Ячейки ➠ %1$s</string>
+    <string name="with_mistakes">С ошибками</string>
+    <string name="with_hints">С подсказками</string>
 </resources>
