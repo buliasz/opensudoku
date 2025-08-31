@@ -15,22 +15,22 @@
 	<style name="AppTheme" parent="AppThemeCommon" />
 
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
+		<item name="colorBackground">?attr/colorSurface</item>
 		<item name="colorValueText">?attr/colorOnSurface</item>
 		<item name="colorMarksText">?attr/colorOnSurface</item>
-		<item name="colorBackground">?attr/colorSurface</item>
 
-		<item name="colorHighlightedText">?attr/colorOnSecondaryContainer</item>
 		<item name="colorHighlightedBackground">?attr/colorSecondaryContainer</item>
+		<item name="colorHighlightedText">?attr/colorOnSecondaryContainer</item>
 		<item name="colorHighlightedMarksText">?attr/colorOnSecondaryContainer</item>
 
-		<item name="colorReadOnlyText">?attr/colorOnPrimaryContainer</item>
 		<item name="colorReadOnlyBackground">?attr/colorPrimaryContainer</item>
+		<item name="colorReadOnlyText">?attr/colorOnPrimaryContainer</item>
 
+		<item name="colorTouchedBackground">?attr/colorTertiaryContainer</item>
 		<item name="colorTouchedText">?attr/colorOnTertiaryContainer</item>
 		<item name="colorTouchedMarksText">?attr/colorOnTertiaryContainer</item>
-		<item name="colorTouchedBackground">?attr/colorTertiaryContainer</item>
 
-		<item name="colorSelectedCellFrame">?attr/colorTertiaryContainer</item>
+		<item name="colorSelectedCellFrame">?attr/colorSurfaceBright</item>
 
 		<item name="colorLine">?attr/colorOutline</item>
 		<item name="colorSectorLine">?attr/colorOutline</item>

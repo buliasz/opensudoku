@@ -13,19 +13,20 @@
 
 <resources>
     <style name="AppTheme.GraphPaperDark">
-        <item name="colorPrimary">#b0bec5</item>
+        <item name="colorPrimary">#D0DAE0</item>
         <item name="colorOnPrimary">#000000</item>
         <item name="colorPrimaryDark">#005b4f</item>
-        <item name="colorPrimaryContainer">#ffffff</item>
+        <item name="colorPrimaryContainer">#838383</item>
         <item name="colorOnPrimaryContainer">#000000</item>
         <item name="colorSecondary">#8cd4c4</item>
         <item name="colorOnSecondary">#003730</item>
-        <item name="colorSecondaryContainer">#005b4f</item>
+        <item name="colorSecondaryContainer">#5C837F</item>
         <item name="colorOnSecondaryContainer">#ffffff</item>
         <item name="colorTertiary">#546e7a</item>
         <item name="colorOnTertiary">#ffffff</item>
-        <item name="colorTertiaryContainer">#00FFDF</item>
+        <item name="colorTertiaryContainer">#6F8E92</item>
         <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorSurfaceBright">#00FFDF</item>
         <item name="colorError">#ffb4ab</item>
         <item name="colorErrorContainer">#93000a</item>
         <item name="colorOnError">#690005</item>

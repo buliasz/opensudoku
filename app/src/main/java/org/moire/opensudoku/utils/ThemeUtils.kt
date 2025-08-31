@@ -26,6 +26,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.THEME_AMOLED
 import org.moire.opensudoku.game.THEME_OPENSUDOKU
@@ -351,8 +352,8 @@ object ThemeUtils {
 			"paper_light" -> R.style.AppTheme_PaperLight
 			"graph_paper_dark" -> R.style.AppTheme_GraphPaperDark
 			"graph_paper_light" -> R.style.AppTheme_GraphPaperLight
-			"high_contrast_dark" -> R.style.AppTheme_HighContrast
-			"high_contrast_light" -> R.style.AppTheme_InvertedHighContrast
+			"high_contrast_dark" -> R.style.AppTheme_HighContrastDark
+			"high_contrast_light" -> R.style.AppTheme_HighContrastLight
 			THEME_CUSTOM_LIGHT -> R.style.AppTheme_OpenSudoku
 			THEME_CUSTOM_DARK -> R.style.AppTheme_AMOLED
 			else -> R.style.AppTheme_OpenSudoku
@@ -454,32 +455,21 @@ object ThemeUtils {
 	}
 
 	fun prepareBoardPreviewView(boardView: SudokuBoardView) {
-		boardView.isFocusable = false
-
-		// Create a sample game by starting with the debug game, removing an extra box (sector),
-		// adding in marks, and filling in the first 3 clues, an an invalid digit. This provides a
-		// sample of an in-progress game that will demonstrate all of the possible scenarios that
-		// have different theme colors applied to them.
-		boardView.board = SudokuBoard.fromString(
-			"" +
-					" 1 2 3 . . 6 7 8 9 " +
-					" . . . . 8 . 1 2 3 " +
-					" . . 2 1 . . 4 5 6 " +
-					" 2 3 4 . . . 8 9 1 " +
-					" 5 6 7 . . . 2 3 4 " +
-					" 8 9 1 . . . 5 6 7 " +
-					" 3 4 5 6 7 8 9 1 2 " +
-					" 6 7 8 9 1 2 3 4 5 " +
-					" 9 1 2 3 4 5 6 7 8 ",
-			false
-		).apply {
-			getCell(0, 0).isEditable = true
-			getCell(0, 1).isEditable = true // the invalid value
-			getCell(0, 2).isEditable = true
-			fillInCentralMarks()
-			validateAllCells()
+		boardView.apply {
+			isFocusable = false
+			// This provides a sample of an in-progress game that will demonstrate all of the possible scenarios that
+			// have different theme colors applied to them.
+			board = SudokuBoard.deserialize(
+				"version: 4\n" +
+						"9|32|0|0|0|42|10|1|3|0|0|1|0|2|2|1|7|0|0|0|5|32|0|1|0|40|8|1|8|0|0|0|1|0|0|1|5|32|0|0|0|42|10|1|8|0|0|1|0|6|2|1|1|0|0|0|0|36|32|1|0|40|8|1|7|0|0|0|9|0|0|1|0|32|0|1|7|32|0|1|1|0|0|1|9|0|0|0|4|0|0|1|8|32|32|1|3|32|0|1|2|0|0|1|5|0|0|0|9|128|0|1|1|0|0|0|5|0|0|1|6|128|0|1|2|128|0|0|9|0|0|1|0|192|128|1|3|0|0|1|0|192|128|1|0|160|160|1|0|32|32|1|7|0|0|1|0|133|128|1|5|128|0|1|0|5|0|1|2|0|0|1|9|0|0|0|4|128|0|0|2|128|128|1|3|0|0|1|9|0|0|1|7|128|0|1|0|128|128|1|4|0|0|0|1|0|0|1|5|0|0|0|6|128|0|0|0|64|0|1|8|0|0|0|4|0|0|1|5|0|0|1|6|0|0|0|2|64|0|0|9|64|0|0|1|0|0|1|3|64|0|1|0|65|1|1|9|0|0|1|2|0|0|0|4|129|0|0|3|128|128|1|0|65|64|1|5|192|0|1|6|0|0|1|0|192|128|1|3|65|1|1|5|0|0|0|6|0|0|0|0|129|128|1|9|128|0|1|0|65|64|1|0|192|128|1|4|0|0|1|2|192|0|1|",
+				false
+			).first
+			board.validateAllCells()
+			moveCellSelectionTo(2, 1)
+			touchedCell = boardView.board.getCell(1, 3)
+			sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+			highlightDirectlyWrongValues = true
 		}
-		boardView.highlightDirectlyWrongValues = true
 	}
 
 	fun findClosestMaterialColor(color: Int): Int {

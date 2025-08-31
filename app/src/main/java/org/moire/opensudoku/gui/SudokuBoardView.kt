@@ -121,7 +121,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private val blinker = Blinker(this)
 	private var cellWidth = 0f
 	private var cellHeight = 0f
-	private var touchedCell: Cell? = null
+	internal var touchedCell: Cell? = null
 	private lateinit var game: SudokuGame
 	private lateinit var _board: SudokuBoard
 	private var isInitialized = false

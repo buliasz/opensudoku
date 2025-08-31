@@ -24,8 +24,9 @@
 		<item name="colorOnSecondaryContainer">#000000</item>
 		<item name="colorTertiary">#ba68c8</item>
 		<item name="colorOnTertiary">#ffffff</item>
-		<item name="colorTertiaryContainer">#aa00ff</item>
+		<item name="colorTertiaryContainer">#7A29A9</item>
 		<item name="colorOnTertiaryContainer">#ffffff</item>
+		<item name="colorSurfaceBright">#aa00ff</item>
 		<item name="colorError">#ba1a1a</item>
 		<item name="colorOnError">#ffffff</item>
 		<item name="colorErrorContainer">#ffdad6</item>

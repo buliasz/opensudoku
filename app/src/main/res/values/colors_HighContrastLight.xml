@@ -1,18 +1,32 @@
+<!--
+  ~ This file is part of Open Sudoku - an open-source Sudoku game.
+  ~ Copyright (C) 2025 by Open Sudoku authors.
+  ~
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
 <resources>
-	<style name="AppTheme.InvertedHighContrast">
+	<style name="AppTheme.HighContrastLight">
 		<item name="colorPrimary">#000000</item>
 		<item name="colorOnPrimary">#ffffff</item>
 		<item name="colorPrimaryDark">#ccccff</item>
-		<item name="colorPrimaryContainer">#aaaaaa</item>
+		<item name="colorPrimaryContainer">#DCDCDC</item>
 		<item name="colorOnPrimaryContainer">#000000</item>
 		<item name="colorSecondary">#3c6841</item>
 		<item name="colorOnSecondary">#ffffff</item>
-		<item name="colorSecondaryContainer">#ccffcc</item>
+		<item name="colorSecondaryContainer">#8FB38F</item>
 		<item name="colorOnSecondaryContainer">#000000</item>
 		<item name="colorTertiary">#ccccff</item>
 		<item name="colorOnTertiary">#000000</item>
 		<item name="colorTertiaryContainer">#ccccff</item>
 		<item name="colorOnTertiaryContainer">#000000</item>
+		<item name="colorSurfaceBright">#4747FF</item>
 		<item name="colorError">#ba1a1a</item>
 		<item name="colorErrorContainer">#ffdad6</item>
 		<item name="colorOnError">#ffffff</item>
