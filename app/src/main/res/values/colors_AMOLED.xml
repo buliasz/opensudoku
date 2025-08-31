@@ -20,12 +20,13 @@
         <item name="colorOnPrimaryContainer">#c7c6c6</item>
         <item name="colorSecondary">#c7c6c6</item>
         <item name="colorOnSecondary">#303031</item>
-        <item name="colorSecondaryContainer">#656565</item>
+        <item name="colorSecondaryContainer">#166F71</item>
         <item name="colorOnSecondaryContainer">#ffffff</item>
         <item name="colorTertiary">#656565</item>
         <item name="colorOnTertiary">#ffffff</item>
-        <item name="colorTertiaryContainer">#6767FF</item>
+        <item name="colorTertiaryContainer">#181887</item>
         <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorSurfaceBright">#00FFF5</item>
         <item name="colorError">#ffb4ab</item>
         <item name="colorErrorContainer">#93000a</item>
         <item name="colorOnError">#690005</item>
