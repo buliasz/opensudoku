@@ -140,16 +140,16 @@
     <string name="theme_forest">Metsä</string>
     <string name="theme_ruby">Rubiini</string>
     <string name="app_color_primary_title">Ensisijainen sovelluksen väri</string>
-    <string name="app_color_primary_summary">Tilapalkki, painikkeet, sävytys</string>
+    <string name="app_color_primary_summary">Tilapalkki, painikkeet, sävytys.</string>
     <string name="pasted_from_clipboard">Kopioitu leikepöydältä</string>
     <string name="copied_to_clipboard">Kopioitu leikepöydälle</string>
     <string name="invalid_puzzle_format">Virheellinen pulman formaatti</string>
     <string name="pref_selected_title">Valittu solu</string>
-    <string name="pref_highlighted_summary">Valitun solun kanssa identtiset solut</string>
+    <string name="pref_highlighted_summary">Valitun solun kanssa identtiset solut.</string>
     <string name="pref_error_title">Epäkelvot numerot</string>
-    <string name="pref_error_summary">Solut, joissa on epäkelpoja numeroita</string>
+    <string name="pref_error_summary">Solut, joissa on epäkelpoja numeroita.</string>
     <string name="pref_even_title">Parilliset solut</string>
-    <string name="pref_even_summary">Solut parillisissa 3x3 laatikoissa</string>
+    <string name="pref_even_summary">Solut parillisissa 3x3 laatikoissa.</string>
     <string name="theme_emerald">Smaragdi</string>
     <string name="folder_already_exists">Saman niminen kansio on jo olemassa. Ole hyvä ja käyty uniikkia kansionimeä.</string>
     <string name="sudoku_board_widget">Sudokulautavimpain</string>
@@ -221,7 +221,7 @@
     <string name="hint_strategy_locked_triple">Lukitut kolmoset</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Pohja ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Pylväs ➠ %1$s ➠ %2$s</string>
-    <string name="app_color_accent_summary">Kytkimet ja muut vimpaimet</string>
+    <string name="app_color_accent_summary">Kytkimet ja muut vimpaimet.</string>
     <string name="dark_mode_dark">Tumma tila</string>
     <string name="ui_mode_title">Käyttöliittymätila</string>
     <string name="remove_marks_title">Poista apumerkinnät numeron syötön jälkeen</string>
@@ -231,7 +231,7 @@
     <string name="highlight_similar_marks_summary">Korosta solut, joissa on saman numeron apumerkintä kuin valitussa solussa</string>
     <string name="puzzle_lists">Pulmalistat</string>
     <string name="theme_custom_light">Muokattu vaalea teema</string>
-    <string name="pref_touched_summary">Solut \"valitsemisristissä\"</string>
+    <string name="pref_touched_summary">Solut \"valitsemisristissä\".</string>
     <string name="values_only">Korosta pelkästään samat numerot</string>
     <string name="hint_strategy_turbot_crane">Turbot - Nosturi</string>
     <string name="import_strategy_clean_name">Puhdas</string>
@@ -239,7 +239,7 @@
     <string name="hint_strategy_pointing_pair">Lukittu Kandidaatti Tyyppi 1 - Osoittava pari</string>
     <string name="no_mistakes_found">Ei havaittuja virheitä, pulma on edelleen ratkaistavissa.</string>
     <string name="hint_strategy_turbot_2_string_kite_box">⊞ Laatikko ➠ %1$s ➠ %2$s</string>
-    <string name="pref_selected_summary">Valittujen solujen kohdennusosoitin</string>
+    <string name="pref_selected_summary">Valittujen solujen kohdennusosoitin.</string>
     <string name="hint_level_4_title">strategia, numerot, solut ja toimenpiteet</string>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Ohitettiin yksi jo olemassaoleva pulma.</item>
@@ -247,7 +247,7 @@
     </plurals>
     <string name="puzzle_value_initial">Lähtöarvot</string>
     <string name="import_strategy_sync">Synkronisoi: käytä kopioidaksesi pulmia, edistystä ja historiaa</string>
-    <string name="show_mistake_counter">Näytä virhelaskuri</string>
+    <string name="show_mistake_counter">Näytä virhe- ja vinkkilaskurit</string>
     <string name="puzzle_has_multiple_solutions">Pulma on epäkelpo, koska sillä on monta ratkaisua.</string>
     <string name="puzzle_already_exists">Pulma löytyy jo kansiosta %s.</string>
     <string name="check_validity">Tarkista kelpoisuus</string>
@@ -270,7 +270,7 @@
     <string name="hint_strategy_fish_basic_2n">X-siipi</string>
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Rivi ➠ %1$s ➠ %2$s</string>
     <string name="reset_all_puzzles_confirm">Haluatko varmasti nollata kaikki pulmat tässä kansiossa?</string>
-    <string name="pref_border_summary">Solujen ja 3x3 laatikkojen rajavärit</string>
+    <string name="pref_border_summary">Solujen ja 3x3 laatikkojen rajavärit.</string>
     <string name="highlight_similar_marks">Korosta saman numeron apumerkinnät</string>
     <string name="sort_play_time">Peliaika</string>
     <string name="hint_strategy_claiming_pair">Lukittu Kandidaatti Tyyppi 2 - Valtaava pari</string>
@@ -294,7 +294,7 @@
     <string name="permission_denied">Lupa EVÄTTY</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Ei voitu käynnistää Internet-aktiviteettia. Ole hyvä ja avaa sivusto manuaalisesti: %1$s</string>
     <string name="audio_service_is_not_available">Ääni ei ole käytettävissä</string>
-    <string name="show_mistake_counter_summary">Näytä ratkaisun aikana tehtyjen virheellisten yritysten määrä.</string>
+    <string name="show_mistake_counter_summary">Näytä pulman ratkaisun aikana tehtyjen virheiden ja käytettyjen vinkkien määrä.</string>
     <string name="error_could_not_find_puzzle_in_database">Virhe: Pulmaa ei löydetty tietokannasta.</string>
     <string name="bidirectional_selection_summary">Valitsee solun arvon painettaessa ei-kirjoitettavaa solua, kun \"Sijoita solun napautuksella\" -tila on käytössä.</string>
     <string name="enable_double_marks_summary">Ottaa käyttöön kahdentyyliset apumerkinnät: Keskusta (ensisijaisena) ja Kulma (toissijaisena).</string>
@@ -437,4 +437,12 @@
     <string name="hint_strategy_unique_rectangle_type_4m">Uniikki suorakulmio tyyppi 4- (vajaa uniikki osajoukko)</string>
     <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Osajoukkosolut ➠ %1$s</string>
     <string name="changes_in_v4_4_9">- Uusia \"Vinkki\" strategioita (Uniikki suorakulmio 1-, Kaukainen kuilupari) [Rainer Popella]\n- Olemassaolevien \"Vinkki\" strategioiden parannuksia [Rainer Popella]\n- Poistettiin tarpeeton solun valinnan katoaminen numeron painamisen yhteydessä Sijoita solun napautuksella -tilassa [Bart Uliasz]\n- Käännöksien päivityksiä [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
+    <string name="with_mistakes">Virheiden kanssa</string>
+    <string name="with_hints">Vinkkien kanssa</string>
+    <string name="unsolved">Ratkaisematon</string>
+    <string name="congrats_hints">\nVinkkien määrä: %d</string>
+    <string name="dark_theme">Tumma teema</string>
+    <string name="dark_theme_colors_title">Tumman teeman värit</string>
+    <string name="custom">Mukautettu</string>
+    <string name="could_not_find_any_puzzle_matching_the_criteria">Hakuehtojen mukaisia pulmia ei löytynyt.</string>
 </resources>
