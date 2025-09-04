@@ -88,7 +88,7 @@ tasks.withType<Test> {
 
 dependencies {
 	implementation("androidx.preference:preference:1.2.1")
-	implementation("com.google.android.material:material:1.12.0")
+	implementation("com.google.android.material:material:1.13.0")
 
 	// The original net.margaritov.preference.colorpicker.ColorPickerPreference does not work
 	// with androidx.preference.Preference.
