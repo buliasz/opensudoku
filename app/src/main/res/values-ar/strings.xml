@@ -10,9 +10,7 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">سودوكو مفتوح</string>
     <string name="edit_puzzle">تحليل اللغز</string>
     <string name="version">سودوكو مفتوح الإصدار %s</string>
