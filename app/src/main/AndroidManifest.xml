@@ -103,6 +103,7 @@
 			</intent-filter>
 		</activity>
 		<activity android:name=".gui.PuzzleExportActivity"/>
+		<activity android:name=".gui.rating.PuzzleRatingActivity"/>
 		<activity android:name=".gui.SudokuPlayActivity"/>
 		<activity
 			android:name=".gui.GameSettingsActivity"
