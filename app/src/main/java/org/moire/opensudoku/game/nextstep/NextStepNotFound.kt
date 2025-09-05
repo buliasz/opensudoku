@@ -29,7 +29,10 @@ class NextStepNotFound(
 
 	init {
 		nextStepState = NextStepStates.STEP_NOT_FOUND
+		nextStepStrategyId = StrategyIds.NO_NEXT_STEP_FOUND
+		nextStepStrategyName = context.getString(R.string.hint_strategy_no_step_found)
 		nextStepText = context.getString(R.string.hint_no_step_found)
+
 	}
 
 	override fun search(): Boolean {
