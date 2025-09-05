@@ -148,6 +148,18 @@ class SudokuGame(board: SudokuBoard) {
 	}
 
 	/**
+	 * Remove number from central marks attached to the given cell.
+	 */
+	fun removeNumberFromCellCentralMarks(cell: Cell, number: Int, isManual: Boolean): Boolean {
+		val marks = cell.centralMarks.removeNumber(number)
+		if (cell.isEditable && cell.centralMarks != marks) {
+			executeCommand(EditCellCentralMarksCommand(cell, marks), isManual)
+			return true
+		}
+		return false
+	}
+
+	/**
 	 * Sets corner marks attached to the given cell.
 	 */
 	fun setCellCornerMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
