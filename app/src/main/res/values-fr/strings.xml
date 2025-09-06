@@ -242,7 +242,7 @@
     <string name="whole_cells">Surligner cellules entières</string>
     <string name="off">Désactivé</string>
     <string name="values_only">Mettre en évidence uniquement les valeurs identiques</string>
-    <string name="hint_no_step_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
+    <string name="hint_no_step_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzzle</item>
         <item quantity="many">%d puzzles</item>
