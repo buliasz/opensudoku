@@ -318,7 +318,7 @@
     <string name="whole_cells">Evidenzia le caselle intere</string>
     <string name="fill_in_valid_marks_option">Opzione di menu \"Inserisci valori validi\"</string>
     <string name="hint_level_dialog_title">Scegli il livello di suggerimento</string>
-    <string name="hint_no_step_found">Nessun passaggio trovato con le strategie implementate :-(</string>
+    <string name="hint_no_step_found">Nessun passaggio successivo trovato con le strategie implementate 😞</string>
     <string name="hint_strategy_full_house_value">⊞ Valore ➠ %1$s</string>
     <string name="hint_strategy_full_house_house">⊞ Casa ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Candidato ➠ %1$s</string>
@@ -369,4 +369,14 @@
     <string name="hint_strategy_obsolete_candidate">Candidato obsoleto</string>
     <string name="hint_add_candidate_into">✎ aggiungi il candidato %1$s in %2$s</string>
     <string name="hint_remove_candidate_from">✎ rimuovi il candidato %1$s da %2$s</string>
+    <string name="hint_strategy_no_step_found">Prossimo passo non trovato</string>
+    <string name="dark_theme">Tema scuro</string>
+    <string name="dark_theme_colors_title">Colori del tema scuro</string>
+    <string name="custom">Personalizzato</string>
+    <string name="rating">Valutazione</string>
+    <string name="rating_puzzle">Valutazione per il puzzle</string>
+    <string name="rating_puzzle_name">Valutazione puzzle ➠ %1$s</string>
+    <string name="rating_stop_after_n_steps">Processo di valutazione interrotto dopo %1$s passi!</string>
+    <string name="rating_used_strategies">Strategie usate ➠</string>
+    <string name="cells_solved_of">%1$s celle risolte di %2$s</string>
 </resources>
