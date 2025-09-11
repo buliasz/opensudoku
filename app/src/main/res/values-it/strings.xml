@@ -364,7 +364,7 @@
     <string name="with_mistakes">Con errori</string>
     <string name="with_hints">Con suggerimenti</string>
     <string name="unsolved">Non risolto</string>
-    <string name="congrats_hints">\nConteggio suggerimenti: %d</string>
+    <string name="congrats_hints">\nUtilizzo dei suggerimenti: %d punti</string>
     <string name="hint_strategy_missing_candidate_note">I tuoi segni a matita primari sono validi?</string>
     <string name="hint_strategy_obsolete_candidate">Candidato obsoleto</string>
     <string name="hint_add_candidate_into">✎ aggiungi il candidato %1$s in %2$s</string>
