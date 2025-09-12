@@ -56,7 +56,7 @@
     <string name="restart">Spiel neu starten</string>
     <string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst!</string>
     <string name="congrats_duration">\nDauer: %s</string>
-    <string name="congrats_mistakes">\nAnzahl der Fehler: %d</string>
+    <string name="congrats_mistakes">\nAnzahl Fehler: %d</string>
     <string name="restart_confirm">Möchten Sie dieses Spiel wirklich neu starten?</string>
     <string name="well_done">Gut gemacht!</string>
     <string name="clear_all_marks_confirm">Möchten Sie wirklich alle Kandidaten löschen?</string>
@@ -448,8 +448,9 @@
     <string name="with_mistakes">Mit Fehlern</string>
     <string name="with_hints">Mit Hinweisen</string>
     <string name="unsolved">Ungelöst</string>
-    <string name="congrats_hints">\nHinweis-Zähler : %d</string>
+    <string name="congrats_hints">\nHinweisnutzung : %d Punkte</string>
     <string name="dark_theme">Dunkles Design</string>
     <string name="dark_theme_colors_title">Dunkles Design Farben</string>
     <string name="custom">Benutzer</string>
+    <string name="changes_in_v4_4_9">- New \"Hint\" strategies (Unique Rectangle 1-, Chute Remote Pair) [Rainer Popella]\n- Existing \"Hint\" strategies improvements [Rainer Popella]\n- Removed unnecessary cell deselection on digit press in Insert On Tap mode [Bart Uliasz]\n- Translations updates [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
 </resources>

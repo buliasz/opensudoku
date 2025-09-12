@@ -104,7 +104,7 @@
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %s</string>
     <string name="congrats_mistakes">\nMistake count: %d</string>
-    <string name="congrats_hints">\nHints count: %d</string>
+    <string name="congrats_hints">\nHint usage: %d points</string>
     <string name="restart_confirm">Are you sure you want to restart this game?</string>
     <string name="well_done">Well done!</string>
     <string name="clear_all_marks_confirm">Are you sure you want to clear all pencil marks?</string>
