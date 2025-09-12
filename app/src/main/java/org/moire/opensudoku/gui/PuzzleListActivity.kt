@@ -75,7 +75,7 @@ class PuzzleListActivity : ThemedActivity() {
 		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
 		val settings = GameSettings(applicationContext)
-		listFilter = PuzzleListFilter().apply {
+		listFilter = PuzzleListFilter(this).apply {
 			showStateNotStarted = settings.isShowNotStarted
 			showStatePlaying = settings.isShowPlaying
 			showStateCompleted = settings.isShowCompleted
@@ -370,11 +370,11 @@ class PuzzleListActivity : ThemedActivity() {
 	}
 
 	private fun updateFilterStatus() {
-		if (listFilter.showStateCompleted && listFilter.showStateNotStarted && listFilter.showStatePlaying) {
-			filterStatus.visibility = View.GONE
-		} else {
+		if (listFilter.anyActive) {
 			filterStatus.text = getString(R.string.filter_active, listFilter)
 			filterStatus.visibility = View.VISIBLE
+		} else {
+			filterStatus.visibility = View.GONE
 		}
 	}
 
