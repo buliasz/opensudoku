@@ -210,6 +210,36 @@ abstract class NextStep( private val context: Context ) {
 	 */
 	abstract fun search(): Boolean
 
+
+	/** getNextStepSignature
+	 * This function return a signature for the next step.
+	 * The signature can be used to checked if a new next step was found.
+	 */
+	fun getNextStepSignature(): String {
+		var signature = ""
+		// strategy
+		signature += "%03d".format(nextStepState.ordinal)
+		signature += " "
+		// set value
+		val setValues = nextStepActionSetValues.keys.sorted()
+		for (setValue in setValues)
+		{
+			signature += getCellsGridAddress( nextStepActionSetValues[setValue]!!.toList() )
+			signature += "={$setValue}"
+			if (setValue != setValues.last()) signature += " "
+		}
+		// remove candidate
+		val actionCandidates = nextStepActionRemoveCandidates.keys.sorted()
+		for (actionCandidate in actionCandidates)
+		{
+			signature += getCellsGridAddress( nextStepActionRemoveCandidates[actionCandidate]!!.toList() )
+			signature += "-{$actionCandidate}"
+			if (actionCandidate != actionCandidates.last()) signature += " "
+		}
+		return signature
+	}
+
+
 	/** getNextStepSetValuesAsText
 	 * This function convert the action list to set values to text.
 	*/

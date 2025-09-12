@@ -162,7 +162,7 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 				"${PuzzlesColumn.STATE} INTEGER," +							// 3
 				"${PuzzlesColumn.TIME} INTEGER," +							// 4
 				"${PuzzlesColumn.MISTAKE_COUNTER} INTEGER DEFAULT NULL," +	// 5
-				"${PuzzlesColumn.HINT_COUNTER} INTEGER DEFAULT NULL," +		// 6
+				"${PuzzlesColumn.HINT_USAGE} INTEGER DEFAULT NULL," +		// 6
 				"${PuzzlesColumn.LAST_PLAYED} INTEGER," +					// 7
 				"${PuzzlesColumn.ORIGINAL_VALUES} Text NOT NULL," +			// 8
 				"${PuzzlesColumn.CELLS_DATA} Text," +						// 9
@@ -190,7 +190,10 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 				db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME ADD COLUMN ${PuzzlesColumn.MISTAKE_COUNTER} INTEGER DEFAULT NULL;")
 			}
 			if (oldVersion < 13) {
-				db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME ADD COLUMN ${PuzzlesColumn.HINT_COUNTER} INTEGER DEFAULT NULL;")
+				db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME ADD COLUMN hint_counter INTEGER DEFAULT NULL;")
+			}
+			if (oldVersion < 14) {
+				db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME RENAME COLUMN hint_counter TO ${PuzzlesColumn.HINT_USAGE};")
 			}
 		}
 	}
@@ -248,7 +251,7 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 			put(PuzzlesColumn.CREATED.nme, 0)
 			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
 			put(PuzzlesColumn.MISTAKE_COUNTER.nme, 0)
-			put(PuzzlesColumn.HINT_COUNTER.nme, 0)
+			put(PuzzlesColumn.HINT_USAGE.nme, 0)
 			put(PuzzlesColumn.TIME.nme, 0)
 			put(PuzzlesColumn.ORIGINAL_VALUES.nme, originalValues)
 			put(PuzzlesColumn.USER_NOTE.nme, "")

@@ -24,6 +24,9 @@ class PuzzleRatingTaskParams {
 	 */
 	var puzzleId: Long? = null
 
+	/**
+	 * Used as text general container, not only for the file name
+	 */
 	var fileName: String? = null
 
 }

@@ -232,7 +232,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.MISTAKE_COUNTER} IS NULL OR ${PuzzlesColumn.MISTAKE_COUNTER} > 0)"
 		}
 		if (filter.withHints) {
-			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.HINT_COUNTER} IS NULL OR ${PuzzlesColumn.HINT_COUNTER} > 0)"
+			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_NOT_STARTED} AND (${PuzzlesColumn.HINT_USAGE} IS NULL OR ${PuzzlesColumn.HINT_USAGE} > 0)"
 		}
 
 		val query = "SELECT ${PuzzlesColumn.ID} FROM $PUZZLES_TABLE_NAME WHERE $where ORDER BY RANDOM() LIMIT 1"
@@ -260,7 +260,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			put(PuzzlesColumn.LAST_PLAYED.nme, 0)
 			put(PuzzlesColumn.STATE.nme, SudokuGame.GAME_STATE_NOT_STARTED)
 			put(PuzzlesColumn.MISTAKE_COUNTER.nme, 0)
-			put(PuzzlesColumn.HINT_COUNTER.nme, 0)
+			put(PuzzlesColumn.HINT_USAGE.nme, 0)
 			put(PuzzlesColumn.TIME.nme, 0)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
@@ -313,7 +313,7 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		lastPlayed = rawGameData.lastPlayed
 		state = rawGameData.state
 		mistakeCounter = rawGameData.mistakeCounter
-		hintCounter = rawGameData.hintCounter
+		hintUsage = rawGameData.hintCounter
 		playingDuration = rawGameData.playingDuration
 		userNote = rawGameData.userNote
 		folderId = rawGameData.folderId
@@ -331,7 +331,7 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			state = cursor.getInt(PuzzlesColumn.STATE.cid),
 			playingDuration = cursor.getLong(PuzzlesColumn.TIME.cid),
 			mistakeCounter = cursor.getIntOrNull(PuzzlesColumn.MISTAKE_COUNTER.cid),
-			hintCounter = cursor.getIntOrNull(PuzzlesColumn.HINT_COUNTER.cid),
+			hintCounter = cursor.getIntOrNull(PuzzlesColumn.HINT_USAGE.cid),
 			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.cid),
 			cellsData = cursor.getString(cellsDataColumnIndex),
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",

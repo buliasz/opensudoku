@@ -41,6 +41,7 @@ import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.HintLevelDialogFragment
@@ -88,7 +89,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 	private var bellEnabled: Boolean = false
 		set(newValue) {
-			if (newValue == true && isAudioAvailable == null) {
+			if (newValue && isAudioAvailable == null) {
 				isAudioAvailable = false
 				audioService = audioService ?: getSystemService(AUDIO_SERVICE) as? AudioManager
 				audioService?.apply {
@@ -106,6 +107,13 @@ class SudokuPlayActivity : ThemedActivity() {
 				field = newValue
 			}
 		}
+
+	/** nextStepLastHintLevel & nextStepLastSignature
+	 * Both variables are used to store level and signature of the next step.
+	 * The content are used to control the behavior of the counter "hint usage"
+	 */
+	private var nextStepLastHintLevel = HintLevels.LEVEL1
+	private var nextStepLastSignature = ""
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -256,7 +264,9 @@ class SudokuPlayActivity : ThemedActivity() {
 			titleId = R.string.well_done
 		}).apply { registerPositiveButtonCallback(this@SudokuPlayActivity, ::finish) }
 
+		// HINT - next step
 		HintLevelDialogFragment.setListener(this) { checkedItemIndex ->
+			// get hint level
 			val hintLevelTitle = resources.getStringArray(R.array.hint_level_title_list)[checkedItemIndex]
 			val hintLevel = when(hintLevelTitle) {
 				getString(R.string.hint_level_1_title) -> HintLevels.LEVEL1
@@ -265,10 +275,38 @@ class SudokuPlayActivity : ThemedActivity() {
 				getString(R.string.hint_level_4_title) -> HintLevels.LEVEL4
 				else -> HintLevels.LEVEL4
 			}
+			// try to get a next step
 			val nextStepHint = NextStepHint(applicationContext, game.board, hintLevel)
+			// get the result of the search for a next step
 			val nextStep = nextStepHint.getNextStepHint()
 			highlightCellsAndSelectFirst(nextStep.cellsToHighlight)
-			game.hintCounter = game.hintCounter?.plus(1)
+			// hint usage
+			if (nextStep.nextStepStrategyId == StrategyIds.NO_NEXT_STEP_FOUND) {
+				// no_step_found will not increase the counter
+				nextStepLastHintLevel = HintLevels.LEVEL1
+				nextStepLastSignature = ""
+			} else {
+				if (game.hintUsage == null) game.hintUsage = 0
+				var hintUsage = game.hintUsage!!
+				val nextStepSignature = nextStep.getNextStepSignature()
+				if ( nextStepSignature == nextStepLastSignature) {
+					// same next step found as before
+					if (hintLevel > nextStepLastHintLevel) {
+						// hint level is higher, the usage counter will be increased
+						// only by the delta depending on the hint level last and current
+						hintUsage += (hintLevel.getHintUsageValue()
+							- nextStepLastHintLevel.getHintUsageValue())
+						nextStepLastHintLevel = hintLevel
+					}
+				} else {
+					// new next step, the counter will be increased depending on the hint level
+					hintUsage += hintLevel.getHintUsageValue()
+					nextStepLastHintLevel = hintLevel
+					nextStepLastSignature = nextStepSignature
+				}
+				game.hintUsage = hintUsage
+			}
+			// show the next step message
 			NextStepHintDialogFragment().showMessage(supportFragmentManager, nextStep.nextStepText)
 		}
 		NextStepHintDialogFragment.onDialogFinished = ::disableHighlight
@@ -596,7 +634,7 @@ class SudokuPlayActivity : ThemedActivity() {
 			if (isShowTime) message += getString(R.string.congrats_duration, playingDurationFormatter.format(viewModel.game?.playingDuration ?: 0))
 			if (isShowMistakeCounter) message = message +
 					(viewModel.game?.mistakeCounter?.let { getString(R.string.congrats_mistakes, it) } ?: "") +
-					(viewModel.game?.hintCounter?.let { getString(R.string.congrats_hints, it) } ?: "" )
+					(viewModel.game?.hintUsage?.let { getString(R.string.congrats_hints, it) } ?: "" )
 			puzzleSolvedDialog.show(supportFragmentManager, message)
 		}
 	}
