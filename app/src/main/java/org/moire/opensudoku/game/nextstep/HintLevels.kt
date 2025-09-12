@@ -32,6 +32,16 @@ package org.moire.opensudoku.game.nextstep
  *
  */
 enum class HintLevels() {
-	LEVEL1, LEVEL2,	LEVEL3,	LEVEL4,
+	LEVEL1, LEVEL2,	LEVEL3,	LEVEL4;
+
+	fun getHintUsageValue(): Int {
+		return when (this) {
+			LEVEL1 -> 1
+			LEVEL2 -> 2
+			LEVEL3 -> 4
+			LEVEL4 -> 8
+		}
+	}
+
 }
 
