@@ -32,7 +32,13 @@ class SudokuGame(board: SudokuBoard) {
 	var created: Long = 0
 	var state: Int
 	var mistakeCounter: Int? = 0
-	var hintCounter: Int? = 0
+
+	/** hintUsage
+	 * This variable is used to count the usage of the hint function to get a next step.
+	 * Depending on the hint level the count will increased by 1,2,4 or 8.
+	 * 1 -> only the strategy name ... 8 -> the complete solution including the needed actions
+	 */
+	var hintUsage: Int? = 0
 	var userNote: String = ""
 	private var isSolverUsed = false
 	internal var isRemoveMarksOnEntry = true
@@ -89,7 +95,7 @@ class SudokuGame(board: SudokuBoard) {
 				put(PuzzlesColumn.LAST_PLAYED.nme, lastPlayed)
 				put(PuzzlesColumn.STATE.nme, state)
 				put(PuzzlesColumn.MISTAKE_COUNTER.nme, mistakeCounter)
-				put(PuzzlesColumn.HINT_COUNTER.nme, hintCounter)
+				put(PuzzlesColumn.HINT_USAGE.nme, hintUsage)
 				put(PuzzlesColumn.TIME.nme, playingDuration)
 				put(PuzzlesColumn.USER_NOTE.nme, userNote)
 				put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
@@ -203,7 +209,7 @@ class SudokuGame(board: SudokuBoard) {
 	 */
 	fun start() {
 		mistakeCounter = 0
-		hintCounter = 0
+		hintUsage = 0
 		state = GAME_STATE_PLAYING
 		resume()
 	}
@@ -282,7 +288,7 @@ class SudokuGame(board: SudokuBoard) {
 		commandStack = CommandStack(board)
 		board.validateAllCells()
 		mistakeCounter = 0
-		hintCounter = 0
+		hintUsage = 0
 		playingDuration = 0
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED
