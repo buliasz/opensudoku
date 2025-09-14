@@ -10,7 +10,7 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.puzzle_edit
 
 import android.content.ClipData
 import android.content.ClipDescription
@@ -32,6 +32,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.gui.Tag
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel

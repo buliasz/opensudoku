@@ -10,7 +10,7 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.puzzle_list
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -33,6 +33,16 @@ import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.gui.DbKeeperViewModel
+import org.moire.opensudoku.gui.screen.folder_list.FolderListActivity
+import org.moire.opensudoku.gui.screen.GameSettingsActivity
+import org.moire.opensudoku.gui.screen.puzzle_edit.PuzzleEditActivity
+import org.moire.opensudoku.gui.screen.PuzzleExportActivity
+import org.moire.opensudoku.gui.screen.game_play.SudokuPlayActivity
+import org.moire.opensudoku.gui.screen.SudokuScanActivity
+import org.moire.opensudoku.gui.SuidGenerator3F
+import org.moire.opensudoku.gui.Tag
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.CopyToClpDialogFragment
 import org.moire.opensudoku.gui.fragments.DeletePuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.EditUserNoteDialogFragment

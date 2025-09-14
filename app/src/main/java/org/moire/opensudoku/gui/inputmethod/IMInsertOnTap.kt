@@ -32,7 +32,7 @@ import org.moire.opensudoku.gui.SudokuBoardView
  * This class represents following type of number input workflow: Number buttons are displayed
  * in the sidebar, user selects one number and then fill values by tapping the cells.
  */
-class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
+open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 	/**
 	 * If set to true, buttons for numbers, which occur in [SudokuBoard]
 	 * more than [SudokuBoard.SUDOKU_SIZE]-times, will be highlighted.
@@ -44,15 +44,20 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 	// without re-implementing all the drawables, and they would require a custom parent layout
 	// to work properly in a ConstraintLayout, so it's simpler and more consistent in the UI to
 	// handle the toggle logic in the code here.
-	private lateinit var clearButton: MaterialButton
-	private lateinit var enterNumberButton: MaterialButton
+	protected lateinit var clearButton: MaterialButton
+	protected lateinit var enterNumberButton: MaterialButton
 	internal var onSelectedNumberChangedListener: ((Int) -> Unit)? = null
 	override var switchModeButton: Button? = null
 	override var centralMarksButton: MaterialButton? = null
 	override var cornerMarksButton: MaterialButton? = null
 
 	private val numberButtonClicked = View.OnClickListener { v: View ->
-		controlPanel.selectedNumber = v.tag as Int
+		val newValue = v.tag as Int
+		if (controlPanel.selectedNumber != newValue) {
+			controlPanel.selectedNumber = newValue
+		} else {
+			controlPanel.selectedNumber = 0
+		}
 		onSelectedNumberChanged()
 		update()
 	}
@@ -82,30 +87,32 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 
 	override fun createControlPanelView(abbrName: String): View {
 		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-		val imPanelView = inflater.inflate(R.layout.im_insert_on_tap, parent, false)
-		val numberButtons = HashMap<Int, NumberButton>()
-		numberButtons[1] = imPanelView.findViewById(R.id.button_1)
-		numberButtons[2] = imPanelView.findViewById(R.id.button_2)
-		numberButtons[3] = imPanelView.findViewById(R.id.button_3)
-		numberButtons[4] = imPanelView.findViewById(R.id.button_4)
-		numberButtons[5] = imPanelView.findViewById(R.id.button_5)
-		numberButtons[6] = imPanelView.findViewById(R.id.button_6)
-		numberButtons[7] = imPanelView.findViewById(R.id.button_7)
-		numberButtons[8] = imPanelView.findViewById(R.id.button_8)
-		numberButtons[9] = imPanelView.findViewById(R.id.button_9)
+		val imPanelView = inflater.inflate(R.layout.im_keypad, parent, false)
+
 		val colorValueText: ColorStateList = makeTextColorStateList(boardView)
 		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
-		for ((key, button) in numberButtons) {
-			button.run {
-				tag = key
-				setOnClickListener(numberButtonClicked)
-				showNumbersPlaced = this@IMInsertOnTap.controlPanel.showDigitCount
-				enableAllNumbersPlaced = this@IMInsertOnTap.controlPanel.highlightCompletedValues
-				backgroundTintList = colorBackground
-				setTextColor(colorValueText)
+
+		digitButtons = HashMap<Int, NumberButton>().also { numberButtons ->
+			numberButtons[1] = imPanelView.findViewById(R.id.button_1)
+			numberButtons[2] = imPanelView.findViewById(R.id.button_2)
+			numberButtons[3] = imPanelView.findViewById(R.id.button_3)
+			numberButtons[4] = imPanelView.findViewById(R.id.button_4)
+			numberButtons[5] = imPanelView.findViewById(R.id.button_5)
+			numberButtons[6] = imPanelView.findViewById(R.id.button_6)
+			numberButtons[7] = imPanelView.findViewById(R.id.button_7)
+			numberButtons[8] = imPanelView.findViewById(R.id.button_8)
+			numberButtons[9] = imPanelView.findViewById(R.id.button_9)
+			for ((key, button) in numberButtons) {
+				button.run {
+					tag = key
+					setOnClickListener(numberButtonClicked)
+					showNumbersPlaced = this@IMInsertOnTap.controlPanel.showDigitCount
+					enableAllNumbersPlaced = this@IMInsertOnTap.controlPanel.highlightCompletedValues
+					backgroundTintList = colorBackground
+					setTextColor(colorValueText)
+				}
 			}
 		}
-		digitButtons = numberButtons
 
 		clearButton = imPanelView.findViewById<MaterialButton>(R.id.button_clear).apply {
 			tag = 0
@@ -138,7 +145,7 @@ class IMInsertOnTap(val parent: ViewGroup) : InputMethod() {
 			isVisible = this@IMInsertOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
-		switchModeButton = imPanelView.findViewById<Button>(R.id.single_number_switch_input_mode).apply {
+		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
 			setTextColor(colorValueText)

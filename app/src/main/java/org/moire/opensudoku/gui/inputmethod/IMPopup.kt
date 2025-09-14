@@ -24,8 +24,11 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.gui.NumberButton
 
-class IMPopup(val parent: ViewGroup) : InputMethod() {
+class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
+
+	private var highlightKeypadButtons: MutableMap<Int, NumberButton>? = null
 
 	/**
 	 * If set to true, buttons for numbers, which occur in [SudokuBoard]
@@ -51,7 +54,6 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		if (value != -1) {
 			val newValue = if (value == selectedCell.value) 0 else value
 			game.setCellValue(selectedCell, newValue, !manualRecorded)
-			boardView.highlightedValue = newValue
 		}
 	}
 
@@ -75,6 +77,7 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 
 	override fun onActivated() {
 		boardView.autoHideTouchedCellHint = false
+		update()
 	}
 
 	override fun onDeactivated() {
@@ -82,6 +85,20 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 	}
 
 	override fun update() {
+		val valuesUseCount = game.board.valuesUseCount
+		highlightKeypadButtons?.values?.forEach { button ->
+			val tag = button.tag as Int
+			if (controlPanel.selectedNumber == tag) {
+				button.isChecked = true
+				button.requestFocus()
+			} else {
+				button.isChecked = false
+			}
+
+			// Update the count of numbers placed
+			button.setNumbersPlaced(valuesUseCount[tag])
+		}
+		boardView.highlightedValue = if (boardView.isReadOnlyPreview) 0 else controlPanel.selectedNumber
 	}
 
 	override fun onCellTapped(cell: Cell) {
@@ -99,11 +116,6 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		}
 	}
 
-	override fun onCellSelected(cell: Cell?) {
-		super.onCellSelected(cell)
-		boardView.highlightedValue = cell?.value ?: 0
-	}
-
 	override fun onPause() {
 		// release dialog resource (otherwise WindowLeaked exception is logged)
 		editCellDialog?.cancel()
@@ -117,16 +129,27 @@ class IMPopup(val parent: ViewGroup) : InputMethod() {
 		get() = context.getString(R.string.popup_abbr)
 
 	override fun createControlPanelView(abbrName: String): View {
-		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-		val imPanelView = inflater.inflate(R.layout.im_popup, parent, false)
+		val imPanelView = super.createControlPanelView(abbrName)
+		highlightKeypadButtons = digitButtons!!.toMutableMap() // copy map as it will be overwritten by popup dialog later
 
-		switchModeButton = imPanelView.findViewById<Button>(R.id.popup_switch_input_mode).apply {
+		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
 			setTextColor(makeTextColorStateList(boardView))
 			backgroundTintList = makeBackgroundColorStateList(boardView)
 		}
+		imPanelView.findViewById<MaterialButton>(R.id.enter_number).hide()
+		imPanelView.findViewById<MaterialButton>(R.id.central_mark).hide()
+		imPanelView.findViewById<MaterialButton>(R.id.corner_mark).hide()
+		imPanelView.findViewById<MaterialButton>(R.id.button_clear).hide()
 
 		return imPanelView
 	}
+}
+
+// Extension function to hide element but preserve it's space. Changing .isVisible for whole row/column makes reuse the space by other cells grid layout,
+// this way we prevent it.
+private fun MaterialButton.hide() {
+	isEnabled = false
+	alpha = 0.0.toFloat()
 }

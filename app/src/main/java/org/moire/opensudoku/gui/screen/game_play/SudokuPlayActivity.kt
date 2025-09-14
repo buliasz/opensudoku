@@ -12,7 +12,7 @@
  */
 @file:Suppress("HardCodedStringLiteral")
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.game_play
 
 import android.content.ComponentName
 import android.content.Intent
@@ -42,7 +42,10 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.gui.screen.GameSettingsActivity
+import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.HintLevelDialogFragment
 import org.moire.opensudoku.gui.fragments.NextStepHintDialogFragment

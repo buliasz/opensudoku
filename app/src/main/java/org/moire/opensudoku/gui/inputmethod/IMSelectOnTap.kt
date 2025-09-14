@@ -99,7 +99,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 
 	override fun createControlPanelView(abbrName: String): View {
 		val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-		val imPanelView = inflater.inflate(R.layout.im_select_on_tap, parent, false)
+		val imPanelView = inflater.inflate(R.layout.im_keypad, parent, false)
 
 		val numberButtons = HashMap<Int, NumberButton>()
 		numberButtons[1] = imPanelView.findViewById(R.id.button_1)
@@ -155,7 +155,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			isVisible = this@IMSelectOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
-		switchModeButton = imPanelView.findViewById<Button>(R.id.sot_switch_input_mode).apply {
+		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
 			setTextColor(colorValueText)

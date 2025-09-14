@@ -10,7 +10,7 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.folder_list
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -18,7 +18,6 @@ import android.content.ComponentName
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -46,6 +45,14 @@ import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import kotlin.getValue
 import androidx.core.net.toUri
+import org.moire.opensudoku.gui.screen.title.Changelog
+import org.moire.opensudoku.gui.DbKeeperViewModel
+import org.moire.opensudoku.gui.screen.GameSettingsActivity
+import org.moire.opensudoku.gui.screen.PuzzleExportActivity
+import org.moire.opensudoku.gui.screen.PuzzleImportActivity
+import org.moire.opensudoku.gui.Tag
+import org.moire.opensudoku.gui.ThemedActivity
+import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListActivity
 
 const val storagePermissionCode = 1
 
@@ -86,7 +93,7 @@ class FolderListActivity : ThemedActivity() {
 
 		aboutDialog = AboutDialogFragment()
 
-		importLauncher = PuzzleImportActivity.register(this)
+		importLauncher = PuzzleImportActivity.Companion.register(this)
 
 		viewModel.initDb(true) { db ->
 			AddFolderDialogFragment.setListener(this@FolderListActivity) { newFolderName ->
@@ -111,7 +118,7 @@ class FolderListActivity : ThemedActivity() {
 		}
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
-		Changelog.showOnFirstRun(this)
+		Changelog.Companion.showOnFirstRun(this)
 	}
 
 	@SuppressLint("UnsafeImplicitIntentLaunch")

@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2025 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.title
 
 import android.app.Dialog
 import android.content.Context
@@ -20,6 +20,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import org.moire.opensudoku.R
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.utils.AndroidUtils
 
 class Changelog : DialogFragment() {

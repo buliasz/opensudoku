@@ -21,7 +21,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.HintsQueue
+import org.moire.opensudoku.gui.screen.game_play.HintsQueue
 import org.moire.opensudoku.gui.SudokuBoardView
 import java.util.Collections
 

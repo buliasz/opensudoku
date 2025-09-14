@@ -25,7 +25,7 @@ import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
 import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.FolderTaskModel
+import org.moire.opensudoku.gui.screen.folder_list.FolderTaskModel
 import org.moire.opensudoku.gui.Tag
 import org.xmlpull.v1.XmlSerializer
 import java.io.BufferedWriter

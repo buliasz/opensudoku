@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?><!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2024 by original authors.
+  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
   ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
+  ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+  ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
   ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
+  ~ This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -44,10 +39,10 @@
 				<category android:name="android.intent.category.LAUNCHER"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".gui.FolderListActivity"/>
-		<activity android:name=".gui.PuzzleListActivity"/>
+		<activity android:name=".gui.screen.folder_list.FolderListActivity"/>
+		<activity android:name=".gui.screen.puzzle_list.PuzzleListActivity"/>
 		<activity
-			android:name=".gui.PuzzleEditActivity"
+			android:name=".gui.screen.puzzle_edit.PuzzleEditActivity"
 			android:exported="false"
 			android:label="@string/edit_puzzle"
 			>
@@ -58,10 +53,8 @@
 				<category android:name="android.intent.category.DEFAULT"/>
 			</intent-filter>
 		</activity>
-		<activity
-			android:name=".gui.PuzzleImportActivity"
-			android:exported="false"
-			>
+		<activity android:name=".gui.screen.PuzzleImportActivity"
+			android:exported="true">
 			<intent-filter>
 				<category android:name="android.intent.category.DEFAULT"/>
 				<category android:name="android.intent.category.BROWSABLE"/>
@@ -102,11 +95,11 @@
 				<data android:mimeType="*/*"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".gui.PuzzleExportActivity"/>
+		<activity android:name=".gui.screen.PuzzleExportActivity"/>
 		<activity android:name=".gui.rating.PuzzleRatingActivity"/>
-		<activity android:name=".gui.SudokuPlayActivity"/>
+		<activity android:name=".gui.screen.game_play.SudokuPlayActivity"/>
 		<activity
-			android:name=".gui.GameSettingsActivity"
+			android:name=".gui.screen.GameSettingsActivity"
 			android:label="@string/game_settings"
 			/>
 	</application>

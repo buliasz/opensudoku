@@ -10,7 +10,7 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.game_play
 
 import android.content.Context
 import android.content.DialogInterface
@@ -18,6 +18,7 @@ import android.content.SharedPreferences
 import androidx.appcompat.app.AlertDialog
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.ThemedActivity
 import java.util.LinkedList
 import java.util.Queue
 

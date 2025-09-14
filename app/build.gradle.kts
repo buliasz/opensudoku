@@ -88,6 +88,7 @@ tasks.withType<Test> {
 
 dependencies {
 	implementation("androidx.preference:preference:1.2.1")
+	implementation("androidx.gridlayout:gridlayout:1.1.0")
 	implementation("com.google.android.material:material:1.13.0")
 
 	// The original net.margaritov.preference.colorpicker.ColorPickerPreference does not work
@@ -97,7 +98,7 @@ dependencies {
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
 	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
 
-	testImplementation(kotlin("test"))
+	testImplementation("org.jetbrains.kotlin:kotlin-test:2.2.20")
 	testImplementation("io.kotest:kotest-assertions-core:6.0.3")
 
 	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")

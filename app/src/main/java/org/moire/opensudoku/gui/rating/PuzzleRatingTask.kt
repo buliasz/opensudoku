@@ -21,7 +21,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.FolderTaskModel
+import org.moire.opensudoku.gui.screen.folder_list.FolderTaskModel
 import org.moire.opensudoku.gui.SuidGenerator3F
 
 class PuzzleRatingTask(val puzzleRatingParams: PuzzleRatingTaskParams) : FolderTaskModel() {

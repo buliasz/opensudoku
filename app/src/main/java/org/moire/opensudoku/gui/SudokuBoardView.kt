@@ -31,6 +31,7 @@ import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.screen.game_play.Timer
 import org.moire.opensudoku.utils.splitToN
 import kotlin.math.min
 import kotlin.math.roundToInt

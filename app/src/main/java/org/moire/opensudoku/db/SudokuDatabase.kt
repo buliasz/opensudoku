@@ -26,8 +26,8 @@ import androidx.core.database.getIntOrNull
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.gui.PuzzleListFilter
-import org.moire.opensudoku.gui.RandomPuzzleFilter
+import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListFilter
+import org.moire.opensudoku.gui.screen.title.RandomPuzzleFilter
 import java.io.Closeable
 import java.time.Instant
 import java.util.LinkedList
@@ -224,7 +224,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	 */
 	@Suppress("SameReturnValue", "HardCodedStringLiteral")
 	internal fun getRandomPuzzleID(filter: RandomPuzzleFilter): Long? {
-		var where = "TRUE"
+		var where = "1=1"
 		if (filter.unsolved) {
 			where += " AND ${PuzzlesColumn.STATE} != ${SudokuGame.GAME_STATE_COMPLETED}"
 		}

@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen
 
 import android.content.Intent
 import android.net.Uri
@@ -28,10 +28,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.ALL_IDS
+import org.moire.opensudoku.gui.Tag
+import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.exporting.ExportTask
 import org.moire.opensudoku.gui.exporting.ExportTaskParams
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
+import org.moire.opensudoku.gui.screen.folder_list.FolderTaskViewModel
 import org.moire.opensudoku.utils.getFileName
 import java.io.FileNotFoundException
 import java.util.Date
