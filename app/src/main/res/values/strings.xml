@@ -430,7 +430,7 @@
     <string name="hint_strategy_remote_pair_houses"> ⊞ Chain houses ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain"> ⊞ Chain cells ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells"> ⊞ Remote pair ➠ %1$s</string>
-    <string name="hint_strategy_bug">BUG</string>
+    <string name="hint_strategy_bug">BUG (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell"> ⊞ Cell ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved"> ⊞ Cells involved ➠ %1$s</string>
