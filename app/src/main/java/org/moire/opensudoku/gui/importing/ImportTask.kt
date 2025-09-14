@@ -16,7 +16,7 @@ package org.moire.opensudoku.gui.importing
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.moire.opensudoku.gui.FolderTaskModel
+import org.moire.opensudoku.gui.screen.folder_list.FolderTaskModel
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.FolderInfo
@@ -129,7 +129,7 @@ enum class ImportStrategyTypes(val value: Int) {
  * 1) Subclass this class. Any input parameters specific for your import should be put in constructor of your class.
  * 2) In [.processImport] method process your data source (parse file or maybe download data from some other source) and save puzzles by calling [.importFolder]
  * and [.importGame] methods. Note that `importFolder` must be called first, otherwise `importGame` doesn't know where to put puzzles.
- * 3) Add code to [org.moire.opensudoku.gui.PuzzleImportActivity] which creates instance of your new class and passes it input parameters.
+ * 3) Add code to [org.moire.opensudoku.gui.screen.PuzzleImportActivity] which creates instance of your new class and passes it input parameters.
  */
 abstract class ImportTask(var importStrategy: ImportStrategyTypes) : FolderTaskModel() {
 	protected lateinit var database: SudokuDatabase

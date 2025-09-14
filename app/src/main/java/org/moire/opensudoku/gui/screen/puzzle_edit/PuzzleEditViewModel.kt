@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.puzzle_edit
 
 import android.app.Application
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +20,8 @@ import kotlinx.coroutines.flow.update
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.DbKeeperViewModel
+import org.moire.opensudoku.gui.SuidGenerator3F
 import java.time.Instant
 
 data class PuzzleEditUiState(

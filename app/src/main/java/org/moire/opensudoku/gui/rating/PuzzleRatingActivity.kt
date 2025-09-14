@@ -23,7 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.ALL_IDS
-import org.moire.opensudoku.gui.FolderTaskViewModel
+import org.moire.opensudoku.gui.screen.folder_list.FolderTaskViewModel
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams

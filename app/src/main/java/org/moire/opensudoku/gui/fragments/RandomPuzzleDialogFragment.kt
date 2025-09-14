@@ -24,7 +24,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
-import org.moire.opensudoku.gui.RandomPuzzleFilter
+import org.moire.opensudoku.gui.screen.title.RandomPuzzleFilter
 
 class RandomPuzzleDialogFragment : DialogFragment() {
 	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {

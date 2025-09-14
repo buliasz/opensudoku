@@ -19,7 +19,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
-import org.moire.opensudoku.gui.PuzzleListSorter
+import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import androidx.core.content.edit

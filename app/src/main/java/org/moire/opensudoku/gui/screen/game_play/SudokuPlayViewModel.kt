@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.game_play
 
 import android.app.Application
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.update
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.DbKeeperViewModel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
 
 data class SudokuPlayUiState(

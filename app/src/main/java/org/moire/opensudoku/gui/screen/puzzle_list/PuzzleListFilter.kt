@@ -10,7 +10,7 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.puzzle_list
 
 import android.content.Context
 import org.moire.opensudoku.R

@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.folder_list
 
 import android.app.Application
 import android.content.Context
@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.moire.opensudoku.gui.DbKeeperViewModel
 
 const val progressUpdateIntervalMs: Long = 300
 

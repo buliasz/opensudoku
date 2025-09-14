@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen.puzzle_list
 
 import android.R.attr.colorError
 import android.annotation.SuppressLint
@@ -33,6 +33,9 @@ import org.moire.opensudoku.db.extractSudokuGameFromRawData
 import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
+import org.moire.opensudoku.gui.screen.game_play.PlayingDurationFormat
+import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.gui.SuidGenerator3F
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
 import org.moire.opensudoku.utils.addAll

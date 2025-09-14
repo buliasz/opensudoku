@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui
+package org.moire.opensudoku.gui.screen
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -32,6 +32,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuBoard.Companion.SUDOKU_SIZE
 import org.moire.opensudoku.game.SudokuBoard.Companion.fromArray
 import org.moire.opensudoku.game.SudokuSolver
+import org.moire.opensudoku.gui.Tag
 import org.opencv.android.CameraActivity
 import org.opencv.android.CameraBridgeViewBase
 import org.opencv.android.CameraBridgeViewBase.CvCameraViewFrame
