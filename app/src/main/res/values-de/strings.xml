@@ -356,7 +356,7 @@
     <string name="full_change_log">Das Änderungsprotokoll aller Vorgängerversionen ist in der Datei CHANGELOG.md online verfügbar:</string>
     <string name="hint_remove_candidates_from">✎ lösche Kandidaten %1$s aus %2$s</string>
     <string name="corrupted_count">%d fehlerhafte Rätsel übersprungen</string>
-    <string name="hint_strategy_bug">BUG</string>
+    <string name="hint_strategy_bug">BUG (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Zelle ➠ %1$s</string>
     <string name="puzzles_have_been_exported_with_corrupted">Export beendet. Es wurden %d defekte Rätsel nicht exportiert</string>
