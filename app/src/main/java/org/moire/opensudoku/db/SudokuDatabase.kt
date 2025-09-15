@@ -313,7 +313,7 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		lastPlayed = rawGameData.lastPlayed
 		state = rawGameData.state
 		mistakeCounter = rawGameData.mistakeCounter
-		hintUsage = rawGameData.hintCounter
+		hintUsage = rawGameData.hintUsage
 		playingDuration = rawGameData.playingDuration
 		userNote = rawGameData.userNote
 		folderId = rawGameData.folderId
@@ -331,7 +331,7 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			state = cursor.getInt(PuzzlesColumn.STATE.cid),
 			playingDuration = cursor.getLong(PuzzlesColumn.TIME.cid),
 			mistakeCounter = cursor.getIntOrNull(PuzzlesColumn.MISTAKE_COUNTER.cid),
-			hintCounter = cursor.getIntOrNull(PuzzlesColumn.HINT_USAGE.cid),
+			hintUsage = cursor.getIntOrNull(PuzzlesColumn.HINT_USAGE.cid),
 			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.cid),
 			cellsData = cursor.getString(cellsDataColumnIndex),
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",

@@ -14,15 +14,15 @@
 package org.moire.opensudoku.db
 
 class RawGameData(
-	val id: Long,
-	val folderId: Long,
-	val created: Long,
-	val state: Int,
-	val playingDuration: Long,
-	val mistakeCounter: Int?,
-	val hintCounter: Int?,
-	val lastPlayed: Long,
-	val cellsData: String,
-	val commandStack: String,
-	val userNote: String
+    val id: Long,
+    val folderId: Long,
+    val created: Long,
+    val state: Int,
+    val playingDuration: Long,
+    val mistakeCounter: Int?,
+    val hintUsage: Int?,
+    val lastPlayed: Long,
+    val cellsData: String,
+    val commandStack: String,
+    val userNote: String
 )

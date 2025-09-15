@@ -106,7 +106,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 		var folderInfo = ImportFolderInfo("${context.getString(R.string.import_title)} ${DateFormat.format("yyyy-MM-dd HH:mm:ss", Date())}")
 		titleParam = folderInfo.name
 
-		if (importStrategy== ImportStrategyTypes.NoDup) {
+		if (importStrategy == ImportStrategyTypes.NoDup) {
 			database.getPuzzleListCursor().forEach { c -> existingPuzzles[c.originalValues] = c.gameId }
 		}
 
@@ -132,7 +132,7 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
 						mistakeCounter = parser.getAttributeValue(null, Tag.MISTAKE_COUNTER)?.toInt()
-						hintUsage = parser.getAttributeValue(null, Tag.HINT_USAGE)?.toInt()
+						hintUsage = parser.getAttributeValue(null, Tag.HINT_USAGE)?.toIntOrNull()?:0
 						playingDuration = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
