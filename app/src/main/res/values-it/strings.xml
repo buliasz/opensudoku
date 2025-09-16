@@ -250,7 +250,7 @@
     <string name="challenge">Sfida</string>
     <string name="hint_strategy_wrong_value">Valore sbagliato</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
-    <string name="hint_replace_value">✎ Sostituisci %1$s con %2$s</string>
+    <string name="hint_replace_value">✎ sostituisci %1$s con %2$s</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzzle</item>
         <item quantity="many">%d puzzle</item>
@@ -379,4 +379,16 @@
     <string name="rating_stop_after_n_steps">Processo di valutazione interrotto dopo %1$s passi!</string>
     <string name="rating_used_strategies">Strategie usate ➠</string>
     <string name="cells_solved_of">%1$s celle risolte di %2$s</string>
+    <string name="hint_strategy_bug1_cell">⊞ Cella ➠ %1$s</string>
+    <string name="hint_strategy_bug1_cells_involved">⊞ Celle coinvolte ➠ %1$s</string>
+    <string name="changes_in_dev">- Scansione del puzzle tramite fotocamera [Bart Uliasz, Nik Clayton]</string>
+    <string name="could_not_find_any_puzzle_matching_the_criteria">Non è stato possibile trovare alcun puzzle corrispondente ai criteri.</string>
+    <string name="hint_strategy_fish_basic_3n"></string>
+    <string name="hint_strategy_fish_basic_4n"></string>
+    <string name="hint_remove_candidates_from">✎ rimuovi i candidati %1$s da %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_row">⊞ Riga ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_2_string_kite_col">⊞ Colonna ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_row">⊞ Riga ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_turbot_crane_col">⊞ Colonna ➠ %1$s ➠ %2$s</string>
+    <string name="hint_strategy_empty_rectangle_cell">⊞ Cella ➠ %1$s ➠ %2$s</string>
 </resources>
