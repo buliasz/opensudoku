@@ -172,7 +172,7 @@ class NextStepTurbotSkyscraper(
 						// skyscraper with action found
 						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.TURBOT_SKYSCRAPER
-						nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_skyscraper)
+						nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 						val strategyName = if (orientation == HouseTypes.ROW) {
 							"$nextStepStrategyName (R)"
 						} else {

@@ -78,10 +78,8 @@ open class NextStepHiddenGroup(
 
 		nextStepStrategyName =
 			when(groupSize) {
-				2 -> context.getString(R.string.hint_strategy_hidden_pair)
-				3 -> context.getString(R.string.hint_strategy_hidden_triple)
-				4 -> context.getString(R.string.hint_strategy_hidden_quad)
-				else -> "Hidden Group with a size of $groupSize !"
+				2,3,4 -> nextStepStrategyId.getStrategyName(context)
+				else -> context.getString(R.string.hint_strategy_hidden_group,"$groupSize")
 			}
 
 		// loop over all house types

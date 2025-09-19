@@ -31,7 +31,7 @@ import org.moire.opensudoku.game.nextstep.NextStepFish4nJellyfish
 import org.moire.opensudoku.game.nextstep.NextStepFish5nStarfish
 import org.moire.opensudoku.game.nextstep.NextStepFish6nWhale
 import org.moire.opensudoku.game.nextstep.NextStepFish7nLeviathan
-import org.moire.opensudoku.game.nextstep.NextStepFullHouse
+import org.moire.opensudoku.game.nextstep.NextStepLastDigit
 import org.moire.opensudoku.game.nextstep.NextStepHiddenPair
 import org.moire.opensudoku.game.nextstep.NextStepHiddenQuad
 import org.moire.opensudoku.game.nextstep.NextStepHiddenSingle
@@ -53,6 +53,7 @@ import org.moire.opensudoku.game.nextstep.NextStepWXYZWing
 import org.moire.opensudoku.game.nextstep.NextStepWrongValue
 import org.moire.opensudoku.game.nextstep.NextStepXYWing
 import org.moire.opensudoku.game.nextstep.NextStepXYZWing
+import org.moire.opensudoku.game.nextstep.StrategyIds
 
 /** NextStepHint
  *
@@ -92,7 +93,7 @@ class NextStepHint(private val context: Context,
 		if ( nextStep.search() ) return nextStep
 
 		// check for Full House (Last Digit)
-		nextStep = NextStepFullHouse(context,board,hintLevel)
+		nextStep = NextStepLastDigit(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Single

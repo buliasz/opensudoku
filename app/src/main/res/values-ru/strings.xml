@@ -235,7 +235,7 @@
     <string name="solve_cell">Решить текущую ячейку</string>
     <string name="central_marks">центральные пометки</string>
     <string name="sound">Звук</string>
-    <string name="hint_strategy_full_house">Последняя цифра</string>
+    <string name="hint_strategy_last_digit">Последняя цифра</string>
     <string name="im_popup_hint">Сейчас вы в режиме <i>всплывающего окна</i>. Чтобы редактировать ячейку, выберите ее нажав на нее. Обратите внимание на кнопку в правом нижнем углу. Используйте ее, чтобы переключаться между режимами.</string>
     <string name="sudoku_puzzle">Пазл судоку</string>
     <string name="highlight_similar_marks">Выделять пометки одинакового значения</string>
@@ -390,7 +390,7 @@
     <string name="hint_strategy_turbot_skyscraper">Turbot - Небоскрёб</string>
     <string name="hint_strategy_turbot_crane_row">⊞ Рядок ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_fish_basic_3n">Рыба-меч</string>
-    <string name="hint_strategy_bug">B.U.G.</string>
+    <string name="hint_strategy_bug1">B.U.G.</string>
     <string name="hint_strategy_bug1_candidate">⊞ Кандидат ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Ячейка ➠ %1$s</string>
     <string name="hint_strategy_empty_rectangle">Пустой Прямоугольник</string>
@@ -407,8 +407,8 @@
     <string name="hint_strategy_hidden_single_candidate">⊞ Кандидат ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1m">Уникальный прямоугольник Тип 1 - (неполный уникальный уголок)</string>
     <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Угловая-Ячейка ➠ %1$s</string>
-    <string name="hint_strategy_full_house_value">⊞ Значение ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ Хаус ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Значение ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Хаус ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Кандидат ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_house">⊞ Область ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_cell">⊞ Ячейка ➠ %1$s</string>

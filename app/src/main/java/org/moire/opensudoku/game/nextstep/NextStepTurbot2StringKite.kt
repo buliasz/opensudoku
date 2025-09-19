@@ -110,7 +110,7 @@ class NextStepTurbot2StringKite(
 					// 2-string kite with action found
 					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.TURBOT_2_STRING_KITE
-					nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_2_string_kite)
+					nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 
 					var regionCells = mutableListOf<Cell>()
 					regionCells.addAll(cellBR.row!!.cells)

@@ -197,7 +197,7 @@ class NextStepWXYZWing(
 								// found cells where Z can be removed
 								nextStepState = NextStepStates.STEP_FOUND
 								nextStepStrategyId = StrategyIds.WXYZ_WING
-								nextStepStrategyName = context.getString(R.string.hint_strategy_wxyz_wing)
+								nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 
 								//var regionCells = listOf<Cell>()
 								val regionCells = if (wingCellsHouseType  == HouseTypes.ROW) {

@@ -248,16 +248,13 @@ open class NextStepNakedGroup(
 					}
 					nextStepStrategyName = if (groupTypeName=="Naked") {
 						when(groupSize) {
-							2 -> context.getString(R.string.hint_strategy_naked_pair)
-							3 -> context.getString(R.string.hint_strategy_naked_triple)
-							4 -> context.getString(R.string.hint_strategy_naked_quad)
-							else -> "Naked Group with $groupSize !"
+							2,3,4 -> nextStepStrategyId.getStrategyName(context)
+							else -> context.getString(R.string.hint_strategy_naked_group,"$groupSize")
 						}
 					} else {
 						when(groupSize) {
-							2 -> context.getString(R.string.hint_strategy_locked_pair)
-							3 -> context.getString(R.string.hint_strategy_locked_triple)
-							else -> "Locked Group with $groupSize !"
+							2,3 -> nextStepStrategyId.getStrategyName(context)
+							else -> context.getString(R.string.hint_strategy_locked_group,"$groupSize")
 						}
 					}
 

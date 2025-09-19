@@ -123,13 +123,8 @@ open class NextStepFishBasicGroup(
 			}
 		nextStepStrategyName =
 			when(fishSize) {
-				2 -> context.getString(R.string.hint_strategy_fish_basic_2n)
-				3 -> context.getString(R.string.hint_strategy_fish_basic_3n)
-				4 -> context.getString(R.string.hint_strategy_fish_basic_4n)
-				5 -> context.getString(R.string.hint_strategy_fish_basic_5n)
-				6 -> context.getString(R.string.hint_strategy_fish_basic_6n)
-				7 -> context.getString(R.string.hint_strategy_fish_basic_7n)
-				else -> "Fish (basic) with a size of $fishSize !"
+				2,3,4,5,6,7 -> nextStepStrategyId.getStrategyName(context)
+				else -> context.getString(R.string.hint_strategy_fish_basic_group,"${fishSize}")
 			}
 		var strategyName: String
 

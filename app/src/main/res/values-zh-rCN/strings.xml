@@ -293,7 +293,7 @@
     <string name="import_strategy_sync">同步：用于镜像谜题、进度状态和历史</string>
     <string name="import_strategy_used">使用的导入策略：%1$s</string>
     <string name="show_mistake_counter_summary">显示在解决谜题过程中所做的错误输入数量。</string>
-    <string name="hint_strategy_full_house">唯一数</string>
+    <string name="hint_strategy_last_digit">唯一数</string>
     <string name="no_mistakes_found">这个谜题仍然可以解决，没有发现错误。</string>
     <string name="hint_level_3_title">策略、数值和单元格</string>
     <string name="hint_enter_value_into">✎ 将值 %1$s 输入到 %2$s 中</string>

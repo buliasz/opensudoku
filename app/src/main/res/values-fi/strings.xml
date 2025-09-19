@@ -277,7 +277,7 @@
     <string name="import_strategy_sync_name">Synkronoi</string>
     <string name="sound">Ääni</string>
     <string name="whole_cells">Korosta koko solut</string>
-    <string name="hint_strategy_full_house">Viimeinen numero</string>
+    <string name="hint_strategy_last_digit">Viimeinen numero</string>
     <string name="hint_strategy_locked_pair">Lukittu pari</string>
     <string name="hint_strategy_hidden_quad">Piilotetut neloset</string>
     <string name="off">Pois päältä</string>
@@ -354,7 +354,7 @@
     <string name="hint_strategy_remote_pair_cells">⊞ Kaukainen pari ➠ %1$s</string>
     <string name="play_random_puzzle">Pelaa satunnainen ratkaisematon pulma</string>
     <string name="invalid_puzzle">Epäkelpo pulma</string>
-    <string name="hint_strategy_bug">BUGI</string>
+    <string name="hint_strategy_bug1">BUGI</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Solu ➠ %1$s</string>
     <string name="highlight_wrong_values">Korosta väärän numeron sisältävät solut</string>
@@ -416,8 +416,8 @@
     <string name="hint_strategy_hidden_group_house">⊞ Talo ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_candidates">⊞ Kandidaatit ➠ %1$s</string>
-    <string name="hint_strategy_full_house_value">⊞ Numero ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ Talo ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Numero ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Talo ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ Solu ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Kandidaatti ➠ %1$s</string>
