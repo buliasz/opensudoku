@@ -284,7 +284,7 @@
     <string name="hint_enter_value_into">✎ wprowadź wartość %1$s do %2$s</string>
     <string name="hint_strategy_naked_single">Jeden Goły</string>
     <string name="hint_strategy_hidden_single">Jeden Ukryty</string>
-    <string name="hint_strategy_full_house">Ostatnia Cyfra</string>
+    <string name="hint_strategy_last_digit">Ostatnia Cyfra</string>
     <string name="hint_strategy_naked_triple">Trzy Gołe</string>
     <string name="hint_strategy_naked_pair">Dwa Gołe</string>
     <string name="hint_strategy_naked_quad">Cztery Gołe</string>
@@ -367,7 +367,7 @@
     <string name="invalid_puzzle">Niepoprawna łamigłówka</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandydat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Komórka ➠ %1$s</string>
-    <string name="hint_strategy_bug">B.U.G.</string>
+    <string name="hint_strategy_bug1">B.U.G.</string>
     <string name="play_random_puzzle">Losowa nierozwiązana łamigłówka</string>
     <string name="hint_remove_candidates_from">✎ usuń adnotacje %1$s z %2$s</string>
     <string name="changes_in_dev">- Skanowanie łamigłówek przy pomocy kamery [Bart Uliasz, Nik Clayton]</string>
@@ -424,8 +424,8 @@
     <string name="hint_strategy_empty_rectangle_candidate">⊞ Kandydat ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_candidates">⊞ Kandydaci ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_candidates">⊞ Kandydaci ➠ %1$s</string>
-    <string name="hint_strategy_full_house_value">⊞ Wartość ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ Obszar ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Wartość ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Obszar ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Kandydat ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ Komórka ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Kandydat ➠ %1$s</string>

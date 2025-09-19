@@ -258,7 +258,7 @@
     <string name="hint_strategy_naked_pair">Naked Pair</string>
     <string name="hint_strategy_locked_pair">Locked Pair</string>
     <string name="hint_enter_value_into">✎ introduire valeur %1$s dans %2$s</string>
-    <string name="hint_strategy_full_house">Last Digit (dernier chiffre)</string>
+    <string name="hint_strategy_last_digit">Last Digit (dernier chiffre)</string>
     <string name="hint_level_4_title">stratégie, valeurs, cellules et actions</string>
     <string name="hint_strategy_naked_single">Naked Single</string>
     <string name="hint_strategy_hidden_single">Hidden Single</string>
@@ -321,7 +321,7 @@
     <string name="corrupted_count">%d jeux corrompus ignorés</string>
     <string name="hint_strategy_missing_candidate">Candidat manquant dans les notes primaires</string>
     <string name="hint_strategy_obsolete_candidate">Candidat obsolète</string>
-    <string name="hint_strategy_full_house_value">⊞ Valeur ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Valeur ➠ %1$s</string>
     <string name="hint_strategy_empty_rectangle_candidate">⊞ Candidat ➠ %1$s</string>
     <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Candidat ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_candidate">⊞ Candidat ➠ %1$s</string>
@@ -335,7 +335,7 @@
     </plurals>
     <string name="hint_strategy_hidden_single_house">⊞ Maison ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Candidat ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ Maison ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Maison ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Candidat ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ Cellule ➠ %1$s</string>
     <string name="hint_strategy_naked_group_candidates">⊞ Candidats ➠ %1$s</string>
@@ -367,7 +367,7 @@
     <string name="hint_strategy_remote_pair_houses">⊞ Chaine maisons ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Chaine cellules ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Paire à distance ➠ %1$s</string>
-    <string name="hint_strategy_bug">BUG</string>
+    <string name="hint_strategy_bug1">BUG</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ Cellules impliquées ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ Candidats-UR➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_cells">⊞ Cellules-UR ➠ %1$s</string>

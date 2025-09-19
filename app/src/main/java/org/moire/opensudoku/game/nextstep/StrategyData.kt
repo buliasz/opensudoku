@@ -18,6 +18,9 @@
 
 package org.moire.opensudoku.game.nextstep
 
+import android.content.Context
+import org.moire.opensudoku.R
+
 /** enum class with an id for each strategy
  */
 enum class StrategyIds() {
@@ -25,7 +28,7 @@ enum class StrategyIds() {
 	WRONG_VALUES,
 	MISSING_CANDIDATES,
 	OBSOLETE_CANDIDATES,
-	FULL_HOUSE,
+	LAST_DIGIT,
 	NAKED_SINGLE,
 	HIDDEN_SINGLE,
 	NAKED_GROUP,
@@ -75,7 +78,97 @@ enum class StrategyIds() {
 	BASIC_FISH_5N_STARFISH,
 	BASIC_FISH_6N_WHALE,
 	BASIC_FISH_7N_LEVIATHAN,
-	NO_NEXT_STEP_FOUND,
+	NO_NEXT_STEP_FOUND;
+
+
+	fun isStrategy(): Boolean {
+		val nonStrategies = listOf(
+			NONE,
+			WRONG_VALUES,
+			NAKED_GROUP,
+			LOCKED_GROUP,
+			HIDDEN_GROUP,
+			POINTING_GROUP,
+			CLAIMING_GROUP,
+			BASIC_FISH_GROUP,
+			CHUTE_REMOTE_PAIR,
+			NO_NEXT_STEP_FOUND)
+		return (this !in nonStrategies)
+	}
+
+
+	fun getStrategyName(context: Context) : String {
+		val strategyName = when( this ) {
+			NONE -> this.name
+			WRONG_VALUES -> context.getString(R.string.hint_strategy_wrong_value)
+			MISSING_CANDIDATES -> context.getString(R.string.hint_strategy_missing_candidate)
+			OBSOLETE_CANDIDATES -> context.getString(R.string.hint_strategy_obsolete_candidate)
+			LAST_DIGIT -> context.getString(R.string.hint_strategy_last_digit)
+			NAKED_SINGLE -> context.getString(R.string.hint_strategy_naked_single)
+			HIDDEN_SINGLE -> context.getString(R.string.hint_strategy_hidden_single)
+			NAKED_GROUP -> context.getString(R.string.hint_strategy_naked_group," > 4")
+			NAKED_PAIR -> context.getString(R.string.hint_strategy_naked_pair)
+			LOCKED_GROUP -> context.getString(R.string.hint_strategy_locked_group," > 3")
+			LOCKED_PAIR -> context.getString(R.string.hint_strategy_locked_pair)
+			HIDDEN_GROUP -> context.getString(R.string.hint_strategy_hidden_group," > 4")
+			HIDDEN_PAIR -> context.getString(R.string.hint_strategy_hidden_pair)
+			POINTING_GROUP -> context.getString(R.string.hint_strategy_pointing_group," > 4")
+			POINTING_PAIR -> context.getString(R.string.hint_strategy_pointing_pair)
+			POINTING_TRIPLE -> context.getString(R.string.hint_strategy_pointing_triple)
+			CLAIMING_GROUP -> context.getString(R.string.hint_strategy_claiming_group," > 3")
+			CLAIMING_PAIR -> context.getString(R.string.hint_strategy_claiming_pair)
+			CLAIMING_TRIPLE -> context.getString(R.string.hint_strategy_claiming_triple)
+			NAKED_TRIPLE -> context.getString(R.string.hint_strategy_naked_triple)
+			LOCKED_TRIPLE -> context.getString(R.string.hint_strategy_locked_triple)
+			HIDDEN_TRIPLE-> context.getString(R.string.hint_strategy_hidden_triple)
+			NAKED_QUAD -> context.getString(R.string.hint_strategy_naked_quad)
+			HIDDEN_QUAD -> context.getString(R.string.hint_strategy_hidden_quad)
+			BASIC_FISH_GROUP -> context.getString(R.string.hint_strategy_fish_basic_group," > 7")
+			BASIC_FISH_2N_X_WING -> context.getString(R.string.hint_strategy_fish_basic_2n)
+			REMOTE_PAIR -> context.getString(R.string.hint_strategy_remote_pair)
+			CHUTE_REMOTE_PAIR -> context.getString(R.string.hint_strategy_chute_remote_pair_unknown)
+			CHUTE_REMOTE_PAIR_SINGLE -> context.getString(R.string.hint_strategy_chute_remote_pair_single)
+			CHUTE_REMOTE_PAIR_DOUBLE -> context.getString(R.string.hint_strategy_chute_remote_pair_double)
+			CHUTE_REMOTE_PAIR_BONUS -> context.getString(R.string.hint_strategy_chute_remote_pair_bonus)
+			TURBOT_SKYSCRAPER -> context.getString(R.string.hint_strategy_turbot_skyscraper)
+			TURBOT_2_STRING_KITE -> context.getString(R.string.hint_strategy_turbot_2_string_kite)
+			TURBOT_CRANE -> context.getString(R.string.hint_strategy_turbot_crane)
+			EMPTY_RECTANGLE -> context.getString(R.string.hint_strategy_empty_rectangle)
+			BASIC_FISH_3N_SWORDFISH -> context.getString(R.string.hint_strategy_fish_basic_3n)
+			XY_WING -> context.getString(R.string.hint_strategy_xy_wing)
+			XYZ_WING -> context.getString(R.string.hint_strategy_xyz_wing)
+			BUG1 -> context.getString(R.string.hint_strategy_bug1)
+			UNIQUE_RECTANGLE_TYPE_1 -> context.getString(R.string.hint_strategy_unique_rectangle_type_1)
+			UNIQUE_RECTANGLE_TYPE_1M -> context.getString(R.string.hint_strategy_unique_rectangle_type_1m)
+			UNIQUE_RECTANGLE_TYPE_2 -> context.getString(R.string.hint_strategy_unique_rectangle_type_2)
+			UNIQUE_RECTANGLE_TYPE_3 -> context.getString(R.string.hint_strategy_unique_rectangle_type_3)
+			UNIQUE_RECTANGLE_TYPE_4 -> context.getString(R.string.hint_strategy_unique_rectangle_type_4)
+			UNIQUE_RECTANGLE_TYPE_4M -> context.getString(R.string.hint_strategy_unique_rectangle_type_4m)
+			UNIQUE_RECTANGLE_TYPE_5 -> context.getString(R.string.hint_strategy_unique_rectangle_type_5)
+			UNIQUE_RECTANGLE_TYPE_5P -> context.getString(R.string.hint_strategy_unique_rectangle_type_5p)
+			UNIQUE_RECTANGLE_TYPE_6 -> context.getString(R.string.hint_strategy_unique_rectangle_type_6)
+			UNIQUE_RECTANGLE_TYPE_7 -> context.getString(R.string.hint_strategy_unique_rectangle_type_7)
+			BASIC_FISH_4N_JELLYFISH -> context.getString(R.string.hint_strategy_fish_basic_4n)
+			WXYZ_WING -> context.getString(R.string.hint_strategy_wxyz_wing)
+			BASIC_FISH_5N_STARFISH -> context.getString(R.string.hint_strategy_fish_basic_5n)
+			BASIC_FISH_6N_WHALE -> context.getString(R.string.hint_strategy_fish_basic_6n)
+			BASIC_FISH_7N_LEVIATHAN -> context.getString(R.string.hint_strategy_fish_basic_7n)
+			NO_NEXT_STEP_FOUND -> context.getString(R.string.hint_strategy_no_step_found)
+		}
+		return strategyName
+	}
+
+	companion object{
+
+		fun getStrategyNameList(context: Context): List<String> {
+			val lst = mutableListOf<String>()
+			for (s in StrategyIds.entries) {
+				if ( s.isStrategy() ) lst.add(s.getStrategyName(context))
+			}
+			return lst
+		}
+
+	}
 }
 
 

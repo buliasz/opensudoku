@@ -258,7 +258,7 @@
     <string name="pref_even_summary">偶數九宮格中的格子</string>
     <string name="theme_emerald">翠綠</string>
     <string name="sudoku_board_widget">數獨板小工具</string>
-    <string name="hint_strategy_full_house">唯一數</string>
+    <string name="hint_strategy_last_digit">唯一數</string>
     <string name="hint_strategy_naked_pair">唯餘數對</string>
     <string name="hint_strategy_hidden_pair">摒除數對</string>
     <string name="hint_strategy_hidden_triple">摒除三鏈數</string>

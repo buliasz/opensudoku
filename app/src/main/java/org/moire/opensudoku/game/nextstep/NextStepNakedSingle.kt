@@ -50,7 +50,7 @@ class NextStepNakedSingle(
 				val actionCandidate = cell.centralMarks.marksValues.first()
 				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = StrategyIds.NAKED_SINGLE
-				nextStepStrategyName = context.getString(R.string.hint_strategy_naked_single)
+				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 				nextStepActionSetValues[actionCandidate] = mutableListOf(cell)
 				when(hintLevel) {
 					HintLevels.LEVEL1 -> {

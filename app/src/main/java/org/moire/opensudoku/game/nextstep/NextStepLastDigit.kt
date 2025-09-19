@@ -18,18 +18,18 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 
-/** Strategy: Full House / Last Digit
+/** Strategy: Last Digit (Full House)
  */
-class NextStepFullHouse(
+class NextStepLastDigit(
 	private val context: Context,
 	private val board: SudokuBoard,
 	private val hintLevel: HintLevels ): NextStep(context) {
 
 	override fun search(): Boolean {
-		return checkForFullHouse()
+		return checkForLastDigit()
 	}
 
-	/** Strategy: Full House / Last Digit
+	/** Strategy: Last Digit (Full House)
 	 *
 	 * Find last cell in a house (row, column or box) without a value
 	 *
@@ -39,7 +39,7 @@ class NextStepFullHouse(
 	 *  	" ⊞ House ➠ (b5)"
 	 * 		" ✎ enter value {4} into [ r5c5 ]"
 	 */
-	private fun checkForFullHouse(): Boolean {
+	private fun checkForLastDigit(): Boolean {
 
 		// loop over all house types
 		forHouseType@ for (houseType in HouseTypes.entries) {
@@ -56,40 +56,39 @@ class NextStepFullHouse(
 				val cellsToCheck = houseCells.cells.filter { it.value == 0 }
 				if (cellsToCheck.size != 1) continue@forHouse
 				val emptyCell = cellsToCheck.elementAt(0)
-				val strategyName = context.getString(R.string.hint_strategy_full_house)
 				val setValue = emptyCell.solution
 				nextStepState = NextStepStates.STEP_FOUND
-				nextStepStrategyId = StrategyIds.FULL_HOUSE
-				nextStepStrategyName = strategyName
+				nextStepStrategyId = StrategyIds.LAST_DIGIT
+				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 				nextStepActionSetValues[setValue] = mutableListOf(emptyCell)
 				when(hintLevel) {
 					HintLevels.LEVEL1 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 					}
 					HintLevels.LEVEL2 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(
-							R.string.hint_strategy_full_house_value,
+							R.string.hint_strategy_last_digit_value,
 							"{$setValue}")
 					}
 					HintLevels.LEVEL3 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(
-							R.string.hint_strategy_full_house_value,
+							R.string.hint_strategy_last_digit_value,
 							"{$setValue}")
 						nextStepText += "\n" + context.getString(
-							R.string.hint_strategy_full_house_house,
+							R.string.hint_strategy_last_digit_house,
 							"(${houseType.houseAdr(emptyCell)})")
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 					}
 					HintLevels.LEVEL4 -> {
-						nextStepText = strategyName
+						nextStepText = nextStepStrategyName
 						nextStepText += "\n" + context.getString(
-							R.string.hint_strategy_full_house_value,
+							R.string.hint_strategy_last_digit_value,
 							"{$setValue}")
 						nextStepText += "\n" + context.getString(
-							R.string.hint_strategy_full_house_house,
+							R.string.hint_strategy_last_digit_house,
 							"(${houseType.houseAdr(emptyCell)})")
 						nextStepText += "\n" + getNextStepSetValuesAsText()
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }

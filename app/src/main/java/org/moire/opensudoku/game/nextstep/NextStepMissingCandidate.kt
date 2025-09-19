@@ -49,7 +49,6 @@ class NextStepMissingCandidate(
 	 * 		    "Are your primary pencil marks OK?"
 	 */
 	private fun checkCellsForMissingCandidate(): Boolean {
-		val strategyName = context.getString(R.string.hint_strategy_missing_candidate)
 		board.cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
@@ -59,20 +58,20 @@ class NextStepMissingCandidate(
 				val missingCandidate = missingCell.solution
 				nextStepState = NextStepStates.PROBLEM_FOUND
 				nextStepStrategyId = StrategyIds.MISSING_CANDIDATES
-				nextStepStrategyName = strategyName
+				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 				when (hintLevel) {
 					HintLevels.LEVEL1 -> {
-						nextStepText = "$strategyName\n\n"
+						nextStepText = "$nextStepStrategyName\n\n"
 						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
 					}
 
 					HintLevels.LEVEL2 -> {
-						nextStepText = "$strategyName: {${missingCandidate}}\n\n"
+						nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n\n"
 						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
 					}
 
 					HintLevels.LEVEL3 -> {
-						nextStepText = "$strategyName: {${missingCandidate}}\n"
+						nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n"
 						nextStepText +=
 							context.getString(
 								R.string.hint_strategy_missing_candidate_cell,
@@ -84,7 +83,7 @@ class NextStepMissingCandidate(
 					}
 
 					HintLevels.LEVEL4 -> {
-						nextStepText = "$strategyName: {$missingCandidate}\n"
+						nextStepText = "$nextStepStrategyName: {$missingCandidate}\n"
 						nextStepText +=
 							context.getString(
 								R.string.hint_strategy_missing_candidate_cell,

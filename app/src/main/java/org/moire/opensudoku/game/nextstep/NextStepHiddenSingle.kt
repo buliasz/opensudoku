@@ -80,7 +80,7 @@ class NextStepHiddenSingle(
 					val actionCell = numberCellMap[actionCandidate]!!
 					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.HIDDEN_SINGLE
-					nextStepStrategyName = context.getString(R.string.hint_strategy_hidden_single)
+					nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 					nextStepActionSetValues[actionCandidate] = mutableListOf(actionCell)
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {

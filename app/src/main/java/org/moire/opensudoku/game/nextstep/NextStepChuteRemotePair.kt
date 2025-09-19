@@ -214,9 +214,7 @@ class NextStepChuteRemotePair(
 					else -> StrategyIds.CHUTE_REMOTE_PAIR
 				}
 				nextStepStrategyName = when (crpType) {
-					"S" -> context.getString(R.string.hint_strategy_chute_remote_pair_single)
-					"D" -> context.getString(R.string.hint_strategy_chute_remote_pair_double)
-					"B" -> context.getString(R.string.hint_strategy_chute_remote_pair_bonus)
+					"S","D","B" -> nextStepStrategyId.getStrategyName(context)
 					else -> "Chute Remote Pair (unknown)"
 				}
 

@@ -185,7 +185,7 @@ class NextStepEmptyRectangle(
 							// Empty Rectangle with action found
 							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.EMPTY_RECTANGLE
-							nextStepStrategyName = context.getString(R.string.hint_strategy_empty_rectangle)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 							val strategyName = nextStepStrategyName + if (pairInRow) " (R)" else " (C)"
 							nextStepActionRemoveCandidates[candidateX] = listOf(cellC).toMutableList()
 
