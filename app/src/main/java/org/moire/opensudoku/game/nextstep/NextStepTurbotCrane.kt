@@ -111,7 +111,7 @@ class NextStepTurbotCrane(
 							// crane with needed user action found
 							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.TURBOT_CRANE
-							nextStepStrategyName = context.getString(R.string.hint_strategy_turbot_crane)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 							nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX.toMutableList()
 
 							// setup regionCells

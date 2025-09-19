@@ -139,7 +139,7 @@ class NextStepXYWing(
 						// we have found an y-wing with work to do
 						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.XY_WING
-						nextStepStrategyName = context.getString(R.string.hint_strategy_xy_wing)
+						nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 						nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 						val candidatesPivot = formatCellMarks(pivotCell)
 						val candidatesPivotXY = "{$candidateX,$candidateY}"

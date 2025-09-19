@@ -280,7 +280,7 @@
     <string name="import_strategy_sync_name">Sincronizar</string>
     <string name="hint_level_4_title">Estratégia, valores, células e ações</string>
     <string name="hint_level_1_title">Apenas estratégia</string>
-    <string name="hint_strategy_full_house">Último Digito</string>
+    <string name="hint_strategy_last_digit">Último Digito</string>
     <string name="no_mistakes_found">O quebra-cabeça ainda é resolvível, nenhum erro encontrado.</string>
     <string name="hint_enter_value_into">✎ insira o valor %1$s no %2$s</string>
     <string name="hint_strategy_naked_single">Único pelado</string>

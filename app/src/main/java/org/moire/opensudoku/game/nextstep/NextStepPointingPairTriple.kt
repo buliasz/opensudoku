@@ -102,9 +102,8 @@ class NextStepPointingPairTriple(
 					else-> StrategyIds.POINTING_GROUP
 				}
 				nextStepStrategyName = when (pointingCells.size) {
-					2 -> context.getString(R.string.hint_strategy_pointing_pair)
-					3 -> context.getString(R.string.hint_strategy_pointing_triple)
-					else-> "LOCKED Candidate Type 1 - Pointing Group with size ${pointingCells.size}"
+					2,3 -> nextStepStrategyId.getStrategyName(context)
+					else-> context.getString(R.string.hint_strategy_pointing_group,"${pointingCells.size}")
 				}
 
 				var stepFound = false

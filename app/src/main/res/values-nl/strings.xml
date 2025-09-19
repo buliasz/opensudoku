@@ -270,9 +270,9 @@
     <string name="hint_remove_candidate_from">✎ verwijder kandidaat %1$s van %2$s</string>
     <string name="hint_remove_candidates_from">✎ verwijder kandidaten %1$s van %2$s</string>
     <string name="hint_replace_value">✎ vervang %1$s met %2$s</string>
-    <string name="hint_strategy_full_house">Laatste cijfer</string>
-    <string name="hint_strategy_full_house_value">⊞ Nummer ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ Huis ➠ %1$s</string>
+    <string name="hint_strategy_last_digit">Laatste cijfer</string>
+    <string name="hint_strategy_last_digit_value">⊞ Nummer ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Huis ➠ %1$s</string>
     <string name="hint_strategy_naked_single">Naakte Enkeling</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Kandidaat ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ Vakje ➠ %1$s</string>
@@ -354,7 +354,7 @@
     <string name="hint_strategy_remote_pair_houses">⊞ Huis keten ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain">⊞ Vakjes keten ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Remote pair ➠ %1$s</string>
-    <string name="hint_strategy_bug">BUG</string>
+    <string name="hint_strategy_bug1">BUG</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidaat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Vakje ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ Betrokken vakjes ➠ %1$s</string>

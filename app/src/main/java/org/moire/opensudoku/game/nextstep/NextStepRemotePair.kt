@@ -202,7 +202,7 @@ class NextStepRemotePair(
 					regionCells = regionCells.toSet().toMutableList()
 					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.REMOTE_PAIR
-					nextStepStrategyName = context.getString(R.string.hint_strategy_remote_pair)
+					nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {

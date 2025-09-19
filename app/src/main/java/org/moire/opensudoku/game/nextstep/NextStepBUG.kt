@@ -101,8 +101,7 @@ class NextStepBUG(
 		// all check done -> valid BUG+1 found
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.BUG1
-		nextStepStrategyName = context.getString(R.string.hint_strategy_bug)
-		val strategyName = "$nextStepStrategyName (+1)"
+		nextStepStrategyName =nextStepStrategyId.getStrategyName(context)
 
 		val regionCells = mutableListOf<Cell>() // hole board -> no display needed
 		// causeCells
@@ -112,15 +111,15 @@ class NextStepBUG(
 
 		when(hintLevel) {
 			HintLevels.LEVEL1 -> {
-				nextStepText = strategyName
+				nextStepText = nextStepStrategyName
 			}
 			HintLevels.LEVEL2 -> {
-				nextStepText = strategyName
+				nextStepText = nextStepStrategyName
 				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
 					,"{$targetCandidate}")
 			}
 			HintLevels.LEVEL3 -> {
-				nextStepText = strategyName
+				nextStepText = nextStepStrategyName
 				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
 					,"{$targetCandidate}")
 				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cell
@@ -133,7 +132,7 @@ class NextStepBUG(
 					causeCells.map { it.rowIndex to it.columnIndex }
 			}
 			HintLevels.LEVEL4 -> {
-				nextStepText = strategyName
+				nextStepText = nextStepStrategyName
 				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
 					,"{$targetCandidate}")
 				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cell

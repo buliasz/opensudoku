@@ -226,7 +226,7 @@
     <string name="hint_level_dialog_title">குறிப்பு நிலையைத் தேர்வுசெய்க</string>
     <string name="hint_level_1_title">மூலோபாயம் மட்டுமே</string>
     <string name="hint_enter_value_into">✎ மதிப்பு %1$s %2$s இல் உள்ளிடவும்</string>
-    <string name="hint_strategy_full_house">கடைசி இலக்க</string>
+    <string name="hint_strategy_last_digit">கடைசி இலக்க</string>
     <string name="hint_strategy_naked_single">நிர்வாண ஒற்றை</string>
     <string name="hint_strategy_hidden_single">மறைக்கப்பட்ட ஒற்றை</string>
     <string name="hint_strategy_naked_pair">நிர்வாண இணை</string>
@@ -347,8 +347,8 @@
     <string name="hint_add_candidate_into">✎ வேட்பாளர் %1$s ஐ %2$s இல் சேர்</string>
     <string name="hint_remove_candidate_from">✎ %2$s இலிருந்து வேட்பாளர் %1$s ஐ அகற்று</string>
     <string name="hint_replace_value">✎ %1$s ஐ %2$s உடன் மாற்று</string>
-    <string name="hint_strategy_full_house_value">⊞ மதிப்பு ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ வீடு ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ மதிப்பு ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ வீடு ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ வேட்பாளர் ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ அறை ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ வேட்பாளர் ➠ %1$s</string>
@@ -411,7 +411,7 @@
     <string name="hint_strategy_pointing_extra">⊞ பெட்டி %1$s ➠ வரி %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_1">தனித்துவமான செவ்வக வகை 1 (தனித்துவமான மூலையில்)</string>
     <string name="hint_strategy_unique_rectangle_type_6">தனித்துவமான செவ்வக வகை 6 (தனித்துவமான மூலையில்)</string>
-    <string name="hint_strategy_bug">வண்டு</string>
+    <string name="hint_strategy_bug1">வண்டு</string>
     <string name="hint_strategy_unique_rectangle_type_3">தனித்துவமான செவ்வக வகை 3 (தனிப்பட்ட துணைக்குழு)</string>
     <string name="hint_strategy_unique_rectangle_type_4_extra_text">⊞ துணைக்குழு-அறைகள் ➠ %1$s</string>
     <string name="puzzle_already_saved">புதிர் ஏற்கனவே சேமிக்கப்பட்டது</string>

@@ -47,7 +47,6 @@ class NextStepObsoleteCandidate(
 	 * 			" ✎ remove candidate {5} from [ r3c6 ]"
 	 */
 	private fun checkCellsForObsoleteCandidate(): Boolean {
-		val strategyName = context.getString(R.string.hint_strategy_obsolete_candidate)
 		board.cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
@@ -63,19 +62,19 @@ class NextStepObsoleteCandidate(
 							val obsoleteGroup = group
 							nextStepState = NextStepStates.PROBLEM_FOUND
 							nextStepStrategyId = StrategyIds.OBSOLETE_CANDIDATES
-							nextStepStrategyName = strategyName
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 							nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
-									nextStepText = strategyName
+									nextStepText = nextStepStrategyName
 								}
 
 								HintLevels.LEVEL2 -> {
-									nextStepText = "$strategyName: {$obsoleteCandidate}"
+									nextStepText = "$nextStepStrategyName: {$obsoleteCandidate}"
 								}
 
 								HintLevels.LEVEL3 -> {
-									nextStepText = "$strategyName: {${obsoleteCandidate}}\n"
+									nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
 									nextStepText +=
 										context.getString(
 											R.string.hint_strategy_wrong_value_cell,
@@ -89,7 +88,7 @@ class NextStepObsoleteCandidate(
 								}
 
 								HintLevels.LEVEL4 -> {
-									nextStepText = "$strategyName: {${obsoleteCandidate}}\n"
+									nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
 									nextStepText +=
 										context.getString(
 											R.string.hint_strategy_obsolete_candidate_cell,

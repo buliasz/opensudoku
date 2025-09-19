@@ -283,7 +283,7 @@
     <string name="hint_strategy_naked_quad">Naked Quad (Nackter Vierling)</string>
     <string name="hint_strategy_locked_triple">Locked Triple</string>
     <string name="no_mistakes_found">Das Rätsel ist lösbar, es wurden keine Fehler gefunden.</string>
-    <string name="hint_strategy_full_house">Last Digit (Letzte Zahl)</string>
+    <string name="hint_strategy_last_digit">Last Digit (Letzte Zahl)</string>
     <string name="show_mistake_counter_summary">Anzeigen der Anzahl der falschen Eingaben und Hinweise beim Lösen des Rätsels.</string>
     <string name="show_mistake_counter">Anzeigen von Fehler- und Hinweiszähler</string>
     <string name="hint_strategy_hidden_pair">Hidden Pair (Verstecktes Paar)</string>
@@ -356,7 +356,7 @@
     <string name="full_change_log">Das Änderungsprotokoll aller Vorgängerversionen ist in der Datei CHANGELOG.md online verfügbar:</string>
     <string name="hint_remove_candidates_from">✎ lösche Kandidaten %1$s aus %2$s</string>
     <string name="corrupted_count">%d fehlerhafte Rätsel übersprungen</string>
-    <string name="hint_strategy_bug">BUG (Binary/Bi-Value Universal Grave)</string>
+    <string name="hint_strategy_bug1">BUG (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Zelle ➠ %1$s</string>
     <string name="puzzles_have_been_exported_with_corrupted">Export beendet. Es wurden %d defekte Rätsel nicht exportiert</string>
@@ -413,14 +413,14 @@
     <string name="hint_strategy_hidden_group_house">⊞ Haus ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_candidates">⊞ Kandidaten ➠ %1$s</string>
     <string name="changes_in_v4_4_6">• Neue \"Hinweis\"-Strategien: Unique Rectangle types 6 and 7 [Rainer Popella]\n• Neue Übersetzung: Rumänisch! [Dragos Miron]\n• Neue Option \"Speichere Logs\" in Startbildschirm [Bart Uliasz]\n• Fehlerbehebungen [Bart Uliasz]\n• Übersetzungen [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
-    <string name="hint_strategy_full_house_house">⊞ Haus ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Haus ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ Zelle ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_cell">⊞ Zelle ➠ %1$s</string>
     <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_cells">⊞ Zellen ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidat ➠ %1$s</string>
-    <string name="hint_strategy_full_house_value">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_house">⊞ Haus ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ beteiligte Zellen ➠ %1$s</string>

@@ -155,7 +155,7 @@ class NextStepXYZWing(
 							// found cells where Z can be removed
 							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.XYZ_WING
-							nextStepStrategyName = context.getString(R.string.hint_strategy_xyz_wing)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 							nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 							val candidateX = pivotCell.centralMarks.marksValues
 								.toSet().subtract(wingYCell.centralMarks.marksValues.toSet()).first()

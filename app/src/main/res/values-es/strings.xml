@@ -287,7 +287,7 @@
     <string name="hint_strategy_naked_quad">Cuarteto obvio</string>
     <string name="hint_strategy_locked_pair">Pareja bloqueada</string>
     <string name="hint_strategy_locked_triple">Trío bloqueado</string>
-    <string name="hint_strategy_full_house">Último dígito</string>
+    <string name="hint_strategy_last_digit">Último dígito</string>
     <string name="no_mistakes_found">El puzle aún se puede resolver, no se han encontrado errores.</string>
     <string name="hint_level_dialog_title">Elige el nivel de pistas</string>
     <string name="hint_level_1_title">sólo estrategia</string>
@@ -393,7 +393,7 @@
     <string name="changes_in_v4_3">• Nueva estrategia (Rectángulo vacío). [Rainer Popella]\n• ¡Nueva traducción al finlandés! [Joonas Reinholm]\n• ¡Nueva traducción al tamil! [தமிழ்நேரம் (anishprabu.t)]\n• Solucionados los problemas de rotación de pantalla en importar/exportar y la cancelación en el botón atrás [Bart Uliasz]\n• Correcciones en el editor de puzles [Bart Uliasz]:\n\t• Solucionada la creación de múltiples puzles al usar la opción de guardar nuevo puzle\n\t• Arreglado un tema personalizado que no se utilizaba en el editor (Incidencia #107)\n\t• Solucionada inconsistencia en los diálogos de guardado (Incidencia #127)\n• Solucionado el comportamiento cuando el usuario introducía el valor en la celda actual (Incidencia #125) [Bart Uliasz]\n• Se ha corregido que la introducción de valores mediante el teclado físico no permitía resaltar valores similares [Bart Uliasz]\n• Se ha corregido un error en algunos dispositivos que no soportan \"ToneGenerator\" correctamente [Bart Uliasz]\n• Mejorada la capacidad de respuesta de la aplicación [Bart Uliasz]\n• Corrección en la actualización de la lista de carpetas [Bart Uliasz]\n• Solucion a los problemas de inicio [Bart Uliasz]\n• Aceleración de la lista de carpetas con grandes conjuntos de puzzles [Bart Uliasz]\n• Corregidos otros errores que ocurrían en raras ocasiones [Bart Uliasz]\n• Corrección de errores del solucionador [Bart Uliasz]\n• Añadida alerta cuando el jugador empieza a jugar un puzzle irresoluble [Bart Uliasz]\n• Diálogos «Sobre» y «Novedades» actualizados [Bart Uliasz]\n• Mejoras en la interfaz de configuración [Bart Uliasz]\n• Refactorización de código [Bart Uliasz, Rainer Popella]\n• Actualización de las traducciones [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">• Nuevas estrategias de «Pista» (Par Remoto, BUG: Tumba Universal Bi-valor, Rectángulo único 1, 2, 4 y 5) [Rainer Popella]\n• Nuevo botón «Jugar a puzle aleatorio sin resolver» si no hay juego a reanudar. [ReisMiner]\n• Nuevo SUID (ID único de sudoku) para identificar cualquier puzle válido. Puede copiarlo en el portapapeles (pulse prolongadamente rompecabezas para copiar de la lista) y pegar (dentro de una carpeta o en el editor de rompecabezas integrado) [Bart Uliasz]\n• Corrección de errores y mejoras [Bart Uliasz]\n• Actualizaciones de la interfaz de usuario [Bart Uliasz]\n• Actualización de las traducciones [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
     <string name="changes_in_v4_4_6">• Nueva estrategia de pistas (Rectángulo único tipos 6 y 7) [Rainer Popella]\n• ¡Nueva traducción al rumano! [Dragos Miron]\n• Nueva opción de menú en la pantalla de título para guardar registros [Bart Uliasz]\n• Corrección de pequeños errores [Bart Uliasz]\n• Actualización de las traducciones [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]</string>
-    <string name="hint_strategy_bug">ERROR</string>
+    <string name="hint_strategy_bug1">ERROR</string>
     <string name="save_logs">Guardar registros de depuración</string>
     <string name="logs_saved">Registros de depuración guardados</string>
     <string name="puzzles_have_been_exported_with_corrupted">La tarea de exportación ha finalizado pero desafortunadamente %d puzles estaban corruptos y se han omitido</string>
@@ -416,8 +416,8 @@
     <string name="hint_strategy_hidden_group_candidates">⊞ Candidatos ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_house">⊞ Dígito ➠ %1$s</string>
     <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Candidato ➠ %1$s</string>
-    <string name="hint_strategy_full_house_value">⊞ Valor ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ Dígito ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Valor ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ Dígito ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Candidato ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ Celda ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Candidato ➠ %1$s</string>

@@ -297,9 +297,9 @@
     <string name="hint_remove_candidate_from">✎ أزل المرشح %1$s من %2$s</string>
     <string name="hint_remove_candidates_from">✎ أزل المرشحين %1$s من %2$s</string>
     <string name="hint_replace_value">✎ استبدل %1$s بـ %2$s</string>
-    <string name="hint_strategy_full_house">الرقم الأخير</string>
-    <string name="hint_strategy_full_house_value">⊞ قيمة ➠ %1$s</string>
-    <string name="hint_strategy_full_house_house">⊞ مجموعة ➠ %1$s</string>
+    <string name="hint_strategy_last_digit">الرقم الأخير</string>
+    <string name="hint_strategy_last_digit_value">⊞ قيمة ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_house">⊞ مجموعة ➠ %1$s</string>
     <string name="hint_strategy_naked_single">فرادى عاري</string>
     <string name="hint_strategy_naked_single_candidate">⊞ مرشح ➠ %1$s</string>
     <string name="hint_strategy_naked_single_cell">⊞ خلية ➠ %1$s</string>
@@ -381,7 +381,7 @@
     <string name="hint_strategy_remote_pair_houses">⊞ مجموعات السلسلة ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_chain">⊞ خلايا السلسلة ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ زوج بعيد ➠ %1$s</string>
-    <string name="hint_strategy_bug">BUG</string>
+    <string name="hint_strategy_bug1">BUG</string>
     <string name="hint_strategy_bug1_candidate">⊞ مرشح ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ خلية ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ الخلايا المشاركة ➠ %1$s</string>

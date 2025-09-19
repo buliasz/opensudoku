@@ -120,9 +120,8 @@ class NextStepClaimingPairTriple(
 							else-> StrategyIds.CLAIMING_GROUP
 						}
 						nextStepStrategyName = when (cells.size) {
-							2 -> context.getString(R.string.hint_strategy_claiming_pair)
-							3 -> context.getString(R.string.hint_strategy_claiming_triple)
-							else-> "Claiming Group with size ${cells.size}"
+							2,3 -> nextStepStrategyId.getStrategyName(context)
+							else->  context.getString(R.string.hint_strategy_claiming_group,"${cells.size}")
 						}
 						if (cellsToWorkOn.isNotEmpty()) {
 							nextStepState = NextStepStates.STEP_FOUND

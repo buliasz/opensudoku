@@ -29,9 +29,11 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
+import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.RandomPuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
@@ -51,6 +53,7 @@ class TitleScreenActivity : ThemedActivity() {
 	private lateinit var challengeButton: Button
 	private lateinit var aboutDialog: AboutDialogFragment
 	private lateinit var logFileSelection: ActivityResultLauncher<Intent>
+	private lateinit var hintStrategiesDialog: SimpleDialog
 	private var isInitialized = false
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +70,11 @@ class TitleScreenActivity : ThemedActivity() {
 		RandomPuzzleDialogFragment.init(this, GameSettings(applicationContext)) {
 			playRandomPuzzle()
 		}
+		hintStrategiesDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "HintStrategies"
+			iconId = R.drawable.ic_auto_fix
+			titleId = R.string.hint_strategies_dialog_title
+		})
 
 		logFileSelection = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
 			if (result.resultCode == RESULT_OK) {
@@ -158,6 +166,19 @@ class TitleScreenActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.HINT_STRATEGIES.id -> {
+				var message = ""
+				val strategyNameList = StrategyIds.getStrategyNameList(this)
+				message += getString(R.string.hint_strategies_dialog_header,"${strategyNameList.size}")
+				message += "\n\n"
+				for (n in strategyNameList.indices) {
+					//message += "%02d - %s".format(n+1, strategyNameList[n])
+					message += "➠ ${strategyNameList[n]}\n"
+				}
+				hintStrategiesDialog.show(supportFragmentManager, message)
+				return true
+			}
+
 			OptionsMenuItems.ABOUT.id -> {
 				aboutDialog.show(supportFragmentManager, "AboutDialog")
 				return true
@@ -205,7 +226,8 @@ class TitleScreenActivity : ThemedActivity() {
 		) : OptionsMenuItem {
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
 			SAVE_LOGS(R.string.save_logs, R.drawable.ic_save, 'l'),
-			ABOUT(R.string.about, R.drawable.ic_info, 'h');
+			HINT_STRATEGIES(R.string.hint_strategies_menue_item, R.drawable.ic_auto_fix, 'h'),
+			ABOUT(R.string.about, R.drawable.ic_info, 'a');
 
 			override val id = ordinal + Menu.FIRST
 			override val isAction: Boolean = false
