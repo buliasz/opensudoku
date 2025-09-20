@@ -438,7 +438,7 @@
     <string name="hint_strategy_unique_rectangle_type_4m">Unique Rectangle Type 4- (incomplete unique subset)</string>
     <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Subset-Zellen ➠ %1$s</string>
     <string name="rating">Bewertung</string>
-    <string name="rating_puzzle">Bewertung für ein Rätsel</string>
+    <string name="rating_puzzle">Bewertung des Rätsels</string>
     <string name="rating_puzzle_name">Bewertung Rätsel ➠ %1$s</string>
     <string name="rating_stop_after_n_steps">Bewertungsprozess gestoppt nach %1$s Schritten!</string>
     <string name="rating_used_strategies">Benutzte Strategien ➠</string>

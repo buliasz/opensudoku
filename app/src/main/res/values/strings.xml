@@ -319,7 +319,7 @@
     <string name="puzzle_value_current">Current values</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
     <string name="rating">Rating</string>
-    <string name="rating_puzzle">Rating for puzzle</string>
+    <string name="rating_puzzle">Rating of the puzzle</string>
     <string name="rating_puzzle_name">Rating puzzle ➠ %1$s</string>
     <string name="rating_stop_after_n_steps">Rating process stopped after %1$s steps!</string>
     <string name="rating_used_strategies">Used strategies ➠</string>
