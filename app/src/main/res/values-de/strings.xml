@@ -356,7 +356,7 @@
     <string name="full_change_log">Das Änderungsprotokoll aller Vorgängerversionen ist in der Datei CHANGELOG.md online verfügbar:</string>
     <string name="hint_remove_candidates_from">✎ lösche Kandidaten %1$s aus %2$s</string>
     <string name="corrupted_count">%d fehlerhafte Rätsel übersprungen</string>
-    <string name="hint_strategy_bug1">BUG (Binary/Bi-Value Universal Grave)</string>
+    <string name="hint_strategy_bug1">BUG +1 (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Zelle ➠ %1$s</string>
     <string name="puzzles_have_been_exported_with_corrupted">Export beendet. Es wurden %d defekte Rätsel nicht exportiert</string>
@@ -453,4 +453,14 @@
     <string name="dark_theme_colors_title">Dunkles Design Farben</string>
     <string name="custom">Benutzer</string>
     <string name="changes_in_v4_4_9">- New \"Hint\" strategies (Unique Rectangle 1-, Chute Remote Pair) [Rainer Popella]\n- Existing \"Hint\" strategies improvements [Rainer Popella]\n- Removed unnecessary cell deselection on digit press in Insert On Tap mode [Bart Uliasz]\n- Translations updates [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
+    <string name="hint_strategies_menue_item">Hinweis - Strategien</string>
+    <string name="hint_strategies_dialog_title">Hinweis - Strategien</string>
+    <string name="hint_strategies_dialog_header">Liste der %1$s implementierten Strategien, genutzt für die Bewertung und finden eines nächsten Schrittes:</string>
+    <string name="hint_strategy_naked_group">Naked Group with size %1$s (nackte Gruppe)</string>
+    <string name="hint_strategy_locked_group">Locked Group with size %1$s (gesperrte Gruppe)</string>
+    <string name="hint_strategy_hidden_group">Hidden Group with size %1$s (versteckte Gruppe)</string>
+    <string name="hint_strategy_pointing_group">Locked Candidate Type 1 - Pointing Group with size %1$s</string>
+    <string name="hint_strategy_claiming_group">Locked Candidate Type 2 - Claiming Group with size %1$s</string>
+    <string name="hint_strategy_fish_basic_group">Basic fish group with size %1$s (Fisch-Gruppe)</string>
+    <string name="hint_strategy_chute_remote_pair_unknown">CRP - Chute Remote Pair (unbekannt)</string>
 </resources>
