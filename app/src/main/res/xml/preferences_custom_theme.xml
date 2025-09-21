@@ -17,7 +17,7 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 	<net.margaritov.preference.colorpicker.ColorPickerPreference
 		android:defaultValue="@color/opensudoku_colorPrimary"
-		android:key="custom_light_theme_colorPrimary"
+		android:key="custom_theme_colorPrimary"
 		android:summary="@string/app_color_primary_summary"
 		android:title="@string/app_color_primary_title"
 		app:iconSpaceReserved="false"/>
@@ -25,7 +25,7 @@
 	<net.margaritov.preference.colorpicker.ColorPickerPreference
 		alphaSlider="true"
 		android:defaultValue="@color/opensudoku_colorAccent"
-		android:key="custom_light_theme_colorAccent"
+		android:key="custom_theme_colorAccent"
 		android:summary="@string/app_color_accent_summary"
 		android:title="@string/app_color_accent_title"
 		app:iconSpaceReserved="false"/>
@@ -37,14 +37,14 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorLine"
-			android:key="custom_light_theme_colorLine"
+			android:key="custom_theme_colorLine"
 			android:title="@string/default_colorLine"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorSectorLine"
-			android:key="custom_light_theme_colorSectorLine"
+			android:key="custom_theme_colorSectorLine"
 			android:title="@string/default_colorSectorLine"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
@@ -55,21 +55,21 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorValueText"
-			android:key="custom_light_theme_colorValueText"
+			android:key="custom_theme_colorValueText"
 			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorMarksText"
-			android:key="custom_light_theme_colorMarksText"
+			android:key="custom_theme_colorMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorBackground"
-			android:key="custom_light_theme_colorBackground"
+			android:key="custom_theme_colorBackground"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
@@ -80,14 +80,14 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorReadOnlyText"
-			android:key="custom_light_theme_colorReadOnlyText"
+			android:key="custom_theme_colorReadOnlyText"
 			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorReadOnlyBackground"
-			android:key="custom_light_theme_colorReadOnlyBackground"
+			android:key="custom_theme_colorReadOnlyBackground"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 
@@ -100,21 +100,21 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedText"
-			android:key="custom_light_theme_colorTouchedText"
+			android:key="custom_theme_colorTouchedText"
 			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedMarksText"
-			android:key="custom_light_theme_colorTouchedMarksText"
+			android:key="custom_theme_colorTouchedMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorTouchedBackground"
-			android:key="custom_light_theme_colorTouchedBackground"
+			android:key="custom_theme_colorTouchedBackground"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
@@ -126,7 +126,7 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorSelectedBackground"
-			android:key="custom_light_theme_colorSelectedBackground"
+			android:key="custom_theme_colorSelectedBackground"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
@@ -138,21 +138,21 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedText"
-			android:key="custom_light_theme_colorHighlightedText"
+			android:key="custom_theme_colorHighlightedText"
 			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedMarksText"
-			android:key="custom_light_theme_colorHighlightedMarksText"
+			android:key="custom_theme_colorHighlightedMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorHighlightedBackground"
-			android:key="custom_light_theme_colorHighlightedBackground"
+			android:key="custom_theme_colorHighlightedBackground"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
@@ -165,14 +165,14 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorTextError"
-			android:key="custom_light_theme_colorTextError"
+			android:key="custom_theme_colorTextError"
 			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorBackgroundError"
-			android:key="custom_light_theme_colorBackgroundError"
+			android:key="custom_theme_colorBackgroundError"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
@@ -184,21 +184,21 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorValueText"
-			android:key="custom_light_theme_colorEvenText"
+			android:key="custom_theme_colorEvenText"
 			android:title="@string/default_colorValueText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorValueText"
-			android:key="custom_light_theme_colorEvenMarksText"
+			android:key="custom_theme_colorEvenMarksText"
 			android:title="@string/default_colorMarksText"
 			app:iconSpaceReserved="false"/>
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			android:defaultValue="@color/default_colorBackground"
-			android:key="custom_light_theme_colorEvenBackground"
+			android:key="custom_theme_colorEvenBackground"
 			android:title="@string/default_colorBackground"
 			app:iconSpaceReserved="false"/>
 	</PreferenceCategory>
