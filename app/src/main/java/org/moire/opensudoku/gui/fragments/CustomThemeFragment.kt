@@ -36,6 +36,7 @@ import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceGroup
 import net.margaritov.preference.colorpicker.ColorPickerDialog
 import net.margaritov.preference.colorpicker.ColorPickerPreference
 import org.moire.opensudoku.R
@@ -60,10 +61,24 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	private val theme = if (isLightTheme) THEME_CUSTOM_LIGHT else THEME_CUSTOM_DARK
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-		setPreferencesFromResource(
-			if (isLightTheme) R.xml.preferences_custom_light_theme else R.xml.preferences_custom_dark_theme,
-			rootKey)
+		setPreferencesFromResource(R.xml.preferences_custom_theme, rootKey)
+		updatePreferenceKeys(preferenceScreen)
 		settings = GameSettings(requireContext())
+	}
+
+	private fun updatePreferenceKeys(preferenceGroup: PreferenceGroup) {
+		for (i in 0 until preferenceGroup.preferenceCount) {
+			val preference = preferenceGroup.getPreference(i)
+			val originalKey = preference.key
+			if (originalKey != null && originalKey.startsWith("custom_theme_color")) {
+				val newKey = originalKey.replaceRange(7,7,if (isLightTheme) "light_" else "dark_")
+				preference.key = newKey
+			}
+
+			if (preference is PreferenceGroup) {
+				updatePreferenceKeys(preference) // Recurse
+			}
+		}
 	}
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
