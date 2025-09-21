@@ -17,178 +17,200 @@
 		android:title="Colors"
 		app:iconSpaceReserved="false">
 		<ListPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="system"
+			android:key="ui_mode"
+			android:title="@string/ui_mode_title"
 			android:dialogTitle="@string/ui_mode_title"
 			android:entries="@array/ui_mode_names"
 			android:entryValues="@array/ui_mode_codes"
-			android:key="ui_mode"
+			android:defaultValue="system"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/ui_mode_title"/>
-		<ListPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="opensudoku"
+			/>
+		<ListPreference
+			android:key="light_theme"
+			android:title="@string/light_theme"
 			android:entries="@array/light_theme_names"
 			android:entryValues="@array/light_theme_codes"
-			android:key="light_theme"
+			android:defaultValue="opensudoku"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/light_theme"
+			app:iconSpaceReserved="false"
 			/>
 		<Preference
-			app:iconSpaceReserved="false"
-			app:fragment="org.moire.opensudoku.gui.fragments.CustomLightThemeFragment"
 			android:key="light_theme_colors"
-			android:title="@string/light_theme_colors_title"/>
-		<ListPreference
+			android:title="@string/light_theme_colors_title"
+			app:fragment="org.moire.opensudoku.gui.fragments.CustomLightThemeFragment"
 			app:iconSpaceReserved="false"
-			android:defaultValue="amoled"
+			/>
+		<ListPreference
+			android:key="dark_theme"
+			android:title="@string/dark_theme"
 			android:entries="@array/dark_theme_names"
 			android:entryValues="@array/dark_theme_codes"
-			android:key="dark_theme"
+			android:defaultValue="amoled"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/dark_theme"/>
-		<Preference
 			app:iconSpaceReserved="false"
-			app:fragment="org.moire.opensudoku.gui.fragments.CustomDarkThemeFragment"
+			/>
+		<Preference
 			android:key="dark_theme_colors"
-			android:title="@string/dark_theme_colors_title"/>
+			android:title="@string/dark_theme_colors_title"
+			app:fragment="org.moire.opensudoku.gui.fragments.CustomDarkThemeFragment"
+			app:iconSpaceReserved="false"
+			/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/board_view_settings"
 		app:iconSpaceReserved="false">
 		<SwitchPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="true"
 			android:key="highlight_similar_cells"
+			android:title="@string/highlight_similar_cells"
 			android:summary="@string/highlight_similar_cells_summary"
-			android:title="@string/highlight_similar_cells"/>
+			android:defaultValue="true"
+			/>
 		<ListPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="values"
+			android:key="highlight_similar_marks_mode"
+			android:title="@string/highlight_similar_marks"
 			android:dialogTitle="@string/highlight_similar_marks_summary"
 			android:entries="@array/highlight_similar_marks_entries"
 			android:entryValues="@array/highlight_similar_marks_modes"
-			android:key="highlight_similar_marks_mode"
+			android:defaultValue="values"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/highlight_similar_marks"/>
+			android:dependency="highlight_similar_cells"
+			/>
 		<ListPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="indirect"
+			android:key="highlight_wrong_values_mode"
+			android:title="@string/highlight_wrong_values"
 			android:dialogTitle="@string/highlight_wrong_values_summary"
 			android:entries="@array/highlight_wrong_values_entries"
 			android:entryValues="@array/highlight_wrong_values_modes"
-			android:key="highlight_wrong_values_mode"
+			android:defaultValue="indirect"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/highlight_wrong_values"/>
-		<SwitchPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="true"
+			/>
+		<SwitchPreference
 			android:key="highlight_touched_cell"
+			android:title="@string/highlight_touched_cell"
 			android:summary="@string/highlight_touched_cell_summary"
-			android:title="@string/highlight_touched_cell"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
 			android:defaultValue="true"
+			app:iconSpaceReserved="false"
+			/>
+		<SwitchPreference
+			android:title="@string/enable_double_marks"
 			android:key="double_marks_enabled"
 			android:summary="@string/enable_double_marks_summary"
-			android:title="@string/enable_double_marks"/>
+			android:defaultValue="true"
+			app:iconSpaceReserved="false"
+			/>
 		<SeekBarPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="0"
-			android:dialogTitle="@string/screen_border_size"
 			android:key="screen_border_size"
 			android:title="@string/screen_border_size"
+			android:dialogTitle="@string/screen_border_size"
 			android:summary="@string/screen_border_size_summary"
 			app:showSeekBarValue="true"
 			android:max="30"
-			android:min="0"/>
+			android:min="0"
+			android:defaultValue="0"
+			/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/input_methods"
 		app:iconSpaceReserved="false">
 		<MultiSelectListPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="@array/input_modes_values"
-			android:entries="@array/input_modes_entries"
-			android:entryValues="@array/input_modes_values"
 			android:key="selected_input_modes"
 			android:title="Enable input modes"
 			android:dialogTitle="Enable input modes you want to use"
 			android:summary="Choose which input modes do you want to be able to switch between during the game play."
+			android:entries="@array/input_modes_entries"
+			android:entryValues="@array/input_modes_values"
+			android:defaultValue="@array/input_modes_values"
 			app:useSimpleSummaryProvider="true"
+			app:iconSpaceReserved="false"
 			/>
 		<SwitchPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="true"
 			android:key="remove_marks_on_input"
+			android:title="@string/remove_marks_title"
 			android:summary="@string/remove_marks_summary"
-			android:title="@string/remove_marks_title"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
 			android:defaultValue="true"
+			app:iconSpaceReserved="false"
+			/>
+		<SwitchPreference
 			android:key="highlight_completed_values"
+			android:title="@string/highlight_completed_values"
 			android:summary="@string/highlight_completed_values_summary"
-			android:title="@string/highlight_completed_values"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="false"
-			android:key="show_number_totals"
-			android:summary="@string/show_number_totals_summary"
-			android:title="@string/show_number_totals"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
 			android:defaultValue="true"
-			android:key="bidirectional_selection"
-			android:summary="@string/bidirectional_selection_summary"
-			android:title="@string/bidirectional_selection"/>
-		<SwitchPreference
 			app:iconSpaceReserved="false"
+			/>
+		<SwitchPreference
+			android:key="show_number_totals"
+			android:title="@string/show_number_totals"
+			android:summary="@string/show_number_totals_summary"
 			android:defaultValue="false"
+			app:iconSpaceReserved="false"
+			/>
+		<SwitchPreference
+			android:key="bidirectional_selection"
+			android:title="@string/bidirectional_selection"
+			android:summary="@string/bidirectional_selection_summary"
+			android:defaultValue="true"
+			app:iconSpaceReserved="false"
+			/>
+		<SwitchPreference
 			android:key="im_move_right_on_insert_move_right"
+			android:title="@string/move_right_on_insert"
 			android:summary="@string/move_right_on_insert_summary"
-			android:title="@string/move_right_on_insert"/>
+			android:defaultValue="false"
+			app:iconSpaceReserved="false"
+			/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/game"
 		app:iconSpaceReserved="false">
 		<SwitchPreference
-			app:iconSpaceReserved="false"
-			android:defaultValue="true"
 			android:key="show_hints"
+			android:title="@string/show_hints"
 			android:summary="@string/show_hints_summary"
-			android:title="@string/show_hints"/>
-		<SwitchPreference
+			android:defaultValue="true"
 			app:iconSpaceReserved="false"
-			android:defaultValue="false"
+			/>
+		<SwitchPreference
 			android:key="fill_in_marks_enabled"
+			android:title="@string/fill_in_valid_marks_option"
 			android:summary="@string/fill_in_valid_marks_summary"
-			android:title="@string/fill_in_valid_marks_option"/>
-		<SwitchPreference
+			android:defaultValue="false"
 			app:iconSpaceReserved="false"
-			android:defaultValue="true"
+			/>
+		<SwitchPreference
 			android:key="show_time"
+			android:title="@string/show_time"
 			android:summary="@string/show_time_summary"
-			android:title="@string/show_time"/>
-		<SwitchPreference
-			app:iconSpaceReserved="false"
 			android:defaultValue="true"
-			android:key="show_mistake_counter"
-			android:summary="@string/show_mistake_counter_summary"
-			android:title="@string/show_mistake_counter"/>
-		<ListPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="nodup"
+			/>
+		<SwitchPreference
+			android:key="show_mistake_counter"
+			android:title="@string/show_mistake_counter"
+			android:summary="@string/show_mistake_counter_summary"
+			android:defaultValue="true"
+			app:iconSpaceReserved="false"
+			/>
+		<ListPreference
+			android:key="import_strategy"
+			android:title="@string/import_strategy_title"
 			android:dialogTitle="@string/import_strategy_summary"
 			android:entries="@array/import_strategy_list_texts"
 			android:entryValues="@array/import_strategy_list_keys"
-			android:key="import_strategy"
+			android:defaultValue="nodup"
 			app:useSimpleSummaryProvider="true"
-			android:title="@string/import_strategy_title"/>
-		<SwitchPreference
 			app:iconSpaceReserved="false"
-			android:defaultValue="false"
+			/>
+		<SwitchPreference
 			android:key="show_puzzle_lists_on_startup"
+			android:title="@string/show_puzzle_lists_on_startup_title"
 			android:summary="@string/show_puzzle_lists_on_startup_summary"
-			android:title="@string/show_puzzle_lists_on_startup_title"/>
+			android:defaultValue="false"
+			app:iconSpaceReserved="false"
+			/>
 	</PreferenceCategory>
 </PreferenceScreen>

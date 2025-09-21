@@ -292,7 +292,7 @@ enum class SameValueHighlightMode {
     NUMBERS,
     NUMBERS_AND_MARK_VALUES,
     NUMBERS_AND_MARK_CELLS,
-    HINTS_ONLY;
+    HINTS_ONLY; // this is used only for temporarily highlighting cells related to displayed hint (not to be used after selecting the "Hint" button)
 
     companion object {
         fun fromString(string: String?): SameValueHighlightMode {
