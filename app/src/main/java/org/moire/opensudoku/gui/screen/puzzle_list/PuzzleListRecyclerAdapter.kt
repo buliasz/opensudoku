@@ -36,6 +36,7 @@ import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.gui.screen.game_play.PlayingDurationFormat
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.SuidGenerator3F
+import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
 import org.moire.opensudoku.utils.addAll
@@ -116,17 +117,17 @@ internal class PuzzleListRecyclerAdapter(
 					when (game.state) {
 						SudokuGame.GAME_STATE_COMPLETED -> {
 							text = context.getString(R.string.solved)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorReadOnlyText))
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.READ_ONLY_TEXT.attr))
 						}
 
 						SudokuGame.GAME_STATE_PLAYING -> {
 							text = context.getString(R.string.playing)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorLine))
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.LINE.attr))
 						}
 
 						else -> {
 							text = context.getString(R.string.not_started)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorValueText))
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.VALUE_TEXT.attr))
 						}
 					}
 				}
@@ -142,7 +143,7 @@ internal class PuzzleListRecyclerAdapter(
 				holder.suid.apply {
 					if (suid != null) {
 						text = suid
-						setTextColor(dimmedColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, R.attr.colorText)))
+						setTextColor(dimmedColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColor)))
 					} else {
 						text = context.getString(R.string.invalid_puzzle)
 						setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, colorError))

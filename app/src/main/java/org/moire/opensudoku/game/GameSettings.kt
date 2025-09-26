@@ -17,15 +17,18 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.Color
-import androidx.core.content.ContextCompat
-import androidx.preference.PreferenceManager
-import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter
-import org.moire.opensudoku.gui.Tag
-import org.moire.opensudoku.gui.importing.ImportStrategyTypes
+import android.util.Log
+import android.util.TypedValue
+import androidx.annotation.ColorInt
+import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.edit
+import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
+import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.fragments.UI_MODE_KEY
+import org.moire.opensudoku.gui.importing.ImportStrategyTypes
 import org.moire.opensudoku.gui.inputmethod.InputMethod
+import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter
 import org.moire.opensudoku.utils.Colors
 
 @Suppress("HardCodedStringLiteral")
@@ -224,50 +227,83 @@ class GameSettings(val context: Context) {
     }
 
     inner class CustomColorsPreferences(val isLightTheme: Boolean) {
+        val defaultTheme = ThemeUtil(context, if (isLightTheme) R.style.AppTheme_OpenSudoku else R.style.AppTheme_AMOLED)
+
+        private fun getColor(color: Colors): Int {
+            return preferences.getInt(color.key(isLightTheme), defaultTheme.getColor(color.attr))
+        }
+
         var colorPrimary
-            get() = preferences.getInt(Colors.PRIMARY.key(isLightTheme), Color.WHITE)
+            get() = getColor(Colors.PRIMARY)
             set(value) = preferences.edit { putInt(Colors.PRIMARY.key(isLightTheme), value) }
+
         var colorAccent
-            get() = preferences.getInt(Colors.ACCENT.key(isLightTheme), Color.WHITE)
+            get() = getColor(Colors.ACCENT)
             set(value) = preferences.edit { putInt(Colors.ACCENT.key(isLightTheme), value) }
         val colorLine
-            get() = preferences.getInt(Colors.LINE.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorLine))
+            get() = getColor(Colors.LINE)
         val colorSectorLine
-            get() = preferences.getInt(Colors.SECTOR_LINE.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorSectorLine))
+            get() = getColor(Colors.SECTOR_LINE)
         val colorValueText
-            get() = preferences.getInt(Colors.VALUE_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorValueText))
+            get() = getColor(Colors.VALUE_TEXT)
         val colorMarkText
-            get() = preferences.getInt(Colors.MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorMarksText))
+            get() = getColor(Colors.MARKS_TEXT)
         val colorBackground
-            get() = preferences.getInt(Colors.BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorBackground))
+            get() = getColor(Colors.BACKGROUND)
         val colorReadOnlyText
-            get() = preferences.getInt(Colors.READ_ONLY_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorReadOnlyText))
+            get() = getColor(Colors.READ_ONLY_TEXT)
         val colorReadOnlyBackground
-            get() = preferences.getInt(Colors.READ_ONLY_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorReadOnlyBackground))
+            get() = getColor(Colors.READ_ONLY_BACKGROUND)
         val colorTouchedText
-            get() = preferences.getInt(Colors.TOUCHED_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTouchedText))
+            get() = getColor(Colors.TOUCHED_TEXT)
         val colorTouchedMarksText
-            get() = preferences.getInt(Colors.TOUCHED_MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTouchedMarksText))
+            get() = getColor(Colors.TOUCHED_MARKS_TEXT)
         val colorTouchedBackground
-            get() = preferences.getInt(Colors.TOUCHED_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTouchedBackground))
+            get() = getColor(Colors.TOUCHED_BACKGROUND)
         val colorSelectedCellFrame
-            get() = preferences.getInt(Colors.SELECTED_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorSelectedBackground))
+            get() = getColor(Colors.SELECTED_BACKGROUND)
         val colorHighlightedText
-            get() = preferences.getInt(Colors.HIGHLIGHTED_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorHighlightedText))
+            get() = getColor(Colors.HIGHLIGHTED_TEXT)
         val colorMarkHighlightedText
-            get() = preferences.getInt(Colors.HIGHLIGHTED_MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorHighlightedMarksText))
+            get() = getColor(Colors.HIGHLIGHTED_MARKS_TEXT)
         val colorHighlightedBackground
-            get() = preferences.getInt(Colors.HIGHLIGHTED_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorHighlightedBackground))
+            get() = getColor(Colors.HIGHLIGHTED_BACKGROUND)
         val colorEvenCellsText
-            get() = preferences.getInt(Colors.EVEN_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorValueText))
+            get() = getColor(Colors.EVEN_TEXT)
         val colorEvenCellsMarksText
-            get() = preferences.getInt(Colors.EVEN_MARKS_TEXT.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorValueText))
+            get() = getColor(Colors.EVEN_MARKS_TEXT)
         val colorEvenCellsBackground
-            get() = preferences.getInt(Colors.EVEN_BACKGROUND.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorBackground))
+            get() = getColor(Colors.EVEN_BACKGROUND)
         val colorInvalidText
-            get() = preferences.getInt(Colors.TEXT_ERROR.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorTextError))
+            get() = getColor(Colors.TEXT_ERROR)
         val colorInvalidBackground
-            get() = preferences.getInt(Colors.BACKGROUND_ERROR.key(isLightTheme), ContextCompat.getColor(context, R.color.default_colorBackgroundError))
+            get() = getColor(Colors.BACKGROUND_ERROR)
+    }
+
+    class ThemeUtil(val context: Context, val themeResId: Int) {
+        val themeContext = ContextThemeWrapper(context, themeResId)
+        val typedValue = TypedValue()
+
+        @ColorInt
+        fun getColor(attrResId: Int): Int {
+            if (themeContext.theme.resolveAttribute(attrResId, typedValue, true)) {
+                // Check if the resolved value is a color
+                if (typedValue.type >= TypedValue.TYPE_FIRST_COLOR_INT && typedValue.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+                    return typedValue.data
+                } else if (typedValue.type == TypedValue.TYPE_STRING) { // typedValue.resourceId may be the ID of @color resource
+                    try {
+                        return typedValue.data // If it's a reference typedValue.data should already hold the resolved color reference
+                    } catch (e: Exception) {
+                        Log.e("ThemeUtil", "Attribute $attrResId was a reference, but failed to resolve color: ${e.message}")
+                    }
+                } else {
+                    Log.w("ThemeUtil", "Attribute $attrResId found but was not a color type: ${typedValue.type}")
+                }
+            }
+
+            Log.e("ThemeUtil", "Attribute $attrResId not found or not a color in theme $themeResId")
+            return Color.BLACK
+        }
     }
 }
 

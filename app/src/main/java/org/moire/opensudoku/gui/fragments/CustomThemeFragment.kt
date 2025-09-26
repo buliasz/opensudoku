@@ -173,7 +173,7 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 		val themeWrapper = ContextThemeWrapper(context, ThemeUtils.getThemeResourceIdFromString(themeCode))
 
 		// Copy these attributes from a theme...
-		val attributes = Colors.entries.map { it.attribute }.toIntArray()
+		val attributes = Colors.entries.map { it.attr }.toIntArray()
 
 		// ... and set them as the value of these preferences
 		val preferenceKeys = Colors.entries.map { it.key(isLightTheme) }.toTypedArray()
