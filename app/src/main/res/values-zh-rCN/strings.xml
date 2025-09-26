@@ -148,11 +148,11 @@
     <string name="theme_custom_dark">自定义主题</string>
     <string name="light_theme_colors_title">自定义主题颜色</string>
     <string name="custom_theme_disabled_summary">在上面的“主题”设置中选择“自定义主题”来启用这个功能。</string>
-    <string name="default_colorLine">单元格界线</string>
-    <string name="default_colorSectorLine">盒子界线</string>
-    <string name="default_colorValueText">文本</string>
-    <string name="default_colorMarksText">笔记文本</string>
-    <string name="default_colorBackground">原始背景</string>
+    <string name="cell_border">单元格界线</string>
+    <string name="box_border">盒子界线</string>
+    <string name="cell_value_title">文本</string>
+    <string name="pencil_marks_text">笔记文本</string>
+    <string name="background">原始背景</string>
     <string name="solve_puzzle">解开谜题</string>
     <string name="solve_puzzle_confirm">你确定想看这个解法？</string>
     <string name="used_solver">你使用了求解器看这个解法！</string>

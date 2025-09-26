@@ -148,11 +148,11 @@
     <string name="theme_custom_dark">Motyw użytkownika</string>
     <string name="light_theme_colors_title">Kolory użytkownika</string>
     <string name="custom_theme_disabled_summary">Wybierz \"Kolory użytkownika\" w sekcji \"Motyw\" ustawień aby włączyć tę opcję.</string>
-    <string name="default_colorLine">Brzegi pól</string>
-    <string name="default_colorSectorLine">Obramowanie bloku 3x3</string>
-    <string name="default_colorValueText">Kolor wartości</string>
-    <string name="default_colorMarksText">Kolor adnotacji</string>
-    <string name="default_colorBackground">Tło</string>
+    <string name="cell_border">Brzegi pól</string>
+    <string name="box_border">Obramowanie bloku 3x3</string>
+    <string name="cell_value_title">Kolor wartości</string>
+    <string name="pencil_marks_text">Kolor adnotacji</string>
+    <string name="background">Tło</string>
     <string name="solve_cell">Rozwiąż aktualną komórkę</string>
     <string name="solve_puzzle">Rozwiąż łamigłówkę</string>
     <string name="solve_puzzle_confirm">Czy na pewno chcesz zobaczyć rozwiązanie?</string>

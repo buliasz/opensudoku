@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
   ~ Copyright (C) 2025 by Open Sudoku authors.
@@ -180,11 +181,11 @@
     <string name="theme_high_contrast">تباين عال</string>
     <string name="theme_inverted_high_contrast">تباين عال معكوس</string>
     <string name="custom">مظهر مخصص</string>
-    <string name="default_colorLine">حدود الخلية</string>
-    <string name="default_colorSectorLine">حدود المربع</string>
-    <string name="default_colorValueText">قيمة الخلية</string>
-    <string name="default_colorMarksText">نص علامة القلم الرصاص</string>
-    <string name="default_colorBackground">الخلفية</string>
+    <string name="cell_border">حدود الخلية</string>
+    <string name="box_border">حدود المربع</string>
+    <string name="cell_value_title">قيمة الخلية</string>
+    <string name="pencil_marks_text">نص علامة القلم الرصاص</string>
+    <string name="background">الخلفية</string>
     <string name="solve_cell">حل الخلية الحالية</string>
     <string name="solve_puzzle">حل اللغز</string>
     <string name="solve_puzzle_confirm">هل أنت متأكد من أنك تريد رؤية الحل؟</string>

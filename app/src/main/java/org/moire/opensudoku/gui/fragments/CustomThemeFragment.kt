@@ -42,6 +42,7 @@ import net.margaritov.preference.colorpicker.ColorPickerPreference
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.game.GameSettings.ThemeUtil
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.ThemeUtils
@@ -53,12 +54,15 @@ import org.moire.opensudoku.utils.ThemeUtils
 class CustomDarkThemeFragment : CustomThemeFragment(false)
 class CustomLightThemeFragment : CustomThemeFragment(true)
 
+private const val COLOR_PREFERENCE_PREFIX = "custom_theme_color"
+
 @Keep
 open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCompat(), OnSharedPreferenceChangeListener, MenuProvider {
 	private lateinit var board: SudokuBoardView
 	private var copyFromExistingThemeDialog: Dialog? = null
 	private var settings: GameSettings? = null
 	private val theme = if (isLightTheme) THEME_CUSTOM_LIGHT else THEME_CUSTOM_DARK
+	private lateinit var defaultTheme: ThemeUtil
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(R.xml.preferences_custom_theme, rootKey)
@@ -67,18 +71,27 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	}
 
 	private fun updatePreferenceKeys(preferenceGroup: PreferenceGroup) {
+		defaultTheme = ThemeUtil(requireContext(), if (isLightTheme) R.style.AppTheme_OpenSudoku else R.style.AppTheme_AMOLED)
 		for (i in 0 until preferenceGroup.preferenceCount) {
 			val preference = preferenceGroup.getPreference(i)
 			val originalKey = preference.key
-			if (originalKey != null && originalKey.startsWith("custom_theme_color")) {
+			if (originalKey != null && originalKey.startsWith(COLOR_PREFERENCE_PREFIX)) {
+				require(preference is ColorPickerPreference)
 				val newKey = originalKey.replaceRange(7,7,if (isLightTheme) "light_" else "dark_")
 				preference.key = newKey
+				val colorValue = preference.sharedPreferences!!.getInt(newKey, getDefaultColor(originalKey.drop(COLOR_PREFERENCE_PREFIX.length)))
+				preference.onColorChanged(colorValue)
 			}
 
 			if (preference is PreferenceGroup) {
 				updatePreferenceKeys(preference) // Recurse
 			}
 		}
+	}
+
+	private fun getDefaultColor(colorKey: String): Int {
+		val color = Colors.fromSuffix(colorKey)
+		return defaultTheme.getColor(color.attr)
 	}
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {

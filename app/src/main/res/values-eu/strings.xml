@@ -156,11 +156,11 @@
     <string name="light_theme_colors_title">Itxura pertsonalizatuaren koloreak</string>
     <string name="custom_theme_disabled_summary">Ezarpen hau gaitzeko, aukeratu \"Itxura pertsonalizatua\" gaineko \"Itxura\" atalean
 	</string>
-    <string name="default_colorLine">Ingerada</string>
-    <string name="default_colorSectorLine">Sektore-ingerada</string>
-    <string name="default_colorValueText">Testua</string>
-    <string name="default_colorMarksText">Oharren testua</string>
-    <string name="default_colorBackground">Atzeko plano nagusia</string>
+    <string name="cell_border">Ingerada</string>
+    <string name="box_border">Sektore-ingerada</string>
+    <string name="cell_value_title">Testua</string>
+    <string name="pencil_marks_text">Oharren testua</string>
+    <string name="background">Atzeko plano nagusia</string>
     <string name="solve_puzzle">Ebatzi sudokua</string>
     <string name="solve_puzzle_confirm">Ziur soluzioa ikusi nahi duzula?</string>
     <string name="used_solver">Ebaztailea erabili duzu soluzioa ikusteko!</string>

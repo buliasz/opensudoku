@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
   ~ Copyright (C) 2025 by Open Sudoku authors.
@@ -159,11 +160,11 @@
     <string name="theme_custom_dark">Thema aanpassen</string>
     <string name="light_theme_colors_title">Thema kleuren aanpassen</string>
     <string name="custom_theme_disabled_summary">Kies Thema Aanpassen in de Thema-instellingen om deze sectie te activeren.</string>
-    <string name="default_colorLine">Vakjes rand</string>
-    <string name="default_colorSectorLine">Vierkant rand</string>
-    <string name="default_colorValueText">Nummer text</string>
-    <string name="default_colorMarksText">Kandidaat text</string>
-    <string name="default_colorBackground">Achtergrond</string>
+    <string name="cell_border">Vakjes rand</string>
+    <string name="box_border">Vierkant rand</string>
+    <string name="cell_value_title">Nummer text</string>
+    <string name="pencil_marks_text">Kandidaat text</string>
+    <string name="background">Achtergrond</string>
     <string name="solve_cell">Huidig vakje oplossen</string>
     <string name="solve_puzzle">Puzzel oplossen</string>
     <string name="solve_puzzle_confirm">Weet je zeker dat je de oplossing wilt zien ?</string>

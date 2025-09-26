@@ -76,8 +76,8 @@
     <string name="highlight_similar_cells_summary">突顯具有相同值的格子。</string>
     <string name="bidirectional_selection">雙向選擇</string>
     <string name="theme_light">淺色</string>
-    <string name="default_colorValueText">文字</string>
-    <string name="default_colorBackground">背景</string>
+    <string name="cell_value_title">文字</string>
+    <string name="background">背景</string>
     <string name="solve_cell">解決目前的格子</string>
     <string name="puzzle_has_no_solution">此謎題無解。</string>
     <string name="puzzle_has_multiple_solutions">此謎題無效，因為存在多種解法。</string>
@@ -211,7 +211,7 @@
     <string name="bidirectional_selection_summary">在「點按格子輸入」輸入模式，點按不可編輯的格子會自動選取格子的值。</string>
     <string name="theme_inverted_high_contrast">反相高對比</string>
     <string name="custom_theme_disabled_summary">在上面的佈景主題設定選擇自訂佈景主題來啟用此選項。</string>
-    <string name="default_colorMarksText">鉛筆標記文字</string>
+    <string name="pencil_marks_text">鉛筆標記文字</string>
     <string name="app_color_accent_title">強調色</string>
     <string name="highlight_similar_marks_summary">突顯具有相同鉛筆標記值的格子</string>
     <string name="undo_to_before_mistake_confirm">你確定要復原上一個可解決狀態後的所有動作嗎？</string>
@@ -240,8 +240,8 @@
     <string name="theme_paper">紙</string>
     <string name="theme_graph_paper">方格紙</string>
     <string name="theme_graph_paper_light">淺色方格紙</string>
-    <string name="default_colorLine">格子邊框</string>
-    <string name="default_colorSectorLine">九宮格邊框</string>
+    <string name="cell_border">格子邊框</string>
+    <string name="box_border">九宮格邊框</string>
     <string name="theme_latte">焦糖拿鐵</string>
     <string name="theme_espresso">濃縮咖啡</string>
     <string name="theme_sunrise">日出</string>

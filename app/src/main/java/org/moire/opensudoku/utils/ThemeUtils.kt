@@ -80,6 +80,17 @@ enum class Colors(val suffix: String, val attr: Int) {
 	fun key(isLightTheme: Boolean): String {
 		return if (isLightTheme) "custom_light_theme_color$suffix" else "custom_dark_theme_color$suffix"
 	}
+
+	companion object {
+		fun fromSuffix(suffix: String): Colors {
+			for (color in entries) {
+				if (color.suffix == suffix) {
+					return color
+				}
+			}
+			throw IllegalArgumentException("Unknown color suffix: $suffix")
+		}
+	}
 }
 
 const val COLOR_DIM_FACTOR = 0.33

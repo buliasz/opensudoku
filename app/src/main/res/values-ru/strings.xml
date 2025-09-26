@@ -105,7 +105,7 @@
     <string name="theme_inverted_high_contrast">Инвертированный высокий контраст</string>
     <string name="theme_custom_dark">Пользовательская тема</string>
     <string name="light_theme_colors_title">Пользовательские цвета темы</string>
-    <string name="default_colorValueText">Текст</string>
+    <string name="cell_value_title">Текст</string>
     <string name="solve_puzzle_confirm">Вы точно хотите увидеть решение этого пазла?</string>
     <string name="puzzle_has_no_solution">У этого пазла нет решений.</string>
     <string name="do_you_want_to_save_anyway">Ты все равно хочешь это сохранить?</string>
@@ -148,14 +148,14 @@
     <string name="highlight_touched_cell">Подсвечивать ячейки при нажатии</string>
     <string name="puzzles_have_been_exported">Пазлы были экспортированы в файл - %s</string>
     <string name="what_is_new">Последние изменения</string>
-    <string name="default_colorLine">Граница ячейки</string>
+    <string name="cell_border">Граница ячейки</string>
     <string name="puzzle_has_multiple_solutions">Пазл неверный потому что у него множество решений.</string>
     <string name="show_number_totals_summary">Отображает количество каждого числа, введенного на клавиатуре.</string>
     <string name="custom_theme_disabled_summary">Выберите пользовательскую тему в настройках тем выше, чтобы активировать эту настройку.</string>
-    <string name="default_colorSectorLine">Граница блока</string>
+    <string name="box_border">Граница блока</string>
     <string name="solve_puzzle">Решить пазл</string>
     <string name="undo_to_checkpoint">Вернуться к чекпоинту</string>
-    <string name="default_colorBackground">Фон</string>
+    <string name="background">Фон</string>
     <string name="puzzle_already_exists">Пазл уже существует в папке %s.</string>
     <string name="show_puzzle_lists_on_startup_summary">Показывать список пазлов при запуске и пропускать главный экран.</string>
     <string name="dark_mode_dark">Темный режим</string>
@@ -264,7 +264,7 @@
     <string name="bidirectional_selection">Двунаправленный выбор</string>
     <string name="bidirectional_selection_summary">В режиме «вставлять по нажатию на ячейку», нажатие по нередактируемой ячейке, будет автоматически выбрано число из этой ячейки.</string>
     <string name="contributors_label">Другие разработчики кода</string>
-    <string name="default_colorMarksText">Текст пометок</string>
+    <string name="pencil_marks_text">Текст пометок</string>
     <string name="used_solver">Вы воспользовались просмотром решения!</string>
     <string name="hint_confirm">Это действие вставит верное значение в выбранную ячейку. Вы точно хотите продолжить?</string>
     <string name="you_cant_modify_this_cell">Вы не можете получить подсказку для этой ячейки.</string>

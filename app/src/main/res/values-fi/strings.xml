@@ -120,10 +120,10 @@
     <string name="theme_inverted_high_contrast">Käännetty suuri kontrasti</string>
     <string name="theme_custom_dark">Mukautettu teema</string>
     <string name="custom_theme_disabled_summary">Valitse Mukautettu teema ylemmistä teema-asetuksista ottaaksesi tämän asetuksen käyttöön.</string>
-    <string name="default_colorMarksText">Apumerkintöjen teksti</string>
-    <string name="default_colorBackground">Tausta</string>
+    <string name="pencil_marks_text">Apumerkintöjen teksti</string>
+    <string name="background">Tausta</string>
     <string name="solve_cell">Ratkaise nykyinen solu</string>
-    <string name="default_colorSectorLine">Laatikon raja</string>
+    <string name="box_border">Laatikon raja</string>
     <string name="solve_puzzle">Ratkaise pulma</string>
     <string name="used_solver">Käytit ratkaisijaa nähdäksesi ratkaisun!</string>
     <string name="puzzle_has_no_solution">Tällä pulmalla ei ole ratkaisua.</string>
@@ -187,10 +187,10 @@
     <string name="reset_puzzle">Nollaa pulma</string>
     <string name="delete_puzzle">Poista pulma</string>
     <string name="insert_on_tap">Sijoita solun napautuksella</string>
-    <string name="default_colorLine">Solun raja</string>
+    <string name="cell_border">Solun raja</string>
     <string name="highlight_completed_values_summary">Korosta painikkeet numeroille, joita on jo 9 kappaletta. Myös vilkuttaa numeroita laudalla hetkellisesti.</string>
     <string name="theme_high_contrast">Suuri kontrasti</string>
-    <string name="default_colorValueText">Teksti</string>
+    <string name="cell_value_title">Teksti</string>
     <string name="create_from_single_color">Luo yhdestä väristä</string>
     <string name="reset_all_puzzles">Nollaa kaikki</string>
     <string name="scan_puzzle">Skannaa pulma</string>
