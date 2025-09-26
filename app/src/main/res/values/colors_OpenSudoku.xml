@@ -13,31 +13,45 @@
 
 <resources>
 	<style name="AppTheme.OpenSudoku">
-		<item name="colorPrimary">#49b7ac</item>
-		<item name="colorOnPrimary">#000000</item>
-		<item name="colorPrimaryDark">#009587</item>
-		<item name="colorPrimaryContainer">#d1fdf9</item>
+		<!-- Grid lines (sector and cell) -->
+		<item name="colorOutline">#009587</item>
+
+		<!-- Editable cells: text and background -->
+		<item name="colorOnSurface">#000000</item>
+		<item name="colorSurface">#ffffff</item>
+
+		<!-- Not editable cells: text and background -->
 		<item name="colorOnPrimaryContainer">#416D85</item>
+		<item name="colorPrimaryContainer">#d1fdf9</item>
+
+		<!-- Touched cells highlighting: text and background -->
+		<item name="colorOnTertiaryContainer">#ffffff</item>
+		<item name="colorTertiaryContainer">#42958E</item>
+
+		<!-- Selected cell (color of the selection frame) -->
+		<item name="colorSurfaceBright">#E2F700</item>
+
+		<!-- Highlighted cells: text and background -->
+		<item name="colorOnSecondaryContainer">#000000</item>
+		<item name="colorSecondaryContainer">#49b7ac</item>
+
+		<!-- Invalid value cells: text and background -->
+		<item name="colorOnErrorContainer">#410002</item>
+		<item name="colorErrorContainer">#ffdad6</item>
+
+		<!-- Even numbered box (editable cells): text and background  -->
+		<item name="colorOnSurfaceVariant">?attr/colorOnSurface</item>
+		<item name="colorSurfaceVariant">@android:color/transparent</item> <!-- transparent disables even/non-even difference -->
+
+		<!-- Other material colors -->
 		<item name="colorSecondary">#006a63</item>
 		<item name="colorOnSecondary">#ffffff</item>
-		<item name="colorSecondaryContainer">#49b7ac</item>
-		<item name="colorOnSecondaryContainer">#000000</item>
 		<item name="colorTertiary">#009587</item>
 		<item name="colorOnTertiary">#ffffff</item>
-		<item name="colorTertiaryContainer">#42958E</item>
-		<item name="colorOnTertiaryContainer">#ffffff</item>
-		<item name="colorSurfaceBright">#E2F700</item>
 		<item name="colorError">#ba1a1a</item>
-		<item name="colorErrorContainer">#ffdad6</item>
 		<item name="colorOnError">#ffffff</item>
-		<item name="colorOnErrorContainer">#410002</item>
 		<item name="android:colorBackground">#fbfdfb</item>
 		<item name="colorOnBackground">#191c1c</item>
-		<item name="colorSurface">#ffffff</item>
-		<item name="colorOnSurface">#000000</item>
-		<item name="colorSurfaceVariant">#ffffff</item>
-		<item name="colorOnSurfaceVariant">#000000</item>
-		<item name="colorOutline">#009587</item>
 		<item name="colorOnSurfaceInverse">#eff1ef</item>
 		<item name="colorSurfaceInverse">#2e3130</item>
 		<item name="colorPrimaryInverse">#6dd8cc</item>

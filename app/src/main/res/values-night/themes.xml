@@ -15,14 +15,14 @@
 	<style name="AppTheme" parent="AppThemeCommonNight" />
 
 	<style name="AppThemeCommonNight" parent="AppThemeCommon">
-		<item name="colorReadOnlyText">?attr/colorPrimary</item>
-		<item name="colorText">@color/dimmable_white</item>
+		<item name="android:colorPrimary">?attr/colorPrimary</item>
+		<item name="android:textColor">@color/dimmable_white</item>
 		<item name="android:textColorHint">#AEAEAE</item>
 		<item name="android:textColorLink">#7373FF</item>
 	</style>
 
 	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
-		<item name="colorOnPrimary">?attr/colorText</item>
+		<item name="colorOnPrimary">?android:attr/textColor</item>
 		<item name="android:textColorLink">#A7A7FF</item>
 	</style>
 </resources>

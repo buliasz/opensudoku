@@ -32,6 +32,7 @@ import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.screen.game_play.Timer
+import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.splitToN
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -406,44 +407,48 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		canvas.drawText(marksText, cellLeft + offsetX, cellTop + offsetY, paint)
 	}
 
+	fun getColor(context: Context, color: Colors): Int {
+		return MaterialColors.getColor(context, color.attr, Color.BLACK)
+	}
+
 	fun setAllColorsFromThemedContext(context: Context) {
 		// Grid lines
-		line.color = MaterialColors.getColor(context, R.attr.colorLine, Color.BLACK)
-		sectorLine.color = MaterialColors.getColor(context, R.attr.colorSectorLine, Color.BLACK)
+		line.color = getColor(context, Colors.LINE)
+		sectorLine.color = getColor(context, Colors.SECTOR_LINE)
 
 		// Normal cell
-		value.color = MaterialColors.getColor(context, R.attr.colorValueText, Color.BLACK)
-		textMark.color = MaterialColors.getColor(context, R.attr.colorMarksText, Color.BLACK)
-		background.color = MaterialColors.getColor(context, R.attr.colorBackground, Color.WHITE)
+		value.color = getColor(context, Colors.VALUE_TEXT)
+		textMark.color = getColor(context, Colors.MARKS_TEXT)
+		background.color = getColor(context, Colors.BACKGROUND)
 
 		// Default view behaviour is to highlight a view that has the focus. This highlights the entire board and leads to incorrect colours.
 		defaultFocusHighlightEnabled = false
 
 		// Read-only cell
-		textReadOnly.color = MaterialColors.getColor(context, R.attr.colorReadOnlyText, Color.WHITE)
-		backgroundReadOnly.color = MaterialColors.getColor(context, R.attr.colorReadOnlyBackground, Color.RED)
+		textReadOnly.color = getColor(context, Colors.READ_ONLY_TEXT)
+		backgroundReadOnly.color = getColor(context, Colors.READ_ONLY_BACKGROUND)
 
 		// Even 3x3 boxes
-		textEvenCells.color = MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK)
-		textEvenCellsMarks.color = MaterialColors.getColor(context, R.attr.colorEvenText, Color.BLACK)
-		backgroundEvenCells.color = MaterialColors.getColor(context, R.attr.colorEvenBackground, Color.TRANSPARENT)
+		textEvenCells.color = getColor(context, Colors.EVEN_TEXT)
+		textEvenCellsMarks.color = getColor(context, Colors.EVEN_TEXT)
+		backgroundEvenCells.color = getColor(context, Colors.EVEN_BACKGROUND)
 
 		// Touched
-		textTouched.color = MaterialColors.getColor(context, R.attr.colorTouchedText, Color.BLACK)
-		textTouchedMarks.color = MaterialColors.getColor(context, R.attr.colorTouchedMarksText, Color.BLACK)
-		backgroundTouched.color = MaterialColors.getColor(context, R.attr.colorTouchedBackground, Color.WHITE)
+		textTouched.color = getColor(context, Colors.TOUCHED_TEXT)
+		textTouchedMarks.color = getColor(context, Colors.TOUCHED_MARKS_TEXT)
+		backgroundTouched.color = getColor(context, Colors.TOUCHED_BACKGROUND)
 
 		// Selected / focused
-		selectedCellFrame.color = (MaterialColors.getColor(context, R.attr.colorSelectedCellFrame, Color.WHITE))
+		selectedCellFrame.color = (getColor(context, Colors.SELECTED_BACKGROUND))
 
 		// Highlighted cell
-		backgroundHighlighted.color = MaterialColors.getColor(context, R.attr.colorHighlightedBackground, Color.WHITE)
-		textHighlighted.color = MaterialColors.getColor(context, R.attr.colorHighlightedText, Color.BLACK)
-		textMarkHighlighted.color = MaterialColors.getColor(context, R.attr.colorHighlightedMarksText, Color.BLACK)
+		backgroundHighlighted.color = getColor(context, Colors.HIGHLIGHTED_BACKGROUND)
+		textHighlighted.color = getColor(context, Colors.HIGHLIGHTED_TEXT)
+		textMarkHighlighted.color = getColor(context, Colors.HIGHLIGHTED_MARKS_TEXT)
 
 		// Invalid values
-		textInvalid.color = MaterialColors.getColor(context, R.attr.colorInvalidText, Color.WHITE)
-		backgroundInvalid.color = MaterialColors.getColor(context, R.attr.colorInvalidBackground, Color.BLACK)
+		textInvalid.color = getColor(context, Colors.TEXT_ERROR)
+		backgroundInvalid.color = getColor(context, Colors.BACKGROUND_ERROR)
 	}
 
 	fun setGame(game: SudokuGame) {

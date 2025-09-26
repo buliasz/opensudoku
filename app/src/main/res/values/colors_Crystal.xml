@@ -13,33 +13,47 @@
 
 <resources>
 	<style name="AppTheme.Crystal">
-		<item name="colorSurface">#ffffff</item>
+		<!-- Grid lines (sector and cell) -->
+		<item name="colorOutline">#03a9f4</item>
+
+		<!-- Editable cells: text and background -->
 		<item name="colorOnSurface">#000000</item>
-		<item name="colorSurfaceVariant">#ffffff</item>
-		<item name="colorOnSurfaceVariant">#000000</item>
-		<item name="colorSurfaceInverse">#2e3132</item>
-		<item name="colorOnSurfaceInverse">#eff1f2</item>
-		<item name="colorPrimary">#00b8d4</item>
-		<item name="colorOnPrimary">#000000</item>
-		<item name="colorPrimaryDark">#039be5</item>
-		<item name="colorPrimaryContainer">#e1f5fe</item>
+		<item name="colorSurface">#ffffff</item>
+
+		<!-- Not editable cells: text and background -->
 		<item name="colorOnPrimaryContainer">#000000</item>
-		<item name="colorPrimaryInverse">#49d7f4</item>
+		<item name="colorPrimaryContainer">#e1f5fe</item>
+
+		<!-- Touched cells highlighting: text and background -->
+		<item name="colorOnTertiaryContainer">#ffffff</item>
+		<item name="colorTertiaryContainer">#0066B4</item>
+
+		<!-- Selected cell (color of the selection frame) -->
+		<item name="colorSurfaceBright">#d500f9</item>
+
+		<!-- Highlighted cells: text and background -->
+		<item name="colorOnSecondaryContainer">#000000</item>
+		<item name="colorSecondaryContainer">#81d4fa</item>
+
+		<!-- Invalid value cells: text and background -->
+		<item name="colorOnErrorContainer">#410002</item>
+		<item name="colorErrorContainer">#ffdad6</item>
+
+		<!-- Even numbered box (editable cells): text and background  -->
+		<item name="colorOnSurfaceVariant">?attr/colorOnSurface</item>
+		<item name="colorSurfaceVariant">@android:color/transparent</item> <!-- transparent disables even/non-even difference -->
+
+		<!-- Other material colors -->
 		<item name="colorSecondary">#006685</item>
 		<item name="colorOnSecondary">#ffffff</item>
-		<item name="colorSecondaryContainer">#81d4fa</item>
-		<item name="colorOnSecondaryContainer">#000000</item>
 		<item name="colorTertiary">#4fc3f7</item>
 		<item name="colorOnTertiary">#000000</item>
-		<item name="colorTertiaryContainer">#0066B4</item>
-		<item name="colorOnTertiaryContainer">#ffffff</item>
-		<item name="colorSurfaceBright">#d500f9</item>
 		<item name="colorError">#ba1a1a</item>
 		<item name="colorOnError">#ffffff</item>
-		<item name="colorErrorContainer">#ffdad6</item>
-		<item name="colorOnErrorContainer">#410002</item>
 		<item name="android:colorBackground">#fbfcfd</item>
 		<item name="colorOnBackground">#191c1d</item>
-		<item name="colorOutline">#03a9f4</item>
+		<item name="colorOnSurfaceInverse">#eff1f2</item>
+		<item name="colorSurfaceInverse">#2e3132</item>
+		<item name="colorPrimaryInverse">#49d7f4</item>
 	</style>
 </resources>

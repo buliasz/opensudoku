@@ -37,29 +37,45 @@ import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_DARK
 import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_LIGHT
 import kotlin.math.abs
 import kotlin.math.ceil
+import androidx.appcompat.R.attr as xattr
+import com.google.android.material.R.attr as mattr
 
-enum class Colors(val suffix: String, val attribute: Int) {
-	ACCENT("Accent", androidx.appcompat.R.attr.colorPrimaryDark),
-	BACKGROUND("Background", R.attr.colorBackground),
-	BACKGROUND_ERROR("BackgroundError", R.attr.colorInvalidBackground),
-	EVEN_BACKGROUND("EvenBackground", R.attr.colorEvenBackground),
-	EVEN_MARKS_TEXT("EvenMarksText", R.attr.colorEvenMarksText),
-	EVEN_TEXT("EvenText", R.attr.colorEvenText),
-	HIGHLIGHTED_BACKGROUND("HighlightedBackground", R.attr.colorHighlightedBackground),
-	HIGHLIGHTED_MARKS_TEXT("HighlightedMarksText", R.attr.colorHighlightedMarksText),
-	HIGHLIGHTED_TEXT("HighlightedText", R.attr.colorHighlightedText),
-	LINE("Line", R.attr.colorLine),
-	MARKS_TEXT("MarksText", R.attr.colorMarksText),
-	PRIMARY("Primary", androidx.appcompat.R.attr.colorPrimary),
-	READ_ONLY_BACKGROUND("ReadOnlyBackground", R.attr.colorReadOnlyBackground),
-	READ_ONLY_TEXT("ReadOnlyText", R.attr.colorReadOnlyText),
-	SECTOR_LINE("SectorLine", R.attr.colorSectorLine),
-	SELECTED_BACKGROUND("SelectedBackground", R.attr.colorSelectedCellFrame),
-	VALUE_TEXT("ValueText", R.attr.colorValueText),
-	TEXT_ERROR("TextError", R.attr.colorInvalidText),
-	TOUCHED_BACKGROUND("TouchedBackground", R.attr.colorTouchedBackground),
-	TOUCHED_MARKS_TEXT("TouchedMarksText", R.attr.colorTouchedMarksText),
-	TOUCHED_TEXT("TouchedText", R.attr.colorTouchedText);
+enum class Colors(val suffix: String, val attr: Int) {
+	PRIMARY("Primary", xattr.colorPrimary),
+	ACCENT("Accent", xattr.colorPrimaryDark),
+	LINE("Line", mattr.colorOutline),
+	SECTOR_LINE("SectorLine", mattr.colorOutline),
+
+	// Editable cells: text, marks and background
+	VALUE_TEXT("ValueText", mattr.colorOnSurface),
+	MARKS_TEXT("MarksText", mattr.colorOnSurface),
+	BACKGROUND("Background", mattr.colorSurface),
+
+	// Not editable cells: text and background
+	READ_ONLY_TEXT("ReadOnlyText", mattr.colorOnPrimaryContainer),
+	READ_ONLY_BACKGROUND("ReadOnlyBackground", mattr.colorPrimaryContainer),
+
+	// Touched cells highlighting: text, marks and background
+	TOUCHED_TEXT("TouchedText", mattr.colorOnTertiaryContainer),
+	TOUCHED_MARKS_TEXT("TouchedMarksText", mattr.colorOnTertiaryContainer),
+	TOUCHED_BACKGROUND("TouchedBackground", mattr.colorTertiaryContainer),
+
+	// Selected cell (color of the selection frame)
+	SELECTED_BACKGROUND("SelectedBackground", mattr.colorSurfaceBright),
+
+	// Highlighted cells: text, marks and background
+	HIGHLIGHTED_TEXT("HighlightedText", mattr.colorOnSecondaryContainer),
+	HIGHLIGHTED_MARKS_TEXT("HighlightedMarksText", mattr.colorOnSecondaryContainer),
+	HIGHLIGHTED_BACKGROUND("HighlightedBackground", mattr.colorSecondaryContainer),
+
+	// Invalid value cells: text and background
+	TEXT_ERROR("TextError", mattr.colorOnErrorContainer),
+	BACKGROUND_ERROR("BackgroundError", mattr.colorErrorContainer),
+
+	// Even numbered box (editable cells): text, marks and background
+	EVEN_TEXT("EvenText", mattr.colorOnSurfaceVariant),
+	EVEN_MARKS_TEXT("EvenMarksText", mattr.colorOnSurfaceVariant),
+	EVEN_BACKGROUND("EvenBackground", mattr.colorSurfaceVariant);
 
 	fun key(isLightTheme: Boolean): String {
 		return if (isLightTheme) "custom_light_theme_color$suffix" else "custom_dark_theme_color$suffix"

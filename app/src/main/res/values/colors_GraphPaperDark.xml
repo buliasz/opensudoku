@@ -13,34 +13,48 @@
 
 <resources>
     <style name="AppTheme.GraphPaperDark">
-        <item name="colorPrimary">#D0DAE0</item>
-        <item name="colorOnPrimary">#000000</item>
-        <item name="colorPrimaryDark">#005b4f</item>
-        <item name="colorPrimaryContainer">#838383</item>
+        <!-- Grid lines (sector and cell) -->
+        <item name="colorOutline">#757575</item>
+
+        <!-- Editable cells: text and background -->
+        <item name="colorOnSurface">#fdfdfd</item>
+        <item name="colorSurface">#616161</item>
+
+        <!-- Not editable cells: text and background -->
         <item name="colorOnPrimaryContainer">#000000</item>
+        <item name="colorPrimaryContainer">#838383</item>
+
+        <!-- Touched cells highlighting: text and background -->
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorTertiaryContainer">#6F8E92</item>
+
+        <!-- Selected cell (color of the selection frame) -->
+        <item name="colorSurfaceBright">#00FFDF</item>
+
+        <!-- Highlighted cells: text and background -->
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorSecondaryContainer">#5C837F</item>
+
+        <!-- Invalid value cells: text and background -->
+        <item name="colorOnErrorContainer">#ffb4ab</item>
+        <item name="colorErrorContainer">#93000a</item>
+
+        <!-- Even numbered box (editable cells): text and background  -->
+        <item name="colorOnSurfaceVariant">#ffffff</item>
+        <item name="colorSurfaceVariant">#424242</item>
+
+        <!-- Other material colors -->
         <item name="colorSecondary">#8cd4c4</item>
         <item name="colorOnSecondary">#003730</item>
-        <item name="colorSecondaryContainer">#5C837F</item>
-        <item name="colorOnSecondaryContainer">#ffffff</item>
         <item name="colorTertiary">#546e7a</item>
         <item name="colorOnTertiary">#ffffff</item>
-        <item name="colorTertiaryContainer">#6F8E92</item>
-        <item name="colorOnTertiaryContainer">#ffffff</item>
-        <item name="colorSurfaceBright">#00FFDF</item>
         <item name="colorError">#ffb4ab</item>
-        <item name="colorErrorContainer">#93000a</item>
         <item name="colorOnError">#690005</item>
-        <item name="colorOnErrorContainer">#ffb4ab</item>
         <item name="android:colorBackground">#1b1b1c</item>
         <item name="colorOnBackground">#e5e2e2</item>
-        <item name="colorSurface">#616161</item>
-        <item name="colorOnSurface">#fdfdfd</item>
-        <item name="colorSurfaceVariant">#424242</item>
-        <item name="colorOnSurfaceVariant">#ffffff</item>
-        <item name="colorOutline">#757575</item>
+        <item name="colorSurfaceContainer">?attr/colorSurfaceVariant</item>
         <item name="colorOnSurfaceInverse">#303030</item>
         <item name="colorSurfaceInverse">#e5e2e2</item>
         <item name="colorPrimaryInverse">#536067</item>
-        <item name="colorEvenBackground">?attr/colorSurfaceVariant</item>
     </style>
 </resources>
