@@ -152,11 +152,11 @@
     <string name="theme_custom_dark">Custom Theme</string>
     <string name="light_theme_colors_title">Custom Theme colors</string>
     <string name="custom_theme_disabled_summary">Choose \"Custom Theme\" in \"Theme\" setting above to enable this section.</string>
-    <string name="default_colorLine">Line</string>
-    <string name="default_colorSectorLine">Sector line</string>
-    <string name="default_colorValueText">Text</string>
-    <string name="default_colorMarksText">Note text</string>
-    <string name="default_colorBackground">Primary background</string>
+    <string name="cell_border">Line</string>
+    <string name="box_border">Sector line</string>
+    <string name="cell_value_title">Text</string>
+    <string name="pencil_marks_text">Note text</string>
+    <string name="background">Primary background</string>
     <string name="solve_puzzle">Resolver jogo</string>
     <string name="solve_puzzle_confirm">Tem certeza de que deseja ver a solução?</string>
     <string name="used_solver">Você usou o solucionador para ver a solução!</string>

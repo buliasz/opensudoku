@@ -147,11 +147,11 @@
     <string name="theme_custom_dark">Eigenes Thema</string>
     <string name="light_theme_colors_title">Eigene Themenfarben</string>
     <string name="custom_theme_disabled_summary">Wählen Sie \"Eigenes Thema\" in der Themenauswahl, um diese Einstellungen zu aktivieren.</string>
-    <string name="default_colorLine">Zellrahmen</string>
-    <string name="default_colorSectorLine">Boxrahmen</string>
-    <string name="default_colorValueText">Eingefügte Zahl</string>
-    <string name="default_colorMarksText">Kandidatentext</string>
-    <string name="default_colorBackground">Hintergrund</string>
+    <string name="cell_border">Zellrahmen</string>
+    <string name="box_border">Boxrahmen</string>
+    <string name="cell_value_title">Eingefügte Zahl</string>
+    <string name="pencil_marks_text">Kandidatentext</string>
+    <string name="background">Hintergrund</string>
     <string name="resume">Fortsetzen</string>
     <string name="show_puzzle_lists_on_startup_summary">Rätsellisten zum Start anzeigen und Titelbildschirm überspringen.</string>
     <string name="show_puzzle_lists_on_startup_title">Rätsellisten zum Start anzeigen</string>

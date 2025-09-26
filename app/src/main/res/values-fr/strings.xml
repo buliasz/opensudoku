@@ -149,11 +149,11 @@
     <string name="light_theme_colors_title">Couleurs du thème personnalisé</string>
     <string name="custom_theme_disabled_summary">Choisir \"Thème personnalisé\" dans le paramètre \"Thème\" ci-dessus pour activer cette section.
 	</string>
-    <string name="default_colorLine">Bordure de la cellule</string>
-    <string name="default_colorSectorLine">Bordure du bloc</string>
-    <string name="default_colorValueText">Couleur du texte</string>
-    <string name="default_colorMarksText">Couleur des notes</string>
-    <string name="default_colorBackground">Arrière-plan</string>
+    <string name="cell_border">Bordure de la cellule</string>
+    <string name="box_border">Bordure du bloc</string>
+    <string name="cell_value_title">Couleur du texte</string>
+    <string name="pencil_marks_text">Couleur des notes</string>
+    <string name="background">Arrière-plan</string>
     <string name="solve_puzzle">Résoudre le puzzle</string>
     <string name="solve_puzzle_confirm">Voulez-vous vraiment voir la solution ?</string>
     <string name="used_solver">Vous avez utilisé le solveur pour voir la solution !</string>

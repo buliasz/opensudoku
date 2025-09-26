@@ -57,9 +57,9 @@
     <string name="theme_custom_dark">தனிப்பயன் கருப்பொருள்</string>
     <string name="light_theme_colors_title">தனிப்பயன் கருப்பொருள் நிறங்கள்</string>
     <string name="custom_theme_disabled_summary">இந்த விருப்பத்தை இயக்க மேலே உள்ள கருப்பொருள் அமைப்பில் தனிப்பயன் கருப்பொருளைத் தேர்வுசெய்க.</string>
-    <string name="default_colorLine">அறை எல்லை</string>
-    <string name="default_colorMarksText">எழுதுகோல் குறி உரை</string>
-    <string name="default_colorBackground">பின்னணி</string>
+    <string name="cell_border">அறை எல்லை</string>
+    <string name="pencil_marks_text">எழுதுகோல் குறி உரை</string>
+    <string name="background">பின்னணி</string>
     <string name="solve_cell">தற்போதைய கலத்தை தீர்</string>
     <string name="solve_puzzle">புதிரைத் தீர்</string>
     <string name="solve_puzzle_confirm">நீங்கள் நிச்சயமாக தீர்வைக் காண விரும்புகிறீர்களா?</string>
@@ -204,8 +204,8 @@
     <string name="undo_to_checkpoint">சோதனைச் சாவடி வரை செயல்தவிர்</string>
     <string name="highlight_similar_cells">அதே மதிப்பு அறைகளை முன்னிலைப்படுத்து</string>
     <string name="theme_inverted_high_contrast">தலைகீழ் உயர் மாறுபாடு</string>
-    <string name="default_colorSectorLine">பெட்டி எல்லை</string>
-    <string name="default_colorValueText">உரை மதிப்பு</string>
+    <string name="box_border">பெட்டி எல்லை</string>
+    <string name="cell_value_title">உரை மதிப்பு</string>
     <string name="puzzle_has_no_solution">இந்த புதிருக்கு தீர்வு இல்லை.</string>
     <string name="puzzle_has_multiple_solutions">இது பல தீர்வுகளைக் கொண்டிருப்பதால் இது தவறான புதிர்.</string>
     <string name="hint_confirm">இது தேர்ந்தெடுக்கப்பட்ட அறைக்கான சரியான மதிப்பை நிரப்பும். நீங்கள் தொடர விரும்புகிறீர்களா?</string>

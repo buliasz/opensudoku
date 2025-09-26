@@ -153,11 +153,11 @@
     <string name="theme_custom_dark">Anpassat tema</string>
     <string name="light_theme_colors_title">Anpassade temafärger</string>
     <string name="custom_theme_disabled_summary">Välj \"Anpassat tema\" i inställningen \"Tema\" ovan för att aktivera det här avsnittet.</string>
-    <string name="default_colorLine">Linje</string>
-    <string name="default_colorSectorLine">Sektor linje</string>
-    <string name="default_colorValueText">Text</string>
-    <string name="default_colorMarksText">Anteckningens text</string>
-    <string name="default_colorBackground">Primär bakgrund</string>
+    <string name="cell_border">Linje</string>
+    <string name="box_border">Sektor linje</string>
+    <string name="cell_value_title">Text</string>
+    <string name="pencil_marks_text">Anteckningens text</string>
+    <string name="background">Primär bakgrund</string>
     <string name="solve_puzzle">Lös Pusslet</string>
     <string name="solve_puzzle_confirm">Är du säker på att du vill se lösningen?</string>
     <string name="used_solver">Du har använt lösaren för att se lösningen!</string>
