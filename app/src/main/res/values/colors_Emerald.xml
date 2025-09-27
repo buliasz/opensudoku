@@ -29,7 +29,7 @@
 		<item name="colorTertiaryContainer">#0E8300</item>
 
 		<!-- Selected cell (color of the selection frame) -->
-		<item name="colorSurfaceBright">#C2FF00</item>
+		<item name="colorSurfaceBright">#154D3E</item>
 
 		<!-- Highlighted cells: text and background -->
 		<item name="colorOnSecondaryContainer">#000000</item>
