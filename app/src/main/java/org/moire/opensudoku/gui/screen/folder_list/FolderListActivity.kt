@@ -48,8 +48,8 @@ import androidx.core.net.toUri
 import org.moire.opensudoku.gui.screen.title.Changelog
 import org.moire.opensudoku.gui.DbKeeperViewModel
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
-import org.moire.opensudoku.gui.screen.PuzzleExportActivity
-import org.moire.opensudoku.gui.screen.PuzzleImportActivity
+import org.moire.opensudoku.gui.exporting.PuzzleExportActivity
+import org.moire.opensudoku.gui.importing.PuzzleImportActivity
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListActivity

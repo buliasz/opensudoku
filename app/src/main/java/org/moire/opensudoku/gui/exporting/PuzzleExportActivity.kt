@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2025 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui.screen
+package org.moire.opensudoku.gui.exporting
 
 import android.content.Intent
 import android.net.Uri
@@ -30,15 +30,12 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.ALL_IDS
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
-import org.moire.opensudoku.gui.exporting.ExportTask
-import org.moire.opensudoku.gui.exporting.ExportTaskParams
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.screen.folder_list.FolderTaskViewModel
 import org.moire.opensudoku.utils.getFileName
 import java.io.FileNotFoundException
 import java.util.Date
-import kotlin.getValue
 
 class PuzzleExportActivity : ThemedActivity() {
 	private lateinit var exportParams: ExportTaskParams
@@ -171,4 +168,3 @@ class PuzzleExportActivity : ThemedActivity() {
 		viewModel.init(applicationContext, exportTask)
 	}
 }
-
