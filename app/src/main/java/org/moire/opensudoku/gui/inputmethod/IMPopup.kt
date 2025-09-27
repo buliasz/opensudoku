@@ -23,6 +23,7 @@ import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.NumberButton
 
@@ -88,12 +89,7 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 		val valuesUseCount = game.board.valuesUseCount
 		highlightKeypadButtons?.values?.forEach { button ->
 			val tag = button.tag as Int
-			if (controlPanel.selectedNumber == tag) {
-				button.isChecked = true
-				button.requestFocus()
-			} else {
-				button.isChecked = false
-			}
+			button.isChecked = controlPanel.selectedNumber == tag
 
 			// Update the count of numbers placed
 			button.setNumbersPlaced(valuesUseCount[tag])
@@ -138,10 +134,11 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 			setTextColor(makeTextColorStateList(boardView))
 			backgroundTintList = makeBackgroundColorStateList(boardView)
 		}
-		imPanelView.findViewById<MaterialButton>(R.id.enter_number).hide()
-		imPanelView.findViewById<MaterialButton>(R.id.central_mark).hide()
-		imPanelView.findViewById<MaterialButton>(R.id.corner_mark).hide()
-		imPanelView.findViewById<MaterialButton>(R.id.button_clear).hide()
+		listOf(R.id.enter_number, R.id.central_mark, R.id.corner_mark, R.id.button_clear).forEach { imPanelView.findViewById<MaterialButton>(it).hide() }
+		if (boardView.sameValueHighlightMode  == SameValueHighlightMode.NONE || boardView.sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY) {
+			listOf(R.id.button_1, R.id.button_2, R.id.button_3, R.id.button_4, R.id.button_5, R.id.button_6, R.id.button_7, R.id.button_8, R.id.button_9)
+				.forEach { id -> imPanelView.findViewById<MaterialButton>(id).hide() }
+		}
 
 		return imPanelView
 	}

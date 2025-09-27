@@ -15,8 +15,8 @@
 	<style name="AppTheme" parent="AppThemeCommon" />
 
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
-		<item name="colorPrimary">?attr/colorPrimaryContainer</item>
-		<item name="colorOnPrimary">?attr/colorOnPrimaryContainer</item>
+		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
+		<item name="colorPrimary">?attr/colorSecondaryContainer</item>
 		<item name="colorPrimaryDark">?attr/colorSecondaryContainer</item>
 		<item name="android:textColor">@color/dimmable_black</item>
 		<item name="android:textColorHint">#757575</item>
@@ -38,5 +38,10 @@
 	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
 		<item name="colorOnPrimary">?android:attr/textColor</item>
 		<item name="android:textColorLink">#3737FF</item>
+	</style>
+
+	<style name="AppTheme.TextButton" parent="Widget.Material3.Button.TextButton.Dialog">
+		<item name="android:textColor">?attr/colorOnPrimary</item>
+		<item name="backgroundTint">?attr/colorPrimary</item>
 	</style>
 </resources>
