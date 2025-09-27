@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.gui.screen
+package org.moire.opensudoku.gui.importing
 
 import android.content.Intent
 import android.net.Uri
@@ -35,11 +35,6 @@ import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
-import org.moire.opensudoku.gui.importing.ImportTask
-import org.moire.opensudoku.gui.importing.OpenSudokuImportTask
-import org.moire.opensudoku.gui.importing.SdmImportTask
-import org.moire.opensudoku.gui.importing.SepbImportTask
-import org.moire.opensudoku.gui.importing.SepbRegex
 import org.moire.opensudoku.gui.screen.folder_list.FolderTaskViewModel
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListActivity
 import java.io.FileNotFoundException

@@ -67,7 +67,7 @@
 				<category android:name="android.intent.category.DEFAULT"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".gui.screen.PuzzleImportActivity"
+		<activity android:name=".gui.importing.PuzzleImportActivity"
 			android:exported="true">
 			<intent-filter>
 				<category android:name="android.intent.category.DEFAULT"/>
@@ -109,7 +109,7 @@
 				<data android:mimeType="*/*"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".gui.screen.PuzzleExportActivity"/>
+		<activity android:name=".gui.exporting.PuzzleExportActivity"/>
 		<activity android:name=".gui.rating.PuzzleRatingActivity"/>
 		<activity android:name=".gui.screen.game_play.SudokuPlayActivity"/>
 		<activity
