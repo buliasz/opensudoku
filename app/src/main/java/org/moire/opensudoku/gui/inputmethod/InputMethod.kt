@@ -134,10 +134,10 @@ abstract class InputMethod {
 			)
 
 			// The number being entered, or highlighted, so use the same colour as highlighted digits
-			val allNumbersPlacedText = dimmedColor(boardView.textReadOnly.color)
+			val allNumbersPlacedText = dimmedColor(boardView.textGivenValue.color)
 			val selectedText = boardView.textHighlighted.color
-			val notSelectedText = boardView.value.color
-			val disabledText: Int = dimmedColor(boardView.textReadOnly.color)
+			val notSelectedText = boardView.textValue.color
+			val disabledText: Int = dimmedColor(boardView.textGivenValue.color)
 			val colors = intArrayOf(
 				allNumbersPlacedText, selectedText, notSelectedText, disabledText
 			)
@@ -165,9 +165,9 @@ abstract class InputMethod {
 			)
 
 			// The number being entered, or highlighted, so use the same colour as highlighted digits
-			val allNumbersPlacedBackground = boardView.backgroundReadOnly.color
+			val allNumbersPlacedBackground = boardView.backgroundGivenValue.color
 			val selectedBackground = boardView.backgroundHighlighted.color
-			val notSelectedBackground = boardView.backgroundReadOnly.color
+			val notSelectedBackground = boardView.backgroundGivenValue.color
 			val disabledBackground = boardView.background.color
 			val colors = intArrayOf(allNumbersPlacedBackground, selectedBackground, notSelectedBackground, disabledBackground)
 			return ColorStateList(states, colors)

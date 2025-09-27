@@ -117,7 +117,7 @@ internal class PuzzleListRecyclerAdapter(
 					when (game.state) {
 						SudokuGame.GAME_STATE_COMPLETED -> {
 							text = context.getString(R.string.solved)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.READ_ONLY_TEXT.attr))
+							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.GIVEN_VALUE_TEXT.attr))
 						}
 
 						SudokuGame.GAME_STATE_PLAYING -> {

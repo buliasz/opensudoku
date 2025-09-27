@@ -21,8 +21,8 @@
         <item name="colorSurface">#616161</item>
 
         <!-- Not editable cells: text and background -->
-        <item name="colorOnPrimaryContainer">#000000</item>
-        <item name="colorPrimaryContainer">#838383</item>
+        <item name="colorOnPrimaryContainer">#fdfdfd</item>
+        <item name="colorPrimaryContainer">#536373</item>
 
         <!-- Touched cells highlighting: text and background -->
         <item name="colorOnTertiaryContainer">#ffffff</item>
@@ -42,6 +42,7 @@
         <!-- Even numbered box (editable cells): text and background  -->
         <item name="colorOnSurfaceVariant">#ffffff</item>
         <item name="colorSurfaceVariant">#424242</item>
+        <item name="colorPrimaryVariant">#324252</item>
 
         <!-- Other material colors -->
         <item name="colorSecondary">#8cd4c4</item>

@@ -36,6 +36,8 @@ import org.moire.opensudoku.utils.Colors
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 
 private const val DOUBLE_MARKS_ENABLED = "double_marks_enabled"
+private const val EVEN_BOX_COLORING_ENABLED_LIGHT = "pref_enable_even_box_coloring_light"
+private const val EVEN_BOX_COLORING_ENABLED_DARK = "pref_enable_even_box_coloring_dark"
 private const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
 private const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
 private const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
@@ -228,6 +230,8 @@ class GameSettings(val context: Context) {
 
     inner class CustomColorsPreferences(val isLightTheme: Boolean) {
         val defaultTheme = ThemeUtil(context, if (isLightTheme) R.style.AppTheme_OpenSudoku else R.style.AppTheme_AMOLED)
+        val colorEvenBoxColoringEnabled
+            get() = isEvenBoxColoringEnabled(isLightTheme)
 
         private fun getColor(color: Colors): Int {
             return preferences.getInt(color.key(isLightTheme), defaultTheme.getColor(color.attr))
@@ -250,10 +254,10 @@ class GameSettings(val context: Context) {
             get() = getColor(Colors.MARKS_TEXT)
         val colorBackground
             get() = getColor(Colors.BACKGROUND)
-        val colorReadOnlyText
-            get() = getColor(Colors.READ_ONLY_TEXT)
-        val colorReadOnlyBackground
-            get() = getColor(Colors.READ_ONLY_BACKGROUND)
+        val colorGivenValueText
+            get() = getColor(Colors.GIVEN_VALUE_TEXT)
+        val colorGivenValueBackground
+            get() = getColor(Colors.GIVEN_VALUE_BACKGROUND)
         val colorTouchedText
             get() = getColor(Colors.TOUCHED_TEXT)
         val colorTouchedMarksText
@@ -264,20 +268,30 @@ class GameSettings(val context: Context) {
             get() = getColor(Colors.SELECTED_BACKGROUND)
         val colorHighlightedText
             get() = getColor(Colors.HIGHLIGHTED_TEXT)
-        val colorMarkHighlightedText
-            get() = getColor(Colors.HIGHLIGHTED_MARKS_TEXT)
         val colorHighlightedBackground
             get() = getColor(Colors.HIGHLIGHTED_BACKGROUND)
+        val colorHighlightedMarksText
+            get() = getColor(Colors.HIGHLIGHTED_MARKS_TEXT)
+        val colorHighlightedMarksBackground
+            get() = getColor(Colors.HIGHLIGHTED_MARKS_BACKGROUND)
         val colorEvenCellsText
             get() = getColor(Colors.EVEN_TEXT)
         val colorEvenCellsMarksText
             get() = getColor(Colors.EVEN_MARKS_TEXT)
         val colorEvenCellsBackground
             get() = getColor(Colors.EVEN_BACKGROUND)
+        val colorEvenGivenValueCellsText
+            get() = getColor(Colors.EVEN_GIVEN_VALUE_TEXT)
+        val colorEvenGivenValueCellsBackground
+            get() = getColor(Colors.EVEN_GIVEN_VALUE_BACKGROUND)
         val colorInvalidText
             get() = getColor(Colors.TEXT_ERROR)
         val colorInvalidBackground
             get() = getColor(Colors.BACKGROUND_ERROR)
+    }
+
+    fun isEvenBoxColoringEnabled(isLightTheme: Boolean): Boolean {
+        return preferences.getBoolean(if (isLightTheme) EVEN_BOX_COLORING_ENABLED_LIGHT else EVEN_BOX_COLORING_ENABLED_DARK, false)
     }
 
     class ThemeUtil(val context: Context, val themeResId: Int) {

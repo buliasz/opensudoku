@@ -54,7 +54,8 @@ import org.moire.opensudoku.utils.ThemeUtils
 class CustomDarkThemeFragment : CustomThemeFragment(false)
 class CustomLightThemeFragment : CustomThemeFragment(true)
 
-private const val COLOR_PREFERENCE_PREFIX = "custom_theme_color"
+private const val COLOR_PREFERENCE_PREFIX_LIGHT = "custom_light_theme_color"
+private const val COLOR_PREFERENCE_PREFIX_DARK = "custom_dark_theme_color"
 
 @Keep
 open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCompat(), OnSharedPreferenceChangeListener, MenuProvider {
@@ -65,26 +66,27 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	private lateinit var defaultTheme: ThemeUtil
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-		setPreferencesFromResource(R.xml.preferences_custom_theme, rootKey)
-		updatePreferenceKeys(preferenceScreen)
+		setPreferencesFromResource(if (isLightTheme) R.xml.preferences_custom_theme_light else R.xml.preferences_custom_theme_dark, rootKey)
+		setDefaultColorsIfNotSaved(preferenceScreen)
 		settings = GameSettings(requireContext())
 	}
 
-	private fun updatePreferenceKeys(preferenceGroup: PreferenceGroup) {
+	private fun setDefaultColorsIfNotSaved(preferenceGroup: PreferenceGroup) {
+		val prefix = if (isLightTheme) COLOR_PREFERENCE_PREFIX_LIGHT else COLOR_PREFERENCE_PREFIX_DARK
 		defaultTheme = ThemeUtil(requireContext(), if (isLightTheme) R.style.AppTheme_OpenSudoku else R.style.AppTheme_AMOLED)
 		for (i in 0 until preferenceGroup.preferenceCount) {
 			val preference = preferenceGroup.getPreference(i)
-			val originalKey = preference.key
-			if (originalKey != null && originalKey.startsWith(COLOR_PREFERENCE_PREFIX)) {
-				require(preference is ColorPickerPreference)
-				val newKey = originalKey.replaceRange(7,7,if (isLightTheme) "light_" else "dark_")
-				preference.key = newKey
-				val colorValue = preference.sharedPreferences!!.getInt(newKey, getDefaultColor(originalKey.drop(COLOR_PREFERENCE_PREFIX.length)))
-				preference.onColorChanged(colorValue)
-			}
-
 			if (preference is PreferenceGroup) {
-				updatePreferenceKeys(preference) // Recurse
+				setDefaultColorsIfNotSaved(preference) // Recurse
+				continue
+			}
+			if (preference.key != null && preference.key.startsWith(prefix)) {
+				require(preference is ColorPickerPreference)
+				val colorValue = preference.sharedPreferences!!.getInt(
+					preference.key,
+					getDefaultColor(preference.key.drop(prefix.length))
+				)
+				preference.onColorChanged(colorValue)
 			}
 		}
 	}
@@ -214,9 +216,9 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 		findPreference<ColorPickerPreference>(Colors.VALUE_TEXT.key(isLightTheme))!!.onColorChanged(colorValueText)
 		findPreference<ColorPickerPreference>(Colors.MARKS_TEXT.key(isLightTheme))!!.onColorChanged(colorValueText)
 		findPreference<ColorPickerPreference>(Colors.BACKGROUND.key(isLightTheme))!!.onColorChanged(colorBackground)
-		val colorReadOnlyText = colorOn(colorPrimary)
-		findPreference<ColorPickerPreference>(Colors.READ_ONLY_TEXT.key(isLightTheme))!!.onColorChanged(colorReadOnlyText)
-		findPreference<ColorPickerPreference>(Colors.READ_ONLY_BACKGROUND.key(isLightTheme))!!.onColorChanged(colorPrimary)
+		val colorGivenValueText = colorOn(colorPrimary)
+		findPreference<ColorPickerPreference>(Colors.GIVEN_VALUE_TEXT.key(isLightTheme))!!.onColorChanged(colorGivenValueText)
+		findPreference<ColorPickerPreference>(Colors.GIVEN_VALUE_BACKGROUND.key(isLightTheme))!!.onColorChanged(colorPrimary)
 		val colorTouchedText = colorOn(colorAccent)
 		findPreference<ColorPickerPreference>(Colors.TOUCHED_TEXT.key(isLightTheme))!!.onColorChanged(colorTouchedText)
 		findPreference<ColorPickerPreference>(Colors.TOUCHED_MARKS_TEXT.key(isLightTheme))!!.onColorChanged(colorTouchedText)
@@ -224,12 +226,14 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 		findPreference<ColorPickerPreference>(Colors.SELECTED_BACKGROUND.key(isLightTheme))!!.onColorChanged(colorPrimaryDark)
 		val colorHighlightedText = colorOn(colorPrimary)
 		findPreference<ColorPickerPreference>(Colors.HIGHLIGHTED_TEXT.key(isLightTheme))!!.onColorChanged(colorHighlightedText)
-		findPreference<ColorPickerPreference>(Colors.HIGHLIGHTED_MARKS_TEXT.key(isLightTheme))!!.onColorChanged(colorHighlightedText)
 		findPreference<ColorPickerPreference>(Colors.HIGHLIGHTED_BACKGROUND.key(isLightTheme))!!.onColorChanged(colorPrimary)
+		findPreference<ColorPickerPreference>(Colors.HIGHLIGHTED_MARKS_TEXT.key(isLightTheme))!!.onColorChanged(colorHighlightedText)
+		findPreference<ColorPickerPreference>(Colors.HIGHLIGHTED_MARKS_BACKGROUND.key(isLightTheme))!!.onColorChanged(colorPrimary)
 		findPreference<ColorPickerPreference>(Colors.EVEN_TEXT.key(isLightTheme))!!.onColorChanged(colorValueText)
 		findPreference<ColorPickerPreference>(Colors.EVEN_MARKS_TEXT.key(isLightTheme))!!.onColorChanged(colorValueText)
-		// Default to transparent
-		findPreference<ColorPickerPreference>(Colors.EVEN_BACKGROUND.key(isLightTheme))!!.onColorChanged(colorBackground)
+		findPreference<ColorPickerPreference>(Colors.EVEN_BACKGROUND.key(isLightTheme))!!.onColorChanged(Color.TRANSPARENT)
+		findPreference<ColorPickerPreference>(Colors.EVEN_GIVEN_VALUE_TEXT.key(isLightTheme))!!.onColorChanged(Color.TRANSPARENT)
+		findPreference<ColorPickerPreference>(Colors.EVEN_GIVEN_VALUE_BACKGROUND.key(isLightTheme))!!.onColorChanged(Color.TRANSPARENT)
 		findPreference<ColorPickerPreference>(Colors.PRIMARY.key(isLightTheme))!!.onColorChanged(colorPrimary)
 		findPreference<ColorPickerPreference>(Colors.ACCENT.key(isLightTheme))!!.onColorChanged(colorAccent)
 	}
