@@ -13,43 +13,42 @@
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
 	<Button
 		android:id="@+id/challenge_button"
-		style="@style/Widget.Material3.Button"
+		style="@style/AppTheme.TextButton"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text=""
 		android:visibility="gone"
 		/>
 
 	<Button
 		android:id="@+id/resume_button"
-		style="@style/Widget.Material3.Button"
+		android:text="@string/resume"
+		style="@style/AppTheme.TextButton"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/resume"
 		android:visibility="gone"
 		/>
 
 	<Button
 		android:id="@+id/random_unsolved_button"
-		style="@style/Widget.Material3.Button"
+		android:text="@string/play_random_puzzle"
+		style="@style/AppTheme.TextButton"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/play_random_puzzle"
 		/>
 
 	<Button
 		android:id="@+id/puzzle_lists_button"
-		style="@style/Widget.Material3.Button"
+		android:text="@string/puzzle_lists"
+		style="@style/AppTheme.TextButton"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/puzzle_lists"
 		/>
 
 	<Button
 		android:id="@+id/settings_button"
-		style="@style/Widget.Material3.Button"
+		android:text="@string/settings"
+		style="@style/AppTheme.TextButton"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="@string/settings"
 		/>
 </merge>
