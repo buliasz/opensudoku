@@ -216,7 +216,10 @@
     <string name="cell_border">Cell border</string>
     <string name="box_border">Box border</string>
     <string name="cell_value_title">Cell value</string>
+    <string name="even_box_given_cell_value">Even box given cell value</string>
+    <string name="even_box_given_cell_background">Even box given cell background</string>
     <string name="pencil_marks_text">Pencil mark text</string>
+    <string name="pencil_marks_background">Pencil mark background</string>
     <string name="background">Background</string>
     <string name="solve_cell">Solve current cell</string>
     <string name="solve_puzzle">Solve puzzle</string>
@@ -297,10 +300,10 @@
     <string name="pref_selected_title">Selected cell</string>
     <string name="pref_selected_summary">The selected cell\’s focus indicator.</string>
     <string name="pref_highlighted_title">Highlighted</string>
-    <string name="pref_highlighted_summary">Cells identical to the selected cell.</string>
+    <string name="pref_highlighted_summary">Cells/marks with the highlighted value.</string>
     <string name="pref_error_title">Invalid values</string>
     <string name="pref_error_summary">Cells containing invalid values.</string>
-    <string name="pref_even_title">Even cells</string>
+    <string name="pref_even_title">Even boxes cells</string>
     <string name="pref_even_summary">Cells in even-numbered 3x3 boxes.</string>
     <string name="theme_emerald">Emerald</string>
     <string name="sudocue" translatable="false">SudoCue</string>
@@ -527,4 +530,7 @@
     <string name="logs_saved">Debug logs saved</string>
     <string name="operation_cancelled">Operation cancelled</string>
     <string name="could_not_find_any_puzzle_matching_the_criteria">Could not find any puzzle matching the criteria.</string>
+    <string name="pref_enable_even_box_coloring_title">Enable Even/Odd Box coloring</string>
+    <string name="pref_enable_even_box_coloring_summary">Apply custom colors to alternating boxes</string>
+    <string name="given_value_digits">Given cell value digits</string>
 </resources>

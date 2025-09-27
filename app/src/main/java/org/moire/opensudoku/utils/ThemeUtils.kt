@@ -52,8 +52,8 @@ enum class Colors(val suffix: String, val attr: Int) {
 	BACKGROUND("Background", mattr.colorSurface),
 
 	// Not editable cells: text and background
-	READ_ONLY_TEXT("ReadOnlyText", mattr.colorOnPrimaryContainer),
-	READ_ONLY_BACKGROUND("ReadOnlyBackground", mattr.colorPrimaryContainer),
+	GIVEN_VALUE_TEXT("GivenValueText", mattr.colorOnPrimaryContainer),
+	GIVEN_VALUE_BACKGROUND("GivenValueBackground", mattr.colorPrimaryContainer),
 
 	// Touched cells highlighting: text, marks and background
 	TOUCHED_TEXT("TouchedText", mattr.colorOnTertiaryContainer),
@@ -65,8 +65,9 @@ enum class Colors(val suffix: String, val attr: Int) {
 
 	// Highlighted cells: text, marks and background
 	HIGHLIGHTED_TEXT("HighlightedText", mattr.colorOnSecondaryContainer),
-	HIGHLIGHTED_MARKS_TEXT("HighlightedMarksText", mattr.colorOnSecondaryContainer),
 	HIGHLIGHTED_BACKGROUND("HighlightedBackground", mattr.colorSecondaryContainer),
+	HIGHLIGHTED_MARKS_TEXT("HighlightedMarksText", mattr.colorOnSecondaryContainer),
+	HIGHLIGHTED_MARKS_BACKGROUND("HighlightedMarksBackground", mattr.colorSecondaryContainer),
 
 	// Invalid value cells: text and background
 	TEXT_ERROR("TextError", mattr.colorOnErrorContainer),
@@ -75,7 +76,9 @@ enum class Colors(val suffix: String, val attr: Int) {
 	// Even numbered box (editable cells): text, marks and background
 	EVEN_TEXT("EvenText", mattr.colorOnSurfaceVariant),
 	EVEN_MARKS_TEXT("EvenMarksText", mattr.colorOnSurfaceVariant),
-	EVEN_BACKGROUND("EvenBackground", mattr.colorSurfaceVariant);
+	EVEN_BACKGROUND("EvenBackground", mattr.colorSurfaceVariant),
+	EVEN_GIVEN_VALUE_TEXT("EvenGivenValueText", mattr.colorOnPrimaryContainer),
+	EVEN_GIVEN_VALUE_BACKGROUND("EvenGivenValueBackground", mattr.colorPrimaryVariant);
 
 	fun key(isLightTheme: Boolean): String {
 		return if (isLightTheme) "custom_light_theme_color$suffix" else "custom_dark_theme_color$suffix"
@@ -436,21 +439,25 @@ object ThemeUtils {
 		board.apply {
 			line.color = settings.customColors(isLightTheme).colorLine
 			sectorLine.color = settings.customColors(isLightTheme).colorSectorLine
-			value.color = settings.customColors(isLightTheme).colorValueText
+			textValue.color = settings.customColors(isLightTheme).colorValueText
 			textMark.color = settings.customColors(isLightTheme).colorMarkText
 			background.color = settings.customColors(isLightTheme).colorBackground
-			textReadOnly.color = settings.customColors(isLightTheme).colorReadOnlyText
-			backgroundReadOnly.color = settings.customColors(isLightTheme).colorReadOnlyBackground
+			textGivenValue.color = settings.customColors(isLightTheme).colorGivenValueText
+			backgroundGivenValue.color = settings.customColors(isLightTheme).colorGivenValueBackground
 			textTouched.color = settings.customColors(isLightTheme).colorTouchedText
 			textTouchedMarks.color = settings.customColors(isLightTheme).colorTouchedMarksText
 			backgroundTouched.color = settings.customColors(isLightTheme).colorTouchedBackground
 			selectedCellFrame.color = settings.customColors(isLightTheme).colorSelectedCellFrame
 			textHighlighted.color = settings.customColors(isLightTheme).colorHighlightedText
-			textMarkHighlighted.color = settings.customColors(isLightTheme).colorMarkHighlightedText
 			backgroundHighlighted.color = settings.customColors(isLightTheme).colorHighlightedBackground
+			textMarkHighlighted.color = settings.customColors(isLightTheme).colorHighlightedMarksText
+			backgroundMarksHighlighted.color = settings.customColors(isLightTheme).colorHighlightedMarksBackground
+			isEvenBoxColoringEnabled = settings.customColors(isLightTheme).colorEvenBoxColoringEnabled
 			textEvenCells.color = settings.customColors(isLightTheme).colorEvenCellsText
 			textEvenCellsMarks.color = settings.customColors(isLightTheme).colorEvenCellsMarksText
 			backgroundEvenCells.color = settings.customColors(isLightTheme).colorEvenCellsBackground
+			textEvenGivenValueCells.color = settings.customColors(isLightTheme).colorEvenGivenValueCellsText
+			backgroundEvenGivenValueCells.color = settings.customColors(isLightTheme).colorEvenGivenValueCellsBackground
 			textInvalid.color = settings.customColors(isLightTheme).colorInvalidText
 			backgroundInvalid.color = settings.customColors(isLightTheme).colorInvalidBackground
 		}
