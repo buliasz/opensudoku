@@ -119,7 +119,7 @@ class NextStepHiddenSingle(
 							nextStepText += "\n" + context.getString(
 								R.string.hint_strategy_hidden_single_cell,
 								"[${actionCell.gridAddress}]")
-							nextStepText += "\n" + getNextStepSetValuesAsText()
+							nextStepText += "\n" + getNextStepActionSetValuesAsText()
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
 								.filterNot { it == actionCell }
 								.map { it.rowIndex to it.columnIndex }

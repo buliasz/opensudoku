@@ -477,6 +477,18 @@
     <string name="hint_strategy_chute_remote_pair_chute"> ⊞ Chute ➠ %1$s</string>
     <string name="hint_strategy_chute_remote_pair_pair"> ⊞ Remote Pair ➠ %1$s</string>
     <string name="hint_strategy_chute_remote_pair_check"> ⊞ Check cells ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_1">Simple Coloring Type 1</string>
+	<string name="hint_strategy_simple_coloring_type_1_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_1_startcell"> ⊞ Start cell ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_1_cellgroup_a"> ⊞ Cell group A ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_1_cellgroup_b"> ⊞ Cell group B ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_2">Simple Coloring Type 2</string>
+	<string name="hint_strategy_simple_coloring_type_2_candidate"> ⊞ Candidate ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_2_startcell"> ⊞ Start cell ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_2_cellgroup_a"> ⊞ Cell group A ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_2_cellgroup_b"> ⊞ Cell group B ➠ %1$s</string>
+	<string name="hint_strategy_simple_coloring_type_2_cellgroup_a_false"> ⊞ Cell group A is FALSE</string>
+	<string name="hint_strategy_simple_coloring_type_2_cellgroup_b_false"> ⊞ Cell group B is FALSE</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
