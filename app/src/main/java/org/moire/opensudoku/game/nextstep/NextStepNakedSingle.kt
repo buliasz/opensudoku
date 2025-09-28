@@ -81,7 +81,7 @@ class NextStepNakedSingle(
 						nextStepText += "\n" + context.getString(
 							R.string.hint_strategy_naked_single_cell,
 							"[${cell.gridAddress}]")
-						nextStepText += "\n" + getNextStepSetValuesAsText()
+						nextStepText += "\n" + getNextStepActionSetValuesAsText()
 						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }

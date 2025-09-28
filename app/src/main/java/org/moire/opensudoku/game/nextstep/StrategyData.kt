@@ -55,6 +55,8 @@ enum class StrategyIds() {
 	CHUTE_REMOTE_PAIR_SINGLE,
 	CHUTE_REMOTE_PAIR_DOUBLE,
 	CHUTE_REMOTE_PAIR_BONUS,
+	SIMPLE_COLORING_TYPE_1,
+	SIMPLE_COLORING_TYPE_2,
 	TURBOT_SKYSCRAPER,
 	TURBOT_2_STRING_KITE,
 	TURBOT_CRANE,
@@ -130,6 +132,8 @@ enum class StrategyIds() {
 			CHUTE_REMOTE_PAIR_SINGLE -> context.getString(R.string.hint_strategy_chute_remote_pair_single)
 			CHUTE_REMOTE_PAIR_DOUBLE -> context.getString(R.string.hint_strategy_chute_remote_pair_double)
 			CHUTE_REMOTE_PAIR_BONUS -> context.getString(R.string.hint_strategy_chute_remote_pair_bonus)
+			SIMPLE_COLORING_TYPE_1 -> context.getString(R.string.hint_strategy_simple_coloring_type_1)
+			SIMPLE_COLORING_TYPE_2 -> context.getString(R.string.hint_strategy_simple_coloring_type_2)
 			TURBOT_SKYSCRAPER -> context.getString(R.string.hint_strategy_turbot_skyscraper)
 			TURBOT_2_STRING_KITE -> context.getString(R.string.hint_strategy_turbot_2_string_kite)
 			TURBOT_CRANE -> context.getString(R.string.hint_strategy_turbot_crane)

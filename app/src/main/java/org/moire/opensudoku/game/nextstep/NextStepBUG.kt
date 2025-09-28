@@ -101,7 +101,7 @@ class NextStepBUG(
 		// all check done -> valid BUG+1 found
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.BUG1
-		nextStepStrategyName =nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 
 		val regionCells = mutableListOf<Cell>() // hole board -> no display needed
 		// causeCells
@@ -139,7 +139,7 @@ class NextStepBUG(
 					, "[${targetCell.gridAddress}]" )
 				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cells_involved
 					, getCellsGridAddress(causeCells.toSet().sortedBy { it.gridAddress }.toList()) )
-				nextStepText += "\n" + getNextStepSetValuesAsText()
+				nextStepText += "\n" + getNextStepActionSetValuesAsText()
 				cellsToHighlight[HintHighlight.REGION] =
 					regionCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.CAUSE] =

@@ -67,6 +67,7 @@
  * 	- X-Wing -> Fish Basic Group with size 2
  * 	- Remote Pair
  * 	- Chute Remote Pair (Single/Double/Bonus)
+ *  - Simple Coloring Type 1 and Type 2
  *  - Turbot Skyscraper
  *  - Turbot 2-String-Kite
  *  - Turbot Crane
@@ -96,7 +97,6 @@
  *  	- Grouped Skyscraper
  *  	- Grouped 2-String Kite
  *  - rectangle elimination (includes empty rectangles)
- *  - simple colouring
  *  - wxyz-wings extended, pivot cell with only 3 candidates
  *  - grouped 2-String Kite
  *  - BUG (Bi-value Universal Grave)
@@ -240,10 +240,10 @@ abstract class NextStep( private val context: Context ) {
 	}
 
 
-	/** getNextStepSetValuesAsText
+	/** getNextStepActionSetValuesAsText
 	 * This function convert the action list to set values to text.
 	*/
-	fun getNextStepSetValuesAsText(): String {
+	fun getNextStepActionSetValuesAsText(): String {
 		var text = ""
 		val setValues = nextStepActionSetValues.keys.sorted()
 		for (setValue in setValues)
