@@ -390,7 +390,7 @@
     <string name="hint_strategy_turbot_skyscraper">Turbot - Небоскрёб</string>
     <string name="hint_strategy_turbot_crane_row">⊞ Рядок ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_fish_basic_3n">Рыба-меч</string>
-    <string name="hint_strategy_bug1">B.U.G.</string>
+    <string name="hint_strategy_bug1">B.U.G.+1</string>
     <string name="hint_strategy_bug1_candidate">⊞ Кандидат ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Ячейка ➠ %1$s</string>
     <string name="hint_strategy_empty_rectangle">Пустой Прямоугольник</string>
