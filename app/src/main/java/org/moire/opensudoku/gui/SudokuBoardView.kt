@@ -33,7 +33,6 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.screen.game_play.Timer
 import org.moire.opensudoku.utils.Colors
-import org.moire.opensudoku.utils.splitToN
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -96,19 +95,23 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	 * in the fourth ([3]) column.
 	 */
 	val textValue = Paint()
-	val textMark = Paint()
+	var textMarkColor = 0
+	val textMarkPaint = Paint().apply {
+		isAntiAlias = true
+		textAlign = Paint.Align.CENTER
+	}
 	val textFocused = Paint()
 	val textMarkFocused = Paint()
 	val textHighlighted = Paint()
-	val textMarkHighlighted = Paint()
+	var textMarkHighlightedColor: Int = 0
 	val textGivenValue = Paint()
 	val textEvenCells = Paint()
-	val textEvenCellsMarks = Paint()
+	var textEvenCellsMarksColor = 0
 	val backgroundEvenCells = Paint()
 	val textEvenGivenValueCells = Paint()
 	val backgroundEvenGivenValueCells = Paint()
 	val textTouched = Paint()
-	val textTouchedMarks = Paint()
+	var textTouchedMarksColor = 0
 	val textInvalid = Paint()
 	val background = Paint()
 	val backgroundGivenValue = Paint()
@@ -119,6 +122,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	val selectedCellFrame = Paint()
 	val line = Paint()
 	val sectorLine = Paint()
+
+	var marksTextSize: Float = 0f
 
 	/** Move the cell focus to the right if a value (not mark) is entered  */
 	internal var moveCellSelectionOnPress = false
@@ -144,14 +149,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		textGivenValue.isAntiAlias = true
 		textInvalid.isAntiAlias = true
 		textEvenCells.isAntiAlias = true
-		textEvenCellsMarks.isAntiAlias = true
 		textTouched.isAntiAlias = true
 		textFocused.isAntiAlias = true
 		textHighlighted.isAntiAlias = true
-		textMark.isAntiAlias = true
 		textMarkFocused.isAntiAlias = true
-		textTouchedMarks.isAntiAlias = true
-		textMarkHighlighted.isAntiAlias = true
 		setAllColorsFromThemedContext(context)
 		contentDescription = context.getString(R.string.sudoku_board_widget)
 	}
@@ -172,13 +173,12 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		var cellLeft: Int
 		var cellTop: Int
 		val numberAscent = textValue.ascent()
-		val marksAscent = textMark.ascent()
 		if (highlightIndirectlyWrongValues) {
 			board.solutionCount // make sure solution is known for cells to use for highlighting
 		}
 		var backgroundPaint: Paint
 		var valuePaint: Paint
-		var textMarkPaint: Paint
+
 		for (row in 0..8) {
 			for (col in 0..8) {
 				val cell = board.getCell(row, col)
@@ -187,12 +187,12 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					// Default colours for ordinary cells
 					backgroundPaint = if (cell.isEditable) background else backgroundGivenValue
 					valuePaint = if (cell.isEditable) textValue else textGivenValue
-					textMarkPaint = textMark
+					textMarkPaint.color = textMarkColor
 				} else {
 					// Even boxes colors
 					backgroundPaint = if (cell.isEditable) backgroundEvenCells else backgroundEvenGivenValueCells
 					valuePaint = if (cell.isEditable) textEvenCells else textEvenGivenValueCells
-					textMarkPaint = textEvenCellsMarks
+					textMarkPaint.color = textEvenCellsMarksColor
 				}
 
 				// Highlight this cell if (a) we're highlighting cells in the same row/column as the touched cell, and (b) this cell is in that row or column.
@@ -201,7 +201,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				) {
 					backgroundPaint = backgroundTouched
 					valuePaint = textTouched
-					textMarkPaint = textTouchedMarks
+					textMarkPaint.color = textTouchedMarksColor
 				}
 				// Seeing that a cell is invalid is more important than it being highlighted.
 				else if (shouldHighlightAsInvalid(cell)) {
@@ -211,7 +211,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				else if (shouldHighlightCell(cell)) {
 					backgroundPaint = backgroundHighlighted
 					if (cell.isEditable) valuePaint = textHighlighted
-					textMarkPaint = textMarkHighlighted
+					textMarkPaint.color = textMarkHighlightedColor
 				}
 
 				// Draw the cell background
@@ -226,45 +226,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 						canvas.drawText("$value", (cellLeft + numberLeft).toFloat(), cellTop + numberTop - numberAscent, valuePaint)
 					}
 				} else {
-					// Each cell is divided to 3 rows for all marks drawing
-					if (!isDoubleMarksEnabled) {
-						for (number in cell.centralMarks.marksValues) {
-							val numberOfCols = 3
-							val markRow = (number - 1) / numberOfCols
-							val markCol = (number - 1) % numberOfCols
-							val markNumber = "$number"
-							val charWidth = textMarkPaint.getCharWidth(markNumber)
-							val markSpaceWidth = cellWidth / (numberOfCols + 1f)
-							val posX = cellLeft + (markCol + 1f) * markSpaceWidth - charWidth / 2f
-							val posY = cellTop + marksTop - marksAscent + markRow * textMarkPaint.textSize
-
-							if (number == highlightedValue && sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
-								canvas.drawCircle(
-									posX + charWidth / 2f,
-									posY - textMarkPaint.textSize * 0.38f,
-									textMarkPaint.textSize * 0.6f,
-									backgroundHighlighted
-								)
-								canvas.drawText(markNumber, posX, posY, textMarkHighlighted)
-
-							} else {
-								canvas.drawText(markNumber, posX, posY, textMarkPaint)
-
-							}
-						}
-					} else {
-						if (!cell.centralMarks.isEmpty) { // central marks are drawn in the 2nd row only, centre-aligned.
-							drawMarks(textMarkPaint, cell.centralMarks.marksValues, canvas, cellTop, cellLeft, MarkPlacement.CENTER)
-						}
-						if (!cell.cornerMarks.isEmpty) { // corner marks go to 1st and 3rd row corners
-							cell.cornerMarks.marksValues.sort()
-							val splitMarks = cell.cornerMarks.marksValues.splitToN(4)
-							drawMarks(textMarkPaint, splitMarks[0], canvas, cellTop, cellLeft, MarkPlacement.TOP_LEFT)
-							drawMarks(textMarkPaint, splitMarks[1], canvas, cellTop, cellLeft, MarkPlacement.TOP_RIGHT)
-							drawMarks(textMarkPaint, splitMarks[2], canvas, cellTop, cellLeft, MarkPlacement.BOTTOM_LEFT)
-							drawMarks(textMarkPaint, splitMarks[3], canvas, cellTop, cellLeft, MarkPlacement.BOTTOM_RIGHT)
-						}
-					}
+					drawCellMarks(cell, cellLeft, cellTop, canvas)
 				}
 
 				// highlight selected cell
@@ -358,49 +320,94 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	}
 
-	private fun drawMarks(paintSrc: Paint, marks: List<Int>, canvas: Canvas, cellTop: Int, cellLeft: Int, placement: MarkPlacement) {
-		if (marks.isEmpty()) {
-			return
-		}
+	private fun drawCellMarks(cell: Cell, cellLeft: Int, cellTop: Int, canvas: Canvas) {
+		// Each cell is divided to 3 rows for all marks drawing
+		if (isDoubleMarksEnabled) {
+			if (!cell.centralMarks.isEmpty) { // central marks are drawn in the 2nd row only, centre-aligned.
+				val numberOfCols = cell.centralMarks.marksValues.size
+				textMarkPaint.isFakeBoldText = true
+				setTextSize(cell, numberOfCols)
 
-		val paint = Paint()
-		paint.set(paintSrc)
-		paint.textAlign = placement.textAlign
-		val marksText = marks.joinToString("")
-
-		// Determine the font size to use
-		paint.getTextBounds(marksText, 0, marksText.length, bounds)
-		if (bounds.width() / cellWidth > 0.97f) { // if necessary scale down the size of text, and recalculate the bounds
-			paint.textSize = paint.textSize * 0.97f * cellWidth / bounds.width()
-			paint.getTextBounds(marksText, 0, marksText.length, bounds)
-		}
-
-		// Horizontally align the text
-		val offsetX = cellWidth * placement.xm
-
-		// Vertically align the central marks
-		val offsetY = bounds.height() + placement.ym * (cellHeight - bounds.height())
-
-		if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
-			marks.forEachIndexed { index, value ->
-				if (value == highlightedValue) {
-					var valueXOffset = bounds.width().toFloat() / marks.size.toFloat() * (index.toFloat() + 0.5f)
-					valueXOffset = when (placement.textAlign) {
-						Paint.Align.CENTER -> offsetX + valueXOffset - bounds.width() / 2f
-						Paint.Align.LEFT -> offsetX + valueXOffset + 1
-						Paint.Align.RIGHT -> offsetX + valueXOffset - bounds.width() - 1
+				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
+					cell.centralMarks.marksValues.indexOf(highlightedValue).let { highlightIndex ->
+						if (highlightIndex >= 0) drawHighlightCircleAt(0, numberOfCols, highlightIndex, cellLeft, cellTop, canvas)
 					}
-					canvas.drawCircle(
-						cellLeft + valueXOffset,
-						cellTop + offsetY - bounds.height() / 2f + 1,
-						bounds.height() * 0.7f,
-						backgroundMarksHighlighted
-					)
-					paint.color = textHighlighted.color
+				}
+
+				cell.centralMarks.marksValues.forEachIndexed { markCol, value ->
+					drawCellMarkAt(0, numberOfCols, markCol, cellLeft, cellTop, canvas, value)
 				}
 			}
+			if (!cell.cornerMarks.isEmpty) { // corner marks go to 1st and 3rd row corners
+				textMarkPaint.isFakeBoldText = false
+				textMarkPaint.textSize = marksTextSize * 0.8f
+				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES && cell.cornerMarks.marksValues.contains(highlightedValue)) {
+					drawHighlightCircleAt(5, 0, highlightedValue - 1, cellLeft, cellTop, canvas)
+				}
+
+				cell.cornerMarks.marksValues.forEach { value ->
+					drawCellMarkAt(5, 0, value - 1, cellLeft, cellTop, canvas, value)
+				}
+			}
+		} else {
+			textMarkPaint.isFakeBoldText = false
+			textMarkPaint.textSize = marksTextSize
+
+			if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES && cell.centralMarks.marksValues.contains(highlightedValue)) {
+				drawHighlightCircleAt(3, 3, highlightedValue - 1, cellLeft, cellTop, canvas)
+			}
+			for (value in cell.centralMarks.marksValues) {
+				drawCellMarkAt(3, 3,value - 1, cellLeft, cellTop, canvas, value)
+			}
 		}
-		canvas.drawText(marksText, cellLeft + offsetX, cellTop + offsetY, paint)
+	}
+
+	// Determine the font size to use
+	private fun setTextSize(cell: Cell, numberOfCols: Int) {
+		val allMarksText = cell.centralMarks.marksValues.joinToString("")
+		textMarkPaint.getTextBounds(allMarksText, 0, numberOfCols, bounds)
+		if (bounds.width() / cellWidth > 0.97f) { // if necessary scale down the size of text, and recalculate the bounds
+			textMarkPaint.textSize = textMarkPaint.textSize * 0.97f * cellWidth / bounds.width()
+		} else {
+			textMarkPaint.textSize = marksTextSize
+		}
+	}
+
+	private fun drawCellMarkAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas, value: Int) {
+		val (posX, posY) = getCellMarkXY(row0Cols, row1Cols, position, cellLeft, cellTop)
+		val markValueStr = "$value"
+		textMarkPaint.color = if (value == highlightedValue) textMarkHighlightedColor else textMarkColor
+
+		textMarkPaint.textAlign = Paint.Align.LEFT
+		textMarkPaint.getTextBounds(markValueStr, 0, 1, bounds)
+		canvas.drawText(markValueStr, posX - bounds.exactCenterX(), posY + bounds.height() / 2, textMarkPaint)
+	}
+
+	private fun drawHighlightCircleAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas) {
+		val (posX, posY) = getCellMarkXY(row0Cols, row1Cols, position, cellLeft, cellTop)
+		canvas.drawCircle(posX, posY, textMarkPaint.textSize * 0.55f, backgroundMarksHighlighted)
+	}
+
+	private fun getCellMarkXY(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int): Pair<Float, Float> {
+		var markCol = position
+		var markRow = 0
+		var numberOfCols = row0Cols
+		if (markCol >= numberOfCols) {
+			markCol -= row0Cols
+			markRow = 1
+			numberOfCols = row1Cols
+		}
+		if (markCol >= numberOfCols) {
+			markCol -= row1Cols
+			markRow = 2
+			numberOfCols = 9 - row0Cols - row1Cols
+		}
+
+		val markSpaceWidth = (cellWidth - 2 * sectorLineWidth) / numberOfCols
+		val markSpaceHeight = (cellHeight - 2 * sectorLineWidth) / 3
+		val posX = cellLeft + sectorLineWidth + (markCol + 0.5f) * markSpaceWidth
+		val posY = cellTop + sectorLineWidth + (markRow + 0.5f) * markSpaceHeight
+		return posX to posY
 	}
 
 	fun getColor(context: Context, color: Colors): Int {
@@ -414,7 +421,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 		// Normal cell
 		textValue.color = getColor(context, Colors.VALUE_TEXT)
-		textMark.color = getColor(context, Colors.MARKS_TEXT)
+		textMarkColor = getColor(context, Colors.MARKS_TEXT)
 		background.color = getColor(context, Colors.BACKGROUND)
 
 		// Default view behaviour is to highlight a view that has the focus. This highlights the entire board and leads to incorrect colours.
@@ -427,14 +434,14 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// Even 3x3 boxes
 		isEvenBoxColoringEnabled = getColor(context, Colors.EVEN_BACKGROUND) != Color.TRANSPARENT
 		textEvenCells.color = getColor(context, Colors.EVEN_TEXT)
-		textEvenCellsMarks.color = getColor(context, Colors.EVEN_TEXT)
+		textEvenCellsMarksColor = getColor(context, Colors.EVEN_TEXT)
 		backgroundEvenCells.color = getColor(context, Colors.EVEN_BACKGROUND)
 		textEvenGivenValueCells.color = getColor(context, Colors.EVEN_GIVEN_VALUE_TEXT)
 		backgroundEvenGivenValueCells.color = getColor(context, Colors.EVEN_GIVEN_VALUE_BACKGROUND)
 
 		// Touched
 		textTouched.color = getColor(context, Colors.TOUCHED_TEXT)
-		textTouchedMarks.color = getColor(context, Colors.TOUCHED_MARKS_TEXT)
+		textTouchedMarksColor = getColor(context, Colors.TOUCHED_MARKS_TEXT)
 		backgroundTouched.color = getColor(context, Colors.TOUCHED_BACKGROUND)
 
 		// Selected / focused
@@ -443,7 +450,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// Highlighted cell
 		textHighlighted.color = getColor(context, Colors.HIGHLIGHTED_TEXT)
 		backgroundHighlighted.color = getColor(context, Colors.HIGHLIGHTED_BACKGROUND)
-		textMarkHighlighted.color = getColor(context, Colors.HIGHLIGHTED_MARKS_TEXT)
+		textMarkHighlightedColor = getColor(context, Colors.HIGHLIGHTED_MARKS_TEXT)
 		backgroundMarksHighlighted.color = getColor(context, Colors.HIGHLIGHTED_MARKS_BACKGROUND)
 
 		// Invalid values
@@ -537,12 +544,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 		// add some offset because in some resolutions marks are cut-off in the top
 		marksTop = cellHeight / 50.0f
-		val marksTextSize = (cellHeight - marksTop * 2) / 3.0f
-		textMark.textSize = marksTextSize
-		textEvenCellsMarks.textSize = marksTextSize
-		textMarkFocused.textSize = marksTextSize
-		textTouchedMarks.textSize = marksTextSize
-		textMarkHighlighted.textSize = marksTextSize
+		marksTextSize = (cellHeight - marksTop * 2) / 3.0f
 		sectorLineWidth = computeSectorLineWidth(width, height)
 		selectedCellFrame.style = Paint.Style.STROKE
 		selectedCellFrame.strokeWidth = sectorLineWidth.toFloat()
@@ -741,18 +743,4 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			}
 		}
 	}
-}
-
-enum class MarkPlacement(val textAlign: Paint.Align, val xm: Float, val ym: Float) {
-	CENTER(Paint.Align.CENTER, 0.5f, 0.5f),
-	TOP_LEFT(Paint.Align.LEFT, 0.05f, 0.06f),
-	TOP_RIGHT(Paint.Align.RIGHT, 0.97f, 0.06f),
-	BOTTOM_LEFT(Paint.Align.LEFT, 0.05f, 0.94f),
-	BOTTOM_RIGHT(Paint.Align.RIGHT, 0.97f, 0.94f),
-}
-
-internal fun Paint.getCharWidth(singleCharString: String): Float {
-	val widths = FloatArray(1)
-	getTextWidths(singleCharString, widths)
-	return widths[0]
 }
