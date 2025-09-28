@@ -90,7 +90,7 @@ class NextStepLastDigit(
 						nextStepText += "\n" + context.getString(
 							R.string.hint_strategy_last_digit_house,
 							"(${houseType.houseAdr(emptyCell)})")
-						nextStepText += "\n" + getNextStepSetValuesAsText()
+						nextStepText += "\n" + getNextStepActionSetValuesAsText()
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.CAUSE] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }
 						cellsToHighlight[HintHighlight.TARGET] = listOf(emptyCell).map { it.rowIndex to it.columnIndex }

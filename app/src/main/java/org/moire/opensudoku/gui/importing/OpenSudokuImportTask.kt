@@ -200,7 +200,6 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 
 	private fun updateDatabase4ImportStrategySync(game: SudokuGame,existingPuzzles: HashMap<String, Long>,folderInfo: ImportFolderInfo){
 		game.id = existingPuzzles[game.created.toString() + '#' + game.board.originalValues] ?: -1L
-		println(existingPuzzles)
 		if (game.id == -1L) {
 			// no puzzle found -> insert
 			game.folderId = ensureFolder(folderInfo)

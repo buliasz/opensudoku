@@ -14,7 +14,6 @@
 package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
-import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard

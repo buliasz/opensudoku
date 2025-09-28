@@ -45,6 +45,7 @@ import org.moire.opensudoku.game.nextstep.NextStepNotFound
 import org.moire.opensudoku.game.nextstep.NextStepObsoleteCandidate
 import org.moire.opensudoku.game.nextstep.NextStepPointingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepRemotePair
+import org.moire.opensudoku.game.nextstep.NextStepSimpleColoring
 import org.moire.opensudoku.game.nextstep.NextStepTurbot2StringKite
 import org.moire.opensudoku.game.nextstep.NextStepTurbotCrane
 import org.moire.opensudoku.game.nextstep.NextStepTurbotSkyscraper
@@ -53,7 +54,6 @@ import org.moire.opensudoku.game.nextstep.NextStepWXYZWing
 import org.moire.opensudoku.game.nextstep.NextStepWrongValue
 import org.moire.opensudoku.game.nextstep.NextStepXYWing
 import org.moire.opensudoku.game.nextstep.NextStepXYZWing
-import org.moire.opensudoku.game.nextstep.StrategyIds
 
 /** NextStepHint
  *
@@ -146,6 +146,10 @@ class NextStepHint(private val context: Context,
 
 		// check for Chute Remote Pair
 		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Simple Coloring Type 1 and 2
+		nextStep = NextStepSimpleColoring(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot Skyscraper
