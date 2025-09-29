@@ -15,10 +15,10 @@
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
-	android:theme="?attr/alertDialogTheme"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:orientation="vertical"
+	android:theme="?attr/alertDialogTheme"
 	>
 
 	<LinearLayout
@@ -34,9 +34,30 @@
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
 			android:gravity="center_horizontal"
+			android:text="4.5.0"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:gravity="fill_horizontal"
+			android:text="@string/changes_in_v4_5_0"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:gravity="center_horizontal"
 			android:text="4.4.9-10"
 			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
+			tools:ignore="HardcodedText"
+			/>
 
 		<TextView
 			android:layout_width="match_parent"
@@ -55,7 +76,8 @@
 			android:gravity="center_horizontal"
 			android:text="4.4.7-8"
 			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
+			tools:ignore="HardcodedText"
+			/>
 
 		<TextView
 			android:layout_width="match_parent"
@@ -74,7 +96,8 @@
 			android:gravity="center_horizontal"
 			android:text="IN DEVELOPMENT"
 			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
+			tools:ignore="HardcodedText"
+			/>
 
 		<TextView
 			android:layout_width="match_parent"
@@ -95,7 +118,8 @@
 			android:gravity="center_horizontal"
 			android:text="4.4.6"
 			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
+			tools:ignore="HardcodedText"
+			/>
 
 		<TextView
 			android:layout_width="match_parent"
@@ -114,7 +138,8 @@
 			android:gravity="center_horizontal"
 			android:text="4.4"
 			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
+			tools:ignore="HardcodedText"
+			/>
 
 		<TextView
 			android:layout_width="match_parent"
@@ -133,7 +158,8 @@
 			android:gravity="center_horizontal"
 			android:text="4.3"
 			android:textStyle="bold"
-			tools:ignore="HardcodedText" />
+			tools:ignore="HardcodedText"
+			/>
 
 		<TextView
 			android:layout_width="match_parent"
@@ -156,13 +182,13 @@
 		<TextView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:minHeight="48dp"
 			android:layout_marginTop="2dp"
 			android:layout_marginBottom="6dp"
 			android:autoLink="web"
 			android:gravity="center"
-			android:textIsSelectable="true"
+			android:minHeight="48dp"
 			android:text="@string/readme_md_url"
+			android:textIsSelectable="true"
 			/>
 	</LinearLayout>
 </ScrollView>
