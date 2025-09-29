@@ -39,7 +39,6 @@ import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.screen.puzzle_edit.PuzzleEditActivity
 import org.moire.opensudoku.gui.exporting.PuzzleExportActivity
 import org.moire.opensudoku.gui.screen.game_play.SudokuPlayActivity
-import org.moire.opensudoku.gui.screen.SudokuScanActivity
 import org.moire.opensudoku.gui.SuidGenerator3F
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity

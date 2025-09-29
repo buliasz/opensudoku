@@ -1,3 +1,17 @@
+**4.5**
+
+- Puzzle difficulty rating function introduced \[Rainer Popella\]
+- Themes functionality reimplemented \[Bart Uliasz\]
+- Reworked pencil marks look and behaviour \[Bart Uliasz\]
+- New "Hint" strategies (Simple Coloring Type 1 and Type 2) \[Rainer Popella\]
+- Existing "Hint" strategies improvements \[Rainer Popella\]
+- Hint usage added to puzzle stats \[Bart Uliasz, Rainer Popella\]
+- Added option to choose filters when random puzzle button is clicked \[Bart Uliasz\]
+- Visual keyboard improvements and fixes \[Bart Uliasz\]
+- Lots of bugfixes and improvements \[Bart Uliasz\]
+- New translation to Arabic! \[E2EEAES256\]
+- Existing translations updates \[Bart Uliasz, Claudio Strizzolo, Joonas Reinholm, Manuel Tassi, Rainer Popella, Yurt Page\]
+
 **4.4**
 
 - New SUID (Sudoku Unique ID) to identify any valid puzzle \[Bart Uliasz\]
@@ -8,7 +22,7 @@
 - Numerous bugfixes and improvements \[Bart Uliasz, ILikeYourHat\]
 - UI updates \[Bart Uliasz\]
 - New translation to Romanian! \[Dragos Miron\]
-- Translations updates \[AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Maksim_220 Кабанов, Manuel Tassi, michte, Óscar García Amor, Rainer Popella, Yurt Page\]
+- Translations updates \[AndyRn.t.me, தமிழ்நேரம் - anishprabu.t, Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Maksim_220 Кабанов, Manuel Tassi, michte, Óscar García Amor, Rainer Popella, Yurt Page\]
 
 **4.3**
 
@@ -20,7 +34,7 @@
 - UI and application responsiveness improvements. \[Bart Uliasz\]
 - Updated "About" and "What's new" dialogs. \[Bart Uliasz\]
 - New translation to Finnish! \[Joonas Reinholm\]
-- New translation to Tamil! \[தமிழ்நேரம் (anishprabu.t)\]
+- New translation to Tamil! \[தமிழ்நேரம் - anishprabu.t\]
 - Existing translations updates. \[Bart Uliasz, Ettore Atalan, Jens Persson, Óscar García Amor, Rainer Popella\]
 
 **4.2**
@@ -32,7 +46,7 @@
 
 **4.1**
 
-- New feature: Sudoku import strategies. (\[Rainer Popella)
+- New feature: Sudoku import strategies. \[Rainer Popella\]
 - Option to disable completed number blinking in Settings. \[Bart Uliasz\]
 - Added Settings option to disable mistake counter. \[Bart Uliasz\]
 - Bugfixes (cells highlighting). \[Bart Uliasz\]
