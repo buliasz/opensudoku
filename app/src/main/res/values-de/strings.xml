@@ -215,10 +215,10 @@
     <string name="pref_selected_title">Ausgewählte Zelle</string>
     <string name="pref_selected_summary">Die Fokusanzeige der ausgewählten Zelle.</string>
     <string name="pref_highlighted_title">Hervorgehoben</string>
-    <string name="pref_highlighted_summary">Zellen, die mit der ausgewählten Zelle identisch sind.</string>
+    <string name="pref_highlighted_summary">Hervorgehobene Zellwerte/Kandidaten.</string>
     <string name="pref_error_title">Ungültige Werte</string>
     <string name="pref_error_summary">Zellen mit ungültigen Werten.</string>
-    <string name="pref_even_title">Gleichmäßige Zellen</string>
+    <string name="pref_even_title">Zellen einer geraden Box</string>
     <string name="pref_even_summary">Zellen in gerade nummerierten 3x3-Blöcken.</string>
     <string name="do_you_want_to_save_anyway">Wollen Sie es trotzdem speichern?</string>
     <string name="do_you_want_to_save">Wollen sie die Änderungen speichern?</string>
@@ -463,4 +463,22 @@
     <string name="hint_strategy_claiming_group">Locked Candidate Type 2 - Claiming Group with size %1$s</string>
     <string name="hint_strategy_fish_basic_group">Basic fish group with size %1$s (Fisch-Gruppe)</string>
     <string name="hint_strategy_chute_remote_pair_unknown">CRP - Chute Remote Pair (unbekannt)</string>
+    <string name="even_box_given_cell_value">Even box given cell value</string>
+    <string name="even_box_given_cell_background">Even box given cell background</string>
+    <string name="pencil_marks_background">Hintergrund Kandidaten</string>
+    <string name="hint_strategy_simple_coloring_type_1">Simple Coloring Type 1</string>
+    <string name="hint_strategy_simple_coloring_type_1_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_1_startcell">⊞ Startzelle ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_1_cellgroup_a">⊞ Zellgruppe A ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_1_cellgroup_b">⊞ Zellgruppe B ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_2">Simple Coloring Type 2</string>
+    <string name="hint_strategy_simple_coloring_type_2_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_2_startcell">⊞ Startzelle ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_2_cellgroup_a">⊞ Zellgruppe A ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_2_cellgroup_b">⊞ Zellgruppe B ➠ %1$s</string>
+    <string name="hint_strategy_simple_coloring_type_2_cellgroup_a_false">⊞ Zellgruppe A ist FALSCH</string>
+    <string name="hint_strategy_simple_coloring_type_2_cellgroup_b_false">⊞ Zellgruppe B ist FALSCH</string>
+    <string name="pref_enable_even_box_coloring_title">Enable Even/Odd Box coloring</string>
+    <string name="pref_enable_even_box_coloring_summary">Apply custom colors to alternating boxes</string>
+    <string name="given_value_digits">Vorgegebene Zellwerte</string>
 </resources>
