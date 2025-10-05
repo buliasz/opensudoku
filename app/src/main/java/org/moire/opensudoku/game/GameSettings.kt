@@ -81,6 +81,7 @@ private const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
 private const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 private const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
 private const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
+private const val OLD_COLOR_PREFERENCE_PREFIX = "custom_theme_color"
 
 class GameSettings(val context: Context) {
     private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -292,6 +293,80 @@ class GameSettings(val context: Context) {
 
     fun isEvenBoxColoringEnabled(isLightTheme: Boolean): Boolean {
         return preferences.getBoolean(if (isLightTheme) EVEN_BOX_COLORING_ENABLED_LIGHT else EVEN_BOX_COLORING_ENABLED_DARK, false)
+    }
+
+    fun hasPreference(preferenceKey: String): Boolean {
+        return preferences.contains(preferenceKey)
+    }
+
+    fun removePreference(preferenceKey: String) {
+        preferences.edit { remove(preferenceKey) }
+    }
+
+    fun setIntPreference(preferenceKey: String, value: Int) {
+        preferences.edit { putInt(preferenceKey, value) }
+    }
+
+    fun setBoolPreference(preferenceKey: String, value: Boolean) {
+        preferences.edit { putBoolean(preferenceKey, value) }
+    }
+
+    fun getIntPreference(preferenceKey: String): Int {
+        return preferences.getInt(preferenceKey, 0)
+    }
+
+    fun restoreAllAvailableOldCustomColors() {
+        var isEvenColoringEnabled = false
+        for (color in Colors.entries) {
+            val oldSuffix = when (color) { // color keys renamed
+				Colors.GIVEN_VALUE_TEXT -> "ReadOnlyText"
+				Colors.GIVEN_VALUE_BACKGROUND -> "ReadOnlyBackground"
+				else -> color.suffix
+			}
+
+            if (hasPreference("$OLD_COLOR_PREFERENCE_PREFIX${oldSuffix}")) {
+                val oldValue = getIntPreference("$OLD_COLOR_PREFERENCE_PREFIX${oldSuffix}")
+                setIntPreference(color.key(true), oldValue)
+                setIntPreference(color.key(false), oldValue)
+
+				when (color) { // new colors that previously were using the same as the current color value
+					Colors.HIGHLIGHTED_BACKGROUND -> {
+						setIntPreference(Colors.HIGHLIGHTED_MARKS_BACKGROUND.key(true), oldValue)
+						setIntPreference(Colors.HIGHLIGHTED_MARKS_BACKGROUND.key(false), oldValue)
+					}
+					Colors.GIVEN_VALUE_TEXT -> {
+						setIntPreference(Colors.EVEN_GIVEN_VALUE_TEXT.key(true), oldValue)
+						setIntPreference(Colors.EVEN_GIVEN_VALUE_TEXT.key(false), oldValue)
+					}
+					Colors.GIVEN_VALUE_BACKGROUND -> {
+						setIntPreference(Colors.EVEN_GIVEN_VALUE_BACKGROUND.key(true), oldValue)
+						setIntPreference(Colors.EVEN_GIVEN_VALUE_BACKGROUND.key(false), oldValue)
+					}
+                    else -> {} // no op
+                }
+
+                // previously the even coloring was decided by EVEN_BACKGROUND being transparent, now it's a separate checkbox
+                if (color == Colors.EVEN_BACKGROUND && oldValue != Color.TRANSPARENT) {
+                    isEvenColoringEnabled = true
+                }
+            }
+        }
+        setBoolPreference(EVEN_BOX_COLORING_ENABLED_LIGHT, isEvenColoringEnabled)
+        setBoolPreference(EVEN_BOX_COLORING_ENABLED_DARK, isEvenColoringEnabled)
+
+        removeOldCustomColorsSettings()
+    }
+
+    fun removeOldCustomColorsSettings() {
+        for (color in Colors.entries) {
+            removePreference("$OLD_COLOR_PREFERENCE_PREFIX${color.suffix}")
+        }
+        removePreference("${OLD_COLOR_PREFERENCE_PREFIX}ReadOnlyText")
+        removePreference("${OLD_COLOR_PREFERENCE_PREFIX}ReadOnlyBackground")
+    }
+
+    fun hasOldCustomColorsSettings(): Boolean {
+        return hasPreference("$OLD_COLOR_PREFERENCE_PREFIX${Colors.PRIMARY.suffix}")
     }
 
     class ThemeUtil(val context: Context, val themeResId: Int) {
