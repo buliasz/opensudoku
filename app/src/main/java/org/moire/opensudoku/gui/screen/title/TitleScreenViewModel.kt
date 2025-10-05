@@ -28,7 +28,7 @@ import java.time.Instant
 
 class TitleScreenViewModel(application: Application) : DbKeeperViewModel(application) {
 
-	private val gameSettings = GameSettings(application)
+	val gameSettings = GameSettings(application)
 
 	fun initScreen(onComplete: () -> Unit) {
 		initDb(true) { onComplete() }

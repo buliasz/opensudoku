@@ -28,6 +28,7 @@ local.properties
 captures/
 .externalNativeBuild
 .cxx
+/application.backup
 
 # Intellij
 *.iml

@@ -39,6 +39,7 @@ import org.moire.opensudoku.gui.fragments.SimpleDialog
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.screen.folder_list.FolderListActivity
 import org.moire.opensudoku.gui.screen.game_play.SudokuPlayActivity
+import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import java.io.IOException
@@ -46,6 +47,7 @@ import java.util.Date
 
 class TitleScreenActivity : ThemedActivity() {
 
+	private lateinit var restoreOldCustomColorsDialog: SimpleDialog
 	private val viewModel: TitleScreenViewModel by viewModels()
 
 	private lateinit var resumeButton: Button
@@ -93,9 +95,21 @@ class TitleScreenActivity : ThemedActivity() {
 			}
 		}
 
+		restoreOldCustomColorsDialog = SimpleDialog(DialogParams().apply {
+			resultKey = "RestoreOldCustomColors"
+			messageId = R.string.do_you_want_to_restore_the_old_colors
+			positiveButtonString = R.string.yes
+			negativeButtonString = R.string.no
+			neutralButtonString = R.string.ask_me_later
+		}).apply {
+			registerPositiveButtonCallback(this@TitleScreenActivity) { viewModel.gameSettings.restoreAllAvailableOldCustomColors() }
+			registerNegativeButtonCallback(this@TitleScreenActivity) { viewModel.gameSettings.removeOldCustomColorsSettings() }
+		}
+
 		viewModel.initScreen {
 			isInitialized = true
 			updateView()
+			restoreOldSudokuColorsIfExist()
 		}
 	}
 
@@ -216,6 +230,20 @@ class TitleScreenActivity : ThemedActivity() {
 			outputStream.write(log.toByteArray(Charsets.UTF_8))
 		} ?: throw IOException("Unable to open URI for writing")
 		Toast.makeText(applicationContext, R.string.logs_saved, Toast.LENGTH_LONG).show()
+	}
+
+	private fun restoreOldSudokuColorsIfExist() {
+		if (!viewModel.gameSettings.hasOldCustomColorsSettings()) {
+			return
+		}
+
+		if (viewModel.gameSettings.hasPreference(Colors.PRIMARY.key(true)) ||
+			viewModel.gameSettings.hasPreference(Colors.PRIMARY.key(false)))
+		{
+			restoreOldCustomColorsDialog.show(supportFragmentManager)
+		} else {
+			viewModel.gameSettings.restoreAllAvailableOldCustomColors()
+		}
 	}
 
 	companion object {
