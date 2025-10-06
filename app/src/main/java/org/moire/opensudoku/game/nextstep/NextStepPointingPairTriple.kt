@@ -74,7 +74,7 @@ class NextStepPointingPairTriple(
 			var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 			forCellInHouse@ for (cell in houseCells.cells) {
 				if (cell.value > 0) continue // already solved
-				val marksValues = cell.centralMarks.marksValues
+				val marksValues = cell.primaryMarks.marksValues
 				for (number in marksValues) {
 					val numberCells =
 						numberCellsMap.getOrDefault(number, mutableListOf())
@@ -117,7 +117,7 @@ class NextStepPointingPairTriple(
 					cellsToWorkOn = pointingCells[0].row!!.cells
 						.filter { it !in pointingCells }
 						.filter { it.value == 0 }
-						.filter { it.centralMarks.hasNumber(pointingCandidate) }
+						.filter { it.primaryMarks.hasNumber(pointingCandidate) }
 					if (cellsToWorkOn.isNotEmpty()) {
 						pointingCells.size
 						regionCells.addAll(pointingCells[0].row!!.cells)
@@ -132,7 +132,7 @@ class NextStepPointingPairTriple(
 					cellsToWorkOn = pointingCells[0].column!!.cells
 						.filter { it !in pointingCells }
 						.filter { it.value == 0 }
-						.filter { it.centralMarks.hasNumber(pointingCandidate) }
+						.filter { it.primaryMarks.hasNumber(pointingCandidate) }
 					if (cellsToWorkOn.isNotEmpty()) {
 						pointingCells.size
 						regionCells.addAll(pointingCells[0].column!!.cells)

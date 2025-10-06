@@ -69,14 +69,14 @@ class NextStepTurbot2StringKite(
 			forRow@ for (row in board.getHousesRows()) {
 				val rowCells = row.cells
 					.filter { cell -> cell.value == 0 }
-					.filter { cell -> candidateX in cell.centralMarks.marksValues }
+					.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 					.toList()
 				if (rowCells.size != 2) continue@forRow // only 2 cells for the strong link
 				if (rowCells[0].sectorIndex == rowCells[1].sectorIndex) continue@forRow // not in the same box
 				forCol@ for (col in board.getHousesColumns()) {
 					val colCells = col.cells
 						.filter { cell -> cell.value == 0 }
-						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+						.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 						.toList()
 					if (colCells.size != 2) continue@forCol // only 2 cells for the strong link
 					if (colCells[0].sectorIndex == colCells[1].sectorIndex) continue@forCol // not in the same box
@@ -103,7 +103,7 @@ class NextStepTurbot2StringKite(
 					// search for cells with removable candidate X
 					// cells seen by OR and OC, without OR and OC
 					val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(cellOR,cellOC))
-						.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
+						.filter { cell -> cell.primaryMarks.hasNumber(candidateX) }
 					if (cellsToRemoveX.isEmpty()) continue@forCol
 					nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 

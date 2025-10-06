@@ -231,9 +231,9 @@
     <string name="folder_already_exists">Mappen med det här namnet finns redan. Använd ett unikt mappnamn.</string>
     <string name="sudoku_board_widget">Widget för Sudoku-bräda</string>
     <string name="folder_name">Mappens namn</string>
-    <string name="corner_mark">Anteckning i hörnet</string>
+    <string name="secondary_mark">Anteckning i hörnet</string>
     <string name="puzzle_selection_position">Position för val av pussel %d</string>
-    <string name="central_marks">Anteckning i mitten</string>
+    <string name="primary_marks">Anteckning i mitten</string>
     <string name="cell_value">Cellens värde</string>
     <string name="user_note_value">Värde för användaranteckning</string>
     <string name="scan_puzzle">Skanna pussel</string>

@@ -74,13 +74,13 @@ class NextStepRemotePair(
 			if ( newChainCells.size in listOf(4,6,8,10,12) ) {
 				val remotePairCellA = newChainCells.first()
 				val remotePairCellB = newChainCells.last()
-				val x = remotePairCellA.centralMarks.marksValues[0]
-				val y = remotePairCellA.centralMarks.marksValues[1]
+				val x = remotePairCellA.primaryMarks.marksValues[0]
+				val y = remotePairCellA.primaryMarks.marksValues[1]
 				val seenCells = getUnsolvedCellsSeenByAll(listOf(remotePairCellA,remotePairCellB))
 				val actionCells = seenCells
 					.filter { it !in newChainCells}
 					.filter { it.value == 0 }
-					.filter { (it.centralMarks.hasNumber(x) || it.centralMarks.hasNumber(y)) }
+					.filter { (it.primaryMarks.hasNumber(x) || it.primaryMarks.hasNumber(y)) }
 				// remote pair with action needed found
 				if ( actionCells.isNotEmpty() ) return newChainCells
 			}
@@ -130,14 +130,14 @@ class NextStepRemotePair(
 		board.cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
-				if (cell.centralMarks.marksValues.size != 2) return@forCells
+				if (cell.primaryMarks.marksValues.size != 2) return@forCells
 				xyCellsAll.add(cell)
 			}
 		}
 
 		// build a map of BV and cells
 		val xyCellsAllMap = xyCellsAll
-			.groupBy { it.centralMarks.marksValues.toSet() }
+			.groupBy { it.primaryMarks.marksValues.toSet() }
 			.toMap()
 			.filter { it.value.size >= 4 }
 
@@ -153,19 +153,19 @@ class NextStepRemotePair(
 				if ( chainCells.size in listOf(4,6,8,10,12) ) {
 					val remotePairCellA = chainCells.first()
 					val remotePairCellB = chainCells.last()
-					val x = remotePairCellA.centralMarks.marksValues[0]
-					val y = remotePairCellA.centralMarks.marksValues[1]
+					val x = remotePairCellA.primaryMarks.marksValues[0]
+					val y = remotePairCellA.primaryMarks.marksValues[1]
 					val seenCellsByRemotePair = getUnsolvedCellsSeenByAll(listOf(remotePairCellA, remotePairCellB))
 					val cellsToWorkOn = seenCellsByRemotePair
 						.filter { it !in chainCells}
 						.filter { it.value == 0 }
-						.filter { (it.centralMarks.hasNumber(x) || it.centralMarks.hasNumber(y)) }
+						.filter { (it.primaryMarks.hasNumber(x) || it.primaryMarks.hasNumber(y)) }
 					if ( cellsToWorkOn.isEmpty() ) continue@forStartCell
 					// remote pair with action needed found
 					// get actions by candidate
 					var cellsToWorkOnMap = mutableMapOf<Int, MutableList<Cell>>()
 					for ( cell in cellsToWorkOn ) {
-						val candidates = cell.centralMarks.marksValues.filter { it in xy }
+						val candidates = cell.primaryMarks.marksValues.filter { it in xy }
 						for (c in candidates) {
 							val cells = cellsToWorkOnMap.getOrDefault(c, mutableListOf())
 							cells.add(cell)

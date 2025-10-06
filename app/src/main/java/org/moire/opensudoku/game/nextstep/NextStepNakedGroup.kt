@@ -122,11 +122,11 @@ open class NextStepNakedGroup(
 						// cell solved?
 						cell.value == 0
 							// more candidates as needed for this naked group?
-							&& cell.centralMarks.marksValues.size <= groupSize
+							&& cell.primaryMarks.marksValues.size <= groupSize
 							// not only group candidates for this cell?
-							&& cell.centralMarks.marksValues.filterNot { it in groupCombination }.isEmpty()
+							&& cell.primaryMarks.marksValues.filterNot { it in groupCombination }.isEmpty()
 							// candidate from the group present?
-							&& !cell.centralMarks.marksValues.none { it in groupCombination }
+							&& !cell.primaryMarks.marksValues.none { it in groupCombination }
 					}
 					// needed count of cells for the group found?
 					if (cellsFound.size != groupSize) continue@forGroupCombination
@@ -141,7 +141,7 @@ open class NextStepNakedGroup(
 					// check if user action is needed for house
 					var removeDigitCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 					for (cell in cellsToCheck) {
-						val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
+						val candidates = cell.primaryMarks.marksValues.filter { it in groupCombination }
 						for (candidate in candidates) {
 							val removeCells = removeDigitCellsMap.getOrDefault(candidate, mutableListOf())
 							removeCells.add(cell)
@@ -201,7 +201,7 @@ open class NextStepNakedGroup(
 						if (extraHouseFound) {
 							val extraCellsToWorkOn = extraCellsFound
 								.filter { it.value == 0 }
-								.filter { it.centralMarks.marksValues.intersect(
+								.filter { it.primaryMarks.marksValues.intersect(
 									groupCombination.toSet()).isNotEmpty() }
 							if (extraCellsToWorkOn.isNotEmpty()) {
 								regionCells.addAll(extraHouseCells.filter { it !in regionCells })
@@ -215,7 +215,7 @@ open class NextStepNakedGroup(
 									.forEach(cellsToCheck::add)
 								removeDigitCellsMap = mutableMapOf()
 								for (cell in cellsToCheck) {
-									val candidates = cell.centralMarks.marksValues.filter { it in groupCombination }
+									val candidates = cell.primaryMarks.marksValues.filter { it in groupCombination }
 									for (candidate in candidates) {
 										val removeCells = removeDigitCellsMap.getOrDefault(candidate, mutableListOf())
 										removeCells.add(cell)

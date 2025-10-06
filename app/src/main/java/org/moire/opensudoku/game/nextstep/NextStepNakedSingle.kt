@@ -46,8 +46,8 @@ class NextStepNakedSingle(
 		board.cells.forEach { house ->
 			house.forEach forEachCell@{ cell ->
 				if (cell.value > 0) return@forEachCell // cell has already a value
-				if (cell.centralMarks.marksValues.size != 1) return@forEachCell // not only one candidate
-				val actionCandidate = cell.centralMarks.marksValues.first()
+				if (cell.primaryMarks.marksValues.size != 1) return@forEachCell // not only one candidate
+				val actionCandidate = cell.primaryMarks.marksValues.first()
 				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = StrategyIds.NAKED_SINGLE
 				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)

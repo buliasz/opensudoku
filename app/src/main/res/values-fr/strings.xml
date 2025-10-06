@@ -229,9 +229,9 @@
     <string name="folder_already_exists">Le dossier portant ce nom existe déjà. Veuillez utiliser un nom de dossier unique.</string>
     <string name="sudoku_board_widget">Widget Tableau Sudoku</string>
     <string name="folder_name">Nom du dossier</string>
-    <string name="corner_mark">notes dans les coins</string>
+    <string name="secondary_mark">notes dans les coins</string>
     <string name="puzzle_selection_position">Position de sélection du puzzle %d</string>
-    <string name="central_marks">notes centrales</string>
+    <string name="primary_marks">notes centrales</string>
     <string name="cell_value">valeur de cellule</string>
     <string name="user_note_value">Valeur de la note de l’utilisateur</string>
     <string name="scan_puzzle">Scanner une grille</string>

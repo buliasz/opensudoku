@@ -39,7 +39,7 @@ class NextStepMissingCandidate(
 
 	/** checkCellsForMissingCandidate()
 	 *
-	 * Check the central marks for every empty cell.
+	 * Check the primary marks for every empty cell.
 	 * The marks must contain the solution value as a candidate.
 	 *
 	 * Message:
@@ -52,7 +52,7 @@ class NextStepMissingCandidate(
 		board.cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
-				if (cell.centralMarks.hasNumber(cell.solution)) return@forCells // candidate ok
+				if (cell.primaryMarks.hasNumber(cell.solution)) return@forCells // candidate ok
 				// missing candidate found
 				val missingCell = cell
 				val missingCandidate = missingCell.solution

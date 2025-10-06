@@ -48,8 +48,8 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 	protected lateinit var enterNumberButton: MaterialButton
 	internal var onSelectedNumberChangedListener: ((Int) -> Unit)? = null
 	override var switchModeButton: Button? = null
-	override var centralMarksButton: MaterialButton? = null
-	override var cornerMarksButton: MaterialButton? = null
+	override var primaryMarksButton: MaterialButton? = null
+	override var secondaryMarksButton: MaterialButton? = null
 
 	private val numberButtonClicked = View.OnClickListener { v: View ->
 		val newValue = v.tag as Int
@@ -128,16 +128,16 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			iconTint = colorValueText
 		}
 
-		centralMarksButton = imPanelView.findViewById<MaterialButton>(R.id.central_mark).apply {
-			tag = MODE_EDIT_CENTRAL_MARKS
+		primaryMarksButton = imPanelView.findViewById<MaterialButton>(R.id.primary_mark).apply {
+			tag = MODE_EDIT_PRIMARY_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorValueText
 			isEnabled = !boardView.board.isEditMode
 		}
 
-		cornerMarksButton = imPanelView.findViewById<MaterialButton>(R.id.corner_mark).apply {
-			tag = MODE_EDIT_CORNER_MARKS
+		secondaryMarksButton = imPanelView.findViewById<MaterialButton>(R.id.secondary_mark).apply {
+			tag = MODE_EDIT_SECONDARY_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorValueText
@@ -159,20 +159,20 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 		when (controlPanel.editMode) {
 			MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
-				centralMarksButton?.isChecked = false
-				cornerMarksButton?.isChecked = false
+				primaryMarksButton?.isChecked = false
+				secondaryMarksButton?.isChecked = false
 			}
 
-			MODE_EDIT_CENTRAL_MARKS -> {
+			MODE_EDIT_PRIMARY_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton?.isChecked = true
-				cornerMarksButton?.isChecked = false
+				primaryMarksButton?.isChecked = true
+				secondaryMarksButton?.isChecked = false
 			}
 
-			MODE_EDIT_CORNER_MARKS -> {
+			MODE_EDIT_SECONDARY_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton?.isChecked = false
-				cornerMarksButton?.isChecked = true
+				primaryMarksButton?.isChecked = false
+				secondaryMarksButton?.isChecked = true
 			}
 		}
 		val valuesUseCount = game.board.valuesUseCount
@@ -218,21 +218,21 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 	override fun onCellTapped(cell: Cell) {
 		var selectedDigit = controlPanel.selectedNumber
 		when (controlPanel.editMode) {
-			MODE_EDIT_CENTRAL_MARKS -> if (selectedDigit == 0) {
-				game.setCellCentralMarks(cell, CellMarks.EMPTY, true)
+			MODE_EDIT_PRIMARY_MARKS -> if (selectedDigit == 0) {
+				game.setCellPrimaryMarks(cell, CellMarks.EMPTY, true)
 			} else if (selectedDigit in 1..9) {
-				val newMark = cell.centralMarks.toggleNumber(selectedDigit)
-				game.setCellCentralMarks(cell, newMark, true)
+				val newMark = cell.primaryMarks.toggleNumber(selectedDigit)
+				game.setCellPrimaryMarks(cell, newMark, true)
 				if (!newMark.hasNumber(selectedDigit)) {
 					boardView.clearCellSelection()
 				}
 			}
 
-			MODE_EDIT_CORNER_MARKS -> if (selectedDigit == 0) {
-				game.setCellCornerMarks(cell, CellMarks.EMPTY, true)
+			MODE_EDIT_SECONDARY_MARKS -> if (selectedDigit == 0) {
+				game.setCellSecondaryMarks(cell, CellMarks.EMPTY, true)
 			} else if (selectedDigit in 1..9) {
-				val newMark = cell.cornerMarks.toggleNumber(selectedDigit)
-				game.setCellCornerMarks(cell, newMark, true)
+				val newMark = cell.secondaryMarks.toggleNumber(selectedDigit)
+				game.setCellSecondaryMarks(cell, newMark, true)
 				// if we toggled the mark off we want to de-select the cell
 				if (!newMark.hasNumber(selectedDigit)) {
 					boardView.clearCellSelection()

@@ -135,7 +135,7 @@ class NextStepChuteRemotePair(
 					if (cell.value != 0) { // Cell has already a value
 						checkValues.add(cell.value)
 					} else {
-						checkValues.addAll(cell.centralMarks.marksValues)
+						checkValues.addAll(cell.primaryMarks.marksValues)
 					}
 				}
 				checkValues = checkValues.toSet().sorted().toList() as MutableList
@@ -159,13 +159,13 @@ class NextStepChuteRemotePair(
 				var actionCells = mutableListOf<Cell>()
 				if (crpType == "S") {
 					actionCells = actionCellsInFocus
-						.filter { it.centralMarks.hasNumber(actionCandidates.first()) }
+						.filter { it.primaryMarks.hasNumber(actionCandidates.first()) }
 						.toMutableList()
 				}
 				if (crpType == "D") {
 					actionCells = actionCellsInFocus
-						.filter { it.centralMarks.hasNumber(actionCandidates[0]) ||
-							it.centralMarks.hasNumber(actionCandidates[1]) }
+						.filter { it.primaryMarks.hasNumber(actionCandidates[0]) ||
+							it.primaryMarks.hasNumber(actionCandidates[1]) }
 						.toMutableList()
 				}
 				// check for bonus
@@ -190,8 +190,8 @@ class NextStepChuteRemotePair(
 					bonusCells = bonusCells
 						.filter { it !in actionCellsInFocus }.toMutableList()
 					bonusCells = bonusCells
-						.filter { it.centralMarks.hasNumber(actionCandidates[0]) ||
-							it.centralMarks.hasNumber(actionCandidates[1]) }
+						.filter { it.primaryMarks.hasNumber(actionCandidates[0]) ||
+							it.primaryMarks.hasNumber(actionCandidates[1]) }
 						.toMutableList()
 					if (bonusCells.isNotEmpty()) {
 						crpType = "B"
@@ -202,7 +202,7 @@ class NextStepChuteRemotePair(
 				// fill structure with candidates to remove
 				for (candidate in actionCandidates) {
 					nextStepActionRemoveCandidates[candidate] = actionCells
-						.filter { it.centralMarks.hasNumber(candidate) }
+						.filter { it.primaryMarks.hasNumber(candidate) }
 						.toMutableList()
 				}
 				// CRP with action found
@@ -288,8 +288,8 @@ class NextStepChuteRemotePair(
 		forRow@ for ( row in board.getHousesRows()) {
 			forCellInRow@ for (cell in row.cells) {
 				if (cell.value != 0) continue@forCellInRow // only empty cells
-				if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow
-				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
+				if (cell.primaryMarks.marksValues.size != 2) continue@forCellInRow
+				if ( !cell.primaryMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
 				possibleCells.add(cell)
 			}
 		}

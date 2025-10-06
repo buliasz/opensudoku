@@ -18,8 +18,8 @@ import org.moire.opensudoku.db.PuzzlesColumn
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
 import org.moire.opensudoku.game.command.CommandStack
-import org.moire.opensudoku.game.command.EditCellCentralMarksCommand
-import org.moire.opensudoku.game.command.EditCellCornerMarksCommand
+import org.moire.opensudoku.game.command.EditCellPrimaryMarksCommand
+import org.moire.opensudoku.game.command.EditCellSecondaryMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
@@ -143,34 +143,34 @@ class SudokuGame(board: SudokuBoard) {
 	}
 
 	/**
-	 * Sets central marks attached to the given cell.
+	 * Sets primary marks attached to the given cell.
 	 */
-	fun setCellCentralMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
-		if (cell.isEditable && cell.centralMarks != marks) {
-			executeCommand(EditCellCentralMarksCommand(cell, marks), isManual)
+	fun setCellPrimaryMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
+		if (cell.isEditable && cell.primaryMarks != marks) {
+			executeCommand(EditCellPrimaryMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
 	}
 
 	/**
-	 * Remove number from central marks attached to the given cell.
+	 * Remove number from primary marks attached to the given cell.
 	 */
-	fun removeNumberFromCellCentralMarks(cell: Cell, number: Int, isManual: Boolean): Boolean {
-		val marks = cell.centralMarks.removeNumber(number)
-		if (cell.isEditable && cell.centralMarks != marks) {
-			executeCommand(EditCellCentralMarksCommand(cell, marks), isManual)
+	fun removeNumberFromCellPrimaryMarks(cell: Cell, number: Int, isManual: Boolean): Boolean {
+		val marks = cell.primaryMarks.removeNumber(number)
+		if (cell.isEditable && cell.primaryMarks != marks) {
+			executeCommand(EditCellPrimaryMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
 	}
 
 	/**
-	 * Sets corner marks attached to the given cell.
+	 * Sets secondary marks attached to the given cell.
 	 */
-	fun setCellCornerMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
-		if (cell.isEditable && cell.cornerMarks != marks) {
-			executeCommand(EditCellCornerMarksCommand(cell, marks), isManual)
+	fun setCellSecondaryMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
+		if (cell.isEditable && cell.secondaryMarks != marks) {
+			executeCommand(EditCellSecondaryMarksCommand(cell, marks), isManual)
 			return true
 		}
 		return false
@@ -281,8 +281,8 @@ class SudokuGame(board: SudokuBoard) {
 				if (cell.isEditable) {
 					cell.value = 0
 				}
-				cell.centralMarks = CellMarks()
-				cell.cornerMarks = CellMarks()
+				cell.primaryMarks = CellMarks()
+				cell.secondaryMarks = CellMarks()
 			}
 		}
 		commandStack = CommandStack(board)

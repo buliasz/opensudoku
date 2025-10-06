@@ -18,13 +18,13 @@
  * This package contains the code to find a possible next step based on different strategies.
  * To check that the current puzzle is valid, same pre-check functions are available.
  *
- * Object of the NextStep is to find a value for a cell or to reduce the candidates in the central
+ * Object of the NextStep is to find a value for a cell or to reduce the candidates in the primary
  * marks for each cell.
  *
  * These data are used to find a next step:
  *  - value of the cells
  *    - given by the puzzle and entered by the user
- *  - the central marks, the corner marks are not used
+ *  - the primary marks, the secondary marks are not used
  *  - solutions value for the cells computed by the application
  *
  * The output to user is on one hand a message with the main details to understand the
@@ -45,8 +45,8 @@
  * calling a strategy-function to get the next step.
  *
  * 	- Check cells for wrong values
- * 	- Check central marks for missing of the solution value for the cell
- * 	- Check central marks for obsolete values
+ * 	- Check primary marks for missing of the solution value for the cell
+ * 	- Check primary marks for obsolete values
  *
  * And these are the strategy-function to get a next step. They work independently, they should
  * be call in the following order to start with simple and end with hard strategies.
@@ -299,8 +299,8 @@ abstract class NextStep( private val context: Context ) {
 			forRow@ for ( row in board.getHousesRows()) {
 				forCellInRow@ for (cell in row.cells) {
 					if (cell.value != 0) continue@forCellInRow
-					if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow
-					allBiValues.add(cell.centralMarks.marksValues)
+					if (cell.primaryMarks.marksValues.size != 2) continue@forCellInRow
+					allBiValues.add(cell.primaryMarks.marksValues)
 				}
 			}
 			return allBiValues.toSet().toList()
@@ -312,7 +312,7 @@ abstract class NextStep( private val context: Context ) {
 			return cellAdrList.joinToString(",", "[", "]")
 		}
 
-		fun formatCellMarks(cell: Cell): String = cell.centralMarks.marksValues.joinToString(",", "{", "}")
+		fun formatCellMarks(cell: Cell): String = cell.primaryMarks.marksValues.joinToString(",", "{", "}")
 		fun formatCellMarks(list: List<Int>): String = list.joinToString(",", "{", "}")
 
 		fun getUnsolvedCellsSeenByAll(cellList: List<Cell>): List<Cell> {

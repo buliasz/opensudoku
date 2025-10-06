@@ -229,9 +229,9 @@
     <string name="folder_already_exists">Bu ada sahip klasör zaten var. Lütfen benzersiz klasör adı kullanın.</string>
     <string name="sudoku_board_widget">Sudoku tahtası widget\'ı</string>
     <string name="folder_name">Klasör adı</string>
-    <string name="corner_mark">köşede not</string>
+    <string name="secondary_mark">köşede not</string>
     <string name="puzzle_selection_position">Bulmaca seçim konumu %d</string>
-    <string name="central_marks">Ortadaki not</string>
+    <string name="primary_marks">Ortadaki not</string>
     <string name="cell_value">Hücre değeri</string>
     <string name="user_note_value">Kullanıcı Notu Değeri</string>
     <string name="puzzle_value_current">Geçerli değerler</string>

@@ -72,7 +72,7 @@ class NextStepXYWing(
 		val cellsWithTwoCandidates = mutableListOf<Cell>()
 		cells.forEach { row ->
 			row.forEach { cell ->
-				if (cell.value == 0 && cell.centralMarks.marksValues.size == 2) {
+				if (cell.value == 0 && cell.primaryMarks.marksValues.size == 2) {
 					cellsWithTwoCandidates.add(cell)
 				}
 			}
@@ -84,25 +84,25 @@ class NextStepXYWing(
 		var candidateZ: Int
 		if (cellsWithTwoCandidates.size > 2) {
 			for (pivotCell in cellsWithTwoCandidates) {
-				candidateX = pivotCell.centralMarks.marksValues[0]
-				candidateY = pivotCell.centralMarks.marksValues[1]
+				candidateX = pivotCell.primaryMarks.marksValues[0]
+				candidateY = pivotCell.primaryMarks.marksValues[1]
 				// search for first pincer cell with A
 				forWingCellX@ for (wingCellX in cellsWithTwoCandidates) {
 					if (wingCellX == pivotCell) continue@forWingCellX
-					if (!(wingCellX.centralMarks.hasNumber(candidateX))) continue@forWingCellX
-					if (wingCellX.centralMarks.hasNumber(candidateY)) continue@forWingCellX
+					if (!(wingCellX.primaryMarks.hasNumber(candidateX))) continue@forWingCellX
+					if (wingCellX.primaryMarks.hasNumber(candidateY)) continue@forWingCellX
 					// check if wing X is visible for pivot
 					if (!((pivotCell.rowIndex == wingCellX.rowIndex) ||
 							(pivotCell.columnIndex == wingCellX.columnIndex) ||
 							(pivotCell.sectorIndex == wingCellX.sectorIndex))
 					) continue@forWingCellX
-					candidateZ = (wingCellX.centralMarks.marksValues.filter { it != candidateX })[0]
+					candidateZ = (wingCellX.primaryMarks.marksValues.filter { it != candidateX })[0]
 					// search for the second wing cell with X and Z
 					forWingCellY@ for (wingCellY in cellsWithTwoCandidates) {
 						if (wingCellY == pivotCell) continue@forWingCellY
 						if (wingCellY == wingCellX) continue@forWingCellY
-						if (!(wingCellY.centralMarks.hasNumber(candidateY))) continue@forWingCellY
-						if (!(wingCellY.centralMarks.hasNumber(candidateZ))) continue@forWingCellY
+						if (!(wingCellY.primaryMarks.hasNumber(candidateY))) continue@forWingCellY
+						if (!(wingCellY.primaryMarks.hasNumber(candidateZ))) continue@forWingCellY
 						// check if wing Y is visible for pivot
 						if (!((pivotCell.rowIndex == wingCellY.rowIndex) ||
 								(pivotCell.columnIndex == wingCellY.columnIndex) ||
@@ -119,7 +119,7 @@ class NextStepXYWing(
 						visibleCellsWingX = visibleCellsWingX
 							.filterNot { it in listOf(wingCellX, wingCellY) }
 							.filter { it.value < 1 }
-							.filter { it.centralMarks.hasNumber(candidateZ) }
+							.filter { it.primaryMarks.hasNumber(candidateZ) }
 							.toSet()
 							.toMutableList()
 						var visibleCellsWingY = mutableListOf<Cell>()
@@ -130,7 +130,7 @@ class NextStepXYWing(
 						visibleCellsWingY = visibleCellsWingY
 							.filterNot { it in listOf(wingCellX, wingCellY) }
 							.filter { it.value < 1 }
-							.filter { it.centralMarks.hasNumber(candidateZ) }
+							.filter { it.primaryMarks.hasNumber(candidateZ) }
 							.toSet()
 							.toMutableList()
 						// create one list from visibleCellsWingX and visibleCellsWingY

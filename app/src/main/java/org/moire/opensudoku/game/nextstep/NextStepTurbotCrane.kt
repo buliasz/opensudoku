@@ -69,7 +69,7 @@ class NextStepTurbotCrane(
 			forBox@ for (box in board.getHousesSectors()) {
 				val boxCells = box.cells
 					.filter { cell -> cell.value == 0 }
-					.filter { cell -> candidateX in cell.centralMarks.marksValues }
+					.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 					.toList()
 				if (boxCells.size != 2) continue@forBox // only 2 cells for the strong link
 				if (boxCells[0].rowIndex == boxCells[1].rowIndex) continue@forBox
@@ -85,7 +85,7 @@ class NextStepTurbotCrane(
 						val weakLinkCells = line1!!.cells
 							.filter { it != cellNode2 }
 							.filter { it.value == 0 }
-							.filter { candidateX in it.centralMarks.marksValues }
+							.filter { candidateX in it.primaryMarks.marksValues }
 							.toList()
 						if (weakLinkCells.isEmpty()) continue@forNode2 // 2x == special case
 						// search for second strong link in column/row
@@ -94,7 +94,7 @@ class NextStepTurbotCrane(
 							val strongLink2Cells = line2!!.cells
 								.filter { it != cellNode3 }
 								.filter { it.value == 0 }
-								.filter { candidateX in it.centralMarks.marksValues }
+								.filter { candidateX in it.primaryMarks.marksValues }
 								.toList()
 							if (strongLink2Cells.size != 1) continue@forStrongLink2
 							val cellNode4 = strongLink2Cells.first()
@@ -105,7 +105,7 @@ class NextStepTurbotCrane(
 								.filter { it != cellNode2 }
 								.filter { it != cellNode3 }
 								.filter { it != cellNode4 }
-								.filter { it.centralMarks.hasNumber(candidateX) }
+								.filter { it.primaryMarks.hasNumber(candidateX) }
 							if (cellsToRemoveX.isEmpty()) continue@forStrongLink2
 
 							// crane with needed user action found

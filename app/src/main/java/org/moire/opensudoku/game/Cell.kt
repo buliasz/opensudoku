@@ -27,7 +27,7 @@ enum class HintHighlight {
 /**
  * Sudoku cell. Every cell has a value, set of marks attached to it and a basic state (whether it is editable and valid).
  */
-class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: CellMarks) {
+class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark: CellMarks) {
 	// final solution of this cell
 	var solution: Int = 0
 
@@ -104,18 +104,18 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		}
 
 	/**
-	 * Central marks attached to the cell.
+	 * Primary marks attached to the cell.
 	 */
-	var centralMarks: CellMarks = centralMark
+	var primaryMarks: CellMarks = primaryMark
 		set(newValue) {
 			field = newValue
 			onChange()
 		}
 
 	/**
-	 * Corner marks attached to the cell
+	 * Secondary marks attached to the cell
 	 */
-	var cornerMarks: CellMarks = cornerMark
+	var secondaryMarks: CellMarks = secondaryMark
 		set(newValue) {
 			field = newValue
 			onChange()
@@ -197,16 +197,16 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 
 			else -> {
 				data.append(value).append("|")
-				if (centralMarks.isEmpty) {
+				if (primaryMarks.isEmpty) {
 					data.append("0").append("|")
 				} else {
-					centralMarks.serialize(data)
+					primaryMarks.serialize(data)
 				}
 				if (dataVersion >= SudokuBoard.DATA_VERSION_4) {
-					if (cornerMarks.isEmpty) {
+					if (secondaryMarks.isEmpty) {
 						data.append("0").append("|")
 					} else {
-						cornerMarks.serialize(data)
+						secondaryMarks.serialize(data)
 					}
 				}
 				data.append(if (isEditable) "1" else "0").append("|")
@@ -230,9 +230,9 @@ class Cell private constructor(value: Int, centralMark: CellMarks, cornerMark: C
 		fun deserialize(data: StringTokenizer, version: Int): Cell {
 			val cell = Cell()
 			cell.value = data.nextToken().toInt()
-			cell.centralMarks = CellMarks.deserialize(data.nextToken(), version)
+			cell.primaryMarks = CellMarks.deserialize(data.nextToken(), version)
 			if (version >= SudokuBoard.DATA_VERSION_4) {
-				cell.cornerMarks = CellMarks.deserialize(data.nextToken(), version)
+				cell.secondaryMarks = CellMarks.deserialize(data.nextToken(), version)
 			}
 			cell.isEditable = data.nextToken() == "1"
 			return cell

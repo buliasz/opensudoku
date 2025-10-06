@@ -110,6 +110,7 @@ class TitleScreenActivity : ThemedActivity() {
 			isInitialized = true
 			updateView()
 			restoreOldSudokuColorsIfExist()
+			viewModel.gameSettings.updateDoublePencilMarksSetting()
 		}
 	}
 

@@ -218,8 +218,8 @@
     <string name="remove_marks_title">輸入數字後移除鉛筆標記</string>
     <string name="remove_marks_summary">輸入數字後自動移除同一列、行、九宮格中相同值的鉛筆標記。</string>
     <string name="fill_all_marks">用所有值填寫鉛筆標記</string>
-    <string name="corner_mark">角落鉛筆標記</string>
-    <string name="central_marks">中央鉛筆標記</string>
+    <string name="secondary_mark">角落鉛筆標記</string>
+    <string name="primary_marks">中央鉛筆標記</string>
     <string name="user_note_value">在這裡輸入筆記</string>
     <string name="import_strategy_title">匯入策略</string>
     <string name="import_strategy_summary">設定匯入策略</string>

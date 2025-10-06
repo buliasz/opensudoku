@@ -55,7 +55,7 @@
 **4.0**
 
 - Code rewritten in Kotlin programming language. \[Bart Uliasz\]
-- Added double (central and corner) pencil marks support (used Nik Clayton's draft as a base). \[Bart Uliasz\]
+- Added double pencil marks support (used Nik Clayton's draft as a base). \[Bart Uliasz\]
 - Added mistake counter to count incorrect value inserts. \[Bart Uliasz\]
 - Added option to highlight value if entry doesn't match final solution value. \[Bart Uliasz\]
 - Added verification if the puzzle is invalid (has more than one solution). \[Bart Uliasz\]

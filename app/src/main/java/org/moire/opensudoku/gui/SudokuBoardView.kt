@@ -27,6 +27,7 @@ import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.DoubleMarksMode
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
@@ -70,7 +71,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			field = value
 			postInvalidate()
 		}
-	internal var isDoubleMarksEnabled: Boolean = true
+	internal var doubleMarksMode: DoubleMarksMode = DoubleMarksMode.WITH_CORNER
 	internal var isEvenBoxColoringEnabled: Boolean = true
 
 	var onReadonlyChangeListener: (() -> Unit)? = null
@@ -207,8 +208,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				else if (shouldHighlightAsInvalid(cell)) {
 					backgroundPaint = backgroundInvalid
 					valuePaint = textInvalid
-				}
-				else if (shouldHighlightCell(cell)) {
+				} else if (shouldHighlightCell(cell)) {
 					backgroundPaint = backgroundHighlighted
 					if (cell.isEditable) valuePaint = textHighlighted
 					textMarkPaint.color = textMarkHighlightedColor
@@ -306,7 +306,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				if (cell.value != 0) {
 					cell.value == highlightedValue
 				} else {
-					cell.centralMarks.hasNumber(highlightedValue) || (isDoubleMarksEnabled && cell.cornerMarks.hasNumber(highlightedValue))
+					cell.primaryMarks.hasNumber(highlightedValue)
+							|| (doubleMarksMode != DoubleMarksMode.SINGLE && cell.secondaryMarks.hasNumber(highlightedValue))
 				}
 			}
 
@@ -320,51 +321,95 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	}
 
+	// Each cell is divided to 3 rows for all marks drawing
 	private fun drawCellMarks(cell: Cell, cellLeft: Int, cellTop: Int, canvas: Canvas) {
-		// Each cell is divided to 3 rows for all marks drawing
-		if (isDoubleMarksEnabled) {
-			if (!cell.centralMarks.isEmpty) { // central marks are drawn in the 2nd row only, centre-aligned.
-				val numberOfCols = cell.centralMarks.marksValues.size
+		if (doubleMarksMode != DoubleMarksMode.SINGLE) {
+			if (!cell.primaryMarks.isEmpty) { // primary marks are drawn in the 2nd row only, centre-aligned.
+				val numberOfCols = cell.primaryMarks.marksValues.size
 				textMarkPaint.isFakeBoldText = true
 				setTextSize(cell, numberOfCols)
 
 				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
-					cell.centralMarks.marksValues.indexOf(highlightedValue).let { highlightIndex ->
+					cell.primaryMarks.marksValues.indexOf(highlightedValue).let { highlightIndex ->
 						if (highlightIndex >= 0) drawHighlightCircleAt(0, numberOfCols, highlightIndex, cellLeft, cellTop, canvas)
 					}
 				}
 
-				cell.centralMarks.marksValues.forEachIndexed { markCol, value ->
+				cell.primaryMarks.marksValues.forEachIndexed { markCol, value ->
 					drawCellMarkAt(0, numberOfCols, markCol, cellLeft, cellTop, canvas, value)
 				}
 			}
-			if (!cell.cornerMarks.isEmpty) { // corner marks go to 1st and 3rd row corners
+
+			if (!cell.secondaryMarks.isEmpty) { // secondary marks go to 1st and 3rd row
 				textMarkPaint.isFakeBoldText = false
 				textMarkPaint.textSize = marksTextSize * 0.8f
-				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES && cell.cornerMarks.marksValues.contains(highlightedValue)) {
-					drawHighlightCircleAt(5, 0, highlightedValue - 1, cellLeft, cellTop, canvas)
+				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
+					val index = cell.secondaryMarks.marksValues.indexOf(highlightedValue)
+					if (index >= 0) {
+						val position = getMarkPosition(cell.secondaryMarks.marksValues.size, index, highlightedValue)
+						drawHighlightCircleAt(5, 0, position, cellLeft, cellTop, canvas)
+					}
 				}
 
-				cell.cornerMarks.marksValues.forEach { value ->
-					drawCellMarkAt(5, 0, value - 1, cellLeft, cellTop, canvas, value)
+				cell.secondaryMarks.marksValues.forEachIndexed { index, value ->
+					val position = getMarkPosition(cell.secondaryMarks.marksValues.size, index, value)
+					drawCellMarkAt(5, 0, position, cellLeft, cellTop, canvas, value)
 				}
 			}
-		} else {
+
+		} else { // single marks mode (positional across all 3 rows)
 			textMarkPaint.isFakeBoldText = false
 			textMarkPaint.textSize = marksTextSize
 
-			if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES && cell.centralMarks.marksValues.contains(highlightedValue)) {
+			if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES && cell.primaryMarks.marksValues.contains(highlightedValue)) {
 				drawHighlightCircleAt(3, 3, highlightedValue - 1, cellLeft, cellTop, canvas)
 			}
-			for (value in cell.centralMarks.marksValues) {
-				drawCellMarkAt(3, 3,value - 1, cellLeft, cellTop, canvas, value)
+			for (value in cell.primaryMarks.marksValues) {
+				drawCellMarkAt(3, 3, value - 1, cellLeft, cellTop, canvas, value)
 			}
 		}
 	}
 
+	private fun getMarkPosition(size: Int, index: Int, value: Int): Int {
+		if (doubleMarksMode == DoubleMarksMode.WITH_POSITIONAL) {
+			return value - 1
+		}
+
+		var atCornerIndex = index
+		var remainingSize = size
+
+		// top-left corner
+		val corner1Count = (remainingSize + 3) / 4
+		if (atCornerIndex < corner1Count) {
+			return atCornerIndex
+		}
+		atCornerIndex -= corner1Count
+		remainingSize -= corner1Count
+
+		// top-right corner
+		val corner2Count = (remainingSize + 2) / 3
+		if (atCornerIndex < corner2Count) {
+			return 5 - corner2Count + atCornerIndex
+		}
+		atCornerIndex -= corner2Count
+		remainingSize -= corner2Count
+
+		// bottom-left corner
+		val corner3Count = (remainingSize + 1) / 2
+		if (atCornerIndex < corner3Count) {
+			return 5 + atCornerIndex
+		}
+		atCornerIndex -= corner3Count
+		remainingSize -= corner3Count
+
+		// bottom-right corner
+		val corner4Count = remainingSize
+		return 9 - corner4Count + atCornerIndex
+	}
+
 	// Determine the font size to use
 	private fun setTextSize(cell: Cell, numberOfCols: Int) {
-		val allMarksText = cell.centralMarks.marksValues.joinToString("")
+		val allMarksText = cell.primaryMarks.marksValues.joinToString("")
 		textMarkPaint.getTextBounds(allMarksText, 0, numberOfCols, bounds)
 		if (bounds.width() / cellWidth > 0.97f) { // if necessary scale down the size of text, and recalculate the bounds
 			textMarkPaint.textSize = textMarkPaint.textSize * 0.97f * cellWidth / bounds.width()
@@ -602,9 +647,9 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				// clear value in selected cell
 				if (selectedCell != null) {
 					if (event.isAltPressed) {
-						game.setCellCentralMarks(selectedCell, CellMarks.EMPTY, true)
+						game.setCellPrimaryMarks(selectedCell, CellMarks.EMPTY, true)
 					} else if (event.isShiftPressed) {
-						game.setCellCornerMarks(selectedCell, CellMarks.EMPTY, true)
+						game.setCellSecondaryMarks(selectedCell, CellMarks.EMPTY, true)
 					} else {
 						game.setCellValue(selectedCell, 0, true)
 						highlightedValue = 0
@@ -622,10 +667,10 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 		if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9 && selectedCell != null) {
 			val selNumber = keyCode - KeyEvent.KEYCODE_0
-			if (event.isAltPressed) {    // add or remove number in cell's central marks
-				game.setCellCentralMarks(selectedCell, selectedCell.centralMarks.toggleNumber(selNumber), true)
-			} else if (isDoubleMarksEnabled && event.isShiftPressed) {    // add or remove number in cell's corner marks
-				game.setCellCornerMarks(selectedCell, selectedCell.cornerMarks.toggleNumber(selNumber), true)
+			if (event.isAltPressed) {    // add or remove number in cell's primary marks
+				game.setCellPrimaryMarks(selectedCell, selectedCell.primaryMarks.toggleNumber(selNumber), true)
+			} else if (doubleMarksMode != DoubleMarksMode.SINGLE && event.isShiftPressed) {    // add or remove number in secondary marks
+				game.setCellSecondaryMarks(selectedCell, selectedCell.secondaryMarks.toggleNumber(selNumber), true)
 			} else {  // enter number in cell
 				game.setCellValue(selectedCell, selNumber, true)
 				highlightedValue = selNumber

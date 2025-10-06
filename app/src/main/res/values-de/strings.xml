@@ -226,9 +226,9 @@
     <string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
     <string name="sudoku_board_widget">Sudoku-Board-Widget</string>
     <string name="folder_name">Name des Ordners</string>
-    <string name="corner_mark">Zusatz-Kandidatenliste</string>
+    <string name="secondary_mark">Zusatz-Kandidatenliste</string>
     <string name="puzzle_selection_position">Position der Rätselauswahl %d</string>
-    <string name="central_marks">Haupt-Kandidatenliste</string>
+    <string name="primary_marks">Haupt-Kandidatenliste</string>
     <string name="cell_value">Zellenwert</string>
     <string name="user_note_value">Eingabe ihrer Notizen hier</string>
     <string name="copy_to_clp">Kopiere in Zwischenablage</string>

@@ -67,7 +67,7 @@ class NextStepHiddenSingle(
 				val numberCellMap = mutableMapOf<Int, Cell>()
 				for (cell in houseCells.cells) {
 					if (cell.value > 0) continue
-					val candidates = cell.centralMarks.marksValues
+					val candidates = cell.primaryMarks.marksValues
 					for (candidate in candidates) {
 						val count = numberCountMap.getOrDefault(candidate, 0)
 						numberCountMap[candidate] = count + 1

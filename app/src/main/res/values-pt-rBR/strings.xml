@@ -230,9 +230,9 @@
     <string name="folder_already_exists">A pasta com esse nome já existe. Use o nome exclusivo da pasta.</string>
     <string name="sudoku_board_widget">Widget da placa Sudoku</string>
     <string name="folder_name">Nome da pasta</string>
-    <string name="corner_mark">nota no canto</string>
+    <string name="secondary_mark">nota no canto</string>
     <string name="puzzle_selection_position">Posição de seleção do quebra-cabeça %d</string>
-    <string name="central_marks">Nota no centro</string>
+    <string name="primary_marks">Nota no centro</string>
     <string name="cell_value">valor da célula</string>
     <string name="user_note_value">valor da nota do usuário</string>
     <string name="scan_puzzle">Quebra-cabeça de varredura</string>
