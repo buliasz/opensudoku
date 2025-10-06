@@ -165,7 +165,7 @@ open class NextStepFishBasicGroup(
 					var lineCells = house.cells.toList()
 					lineCells = lineCells
 						.filter { cell -> cell.value == 0 }
-						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+						.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 					if ( lineCells.isNotEmpty() ) cntLinesWithX += 1
 					if (lineCells.size in 2..fishSize) baseSetLines.add(lineCells)
 				}
@@ -203,7 +203,7 @@ open class NextStepFishBasicGroup(
 						var cells = coverSetHouses[lineIndex].cells.toList()
 						cells = cells
 							.filter { cell -> cell.value == 0 }
-							.filter { cell -> candidateX in cell.centralMarks.marksValues }
+							.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 							.filter { cell -> cell !in baseSetCells }
 						cellsToRemoveX.addAll(cells)
 					}

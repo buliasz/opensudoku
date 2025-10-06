@@ -53,7 +53,7 @@ class NextStepObsoleteCandidate(
 				val rowCells = cell.row
 				val colCells = cell.column
 				val boxCells = cell.sector
-				for (candidate in cell.centralMarks.marksValues) {
+				for (candidate in cell.primaryMarks.marksValues) {
 					for (group in arrayOf(rowCells, colCells, boxCells)) {
 						if ((group ?: continue).contains(candidate)) {
 							// obsolete candidate found

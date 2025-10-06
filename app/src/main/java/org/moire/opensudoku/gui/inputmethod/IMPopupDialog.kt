@@ -36,20 +36,20 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 	val numberButtons: MutableMap<Int, NumberButton> = HashMap()
 
 	private var highlightedValue = 0
-	private val centralMarksSelectedNumbers: MutableSet<Int> = HashSet()
-	private val cornerMarksSelectedNumbers: MutableSet<Int> = HashSet()
+	private val primaryMarksSelectedNumbers: MutableSet<Int> = HashSet()
+	private val secondaryMarksSelectedNumbers: MutableSet<Int> = HashSet()
 	private var showNumberTotals = false
 
 	/** True if buttons with completed values should be highlighted  */
 	private var highlightCompletedValues = false
 	private val enterNumberButton: MaterialButton
-	val centralMarksButton: MaterialButton
-	val cornerMarksButton: MaterialButton
+	val primaryMarksButton: MaterialButton
+	val secondaryMarksButton: MaterialButton
 
 	/**
-	 * Callback to be invoked when user selects a new cell value and/or central/corner marks.
+	 * Callback to be invoked when user selects a new cell value and/or primary/secondary marks.
 	 */
-	internal lateinit var cellUpdateCallback: ((value: Int, centralMarks: Array<Int>, cornerMarks: Array<Int>) -> Unit)
+	internal lateinit var cellUpdateCallback: ((value: Int, primaryMarks: Array<Int>, secondaryMarks: Array<Int>) -> Unit)
 
 	private val valueCount: Array<Int> = Array(SUDOKU_SIZE + 1) { 0 }
 
@@ -60,16 +60,16 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 				syncAndDismiss(number) // close the dialog in the value edit mode only
 			}
 
-			InputMethod.MODE_EDIT_CENTRAL_MARKS -> if ((v as MaterialButton).isChecked) {
-				centralMarksSelectedNumbers.add(number)
+			InputMethod.MODE_EDIT_PRIMARY_MARKS -> if ((v as MaterialButton).isChecked) {
+				primaryMarksSelectedNumbers.add(number)
 			} else {
-				centralMarksSelectedNumbers.remove(number)
+				primaryMarksSelectedNumbers.remove(number)
 			}
 
-			InputMethod.MODE_EDIT_CORNER_MARKS -> if ((v as MaterialButton).isChecked) {
-				cornerMarksSelectedNumbers.add(number)
+			InputMethod.MODE_EDIT_SECONDARY_MARKS -> if ((v as MaterialButton).isChecked) {
+				secondaryMarksSelectedNumbers.add(number)
 			} else {
-				cornerMarksSelectedNumbers.remove(number)
+				secondaryMarksSelectedNumbers.remove(number)
 			}
 		}
 	}
@@ -84,11 +84,11 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 				syncAndDismiss(0) // close the dialog only in the value edit mode
 			}
 
-			InputMethod.MODE_EDIT_CENTRAL_MARKS ->                     // Clear the central marks. Dialog should stay visible
-				setCentralMarks(emptyList())
+			InputMethod.MODE_EDIT_PRIMARY_MARKS ->                     // Clear the primary marks. Dialog should stay visible
+				setPrimaryMarks(emptyList())
 
-			InputMethod.MODE_EDIT_CORNER_MARKS ->                     // Clear the corner marks. Dialog should stay visible
-				setCornerMarks(emptyList())
+			InputMethod.MODE_EDIT_SECONDARY_MARKS ->                     // Clear the secondary marks. Dialog should stay visible
+				setSecondaryMarks(emptyList())
 		}
 		update() // don't close, update the view in the marks edit modes
 	}
@@ -100,7 +100,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 
 	/** Synchronises state with the hosting activity and dismisses the dialog  */
 	private fun syncAndDismiss(newValue: Int) {
-		cellUpdateCallback(newValue, centralMarksSelectedNumbers.toTypedArray(), cornerMarksSelectedNumbers.toTypedArray())
+		cellUpdateCallback(newValue, primaryMarksSelectedNumbers.toTypedArray(), secondaryMarksSelectedNumbers.toTypedArray())
 		dismiss()
 	}
 
@@ -147,15 +147,15 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			iconTint = colorValueText
 		}
 
-		centralMarksButton = keypad.findViewById<MaterialButton>(R.id.central_mark).apply {
-			tag = InputMethod.MODE_EDIT_CENTRAL_MARKS
+		primaryMarksButton = keypad.findViewById<MaterialButton>(R.id.primary_mark).apply {
+			tag = InputMethod.MODE_EDIT_PRIMARY_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorValueText
 		}
 
-		cornerMarksButton = keypad.findViewById<MaterialButton>(R.id.corner_mark).apply {
-			tag = InputMethod.MODE_EDIT_CORNER_MARKS
+		secondaryMarksButton = keypad.findViewById<MaterialButton>(R.id.secondary_mark).apply {
+			tag = InputMethod.MODE_EDIT_SECONDARY_MARKS
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorValueText
@@ -172,23 +172,23 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		when (controlPanel.editMode) {
 			InputMethod.MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
-				centralMarksButton.isChecked = false
-				cornerMarksButton.isChecked = false
+				primaryMarksButton.isChecked = false
+				secondaryMarksButton.isChecked = false
 				buttonsToHighlight = listOf(highlightedValue)
 			}
 
-			InputMethod.MODE_EDIT_CENTRAL_MARKS -> {
+			InputMethod.MODE_EDIT_PRIMARY_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton.isChecked = true
-				cornerMarksButton.isChecked = false
-				buttonsToHighlight = ArrayList(centralMarksSelectedNumbers)
+				primaryMarksButton.isChecked = true
+				secondaryMarksButton.isChecked = false
+				buttonsToHighlight = ArrayList(primaryMarksSelectedNumbers)
 			}
 
-			InputMethod.MODE_EDIT_CORNER_MARKS -> {
+			InputMethod.MODE_EDIT_SECONDARY_MARKS -> {
 				enterNumberButton.isChecked = false
-				centralMarksButton.isChecked = false
-				cornerMarksButton.isChecked = true
-				buttonsToHighlight = ArrayList(cornerMarksSelectedNumbers)
+				primaryMarksButton.isChecked = false
+				secondaryMarksButton.isChecked = true
+				buttonsToHighlight = ArrayList(secondaryMarksSelectedNumbers)
 			}
 
 			else ->                 // Can't happen
@@ -232,15 +232,15 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 		update()
 	}
 
-	fun setCentralMarks(numbers: List<Int>) {
-		centralMarksSelectedNumbers.clear()
-		centralMarksSelectedNumbers.addAll(numbers)
+	fun setPrimaryMarks(numbers: List<Int>) {
+		primaryMarksSelectedNumbers.clear()
+		primaryMarksSelectedNumbers.addAll(numbers)
 		update()
 	}
 
-	fun setCornerMarks(numbers: List<Int>) {
-		cornerMarksSelectedNumbers.clear()
-		cornerMarksSelectedNumbers.addAll(numbers)
+	fun setSecondaryMarks(numbers: List<Int>) {
+		secondaryMarksSelectedNumbers.clear()
+		secondaryMarksSelectedNumbers.addAll(numbers)
 		update()
 	}
 

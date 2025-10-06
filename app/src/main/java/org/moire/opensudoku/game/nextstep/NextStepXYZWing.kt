@@ -72,7 +72,7 @@ class NextStepXYZWing(
 		cells.forEach { row ->
 			row.forEach forCells@{ boardCell ->
 				if (boardCell.value > 0) return@forCells // cell has already a value
-				if (boardCell.centralMarks.marksValues.size != 3) return@forCells // not 3 candidates
+				if (boardCell.primaryMarks.marksValues.size != 3) return@forCells // not 3 candidates
 				// cell with 3 candidates found
 				val pivotCell = boardCell
 				// search in the box of the pivot cell for possible wing cells
@@ -80,9 +80,9 @@ class NextStepXYZWing(
 				forCellInPivotBox@ for (boxCell in pivotCell.sector!!.cells) {
 					if (boxCell.value > 0)
 						continue@forCellInPivotBox // cell has already a value
-					if (boxCell.centralMarks.marksValues.size != 2)
+					if (boxCell.primaryMarks.marksValues.size != 2)
 						continue@forCellInPivotBox // not 2 candidates
-					if (! (pivotCell.centralMarks.marksValues.containsAll(boxCell.centralMarks.marksValues)))
+					if (! (pivotCell.primaryMarks.marksValues.containsAll(boxCell.primaryMarks.marksValues)))
 						continue@forCellInPivotBox // both marks of cell not in pivotCell
 					wingXCells.add(boxCell)
 				}
@@ -96,9 +96,9 @@ class NextStepXYZWing(
 						continue@forCellInPivotRow // cell has already a value
 					if (pivotCell.sectorIndex == rowCell.sectorIndex)
 						continue@forCellInPivotRow // cell in pivot box
-					if (rowCell.centralMarks.marksValues.size != 2)
+					if (rowCell.primaryMarks.marksValues.size != 2)
 						continue@forCellInPivotRow // not 2 candidates
-					if (! (pivotCell.centralMarks.marksValues.containsAll(rowCell.centralMarks.marksValues)))
+					if (! (pivotCell.primaryMarks.marksValues.containsAll(rowCell.primaryMarks.marksValues)))
 						continue@forCellInPivotRow // both marks of cell not in pivotCell
 					wingYCells.add(rowCell)
 				}
@@ -107,9 +107,9 @@ class NextStepXYZWing(
 						continue@forCellInPivotCol // cell has already a value
 					if (pivotCell.sectorIndex == colCell.sectorIndex)
 						continue@forCellInPivotCol // cell in pivot box
-					if (colCell.centralMarks.marksValues.size != 2)
+					if (colCell.primaryMarks.marksValues.size != 2)
 						continue@forCellInPivotCol // not 2 candidates
-					if (! (pivotCell.centralMarks.marksValues.containsAll(colCell.centralMarks.marksValues)))
+					if (! (pivotCell.primaryMarks.marksValues.containsAll(colCell.primaryMarks.marksValues)))
 						continue@forCellInPivotCol // both marks of cell not in pivotCell
 					wingYCells.add(colCell)
 				}
@@ -119,13 +119,13 @@ class NextStepXYZWing(
 				// loop over wingXCells
 				forWingXCell@ for (wingXCell in wingXCells) {
 					// compute Y candidate
-					val candidateY = pivotCell.centralMarks.marksValues
-						.toSet().subtract(wingXCell.centralMarks.marksValues.toSet()).first()
+					val candidateY = pivotCell.primaryMarks.marksValues
+						.toSet().subtract(wingXCell.primaryMarks.marksValues.toSet()).first()
 					// loop over possible Z candidates
-					forCandidateZ@ for (candidateZ in wingXCell.centralMarks.marksValues) {
+					forCandidateZ@ for (candidateZ in wingXCell.primaryMarks.marksValues) {
 						val candidatesYZ = setOf(candidateY, candidateZ)
 						forWingYCell@ for (wingYCell in wingYCells) {
-							if (wingYCell.centralMarks.marksValues.toSet() != candidatesYZ) continue@forWingYCell
+							if (wingYCell.primaryMarks.marksValues.toSet() != candidatesYZ) continue@forWingYCell
 							// check for actions
 							val visibleCellsPivot = mutableListOf<Cell>()
 							visibleCellsPivot.addAll(pivotCell.row!!.cells.toList())
@@ -148,7 +148,7 @@ class NextStepXYZWing(
 								.intersect(visibleCellsWingY)
 								.filterNot { it in listOf(pivotCell, wingXCell, wingYCell) }
 								.filter { it.value < 1 }
-								.filter { it.centralMarks.hasNumber(candidateZ) }
+								.filter { it.primaryMarks.hasNumber(candidateZ) }
 								.toSet().toList()
 							if (cellsToWorkOn.isEmpty()) continue@forWingYCell
 							// found cells where Z can be removed
@@ -156,8 +156,8 @@ class NextStepXYZWing(
 							nextStepStrategyId = StrategyIds.XYZ_WING
 							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 							nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
-							val candidateX = pivotCell.centralMarks.marksValues
-								.toSet().subtract(wingYCell.centralMarks.marksValues.toSet()).first()
+							val candidateX = pivotCell.primaryMarks.marksValues
+								.toSet().subtract(wingYCell.primaryMarks.marksValues.toSet()).first()
 							val candidatesPivot = formatCellMarks(pivotCell)
 							val candidatesPivotXYZ = "{$candidateX,$candidateY,$candidateZ}"
 							val candidatesWingX = "{$candidateX,$candidateZ}"

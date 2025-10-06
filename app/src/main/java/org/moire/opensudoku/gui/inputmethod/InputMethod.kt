@@ -29,8 +29,8 @@ import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
  */
 abstract class InputMethod {
 	abstract var switchModeButton: Button?
-	abstract var centralMarksButton: MaterialButton?
-	abstract var cornerMarksButton: MaterialButton?
+	abstract var primaryMarksButton: MaterialButton?
+	abstract var secondaryMarksButton: MaterialButton?
 
 	protected lateinit var context: Context
 	protected lateinit var controlPanel: IMControlPanel
@@ -108,8 +108,8 @@ abstract class InputMethod {
 
 	companion object {
 		const val MODE_EDIT_VALUE = 0
-		const val MODE_EDIT_CENTRAL_MARKS = 1
-		const val MODE_EDIT_CORNER_MARKS = 2
+		const val MODE_EDIT_PRIMARY_MARKS = 1
+		const val MODE_EDIT_SECONDARY_MARKS = 2
 
 		/**
 		 * Generates a [ColorStateList] using colors from boardView suitable

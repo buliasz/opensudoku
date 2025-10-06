@@ -60,8 +60,8 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 		stepDataList.clear()
 		// reset game, set board cells to given values
 		game.reset()
-		// fill board with central pencil marks
-		game.board.fillInCentralMarks()
+		// fill board with primary pencil marks
+		game.board.fillInPrimaryMarks()
 		return startRatingCurrent()
 	}
 
@@ -115,7 +115,7 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 					if (nextStep.nextStepActionRemoveCandidates.isNotEmpty()) {
 						for (candidateCells in nextStep.nextStepActionRemoveCandidates) {
 							for (cell in candidateCells.value) {
-								game.removeNumberFromCellCentralMarks(cell,candidateCells.key, false)
+								game.removeNumberFromCellPrimaryMarks(cell,candidateCells.key, false)
 							}
 						}
 					}

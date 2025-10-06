@@ -7,7 +7,7 @@
 * New import engine with new formats (SDM, SudoCue, Puzzle Bank)
 * Bugfixes (last played time, visual keyboard, menu items, command stack imports, undo button)
 * New features:
-** double pencil marks (central and corner, can be disabled in Settings)
+** double pencil marks (can be disabled in Settings)
 ** new modes of invalid value check (compare to final solution)
 ** invalid puzzle check (for editor and import) verifies if puzzle has exactly one solution
 ** mistake counter

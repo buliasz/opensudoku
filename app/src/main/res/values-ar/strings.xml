@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
   ~ Copyright (C) 2025 by Open Sudoku authors.
@@ -10,7 +11,9 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">سودوكو مفتوح</string>
     <string name="edit_puzzle">تحليل اللغز</string>
     <string name="version">سودوكو مفتوح الإصدار %s</string>
@@ -267,9 +270,9 @@
     <string name="folder_already_exists">مجلد بهذا الاسم موجود بالفعل. يرجى استخدام اسم مجلد فريد.</string>
     <string name="sudoku_board_widget">أداة لوحة السودوكو</string>
     <string name="folder_name">اسم المجلد</string>
-    <string name="corner_mark">علامة قلم رصاص زاوية</string>
+    <string name="secondary_mark">علامة قلم رصاص زاوية</string>
     <string name="puzzle_selection_position">موضع تحديد اللغز %d</string>
-    <string name="central_marks">علامات قلم رصاص مركزية</string>
+    <string name="primary_marks">علامات قلم رصاص مركزية</string>
     <string name="cell_value">قيمة الخلية</string>
     <string name="user_note_value">أدخل ملاحظتك هنا</string>
     <string name="copy_to_clp">نسخ إلى الحافظة</string>

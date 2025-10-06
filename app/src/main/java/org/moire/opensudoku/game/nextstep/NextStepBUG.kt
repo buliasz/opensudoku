@@ -77,8 +77,8 @@ class NextStepBUG(
 		board.cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
-				if (cell.centralMarks.marksValues.size !in 2..3) return false
-				if (cell.centralMarks.marksValues.size == 3) targetCellList.add(cell)
+				if (cell.primaryMarks.marksValues.size !in 2..3) return false
+				if (cell.primaryMarks.marksValues.size == 3) targetCellList.add(cell)
 			}
 		}
 
@@ -168,7 +168,7 @@ class NextStepBUG(
 					.filter { it.value == 0 }
 				if ( cells.isEmpty() ) continue@forHouse
 				for ( cell in cells ) {
-					for (candidate in cell.centralMarks.marksValues) {
+					for (candidate in cell.primaryMarks.marksValues) {
 						if ( !(candidate == targetCandidate && cell == targetCell) ) {
 							val cellList =
 								candidateCellsMap.getOrDefault(candidate, mutableListOf())
@@ -190,7 +190,7 @@ class NextStepBUG(
 	 */
 	private fun findTargetCandidate4BUG1(targetCell: Cell): Pair<Int, List<Cell>> {
 		val candidateHouseAdrMap = mutableMapOf<Int, MutableList<Cell>>()
-		for (candidate in targetCell.centralMarks.marksValues) {
+		for (candidate in targetCell.primaryMarks.marksValues) {
 			for (houseType in HouseTypes.entries) {
 				val houseCells = when (houseType) {
 					HouseTypes.ROW -> targetCell.row!!.cells
@@ -199,7 +199,7 @@ class NextStepBUG(
 				}
 				val cellsWithCandidate = houseCells
 					.filter { it.value == 0 }
-					.filter { it.centralMarks.hasNumber( candidate ) }
+					.filter { it.primaryMarks.hasNumber( candidate ) }
 				if ( cellsWithCandidate.size == 3) {
 					val cells = candidateHouseAdrMap.getOrDefault(candidate, mutableListOf())
 					cells.addAll(cellsWithCandidate)

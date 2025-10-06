@@ -146,4 +146,15 @@
 		<item>@string/hint_level_4_title</item>
 	</string-array>
 
+
+	<string-array name="double_pencil_marks_entries">
+		<item>@string/single_pencil_marks</item>
+		<item>@string/double_pencil_marks_with_corner</item>
+		<item>@string/double_pencil_marks_with_positional</item>
+	</string-array>
+	<string-array name="double_pencil_marks_values" translatable="false">
+		<item>single</item>
+		<item>corner</item>
+		<item>positional</item>
+	</string-array>
 </resources>

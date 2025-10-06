@@ -84,7 +84,7 @@ class NextStepWXYZWing(
 		cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
-				if (cell.centralMarks.marksValues.size != 4) return@forCells // not 4 candidates
+				if (cell.primaryMarks.marksValues.size != 4) return@forCells // not 4 candidates
 				pivotCells.add(cell)
 			}
 		}
@@ -97,9 +97,9 @@ class NextStepWXYZWing(
 			forCellInPivotBox@ for (wingCell in pivotCell.sector!!.cells) {
 				if (wingCell.value > 0)
 					continue@forCellInPivotBox // cell has already a value
-				if (wingCell.centralMarks.marksValues.size != 2)
+				if (wingCell.primaryMarks.marksValues.size != 2)
 					continue@forCellInPivotBox // not 2 candidates
-				if (! (pivotCell.centralMarks.marksValues.containsAll(wingCell.centralMarks.marksValues)))
+				if (! (pivotCell.primaryMarks.marksValues.containsAll(wingCell.primaryMarks.marksValues)))
 					continue@forCellInPivotBox // both marks of cell not in pivotCell
 				wingCellsBox.add(wingCell)
 			}
@@ -113,9 +113,9 @@ class NextStepWXYZWing(
 					continue@forCellInPivotRow // cell has already a value
 				if (pivotCell.sectorIndex == rowCell.sectorIndex)
 					continue@forCellInPivotRow // cell in pivot box
-				if (rowCell.centralMarks.marksValues.size != 2)
+				if (rowCell.primaryMarks.marksValues.size != 2)
 					continue@forCellInPivotRow // not 2 candidates
-				if (!(pivotCell.centralMarks.marksValues.containsAll(rowCell.centralMarks.marksValues)))
+				if (!(pivotCell.primaryMarks.marksValues.containsAll(rowCell.primaryMarks.marksValues)))
 					continue@forCellInPivotRow // both marks of cell not in pivotCell
 				wingCellsRow.add(rowCell)
 			}
@@ -127,33 +127,33 @@ class NextStepWXYZWing(
 					continue@forCellInPivotCol // cell has already a value
 				if (pivotCell.sectorIndex == colCell.sectorIndex)
 					continue@forCellInPivotCol // cell in pivot box
-				if (colCell.centralMarks.marksValues.size != 2)
+				if (colCell.primaryMarks.marksValues.size != 2)
 					continue@forCellInPivotCol // not 2 candidates
-				if (!(pivotCell.centralMarks.marksValues.containsAll(colCell.centralMarks.marksValues)))
+				if (!(pivotCell.primaryMarks.marksValues.containsAll(colCell.primaryMarks.marksValues)))
 					continue@forCellInPivotCol // both marks of cell not in pivotCell
 				wingCellsCol.add(colCell)
 			}
 
 			// loop over possible wing cell W, should be in the pivot box
 			forWingCellW@ for (wingCellW in wingCellsBox) {
-				forCandidateZ@ for (candidateZ in wingCellW.centralMarks.marksValues) {
+				forCandidateZ@ for (candidateZ in wingCellW.primaryMarks.marksValues) {
 					// wingCellW
 					// candidateZ
-					val candidateW = wingCellW.centralMarks.marksValues.first { it != candidateZ }
+					val candidateW = wingCellW.primaryMarks.marksValues.first { it != candidateZ }
 
 					// cellList for wingX, could be in the box or row/column
 					val wingCellsRowBoxX = (wingCellsRow + wingCellsBox)
 						.toSet().toList()
 						.filter { it != pivotCell}
 						.filter { it != wingCellW}
-						.filter { candidateZ in it.centralMarks.marksValues}
-						.filterNot { candidateW in it.centralMarks.marksValues}
+						.filter { candidateZ in it.primaryMarks.marksValues}
+						.filterNot { candidateW in it.primaryMarks.marksValues}
 					val wingCellsColBoxX = (wingCellsCol + wingCellsBox)
 						.toSet().toList()
 						.filter { it != pivotCell}
 						.filter { it != wingCellW}
-						.filter { candidateZ in it.centralMarks.marksValues}
-						.filterNot { candidateW in it.centralMarks.marksValues}
+						.filter { candidateZ in it.primaryMarks.marksValues}
+						.filterNot { candidateW in it.primaryMarks.marksValues}
 					val wingCellsMapX = mapOf(
 							HouseTypes.ROW to wingCellsRowBoxX,
 							HouseTypes.COL to wingCellsColBoxX )
@@ -170,11 +170,11 @@ class NextStepWXYZWing(
 						forWingCellX@ for (wingCellX in wingCellsX) {
 							// wingCellW, candidateZ, candidateW, wingCellX
 							val candidateX =
-								wingCellX.centralMarks.marksValues.first { it != candidateZ }
+								wingCellX.primaryMarks.marksValues.first { it != candidateZ }
 
 							val wingCellsY = wingCellsX
 								.filter { it != wingCellX}
-								.filterNot { candidateX in it.centralMarks.marksValues}
+								.filterNot { candidateX in it.primaryMarks.marksValues}
 							if (wingCellsY.isEmpty())
 								continue@forWingCellX // we need a for cell Y
 
@@ -182,14 +182,14 @@ class NextStepWXYZWing(
 							forWingCellY@ for (wingCellY in wingCellsY) {
 								// wingCellW, candidateZ, candidateW, wingCellX, candidateX, wingCellY
 								val candidateY =
-									wingCellY.centralMarks.marksValues.first { it != candidateZ }
+									wingCellY.primaryMarks.marksValues.first { it != candidateZ }
 
 								// pivot and wings W,X,Y found with common Z
 								val groupCells = listOf(pivotCell, wingCellW, wingCellX, wingCellY)
 
 								// check for cells where Z can be removed
 								val cellsToWorkOn = getUnsolvedCellsSeenByAll(groupCells)
-									.filter { it.centralMarks.hasNumber(candidateZ) }
+									.filter { it.primaryMarks.hasNumber(candidateZ) }
 									.toSet().toList()
 								if (cellsToWorkOn.isEmpty()) continue@forWingCellY
 								nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList

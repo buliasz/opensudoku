@@ -89,10 +89,10 @@
 				/>
 
 			<org.moire.opensudoku.gui.IconButton
-				android:id="@+id/central_mark"
+				android:id="@+id/primary_mark"
 				style="@style/popupButton"
-				android:contentDescription="@string/central_marks"
-				app:icon="@drawable/ic_central_mark"
+				android:contentDescription="@string/primary_marks"
+				app:icon="@drawable/ic_primary_mark"
 				app:iconGravity="textStart"
 				/>
 		</TableRow>
@@ -124,10 +124,10 @@
 				/>
 
 			<org.moire.opensudoku.gui.IconButton
-				android:id="@+id/corner_mark"
+				android:id="@+id/secondary_mark"
 				style="@style/popupButton"
-				android:contentDescription="@string/corner_mark"
-				app:icon="@drawable/ic_corner_mark"
+				android:contentDescription="@string/secondary_mark"
+				app:icon="@drawable/ic_secondary_mark"
 				app:iconGravity="textStart"
 				/>
 		</TableRow>

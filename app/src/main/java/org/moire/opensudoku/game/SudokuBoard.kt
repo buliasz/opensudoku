@@ -166,17 +166,17 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		}
 
 	/**
-	 * Fills in all valid central marks for all cells based on the values in each row, column,
+	 * Fills in all valid primary marks for all cells based on the values in each row, column,
 	 * and sector. This is a destructive operation in that the existing marks are overwritten.
 	 */
-	fun fillInCentralMarks() {
+	fun fillInPrimaryMarks() {
 		cells.forEach { row ->
 			row.forEach { cell ->
 				cell.run {
-					centralMarks = CellMarks()
+					primaryMarks = CellMarks()
 					for (i in 1..SUDOKU_SIZE) {
 						if (!(this.row ?: continue).contains(i) && !(column ?: continue).contains(i) && !(sector ?: continue).contains(i)) {
-							centralMarks = centralMarks.addNumber(i)
+							primaryMarks = primaryMarks.addNumber(i)
 						}
 					}
 				}
@@ -188,12 +188,12 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 * Fills in main marks with all values for all cells.
 	 * This is a destructive operation in that the existing main marks are overwritten.
 	 */
-	fun fillInCentralMarksWithAllValues() {
+	fun fillInPrimaryMarksWithAllValues() {
 		cells.forEach { row ->
 			row.forEach { cell ->
-				cell.centralMarks = CellMarks()
+				cell.primaryMarks = CellMarks()
 				for (i in 1..SUDOKU_SIZE) {
-					cell.centralMarks = cell.centralMarks.addNumber(i)
+					cell.primaryMarks = cell.primaryMarks.addNumber(i)
 				}
 			}
 		}
@@ -208,8 +208,8 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		cells.addAll(listOf(*(cell.column ?: return).cells))
 		cells.addAll(listOf(*(cell.sector ?: return).cells))
 		for (c in cells) {
-			c.centralMarks = c.centralMarks.removeNumber(number)
-			c.cornerMarks = c.cornerMarks.removeNumber(number)
+			c.primaryMarks = c.primaryMarks.removeNumber(number)
+			c.secondaryMarks = c.secondaryMarks.removeNumber(number)
 		}
 	}
 
@@ -376,7 +376,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		private var DATA_VERSION_3 = 3
 
 		/**
-		 * Central marks added
+		 * Primary marks added
 		 */
 		var DATA_VERSION_4 = 4
 		var CURRENT_DATA_VERSION = DATA_VERSION_4
@@ -385,16 +385,16 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		// version: <version:1..4>
 		// <value:1..9>|<marks>|<editable:0,1> x81
 		private val DATA_PATTERN_VERSION_1 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 1\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>(?<mark>\d,)+|-)[|](?<isEditable>[01])[|]){81}$"""
+			"""^version: 1\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>(?<mark>\d,)+|-)[|](?<isEditable>[01])[|]){81}$"""
 		)
 		private val DATA_PATTERN_VERSION_2 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 2\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>\d{1,3})[|]{1,2}(?<isEditable>[01])[|]){81}$"""
+			"""^version: 2\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|]{1,2}(?<isEditable>[01])[|]){81}$"""
 		)
 		private val DATA_PATTERN_VERSION_3 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 3\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+			"""^version: 3\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
 		)
 		private val DATA_PATTERN_VERSION_4 = Pattern.compile(
-			"""^version: 4\n(?<nodeInfo>(?<value>\d)[|](?<centralMarks>\d{1,3})[|](?<cornerMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+			"""^version: 4\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<secondaryMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
 		)
 
 		/**

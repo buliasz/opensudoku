@@ -35,6 +35,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.DoubleMarksMode
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SameValueHighlightMode
@@ -337,7 +338,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuBoard.highlightDirectlyWrongValues = isCheckDirectlyWrongValues
 		val isCheckIndirectlyWrongValues = wrongValuesHighlightMode == WrongValueHighlightMode.INDIRECT
 		sudokuBoard.highlightIndirectlyWrongValues = isCheckIndirectlyWrongValues
-		sudokuBoard.isDoubleMarksEnabled = viewModel.settings.isDoubleMarksEnabled
+		sudokuBoard.doubleMarksMode = viewModel.settings.doubleMarksMode
 		sudokuBoard.highlightTouchedCell = viewModel.settings.highlightTouchedCell
 		sudokuBoard.sameValueHighlightMode = viewModel.settings.sameValueHighlightMode
 		viewModel.game?.isRemoveMarksOnEntry = viewModel.settings.isRemoveMarksOnInput
@@ -364,7 +365,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		imControlPanel.showDigitCount = viewModel.settings.isShowNumberTotals
 		imControlPanel.highlightCompletedValues = isHighlightCompletedValues
-		imControlPanel.isDoubleMarksEnabled = viewModel.settings.doubleMarksEnabled
+		imControlPanel.isDoubleMarksEnabled = viewModel.settings.doubleMarksMode != DoubleMarksMode.SINGLE
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		viewModel.restoreInputState(imControlPanel)
 		if (!sudokuBoard.isReadOnlyPreview) {

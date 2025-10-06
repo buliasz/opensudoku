@@ -12,9 +12,7 @@
  */
 package org.moire.opensudoku.gui.inputmethod
 
-import android.content.Context
 import android.content.DialogInterface
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -39,19 +37,19 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 	private lateinit var selectedCell: Cell
 	override var switchModeButton: Button? = null
 
-	override var centralMarksButton: MaterialButton? = null
-		get() = editCellDialog?.centralMarksButton
+	override var primaryMarksButton: MaterialButton? = null
+		get() = editCellDialog?.primaryMarksButton
 
-	override var cornerMarksButton: MaterialButton? = null
-		get() = editCellDialog?.cornerMarksButton
+	override var secondaryMarksButton: MaterialButton? = null
+		get() = editCellDialog?.secondaryMarksButton
 
 	/**
 	 * Occurs when user selects number in EditCellDialog.
 	 * Occurs when user edits marks in EditCellDialog
 	 */
-	private fun onCellUpdate(value: Int, centralMarks: Array<Int>, cornerMarks: Array<Int>) {
-		var manualRecorded = game.setCellCentralMarks(selectedCell, CellMarks.fromIntArray(centralMarks), true)
-		manualRecorded = game.setCellCornerMarks(selectedCell, CellMarks.fromIntArray(cornerMarks), !manualRecorded) || manualRecorded
+	private fun onCellUpdate(value: Int, primaryMarks: Array<Int>, secondaryMarks: Array<Int>) {
+		var manualRecorded = game.setCellPrimaryMarks(selectedCell, CellMarks.fromIntArray(primaryMarks), true)
+		manualRecorded = game.setCellSecondaryMarks(selectedCell, CellMarks.fromIntArray(secondaryMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
 			val newValue = if (value == selectedCell.value) 0 else value
 			game.setCellValue(selectedCell, newValue, !manualRecorded)
@@ -71,7 +69,7 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 				setShowNumberTotals(controlPanel.showDigitCount)
 				setHighlightCompletedValues(controlPanel.highlightCompletedValues)
 				digitButtons = numberButtons
-				cornerMarksButton.isVisible = controlPanel.isDoubleMarksEnabled
+				secondaryMarksButton.isVisible = controlPanel.isDoubleMarksEnabled
 			}
 		}
 	}
@@ -102,8 +100,8 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 		if (cell.isEditable || boardView.board.isEditMode) {
 			ensureEditCellDialog()
 			editCellDialog!!.setHighlightedValue(cell.value)
-			editCellDialog!!.setCentralMarks(cell.centralMarks.marksValues)
-			editCellDialog!!.setCornerMarks(cell.cornerMarks.marksValues)
+			editCellDialog!!.setPrimaryMarks(cell.primaryMarks.marksValues)
+			editCellDialog!!.setSecondaryMarks(cell.secondaryMarks.marksValues)
 			val valuesUseCount = game.board.valuesUseCount
 			editCellDialog!!.setValueCount(valuesUseCount)
 			editCellDialog!!.show()
@@ -134,7 +132,7 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 			setTextColor(makeTextColorStateList(boardView))
 			backgroundTintList = makeBackgroundColorStateList(boardView)
 		}
-		listOf(R.id.enter_number, R.id.central_mark, R.id.corner_mark, R.id.button_clear).forEach { imPanelView.findViewById<MaterialButton>(it).hide() }
+		listOf(R.id.enter_number, R.id.primary_mark, R.id.secondary_mark, R.id.button_clear).forEach { imPanelView.findViewById<MaterialButton>(it).hide() }
 		if (boardView.sameValueHighlightMode  == SameValueHighlightMode.NONE || boardView.sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY) {
 			listOf(R.id.button_1, R.id.button_2, R.id.button_3, R.id.button_4, R.id.button_5, R.id.button_6, R.id.button_7, R.id.button_8, R.id.button_9)
 				.forEach { id -> imPanelView.findViewById<MaterialButton>(id).hide() }

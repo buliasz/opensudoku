@@ -154,9 +154,9 @@
     <string name="folder_already_exists">Saman niminen kansio on jo olemassa. Ole hyvä ja käyty uniikkia kansionimeä.</string>
     <string name="sudoku_board_widget">Sudokulautavimpain</string>
     <string name="folder_name">Kansion nimi</string>
-    <string name="corner_mark">kulma-apumerkintä</string>
+    <string name="secondary_mark">kulma-apumerkintä</string>
     <string name="puzzle_selection_position">Pulman valitsemiskohta %d</string>
-    <string name="central_marks">keskusta-apumerkintä</string>
+    <string name="primary_marks">keskusta-apumerkintä</string>
     <string name="cell_value">solun numero</string>
     <string name="user_note_value">Lisää muistiinpanosi tähän</string>
     <string name="copy_to_clp">Kopio leikepöydälle</string>

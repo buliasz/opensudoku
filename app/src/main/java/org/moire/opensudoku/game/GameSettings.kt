@@ -35,7 +35,7 @@ import org.moire.opensudoku.utils.Colors
 
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 
-private const val DOUBLE_MARKS_ENABLED = "double_marks_enabled"
+private const val DOUBLE_MARKS_MODE_KEY = "double_marks_mode"
 private const val EVEN_BOX_COLORING_ENABLED_LIGHT = "pref_enable_even_box_coloring_light"
 private const val EVEN_BOX_COLORING_ENABLED_DARK = "pref_enable_even_box_coloring_dark"
 private const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
@@ -133,8 +133,6 @@ class GameSettings(val context: Context) {
         set(value) = preferences.edit { putBoolean(BELL_ENABLED, value) }
     val highlightWrongValues
         get() = WrongValueHighlightMode.fromString(preferences.getString(HIGHLIGHT_WRONG_VALUES, ""))
-    val isDoubleMarksEnabled
-        get() = preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
     val highlightTouchedCell
         get() = preferences.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
     val isRemoveMarksOnInput
@@ -161,8 +159,8 @@ class GameSettings(val context: Context) {
         get() = preferences.getBoolean(HIGHLIGHT_SIMILAR, true)
     val isShowNumberTotals
         get() = preferences.getBoolean(SHOW_NUMBER_TOTALS, false)
-    val doubleMarksEnabled
-        get() = preferences.getBoolean(DOUBLE_MARKS_ENABLED, true)
+    val doubleMarksMode
+        get() = DoubleMarksMode.fromString(preferences.getString(DOUBLE_MARKS_MODE_KEY, ""))
     val isShowHints
         get() = preferences.getBoolean(SHOW_HINTS, true)
 
@@ -369,6 +367,17 @@ class GameSettings(val context: Context) {
         return hasPreference("$OLD_COLOR_PREFERENCE_PREFIX${Colors.PRIMARY.suffix}")
     }
 
+    fun updateDoublePencilMarksSetting() {
+        if (hasPreference("double_marks_enabled")) {
+            if (preferences.getBoolean("double_marks_enabled", true)) {
+                preferences.edit { putString(DOUBLE_MARKS_MODE_KEY, DoubleMarksMode.WITH_CORNER.name) }
+            } else {
+                preferences.edit { putString(DOUBLE_MARKS_MODE_KEY, DoubleMarksMode.SINGLE.name) }
+            }
+            removePreference("double_marks_enabled")
+        }
+    }
+
     class ThemeUtil(val context: Context, val themeResId: Int) {
         val themeContext = ContextThemeWrapper(context, themeResId)
         val typedValue = TypedValue()
@@ -425,6 +434,22 @@ enum class SameValueHighlightMode {
                 "values" -> NUMBERS_AND_MARK_VALUES
                 "cells" -> NUMBERS_AND_MARK_CELLS
                 else -> NUMBERS
+            }
+        }
+    }
+}
+
+enum class DoubleMarksMode {
+    SINGLE,
+    WITH_CORNER,
+    WITH_POSITIONAL;
+
+    companion object {
+        fun fromString(string: String?): DoubleMarksMode {
+            return when (string) {
+                "single" -> SINGLE
+                "positional" -> WITH_POSITIONAL
+                else -> WITH_CORNER
             }
         }
     }

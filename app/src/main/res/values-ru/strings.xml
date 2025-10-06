@@ -233,7 +233,7 @@
     <string name="enable_double_marks_summary">Позволяет создавать два типа пометок: центральную (как основную) и угловую (как второстепенную).</string>
     <string name="fill_in_valid_marks_summary">Включает пункт меню “Заполнить допустимые первичные пометки”, который позволяет вводить только допустимые значения в первичные пометки.</string>
     <string name="solve_cell">Решить текущую ячейку</string>
-    <string name="central_marks">центральные пометки</string>
+    <string name="primary_marks">центральные пометки</string>
     <string name="sound">Звук</string>
     <string name="hint_strategy_last_digit">Последняя цифра</string>
     <string name="im_popup_hint">Сейчас вы в режиме <i>всплывающего окна</i>. Чтобы редактировать ячейку, выберите ее нажав на нее. Обратите внимание на кнопку в правом нижнем углу. Используйте ее, чтобы переключаться между режимами.</string>
@@ -270,7 +270,7 @@
     <string name="you_cant_modify_this_cell">Вы не можете получить подсказку для этой ячейки.</string>
     <string name="pref_touched_title">Нажатые ячейки</string>
     <string name="sudoku_board_widget">Компонент поля судоку</string>
-    <string name="corner_mark">угловые пометки</string>
+    <string name="secondary_mark">угловые пометки</string>
     <string name="cell_value">значение ячейки</string>
     <string name="puzzle_value_initial">Изначальные значения</string>
     <string name="puzzle_value_current">Текущие значения</string>

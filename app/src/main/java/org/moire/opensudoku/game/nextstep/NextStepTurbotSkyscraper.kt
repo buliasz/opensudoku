@@ -114,7 +114,7 @@ class NextStepTurbotSkyscraper(
 					var lineCells = house.cells.toList()
 					lineCells = lineCells
 						.filter { cell -> cell.value == 0 }
-						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+						.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 					if ( lineCells.isNotEmpty() ) cntLinesWithX += 1
 					if ( lineCells.size != 2 ) continue // strong link needed
 					if ( (lineCells.map{cell -> cell.sectorIndex}.toSet().size) == 1 ) continue // in the same box
@@ -165,7 +165,7 @@ class NextStepTurbotSkyscraper(
 						// search for cells with removable candidate X
 						// cells seen by r1 and r2, without r1 and r2
 						val cellsToRemoveX = getUnsolvedCellsSeenByAll(listOf(r1,r2))
-							.filter { cell -> cell.centralMarks.hasNumber(candidateX) }
+							.filter { cell -> cell.primaryMarks.hasNumber(candidateX) }
 						if (cellsToRemoveX.isEmpty()) continue@forWallLine2
 						nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX as MutableList
 

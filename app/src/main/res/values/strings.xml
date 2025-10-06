@@ -181,7 +181,7 @@
     <string name="show_number_totals">Show Number Totals</string>
     <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
-    <string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as primary) and Corner (as secondary).</string>
+    <string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as primary) and a secondary (Corner or Positional).</string>
     <string name="fill_in_valid_marks_summary">“Fill in valid primary marks” menu item will fill only the valid values into the primary pencil marks.</string>
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
@@ -312,9 +312,9 @@
     <string name="folder_already_exists">Folder with this name already exists. Please use unique folder name.</string>
     <string name="sudoku_board_widget">Sudoku board widget</string>
     <string name="folder_name">Folder name</string>
-    <string name="corner_mark">corner pencil mark</string>
+    <string name="secondary_mark">secondary pencil mark</string>
     <string name="puzzle_selection_position">Puzzle selection position %d</string>
-    <string name="central_marks">central pencil marks</string>
+    <string name="primary_marks">primary pencil marks</string>
     <string name="cell_value">cell value</string>
     <string name="user_note_value">Input your note here</string>
     <string name="copy_to_clp">Copy to clipboard</string>
@@ -550,4 +550,7 @@
     <string name="ask_me_later">Ask me later</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
+    <string name="single_pencil_marks">Single pencil marks</string>
+    <string name="double_pencil_marks_with_corner">Double marks, secondary in corners</string>
+    <string name="double_pencil_marks_with_positional">Double marks, secondary positional</string>
 </resources>

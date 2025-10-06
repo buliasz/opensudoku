@@ -122,9 +122,9 @@
     <string name="folder_already_exists">இந்த பெயருடன் கோப்புறை ஏற்கனவே உள்ளது. தனிப்பட்ட கோப்புறை பெயரைப் பயன்படுத்து.</string>
     <string name="sudoku_board_widget">சுடோகு அட்டை நிரல்பலகை</string>
     <string name="folder_name">கோப்புறை பெயர்</string>
-    <string name="corner_mark">மூலை எழுதுகோல் குறி</string>
+    <string name="secondary_mark">மூலை எழுதுகோல் குறி</string>
     <string name="puzzle_selection_position">புதிர் தேர்வு நிலை %d</string>
-    <string name="central_marks">நடு எழுதுகோல் குறிப்புகள்</string>
+    <string name="primary_marks">நடு எழுதுகோல் குறிப்புகள்</string>
     <string name="cell_value">அறை மதிப்பு</string>
     <string name="user_note_value">உங்கள் குறிப்பை இங்கே உள்ளிடு</string>
     <string name="puzzle_value_current">தற்போதைய மதிப்புகள்</string>

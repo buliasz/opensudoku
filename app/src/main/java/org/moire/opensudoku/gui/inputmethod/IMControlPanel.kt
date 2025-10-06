@@ -47,7 +47,7 @@ class IMControlPanel : LinearLayout {
 	internal var editMode = InputMethod.MODE_EDIT_VALUE
 		set(value) {
 			field = if (boardView.board.isEditMode) InputMethod.MODE_EDIT_VALUE
-				else if (value == InputMethod.MODE_EDIT_CORNER_MARKS && !isDoubleMarksEnabled) InputMethod.MODE_EDIT_CENTRAL_MARKS
+				else if (value == InputMethod.MODE_EDIT_SECONDARY_MARKS && !isDoubleMarksEnabled) InputMethod.MODE_EDIT_PRIMARY_MARKS
 			 	else value
 		}
 
@@ -72,11 +72,11 @@ class IMControlPanel : LinearLayout {
 		set(value) {
 			if (value != field) {
 				field = value
-				if (editMode == InputMethod.MODE_EDIT_CORNER_MARKS) {
-					editMode = InputMethod.MODE_EDIT_CENTRAL_MARKS
+				if (editMode == InputMethod.MODE_EDIT_SECONDARY_MARKS) {
+					editMode = InputMethod.MODE_EDIT_PRIMARY_MARKS
 				}
 				_inputMethods.forEach {
-					it.cornerMarksButton?.isVisible = value
+					it.secondaryMarksButton?.isVisible = value
 				}
 			}
 		}
@@ -160,8 +160,8 @@ class IMControlPanel : LinearLayout {
 		if (activeMethodIndex != -1) {
 			val activeMethod = _inputMethods[activeMethodIndex]
 			if (boardView.board.isEditMode) editMode = InputMethod.MODE_EDIT_VALUE
-			activeMethod.centralMarksButton?.isEnabled = !boardView.board.isEditMode
-			activeMethod.cornerMarksButton?.isEnabled = !boardView.board.isEditMode && isDoubleMarksEnabled
+			activeMethod.primaryMarksButton?.isEnabled = !boardView.board.isEditMode
+			activeMethod.secondaryMarksButton?.isEnabled = !boardView.board.isEditMode && isDoubleMarksEnabled
 			activeMethod.activate()
 			hintsQueue?.showOneTimeHint(activeMethod.inputMethodName!!, activeMethod.nameResID, activeMethod.helpResID)
 		}

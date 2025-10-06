@@ -323,7 +323,7 @@ class NextStepSimpleColoring(
 				val cells = houseCells
 					.filter { it != cell }
 					.filter { it.value == 0 }
-					.filter { it.centralMarks.hasNumber(network.candidate) }
+					.filter { it.primaryMarks.hasNumber(network.candidate) }
 				if (cells.size == 1) {
 					if (cells.first() !in network.networkCells) {
 						network.networkCells.add(cells.first())
@@ -382,7 +382,7 @@ class NextStepSimpleColoring(
 		board.cells.forEach { row ->
 			row.forEach forCells@{ cell ->
 				if (cell.value > 0) return@forCells // cell has already a value
-				if (!cell.centralMarks.hasNumber(candidate)) return@forCells
+				if (!cell.primaryMarks.hasNumber(candidate)) return@forCells
 				cellsWithCandidate.add(cell)
 			}
 		}

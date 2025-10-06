@@ -235,9 +235,9 @@
     <string name="folder_already_exists">Az ilyen nevű mappa már létezik. Kérjük, használjon egyedi mappanevet.</string>
     <string name="sudoku_board_widget">Sudoku tábla widget</string>
     <string name="folder_name">Mappa neve</string>
-    <string name="corner_mark">Megjegyzés a sarokban</string>
+    <string name="secondary_mark">Megjegyzés a sarokban</string>
     <string name="puzzle_selection_position">Puzzle kiválasztási pozíció %d</string>
-    <string name="central_marks">Megjegyzés középen</string>
+    <string name="primary_marks">Megjegyzés középen</string>
     <string name="cell_value">cellaérték</string>
     <string name="user_note_value">Felhasználói megjegyzés értéke</string>
     <string name="scan_puzzle">Rejtvény beolvasása</string>

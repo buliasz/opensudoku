@@ -115,7 +115,7 @@ open class NextStepHiddenGroup(
 					for (cell in houseCells.cells) {
 						if (cell.value != 0) continue // cell solved
 						for (number in groupCombination) {
-							if (cell.centralMarks.hasNumber(number)) {
+							if (cell.primaryMarks.hasNumber(number)) {
 								val numberCells = numberCellsMap.getOrDefault(number, mutableListOf())
 								numberCells.add(cell)
 								numberCellsMap[number] = numberCells
@@ -134,7 +134,7 @@ open class NextStepHiddenGroup(
 					// get actions
 					var removeCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 					for (cell in cellsFound) {
-						val candidates = cell.centralMarks.marksValues.filter { it !in groupCombination }
+						val candidates = cell.primaryMarks.marksValues.filter { it !in groupCombination }
 						for (candidate in candidates) {
 							val removeCells = removeCellsMap.getOrDefault(candidate, mutableListOf())
 							removeCells.add(cell)

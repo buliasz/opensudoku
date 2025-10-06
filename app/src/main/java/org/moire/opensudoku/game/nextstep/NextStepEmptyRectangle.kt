@@ -137,7 +137,7 @@ class NextStepEmptyRectangle(
 				forPairLine@ for (pairLine in houses ){
 					val pairLineCells = pairLine.cells
 						.filter { cell -> cell.value == 0 }
-						.filter { cell -> candidateX in cell.centralMarks.marksValues }
+						.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 						.toList()
 					if (pairLineCells.size != 2) continue@forPairLine // a pair of cells needed
 					if (pairLineCells[0].sectorIndex == pairLineCells[1].sectorIndex) continue@forPairLine
@@ -147,7 +147,7 @@ class NextStepEmptyRectangle(
 					for (pairCell in pairLineCells) {
 						val lineCells = (if (pairInRow) pairCell.column!!.cells else pairCell.row!!.cells)
 							.filter { cell -> cell.value == 0 }
-							.filter { cell -> candidateX in cell.centralMarks.marksValues }
+							.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 							.filter { cell -> cell.sectorIndex != pairCell.sectorIndex }
 						if (lineCells.isEmpty()) continue@forPairLine
 						crossLinesCells.add(lineCells)
@@ -168,7 +168,7 @@ class NextStepEmptyRectangle(
 							val boxCellsLineA = boxCellsMap[boxIndex]!!.toList()
 							val boxLineCellsMap = boxCellsLineA.first().sector!!.cells
 								.filter { cell -> cell.value == 0 }
-								.filter { cell -> candidateX in cell.centralMarks.marksValues }
+								.filter { cell -> candidateX in cell.primaryMarks.marksValues }
 								.filter { cell -> cell !in boxCellsLineA}
 								.groupBy { if (pairInRow) it.rowIndex else it.columnIndex }
 								.toSortedMap()
@@ -180,7 +180,7 @@ class NextStepEmptyRectangle(
 								board.getCell(pairCellB.rowIndex,boxCellsLineC.first().columnIndex)
 							}
 							if (cellC.value != 0) continue@forBox
-							if (!cellC.centralMarks.hasNumber(candidateX)) continue@forBox
+							if (!cellC.primaryMarks.hasNumber(candidateX)) continue@forBox
 
 							// Empty Rectangle with action found
 							nextStepState = NextStepStates.STEP_FOUND

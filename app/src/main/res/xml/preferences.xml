@@ -95,11 +95,14 @@
 			android:defaultValue="true"
 			app:iconSpaceReserved="false"
 			/>
-		<SwitchPreference
+		<ListPreference
 			android:title="@string/enable_double_marks"
-			android:key="double_marks_enabled"
+			android:key="double_marks_mode"
 			android:summary="@string/enable_double_marks_summary"
-			android:defaultValue="true"
+			android:dialogTitle="Select which types of pencil marks you want to enable"
+			android:entries="@array/double_pencil_marks_entries"
+			android:entryValues="@array/double_pencil_marks_values"
+			android:defaultValue="corner"
 			app:iconSpaceReserved="false"
 			/>
 		<SeekBarPreference

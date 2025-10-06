@@ -226,9 +226,9 @@
     <string name="folder_already_exists">Katalog o tej nazwie już istnieje. Użyj unikalnej nazwy folderu.</string>
     <string name="sudoku_board_widget">Widżet tablicy Sudoku</string>
     <string name="folder_name">Nazwa katalogu</string>
-    <string name="corner_mark">adnotacja narożna</string>
+    <string name="secondary_mark">adnotacja narożna</string>
     <string name="puzzle_selection_position">Pozycja wyboru sudoku %d</string>
-    <string name="central_marks">adnotacja środkowa</string>
+    <string name="primary_marks">adnotacja środkowa</string>
     <string name="cell_value">wartość komórki</string>
     <string name="user_note_value">Notatka użytkownika</string>
     <string name="copy_to_clp">Kopiuj do schowka</string>

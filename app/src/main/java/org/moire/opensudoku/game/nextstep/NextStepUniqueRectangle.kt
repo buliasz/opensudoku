@@ -67,8 +67,8 @@ open class NextStepUniqueRectangle(
 		init {
 			urTypeFound = ""
 			pureURCells = urCells
-				.filter { it.centralMarks.marksValues.size == urCandidates.size }
-				.filter { it.centralMarks.marksValues.toSet() == urCandidates.toSet() }
+				.filter { it.primaryMarks.marksValues.size == urCandidates.size }
+				.filter { it.primaryMarks.marksValues.toSet() == urCandidates.toSet() }
 				.toList()
 				nonPureURCells = urCells.filter { it !in pureURCells }.toList()
 		}
@@ -116,7 +116,7 @@ open class NextStepUniqueRectangle(
 				val urCellsExtraCandidatesMap = mutableMapOf<Cell, List<Int>>()
 				val urExtraCandidateCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 				for (urCell in urCells) {
-					val cellExtraCandidates = urCell.centralMarks.marksValues
+					val cellExtraCandidates = urCell.primaryMarks.marksValues
 						.filter { it !in urCandidates }
 					if (cellExtraCandidates.isNotEmpty()) {
 						urCellsExtraCandidatesMap[urCell] = cellExtraCandidates
@@ -341,9 +341,9 @@ open class NextStepUniqueRectangle(
 			val cornerCell = board.cells[rowInd][colInd]
 			// check corner cell
 			if (cornerCell.value != 0) continue@forUR1mCombination // should be an empty cell
-			val actionCandidates = cornerCell.centralMarks.marksValues.filter { it in urCandidates }
+			val actionCandidates = cornerCell.primaryMarks.marksValues.filter { it in urCandidates }
 			if (actionCandidates.size != 1) continue@forUR1mCombination // not only one UR candidate found
-			val extraCandidates = cornerCell.centralMarks.marksValues.filter { it !in urCandidates }
+			val extraCandidates = cornerCell.primaryMarks.marksValues.filter { it !in urCandidates }
 			if (extraCandidates.isEmpty()) continue@forUR1mCombination // no extra candidate found
 			// UR1- found
 			val ur = UR(urCandidates,(ur1mCells + listOf(cornerCell)))
@@ -397,11 +397,11 @@ open class NextStepUniqueRectangle(
 		if ((ur.nonPureURCells[0].rowIndex != ur.nonPureURCells[1].rowIndex)
 			&& (ur.nonPureURCells[0].columnIndex != ur.nonPureURCells[1].columnIndex)) return
 		// both non-pure UR cells are on the same side (row or column)
-		if (ur.nonPureURCells[0].centralMarks.marksValues.size != 3) return
-		if (ur.nonPureURCells[1].centralMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[0].primaryMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[1].primaryMarks.marksValues.size != 3) return
 		// only 1 additional candidate in both non-pure UR cells
 		val additionalCandidates = ur.nonPureURCells
-			.flatMap { it.centralMarks.marksValues }
+			.flatMap { it.primaryMarks.marksValues }
 			.filter { it !in ur.urCandidates }
 			.toSet().sorted().toList()
 		if (additionalCandidates.size != 1) return
@@ -409,7 +409,7 @@ open class NextStepUniqueRectangle(
 		// UR Type 2 found
 		// cells seen by non-pure UR cells, without non-pure UR cells
 		val actionCells = getUnsolvedCellsSeenByAll(ur.nonPureURCells)
-			.filter { cell -> cell.centralMarks.hasNumber(additionalCandidates.first()) }
+			.filter { cell -> cell.primaryMarks.hasNumber(additionalCandidates.first()) }
 		if (actionCells.isEmpty()) return
 		// UR Type 2 with action found
 		ur.urTypeFound = "2"
@@ -471,7 +471,7 @@ open class NextStepUniqueRectangle(
 			&& (ur.pureURCells[0].columnIndex != ur.pureURCells[1].columnIndex)) return
 		// two pure / non-pure UR cells in a row or column
 		val virtualCellCandidates = ur.nonPureURCells
-			.flatMap { it.centralMarks.marksValues }
+			.flatMap { it.primaryMarks.marksValues }
 			.filter { it !in ur.urCandidates }
 			.toSet().sorted().toList()
 		// additional candidates in non-pure UR cells -> virtualCellCandidates
@@ -500,7 +500,7 @@ open class NextStepUniqueRectangle(
 				.filter { it.value == 0 }
 				.filter { it !in ur.nonPureURCells }.toList()
 			var possibleCandidates = possibleSubsetCells
-				.flatMap { it.centralMarks.marksValues }
+				.flatMap { it.primaryMarks.marksValues }
 				.toSet().sorted().toList()
 			possibleCandidates = (possibleCandidates + virtualCellCandidates)
 				.toSet().sorted().toList()
@@ -514,7 +514,7 @@ open class NextStepUniqueRectangle(
 					if (!subsetCandidates.containsAll(virtualCellCandidates)) continue@forSubsetCandidates
 					val subsetCells = mutableListOf<Cell>()
 					forSubsetCells@ for (cell in possibleSubsetCells) {
-						if (subsetCandidates.containsAll(cell.centralMarks.marksValues)) {
+						if (subsetCandidates.containsAll(cell.primaryMarks.marksValues)) {
 							subsetCells.add(cell)
 						}
 					}
@@ -527,13 +527,13 @@ open class NextStepUniqueRectangle(
 						.filter { it !in ur.nonPureURCells }.toList()
 					if (cellsSeen.isEmpty()) continue@forSubsetCandidates
 					val actionCells = cellsSeen
-						.filter { cell -> subsetCandidates.any { it in cell.centralMarks.marksValues } }
+						.filter { cell -> subsetCandidates.any { it in cell.primaryMarks.marksValues } }
 					if (actionCells.isEmpty()) continue@forSubsetCandidates
 					// UR Type 3 with action found
 					ur.urTypeFound = "3"
 					for (candidate in subsetCandidates) {
 						val cells = actionCells
-							.filter { it.centralMarks.hasNumber(candidate) }
+							.filter { it.primaryMarks.hasNumber(candidate) }
 						if (cells.isNotEmpty())
 							nextStepActionRemoveCandidates[candidate] = cells as MutableList
 					}
@@ -590,7 +590,7 @@ open class NextStepUniqueRectangle(
 		// both non-pure UR cells are on the same side (row or column)
 		val cellsSeen = getUnsolvedCellsSeenByAll(ur.nonPureURCells)
 		val urCandidatesSeen = cellsSeen
-			.map { it.centralMarks.marksValues }
+			.map { it.primaryMarks.marksValues }
 			.flatten().toSet().toList()
 			.filter { it in ur.urCandidates }
 			.toList()
@@ -655,7 +655,7 @@ open class NextStepUniqueRectangle(
 			if ( boxList.size != 2 ) continue@forUR4mCombination // not only in two boxes
 			// check for two pure UR cells in a row or column
 			val pureURCells = ur4mCells
-				.filter { it.centralMarks.marksValues.size == 2 }
+				.filter { it.primaryMarks.marksValues.size == 2 }
 			if ( pureURCells.size != 2 ) continue@forUR4mCombination
 			if ( (pureURCells[0].rowIndex != pureURCells[1].rowIndex)
 				&& (pureURCells[0].columnIndex != pureURCells[1].columnIndex) )
@@ -665,9 +665,9 @@ open class NextStepUniqueRectangle(
 			val colInd = if (ur4mCells.filter{ it.columnIndex == colList[0] }.size == 1) colList[0] else colList[1]
 			val cornerCell = board.cells[rowInd][colInd]
 			if (cornerCell.value != 0) continue@forUR4mCombination // should be an empty cell
-			val actionCandidates = cornerCell.centralMarks.marksValues.filter { it in urCandidates }
+			val actionCandidates = cornerCell.primaryMarks.marksValues.filter { it in urCandidates }
 			if (actionCandidates.size != 1) continue@forUR4mCombination // not only one UR candidate found
-			val extraCandidates = cornerCell.centralMarks.marksValues.filter { it !in urCandidates }
+			val extraCandidates = cornerCell.primaryMarks.marksValues.filter { it !in urCandidates }
 			if (extraCandidates.isEmpty()) continue@forUR4mCombination // no extra candidate found
 			val urCells = ur4mCells + cornerCell
 			val nonPureURCells = urCells.filter { it !in pureURCells }
@@ -675,9 +675,9 @@ open class NextStepUniqueRectangle(
 			val urCandidateToKeep = actionCandidates.first()
 			val urCandidateToRemove = urCandidates.first { it != urCandidateToKeep }
 			val cellsSeen = getUnsolvedCellsSeenByAll(nonPureURCells)
-			if (cellsSeen.any { it.centralMarks.hasNumber(urCandidateToKeep) })
+			if (cellsSeen.any { it.primaryMarks.hasNumber(urCandidateToKeep) })
 				continue@forUR4mCombination
-			if (cellsSeen.none { it.centralMarks.hasNumber(urCandidateToRemove) })
+			if (cellsSeen.none { it.primaryMarks.hasNumber(urCandidateToRemove) })
 				continue@forUR4mCombination
 			// UR4- found
 			val ur = UR(urCandidates,urCells)
@@ -685,7 +685,7 @@ open class NextStepUniqueRectangle(
 			ur.extraNextStepText = context.getString(R.string.hint_strategy_unique_rectangle_type_4m_extra_text,
 				getCellsGridAddress(ur.nonPureURCells))
 			nextStepActionRemoveCandidates[urCandidateToRemove] =
-				ur.nonPureURCells.filter { it.centralMarks.hasNumber(urCandidateToRemove) } as MutableList
+				ur.nonPureURCells.filter { it.primaryMarks.hasNumber(urCandidateToRemove) } as MutableList
 			nextStepState = NextStepStates.STEP_FOUND
 			nextStepStrategyId = StrategyIds.UNIQUE_RECTANGLE_TYPE_4M
 			nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
@@ -733,11 +733,11 @@ open class NextStepUniqueRectangle(
 		if ((ur.nonPureURCells[0].rowIndex == ur.nonPureURCells[1].rowIndex)
 			&& (ur.nonPureURCells[0].columnIndex == ur.nonPureURCells[1].columnIndex)) return
 		// both non-pure UR cells are on diagonal
-		if (ur.nonPureURCells[0].centralMarks.marksValues.size != 3) return
-		if (ur.nonPureURCells[1].centralMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[0].primaryMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[1].primaryMarks.marksValues.size != 3) return
 		// only 1 additional candidate in both non-pure UR cells
 		val additionalCandidates = ur.nonPureURCells
-			.flatMap { it.centralMarks.marksValues }
+			.flatMap { it.primaryMarks.marksValues }
 			.filter { it !in ur.urCandidates }
 			.toSet().sorted().toList()
 		if (additionalCandidates.size != 1) return
@@ -745,7 +745,7 @@ open class NextStepUniqueRectangle(
 		// UR Type 5 found
 		// cells seen by non-pure UR cells, without non-pure UR cells
 		val actionCells = getUnsolvedCellsSeenByAll(ur.nonPureURCells)
-			.filter { cell -> cell.centralMarks.hasNumber(additionalCandidates.first()) }
+			.filter { cell -> cell.primaryMarks.hasNumber(additionalCandidates.first()) }
 		if (actionCells.isEmpty()) return
 		// UR Type 5 with action found
 		ur.urTypeFound = "5"
@@ -790,12 +790,12 @@ open class NextStepUniqueRectangle(
 	private fun checkForUniqueRectangleType5p(ur: UR) {
 		if (ur.nonPureURCells.size != 3) return
 		// exact 3 non-pure UR cells
-		if (ur.nonPureURCells[0].centralMarks.marksValues.size != 3) return
-		if (ur.nonPureURCells[1].centralMarks.marksValues.size != 3) return
-		if (ur.nonPureURCells[2].centralMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[0].primaryMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[1].primaryMarks.marksValues.size != 3) return
+		if (ur.nonPureURCells[2].primaryMarks.marksValues.size != 3) return
 		// only 1 additional candidate in all non-pure UR cells
 		val additionalCandidates = ur.nonPureURCells
-			.flatMap { it.centralMarks.marksValues }
+			.flatMap { it.primaryMarks.marksValues }
 			.filter { it !in ur.urCandidates }
 			.toSet().sorted().toList()
 		if (additionalCandidates.size != 1) return
@@ -803,7 +803,7 @@ open class NextStepUniqueRectangle(
 		// UR Type 5+ found
 		// cells seen by non-pure UR cells, without non-pure UR cells
 		val actionCells = getUnsolvedCellsSeenByAll(ur.nonPureURCells)
-			.filter { cell -> cell.centralMarks.hasNumber(additionalCandidates.first()) }
+			.filter { cell -> cell.primaryMarks.hasNumber(additionalCandidates.first()) }
 		if (actionCells.isEmpty()) return
 		// UR Type 5 with action found
 		ur.urTypeFound = "5+"
@@ -868,9 +868,9 @@ open class NextStepUniqueRectangle(
 			.filter { it.value == 0 }
 			.toSet().toList()
 		val seenCellsWithA = seenRowColCells
-			.filter { it.centralMarks.hasNumber(ur.urCandidates[0]) }
+			.filter { it.primaryMarks.hasNumber(ur.urCandidates[0]) }
 		val seenCellsWithB = seenRowColCells
-			.filter { it.centralMarks.hasNumber(ur.urCandidates[1]) }
+			.filter { it.primaryMarks.hasNumber(ur.urCandidates[1]) }
 		if (seenCellsWithA.isEmpty() && seenCellsWithB.isEmpty()) return
 		if (seenCellsWithA.isNotEmpty() && seenCellsWithB.isNotEmpty()) return
 		val restrictedURCandidate = if (seenCellsWithA.isEmpty())
@@ -882,7 +882,7 @@ open class NextStepUniqueRectangle(
 			val cellsFound = (cell.row!!.cells.toList() + cell.column!!.cells.toList())
 				.filter { it !in ur.urCells }
 				.filter { it.value == 0 }
-				.filter { it.centralMarks.hasNumber(nonRestrictedURCandidate) }
+				.filter { it.primaryMarks.hasNumber(nonRestrictedURCandidate) }
 				.toSet().toList()
 			if (cellsFound.isEmpty()) return
 		}
@@ -965,8 +965,8 @@ open class NextStepUniqueRectangle(
 				.filter { it !in ur.urCells }
 				.toList()
 			if (seenCells.isEmpty()) continue@forPureURCell
-			val cnt0 = seenCells.count { it.centralMarks.hasNumber(ur.urCandidates[0]) }
-			val cnt1 = seenCells.count { it.centralMarks.hasNumber(ur.urCandidates[1]) }
+			val cnt0 = seenCells.count { it.primaryMarks.hasNumber(ur.urCandidates[0]) }
+			val cnt1 = seenCells.count { it.primaryMarks.hasNumber(ur.urCandidates[1]) }
 			if (cnt0 == 0 && cnt1 == 0) continue@forPureURCell
 			if (cnt0 > 0 && cnt1 > 0) continue@forPureURCell
 			//val restrictedURCandidate = if (cnt0 == 0) ur.urCandidates[0] else ur.urCandidates[1]
@@ -1000,8 +1000,8 @@ open class NextStepUniqueRectangle(
 		forRow@ for ( row in board.getHousesRows()) {
 			forCellInRow@ for (cell in row.cells) {
 				if (cell.value != 0) continue@forCellInRow // only empty cells
-				if (cell.centralMarks.marksValues.size < 2) continue@forCellInRow
-				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
+				if (cell.primaryMarks.marksValues.size < 2) continue@forCellInRow
+				if ( !cell.primaryMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
 				allPossibleURCells.add(cell)
 			}
 		}
@@ -1017,8 +1017,8 @@ open class NextStepUniqueRectangle(
 	private fun urCellsCombinationAreValid(biValue: List<Int>, urCells: List<Cell>): Boolean {
 		var cellFound = false
 		for ( cell in urCells ) {
-			if ( cell.centralMarks.marksValues.size == biValue.size
-				&& cell.centralMarks.marksValues.toSet() == biValue.toSet() ) {
+			if ( cell.primaryMarks.marksValues.size == biValue.size
+				&& cell.primaryMarks.marksValues.toSet() == biValue.toSet() ) {
 				cellFound = true
 				break
 			}
@@ -1046,8 +1046,8 @@ open class NextStepUniqueRectangle(
 		forRow@ for ( row in board.getHousesRows()) {
 			forCellInRow@ for (cell in row.cells) {
 				if (cell.value != 0) continue@forCellInRow // only empty cells
-				if (cell.centralMarks.marksValues.size != 2) continue@forCellInRow
-				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
+				if (cell.primaryMarks.marksValues.size != 2) continue@forCellInRow
+				if ( !cell.primaryMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
 				allPossibleURCells.add(cell)
 			}
 		}
@@ -1068,8 +1068,8 @@ open class NextStepUniqueRectangle(
 		forRow@ for ( row in board.getHousesRows()) {
 			forCellInRow@ for (cell in row.cells) {
 				if (cell.value != 0) continue@forCellInRow // only empty cells
-				if (cell.centralMarks.marksValues.size < 2) continue@forCellInRow
-				if ( !cell.centralMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
+				if (cell.primaryMarks.marksValues.size < 2) continue@forCellInRow
+				if ( !cell.primaryMarks.marksValues.containsAll(biValue) ) continue@forCellInRow
 				allPossibleURCells.add(cell)
 			}
 		}

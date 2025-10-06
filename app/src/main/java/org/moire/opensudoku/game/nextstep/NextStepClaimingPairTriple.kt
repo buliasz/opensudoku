@@ -83,7 +83,7 @@ class NextStepClaimingPairTriple(
 				var numberCellsMap = mutableMapOf<Int, MutableList<Cell>>()
 				forCellInHouse@ for (cell in houseCells.cells) {
 					if (cell.value > 0) continue // already solved
-					val marksValues = cell.centralMarks.marksValues
+					val marksValues = cell.primaryMarks.marksValues
 					for (number in marksValues) {
 						val numberCells =
 							numberCellsMap.getOrDefault(number, mutableListOf())
@@ -113,7 +113,7 @@ class NextStepClaimingPairTriple(
 						val cellsToWorkOn = boxCells
 							.filter { it !in cells }
 							.filter { it.value == 0 }
-							.filter { it.centralMarks.hasNumber(number) }
+							.filter { it.primaryMarks.hasNumber(number) }
 						nextStepStrategyId = when (cells.size) {
 							2 -> StrategyIds.CLAIMING_PAIR
 							3 -> StrategyIds.CLAIMING_TRIPLE
