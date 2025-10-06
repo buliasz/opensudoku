@@ -481,4 +481,7 @@
     <string name="pref_enable_even_box_coloring_title">Enable Even/Odd Box coloring</string>
     <string name="pref_enable_even_box_coloring_summary">Apply custom colors to alternating boxes</string>
     <string name="given_value_digits">Vorgegebene Zellwerte</string>
+    <string name="no">Nein</string>
+    <string name="yes">Ja</string>
+    <string name="ask_me_later">Frag mich später</string>
 </resources>
