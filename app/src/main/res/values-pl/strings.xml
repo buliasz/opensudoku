@@ -128,7 +128,7 @@
     <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości na klawiaturze ekranowej.</string>
     <string name="what_is_new">Ostatnie zmiany</string>
     <string name="enable_double_marks">Podwójny zapis ołówka</string>
-    <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i Narożne (jako dodatkowe).</string>
+    <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i dodatkowe (Narożne lub Pozycyjne).</string>
     <string name="fill_in_valid_marks_summary">Włącza pozycję \"Wypełnij poprawnie główne adnotacje\" w menu gry która wstawia tylko poprawne wartości do głównych adnotacji.</string>
     <string name="set_checkpoint">Zapisz punkt kontrolny</string>
     <string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
@@ -498,4 +498,7 @@
     <string name="ask_me_later">Zapytaj mnie później</string>
     <string name="yes">Tak</string>
     <string name="no">Nie</string>
+    <string name="single_pencil_marks">Pojedyncze adnotacje</string>
+    <string name="double_pencil_marks_with_corner">Podwójne adnotacje, dodatkowe w narożnikach</string>
+    <string name="double_pencil_marks_with_positional">Podwójne adnotacje, dodatkowe pozycyjne</string>
 </resources>
