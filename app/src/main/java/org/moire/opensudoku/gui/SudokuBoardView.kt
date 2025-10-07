@@ -330,13 +330,17 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				setTextSize(cell, numberOfCols)
 
 				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
-					cell.primaryMarks.marksValues.indexOf(highlightedValue).let { highlightIndex ->
-						if (highlightIndex >= 0) drawHighlightCircleAt(0, numberOfCols, highlightIndex, cellLeft, cellTop, canvas)
+					cell.primaryMarks.marksValues.indexOf(highlightedValue).let { index ->
+						if (index >= 0) {
+							val positionShift = if (numberOfCols < 4) 1 else 0
+							drawHighlightCircleAt(0, numberOfCols + 2 * positionShift, index + positionShift, cellLeft, cellTop, canvas)
+						}
 					}
 				}
 
-				cell.primaryMarks.marksValues.forEachIndexed { markCol, value ->
-					drawCellMarkAt(0, numberOfCols, markCol, cellLeft, cellTop, canvas, value)
+				cell.primaryMarks.marksValues.forEachIndexed { index, value ->
+					val positionShift = if (numberOfCols < 4) 1 else 0
+					drawCellMarkAt(0, numberOfCols + 2 * positionShift, index + positionShift, cellLeft, cellTop, canvas, value)
 				}
 			}
 
@@ -344,15 +348,16 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				textMarkPaint.isFakeBoldText = false
 				textMarkPaint.textSize = marksTextSize * 0.8f
 				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
-					val index = cell.secondaryMarks.marksValues.indexOf(highlightedValue)
-					if (index >= 0) {
-						val position = getMarkPosition(cell.secondaryMarks.marksValues.size, index, highlightedValue)
-						drawHighlightCircleAt(5, 0, position, cellLeft, cellTop, canvas)
+					cell.secondaryMarks.marksValues.indexOf(highlightedValue).let { highlightIndex ->
+						if (highlightIndex >= 0) {
+							val position = getSecondaryMarkPosition(cell.secondaryMarks.marksValues, highlightIndex)
+							drawHighlightCircleAt(5, 0, position, cellLeft, cellTop, canvas)
+						}
 					}
 				}
 
 				cell.secondaryMarks.marksValues.forEachIndexed { index, value ->
-					val position = getMarkPosition(cell.secondaryMarks.marksValues.size, index, value)
+					val position = getSecondaryMarkPosition(cell.secondaryMarks.marksValues, index)
 					drawCellMarkAt(5, 0, position, cellLeft, cellTop, canvas, value)
 				}
 			}
@@ -370,13 +375,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	}
 
-	private fun getMarkPosition(size: Int, index: Int, value: Int): Int {
+	private fun getSecondaryMarkPosition(values: List<Int>, index: Int): Int {
 		if (doubleMarksMode == DoubleMarksMode.WITH_POSITIONAL) {
-			return value - 1
+			return values[index] - 1
 		}
 
 		var atCornerIndex = index
-		var remainingSize = size
+		var remainingSize = values.size
 
 		// top-left corner
 		val corner1Count = (remainingSize + 3) / 4

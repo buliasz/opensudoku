@@ -109,9 +109,13 @@ class TitleScreenActivity : ThemedActivity() {
 		viewModel.initScreen {
 			isInitialized = true
 			updateView()
-			restoreOldSudokuColorsIfExist()
-			viewModel.gameSettings.updateDoublePencilMarksSetting()
+			preferencesUpdates()
 		}
+	}
+
+	private fun preferencesUpdates() {
+		restoreOldSudokuColorsIfExist()
+		viewModel.gameSettings.updateDoublePencilMarksSetting()
 	}
 
 	// shows either resume button or random unsolved puzzle button. but never both at a time.
