@@ -128,7 +128,7 @@
     <string name="show_number_totals_summary">Affiche le compte des chiffres placés sur le clavier.</string>
     <string name="what_is_new">Quoi de neuf ?</string>
     <string name="enable_double_marks">Activer \"Notes centrées\"</string>
-    <string name="enable_double_marks_summary">Active deux types de notes : Centrées (principales) et Dans les coins (secondaires).</string>
+    <string name="enable_double_marks_summary">Active deux types de notes : Centrées (principales) et Dans les coins (secondaires).</string>
     <string name="fill_in_valid_marks_summary">Activer l\'élément de menu « Remplir les notes primaires valides » qui remplit uniquement les valeurs valides dans les notes primaires.</string>
     <string name="set_checkpoint">Établir un point de contrôle</string>
     <string name="undo_to_checkpoint">Annuler jusqu\'au point de contrôle</string>
