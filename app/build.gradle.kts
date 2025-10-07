@@ -25,8 +25,8 @@ android {
 		applicationId = "org.moire.opensudoku"
 		minSdk = 26
 		targetSdk = 35
-		versionCode = 20251005
-		versionName = "4.5.1"
+		versionCode = 20251007
+		versionName = "4.5.2"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables.useSupportLibrary = true
@@ -60,6 +60,7 @@ android {
 		targetCompatibility = JavaVersion.VERSION_17
 	}
 
+	@Suppress("DEPRECATION")
 	kotlinOptions {
 		jvmTarget = "17"
 	}
