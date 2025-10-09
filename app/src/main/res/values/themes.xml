@@ -15,6 +15,7 @@
 	<style name="AppTheme" parent="AppThemeCommon" />
 
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
+		<item name="android:background">?attr/colorSurface</item>
 		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
 		<item name="colorPrimary">?attr/colorSecondaryContainer</item>
 		<item name="colorPrimaryDark">?attr/colorSecondaryContainer</item>
