@@ -50,12 +50,12 @@
     <string name="values_only">Подсвечивать только одинаковые значения</string>
     <string name="whole_cells">Подсвечивать целые ячейки</string>
     <string name="off">Отключено</string>
-    <string name="pref_border_summary">Цвет границ вокруг ячейки и блоков 3x3</string>
+    <string name="pref_border_summary">Цвет границ вокруг ячейки и блоков 3x3.</string>
     <string name="pref_highlighted_summary">Ячейки идентичные выбранной</string>
     <string name="pref_error_title">Неверные значения</string>
-    <string name="pref_error_summary">Ячейки содержащие неверные значения</string>
-    <string name="pref_even_title">Чётные ячейки</string>
-    <string name="pref_even_summary">Ячейки в чётных по номеру блоках 3x3</string>
+    <string name="pref_error_summary">Ячейки содержащие неверные значения.</string>
+    <string name="pref_even_title">Чётные ячейки блоков</string>
+    <string name="pref_even_summary">Ячейки в чётных по номеру блоках 3x3.</string>
     <string name="about">О приложении</string>
     <string name="not_started">Не начато</string>
     <string name="undo">Вернуть</string>
@@ -123,10 +123,10 @@
     <string name="theme_forest">Лес</string>
     <string name="theme_amethyst">Аметист</string>
     <string name="theme_ruby">Рубин</string>
-    <string name="app_color_primary_summary">Строка состояния, кнопки, оттенок</string>
+    <string name="app_color_primary_summary">Строка состояния, кнопки, оттенок.</string>
     <string name="app_color_accent_title">Акцентный цвет</string>
     <string name="app_color_primary_title">Главный цвет приложения</string>
-    <string name="app_color_accent_summary">Переключатели и другие компоненты</string>
+    <string name="app_color_accent_summary">Переключатели и другие компоненты.</string>
     <string name="resume">Продолжить</string>
     <string name="puzzle_lists">Список пазлов</string>
     <string name="undo_to_before_mistake">Вернуть до последней ошибки</string>
@@ -316,7 +316,7 @@
     <string name="hint_strategy_fish_basic_2n">X-крыло</string>
     <string name="changes_in_dev">• Сканирование головоломок через камеру [Bart Uliasz, Nik Clayton]</string>
     <string name="invalid_puzzle">Неправильная головоломка</string>
-    <string name="pref_selected_summary">Индикатор фокуса выбранных ячеек</string>
+    <string name="pref_selected_summary">Индикатор фокуса выбранных ячеек.</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ УП кандидаты ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_2_extra_text">⊞ Берег-Ячейки ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_3_extra_text">⊞ Подмножество ➠ %1$s ➠ Ячейка ➠ %2$s</string>
@@ -355,7 +355,7 @@
     <string name="puzzle_already_saved">Головоломка уже сохранена</string>
     <string name="hint_strategy_unique_rectangle_type_2">Уникальный Прямоугольник Тип 2 (уникальный берег)</string>
     <string name="hint_strategy_obsolete_candidate_cell">⊞ Ячейка ➠ %1$s</string>
-    <string name="pref_touched_summary">Ячейки в «выборном перекрестии»</string>
+    <string name="pref_touched_summary">Ячейки в «выборном перекрестии».</string>
     <string name="app_features">Возможности:\n\t• Без рекламы\n\t• Головоломки могут быть скачаны из интернета, введены вручную или сгенерированы на домашней странице проекта\n\t• Статистика игр (потраченное время, ошибки)\n\t• Подсказки следующего шага с несколькими предложениями по стратегиям\n\t• Импорт в файл и экспорт из него\n\t• Различные темы оформления, включая пользовательский редактор темы\n\t• Несколько режимов ввода (удобная для пальцев цифровая клавиатура, всплывашка, клавиатура и т.д.)\n\t• Двойные пометки\n...и многое другое.</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Угловая-Ячейка ➠ %1$s</string>
     <string name="changes_in_v4_4">• New \"Hint\" strategies: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 and 5 [Rainer Popella]\n• New \"Play random unsolved puzzle\" button if there\'s no resume [ReisMiner]\n• New SUID (Sudoku Unique ID) to identify any valid puzzle. You can copy it to clipboard (long-press puzzle to copy from list) and paste (within a folder or in the built-in puzzle editor) [Bart Uliasz]\n• Bugfixes and improvements [Bart Uliasz]\n• UI updates [Bart Uliasz]\n• Translations updates [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]</string>
@@ -443,4 +443,10 @@
     <string name="hint_strategy_claiming_cells">⊞ Ячейки ➠ %1$s</string>
     <string name="with_mistakes">С ошибками</string>
     <string name="with_hints">С подсказками</string>
+    <string name="unsolved">Нерешённые</string>
+    <string name="dark_theme">Тёмная Тема</string>
+    <string name="dark_theme_colors_title">Цвета Тёмной Темы</string>
+    <string name="custom">Пользовательский</string>
+    <string name="rating">Рейтинг</string>
+    <string name="rating_puzzle">Рейтинг головоломки</string>
 </resources>
