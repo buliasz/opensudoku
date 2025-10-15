@@ -154,6 +154,7 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 	}
 
 	private fun createPuzzlesTable(db: SQLiteDatabase) {
+		// table schema for current database version
 		db.execSQL(
 			"CREATE TABLE $PUZZLES_TABLE_NAME (" +
 				"${PuzzlesColumn.ID} INTEGER PRIMARY KEY," +				// 0
@@ -193,7 +194,7 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 				db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME ADD COLUMN hint_counter INTEGER DEFAULT NULL;")
 			}
 			if (oldVersion < 14) {
-				db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME RENAME COLUMN hint_counter TO ${PuzzlesColumn.HINT_USAGE};")
+				doChangesForV14(db)
 			}
 		}
 	}
@@ -270,5 +271,42 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 
 	private fun createOriginalValuesIndex(db: SQLiteDatabase) {
 		db.execSQL("create index " + PuzzlesColumn.ORIGINAL_VALUES.nme + "_idx on " + PUZZLES_TABLE_NAME + " (" + PuzzlesColumn.ORIGINAL_VALUES.nme + ");")
+	}
+
+	/** do changes in DB for V14
+	 * rename column "hint_counter" to "hint_usage" in table "puzzles"
+	 * 	-> the function "rename column" is not available in sqlite for android 9!
+	 * 	   Use a workaround for this for all android versions :-(
+	 */
+	private fun doChangesForV14(db: SQLiteDatabase) {
+		val puzzlesTableName = "puzzles"
+		val puzzlesTableNameTemp = "puzzlestemp"
+		// db.execSQL("ALTER TABLE $PUZZLES_TABLE_NAME RENAME COLUMN hint_counter TO ${PuzzlesColumn.HINT_USAGE};")
+		// rename table to TEMP
+		db.execSQL("ALTER TABLE $puzzlesTableName RENAME TO $puzzlesTableNameTemp;")
+		// create NEW table for DB version 12
+		db.execSQL(
+			"CREATE TABLE puzzles (" +
+				"_id INTEGER PRIMARY KEY," +				// 0
+				"folder_id INTEGER," +						// 1
+				"created INTEGER," +						// 2
+				"state INTEGER," +							// 3
+				"time INTEGER," +							// 4
+				"mistake_counter INTEGER DEFAULT NULL," +	// 5
+				"hint_usage INTEGER DEFAULT NULL," +		// 6
+				"last_played INTEGER," +					// 7
+				"original_values Text NOT NULL," +			// 8
+				"cells_data Text," +						// 9
+				"command_stack Text," +						// 10
+				"user_note Text);"							// 11
+		)
+		// copy from TEMP to NEW
+		db.execSQL("INSERT INTO $puzzlesTableName SELECT" +
+			" _id, folder_id, created, state, time, mistake_counter," +
+			" hint_counter AS hint_usage," +
+			" last_played, original_values, cells_data, command_stack, user_note" +
+			" FROM $puzzlesTableNameTemp;")
+		// delete TEMP table
+		db.execSQL("DROP TABLE $puzzlesTableNameTemp;")
 	}
 }
