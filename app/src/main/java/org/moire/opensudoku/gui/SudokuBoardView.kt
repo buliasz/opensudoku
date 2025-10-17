@@ -208,7 +208,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				else if (shouldHighlightAsInvalid(cell)) {
 					backgroundPaint = backgroundInvalid
 					valuePaint = textInvalid
-				} else if (shouldHighlightCell(cell)) {
+				}
+				else if (shouldHighlightCell(cell)) {
 					backgroundPaint = backgroundHighlighted
 					if (cell.isEditable) valuePaint = textHighlighted
 					textMarkPaint.color = textMarkHighlightedColor
@@ -426,11 +427,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private fun drawCellMarkAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas, value: Int) {
 		val (posX, posY) = getCellMarkXY(row0Cols, row1Cols, position, cellLeft, cellTop)
 		val markValueStr = "$value"
-		textMarkPaint.color = if (value == highlightedValue) textMarkHighlightedColor else textMarkColor
+		val originalColor = textMarkPaint.color
+		if (value == highlightedValue) textMarkPaint.color = textMarkHighlightedColor
 
 		textMarkPaint.textAlign = Paint.Align.LEFT
 		textMarkPaint.getTextBounds(markValueStr, 0, 1, bounds)
 		canvas.drawText(markValueStr, posX - bounds.exactCenterX(), posY + bounds.height() / 2, textMarkPaint)
+		textMarkPaint.color = originalColor
 	}
 
 	private fun drawHighlightCircleAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas) {

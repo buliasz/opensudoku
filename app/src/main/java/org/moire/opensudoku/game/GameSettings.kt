@@ -236,13 +236,12 @@ class GameSettings(val context: Context) {
             return preferences.getInt(color.key(isLightTheme), defaultTheme.getColor(color.attr))
         }
 
-        var colorPrimary
-            get() = getColor(Colors.PRIMARY)
-            set(value) = preferences.edit { putInt(Colors.PRIMARY.key(isLightTheme), value) }
-
-        var colorAccent
-            get() = getColor(Colors.ACCENT)
-            set(value) = preferences.edit { putInt(Colors.ACCENT.key(isLightTheme), value) }
+        val colorPrimary
+            get() = colorHighlightedBackground
+        val colorSecondary
+            get() = colorLine
+        val colorTertiary
+            get() = colorTouchedBackground
         val colorLine
             get() = getColor(Colors.LINE)
         val colorSectorLine
@@ -364,7 +363,7 @@ class GameSettings(val context: Context) {
     }
 
     fun hasOldCustomColorsSettings(): Boolean {
-        return hasPreference("$OLD_COLOR_PREFERENCE_PREFIX${Colors.PRIMARY.suffix}")
+        return hasPreference("$OLD_COLOR_PREFERENCE_PREFIX${Colors.LINE.suffix}")
     }
 
     fun updateDoublePencilMarksSetting() {

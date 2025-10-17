@@ -15,7 +15,6 @@
 	<style name="AppTheme" parent="AppThemeCommonNight" />
 
 	<style name="AppThemeCommonNight" parent="AppThemeCommon">
-		<item name="android:colorPrimary">?attr/colorPrimary</item>
 		<item name="android:textColor">@color/dimmable_white</item>
 		<item name="android:textColorHint">#AEAEAE</item>
 		<item name="android:textColorLink">#7373FF</item>

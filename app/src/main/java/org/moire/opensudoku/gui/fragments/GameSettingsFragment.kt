@@ -33,9 +33,8 @@ import org.moire.opensudoku.game.THEME_OPENSUDOKU
 import org.moire.opensudoku.game.UI_MODE_DARK
 import org.moire.opensudoku.game.UI_MODE_LIGHT
 import org.moire.opensudoku.game.UI_MODE_SYSTEM
-import org.moire.opensudoku.utils.DARK_THEMES
-import org.moire.opensudoku.utils.LIGHT_THEMES
 import org.moire.opensudoku.utils.ThemeUtils
+import org.moire.opensudoku.utils.Themes
 
 const val UI_MODE_KEY = "ui_mode"
 const val THEME_CUSTOM_LIGHT = "custom_light"
@@ -110,13 +109,13 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 		val isLightThemeEnabled = uiMode != UI_MODE_DARK
 
 		val lightThemePref = findPreference<ListPreference>(LIGHT_THEME_KEY)!!
-		if (!LIGHT_THEMES.contains(lightThemePref.value)) lightThemePref.value = THEME_OPENSUDOKU
+		if (!Themes.isLightKey(lightThemePref.value)) lightThemePref.value = THEME_OPENSUDOKU
 		lightThemePref.isVisible = isLightThemeEnabled
 		val lightColorsPreference = findPreference<Preference>("light_theme_colors")!!
 		lightColorsPreference.isVisible = isLightThemeEnabled && lightThemePref.value == THEME_CUSTOM_LIGHT
 
 		val darkThemePref = findPreference<ListPreference>(DARK_THEME_KEY)!!
-		if (!DARK_THEMES.contains(darkThemePref.value)) darkThemePref.value = THEME_AMOLED
+		if (!Themes.isDarkKey(darkThemePref.value)) darkThemePref.value = THEME_AMOLED
 		darkThemePref.isVisible = uiMode != UI_MODE_LIGHT
 		val darkColorsPreference = findPreference<Preference>("dark_theme_colors")!!
 		darkColorsPreference.isVisible = uiMode != UI_MODE_LIGHT && darkThemePref.value == THEME_CUSTOM_DARK

@@ -117,17 +117,17 @@ internal class PuzzleListRecyclerAdapter(
 					when (game.state) {
 						SudokuGame.GAME_STATE_COMPLETED -> {
 							text = context.getString(R.string.solved)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.GIVEN_VALUE_TEXT.attr))
+							setTextColor(ThemeUtils.getContextThemeColor(holder.userNote.context, Colors.GIVEN_VALUE_TEXT.attr))
 						}
 
 						SudokuGame.GAME_STATE_PLAYING -> {
 							text = context.getString(R.string.playing)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.LINE.attr))
+							setTextColor(ThemeUtils.getContextThemeColor(holder.userNote.context, Colors.LINE.attr))
 						}
 
 						else -> {
 							text = context.getString(R.string.not_started)
-							setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, Colors.VALUE_TEXT.attr))
+							setTextColor(ThemeUtils.getContextThemeColor(holder.userNote.context, Colors.VALUE_TEXT.attr))
 						}
 					}
 				}
@@ -143,10 +143,10 @@ internal class PuzzleListRecyclerAdapter(
 				holder.suid.apply {
 					if (suid != null) {
 						text = suid
-						setTextColor(dimmedColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, android.R.attr.textColor)))
+						setTextColor(dimmedColor(ThemeUtils.getContextThemeColor(holder.userNote.context, android.R.attr.textColor)))
 					} else {
 						text = context.getString(R.string.invalid_puzzle)
-						setTextColor(ThemeUtils.getCurrentThemeColor(holder.userNote.context, colorError))
+						setTextColor(ThemeUtils.getContextThemeColor(holder.userNote.context, colorError))
 					}
 				}
 			}
