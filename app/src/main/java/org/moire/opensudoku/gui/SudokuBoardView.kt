@@ -327,27 +327,26 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		if (doubleMarksMode != DoubleMarksMode.SINGLE) {
 			if (!cell.primaryMarks.isEmpty) { // primary marks are drawn in the 2nd row only, centre-aligned.
 				val numberOfCols = cell.primaryMarks.marksValues.size
+				val positionShift = if (numberOfCols < 4) 1 else 0
 				textMarkPaint.isFakeBoldText = true
-				setTextSize(cell, numberOfCols)
+				setMarksTextSize(cell)
 
 				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
 					cell.primaryMarks.marksValues.indexOf(highlightedValue).let { index ->
 						if (index >= 0) {
-							val positionShift = if (numberOfCols < 4) 1 else 0
 							drawHighlightCircleAt(0, numberOfCols + 2 * positionShift, index + positionShift, cellLeft, cellTop, canvas)
 						}
 					}
 				}
 
 				cell.primaryMarks.marksValues.forEachIndexed { index, value ->
-					val positionShift = if (numberOfCols < 4) 1 else 0
 					drawCellMarkAt(0, numberOfCols + 2 * positionShift, index + positionShift, cellLeft, cellTop, canvas, value)
 				}
 			}
 
 			if (!cell.secondaryMarks.isEmpty) { // secondary marks go to 1st and 3rd row
 				textMarkPaint.isFakeBoldText = false
-				textMarkPaint.textSize = marksTextSize * 0.8f
+				textMarkPaint.textSize = marksTextSize * 0.9f
 				if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES) {
 					cell.secondaryMarks.marksValues.indexOf(highlightedValue).let { highlightIndex ->
 						if (highlightIndex >= 0) {
@@ -414,20 +413,19 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	}
 
 	// Determine the font size to use
-	private fun setTextSize(cell: Cell, numberOfCols: Int) {
+	private fun setMarksTextSize(cell: Cell) {
 		val allMarksText = cell.primaryMarks.marksValues.joinToString("")
-		textMarkPaint.getTextBounds(allMarksText, 0, numberOfCols, bounds)
+		textMarkPaint.textSize = marksTextSize
+		textMarkPaint.getTextBounds(allMarksText, 0, allMarksText.length, bounds)
 		if (bounds.width() / cellWidth > 0.97f) { // if necessary scale down the size of text, and recalculate the bounds
 			textMarkPaint.textSize = textMarkPaint.textSize * 0.97f * cellWidth / bounds.width()
-		} else {
-			textMarkPaint.textSize = marksTextSize
 		}
 	}
 
 	private fun drawCellMarkAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas, value: Int) {
 		val (posX, posY) = getCellMarkXY(row0Cols, row1Cols, position, cellLeft, cellTop)
 		val markValueStr = "$value"
-		val originalColor = textMarkPaint.color
+		val originalColor = textMarkPaint.color // we need to restore the color for the rest of marks in this cell
 		if (value == highlightedValue) textMarkPaint.color = textMarkHighlightedColor
 
 		textMarkPaint.textAlign = Paint.Align.LEFT
