@@ -22,6 +22,7 @@ import android.graphics.Color
 import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
+import androidx.core.graphics.ColorUtils
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.SameValueHighlightMode
@@ -31,7 +32,6 @@ import org.moire.opensudoku.game.THEME_OPENSUDOKU
 import org.moire.opensudoku.game.UI_MODE_DARK
 import org.moire.opensudoku.game.UI_MODE_LIGHT
 import org.moire.opensudoku.gui.SudokuBoardView
-import org.moire.opensudoku.gui.fragments.CustomThemeFragment
 import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_DARK
 import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_LIGHT
 import kotlin.math.abs
@@ -306,10 +306,9 @@ object ThemeUtils {
 	}
 
 	private fun getColorDistance(color1: Int, color2: Int): Float {
-		val hsl1 = CustomThemeFragment.HSL(color1).colorAsHSL
-		val hsl2 = CustomThemeFragment.HSL(color2).colorAsHSL
-		return abs (hsl1[0] - hsl2[0]) + abs(hsl1[1] - hsl2[1]) * 30f + abs(hsl1[2] - hsl2[2] * 30f
-		)
+		val hsl1 = HSL(color1).colorAsHSL
+		val hsl2 = HSL(color2).colorAsHSL
+		return abs (hsl1[0] - hsl2[0]) + abs(hsl1[1] - hsl2[1]) * 30f + abs(hsl1[2] - hsl2[2]) * 30f
 	}
 
 	/**
@@ -322,5 +321,26 @@ object ThemeUtils {
 	fun dimmedColor(@ColorInt color: Int): Int {
 		val colorOnly = color and 0x00ffffff
 		return colorOnly or alphaShifted
+	}
+}
+
+class HSL(@ColorInt color: Int) {
+	val colorAsHSL = FloatArray(3)
+	val color
+		get() = ColorUtils.HSLToColor(colorAsHSL)
+	init {
+		ColorUtils.colorToHSL(color, colorAsHSL)
+	}
+	fun hue(shift: Int): HSL {
+		colorAsHSL[0] = (colorAsHSL[0] + shift.toFloat()) % 360f
+		return this
+	}
+	fun saturation(shift: Float): HSL {
+		colorAsHSL[1] = (colorAsHSL[1] + shift).coerceIn(0f, 1f)
+		return this
+	}
+	fun lightness(shift: Float): HSL {
+		colorAsHSL[2] = (colorAsHSL[2] + shift).coerceIn(0f, 1f)
+		return this
 	}
 }

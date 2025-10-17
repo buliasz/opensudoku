@@ -211,7 +211,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				}
 				else if (shouldHighlightCell(cell)) {
 					backgroundPaint = backgroundHighlighted
-					if (cell.isEditable) valuePaint = textHighlighted
+					valuePaint = textHighlighted
 					textMarkPaint.color = textMarkHighlightedColor
 				}
 
