@@ -45,6 +45,7 @@ import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.GameSettings.ThemeUtil
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.utils.Colors
+import org.moire.opensudoku.utils.HSL
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.Themes
 
@@ -199,27 +200,6 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 			findPreference<ColorPickerPreference>(preferenceKeys[i])!!.onColorChanged(themeColors.getColor(i, Color.GRAY))
 		}
 		themeColors.recycle()
-	}
-
-	class HSL(@ColorInt color: Int) {
-		val colorAsHSL = FloatArray(3)
-		val color
-			get() = ColorUtils.HSLToColor(colorAsHSL)
-		init {
-			ColorUtils.colorToHSL(color, colorAsHSL)
-		}
-		fun hue(shift: Int): HSL {
-			colorAsHSL[0] = (colorAsHSL[0] + shift.toFloat()) % 360f
-			return this
-		}
-		fun saturation(shift: Float): HSL {
-			colorAsHSL[1] = (colorAsHSL[1] + shift).coerceIn(0f, 1f)
-			return this
-		}
-		fun lightness(shift: Float): HSL {
-			colorAsHSL[2] = (colorAsHSL[2] + shift).coerceIn(0f, 1f)
-			return this
-		}
 	}
 
 	private fun createCustomThemeFromSingleColor(@ColorInt colorPrimary: Int) {
