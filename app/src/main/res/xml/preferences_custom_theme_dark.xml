@@ -16,21 +16,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	>
-	<net.margaritov.preference.colorpicker.ColorPickerPreference
-		android:key="custom_dark_theme_colorPrimary"
-		android:summary="@string/app_color_primary_summary"
-		android:title="@string/app_color_primary_title"
-		app:iconSpaceReserved="false"
-		/>
-
-	<net.margaritov.preference.colorpicker.ColorPickerPreference
-		alphaSlider="true"
-		android:key="custom_dark_theme_colorAccent"
-		android:summary="@string/app_color_accent_summary"
-		android:title="@string/app_color_accent_title"
-		app:iconSpaceReserved="false"
-		/>
-
 	<PreferenceCategory
 		android:summary="@string/pref_border_summary"
 		android:title="@string/pref_border_title"

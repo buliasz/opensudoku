@@ -15,13 +15,23 @@
 	<style name="AppTheme" parent="AppThemeCommon" />
 
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
-		<item name="android:background">?attr/colorSurface</item>
-		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
+		<!-- all modes overrides -->
 		<item name="colorPrimary">?attr/colorSecondaryContainer</item>
-		<item name="colorPrimaryDark">?attr/colorSecondaryContainer</item>
+		<item name="colorSecondary">?attr/colorOutline</item>
+		<item name="colorTertiary">?attr/colorTertiaryContainer</item>
+		<item name="android:colorPrimary">?attr/colorPrimary</item>
+		<item name="android:colorSecondary">?attr/colorSecondary</item>
+		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
+		<item name="colorPrimaryDark">?attr/colorSecondary</item>
+		<item name="android:background">?attr/colorSurface</item> <!-- for compatibility with older Androids -->
+		<item name="colorAccent">?attr/colorSecondary</item> <!-- for compatibility with older Androids -->
+
+		<!-- light mode specific colors -->
 		<item name="android:textColor">@color/dimmable_black</item>
 		<item name="android:textColorHint">#757575</item>
 		<item name="android:textColorLink">#5C5CFF</item>
+
+		<!-- dialogs etc. -->
 		<item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
 		<item name="android:itemTextAppearance">@style/myCustomMenuTextAppearance</item>
 		<item name="android:textAppearancePopupMenuHeader">@style/myPopupHeader</item>

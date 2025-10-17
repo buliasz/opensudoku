@@ -33,7 +33,7 @@
 
 		<!-- Highlighted cells: text and background -->
 		<item name="colorOnSecondaryContainer">#000000</item>
-		<item name="colorSecondaryContainer">#ffd54f</item>
+		<item name="colorSecondaryContainer">#bd6c33</item>
 
 		<!-- Invalid value cells: text and background -->
 		<item name="colorOnErrorContainer">#410002</item>

@@ -61,7 +61,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 	private val onItemClickListener = View.OnClickListener { v ->
 		val viewHolder = v.tag as ViewHolder
 		val prevSelectedPosition = clickedDialogEntryIndex
-		clickedDialogEntryIndex = viewHolder.adapterPosition
+		clickedDialogEntryIndex = viewHolder.absoluteAdapterPosition
 		adapter.notifyItemChanged(prevSelectedPosition)
 		adapter.notifyItemChanged(clickedDialogEntryIndex)
 		applyThemePreview(entryValues[clickedDialogEntryIndex] as String)
@@ -124,6 +124,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 
 		/** Drawable for icon that indicates this theme enforces dark mode  */
 		private val darkModeIcon: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.ic_baseline_dark_mode, requireContext().theme)
+		private val lightModeIcon: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.ic_baseline_light_mode, requireContext().theme)
 
 		internal inner class ViewHolder(itemView: MaterialRadioButton) : RecyclerView.ViewHolder(itemView) {
 			val radioButton: MaterialRadioButton
@@ -148,7 +149,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 			if (ThemeUtils.isDarkTheme(entryValues[position] as String)) {
 				button.setCompoundDrawablesWithIntrinsicBounds(null, null, darkModeIcon, null)
 			} else {
-				button.setCompoundDrawables(null, null, null, null)
+				button.setCompoundDrawablesWithIntrinsicBounds(null, null, lightModeIcon, null)
 			}
 		}
 

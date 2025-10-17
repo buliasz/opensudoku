@@ -242,8 +242,8 @@ class TitleScreenActivity : ThemedActivity() {
 			return
 		}
 
-		if (viewModel.gameSettings.hasPreference(Colors.PRIMARY.key(true)) ||
-			viewModel.gameSettings.hasPreference(Colors.PRIMARY.key(false)))
+		if (viewModel.gameSettings.hasPreference(Colors.LINE.key(true)) ||
+			viewModel.gameSettings.hasPreference(Colors.LINE.key(false)))
 		{
 			restoreOldCustomColorsDialog.show(supportFragmentManager)
 		} else {
