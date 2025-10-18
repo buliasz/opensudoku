@@ -43,19 +43,5 @@
 		<item name="colorOnSurfaceVariant">#000000</item>
 		<item name="colorSurfaceVariant">#cecece</item>
 		<item name="colorPrimaryVariant">#aebece</item>
-
-		<!-- Other material colors -->
-		<item name="colorSecondary">#3c6662</item>
-		<item name="colorOnSecondary">#ffffff</item>
-		<item name="colorTertiary">#b0bec5</item>
-		<item name="colorOnTertiary">#000000</item>
-		<item name="colorError">#ba1a1a</item>
-		<item name="colorOnError">#ffffff</item>
-		<item name="android:colorBackground">#fefcfc</item>
-		<item name="colorOnBackground">#1b1c1c</item>
-		<item name="colorSurfaceContainer">?attr/colorSurfaceVariant</item>
-		<item name="colorOnSurfaceInverse">#f3f0f0</item>
-		<item name="colorSurfaceInverse">#303031</item>
-		<item name="colorPrimaryInverse">#b4cad6</item>
 	</style>
 </resources>

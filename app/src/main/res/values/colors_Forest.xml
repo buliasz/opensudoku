@@ -42,18 +42,5 @@
 
         <!-- Grid lines (sector and cell) -->
         <item name="colorOutline">#0a8f08</item>
-
-        <!-- Other material colors -->
-        <item name="colorSecondary">#66e05f</item>
-        <item name="colorOnSecondary">#003a05</item>
-        <item name="colorTertiary">#2baf2b</item>
-        <item name="colorOnTertiary">#000000</item>
-        <item name="colorError">#ffb4ab</item>
-        <item name="colorOnError">#690005</item>
-        <item name="android:colorBackground">#1a1c18</item>
-        <item name="colorOnBackground">#e2e3dc</item>
-        <item name="colorOnSurfaceInverse">#2f312d</item>
-        <item name="colorSurfaceInverse">#e2e3dc</item>
-        <item name="colorPrimaryInverse">#006e01</item>
     </style>
 </resources>

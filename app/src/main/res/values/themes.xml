@@ -17,13 +17,23 @@
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
 		<!-- all modes overrides -->
 		<item name="colorPrimary">?attr/colorSecondaryContainer</item>
+		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
 		<item name="colorSecondary">?attr/colorOutline</item>
+		<item name="colorOnSecondary">?attr/colorOnTertiaryContainer</item>
 		<item name="colorTertiary">?attr/colorTertiaryContainer</item>
+		<item name="colorOnTertiary">?attr/colorOnTertiaryContainer</item>
+		<item name="colorError">?attr/colorErrorContainer</item>
+		<item name="colorOnError">?attr/colorOnErrorContainer</item>
+
 		<item name="android:colorPrimary">?attr/colorPrimary</item>
 		<item name="android:colorSecondary">?attr/colorSecondary</item>
-		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
 		<item name="colorPrimaryDark">?attr/colorSecondary</item>
 		<item name="android:background">?attr/colorSurface</item> <!-- for compatibility with older Androids -->
+		<item name="android:colorBackground">?attr/colorSurface</item>
+		<item name="colorOnBackground">?attr/colorOnSurface</item>
+		<item name="colorSurfaceInverse">?attr/colorOnSurface</item>
+		<item name="colorOnSurfaceInverse">?attr/colorSurface</item>
+		<item name="colorPrimaryInverse">?attr/colorOnPrimary</item>
 		<item name="colorAccent">?attr/colorSecondary</item> <!-- for compatibility with older Androids -->
 
 		<!-- light mode specific colors -->

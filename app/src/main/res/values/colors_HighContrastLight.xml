@@ -42,18 +42,5 @@
 		<!-- Even numbered box (editable cells): text and background  -->
 		<item name="colorOnSurfaceVariant">?attr/colorOnSurface</item>
 		<item name="colorSurfaceVariant">@android:color/transparent</item> <!-- transparent disables even/non-even difference -->
-
-		<!-- Other material colors -->
-		<item name="colorSecondary">#3c6841</item>
-		<item name="colorOnSecondary">#ffffff</item>
-		<item name="colorTertiary">#ccccff</item>
-		<item name="colorOnTertiary">#000000</item>
-		<item name="colorError">#ba1a1a</item>
-		<item name="colorOnError">#ffffff</item>
-		<item name="android:colorBackground">#fcfcfc</item>
-		<item name="colorOnBackground">#1b1b1b</item>
-		<item name="colorOnSurfaceInverse">#f1f1f1</item>
-		<item name="colorSurfaceInverse">#303030</item>
-		<item name="colorPrimaryInverse">#c6c6c6</item>
 	</style>
 </resources>
