@@ -298,8 +298,8 @@ object ThemeUtils {
 			settings.customColors(isLightTheme).colorLine
 		)
 		val tertiaryDistance = getColorDistance(
-			getContextThemeColor(themeWrapper, Colors.TOUCHED_BACKGROUND.attr),
-			settings.customColors(isLightTheme).colorTouchedBackground
+			getContextThemeColor(themeWrapper, Colors.GIVEN_VALUE_BACKGROUND.attr),
+			settings.customColors(isLightTheme).colorGivenValueBackground
 		)
 
 		return 4 * primaryDistance + 2 * secondaryDistance + tertiaryDistance
@@ -308,7 +308,8 @@ object ThemeUtils {
 	private fun getColorDistance(color1: Int, color2: Int): Float {
 		val hsl1 = HSL(color1).colorAsHSL
 		val hsl2 = HSL(color2).colorAsHSL
-		return abs (hsl1[0] - hsl2[0]) + abs(hsl1[1] - hsl2[1]) * 30f + abs(hsl1[2] - hsl2[2]) * 30f
+		// weights: the most important factor is hue distance (0-360), then lightness (0-120) and saturation (0-40)
+		return abs (hsl1[0] - hsl2[0]) + abs(hsl1[1] - hsl2[1]) * 40f + abs(hsl1[2] - hsl2[2]) * 120f
 	}
 
 	/**

@@ -23,6 +23,7 @@
 		>
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorLine"
 			android:title="@string/cell_border"
 			app:iconSpaceReserved="false"
@@ -30,6 +31,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorSectorLine"
 			android:title="@string/box_border"
 			app:iconSpaceReserved="false"
@@ -42,6 +44,7 @@
 		>
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorValueText"
 			android:title="@string/cell_value_title"
 			app:iconSpaceReserved="false"
@@ -49,6 +52,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorMarksText"
 			android:title="@string/pencil_marks_text"
 			app:iconSpaceReserved="false"
@@ -56,6 +60,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorBackground"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -68,6 +73,7 @@
 		>
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorGivenValueText"
 			android:title="@string/cell_value_title"
 			app:iconSpaceReserved="false"
@@ -75,6 +81,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorGivenValueBackground"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -88,6 +95,7 @@
 		>
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorTouchedText"
 			android:title="@string/cell_value_title"
 			app:iconSpaceReserved="false"
@@ -95,6 +103,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorTouchedMarksText"
 			android:title="@string/pencil_marks_text"
 			app:iconSpaceReserved="false"
@@ -102,6 +111,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorTouchedBackground"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -115,6 +125,7 @@
 		>
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorSelectedBackground"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -128,6 +139,7 @@
 		>
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorHighlightedText"
 			android:title="@string/cell_value_title"
 			app:iconSpaceReserved="false"
@@ -135,6 +147,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorHighlightedBackground"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -142,6 +155,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorHighlightedMarksText"
 			android:title="@string/pencil_marks_text"
 			app:iconSpaceReserved="false"
@@ -149,6 +163,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorHighlightedMarksBackground"
 			android:title="@string/pencil_marks_background"
 			app:iconSpaceReserved="false"
@@ -163,6 +178,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorTextError"
 			android:title="@string/cell_value_title"
 			app:iconSpaceReserved="false"
@@ -170,6 +186,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:key="custom_dark_theme_colorBackgroundError"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -193,6 +210,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenText"
 			android:title="@string/cell_value_title"
@@ -201,6 +219,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenMarksText"
 			android:title="@string/pencil_marks_text"
@@ -209,6 +228,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenBackground"
 			android:title="@string/background"
@@ -217,6 +237,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenGivenValueText"
 			android:title="@string/even_box_given_cell_value"
@@ -225,6 +246,7 @@
 
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
+			hexValue="true"
 			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenGivenValueBackground"
 			android:title="@string/even_box_given_cell_background"
