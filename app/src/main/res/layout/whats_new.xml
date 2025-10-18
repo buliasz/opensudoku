@@ -34,7 +34,7 @@
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
 			android:gravity="center_horizontal"
-			android:text="4.5.4-beta"
+			android:text="4.5.5-beta"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText"
 			/>
