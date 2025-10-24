@@ -103,7 +103,7 @@ dependencies {
 	implementation("org.opencv:opencv:4.12.0") // camera view
 	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
 
-	testImplementation("org.jetbrains.kotlin:kotlin-test:2.2.20")
+	testImplementation("org.jetbrains.kotlin:kotlin-test:2.2.21")
 	testImplementation("io.kotest:kotest-assertions-core:6.0.4")
 
 	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")
