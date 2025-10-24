@@ -489,6 +489,11 @@
     <string name="hint_strategy_simple_coloring_type_2_cellgroup_b"> ⊞ Cell group B ➠ %1$s</string>
     <string name="hint_strategy_simple_coloring_type_2_cellgroup_a_false"> ⊞ Cell group A is FALSE</string>
     <string name="hint_strategy_simple_coloring_type_2_cellgroup_b_false"> ⊞ Cell group B is FALSE</string>
+	<string name="hint_strategy_xy_chain">XY-Chain</string>
+	<string name="hint_strategy_xy_chain_loop">XY-Chain-Loop</string>
+	<string name="hint_strategy_xy_chain_start"> ⊞ Start ➠ %1$s</string>
+	<string name="hint_strategy_xy_chain_cells"> ⊞ Cells ➠ %1$s</string>
+	<string name="hint_strategy_xy_chain_candidates"> ⊞ Candidates ➠ %1$s</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>

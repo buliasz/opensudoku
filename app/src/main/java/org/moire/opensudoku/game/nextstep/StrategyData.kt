@@ -64,6 +64,8 @@ enum class StrategyIds() {
 	BASIC_FISH_3N_SWORDFISH,
 	XY_WING,
 	XYZ_WING,
+	XY_CHAIN,
+	XY_CHAIN_LOOP,
 	BUG1,
 	UNIQUE_RECTANGLE_TYPE_1,
 	UNIQUE_RECTANGLE_TYPE_1M,
@@ -141,6 +143,8 @@ enum class StrategyIds() {
 			BASIC_FISH_3N_SWORDFISH -> context.getString(R.string.hint_strategy_fish_basic_3n)
 			XY_WING -> context.getString(R.string.hint_strategy_xy_wing)
 			XYZ_WING -> context.getString(R.string.hint_strategy_xyz_wing)
+			XY_CHAIN -> context.getString(R.string.hint_strategy_xy_chain)
+			XY_CHAIN_LOOP -> context.getString(R.string.hint_strategy_xy_chain_loop)
 			BUG1 -> context.getString(R.string.hint_strategy_bug1)
 			UNIQUE_RECTANGLE_TYPE_1 -> context.getString(R.string.hint_strategy_unique_rectangle_type_1)
 			UNIQUE_RECTANGLE_TYPE_1M -> context.getString(R.string.hint_strategy_unique_rectangle_type_1m)

@@ -30,7 +30,7 @@ class NextStepChuteRemotePair(
 		return checkForChuteRemotePair()
 	}
 
-	/*** Strategy: Chute Remote Pair
+	/** Strategy: Chute Remote Pair
 	 *
 	 * ** Chute Remote Pair
 	 *
