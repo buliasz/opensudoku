@@ -267,13 +267,11 @@ abstract class NextStep( private val context: Context ) {
 		val actionCandidates = nextStepActionRemoveCandidates.keys.sorted()
 		for (actionCandidate in actionCandidates)
 		{
+			var actionCells = nextStepActionRemoveCandidates[actionCandidate]!!.toList()
+			actionCells = actionCells.sortedWith(compareBy(Cell::rowIndex, Cell::columnIndex))
 			text += context.getString(
 				R.string.hint_remove_candidate_from,
-				"{$actionCandidate}",
-				getCellsGridAddress(
-					nextStepActionRemoveCandidates[actionCandidate]!!
-						.toList()
-				)
+				"{$actionCandidate}",	getCellsGridAddress(actionCells)
 			)
 			if (actionCandidate != actionCandidates.last()) {
 				text += "\n"
