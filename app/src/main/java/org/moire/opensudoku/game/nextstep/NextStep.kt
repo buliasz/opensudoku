@@ -75,6 +75,8 @@
  * 	- Swordfish -> Fish Basic Group with size 3
  * 	- XY-Wing
  * 	- XYZ-Wing
+ * 	- XY-Chain
+ * 	- XY-Chain-Loop
  * 	- BUG+1
  * 	- Unique Rectangle Type 1,1- | 2 | 3 | 4,4- | 5,5+ | 6 | 7
  * 	- Jellyfish -> Fish Basic Group with size 4
@@ -287,6 +289,7 @@ abstract class NextStep( private val context: Context ) {
 	 */
 	companion object {
 
+
 		/** getBoardBiValues
 		 *
 		 * This function return a list of all BI-Values that the cells of board contains.
@@ -305,6 +308,27 @@ abstract class NextStep( private val context: Context ) {
 			}
 			return allBiValues.toSet().toList()
 		}
+
+
+		/** getBoardBiValueCells
+		 *
+		 * This function return a list of all BI-Value cells that board contains.
+		 * - the cell is unsolved
+		 * - the cell contains only to candidates
+		 *
+		 */
+		fun getBoardBiValueCells(board: SudokuBoard): List<Cell> {
+			val allBiValueCells = mutableListOf<Cell>()
+			forRow@ for ( row in board.getHousesRows()) {
+				forCellInRow@ for (cell in row.cells) {
+					if (cell.value != 0) continue@forCellInRow
+					if (cell.primaryMarks.marksValues.size != 2) continue@forCellInRow
+					allBiValueCells.add(cell)
+				}
+			}
+			return allBiValueCells.toList()
+		}
+
 
 		fun getCellsGridAddress(cells: List<Cell>): String {
 			val cellAdrList = ArrayList<String>()
