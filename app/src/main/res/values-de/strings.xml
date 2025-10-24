@@ -121,7 +121,7 @@
     <string name="difficulty_easy">Leicht</string>
     <string name="current_developers_label">Open Sudoku Autoren (seit v.4)</string>
     <string name="enable_double_marks">Zwei Kandidatenlisten je Zelle</string>
-    <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten. Die Haupt-Kandidatenliste wird in der mittleren Zeile und die Zusatz-Kandidatenliste wird in der oberen und unteren Zeile der Zelle angezeigt.</string>
+    <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten, die Haupt-und die Zusatz-Kandidatenliste.</string>
     <string name="fill_in_valid_marks_summary">Menüpunkt \"Gültige Haupt-Kandidaten eintragen\" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
@@ -484,4 +484,13 @@
     <string name="no">Nein</string>
     <string name="yes">Ja</string>
     <string name="ask_me_later">Frag mich später</string>
+    <string name="hint_strategy_xy_chain">XY-Chain (XY-Kette)</string>
+    <string name="hint_strategy_xy_chain_loop">XY-Chain-Loop (XY-Kette-Schleife)</string>
+    <string name="hint_strategy_xy_chain_start">⊞ Start ➠ %1$s</string>
+    <string name="hint_strategy_xy_chain_cells">⊞ Zellen ➠ %1$s</string>
+    <string name="hint_strategy_xy_chain_candidates">⊞ Kandidaten ➠ %1$s</string>
+    <string name="do_you_want_to_restore_the_old_colors">Es scheint, dass Sie sowohl alte als auch neue benutzerdefinierte Farben gespeichert haben. Möchten Sie die neuen Farben durch die alten Farben ersetzen, die vor Version 4.5.0 gespeichert wurden?</string>
+    <string name="single_pencil_marks">nur eine Kandidatenliste</string>
+    <string name="double_pencil_marks_with_corner">zwei Kandidatenlisten (die zweite Liste in den Ecken)</string>
+    <string name="double_pencil_marks_with_positional">zwei Kandidatenlisten (die erste Liste in den Ecken)</string>
 </resources>
