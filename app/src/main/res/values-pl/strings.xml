@@ -501,4 +501,9 @@
     <string name="single_pencil_marks">Pojedyncze adnotacje</string>
     <string name="double_pencil_marks_with_corner">Podwójne adnotacje, dodatkowe w narożnikach</string>
     <string name="double_pencil_marks_with_positional">Podwójne adnotacje, dodatkowe pozycyjne</string>
+    <string name="hint_strategy_xy_chain">Łańcuch-XY</string>
+    <string name="hint_strategy_xy_chain_loop">Zamknięty-Łańcuch-XY</string>
+    <string name="hint_strategy_xy_chain_start">⊞ Start ➠ %1$s</string>
+    <string name="hint_strategy_xy_chain_cells">⊞Komórki ➠ %1$s</string>
+    <string name="hint_strategy_xy_chain_candidates">⊞Kandydaci ➠ %1$s</string>
 </resources>
