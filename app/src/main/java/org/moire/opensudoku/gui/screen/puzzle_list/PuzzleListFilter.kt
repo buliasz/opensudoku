@@ -33,5 +33,5 @@ class PuzzleListFilter(context: Context) {
 		return visibleStates.joinToString(", ")
 	}
 
-	val anyActive get() = showStateNotStarted || showStatePlaying || showStateCompleted
+	val anyActive get() = !showStateNotStarted || !showStatePlaying || !showStateCompleted
 }
