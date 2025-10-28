@@ -16,25 +16,11 @@
 
 	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
 		<!-- all modes overrides -->
-		<item name="colorPrimary">?attr/colorSecondaryContainer</item>
-		<item name="colorOnPrimary">?attr/colorOnSecondaryContainer</item>
-		<item name="colorSecondary">?attr/colorOutline</item>
-		<item name="colorOnSecondary">?attr/colorOnTertiaryContainer</item>
-		<item name="colorTertiary">?attr/colorTertiaryContainer</item>
-		<item name="colorOnTertiary">?attr/colorOnTertiaryContainer</item>
-		<item name="colorError">?attr/colorErrorContainer</item>
-		<item name="colorOnError">?attr/colorOnErrorContainer</item>
+		<!-- colorPrimary: is defined in each theme, it is also used for example for selected theme indicator -->
+		<item name="colorSecondary">?attr/colorPrimary</item> <!-- e.g. settings section titles -->
 
-		<item name="android:colorPrimary">?attr/colorPrimary</item>
-		<item name="android:colorSecondary">?attr/colorSecondary</item>
-		<item name="colorPrimaryDark">?attr/colorSecondary</item>
+		<item name="colorPrimaryDark">?attr/colorOutline</item> <!-- this one is used for the system status bar -->
 		<item name="android:background">?attr/colorSurface</item> <!-- for compatibility with older Androids -->
-		<item name="android:colorBackground">?attr/colorSurface</item>
-		<item name="colorOnBackground">?attr/colorOnSurface</item>
-		<item name="colorSurfaceInverse">?attr/colorOnSurface</item>
-		<item name="colorOnSurfaceInverse">?attr/colorSurface</item>
-		<item name="colorPrimaryInverse">?attr/colorOnPrimary</item>
-		<item name="colorAccent">?attr/colorSecondary</item> <!-- for compatibility with older Androids -->
 
 		<!-- light mode specific colors -->
 		<item name="android:textColor">@color/dimmable_black</item>
@@ -53,7 +39,6 @@
 
 	<style name="myPopupHeader" parent="TextAppearance.AppCompat.Widget.PopupMenu.Header">
 		<item name="android:textSize">17sp</item>
-		<item name="android:textColor">?attr/colorOnPrimaryContainer</item>
 	</style>
 
 	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
@@ -62,7 +47,7 @@
 	</style>
 
 	<style name="AppTheme.TextButton" parent="Widget.Material3.Button.TextButton.Dialog">
-		<item name="android:textColor">?attr/colorOnPrimary</item>
-		<item name="backgroundTint">?attr/colorPrimary</item>
+		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+		<item name="backgroundTint">?attr/colorSecondaryContainer</item>
 	</style>
 </resources>

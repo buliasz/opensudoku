@@ -18,11 +18,19 @@
 
         <!-- Editable cells: text and background -->
         <item name="colorOnSurface">#fdfdfd</item>
-        <item name="colorSurface">#616161</item>
+        <item name="colorSurface">#515151</item>
 
         <!-- Not editable cells: text and background -->
         <item name="colorOnPrimaryContainer">#fdfdfd</item>
-        <item name="colorPrimaryContainer">#536373</item>
+        <item name="colorPrimaryContainer">#585F64</item>
+
+        <!-- Highlighted cells: text and background -->
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorSecondaryContainer">#5C837F</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#87BDB8</item>
 
         <!-- Touched cells highlighting: text and background -->
         <item name="colorOnTertiaryContainer">#ffffff</item>
@@ -30,10 +38,6 @@
 
         <!-- Selected cell (color of the selection frame) -->
         <item name="colorSurfaceBright">#00FFDF</item>
-
-        <!-- Highlighted cells: text and background -->
-        <item name="colorOnSecondaryContainer">#ffffff</item>
-        <item name="colorSecondaryContainer">#5C837F</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>

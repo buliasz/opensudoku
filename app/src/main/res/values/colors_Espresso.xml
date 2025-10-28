@@ -14,26 +14,30 @@
 <resources>
     <style name="AppTheme.Espresso">
         <!-- Grid lines (sector and cell) -->
-        <item name="colorOutline">#d7ccc8</item>
+        <item name="colorOutline">#432712</item>
 
         <!-- Editable cells: text and background -->
-        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorOnSurface">#cccccc</item>
         <item name="colorSurface">#000000</item>
 
         <!-- Not editable cells: text and background -->
-        <item name="colorOnPrimaryContainer">#ffffff</item>
-        <item name="colorPrimaryContainer">#3e2723</item>
-
-        <!-- Touched cells highlighting: text and background -->
-        <item name="colorOnTertiaryContainer">#000000</item>
-        <item name="colorTertiaryContainer">#CC9B60</item>
-
-        <!-- Selected cell (color of the selection frame) -->
-        <item name="colorSurfaceBright">#FFFC85</item>
+        <item name="colorOnPrimaryContainer">#cccccc</item>
+        <item name="colorPrimaryContainer">#2F1A13</item>
 
         <!-- Highlighted cells: text and background -->
         <item name="colorOnSecondaryContainer">#ffffff</item>
-        <item name="colorSecondaryContainer">#B3813B</item>
+        <item name="colorSecondaryContainer">#6D4111</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#8C5316</item>
+
+        <!-- Touched cells highlighting: text and background -->
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorTertiaryContainer">#543114</item>
+
+        <!-- Selected cell (color of the selection frame) -->
+        <item name="colorSurfaceBright">#FFFC85</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>

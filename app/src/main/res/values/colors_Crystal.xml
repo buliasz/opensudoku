@@ -24,16 +24,20 @@
 		<item name="colorOnPrimaryContainer">#000000</item>
 		<item name="colorPrimaryContainer">#e1f5fe</item>
 
+		<!-- Highlighted cells: text and background -->
+		<item name="colorOnSecondaryContainer">#000000</item>
+		<item name="colorSecondaryContainer">#81d4fa</item>
+
+		<!-- Highlighted marks: text and background -->
+		<item name="colorOnPrimary">#000000</item>
+		<item name="colorPrimary">#4D9DC1</item>
+
 		<!-- Touched cells highlighting: text and background -->
 		<item name="colorOnTertiaryContainer">#ffffff</item>
 		<item name="colorTertiaryContainer">#0066B4</item>
 
 		<!-- Selected cell (color of the selection frame) -->
 		<item name="colorSurfaceBright">#d500f9</item>
-
-		<!-- Highlighted cells: text and background -->
-		<item name="colorOnSecondaryContainer">#000000</item>
-		<item name="colorSecondaryContainer">#81d4fa</item>
 
 		<!-- Invalid value cells: text and background -->
 		<item name="colorOnErrorContainer">#410002</item>

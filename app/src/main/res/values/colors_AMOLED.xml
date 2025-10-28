@@ -14,15 +14,23 @@
 <resources>
     <style name="AppTheme.AMOLED">
         <!-- Grid lines (sector and cell) -->
-        <item name="colorOutline">#49b7ac</item>
+        <item name="colorOutline">#378981</item>
 
         <!-- Editable cells: text and background -->
-        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorOnSurface">#cccccc</item>
         <item name="colorSurface">#000000</item>
 
         <!-- Not editable cells: text and background -->
-        <item name="colorOnPrimaryContainer">#c7c6c6</item>
-        <item name="colorPrimaryContainer">#000000</item>
+        <item name="colorOnPrimaryContainer">#cccccc</item>
+        <item name="colorPrimaryContainer">#003848</item>
+
+        <!-- Highlighted cells: text and background -->
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorSecondaryContainer">#166F71</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#21A5A9</item>
 
         <!-- Touched cells highlighting: text and background -->
         <item name="colorOnTertiaryContainer">#ffffff</item>
@@ -30,10 +38,6 @@
 
         <!-- Selected cell (color of the selection frame) -->
         <item name="colorSurfaceBright">#00FFF5</item>
-
-        <!-- Highlighted cells: text and background -->
-        <item name="colorOnSecondaryContainer">#ffffff</item>
-        <item name="colorSecondaryContainer">#166F71</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>

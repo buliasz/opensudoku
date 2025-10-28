@@ -14,26 +14,30 @@
 <resources>
     <style name="AppTheme.MidnightBlue">
         <!-- Grid lines (sector and cell) -->
-        <item name="colorOutline">#7986cb</item>
+        <item name="colorOutline">#4555A6</item>
 
         <!-- Editable cells: text and background -->
-        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorOnSurface">#cccccc</item>
         <item name="colorSurface">#000000</item>
 
         <!-- Not editable cells: text and background -->
-        <item name="colorOnPrimaryContainer">#ffffff</item>
-        <item name="colorPrimaryContainer">#1a237e</item>
+        <item name="colorOnPrimaryContainer">#cccccc</item>
+        <item name="colorPrimaryContainer">#151D6D</item>
+
+        <!-- Highlighted cells: text and background -->
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorSecondaryContainer">#0256A4</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#0356E5</item>
 
         <!-- Touched cells highlighting: text and background -->
-        <item name="colorOnTertiaryContainer">#000000</item>
-        <item name="colorTertiaryContainer">#3AB4DB</item>
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorTertiaryContainer">#2D077A</item>
 
         <!-- Selected cell (color of the selection frame) -->
         <item name="colorSurfaceBright">#97DCFF</item>
-
-        <!-- Highlighted cells: text and background -->
-        <item name="colorOnSecondaryContainer">#000000</item>
-        <item name="colorSecondaryContainer">#039be5</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>

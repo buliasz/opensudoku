@@ -13,6 +13,9 @@
 
 <resources>
 	<style name="AppTheme.Sunrise">
+		<!-- Grid lines (sector and cell) -->
+		<item name="colorOutline">#CE4416</item>
+
 		<!-- Editable cells: text, marks and background -->
 		<item name="colorOnSurface">#000000</item>
 		<item name="colorSurface">#ffffff</item>
@@ -21,16 +24,20 @@
 		<item name="colorOnPrimaryContainer">#000000</item>
 		<item name="colorPrimaryContainer">#fff3e0</item>
 
+		<!-- Highlighted cells: text and background -->
+		<item name="colorOnSecondaryContainer">#000000</item>
+		<item name="colorSecondaryContainer">#EF9584</item>
+
+		<!-- Highlighted marks: text and background -->
+		<item name="colorOnPrimary">#000000</item>
+		<item name="colorPrimary">#D55431</item>
+
 		<!-- Touched cells highlighting: text and background -->
-		<item name="colorOnTertiaryContainer">#ffffff</item>
-		<item name="colorTertiaryContainer">#831C52</item>
+		<item name="colorOnTertiaryContainer">#000000</item>
+		<item name="colorTertiaryContainer">#E4B0CB</item>
 
 		<!-- Selected cell (color of the selection frame) -->
 		<item name="colorSurfaceBright">#F22972</item>
-
-		<!-- Highlighted cells: text and background -->
-		<item name="colorOnSecondaryContainer">#000000</item>
-		<item name="colorSecondaryContainer">#f69988</item>
 
 		<!-- Invalid value cells: text and background -->
 		<item name="colorOnErrorContainer">#410002</item>
@@ -39,8 +46,5 @@
 		<!-- Even numbered box (editable cells): text and background  -->
 		<item name="colorOnSurfaceVariant">?attr/colorOnSurface</item>
 		<item name="colorSurfaceVariant">@android:color/transparent</item> <!-- transparent disables even/non-even difference -->
-
-		<!-- Grid lines (sector and cell) -->
-		<item name="colorOutline">#ff9800</item>
 	</style>
 </resources>

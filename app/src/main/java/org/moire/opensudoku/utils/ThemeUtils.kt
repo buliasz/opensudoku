@@ -62,8 +62,8 @@ enum class Colors(val suffix: String, val attr: Int) {
 	// Highlighted cells: text, marks and background
 	HIGHLIGHTED_TEXT("HighlightedText", mattr.colorOnSecondaryContainer),
 	HIGHLIGHTED_BACKGROUND("HighlightedBackground", mattr.colorSecondaryContainer),
-	HIGHLIGHTED_MARKS_TEXT("HighlightedMarksText", mattr.colorOnSecondaryContainer),
-	HIGHLIGHTED_MARKS_BACKGROUND("HighlightedMarksBackground", mattr.colorSecondaryContainer),
+	HIGHLIGHTED_MARKS_TEXT("HighlightedMarksText", mattr.colorOnPrimary),
+	HIGHLIGHTED_MARKS_BACKGROUND("HighlightedMarksBackground", android.R.attr.colorPrimary),
 
 	// Invalid value cells: text and background
 	TEXT_ERROR("TextError", mattr.colorOnErrorContainer),
@@ -291,25 +291,33 @@ object ThemeUtils {
 
 		val primaryDistance = getColorDistance(
 			getContextThemeColor(themeWrapper, Colors.HIGHLIGHTED_BACKGROUND.attr),
-			settings.customColors(isLightTheme).colorHighlightedBackground
+			settings.customColors(isLightTheme).colorHighlightedBackground,
+			isLightTheme
 		)
 		val secondaryDistance = getColorDistance(
 			getContextThemeColor(themeWrapper, Colors.LINE.attr),
-			settings.customColors(isLightTheme).colorLine
+			settings.customColors(isLightTheme).colorLine,
+			isLightTheme
 		)
 		val tertiaryDistance = getColorDistance(
 			getContextThemeColor(themeWrapper, Colors.GIVEN_VALUE_BACKGROUND.attr),
-			settings.customColors(isLightTheme).colorGivenValueBackground
+			settings.customColors(isLightTheme).colorGivenValueBackground,
+			isLightTheme
 		)
 
 		return 4 * primaryDistance + 2 * secondaryDistance + tertiaryDistance
 	}
 
-	private fun getColorDistance(color1: Int, color2: Int): Float {
-		val hsl1 = HSL(color1).colorAsHSL
-		val hsl2 = HSL(color2).colorAsHSL
+	private fun getColorDistance(themeColor: Int, customColor: Int, isLightTheme: Boolean): Float {
+		val themeHSL = HSL(themeColor).colorAsHSL
+		val customHSL = HSL(customColor).colorAsHSL
+		var lightnessDiff = abs(themeHSL[2] - customHSL[2])
+		if ((isLightTheme && themeHSL[2] < customHSL[2]) || (!isLightTheme && themeHSL[2] > customHSL[2])) {
+			lightnessDiff *= 2 // for dark theme lighter color makes more difference
+		}
+
 		// weights: the most important factor is hue distance (0-360), then lightness (0-120) and saturation (0-40)
-		return abs (hsl1[0] - hsl2[0]) + abs(hsl1[1] - hsl2[1]) * 40f + abs(hsl1[2] - hsl2[2]) * 120f
+		return abs (themeHSL[0] - customHSL[0]) + abs(themeHSL[1] - customHSL[1]) * 40f + lightnessDiff * 120f
 	}
 
 	/**
