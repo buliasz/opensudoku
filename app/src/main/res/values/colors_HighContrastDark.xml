@@ -14,7 +14,7 @@
 <resources>
     <style name="AppTheme.HighContrastDark">
         <!-- Grid lines (sector and cell) -->
-        <item name="colorOutline">#ffffff</item>
+        <item name="colorOutline">#666666</item>
 
         <!-- Editable cells: text and background -->
         <item name="colorOnSurface">#ffffff</item>
@@ -22,18 +22,22 @@
 
         <!-- Not editable cells: text and background -->
         <item name="colorOnPrimaryContainer">#ffffff</item>
-        <item name="colorPrimaryContainer">#353535</item>
-
-        <!-- Touched cells highlighting: text and background -->
-        <item name="colorOnTertiaryContainer">#ffffff</item>
-        <item name="colorTertiaryContainer">#3E3E80</item>
-
-        <!-- Selected cell (color of the selection frame) -->
-        <item name="colorSurfaceBright">#FFE93A</item>
+        <item name="colorPrimaryContainer">#282828</item>
 
         <!-- Highlighted cells: text and background -->
         <item name="colorOnSecondaryContainer">#ffffff</item>
         <item name="colorSecondaryContainer">#124912</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#248C24</item>
+
+        <!-- Touched cells highlighting: text and background -->
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorTertiaryContainer">#313168</item>
+
+        <!-- Selected cell (color of the selection frame) -->
+        <item name="colorSurfaceBright">#FFE93A</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>

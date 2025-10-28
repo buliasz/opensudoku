@@ -17,23 +17,27 @@
         <item name="colorOutline">#dd191d</item>
 
         <!-- Editable cells: text and background -->
-        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorOnSurface">#cccccc</item>
         <item name="colorSurface">#000000</item>
 
         <!-- Not editable cells: text and background -->
-        <item name="colorOnPrimaryContainer">#ffffff</item>
+        <item name="colorOnPrimaryContainer">#cccccc</item>
         <item name="colorPrimaryContainer">#400000</item>
-
-        <!-- Touched cells highlighting: text and background -->
-        <item name="colorOnTertiaryContainer">#ffffff</item>
-        <item name="colorTertiaryContainer">#B13C60</item>
-
-        <!-- Selected cell (color of the selection frame) -->
-        <item name="colorSurfaceBright">#FD75A0</item>
 
         <!-- Highlighted cells: text and background -->
         <item name="colorOnSecondaryContainer">#ffffff</item>
         <item name="colorSecondaryContainer">#b0120a</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#D3160D</item>
+
+        <!-- Touched cells highlighting: text and background -->
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorTertiaryContainer">#710A2A</item>
+
+        <!-- Selected cell (color of the selection frame) -->
+        <item name="colorSurfaceBright">#FD75A0</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>

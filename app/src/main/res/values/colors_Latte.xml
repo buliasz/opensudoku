@@ -14,7 +14,7 @@
 <resources>
 	<style name="AppTheme.Latte">
 		<!-- Grid lines (sector and cell) -->
-		<item name="colorOutline">#d7ccc8</item>
+		<item name="colorOutline">#955423</item>
 
 		<!-- Editable cells: text and background -->
 		<item name="colorOnSurface">#000000</item>
@@ -24,16 +24,20 @@
 		<item name="colorOnPrimaryContainer">#000000</item>
 		<item name="colorPrimaryContainer">#fffde7</item>
 
+		<!-- Highlighted cells: text and background -->
+		<item name="colorOnSecondaryContainer">#000000</item>
+		<item name="colorSecondaryContainer">#E68A49</item>
+
+		<!-- Highlighted marks: text and background -->
+		<item name="colorOnPrimary">#000000</item>
+		<item name="colorPrimary">#D77834</item>
+
 		<!-- Touched cells highlighting: text and background -->
-		<item name="colorOnTertiaryContainer">#ffffff</item>
-		<item name="colorTertiaryContainer">#6d4c41</item>
+		<item name="colorOnTertiaryContainer">#000000</item>
+		<item name="colorTertiaryContainer">#BF8864</item>
 
 		<!-- Selected cell (color of the selection frame) -->
 		<item name="colorSurfaceBright">#432D24</item>
-
-		<!-- Highlighted cells: text and background -->
-		<item name="colorOnSecondaryContainer">#000000</item>
-		<item name="colorSecondaryContainer">#bd6c33</item>
 
 		<!-- Invalid value cells: text and background -->
 		<item name="colorOnErrorContainer">#410002</item>

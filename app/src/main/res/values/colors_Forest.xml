@@ -14,23 +14,27 @@
 <resources>
     <style name="AppTheme.Forest">
         <!-- Editable cells: text and background -->
-        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorOnSurface">#cccccc</item>
         <item name="colorSurface">#000000</item>
 
         <!-- Not editable cells: text and background -->
-        <item name="colorOnPrimaryContainer">#ffffff</item>
-        <item name="colorPrimaryContainer">#0d5302</item>
+        <item name="colorOnPrimaryContainer">#cccccc</item>
+        <item name="colorPrimaryContainer">#073500</item>
+
+        <!-- Highlighted cells: text and background -->
+        <item name="colorOnSecondaryContainer">#ffffff</item>
+        <item name="colorSecondaryContainer">#2F872F</item>
+
+        <!-- Highlighted marks: text and background -->
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimary">#38A638</item>
 
         <!-- Touched cells highlighting: text and background -->
-        <item name="colorOnTertiaryContainer">#000000</item>
-        <item name="colorTertiaryContainer">#95D331</item>
+        <item name="colorOnTertiaryContainer">#ffffff</item>
+        <item name="colorTertiaryContainer">#015720</item>
 
         <!-- Selected cell (color of the selection frame) -->
         <item name="colorSurfaceBright">#65FF65</item>
-
-        <!-- Highlighted cells: text and background -->
-        <item name="colorOnSecondaryContainer">#000000</item>
-        <item name="colorSecondaryContainer">#42bd41</item>
 
         <!-- Invalid value cells: text and background -->
         <item name="colorOnErrorContainer">#ffb4ab</item>
