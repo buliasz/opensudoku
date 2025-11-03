@@ -14,8 +14,8 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar Sudoku</string>
     <string name="version">Versão %s</string>
-    <string name="current_developers_label">Desenvolvedor Atual</string>
-    <string name="old_developers_label">Desenvolvedor Anterior</string>
+    <string name="current_developers_label">Autor do Open Sudoku (desde a versão 4)</string>
+    <string name="old_developers_label">Autores anteriores</string>
     <string name="localization_contributors_label">Colaboradores das Traduções</string>
     <string name="close">Fechar</string>
     <string name="clear">Limpar</string>
@@ -53,7 +53,7 @@
     <string name="reset_puzzle_confirm">Quer realmente resetar o jogo selecionado?</string>
     <string name="reset_puzzle">Resetar jogo</string>
     <string name="delete_puzzle">Excluir jogo</string>
-    <string name="filter_active">Filtrar: %s</string>
+    <string name="filter_active">Mostrando apenas: %s</string>
     <string name="undo">Desfazer</string>
     <string name="clear_all_marks">Limpar todas as anotações</string>
     <string name="fill_in_valid_marks">Preencher anotação</string>
@@ -67,11 +67,11 @@
     <string name="settings">Configurações</string>
     <string name="game_settings">Configurações do jogo</string>
     <string name="board_view_settings">Ajudantes de Jogo</string>
-    <string name="highlight_directly_wrong_values">Destacar valores errados</string>
-    <string name="highlight_indirectly_wrong_values">Realçar valores indiretamente errados</string>
+    <string name="highlight_directly_wrong_values">Apenas valores que violam diretamente as regras do Sudoku.</string>
+    <string name="highlight_indirectly_wrong_values">Valores que não correspondem à solução final</string>
     <string name="highlight_wrong_values_summary">Realce valores que não correspondem à solução final do quebra-cabeça (as notas são ignoradas).
 	</string>
-    <string name="input_methods">Modos de Entrada</string>
+    <string name="input_methods">Configurações de entrada</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Inserir ao tocar</string>
     <string name="select_on_tap">Selecione ao tocar</string>
@@ -86,15 +86,15 @@
     <string name="that_is_all">Isso é tudo</string>
     <string name="first_run_hint">Existem vários modos de entrada no jogo. A fim de ajudar a se familiarizar com isso, várias dicas serão mostradas ao entrar no jogo. Você pode desabilitar estas dicas nas configurações.</string>
     <string name="im_popup_hint">Você está agora no modo de entrada <i>Popup</i>. Pressione qualquer célula para editar seu conteúdo. Observe o botão no canto inferior direito que alterna entre os modos de entrada.</string>
-    <string name="im_insert_on_tap_hint">Você está agora no modo de entrada <i>Número Simples</i>. Pressione um botão numérico e escolha qualquer célula para preencher com o número selecionado. Pressione o botão com um <i>Lápis</i> para editar a observação da célula.</string>
-    <string name="im_select_on_tap_hint">Você está agora no modo de entrada <i>Teclado</i>. Os botões agem como um teclado numérico padrão. Pressione o botão com um <i>Lápis</i> para editar a observação da célula.</string>
-    <string name="im_disable_modes_hint">Lembre-se que você não precisa usar todos os modos de entrada. Você pode desabilitá-los nas configurações. Você pode também usar o teclado e o trackball no jogo. Querendo editar as observações com o teclado, pressione o número com ALT ou SHIFT.</string>
-    <string name="help_text"><b>Controle de teclado</b> Use o trackball para navegar para a célula desejada e pressione o número no teclado para preencher com o valor. Para editar a observação da célula, pressione o número com ALT ou SHIFT. \n<b> Modos de entrada</b> Você pode alternar entre os modos de entrada usando o botão no canto inferior direito da tela. Você pode também desabilitar qualquer modo de entrada nas configurações do jogo - isso irá escondê-los totalmente. \n<b>Modo de entrada Popup</b> Uma janela popup é mostrada ao pressionar uma célula. Você pode editar o valor da célula ou da observação usando esta janela. \n<b>Modo de entrada Número Simples</b> Inicialmente selecione qualquer número pressionando-o. Então toque na célula para ter o conteúdo preenchido com o número. \n<b>Modo de entrada Teclado</b> Os botões agem como um teclado numérico padrão. \nUse o botão com um <i>Lápis</i> para alternar entre a edição do valor ou da observação.</string>
-    <string name="game">Jogo</string>
+    <string name="im_insert_on_tap_hint">Você agora está no modo de entrada <i>Inserir ao tocar na célula</i>. Primeiro, selecione qualquer tecla pressionando-a. Em seguida, toque nas células nas quais deseja aplicar a tecla selecionada. Pressione o botão de marcas de lápis para ativar a edição de marcas de lápis na célula.</string>
+    <string name="im_select_on_tap_hint">Você agora está no modo de entrada <i>Selecionar ao tocar na célula</i>. Os botões funcionam como um teclado padrão. Primeiro, você precisa selecionar a célula tocando nela e, em seguida, pressionar o botão para modificar a célula selecionada. Pressione o botão de anotações a lápis para ativar a edição das anotações a lápis da célula.</string>
+    <string name="im_disable_modes_hint">Lembre-se de que não precisa usar todos os modos de entrada. Você pode desativar qualquer um deles nas configurações do jogo. Você também pode usar o teclado e o trackball para controlar o jogo. Se quiser inserir anotações a lápis usando o teclado, pressione os números com a tecla Alt (primária) ou Shift (secundária, se ativada).</string>
+    <string name="help_text"><b>Controles do teclado</b> Use o trackball para navegar até a célula desejada e pressione um número no teclado para inserir o valor. Se quiser editar a anotação a lápis da célula, pressione o número com Alt (anotações primárias) ou Shift (anotações secundárias, se habilitado).\n\n<b>Modos de entrada</b> Você pode alternar entre vários modos de entrada usando o botão no canto inferior direito da tela. Você também pode desativar qualquer modo de entrada nas configurações do jogo; ele ficará oculto durante a partida.\n\n<b>Modo de entrada pop-up</b> Uma caixa de diálogo pop-up é exibida quando você toca na célula. Você pode editar o conteúdo da célula usando a caixa de diálogo.\n\n<b>Modo de inserção ao tocar na célula</b> Selecione qualquer tecla pressionando-a e, em seguida, toque na célula na qual deseja inserir o número selecionado.\n\n<b>Modo de seleção ao tocar na célula</b> Os botões funcionam como um teclado numérico padrão.\n\nEm qualquer modo, pressione o botão de anotações a lápis para ativar/desativar a edição das anotações a lápis da célula.</string>
+    <string name="game">Outras configurações do jogo</string>
     <string name="show_hints">Mostra dicas ao iniciar</string>
     <string name="show_hints_summary">Mostra dicas que ajudarão com os controles da aplicação.</string>
     <string name="show_time">Mostrar horário</string>
-    <string name="show_time_summary">Mostra horário durante o jogo.</string>
+    <string name="show_time_summary">Mostre o tempo durante a resolução do quebra-cabeça.</string>
     <string name="puzzle_created">Novos jogos foram salvos</string>
     <string name="puzzle_updated">Jogos foram atualizados</string>
     <string name="checking_duplicates">Verificando quebra-cabeças Sudoku existentes…</string>
@@ -118,7 +118,7 @@
     <string name="exported_num">Exportado %1$d/%2$d quebra-cabeças…</string>
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
     <string name="highlight_completed_values">Destacar números finalizados</string>
-    <string name="highlight_completed_values_summary">Destaca botões dos números que já foram usados 9 vezes.</string>
+    <string name="highlight_completed_values_summary">Destaque os botões correspondentes aos números que foram inseridos 9 vezes. Faça também os números no painel piscarem.</string>
     <string name="light_theme">Tema</string>
     <string name="select_theme">Selecionar tema</string>
     <string name="puzzles_have_been_exported">Os jogos foram exportados para %s.</string>
@@ -127,10 +127,10 @@
     <string name="difficulty_medium">Médio</string>
     <string name="difficulty_easy">Fácil</string>
     <string name="show_number_totals">Mostrar totais dos números</string>
-    <string name="show_number_totals_summary">Mostra a contagem de cada número colocado.</string>
+    <string name="show_number_totals_summary">Exibe a quantidade de cada número digitado no teclado..</string>
     <string name="what_is_new">Novidades</string>
-    <string name="enable_double_marks">Habilitar anotações do Centro</string>
-    <string name="enable_double_marks_summary">Habilita o Center Notes como um segundo tipo de anotações. Se habilitada, todas as Anotações de Canto serão exibidas na parte superior e inferior de uma célula e as Notas de Centro no meio.</string>
+    <string name="enable_double_marks">Marcas duplas de lápis</string>
+    <string name="enable_double_marks_summary">Permite dois tipos de marcas de lápis: Central (como primária) e secundária (de canto ou posicional).</string>
     <string name="fill_in_valid_marks_summary">Ativa o item de menu \"Preencher nas observações\".</string>
     <string name="set_checkpoint">Definir checkpoint</string>
     <string name="undo_to_checkpoint">Desfaz até o checkpoint</string>
@@ -290,4 +290,13 @@
     <string name="hint_level_3_title">Estratégia, valores e células</string>
     <string name="show_mistake_counter">Mostrar contador de erros</string>
     <string name="show_mistake_counter_summary">Mostrar número de inserções incorretas feitos enquanto resolver o quebra-cabeça.</string>
+    <string name="homepage_introduction">Mais informações (incluindo como reportar ideias e problemas) podem ser encontradas na página inicial do projeto:</string>
+    <string name="with_mistakes">Com erros</string>
+    <string name="with_hints">Com dicas</string>
+    <string name="unsolved">Não-resolvido</string>
+    <string name="fill_in_valid_marks_option">Opção de menu \"Preencher notas primárias válidas\"</string>
+    <string name="congrats_hints">\nDica de uso: %d pontos</string>
+    <string name="dark_theme">Tema escuro</string>
+    <string name="puzzles_have_been_exported_with_corrupted">A tarefa de exportação foi concluída, mas infelizmente %d quebra-cabeças foram corrompidos e ignorados</string>
+    <string name="corrupted_count">Jogos corrompidos %d ignorados</string>
 </resources>
