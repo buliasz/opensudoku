@@ -10,7 +10,7 @@
 - Visual keyboard improvements and fixes \[Bart Uliasz\]
 - Lots of bugfixes and improvements \[Bart Uliasz, Rainer Popella\]
 - New translation to Arabic! \[E2EEAES256\]
-- Existing translations updates \[Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Manuel Tassi, Rainer Popella, Yurt Page, zatrit\]
+- Existing translations updates \[Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Manuel Tassi, Nico, Rainer Popella, Stankendesokies, Yurt Page, zatrit\]
 
 **4.4**
 
