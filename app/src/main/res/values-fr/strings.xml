@@ -447,4 +447,25 @@
     <string name="save_logs">Télécharger les logs de débogage</string>
     <string name="logs_saved">Logs de débogage téléchargés</string>
     <string name="operation_cancelled">Opération annulée</string>
+    <string name="with_mistakes">Avec erreurs</string>
+    <string name="with_hints">Avec indices</string>
+    <string name="unsolved">Non résolus</string>
+    <string name="congrats_hints">\nUtilisation des indices : %d points</string>
+    <string name="dark_theme">Thème sombre</string>
+    <string name="dark_theme_colors_title">Couleurs du thème sombre</string>
+    <string name="pencil_marks_background">Arrière plan des notes</string>
+    <string name="custom">Personnalisé</string>
+    <string name="rating">Evaluation</string>
+    <string name="rating_puzzle">Evaluation du puzzle</string>
+    <string name="rating_puzzle_name">Evaluation du puzzle➠ %1$s</string>
+    <string name="rating_stop_after_n_steps">Le processus d\'évaluation s\'est arrêté après %1$s étapes !</string>
+    <string name="rating_used_strategies">Stratégies utilisées ➠</string>
+    <string name="cells_solved_of">%1$s cellules résolues sur %2$s</string>
+    <string name="hint_strategies_menue_item">Indice - Stratégies</string>
+    <string name="hint_strategies_dialog_title">Indice - Stratégies</string>
+    <string name="hint_strategies_dialog_header">Liste de %1$s stratégies implémentées utilisées pour l\'évaluation et pour la prochaine étape :</string>
+    <string name="hint_strategy_no_step_found">Prochaine étape introuvable</string>
+    <string name="hint_strategy_naked_group">Naked Group de taille %1$s</string>
+    <string name="hint_strategy_locked_group">Locked Group de taille %1$s</string>
+    <string name="hint_strategy_hidden_group">Hidden Group de taille %1$s</string>
 </resources>
