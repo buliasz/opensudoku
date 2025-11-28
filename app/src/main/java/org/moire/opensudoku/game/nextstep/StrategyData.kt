@@ -64,6 +64,9 @@ enum class StrategyIds() {
 	BASIC_FISH_3N_SWORDFISH,
 	XY_WING,
 	XYZ_WING,
+	X_CHAIN,
+	X_CHAIN_LOOP,
+	X_CHAIN_ONE_ENDPOINT,
 	XY_CHAIN,
 	XY_CHAIN_LOOP,
 	BUG1,
@@ -143,6 +146,9 @@ enum class StrategyIds() {
 			BASIC_FISH_3N_SWORDFISH -> context.getString(R.string.hint_strategy_fish_basic_3n)
 			XY_WING -> context.getString(R.string.hint_strategy_xy_wing)
 			XYZ_WING -> context.getString(R.string.hint_strategy_xyz_wing)
+			X_CHAIN -> context.getString(R.string.hint_strategy_x_chain)
+			X_CHAIN_LOOP -> context.getString(R.string.hint_strategy_x_chain_loop)
+			X_CHAIN_ONE_ENDPOINT -> context.getString(R.string.hint_strategy_x_chain_one_endpoint)
 			XY_CHAIN -> context.getString(R.string.hint_strategy_xy_chain)
 			XY_CHAIN_LOOP -> context.getString(R.string.hint_strategy_xy_chain_loop)
 			BUG1 -> context.getString(R.string.hint_strategy_bug1)

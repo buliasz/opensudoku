@@ -75,6 +75,9 @@
  * 	- Swordfish -> Fish Basic Group with size 3
  * 	- XY-Wing
  * 	- XYZ-Wing
+ * 	- X-Chain
+ * 	- X-Chain-Loop
+ * 	- X-Chain-One-Endpoint (or Loop-Discontinuous)
  * 	- XY-Chain
  * 	- XY-Chain-Loop
  * 	- BUG+1
@@ -98,6 +101,9 @@
  *  - Grouped X-Chains / Grouped Turbot Fishes
  *  	- Grouped Skyscraper
  *  	- Grouped 2-String Kite
+ * 	- X-Chain-One-Endpoint (Loop-Discontinuous), examples are needed for testing
+ * 		- weak links
+ * 		- different links
  *  - rectangle elimination (includes empty rectangles)
  *  - wxyz-wings extended, pivot cell with only 3 candidates
  *  - grouped 2-String Kite
@@ -310,7 +316,7 @@ abstract class NextStep( private val context: Context ) {
 
 		/** getBoardBiValueCells
 		 *
-		 * This function return a list of all BI-Value cells that board contains.
+		 * This function return a list of all BI-Value cells that the board contains.
 		 * - the cell is unsolved
 		 * - the cell contains only to candidates
 		 *

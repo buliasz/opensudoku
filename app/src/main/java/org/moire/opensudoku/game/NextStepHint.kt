@@ -47,6 +47,7 @@ import org.moire.opensudoku.game.nextstep.NextStepTurbotSkyscraper
 import org.moire.opensudoku.game.nextstep.NextStepUniqueRectangle
 import org.moire.opensudoku.game.nextstep.NextStepWXYZWing
 import org.moire.opensudoku.game.nextstep.NextStepWrongValue
+import org.moire.opensudoku.game.nextstep.NextStepXChain
 import org.moire.opensudoku.game.nextstep.NextStepXYChain
 import org.moire.opensudoku.game.nextstep.NextStepXYWing
 import org.moire.opensudoku.game.nextstep.NextStepXYZWing
@@ -174,6 +175,10 @@ class NextStepHint(private val context: Context,
 
 		// check for XYZ-Wing
 		nextStep = NextStepXYZWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for X-Chain
+		nextStep = NextStepXChain(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for XY-Chain

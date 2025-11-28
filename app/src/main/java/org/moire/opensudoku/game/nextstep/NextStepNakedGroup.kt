@@ -83,7 +83,7 @@ open class NextStepNakedGroup(
 	 */
 	protected fun checkForNakedGroup(groupSize: Int): Boolean {
 
-		if (groupSize < 2 || groupSize > 4) {
+		if (groupSize !in 2..4) {
 			error("groupSize must be between 2 and 4")
 		}
 
