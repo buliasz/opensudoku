@@ -300,7 +300,7 @@
     <string name="hint_strategy_fish_basic_3n">Swordfish (Schwertfisch)</string>
     <string name="hint_strategy_fish_basic_4n">Jellyfish (Qualle)</string>
     <string name="hint_strategy_fish_basic_5n">Starfish (Seestern)</string>
-    <string name="hint_strategy_fish_basic_7n">Leviathan</string>
+    <string name="hint_strategy_fish_basic_7n">Leviathan (Seeungeheuer)</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ BaseSet ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_6n">Whale (Wal)</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ CoverSet ➠ %1$s</string>
@@ -463,7 +463,7 @@
     <string name="hint_strategy_claiming_group">Locked Candidate Type 2 - Claiming Group with size %1$s</string>
     <string name="hint_strategy_fish_basic_group">Basic fish group with size %1$s (Fisch-Gruppe)</string>
     <string name="hint_strategy_chute_remote_pair_unknown">CRP - Chute Remote Pair (unbekannt)</string>
-    <string name="even_box_given_cell_value">Even box given cell value</string>
+    <string name="even_box_given_cell_value">Zellwert der geraden Boxen</string>
     <string name="even_box_given_cell_background">Even box given cell background</string>
     <string name="pencil_marks_background">Hintergrund Kandidaten</string>
     <string name="hint_strategy_simple_coloring_type_1">Simple Coloring Type 1</string>
@@ -493,4 +493,11 @@
     <string name="single_pencil_marks">nur eine Kandidatenliste</string>
     <string name="double_pencil_marks_with_corner">zwei Kandidatenlisten (die zweite Liste in den Ecken)</string>
     <string name="double_pencil_marks_with_positional">zwei Kandidatenlisten (die erste Liste in den Ecken)</string>
+    <string name="hint_strategy_x_chain">X-Chain (X-Kette)</string>
+    <string name="hint_strategy_x_chain_loop">X-Chain-Loop (X-Kette-Schleife)</string>
+    <string name="hint_strategy_x_chain_one_endpoint">X-Chain-One-Endpoint (X-Kette mit einem Endpunkt)</string>
+    <string name="hint_strategy_x_chain_candidate">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_x_chain_start">⊞ Start ➠ %1$s</string>
+    <string name="hint_strategy_x_chain_cells">⊞ Zellen ➠ %1$s</string>
+    <string name="changes_in_v4_5_0">- Einführung einer Bewertungsfunktion für Rätsel [Rainer Popella]\n- Themes-Funktionalität neu implementiert [Bart Uliasz]\n- Überarbeitung der \"Pencil-Marks\" hinsichtlich Darstellung und Verhalten [Bart Uliasz]\n- Neue \"Hinweis\" Strategien (Simple Coloring Type 1 and 2, XY-Chain) [Rainer Popella]\n- Verbesserung der Hinweis-Funktionalität [Rainer Popella]\n- Aufnahme der Hinweisnutzung in die Rätsel-Statistik [Bart Uliasz, Rainer Popella]\n- Neuer Auswahldialog für das \"Zufällige-Rätsel\" [Bart Uliasz]\n- Überarbeitung der Bildschirm-Tastatatur [Bart Uliasz]\n- Allgemeine Verbesserungen und Fehlerbehebungen [Bart Uliasz, Rainer Popella]\n- Neue Übersetzung: Arabic! [E2EEAES256]\n- Übersetzungen [Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Manuel Tassi, Nico, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
 </resources>
