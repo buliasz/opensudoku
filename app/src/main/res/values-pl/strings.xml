@@ -506,4 +506,10 @@
     <string name="hint_strategy_xy_chain_start">⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_xy_chain_cells">⊞Komórki ➠ %1$s</string>
     <string name="hint_strategy_xy_chain_candidates">⊞Kandydaci ➠ %1$s</string>
+    <string name="hint_strategy_x_chain">Łańcuch-X</string>
+    <string name="hint_strategy_x_chain_loop">Łańcuch-X-Pętla</string>
+    <string name="hint_strategy_x_chain_one_endpoint">Łańcuch-X-Jeden-Koniec</string>
+    <string name="hint_strategy_x_chain_candidate">⊞ Kandydat ➠ %1$s</string>
+    <string name="hint_strategy_x_chain_start">⊞ Start ➠ %1$s</string>
+    <string name="hint_strategy_x_chain_cells">⊞ Komórki ➠ %1$s</string>
 </resources>
