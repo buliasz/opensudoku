@@ -1,0 +1,2 @@
+- New "Hint" strategy (X-Chain) [Rainer Popella]
+- Translation updates [Bart Uliasz, Lula Bye, Rainer Popella]
