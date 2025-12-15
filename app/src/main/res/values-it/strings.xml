@@ -127,7 +127,7 @@
     <string name="difficulty_easy">Facile</string>
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
     <string name="enable_double_marks">Doppi segni</string>
-    <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e d\'angolo (come secondarie).</string>
+    <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e secondarie (angolo o posizionale).</string>
     <string name="fill_in_valid_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
@@ -389,4 +389,5 @@
     <string name="hint_strategy_turbot_crane_row">⊞ Riga ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Colonna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Cella ➠ %1$s ➠ %2$s</string>
+    <string name="changes_in_v4_5_9">- Nuove strategie \"Aiuto\" (X-Chain) [Rainer Popella]\n- Aggiornamenti delle traduzioni [Bart Uliasz, Lula Bye, Rainer Popella]</string>
 </resources>
