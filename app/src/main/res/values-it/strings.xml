@@ -374,7 +374,7 @@
     <string name="dark_theme_colors_title">Colori del tema scuro</string>
     <string name="custom">Personalizzato</string>
     <string name="rating">Valutazione</string>
-    <string name="rating_puzzle">Valutazione per il puzzle</string>
+    <string name="rating_puzzle">Valutazione del puzzle</string>
     <string name="rating_puzzle_name">Valutazione puzzle ➠ %1$s</string>
     <string name="rating_stop_after_n_steps">Processo di valutazione interrotto dopo %1$s passi!</string>
     <string name="rating_used_strategies">Strategie usate ➠</string>
