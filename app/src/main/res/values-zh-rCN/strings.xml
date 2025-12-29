@@ -474,7 +474,7 @@
     <string name="changes_in_v4_4_7">- 新增“提示”策略（唯一矩形类型 3）[Rainer Popella]\n- 现有“提示”策略改进 [Rainer Popella]\n- 错误修复和代码改进 [ILikeYourHat]\n- 翻译更新 [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_4_9">- 新增“提示”策略（唯一矩形 1-、Chute 远程数对）[Rainer Popella]\n- 现有“提示”策略改进 [Rainer Popella]\n- 在“点击插入”模式下，按下数字时移除了不必要的单元格取消选中操作 [Bart Uliasz]\n- 翻译更新 [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
     <string name="changes_in_v4_5_0">- 引入谜题难度评级功能 [Rainer Popella]\n- 重新实现主题功能 [Bart Uliasz]\n- 重新设计并改进了候选数标记的外观和行为 [Bart Uliasz]\n- 新增“提示”策略（简单着色类型 1 和 2、XY-链）[Rainer Popella]\n- 现有“提示”策略改进 [Rainer Popella]\n- 在谜题统计中添加了提示使用情况 [Bart Uliasz, Rainer Popella]\n- 添加了点击随机谜题按钮时选择筛选器的选项 [Bart Uliasz]\n- 虚拟键盘改进和修复 [Bart Uliasz]\n- 大量错误修复和改进 [Bart Uliasz, Rainer Popella]\n- 新增阿拉伯语翻译！[E2EEAES256]\n- 现有翻译更新 [Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Manuel Tassi, Nico, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
-    <string name="changes_in_v4_5_9">- 新增“提示”策略（X 链）[Rainer Popella]\n- 翻译更新 [Bart Uliasz, Lula Bye, Rainer Popella]</string>
+    <string name="changes_in_v4_5_9__10">- 新增“提示”策略（X 链）[Rainer Popella]\n- New translation to Galician! [José M.]\n- 翻译更新 [AndyRn.t.me, Bart Uliasz, Lula Bye, Manuel Tassi, poesty, Rainer Popella]</string>
     <string name="changes_in_dev">- 使用摄像头扫描谜题 [Bart Uliasz, Nik Clayton]</string>
     <string name="full_change_log">完整的历史版本变更日志可在在线 CHANGELOG.md 文件中查看：</string>
     <string name="puzzle_already_saved">谜题已保存</string>
