@@ -389,5 +389,5 @@
     <string name="hint_strategy_turbot_crane_row">⊞ Riga ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Colonna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Cella ➠ %1$s ➠ %2$s</string>
-    <string name="changes_in_v4_5_9">- Nuove strategie \"Aiuto\" (X-Chain) [Rainer Popella]\n- Aggiornamenti delle traduzioni [Bart Uliasz, Lula Bye, Rainer Popella]</string>
+    <string name="changes_in_v4_5_9__10">- Nuove strategie \"Aiuto\" (X-Chain) [Rainer Popella]\n- New translation to Galician! [José M.]\n- Aggiornamenti delle traduzioni [AndyRn.t.me, Bart Uliasz, Lula Bye, Manuel Tassi, poesty, Rainer Popella]</string>
 </resources>
