@@ -184,7 +184,6 @@
     <string name="app_color_primary_title">Primär appfärg</string>
     <string name="app_color_primary_summary">Statusfält, knappar, toning.</string>
     <string name="app_color_accent_title">Accentfärg</string>
-    <string name="app_color_accent_summary"></string>
     <string name="highlight_similar_marks">Markera liknande anteckningar</string>
     <string name="highlight_similar_marks_summary">Markera celler med liknande notvärden</string>
     <string name="resume">Återuppta</string>
