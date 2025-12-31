@@ -268,6 +268,10 @@
     <string name="sort_creation_date">Creation date</string>
     <string name="sort_play_time">Play time</string>
     <string name="sort_last_played">Last played</string>
+	<string name="sort_folders_by">Sort folders by</string>
+	<string name="sort_folders_by_name">Name</string>
+	<string name="sort_folders_by_folder_date">Folder date</string>
+	<string name="sort_folders_by_id">Database internal row number</string>
     <string name="pasted_from_clipboard">Pasted from clipboard</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="invalid_puzzle_format">Invalid puzzle format</string>
@@ -278,10 +282,8 @@
         folder?
     </string>
     <string name="fill_all_marks">Fill in primary marks with 1..9</string>
-    <string name="sort_order_ascending" translatable="false">ASC
-    </string>
-    <string name="sort_order_descending" translatable="false">DESC
-    </string>
+    <string name="sort_order_ascending" translatable="false">🔺ASC</string>
+    <string name="sort_order_descending" translatable="false">🔻DESC</string>
     <string name="ui_mode_title">Interface Mode</string>
     <!-- Options when selecting dark mode -->
     <string name="dark_mode_light">Light mode</string>
