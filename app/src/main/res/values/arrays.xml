@@ -13,6 +13,11 @@
   -->
 
 <resources>
+	<string-array name="folder_sort">
+		<item>@string/sort_folders_by_name</item>
+		<item>@string/sort_folders_by_folder_date</item>
+		<item>@string/sort_folders_by_id</item>
+	</string-array>
 	<string-array name="random_puzzle_filter">
 		<item>@string/unsolved</item>
 		<item>@string/with_mistakes</item>
