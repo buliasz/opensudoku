@@ -48,11 +48,11 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	/**
 	 * Returns list of puzzle folders.
 	 */
-	fun getFolderList(withCounts: Boolean = false): List<FolderInfo> {
+	fun getFolderList(withCounts: Boolean = false, sortOrder: String? = null): List<FolderInfo> {
 		val qb = SQLiteQueryBuilder()
 		val folderList: MutableList<FolderInfo> = LinkedList()
 		qb.tables = FOLDERS_TABLE_NAME
-		qb.query(db, null, null, null, null, null, null).forEach { cursor ->
+		qb.query(db, null, null, null, null, null, sortOrder).forEach { cursor ->
 			val folderInfo = cursor.folderInfo
 			if (withCounts) {
 				folderInfo.apply { supplyCounts(this) }
@@ -62,10 +62,10 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		return folderList
 	}
 
-	fun getFolderListWithCountsAsync(loadedCallback: (List<FolderInfo>) -> Unit) {
+	fun getFolderListWithCountsAsync(loadedCallback: (List<FolderInfo>) -> Unit, sortOrder: String? = null) {
 		executorService.execute {
 			try {
-				val folderInfo = getFolderList(true)
+				val folderInfo = getFolderList(true, sortOrder)
 				loadedCallback(folderInfo)
 			} catch (e: Exception) {    // this is unimportant, we can log an error and continue
 				Log.e(javaClass.simpleName, "Error occurred while loading folder list with info.", e)

@@ -45,6 +45,7 @@ import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import kotlin.getValue
 import androidx.core.net.toUri
+import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.gui.screen.title.Changelog
 import org.moire.opensudoku.gui.DbKeeperViewModel
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
@@ -52,6 +53,7 @@ import org.moire.opensudoku.gui.exporting.PuzzleExportActivity
 import org.moire.opensudoku.gui.importing.PuzzleImportActivity
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
+import org.moire.opensudoku.gui.fragments.FolderSortDialogFragment
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListActivity
 
 const val storagePermissionCode = 1
@@ -67,6 +69,8 @@ class FolderListActivity : ThemedActivity() {
 	private lateinit var adapter: FolderListRecyclerAdapter
 	private lateinit var recyclerView: RecyclerView
 	private lateinit var menu: Menu
+	private lateinit var listSorter: FolderListSorter
+
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -79,6 +83,12 @@ class FolderListActivity : ThemedActivity() {
 
 		val progressBar = findViewById<ProgressBar>(R.id.progress_spinner)
 		progressBar.visibility = View.VISIBLE
+
+		val settings = GameSettings(applicationContext)
+		listSorter = FolderListSorter().apply {
+			sortType = settings.sortType
+			isAscending = settings.isSortAscending
+		}
 
 		adapter = FolderListRecyclerAdapter(this) { id: Long ->
 			val i = Intent(applicationContext, PuzzleListActivity::class.java)
@@ -112,6 +122,9 @@ class FolderListActivity : ThemedActivity() {
 					updateList()
 				}
 			}
+
+			registerDialogs(settings)
+
 			isInitialized = true
 			updateView()
 			progressBar.visibility = View.GONE
@@ -119,6 +132,16 @@ class FolderListActivity : ThemedActivity() {
 
 		// show changelog on first run (case when auto folder opening is enabled and a new app version was released)
 		Changelog.Companion.showOnFirstRun(this)
+	}
+
+	private fun registerDialogs(settings: GameSettings) {
+		FolderSortDialogFragment.setListener(this) { sortType, isAscending ->
+			settings.sortType = sortType
+			settings.isSortAscending = isAscending
+			listSorter.sortType = sortType
+			listSorter.isAscending = isAscending
+			updateList()
+		}
 	}
 
 	@SuppressLint("UnsafeImplicitIntentLaunch")
@@ -225,6 +248,13 @@ class FolderListActivity : ThemedActivity() {
 				aboutDialog.show(supportFragmentManager, "AboutDialog")
 				return true
 			}
+
+			OptionsMenuItems.SORT.id -> {
+				FolderSortDialogFragment.listSorter = listSorter
+				FolderSortDialogFragment().show(supportFragmentManager, "SortDialog")
+				return true
+			}
+
 		}
 		return super.onOptionsItemSelected(item)
 	}
@@ -241,9 +271,9 @@ class FolderListActivity : ThemedActivity() {
 	}
 
 	private fun updateList() {
-		viewModel.db!!.getFolderListWithCountsAsync { detailedFolderList ->
+		viewModel.db!!.getFolderListWithCountsAsync({ detailedFolderList ->
 			runOnUiThread { adapter.updateFoldersList(detailedFolderList) }
-		}
+		}, listSorter.sortOrder)
 	}
 
 	companion object {
@@ -258,6 +288,7 @@ class FolderListActivity : ThemedActivity() {
 		enum class OptionsMenuItems(
 			@StringRes override val titleRes: Int, @DrawableRes override val iconRes: Int, override val shortcutKey: Char
 		) : OptionsMenuItem {
+			SORT(R.string.sort, R.drawable.ic_sort, 'o'),
 			ADD(R.string.add_folder, R.drawable.ic_add, 'a'),
 			EXPORT_ALL(R.string.export_all_folders, R.drawable.ic_share, 'e'),
 			IMPORT(R.string.import_title, R.drawable.ic_baseline_download, 'i'),
