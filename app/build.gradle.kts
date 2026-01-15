@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2025 by Open Sudoku authors.
+ * Copyright (C) 2025-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -29,7 +29,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 //file:noinspection HardCodedStringLiteral
 plugins {
 	id("com.android.application")
-	id("org.jetbrains.kotlin.android")
 }
 
 android {
@@ -52,7 +51,7 @@ android {
 			isMinifyEnabled = true
 			isShrinkResources = true
 			proguardFiles(
-				getDefaultProguardFile("proguard-android.txt"),
+				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"
 			)
 			ndk.debugSymbolLevel = "FULL"
