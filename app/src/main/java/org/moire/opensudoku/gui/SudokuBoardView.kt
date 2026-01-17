@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -209,9 +209,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					backgroundPaint = backgroundInvalid
 					valuePaint = textInvalid
 				}
-				else if (shouldHighlightCell(cell)) {
+				else if (shouldHighlightWholeCellForSameValue(cell)) {
 					backgroundPaint = backgroundHighlighted
 					valuePaint = textHighlighted
+					textMarkPaint.color = textMarkHighlightedColor
+				}
+				else if (shouldHighlightWholeCellForSameMark(cell)) {
+					backgroundPaint = backgroundMarksHighlighted
 					textMarkPaint.color = textMarkHighlightedColor
 				}
 
@@ -297,23 +301,29 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		return false
 	}
 
-	private fun shouldHighlightCell(cell: Cell): Boolean {
+	private fun shouldHighlightWholeCellForSameValue(cell: Cell): Boolean {
 		return when (sameValueHighlightMode) {
-			SameValueHighlightMode.NUMBERS, SameValueHighlightMode.NUMBERS_AND_MARK_VALUES -> {
+			SameValueHighlightMode.NUMBERS, SameValueHighlightMode.NUMBERS_AND_MARK_VALUES, SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
 				highlightedValue != 0 && cell.value == highlightedValue
-			}
-
-			SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
-				if (cell.value != 0) {
-					cell.value == highlightedValue
-				} else {
-					cell.primaryMarks.hasNumber(highlightedValue)
-							|| (doubleMarksMode != DoubleMarksMode.SINGLE && cell.secondaryMarks.hasNumber(highlightedValue))
-				}
 			}
 
 			SameValueHighlightMode.HINTS_ONLY -> {
 				cell.hintHighlight == HintHighlight.REGION
+			}
+
+			else -> {
+				false
+			}
+		}
+	}
+
+	private fun shouldHighlightWholeCellForSameMark(cell: Cell): Boolean {
+		return when (sameValueHighlightMode) {
+			SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
+				cell.value == 0 && (
+						cell.primaryMarks.hasNumber(highlightedValue)
+						|| (doubleMarksMode != DoubleMarksMode.SINGLE && cell.secondaryMarks.hasNumber(highlightedValue))
+					)
 			}
 
 			else -> {
