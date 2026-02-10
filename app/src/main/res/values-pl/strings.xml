@@ -513,4 +513,8 @@
     <string name="hint_strategy_x_chain_start">⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells">⊞ Komórki ➠ %1$s</string>
     <string name="changes_in_v4_5_9__10">- Nowa strategia \"Podpowiedzi\" (Łańcuch-X) [Rainer Popella]\n- Nowe tłumaczenie na język galicyjski! [José M.]\n- Aktualizacje tłumaczeń [AndyRn.t.me, Bart Uliasz, Lula Bye, Manuel Tassi, poesty, Rainer Popella]</string>
+    <string name="sort_folders_by">Sortuj foldery wg</string>
+    <string name="sort_folders_by_name">Nazwa</string>
+    <string name="sort_folders_by_folder_date">Data folderu</string>
+    <string name="sort_folders_by_id">Numer wiersza w bazie danych</string>
 </resources>
