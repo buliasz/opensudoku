@@ -196,8 +196,8 @@
     <string name="sort_creation_date">创建日期</string>
     <string name="sort_play_time">游戏时长</string>
     <string name="sort_last_played">最后游戏</string>
-    <string name="pasted_from_clipboard">从剪贴板粘贴</string>
-    <string name="copied_to_clipboard">复制到剪贴板</string>
+    <string name="pasted_from_clipboard">已从剪贴板粘贴</string>
+    <string name="copied_to_clipboard">已复制到剪贴板</string>
     <string name="invalid_puzzle_format">无效的谜题格式</string>
     <string name="invalid_mime_type">无效的 MIME 类型，请检查您的剪贴板内容</string>
     <string name="reset_all_puzzles">全部重置</string>
@@ -309,7 +309,7 @@
     <string name="hint_strategy_pointing_pair">锁定的候选数类型 1 - 指向对</string>
     <string name="hint_strategy_pointing_triple">锁定的候选数类型 1 - 指向三链</string>
     <string name="hint_strategy_claiming_pair">锁定的候选数类型 2 - 行列区块对</string>
-    <string name="hint_strategy_claiming_triple">摒除三数组</string>
+    <string name="hint_strategy_claiming_triple">锁定候选数类型 2 — 摒除三数组</string>
     <string name="hint_strategy_xy_wing">XY-Wing</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing（基础）</string>
@@ -496,4 +496,8 @@
     <string name="single_pencil_marks">单层候选数</string>
     <string name="double_pencil_marks_with_corner">双层候选数，次要标记在角落</string>
     <string name="double_pencil_marks_with_positional">双层候选数，次要标记为位置标记</string>
+    <string name="sort_folders_by">文件夹排序依据</string>
+    <string name="sort_folders_by_name">名称</string>
+    <string name="sort_folders_by_folder_date">文件夹日期</string>
+    <string name="sort_folders_by_id">数据库内部行号</string>
 </resources>
