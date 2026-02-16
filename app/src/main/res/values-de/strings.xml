@@ -339,7 +339,7 @@
     <string name="hint_strategy_obsolete_candidate">Überflüssiger Kandidat</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Paar ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Zelle ➠ %1$s ➠ %2$s</string>
-    <string name="homepage_introduction">Weitere Informationen, inklusive eines HOW-TOs wie Ideen und Probleme gemeldet werden können, finden Sie auf der Projekt Homepage:</string>
+    <string name="homepage_introduction">Weitere Informationen, ein kleines HOW-TOs, eine Möglichkeit zum Melden von Ideen und Problemen, finden Sie auf der Projekt Homepage:</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku ist ein Open Source Sudoku Spiel.</string>
     <string name="app_features">Funktionen:\n\t• Ohne Werbung\n\t• Rätsel können aus dem Internet heruntergeladen, manuell eingegeben oder auf der Homepage des Projekts generiert werden\n\t• Spielstatistiken (Zeitaufwand, Fehler, Hinweise)\n\t• Hinweise zum nächsten Schritt mit mehreren Strategievorschlägen\n\t• Importieren und Exportieren in eine Datei\n\t• Visuelle Designs, einschließlich benutzerdefiniertem Designeditor\n\t• Mehrere Eingabemodi (Nummernblock, Popup, Tastatur usw.)\n\t• Zwei Kandidatenlisten\n… und vieles mehr.</string>
@@ -500,4 +500,8 @@
     <string name="hint_strategy_x_chain_start">⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells">⊞ Zellen ➠ %1$s</string>
     <string name="changes_in_v4_5_0">- Einführung einer Bewertungsfunktion für Rätsel [Rainer Popella]\n- Themes-Funktionalität neu implementiert [Bart Uliasz]\n- Überarbeitung der \"Pencil-Marks\" hinsichtlich Darstellung und Verhalten [Bart Uliasz]\n- Neue \"Hinweis\" Strategien (Simple Coloring Type 1 and 2, XY-Chain) [Rainer Popella]\n- Verbesserung der Hinweis-Funktionalität [Rainer Popella]\n- Aufnahme der Hinweisnutzung in die Rätsel-Statistik [Bart Uliasz, Rainer Popella]\n- Neuer Auswahldialog für das \"Zufällige-Rätsel\" [Bart Uliasz]\n- Überarbeitung der Bildschirm-Tastatatur [Bart Uliasz]\n- Allgemeine Verbesserungen und Fehlerbehebungen [Bart Uliasz, Rainer Popella]\n- Neue Übersetzung: Arabic! [E2EEAES256]\n- Übersetzungen [Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Manuel Tassi, Nico, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
+    <string name="sort_folders_by">Verzeichnissortierung</string>
+    <string name="sort_folders_by_name">Name</string>
+    <string name="sort_folders_by_folder_date">Verzeichnisdatum</string>
+    <string name="sort_folders_by_id">ID-Datenbank</string>
 </resources>
