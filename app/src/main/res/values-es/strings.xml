@@ -317,7 +317,7 @@
     <string name="hint_strategy_fish_basic_cover_set">⊞ Conjunto cubierta ➠ %1$s</string>
     <string name="xmas_challenge">🎄🎅 Desafío navideño 🎅🎄</string>
     <string name="audio_service_is_not_available">El servicio de audio no está disponible</string>
-    <string name="hint_strategy_turbot_skyscraper">Rascacielos</string>
+    <string name="hint_strategy_turbot_skyscraper">Turbot - Rascacielos</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Base ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_skyscraper_walls">⊞ Paredes ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ Conjunto base ➠ %1$s</string>
