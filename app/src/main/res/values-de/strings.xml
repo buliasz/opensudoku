@@ -502,6 +502,6 @@
     <string name="changes_in_v4_5_0">- Einführung einer Bewertungsfunktion für Rätsel [Rainer Popella]\n- Themes-Funktionalität neu implementiert [Bart Uliasz]\n- Überarbeitung der \"Pencil-Marks\" hinsichtlich Darstellung und Verhalten [Bart Uliasz]\n- Neue \"Hinweis\" Strategien (Simple Coloring Type 1 and 2, XY-Chain) [Rainer Popella]\n- Verbesserung der Hinweis-Funktionalität [Rainer Popella]\n- Aufnahme der Hinweisnutzung in die Rätsel-Statistik [Bart Uliasz, Rainer Popella]\n- Neuer Auswahldialog für das \"Zufällige-Rätsel\" [Bart Uliasz]\n- Überarbeitung der Bildschirm-Tastatatur [Bart Uliasz]\n- Allgemeine Verbesserungen und Fehlerbehebungen [Bart Uliasz, Rainer Popella]\n- Neue Übersetzung: Arabic! [E2EEAES256]\n- Übersetzungen [Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Manuel Tassi, Nico, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
     <string name="sort_folders_by">Verzeichnissortierung</string>
     <string name="sort_folders_by_name">Name</string>
-    <string name="sort_folders_by_folder_date">Verzeichnisdatum</string>
-    <string name="sort_folders_by_id">ID-Datenbank</string>
+    <string name="sort_folders_by_folder_date">Datum</string>
+    <string name="sort_folders_by_id">interne ID</string>
 </resources>

@@ -498,6 +498,6 @@
     <string name="double_pencil_marks_with_positional">双层候选数，次要标记为位置标记</string>
     <string name="sort_folders_by">文件夹排序依据</string>
     <string name="sort_folders_by_name">名称</string>
-    <string name="sort_folders_by_folder_date">文件夹日期</string>
-    <string name="sort_folders_by_id">数据库内部行号</string>
+    <string name="sort_folders_by_folder_date">日期</string>
+    <string name="sort_folders_by_id">内部 ID</string>
 </resources>

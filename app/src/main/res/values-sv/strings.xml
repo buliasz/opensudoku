@@ -359,8 +359,8 @@
     <string name="pencil_marks_background">Bakgrund för anteckning</string>
     <string name="sort_folders_by">Sortera mappar efter</string>
     <string name="sort_folders_by_name">Namn</string>
-    <string name="sort_folders_by_folder_date">Mappdatum</string>
-    <string name="sort_folders_by_id">Databasens interna radnummer</string>
+    <string name="sort_folders_by_folder_date">Datum</string>
+    <string name="sort_folders_by_id">internt ID</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unikt ID)</string>
     <string name="hint_strategies_menue_item">Tips - Strategier</string>
     <string name="hint_strategies_dialog_title">Tips - Strategier</string>
