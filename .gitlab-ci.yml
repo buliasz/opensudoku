@@ -1,6 +1,6 @@
 #file: noinspection LongLine,SpellCheckingInspection
 default:
-  image: cimg/android:2026.02
+  image: cimg/android:2026.03
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
