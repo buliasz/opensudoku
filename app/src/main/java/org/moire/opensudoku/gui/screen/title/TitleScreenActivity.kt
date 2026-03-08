@@ -187,12 +187,11 @@ class TitleScreenActivity : ThemedActivity() {
 
 			OptionsMenuItems.HINT_STRATEGIES.id -> {
 				var message = ""
-				val strategyNameList = StrategyIds.getStrategyNameList(this)
+				val strategyNameList = StrategyIds.getStrategyNameListGroupByLevel(this)
 				message += getString(R.string.hint_strategies_dialog_header,"${strategyNameList.size}")
 				message += "\n\n"
 				for (n in strategyNameList.indices) {
-					//message += "%02d - %s".format(n+1, strategyNameList[n])
-					message += "➠ ${strategyNameList[n]}\n"
+					message += "${strategyNameList[n]}\n"
 				}
 				hintStrategiesDialog.show(supportFragmentManager, message)
 				return true

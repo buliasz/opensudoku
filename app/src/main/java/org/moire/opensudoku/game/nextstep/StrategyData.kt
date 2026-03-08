@@ -20,6 +20,29 @@ package org.moire.opensudoku.game.nextstep
 
 import android.content.Context
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.SudokuBoard
+
+/** enum class with an id for each strategy level
+ */
+enum class StrategyLevelIds() {
+	NONE,
+	BASIC,
+	INTERMEDIATE,
+	ADVANCED,
+	MASTER;
+
+	fun getStrategyLevelName(context: Context) : String {
+		val strategyLevelName = when( this ) {
+			NONE -> "./."
+			BASIC -> context.getString(R.string.hint_strategy_level_basic)
+			INTERMEDIATE -> context.getString(R.string.hint_strategy_level_intermediate)
+			ADVANCED -> context.getString(R.string.hint_strategy_level_advanced)
+			MASTER -> context.getString(R.string.hint_strategy_level_master)
+		}
+		return strategyLevelName
+	}
+}
+
 
 /** enum class with an id for each strategy
  */
@@ -92,13 +115,15 @@ enum class StrategyIds() {
 		val nonStrategies = listOf(
 			NONE,
 			WRONG_VALUES,
+			MISSING_CANDIDATES,
+			OBSOLETE_CANDIDATES,
 			NAKED_GROUP,
 			LOCKED_GROUP,
 			HIDDEN_GROUP,
 			POINTING_GROUP,
 			CLAIMING_GROUP,
 			BASIC_FISH_GROUP,
-			CHUTE_REMOTE_PAIR,
+			CHUTE_REMOTE_PAIR, // Group
 			NO_NEXT_STEP_FOUND)
 		return (this !in nonStrategies)
 	}
@@ -106,6 +131,7 @@ enum class StrategyIds() {
 
 	fun getStrategyName(context: Context) : String {
 		val strategyName = when( this ) {
+			// keep the same order as in definition
 			NONE -> this.name
 			WRONG_VALUES -> context.getString(R.string.hint_strategy_wrong_value)
 			MISSING_CANDIDATES -> context.getString(R.string.hint_strategy_missing_candidate)
@@ -172,14 +198,215 @@ enum class StrategyIds() {
 		return strategyName
 	}
 
+	fun getStrategyLevel() : StrategyLevelIds {
+		val strategyLevel = when( this ) {
+			// keep the same order as in definition
+			// assign each strategy to a level
+			NONE -> StrategyLevelIds.BASIC
+			WRONG_VALUES -> StrategyLevelIds.BASIC
+			MISSING_CANDIDATES -> StrategyLevelIds.BASIC
+			OBSOLETE_CANDIDATES -> StrategyLevelIds.BASIC
+			LAST_DIGIT -> StrategyLevelIds.BASIC
+			NAKED_SINGLE -> StrategyLevelIds.BASIC
+			HIDDEN_SINGLE -> StrategyLevelIds.BASIC
+			NAKED_GROUP -> StrategyLevelIds.BASIC
+			NAKED_PAIR -> StrategyLevelIds.BASIC
+			LOCKED_GROUP -> StrategyLevelIds.BASIC
+			LOCKED_PAIR -> StrategyLevelIds.BASIC
+			HIDDEN_GROUP -> StrategyLevelIds.BASIC
+			HIDDEN_PAIR -> StrategyLevelIds.BASIC
+			POINTING_GROUP -> StrategyLevelIds.BASIC
+			POINTING_PAIR -> StrategyLevelIds.BASIC
+			POINTING_TRIPLE -> StrategyLevelIds.BASIC
+			CLAIMING_GROUP -> StrategyLevelIds.BASIC
+			CLAIMING_PAIR -> StrategyLevelIds.BASIC
+			CLAIMING_TRIPLE -> StrategyLevelIds.BASIC
+			NAKED_TRIPLE -> StrategyLevelIds.INTERMEDIATE
+			LOCKED_TRIPLE -> StrategyLevelIds.INTERMEDIATE
+			HIDDEN_TRIPLE-> StrategyLevelIds.INTERMEDIATE
+			NAKED_QUAD -> StrategyLevelIds.INTERMEDIATE
+			HIDDEN_QUAD -> StrategyLevelIds.INTERMEDIATE
+			BASIC_FISH_GROUP -> StrategyLevelIds.INTERMEDIATE
+			BASIC_FISH_2N_X_WING -> StrategyLevelIds.INTERMEDIATE
+			REMOTE_PAIR -> StrategyLevelIds.INTERMEDIATE
+			CHUTE_REMOTE_PAIR -> StrategyLevelIds.INTERMEDIATE
+			CHUTE_REMOTE_PAIR_SINGLE -> StrategyLevelIds.INTERMEDIATE
+			CHUTE_REMOTE_PAIR_DOUBLE -> StrategyLevelIds.INTERMEDIATE
+			CHUTE_REMOTE_PAIR_BONUS -> StrategyLevelIds.INTERMEDIATE
+			SIMPLE_COLORING_TYPE_1 -> StrategyLevelIds.INTERMEDIATE
+			SIMPLE_COLORING_TYPE_2 -> StrategyLevelIds.INTERMEDIATE
+			TURBOT_SKYSCRAPER -> StrategyLevelIds.INTERMEDIATE
+			TURBOT_2_STRING_KITE -> StrategyLevelIds.INTERMEDIATE
+			TURBOT_CRANE -> StrategyLevelIds.INTERMEDIATE
+			EMPTY_RECTANGLE -> StrategyLevelIds.INTERMEDIATE
+			BASIC_FISH_3N_SWORDFISH -> StrategyLevelIds.INTERMEDIATE
+			XY_WING -> StrategyLevelIds.ADVANCED
+			XYZ_WING -> StrategyLevelIds.ADVANCED
+			X_CHAIN -> StrategyLevelIds.ADVANCED
+			X_CHAIN_LOOP -> StrategyLevelIds.ADVANCED
+			X_CHAIN_ONE_ENDPOINT -> StrategyLevelIds.ADVANCED
+			XY_CHAIN -> StrategyLevelIds.ADVANCED
+			XY_CHAIN_LOOP -> StrategyLevelIds.ADVANCED
+			BUG1 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_1 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_1M -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_2 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_3 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_4 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_4M -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_5 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_5P -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_6 -> StrategyLevelIds.MASTER
+			UNIQUE_RECTANGLE_TYPE_7 -> StrategyLevelIds.MASTER
+			BASIC_FISH_4N_JELLYFISH -> StrategyLevelIds.MASTER
+			WXYZ_WING -> StrategyLevelIds.MASTER
+			BASIC_FISH_5N_STARFISH -> StrategyLevelIds.MASTER
+			BASIC_FISH_6N_WHALE -> StrategyLevelIds.MASTER
+			BASIC_FISH_7N_LEVIATHAN -> StrategyLevelIds.MASTER
+			NO_NEXT_STEP_FOUND -> StrategyLevelIds.MASTER
+		}
+		return strategyLevel
+	}
+
+	fun getRatingValue(solvedValueCount: Int, basicRatingOnly: Boolean = false) : Double {
+		val ratingValues = when( this ) {
+			//
+			// keep the same order as in definition
+			// define for each strategy:
+			// 	- an average time in seconds for an easy step with minimal unsolved cells
+			// 	- an average time in seconds for a hard step, with maximal unsolved cells
+			// how to do:
+			// - use a puzzle
+			// - let the app fill in candidate
+			// - use the hint function to get the info what strategy to use to for the next step
+			// - note the time used to find the step
+			//
+			// groups are not really in use so they get 9999
+			// the special strategy "NO_NEXT_STEP_FOUND" will also get 9999
+			//
+			NONE -> Pair(0,0)
+			WRONG_VALUES-> Pair(0,0)
+			MISSING_CANDIDATES -> Pair(0,0)
+			OBSOLETE_CANDIDATES -> Pair(0,0)
+			LAST_DIGIT -> Pair(2,4)      				//   2,   4
+			NAKED_SINGLE -> Pair(2,8)         	     	//   2,   8
+			HIDDEN_SINGLE -> Pair(10,25)            	//   10,  25
+			//NAKED_GROUP
+			NAKED_PAIR -> Pair(20,60)               	//   20,  60
+			//LOCKED_GROUP
+			LOCKED_PAIR -> Pair(22,50)              	//   22,  50
+			//HIDDEN_GROUP
+			HIDDEN_PAIR -> Pair(25,80)              	//   25,  80
+			//POINTING_GROUP
+			POINTING_PAIR -> Pair(20,60)            	//   20,  60
+			POINTING_TRIPLE -> Pair(25,60)          	//   25,  60
+			//CLAIMING_GROUP
+			CLAIMING_PAIR -> Pair(20,60)            	//   20,  60
+			CLAIMING_TRIPLE -> Pair(25,60)          	//   25,  60
+			NAKED_TRIPLE -> Pair(40,100)            	//   40, 100
+			LOCKED_TRIPLE -> Pair(35,70)            	//   35,  70
+			HIDDEN_TRIPLE -> Pair(40,110)           	//   40, 110
+			NAKED_QUAD -> Pair(40,130)					//   40, 130
+			HIDDEN_QUAD -> Pair(60,150)					//   60, 150
+			//BASIC_FISH_GROUP
+			BASIC_FISH_2N_X_WING -> Pair(40,120)		//   40, 120
+			REMOTE_PAIR -> Pair(190,480)				//  190, 480
+			CHUTE_REMOTE_PAIR -> Pair(210,500)			//  210, 500
+			CHUTE_REMOTE_PAIR_SINGLE -> Pair(220,500)	//  220, 500
+			CHUTE_REMOTE_PAIR_DOUBLE -> Pair(220,500)	//  220, 500
+			CHUTE_REMOTE_PAIR_BONUS -> Pair(220,500)	//  220, 500
+			SIMPLE_COLORING_TYPE_1 -> Pair(280,510)		//  280, 510
+			SIMPLE_COLORING_TYPE_2 -> Pair(280,510)		//  280, 510
+			TURBOT_SKYSCRAPER -> Pair(120,300)			//  120, 300
+			TURBOT_2_STRING_KITE -> Pair(170,350)		//  170, 350
+			TURBOT_CRANE -> Pair(180,360)				//  180, 360
+			EMPTY_RECTANGLE -> Pair(160,240)			//  160, 240
+			BASIC_FISH_3N_SWORDFISH -> Pair(60,180)		//   60, 180
+			XY_WING -> Pair(200,440)					//  200, 440
+			XYZ_WING -> Pair(220,480)					//  220, 480
+			X_CHAIN -> Pair(215,400)					//  215, 400
+			X_CHAIN_LOOP -> Pair(250,400)				//  250, 400
+			X_CHAIN_ONE_ENDPOINT -> Pair(280,400)		//  280, 400
+			XY_CHAIN -> Pair(300,530)					//  300, 530
+			XY_CHAIN_LOOP -> Pair(330,570)				//  330, 570
+			BUG1 -> Pair(310,480)						//  310, 480
+			UNIQUE_RECTANGLE_TYPE_1 -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_1M -> Pair(380,540)	//  380, 540
+			UNIQUE_RECTANGLE_TYPE_2 -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_3 -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_4 -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_4M -> Pair(380,540)	//  380, 540
+			UNIQUE_RECTANGLE_TYPE_5 -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_5P -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_6 -> Pair(350,510)	//  350, 510
+			UNIQUE_RECTANGLE_TYPE_7 -> Pair(350,510)	//  350, 510
+			BASIC_FISH_4N_JELLYFISH-> Pair(80,240)		//   80, 240
+			WXYZ_WING -> Pair(260,520)					//  260, 520
+			BASIC_FISH_5N_STARFISH-> Pair(100,300)		//  100, 300
+			BASIC_FISH_6N_WHALE-> Pair(120,360)			//  120, 360
+			BASIC_FISH_7N_LEVIATHAN-> Pair(140,4000) 	//  140, 400
+			NO_NEXT_STEP_FOUND -> Pair(9999,9999)
+			else -> Pair(9999,9999)
+		}
+		// get only basic rating value for reporting or overviews
+		if (basicRatingOnly) return ratingValues.first.toDouble()
+		// compute rating value
+		val maxValueCount = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
+		val maxUnsolvedCount = maxValueCount - 17 // minimum for a valid puzzle
+		val unsolvedCount = maxValueCount - solvedValueCount
+		return if (unsolvedCount <= 1)
+			ratingValues.first.toDouble()
+		else
+			ratingValues.first.toDouble() +
+				((ratingValues.second - ratingValues.first).toDouble() *
+				  unsolvedCount / maxUnsolvedCount)
+	}
+
+
 	companion object{
 
 		fun getStrategyNameList(context: Context): List<String> {
-			val lst = mutableListOf<String>()
+			// List of strategies sorted by usage in code
+			val strategyNameList = mutableListOf<String>()
 			for (s in StrategyIds.entries) {
-				if ( s.isStrategy() ) lst.add(s.getStrategyName(context))
+				if ( s.isStrategy() ) {
+					strategyNameList.add( "➠ " + s.getStrategyName(context) )
+				}
 			}
-			return lst
+			return strategyNameList
+		}
+
+		fun getStrategyNameListGroupByLevel(context: Context): List<String> {
+			// List of strategies grouped by level
+			val itemList = mutableListOf<String>()
+			for (s in StrategyLevelIds.entries) {
+				if (s == StrategyLevelIds.NONE) continue
+				val k = s.ordinal * 1000
+				itemList.add( "%04d ".format(k) + "\n" + s.getStrategyLevelName(context) + "\n")
+			}
+			for (s in StrategyIds.entries) {
+				if ( s.isStrategy() ) {
+					val k = s.getStrategyLevel().ordinal * 1000 + s.ordinal
+					itemList.add( "%04d ".format(k) + " ➠ " + s.getStrategyName(context))
+				}
+			}
+			val itemListSorted = itemList.sorted()
+			val itemListFormated = itemListSorted.map { it.substring(5) }
+			return itemListFormated
+		}
+
+		fun getStrategyNameListWithBasicRating(context: Context): List<String> {
+			// List of strategies sorted by rating and name
+			val lstRatingName = mutableListOf<String>()
+			for (s in StrategyIds.entries) {
+				if ( s.isStrategy() ) {
+					lstRatingName.add( "%04f ".format(s.getRatingValue(0,true))
+						+ s.getStrategyName(context))
+				}
+			}
+			val lstRatingNameSorted = lstRatingName.sorted()
+			val lstName = lstRatingNameSorted.map { it.substring(5) }
+			return lstName
 		}
 
 	}

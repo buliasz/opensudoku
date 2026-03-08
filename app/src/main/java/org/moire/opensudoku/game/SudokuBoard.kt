@@ -230,6 +230,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 
 	/**
 	 * Returns how many times any non-empty value is used in `CellCollection`.
+	 * In other words: This value is the number of solved cells.
 	 */
 	val valuesCount: Int
 		get() {
