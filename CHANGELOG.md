@@ -1,3 +1,8 @@
+**4.6**
+- New folders sorting feature \[Rainer Popella\]
+- Bugfixes/improvements \[Bart Uliasz\]
+- Existing translations updates \[大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella\]
+
 **4.5**
 
 - Puzzle difficulty rating function introduced \[Rainer Popella\]

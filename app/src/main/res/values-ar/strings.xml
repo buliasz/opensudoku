@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2025 by Open Sudoku authors.
+  ~ Copyright (C) 2025-2026 by Open Sudoku authors.
   ~
   ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
   ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -462,23 +462,7 @@
 		تحديث مربعات حوار \"حول\" و\"ما الجديد\" [Bart Uliasz]\n- تحسينات واجهة مستخدم الإعدادات [Bart Uliasz]\n- إعادة هيكلة التعليمات البرمجية [Bart Uliasz,
 		Rainer Popella]\n- تحديثات الترجمة [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]
 	</string>
-    <string name="changes_in_v4_4">- إستراتيجيات \"تلميح\" جديدة: زوج بعيد، B.U.G. (قبر ثنائي القيمة العالمي)، أنواع المستطيل الفريد 1، 2، 4 و 5 [Rainer
-		Popella]\n- زر جديد \"لعب لغز عشوائي غير محلول\" إذا لم يكن هناك استئناف [ReisMiner]\n- معرف فريد جديد للسودوكو (SUID) لتحديد أي لغز صالح. يمكنك نسخه
-		إلى الحافظة (اضغط مطولاً على اللغز للنسخ من القائمة) ولصقه (داخل مجلد أو في محرر الألغاز المدمج) [Bart Uliasz]\n- إصلاحات أخطاء وتحسينات [Bart
-		Uliasz]\n- تحديثات واجهة المستخدم [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]
-	</string>
-    <string name="changes_in_v4_4_6">- إستراتيجيات تلميح جديدة: أنواع المستطيل الفريد 6 و 7 [Rainer Popella]\n- ترجمة جديدة إلى الرومانية! [Dragos Miron]\n-
-		خيار جديد في قائمة شاشة العنوان لحفظ السجلات [Bart Uliasz]\n- إصلاحات أخطاء [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Ettore Atalan,
-		Erik Dorner]
-	</string>
-    <string name="changes_in_v4_4_7">- إستراتيجية \"تلميح\" جديدة (المستطيل الفريد النوع 3) [Rainer Popella] \n- تحسينات في إستراتيجيات \"تلميح\" الحالية
-		[Rainer Popella] \n- إصلاحات أخطاء وتحسينات في التعليمات البرمجية [ILikeYourHat] \n- تحديثات الترجمة [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart
-		Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]
-	</string>
-    <string name="changes_in_v4_4_9">- إستراتيجيات \"تلميح\" جديدة (المستطيل الفريد 1-، زوج بعيد ممر) [Rainer Popella]\n- تحسينات في إستراتيجيات \"تلميح\"
-		الحالية [Rainer Popella]\n- إزالة إلغاء تحديد الخلية غير الضروري عند الضغط على رقم في وضع الإدخال عند النقر [Bart Uliasz]\n- تحديثات الترجمة
-		[AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]
-	</string>
+    <string name="changes_in_v4_4">- إستراتيجيات \"تلميح\" جديدة: زوج بعيد، B.U.G. (قبر ثنائي القيمة العالمي)، أنواع المستطيل الفريد 1، 2، 4 و 5 [Rainer\n\t\tPopella]\n- زر جديد \"لعب لغز عشوائي غير محلول\" إذا لم يكن هناك استئناف [ReisMiner]\n- معرف فريد جديد للسودوكو (SUID) لتحديد أي لغز صالح. يمكنك نسخه\n\t\tإلى الحافظة (اضغط مطولاً على اللغز للنسخ من القائمة) ولصقه (داخل مجلد أو في محرر الألغاز المدمج) [Bart Uliasz]\n- إصلاحات أخطاء وتحسينات [Bart\n\t\tUliasz]\n- تحديثات واجهة المستخدم [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- إستراتيجيات تلميح جديدة: أنواع المستطيل الفريد 6 و 7 [Rainer Popella]\n- ترجمة جديدة إلى الرومانية! [Dragos Miron]\n-\n\t\tخيار جديد في قائمة شاشة العنوان لحفظ السجلات [Bart Uliasz]\n- إصلاحات أخطاء [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Ettore Atalan,\n\t\tErik Dorner]\n- إستراتيجية \"تلميح\" جديدة (المستطيل الفريد النوع 3) [Rainer Popella] \n- تحسينات في إستراتيجيات \"تلميح\" الحالية\n\t\t[Rainer Popella] \n- إصلاحات أخطاء وتحسينات في التعليمات البرمجية [ILikeYourHat] \n- تحديثات الترجمة [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart\n\t\tUliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]\n- إستراتيجيات \"تلميح\" جديدة (المستطيل الفريد 1-، زوج بعيد ممر) [Rainer Popella]\n- تحسينات في إستراتيجيات \"تلميح\"\n\t\tالحالية [Rainer Popella]\n- إزالة إلغاء تحديد الخلية غير الضروري عند الضغط على رقم في وضع الإدخال عند النقر [Bart Uliasz]\n- تحديثات الترجمة\n\t\t[AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
     <string name="changes_in_dev">- مسح الألغاز باستخدام الكاميرا [Bart Uliasz, Nik Clayton]</string>
     <string name="full_change_log">إصدار كامل من سجل التغييرات للإصدارات السابقة متاح في ملف CHANGELOG.md عبر الإنترنت:</string>
     <string name="puzzle_already_saved">تم حفظ اللغز بالفعل</string>

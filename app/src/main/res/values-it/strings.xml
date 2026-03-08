@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
+  ~ Copyright (C) 2009-2026 by Open Sudoku authors.
   ~
   ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
   ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -355,7 +355,6 @@
     <string name="import_strategy_title">Importa strategia</string>
     <string name="import_strategy_sync">Sincronizza: usalo per salvare i puzzle, lo stato di avanzamento e la cronologia</string>
     <string name="show_mistake_counter_summary">Mostra il numero di errori fatti e aiuti mostrati durante la soluzione del puzzle.</string>
-    <string name="changes_in_v4_4_9">- Nuove strategie \"Aiuto\" (Rettangolo unico 1-, Cascata coppie remote) [Rainer Popella]\n- Migliorate strategie \"Aiuto\" esistenti [Rainer Popella]\n- Rimossa deselezione casella non necessaria sul tocco nella modalità \"Inerisci al tocco\" [Bart Uliasz]\n- Aggiornamento traduzioni [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Aggiornato un puzzle esistente con progressi di gioco salvati.</item>
         <item quantity="many">Aggiornati %d puzzle esistenti con progressi di gioco salvati.</item>
@@ -389,7 +388,7 @@
     <string name="hint_strategy_turbot_crane_row">⊞ Riga ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Colonna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Cella ➠ %1$s ➠ %2$s</string>
-    <string name="changes_in_v4_5_9__10">- Nuove strategie \"Aiuto\" (X-Chain) [Rainer Popella]\n- New translation to Galician! [José M.]\n- Aggiornamenti delle traduzioni [AndyRn.t.me, Bart Uliasz, Lula Bye, Manuel Tassi, poesty, Rainer Popella]</string>
-    <string name="sort_folders_by_id">ID interno</string>
+	<string name="sort_folders_by_id">ID interno</string>
     <string name="sort_folders_by_folder_date">Data</string>
+    <string name="changes_in_v4_4">- Nuove strategie \"Aiuto\" (Rettangolo unico 1-, Cascata coppie remote) [Rainer Popella]\n- Migliorate strategie \"Aiuto\" esistenti [Rainer Popella]\n- Rimossa deselezione casella non necessaria sul tocco nella modalità \"Inerisci al tocco\" [Bart Uliasz]\n- Aggiornamento traduzioni [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
 </resources>
