@@ -46,6 +46,8 @@ class PuzzleRatingTask(val puzzleRatingParams: PuzzleRatingTaskParams) : FolderT
 		if (game.userNote.isNotEmpty())
 			titleParam += "\n" + context.getString(R.string.note) + game.userNote
 
+		currentValue = game.board.valuesCount
+
 		val puzzleRating = PuzzleRating(game, context)
 		val puzzleRatingState = puzzleRating.startRatingOriginal()
 
