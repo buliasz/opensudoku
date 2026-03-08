@@ -2,7 +2,7 @@
 
 <!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
+  ~ Copyright (C) 2009-2026 by Open Sudoku authors.
   ~
   ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
   ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -34,86 +34,6 @@
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
 			android:gravity="center_horizontal"
-			android:text="4.5.10"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_5_9__10"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:gravity="center_horizontal"
-			android:text="4.5.8"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_5_0"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:gravity="center_horizontal"
-			android:text="4.4.9-10"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_9"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:gravity="center_horizontal"
-			android:text="4.4.7-8"
-			android:textStyle="bold"
-			tools:ignore="HardcodedText"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="6dp"
-			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_7"
-			/>
-
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="6dp"
-			android:layout_marginBottom="2dp"
-			android:gravity="center_horizontal"
 			android:text="IN DEVELOPMENT"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText"
@@ -134,9 +54,8 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
-			android:autoLink="all"
 			android:gravity="center_horizontal"
-			android:text="4.4.6"
+			android:text="4.6.0"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText"
 			/>
@@ -147,7 +66,27 @@
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="6dp"
 			android:gravity="fill_horizontal"
-			android:text="@string/changes_in_v4_4_6"
+			android:text="@string/changes_in_v4_6_0"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:gravity="center_horizontal"
+			android:text="4.5"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:gravity="fill_horizontal"
+			android:text="@string/changes_in_v4_5"
 			/>
 
 		<TextView
