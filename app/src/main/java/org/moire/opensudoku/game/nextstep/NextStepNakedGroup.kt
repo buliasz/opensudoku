@@ -65,7 +65,7 @@ open class NextStepNakedGroup(
 	 *  2. build groups (combinations) depending on the group size
 	 *  3. search with each group for a solution
 	 *     3.1 search for cells (count = group size) which contains only candidates
-	 *         from thr group
+	 *         from the group
 	 *     3.2 each candidate from the group must be present in minimum in one found cell
 	 *  4. we have found a naked group, now we must check if a user action is possible
 	 *     4.1 search in the other unsolved cells which are not part of the naked group

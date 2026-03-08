@@ -61,7 +61,7 @@ class NextStepXYWing(
 	 * 	- search in the list the wing cell B with candidate Y and Z
 	 * 	- create a list with cells which are seen by wing cell A and B
 	 * 	- filter the list, not pivot, not wings, must contain candidate `false`
-	 * 	- if list is not empty then we have found an y-wing with work to do
+	 * 	- if list is not empty then we have found a y-wing with work to do
 	 *
 	 */
 	private fun checkForXYWing(): Boolean {
@@ -78,7 +78,7 @@ class NextStepXYWing(
 			}
 		}
 
-		// if more then 2 cell found start with search for an y-wing
+		// if more than 2 cell found start with search for a y-wing
 		var candidateX: Int
 		var candidateY: Int
 		var candidateZ: Int
@@ -136,7 +136,7 @@ class NextStepXYWing(
 						// create one list from visibleCellsWingX and visibleCellsWingY
 						val cellsToWorkOn = visibleCellsWingX.intersect(visibleCellsWingY.toSet()).toList()
 						if (cellsToWorkOn.isEmpty()) continue@forWingCellY
-						// we have found an y-wing with work to do
+						// we have found a y-wing with work to do
 						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.XY_WING
 						nextStepStrategyName = nextStepStrategyId.getStrategyName(context)

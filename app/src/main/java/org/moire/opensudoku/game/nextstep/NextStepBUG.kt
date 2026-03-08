@@ -63,7 +63,7 @@ class NextStepBUG(
 	 *
 	 * 	- check if there are unsolved cells with only 2 or 3 candidates
 	 * 	- check that there are only 1 to 3 cells with 3 candidates, these are out target cells
-	 * 	- currently only 1 cells with 3 candidates (BUG+1) were implemented!
+	 * 	- currently only 1 cell with 3 candidates (BUG+1) were implemented!
 	 * 		- check which of the tree candidates in the cells are the target candidate
 	 * 		- check that without the target candidate the puzzle fits the BUG definition
 	 * 			- in every house each candidate occurs only two times

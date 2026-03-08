@@ -21,6 +21,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import kotlin.collections.iterator
 import kotlin.collections.set
 
@@ -46,6 +47,7 @@ class PuzzleRatingStepData(){
 	var nextStepText = ""
 	var nextStepStrategyId = StrategyIds.NONE
 	var nextStepStrategyName = ""
+	var nextStepRatingValue = 0.0
 }
 
 
@@ -54,6 +56,10 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 	val boardCellsCount = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
 	private var ratingResultState = RatingResultState.NONE
 	private var stepDataList = mutableListOf<PuzzleRatingStepData>()
+	private val strategyTextMap = mutableMapOf<StrategyIds, String>()
+	private val strategyCountMap = mutableMapOf<StrategyIds, Int>()
+	private var ratingValueCount = 0.0
+	private var ratingStrategyLevel = StrategyLevelIds.BASIC
 
 	fun startRatingOriginal(): RatingResultState {
 		ratingResultState = RatingResultState.NONE
@@ -95,6 +101,18 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 			stepDataList.last().nextStepText = nextStep.nextStepText
 			stepDataList.last().nextStepStrategyId = nextStep.nextStepStrategyId
 			stepDataList.last().nextStepStrategyName = nextStep.nextStepStrategyName
+
+			stepDataList.last().nextStepRatingValue = nextStep.nextStepStrategyId.getRatingValue(
+				game.board.valuesCount)
+			ratingValueCount += stepDataList.last().nextStepRatingValue
+
+			if (nextStep.nextStepStrategyId.getStrategyLevel() > ratingStrategyLevel)
+				ratingStrategyLevel = nextStep.nextStepStrategyId.getStrategyLevel()
+
+			strategyTextMap[nextStep.nextStepStrategyId] = nextStep.nextStepStrategyName
+			val cnt = strategyCountMap.getOrDefault(nextStep.nextStepStrategyId,0) + 1
+			strategyCountMap[nextStep.nextStepStrategyId] = cnt
+
 			when(nextStep.nextStepState) {
 				NextStepStates.PROBLEM_FOUND -> {
 					ratingResultState = RatingResultState.PROBLEM_FOUND
@@ -147,13 +165,6 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 
 	private fun buildStrategyUsedTable(): String{
 		var txt = ""
-		val strategyTextMap = mutableMapOf<StrategyIds, String>()
-		val strategyCountMap = mutableMapOf<StrategyIds, Int>()
-		for (stepData in stepDataList) {
-			strategyTextMap[stepData.nextStepStrategyId] = stepData.nextStepStrategyName
-			val cnt = strategyCountMap.getOrDefault(stepData.nextStepStrategyId,0)
-			strategyCountMap[stepData.nextStepStrategyId] = cnt + 1
-		}
 		for (e in strategyTextMap.toSortedMap()) {
 			val c = strategyCountMap[e.key]
 			txt += "${"%3d".format(c)} * ${e.value} \n"
@@ -184,6 +195,7 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 		return txt
 	}
 
+
 	fun getIncompleteRatingText(): String {
 		var txt = ""
 		if (ratingResultState != RatingResultState.RATING_INCOMPLETE)
@@ -191,16 +203,27 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 		txt += context.getString(R.string.rating_stop_after_n_steps
 			,(stepDataList.last().ratingStepNBr -1).toString()) + "\n\n"
 		txt += stepDataList.last().nextStepText + "\n\n"
-		txt += context.getString(R.string.rating_used_strategies) + "\n\n"
+		txt += context.getString(R.string.rating_puzzle_used_strategies) + "\n\n"
 		txt += buildStrategyUsedTable()
 		return txt
 	}
+
+
+	fun getRatingValuePuzzle(): Double {
+		// the rating value count is in seconds, but we will show the rating in minutes
+		return (ratingValueCount / 60)
+	}
+
 
 	fun getRatingText(): String {
 		var txt = ""
 		if (ratingResultState != RatingResultState.RATING_FINISHED)
 			throw IllegalStateException("Illegal RatingResultState - Last rating run did not finished! Check coding ...")
-		txt += context.getString(R.string.rating_used_strategies) + "\n\n"
+		txt += context.getString(R.string.rating_puzzle_level,
+		ratingStrategyLevel.getStrategyLevelName(context)) + "\n"
+		txt += context.getString(R.string.rating_puzzle_rating_value,
+			"%.1f".format(getRatingValuePuzzle())) + "\n\n"
+		txt += context.getString(R.string.rating_puzzle_used_strategies) + "\n\n"
 		txt += buildStrategyUsedTable()
 		return txt
 	}
