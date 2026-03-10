@@ -80,7 +80,7 @@
     <string name="help">Hilfe</string>
     <string name="that_is_all">Das ist alles</string>
     <string name="first_run_hint">Es gibt mehrere Möglichkeiten der Eingabe, die Sie zum Ausfüllen des Puzzles verwenden können. Um Ihnen dabei zu helfen, sich mit diesen Eingabemöglichkeiten vertraut zu machen, werden Ihnen während der Nutzung Hinweise angezeigt. Sie können diese Hinweise in den Spieleinstellungen deaktivieren.</string>
-    <string name="im_popup_hint">Sie befinden sich nun im<i>Popup</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um diese zu bearbeiten. Beachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit den Eingabe-Modus wechseln.</string>
+    <string name="im_popup_hint">Sie befinden sich nun im<i>Pop-up</i>-Modus. Tippen Sie mit dem Finger auf eine Zelle, um diese zu bearbeiten. Beachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit den Eingabe-Modus wechseln.</string>
     <string name="im_insert_on_tap_hint">Sie befinden sich nun im<i>Einzelne Zahl</i>-Modus. Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten. Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
     <string name="im_select_on_tap_hint">Sie befinden sich nun im<i>Zahlenblock</i>-Modus. Die Zahlen von 1 bis 9 werden als Bildschirm-Tastatur angezeigt. Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
     <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie können einzelnen Eingabe-Modi in den Einstellungen deaktivieren. Sie können den Trackball oder die Tastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Zahl und gleichzeitig die Alt-Taste für die Haupt-Kandidaten und wenn eingeschaltet die Umschalt-Taste für die Zusatz-Kandidaten.</string>
@@ -500,4 +500,13 @@
     <string name="sort_folders_by_name">Name</string>
     <string name="sort_folders_by_folder_date">Datum</string>
     <string name="sort_folders_by_id">interne ID</string>
+    <string name="rating_puzzle_level">Niveau ➠ %1$s</string>
+    <string name="rating_puzzle_rating_value">Bewertung ➠ %1$s</string>
+    <string name="rating_puzzle_used_strategies">Benutzte Strategien ➠</string>
+    <string name="hint_strategy_level_basic">Einfach</string>
+    <string name="hint_strategy_level_intermediate">Mittel</string>
+    <string name="hint_strategy_level_advanced">Hoch</string>
+    <string name="hint_strategy_level_master">Extrem</string>
+    <string name="changes_in_v4_6_0">- New folders sorting feature [Rainer Popella] \n- Bugfixes/improvements [Bart Uliasz] \n- Existing translations updates [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
+    <string name="changes_in_v4_5">- Puzzle difficulty rating function introduced [Rainer Popella]\n- Themes functionality reimplemented [Bart Uliasz]\n- Reworked pencil marks look and behaviour [Bart Uliasz]\n- New \"Hint\" strategies (Simple Coloring Type 1 and 2, X-Chain, XY-Chain) [Rainer Popella]\n- Existing \"Hint\" strategies improvements [Rainer Popella]\n- Hint usage added to puzzle stats [Bart Uliasz, Rainer Popella]\n- Added option to choose filters when random puzzle button is clicked [Bart Uliasz]\n- Visual keyboard improvements and fixes [Bart Uliasz]\n- Lots of bugfixes and improvements [Bart Uliasz, Rainer Popella]\n- New translation to Arabic! [E2EEAES256]\n- New translation to Galician! [José M.]\n- Existing translations updates [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
 </resources>
