@@ -503,4 +503,11 @@
     <string name="single_pencil_marks">Enkla blyertsmärken</string>
     <string name="double_pencil_marks_with_corner">Dubbla märken, sekundära i hörnen</string>
     <string name="double_pencil_marks_with_positional">Dubbla märken, sekundär position</string>
+    <string name="rating_puzzle_level">Nivå ➠ %1$s</string>
+    <string name="rating_puzzle_rating_value">Gradering ➠ %1$s</string>
+    <string name="rating_puzzle_used_strategies">Använda strategier ➠</string>
+    <string name="hint_strategy_level_basic">Grundläggande</string>
+    <string name="hint_strategy_level_intermediate">Medel</string>
+    <string name="hint_strategy_level_advanced">Avancerad</string>
+    <string name="hint_strategy_level_master">Mästare</string>
 </resources>
