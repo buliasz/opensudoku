@@ -222,7 +222,7 @@
     <string name="pref_selected_title">Cella selezionata</string>
     <string name="pref_selected_summary">L\'indicatore di messa a fuoco della cella selezionata.</string>
     <string name="pref_highlighted_title">Evidenziato</string>
-    <string name="pref_highlighted_summary">Celle identiche alla cella selezionata.</string>
+    <string name="pref_highlighted_summary">Celle/segni con il valore evidenziato.</string>
     <string name="pref_error_title">Valori non validi</string>
     <string name="pref_error_summary">Celle contenenti valori non validi.</string>
     <string name="pref_even_title">Cellule uniformi</string>
@@ -388,7 +388,12 @@
     <string name="hint_strategy_turbot_crane_row">⊞ Riga ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Colonna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Cella ➠ %1$s ➠ %2$s</string>
-	<string name="sort_folders_by_id">ID interno</string>
+    <string name="sort_folders_by_id">ID interno</string>
     <string name="sort_folders_by_folder_date">Data</string>
     <string name="changes_in_v4_4">- Nuove strategie \"Aiuto\" (Rettangolo unico 1-, Cascata coppie remote) [Rainer Popella]\n- Migliorate strategie \"Aiuto\" esistenti [Rainer Popella]\n- Rimossa deselezione casella non necessaria sul tocco nella modalità \"Inerisci al tocco\" [Bart Uliasz]\n- Aggiornamento traduzioni [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
+    <string name="sort_folders_by">Ordina cartelle per</string>
+    <string name="sort_folders_by_name">Nome</string>
+    <string name="rating_puzzle_level">Livello ➠ %1$s</string>
+    <string name="rating_puzzle_rating_value">Valutazione ➠ %1$s</string>
+    <string name="rating_puzzle_used_strategies">Strategie usate ➠</string>
 </resources>
