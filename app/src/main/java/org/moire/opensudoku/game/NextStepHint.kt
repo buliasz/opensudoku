@@ -137,18 +137,6 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepFish2nXWing(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
-		// check for Remote Pair
-		nextStep = NextStepRemotePair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-
-		// check for Chute Remote Pair
-		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-
-		// check for Simple Coloring Type 1 and 2
-		nextStep = NextStepSimpleColoring(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-
 		// check for Turbot Skyscraper
 		nextStep = NextStepTurbotSkyscraper(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
@@ -161,20 +149,32 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepTurbotCrane(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
-		// check for Empty Rectangle
-		nextStep = NextStepEmptyRectangle(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-
-		// check for Swordfish -> Fish Basic Group with size 3
-		nextStep = NextStepFish3nSwordfish(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-
 		// check for XY-Wing
 		nextStep = NextStepXYWing(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for XYZ-Wing
 		nextStep = NextStepXYZWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Remote Pair
+		nextStep = NextStepRemotePair(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Chute Remote Pair
+		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Simple Coloring Type 1 and 2
+		nextStep = NextStepSimpleColoring(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Empty Rectangle
+		nextStep = NextStepEmptyRectangle(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Swordfish -> Fish Basic Group with size 3
+		nextStep = NextStepFish3nSwordfish(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for X-Chain
