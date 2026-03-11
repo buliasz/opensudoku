@@ -510,4 +510,5 @@
     <string name="hint_strategy_level_intermediate">Medel</string>
     <string name="hint_strategy_level_advanced">Avancerad</string>
     <string name="hint_strategy_level_master">Mästare</string>
+    <string name="changes_in_v4_6_0">- Ny mappsorteringsfunktion [Rainer Popella]\n- Buggfixar/förbättringar [Bart Uliasz]\n- Uppdateringar av befintliga översättningar [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
 </resources>
