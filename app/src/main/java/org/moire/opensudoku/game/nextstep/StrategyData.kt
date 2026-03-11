@@ -228,20 +228,20 @@ enum class StrategyIds() {
 			HIDDEN_QUAD -> StrategyLevelIds.INTERMEDIATE
 			BASIC_FISH_GROUP -> StrategyLevelIds.INTERMEDIATE
 			BASIC_FISH_2N_X_WING -> StrategyLevelIds.INTERMEDIATE
-			REMOTE_PAIR -> StrategyLevelIds.INTERMEDIATE
-			CHUTE_REMOTE_PAIR -> StrategyLevelIds.INTERMEDIATE
-			CHUTE_REMOTE_PAIR_SINGLE -> StrategyLevelIds.INTERMEDIATE
-			CHUTE_REMOTE_PAIR_DOUBLE -> StrategyLevelIds.INTERMEDIATE
-			CHUTE_REMOTE_PAIR_BONUS -> StrategyLevelIds.INTERMEDIATE
-			SIMPLE_COLORING_TYPE_1 -> StrategyLevelIds.INTERMEDIATE
-			SIMPLE_COLORING_TYPE_2 -> StrategyLevelIds.INTERMEDIATE
+			REMOTE_PAIR -> StrategyLevelIds.ADVANCED
+			CHUTE_REMOTE_PAIR -> StrategyLevelIds.ADVANCED
+			CHUTE_REMOTE_PAIR_SINGLE -> StrategyLevelIds.ADVANCED
+			CHUTE_REMOTE_PAIR_DOUBLE -> StrategyLevelIds.ADVANCED
+			CHUTE_REMOTE_PAIR_BONUS -> StrategyLevelIds.ADVANCED
+			SIMPLE_COLORING_TYPE_1 -> StrategyLevelIds.ADVANCED
+			SIMPLE_COLORING_TYPE_2 -> StrategyLevelIds.ADVANCED
 			TURBOT_SKYSCRAPER -> StrategyLevelIds.INTERMEDIATE
 			TURBOT_2_STRING_KITE -> StrategyLevelIds.INTERMEDIATE
 			TURBOT_CRANE -> StrategyLevelIds.INTERMEDIATE
-			EMPTY_RECTANGLE -> StrategyLevelIds.INTERMEDIATE
-			BASIC_FISH_3N_SWORDFISH -> StrategyLevelIds.INTERMEDIATE
-			XY_WING -> StrategyLevelIds.ADVANCED
-			XYZ_WING -> StrategyLevelIds.ADVANCED
+			EMPTY_RECTANGLE -> StrategyLevelIds.ADVANCED
+			BASIC_FISH_3N_SWORDFISH -> StrategyLevelIds.ADVANCED
+			XY_WING -> StrategyLevelIds.INTERMEDIATE
+			XYZ_WING -> StrategyLevelIds.INTERMEDIATE
 			X_CHAIN -> StrategyLevelIds.ADVANCED
 			X_CHAIN_LOOP -> StrategyLevelIds.ADVANCED
 			X_CHAIN_ONE_ENDPOINT -> StrategyLevelIds.ADVANCED
@@ -400,7 +400,7 @@ enum class StrategyIds() {
 			val lstRatingName = mutableListOf<String>()
 			for (s in StrategyIds.entries) {
 				if ( s.isStrategy() ) {
-					lstRatingName.add( "%04f ".format(s.getRatingValue(0,true))
+					lstRatingName.add( "%04d ".format(s.getRatingValue(0,true).toInt())
 						+ s.getStrategyName(context))
 				}
 			}
