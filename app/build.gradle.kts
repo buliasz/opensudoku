@@ -114,7 +114,7 @@ dependencies {
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
 	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
 
-	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.3.10")
+	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.3.20")
 	testImplementation("io.kotest:kotest-assertions-core:6.1.6")
 
 	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")
