@@ -115,7 +115,7 @@ dependencies {
 	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
 
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.3.20")
-	testImplementation("io.kotest:kotest-assertions-core:6.1.6")
+	testImplementation("io.kotest:kotest-assertions-core:6.1.7")
 
 	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")
 	androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
