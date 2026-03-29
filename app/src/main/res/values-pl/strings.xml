@@ -370,8 +370,8 @@
     <string name="hint_strategy_bug1">B.U.G. (Binarny Uniwersalny Grób)</string>
     <string name="play_random_puzzle">Losowa łamigłówka</string>
     <string name="hint_remove_candidates_from">✎ usuń adnotacje %1$s z %2$s</string>
-	<string name="changes_in_v4_5">- Dodano ocenę poziomu trudności łamigłówki [Rainer Popella] \n- Funkcjonalność motywów kolorystycznych została przerobiona [Bart Uliasz] \n- Wygląd i zachowanie adnotacji zostały zmienione [Bart Uliasz] \n- Nowe strategie \"Podpowiedzi\" (Proste Kolorowanie Typu 1 i 2, Łańcuch-X, Łańcuch-XY) [Rainer Popella] \n- Istniejące strategie \"Podpowiedzi\" zostały usprawnione [Rainer Popella] \n- Dodano statystyki użycia funkcji \"Podpowiedzi\" [Bart Uliasz, Rainer Popella] \n- Dodano opcję wyboru filtrów przy kliknięciu \"Losowa łamigłówka\" \n- Usprawnienia i poprawki klawiatury ekranowej [Bart Uliasz] \n- Wiele łatek i usprawnień [Bart Uliasz, Rainer Popella] \n- Nowe tłumaczenie na język Arabski! [E2EEAES256] \n- Nowe tłumaczenie na język galicyjski! [José M.] \n- Aktualizacje istniejących tłumaczeń [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
-	<string name="changes_in_dev">- Skanowanie łamigłówek przy pomocy kamery [Bart Uliasz, Nik Clayton]</string>
+    <string name="changes_in_v4_5">- Dodano ocenę poziomu trudności łamigłówki [Rainer Popella] \n- Funkcjonalność motywów kolorystycznych została przerobiona [Bart Uliasz] \n- Wygląd i zachowanie adnotacji zostały zmienione [Bart Uliasz] \n- Nowe strategie \"Podpowiedzi\" (Proste Kolorowanie Typu 1 i 2, Łańcuch-X, Łańcuch-XY) [Rainer Popella] \n- Istniejące strategie \"Podpowiedzi\" zostały usprawnione [Rainer Popella] \n- Dodano statystyki użycia funkcji \"Podpowiedzi\" [Bart Uliasz, Rainer Popella] \n- Dodano opcję wyboru filtrów przy kliknięciu \"Losowa łamigłówka\" \n- Usprawnienia i poprawki klawiatury ekranowej [Bart Uliasz] \n- Wiele łatek i usprawnień [Bart Uliasz, Rainer Popella] \n- Nowe tłumaczenie na język Arabski! [E2EEAES256] \n- Nowe tłumaczenie na język galicyjski! [José M.] \n- Aktualizacje istniejących tłumaczeń [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
+    <string name="changes_in_dev">- Skanowanie łamigłówek przy pomocy kamery [Bart Uliasz, Nik Clayton]</string>
     <string name="puzzles_have_been_exported_with_corrupted">Eksport się zakończył, ale niestety %d łamigłówek było uszkodzonych i pominiętych</string>
     <string name="corrupted_count">Pominięto %d uszkodzonych łamigłówek</string>
     <string name="save_logs">Zapisz dzienniki debugowania</string>
@@ -513,4 +513,12 @@
     <string name="sort_folders_by_name">Nazwa</string>
     <string name="sort_folders_by_folder_date">Data</string>
     <string name="sort_folders_by_id">ID w bazie</string>
+    <string name="rating_puzzle_level">Poziom ➠ %1$s</string>
+    <string name="rating_puzzle_rating_value">Klasyfikacja ➠ %1$s</string>
+    <string name="rating_puzzle_used_strategies">Użyte strategie ➠</string>
+    <string name="hint_strategy_level_basic">Prosty</string>
+    <string name="hint_strategy_level_intermediate">Średni</string>
+    <string name="hint_strategy_level_advanced">Zaawansowany</string>
+    <string name="hint_strategy_level_master">Mistrzowski</string>
+    <string name="changes_in_v4_6_0">- Nowa funkcja sortowania folderów [Rainer Popella]\n- Usprawnienia i naprawy błędów [Bart Uliasz]\n- Aktualizacje tłumaczeń [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
 </resources>
