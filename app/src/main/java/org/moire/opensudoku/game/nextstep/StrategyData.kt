@@ -24,7 +24,7 @@ import org.moire.opensudoku.game.SudokuBoard
 
 /** enum class with an id for each strategy level
  */
-enum class StrategyLevelIds() {
+enum class StrategyLevelIds {
 	NONE,
 	BASIC,
 	INTERMEDIATE,
@@ -41,12 +41,38 @@ enum class StrategyLevelIds() {
 		}
 		return strategyLevelName
 	}
+
+	fun getStrategyLevelId() : Int {
+		val strategyLevelId = when( this ) {
+			NONE -> 0
+			BASIC -> 1
+			INTERMEDIATE -> 2
+			ADVANCED -> 3
+			MASTER -> 4
+		}
+		return strategyLevelId
+	}
+
+	companion object {
+
+		fun getStrategyLevel(id: Int): StrategyLevelIds {
+			return when(id) {
+				0 -> NONE
+				1 -> BASIC
+				2 -> INTERMEDIATE
+				3 -> ADVANCED
+				4 -> MASTER
+				else -> NONE
+			}
+		}
+
+	}
 }
 
 
 /** enum class with an id for each strategy
  */
-enum class StrategyIds() {
+enum class StrategyIds {
 	NONE,
 	WRONG_VALUES,
 	MISSING_CANDIDATES,
@@ -268,7 +294,7 @@ enum class StrategyIds() {
 		return strategyLevel
 	}
 
-	fun getRatingValue(solvedValueCount: Int, basicRatingOnly: Boolean = false) : Double {
+	fun getStrategyValues() : Pair<Int,Int> {
 		val ratingValues = when( this ) {
 			//
 			// keep the same order as in definition
@@ -283,6 +309,8 @@ enum class StrategyIds() {
 			//
 			// groups are not really in use so they get 9999
 			// the special strategy "NO_NEXT_STEP_FOUND" will also get 9999
+			//
+			// Pair( <nearly 81 cells solved> , <17 cells solved> )
 			//
 			NONE -> Pair(0,0)
 			WRONG_VALUES-> Pair(0,0)
@@ -348,20 +376,23 @@ enum class StrategyIds() {
 			NO_NEXT_STEP_FOUND -> Pair(9999,9999)
 			else -> Pair(9999,9999)
 		}
-		// get only basic rating value for reporting or overviews
-		if (basicRatingOnly) return ratingValues.first.toDouble()
-		// compute rating value
+		return ratingValues
+	}
+
+	fun getRatingValue(solvedValueCount: Int) : Double {
+		val ratingValues = getStrategyValues()
+		// compute limit
 		val maxValueCount = SudokuBoard.SUDOKU_SIZE * SudokuBoard.SUDOKU_SIZE
 		val maxUnsolvedCount = maxValueCount - 17 // minimum for a valid puzzle
+		// compute rating value
 		val unsolvedCount = maxValueCount - solvedValueCount
 		return if (unsolvedCount <= 1)
 			ratingValues.first.toDouble()
 		else
 			ratingValues.first.toDouble() +
 				((ratingValues.second - ratingValues.first).toDouble() *
-				  unsolvedCount / maxUnsolvedCount)
+					unsolvedCount / maxUnsolvedCount)
 	}
-
 
 	companion object{
 
@@ -395,12 +426,16 @@ enum class StrategyIds() {
 			return itemListFormated
 		}
 
-		fun getStrategyNameListWithBasicRating(context: Context): List<String> {
+		fun getStrategyNameListWithRatingValues(context: Context): List<String> {
 			// List of strategies sorted by rating and name
 			val lstRatingName = mutableListOf<String>()
 			for (s in StrategyIds.entries) {
 				if ( s.isStrategy() ) {
-					lstRatingName.add( "%04d ".format(s.getRatingValue(0,true).toInt())
+					val strategyValues = s.getStrategyValues()
+					lstRatingName.add( "%04d".format(strategyValues.first)
+						+ "-"
+						+ "%04d".format(strategyValues.second)
+						+ " "
 						+ s.getStrategyName(context))
 				}
 			}

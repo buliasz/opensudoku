@@ -35,11 +35,17 @@ class SudokuGame(board: SudokuBoard) {
 
 	/** hintUsage
 	 * This variable is used to count the usage of the hint function to get a next step.
-	 * Depending on the hint level the count will increased by 1,2,4 or 8.
+	 * Depending on the hint level the count will be increased by 1,2,4 or 8.
 	 * 1 -> only the strategy name ... 8 -> the complete solution including the needed actions
 	 */
 	var hintUsage: Int? = 0
+
 	var userNote: String = ""
+
+	// rating of the puzzle
+	var ratingLevel: Int = 0
+	var ratingValue: Int = 0
+
 	private var isSolverUsed = false
 	internal var isRemoveMarksOnEntry = true
 	internal var isCheckIndirectErrors: Boolean = true
@@ -100,6 +106,8 @@ class SudokuGame(board: SudokuBoard) {
 				put(PuzzlesColumn.USER_NOTE.nme, userNote)
 				put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
 				put(PuzzlesColumn.FOLDER_ID.nme, folderId)
+				put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
+				put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
 			}
 		}
 
@@ -224,7 +232,7 @@ class SudokuGame(board: SudokuBoard) {
 	 * Pauses game-play (for example if activity pauses).
 	 */
 	fun pause() {
-		// save time we have spent playing so far - it will be reset after resuming
+		// save time, we have spent playing so far - it will be reset after resuming
 		val lastPlayingDuration = playingDuration // getter calculated value
 		activeFromTime = -1L
 		playingDuration = lastPlayingDuration
@@ -265,7 +273,7 @@ class SudokuGame(board: SudokuBoard) {
 	}
 
 	/**
-	 * Pauses game-play and sets state to completed. Called when puzzle is solved.
+	 * Pauses game-play and sets state to "completed". Called when puzzle is solved.
 	 */
 	private fun markGameAsCompletedAndPause() {
 		pause()
@@ -293,6 +301,8 @@ class SudokuGame(board: SudokuBoard) {
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED
 		isSolverUsed = false
+		//ratingLevel = 0  ... do not reset
+		//ratingValue = 0  ... do not reset
 	}
 
 	/**

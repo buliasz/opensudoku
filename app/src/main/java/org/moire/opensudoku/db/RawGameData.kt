@@ -24,5 +24,7 @@ class RawGameData(
     val lastPlayed: Long,
     val cellsData: String,
     val commandStack: String,
-    val userNote: String
+    val userNote: String,
+	val ratingLevel: Int,
+	val ratingValue: Int
 )

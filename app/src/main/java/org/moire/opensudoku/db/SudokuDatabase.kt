@@ -254,6 +254,25 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 
 	internal fun updatePuzzle(game: SudokuGame): Int = db.update(PUZZLES_TABLE_NAME, game.contentValues, "${PuzzlesColumn.ID}=${game.id}", null)
 
+	/** Update only the ratings for one puzzle
+	 *
+	 * @param puzzleId    ... key for the puzzle in the table
+	 * @param ratingLevel ... new value for the rating level
+	 * @param ratingValue ... new value for the rating value
+     *
+	 * no returns
+	 *
+	 */
+	internal fun updatePuzzleRating(puzzleId: Long, ratingLevel: Int, ratingValue: Int) {
+		val rowCnt = db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
+			put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
+			put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
+		}, "${PuzzlesColumn.ID}=${puzzleId}", null)
+		if (rowCnt != 1) {
+			throw SQLException("Failed to update the rating a puzzle.")
+		}
+	}
+
 	internal fun resetAllPuzzles(folderID: Long) {
 		db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
 			putNull(PuzzlesColumn.CELLS_DATA.nme)
@@ -264,6 +283,8 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			put(PuzzlesColumn.TIME.nme, 0)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
+			put(PuzzlesColumn.RATING_LEVEL.nme, 0)
+			put(PuzzlesColumn.RATING_VALUE.nme, 0)
 		}, "${PuzzlesColumn.FOLDER_ID}=$folderID", null)
 	}
 
@@ -318,6 +339,8 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		userNote = rawGameData.userNote
 		folderId = rawGameData.folderId
 		commandStack.deserialize(rawGameData.commandStack, dataVersion)
+		ratingLevel = rawGameData.ratingLevel
+		ratingValue = rawGameData.ratingValue
 	}
 }
 
@@ -335,7 +358,9 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			lastPlayed = cursor.getLong(PuzzlesColumn.LAST_PLAYED.cid),
 			cellsData = cursor.getString(cellsDataColumnIndex),
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",
-			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.cid) ?: ""
+			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.cid) ?: "",
+			ratingLevel = cursor.getInt(PuzzlesColumn.RATING_LEVEL.cid),
+			ratingValue = cursor.getInt(PuzzlesColumn.RATING_VALUE.cid)
 		)
 		return gameData
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
