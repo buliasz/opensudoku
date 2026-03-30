@@ -168,7 +168,9 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 				"${PuzzlesColumn.ORIGINAL_VALUES} Text NOT NULL," +			// 8
 				"${PuzzlesColumn.CELLS_DATA} Text," +						// 9
 				"${PuzzlesColumn.COMMAND_STACK} Text," +					// 10
-				"${PuzzlesColumn.USER_NOTE} Text);"							// 11
+				"${PuzzlesColumn.USER_NOTE} Text," +						// 11
+				"${PuzzlesColumn.RATING_LEVEL} INTEGER DEFAULT 0," +		// 12
+				"${PuzzlesColumn.RATING_VALUE}  INTEGER DEFAULT 0);"		// 13
 		)
 	}
 
@@ -195,6 +197,9 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 			}
 			if (oldVersion < 14) {
 				doChangesForV14(db)
+			}
+			if (oldVersion < 15) {
+				doChangesForV15(db)
 			}
 		}
 	}
@@ -257,6 +262,8 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 			put(PuzzlesColumn.ORIGINAL_VALUES.nme, originalValues)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
+			put(PuzzlesColumn.RATING_LEVEL.nme, 0)
+			put(PuzzlesColumn.RATING_VALUE.nme, 0)
 		})
 	}
 
@@ -309,4 +316,15 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 		// delete TEMP table
 		db.execSQL("DROP TABLE $puzzlesTableNameTemp;")
 	}
+
+	/** do changes in DB for V15
+	 * add new columns to table "puzzles"
+	 *  - rating_level
+	 *  - rating_value
+	 */
+	private fun doChangesForV15(db: SQLiteDatabase) {
+		db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_level INTEGER DEFAULT 0;")
+		db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_value INTEGER DEFAULT 0;")
+	}
+
 }

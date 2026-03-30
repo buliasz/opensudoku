@@ -30,11 +30,10 @@ import kotlin.collections.set
  *
  * - write a callback function or similar to update the values for lifecycleScope
  * - add copy to clipboard for the rating result
- * - compute rating value for puzzle
  *
  */
 
-enum class RatingResultState() {
+enum class RatingResultState {
 	NONE,
 	PROBLEM_FOUND,
 	RATING_INCOMPLETE,
@@ -42,7 +41,7 @@ enum class RatingResultState() {
 }
 
 
-class PuzzleRatingStepData(){
+class PuzzleRatingStepData {
 	var ratingStepNBr = 0
 	var nextStepText = ""
 	var nextStepStrategyId = StrategyIds.NONE
@@ -58,8 +57,8 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 	private var stepDataList = mutableListOf<PuzzleRatingStepData>()
 	private val strategyTextMap = mutableMapOf<StrategyIds, String>()
 	private val strategyCountMap = mutableMapOf<StrategyIds, Int>()
-	private var ratingValueCount = 0.0
-	private var ratingStrategyLevel = StrategyLevelIds.BASIC
+	private var ratingValueGame = 0.0
+	private var ratingLevelGame = StrategyLevelIds.BASIC
 
 	fun startRatingOriginal(): RatingResultState {
 		ratingResultState = RatingResultState.NONE
@@ -104,10 +103,10 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 
 			stepDataList.last().nextStepRatingValue = nextStep.nextStepStrategyId.getRatingValue(
 				game.board.valuesCount)
-			ratingValueCount += stepDataList.last().nextStepRatingValue
+			ratingValueGame += stepDataList.last().nextStepRatingValue
 
-			if (nextStep.nextStepStrategyId.getStrategyLevel() > ratingStrategyLevel)
-				ratingStrategyLevel = nextStep.nextStepStrategyId.getStrategyLevel()
+			if (nextStep.nextStepStrategyId.getStrategyLevel() > ratingLevelGame)
+				ratingLevelGame = nextStep.nextStepStrategyId.getStrategyLevel()
 
 			strategyTextMap[nextStep.nextStepStrategyId] = nextStep.nextStepStrategyName
 			val cnt = strategyCountMap.getOrDefault(nextStep.nextStepStrategyId,0) + 1
@@ -209,10 +208,12 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 	}
 
 
-	fun getRatingValuePuzzle(): Double {
+	fun getRatingValue(): Int {
 		// the rating value count is in seconds, but we will show the rating in minutes
-		return (ratingValueCount / 60)
+		return (ratingValueGame / 60).toInt()
 	}
+
+	fun getRatingLevel(): Int { return ratingLevelGame.getStrategyLevelId() }
 
 
 	fun getRatingText(): String {
@@ -220,9 +221,9 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 		if (ratingResultState != RatingResultState.RATING_FINISHED)
 			throw IllegalStateException("Illegal RatingResultState - Last rating run did not finished! Check coding ...")
 		txt += context.getString(R.string.rating_puzzle_level,
-		ratingStrategyLevel.getStrategyLevelName(context)) + "\n"
+		ratingLevelGame.getStrategyLevelName(context)) + "\n"
 		txt += context.getString(R.string.rating_puzzle_rating_value,
-			"%.1f".format(getRatingValuePuzzle())) + "\n\n"
+			"${getRatingValue()} \n\n")
 		txt += context.getString(R.string.rating_puzzle_used_strategies) + "\n\n"
 		txt += buildStrategyUsedTable()
 		return txt

@@ -57,6 +57,10 @@ class PuzzleRatingTask(val puzzleRatingParams: PuzzleRatingTaskParams) : FolderT
 				return false
 			}
 			RatingResultState.RATING_FINISHED -> {
+				// use database to get the data for the puzzle
+				SudokuDatabase(context, false).use { db ->
+					db.updatePuzzleRating(game.id, puzzleRating.getRatingLevel(),puzzleRating.getRatingValue())
+				}
 				puzzleRatingParams.fileName = puzzleRating.getRatingText()
 				return true
 			}
