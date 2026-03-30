@@ -28,6 +28,7 @@ import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.SimpleDialog
+import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListRecyclerAdapter
 
 class PuzzleRatingActivity : ThemedActivity() {
 	private lateinit var puzzleRatingParams: PuzzleRatingTaskParams

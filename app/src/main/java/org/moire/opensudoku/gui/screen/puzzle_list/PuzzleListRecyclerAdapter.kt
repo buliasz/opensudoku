@@ -33,6 +33,7 @@ import org.moire.opensudoku.db.extractSudokuGameFromRawData
 import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.game_play.PlayingDurationFormat
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.SuidGenerator3F
@@ -74,7 +75,6 @@ internal class PuzzleListRecyclerAdapter(
 		notifyDataSetChanged()
 	}
 
-	@SuppressLint("SetTextI18n")
 	override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 		holder.itemView.contentDescription = context.getString(R.string.puzzle_selection_position, position)
 
@@ -89,6 +89,7 @@ internal class PuzzleListRecyclerAdapter(
 		backgroundViewUpdates(holder, getRawGameData(puzzlesCursor))
 	}
 
+	@SuppressLint("SetTextI18n")
 	fun backgroundViewUpdates(holder: ViewHolder, rawGameData: RawGameData?) {
 		CoroutineScope(Dispatchers.IO).launch {
 			// data processing
@@ -149,6 +150,20 @@ internal class PuzzleListRecyclerAdapter(
 						setTextColor(ThemeUtils.getContextThemeColor(holder.userNote.context, colorError))
 					}
 				}
+				// rating
+				if (game.ratingLevel < 1) {
+					holder.rating.text = ""
+				} else {
+					var ratingText = context.getString(R.string.rating) + ":  "
+					val ratingLevelText = StrategyLevelIds
+						.getStrategyLevel(game.ratingLevel)
+						.getStrategyLevelName(context)
+					ratingText += ratingLevelText
+					if (game.ratingValue > 0) {
+						ratingText += "  ...  ${game.ratingValue}"
+					}
+					holder.rating.text = ratingText
+				}
 			}
 		}
 	}
@@ -172,6 +187,7 @@ internal class PuzzleListRecyclerAdapter(
 		val mistakesAndDuration: TextView = itemView.findViewById(R.id.mistakes_and_time)
 		val lastPlayed: TextView = itemView.findViewById(R.id.last_played)
 		val created: TextView = itemView.findViewById(R.id.created)
+		val rating: TextView = itemView.findViewById(R.id.rating)
 		val userNote: TextView = itemView.findViewById(R.id.user_note)
 		val suid: TextView = itemView.findViewById(R.id.suid)
 	}

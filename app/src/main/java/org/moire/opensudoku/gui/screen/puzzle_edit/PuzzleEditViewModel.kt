@@ -81,6 +81,10 @@ class PuzzleEditViewModel(application: Application) : DbKeeperViewModel(applicat
 		newPuzzle.reset()
 		newPuzzle.created = Instant.now().toEpochMilli()
 
+		// board has changed, so new rating needed -> reset rating
+		newPuzzle.ratingLevel = 0
+		newPuzzle.ratingValue = 0
+
 		if (newPuzzle.id < 0L) {
 			newPuzzle.id = db!!.insertPuzzle(newPuzzle)
 			return true

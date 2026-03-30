@@ -16,7 +16,7 @@ package org.moire.opensudoku.db
 import android.provider.BaseColumns
 
 const val DATABASE_NAME = "opensudoku"
-const val DATABASE_VERSION: Int = 14
+const val DATABASE_VERSION: Int = 15
 const val PUZZLES_TABLE_NAME = "puzzles"
 const val FOLDERS_TABLE_NAME = "folders"
 const val ALL_IDS: Long = -1 // all folders
@@ -35,6 +35,8 @@ internal object ColumnName : BaseColumns {
 	const val COMMAND_STACK = "command_stack"
 	const val USER_NOTE = "user_note"
 	const val NAME = "name"
+	const val RATING_LEVEL = "rating_level"
+	const val RATING_VALUE = "rating_value"
 }
 
 enum class FoldersColumn(val nme: String) {
@@ -65,7 +67,9 @@ enum class PuzzlesColumn(val nme: String) {
 	ORIGINAL_VALUES(ColumnName.ORIGINAL_VALUES),
 	CELLS_DATA(ColumnName.CELLS_DATA),
 	COMMAND_STACK(ColumnName.COMMAND_STACK),
-	USER_NOTE(ColumnName.USER_NOTE);
+	USER_NOTE(ColumnName.USER_NOTE),
+	RATING_LEVEL(ColumnName.RATING_LEVEL),
+	RATING_VALUE(ColumnName.RATING_VALUE);
 
 	var cid = ordinal
 
