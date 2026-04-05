@@ -32,6 +32,8 @@ object Tag {
 	const val USER_NOTE = ColumnName.USER_NOTE
 	const val COMMAND_STACK = ColumnName.COMMAND_STACK
 	const val NAME = ColumnName.NAME
+	const val RATING_LEVEL = ColumnName.RATING_LEVEL
+	const val RATING_VALUE = ColumnName.RATING_VALUE
 	const val IMPORT_STRATEGY = "import_strategy"
 }
 

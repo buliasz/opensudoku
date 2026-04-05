@@ -115,6 +115,8 @@ class ExportTask(val exportParams: ExportTaskParams) : FolderTaskModel() {
 		serializer.attribute("", Tag.CELLS_DATA, game.board.serialize())
 		serializer.attribute("", Tag.USER_NOTE, game.userNote)
 		serializer.attribute("", Tag.COMMAND_STACK, game.commandStack.serialize())
+		serializer.attribute("", Tag.RATING_LEVEL, game.ratingLevel.toString())
+		serializer.attribute("", Tag.RATING_VALUE, game.ratingValue.toString())
 		serializer.endTag("", Tag.GAME)
 	}
 
