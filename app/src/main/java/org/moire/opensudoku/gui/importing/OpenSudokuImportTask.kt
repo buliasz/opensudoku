@@ -136,6 +136,9 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						playingDuration = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
 						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
+						ratingLevel = parser.getAttributeValue(null, Tag.RATING_LEVEL)?.toIntOrNull()?:0
+						ratingValue = if (ratingLevel > 0)
+							parser.getAttributeValue(null, Tag.RATING_VALUE)?.toIntOrNull()?:0 else 0
 
 						when(importStrategy){
 							ImportStrategyTypes.NoDup ->
