@@ -393,7 +393,7 @@
     <string name="in_order_to_create_your_own_puzzle">Para crear su propio puzle seleccione esta opción en la carpeta de destino en la que desea guardar el nuevo puzle.</string>
     <string name="changes_in_v4_3">- Nueva estrategia (Rectángulo vacío). [Rainer Popella]\n- ¡Nueva traducción al finlandés! [Joonas Reinholm]\n- ¡Nueva traducción al tamil! [தமிழ்நேரம் (anishprabu.t)]\n- Nueva alerta cuando el jugador comienza a jugar un puzle sin solución [Bart Uliasz]\n- Solucionados los problemas de rotación de pantalla en importar/exportar y la cancelación en el botón atrás [Bart Uliasz]\n- Correcciones en el editor de puzles [Bart Uliasz]:\n\t- Solucionada la creación de múltiples puzles al usar la opción de guardar nuevo puzle\n\t- Arreglado un tema personalizado que no se utilizaba en el editor (Incidencia #107)\n\t- Solucionada inconsistencia en los diálogos de guardado (Incidencia #127)\n- Solucionado el comportamiento cuando el usuario introducía el valor en la celda actual (Incidencia #125) [Bart Uliasz]\n- Se ha corregido que la introducción de valores mediante el teclado físico no permitía resaltar valores similares [Bart Uliasz]\n- Se ha corregido un error en algunos dispositivos que no soportan \"ToneGenerator\" correctamente [Bart Uliasz]\n- Corrección de errores del solucionador [Bart Uliasz]\n- Mejorada la capacidad de respuesta de la aplicación [Bart Uliasz]\n- Diálogos «Sobre» y «Novedades» actualizados [Bart Uliasz]\n- Mejoras en la interfaz de configuración [Bart Uliasz]\n- Refactorización de código [Bart Uliasz, Rainer Popella]\n- Actualización de las traducciones [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Nuevas estrategias de «Pista» (Par Remoto, BUG: Tumba Universal Bi-valor, Rectángulo único 1, 2, 4 y 5) [Rainer Popella]\n- Nuevo botón «Jugar a puzle aleatorio sin resolver» si no hay juego a reanudar. [ReisMiner]\n- Nuevo SUID (ID único de sudoku) para identificar cualquier puzle válido. Puede copiarlo en el portapapeles (pulse prolongadamente rompecabezas para copiar de la lista) y pegar (dentro de una carpeta o en el editor de rompecabezas integrado) [Bart Uliasz]\n- Corrección de errores y mejoras [Bart Uliasz]\n- Actualizaciones de la interfaz de usuario [Bart Uliasz]\n- Actualización de las traducciones [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- Nueva estrategia de pistas (Rectángulo único tipos 6 y 7) [Rainer Popella]\n- ¡Nueva traducción al rumano! [Dragos Miron]\n- Nueva opción de menú en la pantalla de título para guardar registros [Bart Uliasz]\n- Corrección de pequeños errores [Bart Uliasz]\n- Actualización de las traducciones [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]\n- Nueva estrategia de «Pista» (Rectángulo único tipo 3) [Rainer Popella].\n- Mejoras en las estrategias de «Pista» existentes [Rainer Popella]\n- Corrección de errores y mejoras en el código [ILikeYourHat]\n- Actualización de las traducciones [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]\n- Nuevas estrategias de \"pistas\" (Rectángulo único de tipo 1 -, Parejas remotas en el canal) [Rainer Popella]\n- Mejoras en las estrategias de \"pistas\" existentes [Rainer Popella]\n- Se ha eliminado la deselección innecesaria de celdas al pulsar un dígito en el modo insertar al tocar [Bart Uliasz]\n- Actualización de las traducciones [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
-	<string name="hint_strategy_bug1">ERROR</string>
+    <string name="hint_strategy_bug1">ERROR</string>
     <string name="save_logs">Guardar registros de depuración</string>
     <string name="logs_saved">Registros de depuración guardados</string>
     <string name="puzzles_have_been_exported_with_corrupted">La tarea de exportación ha finalizado pero desafortunadamente %d puzles estaban corruptos y se han omitido</string>
@@ -450,7 +450,7 @@
     <string name="sort_folders_by">Ordenar carpetas por</string>
     <string name="sort_folders_by_name">Nombre</string>
     <string name="sort_folders_by_folder_date">Fecha</string>
-    <string name="sort_folders_by_id">Número de fila interno en la base de datos</string>
+    <string name="sort_folders_by_id">Identificador interno</string>
     <string name="custom">Personalizado</string>
     <string name="rating">Puntuación</string>
     <string name="rating_puzzle">Puntuación del puzle</string>
@@ -514,4 +514,12 @@
     <string name="single_pencil_marks">Anotaciones simples</string>
     <string name="double_pencil_marks_with_corner">Anotaciones dobles, secundarias en las esquinas</string>
     <string name="double_pencil_marks_with_positional">Anotaciones dobles, posición secundaria</string>
+    <string name="rating_puzzle_level">Nivel ➠ %1$s</string>
+    <string name="rating_puzzle_rating_value">Puntuación ➠ %1$s</string>
+    <string name="rating_puzzle_used_strategies">Estrategias usadas ➠</string>
+    <string name="hint_strategy_level_basic">Básico</string>
+    <string name="hint_strategy_level_intermediate">Intermedio</string>
+    <string name="hint_strategy_level_advanced">Avanzado</string>
+    <string name="hint_strategy_level_master">Maestro</string>
+    <string name="changes_in_v4_6_0">- Nueva funcion de ordenamiento de carpetas [Rainer Popella] \n- Arregle de errores/Mejoras [Bart Uliasz] \n- Actualización de traducciones existentes [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
 </resources>
