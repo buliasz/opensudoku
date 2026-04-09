@@ -255,4 +255,5 @@
     <string name="ask_me_later">Demana-ho ḿes tard</string>
     <string name="yes">Sí</string>
     <string name="no">No</string>
+    <string name="board_view_settings">Ajustos de visualització del tauler de joc</string>
 </resources>
