@@ -42,7 +42,7 @@ class ResetPuzzleDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = ResetPuzzleDialogFragment::class.java.simpleName
 		var puzzleID: Long = 0
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {

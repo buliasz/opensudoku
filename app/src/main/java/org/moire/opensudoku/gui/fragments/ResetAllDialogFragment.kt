@@ -40,7 +40,7 @@ class ResetAllDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = ResetAllDialogFragment::class.java.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
 			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->

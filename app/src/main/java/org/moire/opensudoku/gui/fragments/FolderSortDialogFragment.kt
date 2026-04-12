@@ -46,7 +46,7 @@ class FolderSortDialogFragment : DialogFragment() {
 
 	companion object {
 		var listSorter = FolderListSorter()
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = FolderSortDialogFragment::class.java.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: (Int, Boolean) -> Unit) {
 			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->

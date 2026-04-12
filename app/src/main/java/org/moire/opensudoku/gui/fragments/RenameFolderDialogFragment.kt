@@ -48,7 +48,7 @@ class RenameFolderDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = RenameFolderDialogFragment::class.java.simpleName
 		var renameFolderID: Long = 0
 		lateinit var renameFolderName: String
 

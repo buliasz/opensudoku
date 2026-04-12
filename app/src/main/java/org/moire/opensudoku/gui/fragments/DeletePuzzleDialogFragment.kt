@@ -42,7 +42,7 @@ class DeletePuzzleDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = DeletePuzzleDialogFragment::class.java.simpleName
 		var puzzleId: Long = 0
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
