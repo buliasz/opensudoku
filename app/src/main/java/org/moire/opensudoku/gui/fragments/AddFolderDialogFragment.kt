@@ -47,7 +47,7 @@ class AddFolderDialogFragment : DialogFragment() {
 
 	companion object {
 		const val FOLDER_NAME_KEY = "folderName"
-		private val requestKey = this::class.java.declaringClass.simpleName
+		private val requestKey = AddFolderDialogFragment::class.java.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: (String) -> Unit) {
 			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, bundle ->

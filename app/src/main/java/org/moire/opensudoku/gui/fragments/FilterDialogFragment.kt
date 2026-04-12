@@ -81,7 +81,7 @@ class FilterDialogFragment : DialogFragment() {
 
 	companion object {
 		lateinit var listFilter: PuzzleListFilter
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = FilterDialogFragment::class.java.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: () -> Unit) {
 			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->

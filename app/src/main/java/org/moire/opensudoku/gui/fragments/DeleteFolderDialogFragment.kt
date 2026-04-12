@@ -43,7 +43,7 @@ class DeleteFolderDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = DeleteFolderDialogFragment::class.java.simpleName
 		var deleteFolderID: Long = 0
 		var folderName = ""
 

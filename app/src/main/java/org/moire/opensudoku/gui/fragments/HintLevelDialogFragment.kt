@@ -44,7 +44,7 @@ class HintLevelDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = HintLevelDialogFragment::class.java.simpleName
 		var checkedItemIndex: Int = 0
 
 		fun setListener(parent: FragmentActivity, callback: (whichButton: Int) -> Unit) {

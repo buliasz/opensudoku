@@ -56,7 +56,7 @@ class RandomPuzzleDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		val tag: String = this::class.java.declaringClass.simpleName
+		val tag: String = RandomPuzzleDialogFragment::class.java.simpleName
 		val randomFilter = RandomPuzzleFilter()
 
 		fun init(parent: FragmentActivity, settings: GameSettings, callback: () -> Unit) {

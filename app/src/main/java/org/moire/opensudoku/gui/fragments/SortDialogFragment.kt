@@ -46,7 +46,7 @@ class SortDialogFragment : DialogFragment() {
 
 	companion object {
 		var listSorter = PuzzleListSorter()
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = SortDialogFragment::class.java.simpleName
 
 		fun setListener(parent: FragmentActivity, callback: (Int, Boolean) -> Unit) {
 			parent.supportFragmentManager.setFragmentResultListener(requestKey, parent) { _, _ ->

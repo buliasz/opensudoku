@@ -48,7 +48,7 @@ class EditUserNoteDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = EditUserNoteDialogFragment::class.java.simpleName
 		const val NEW_USER_NOTE_KEY = "userNote"
 
 		var currentValue: String = ""

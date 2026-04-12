@@ -44,7 +44,7 @@ class CopyToClpDialogFragment : DialogFragment() {
 	}
 
 	companion object {
-		private val requestKey: String = this::class.java.declaringClass.simpleName
+		private val requestKey: String = CopyToClpDialogFragment::class.java.simpleName
 		var puzzleID: Long = 0
 		var checkedItemIndex: Int = 0
 
