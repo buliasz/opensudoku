@@ -115,10 +115,12 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 			when(nextStep.nextStepState) {
 				NextStepStates.PROBLEM_FOUND -> {
 					ratingResultState = RatingResultState.PROBLEM_FOUND
+					// no rating will bewritten into the database
 					return ratingResultState
 				}
 				NextStepStates.STEP_NOT_FOUND -> {
 					ratingResultState = RatingResultState.RATING_INCOMPLETE
+					// the highest rating will be written into the database (master,999)
 					return ratingResultState
 				}
 				NextStepStates.STEP_FOUND -> {
@@ -141,6 +143,7 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 					if (valueCount >= boardCellsCount) {
 						// solved
 						ratingResultState = RatingResultState.RATING_FINISHED
+						// rating will be written into the database
 						return ratingResultState
 					}
 					//
