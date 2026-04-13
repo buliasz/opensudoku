@@ -520,5 +520,5 @@
     <string name="hint_strategy_level_intermediate">Średni</string>
     <string name="hint_strategy_level_advanced">Zaawansowany</string>
     <string name="hint_strategy_level_master">Mistrzowski</string>
-    <string name="changes_in_v4_6_0">- Nowa funkcja sortowania folderów [Rainer Popella]\n- Usprawnienia i naprawy błędów [Bart Uliasz]\n- Aktualizacje tłumaczeń [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
+    <string name="changes_in_v4_6_0">- Nowa funkcja sortowania folderów [Rainer Popella]\n- Nowe tłumaczenie na język kataloński! [Joan Montané]\n- Usprawnienia i naprawy błędów [Bart Uliasz]\n- Aktualizacje tłumaczeń [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
 </resources>
