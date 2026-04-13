@@ -503,5 +503,5 @@
     <string name="hint_strategy_level_intermediate">中级</string>
     <string name="hint_strategy_level_advanced">高级</string>
     <string name="hint_strategy_level_master">大师</string>
-    <string name="changes_in_v4_6_0">- 新增文件夹排序功能 [Rainer Popella] \n- Bug 修复/改进 [Bart Uliasz] \n- 更新现有翻译 [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
+    <string name="changes_in_v4_6_0">- 新增文件夹排序功能 [Rainer Popella]\n- 新的加泰罗尼亚语翻译！[Joan Montané]\n- Bug 修复/改进 [Bart Uliasz] \n- 更新现有翻译 [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
 </resources>
