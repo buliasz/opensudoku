@@ -507,6 +507,5 @@
     <string name="hint_strategy_level_intermediate">Mittel</string>
     <string name="hint_strategy_level_advanced">Hoch</string>
     <string name="hint_strategy_level_master">Extrem</string>
-    <string name="changes_in_v4_6_0"></string>
     <string name="changes_in_v4_5">- Puzzle difficulty rating function introduced [Rainer Popella]\n- Themes functionality reimplemented [Bart Uliasz]\n- Reworked pencil marks look and behaviour [Bart Uliasz]\n- New \"Hint\" strategies (Simple Coloring Type 1 and 2, X-Chain, XY-Chain) [Rainer Popella]\n- Existing \"Hint\" strategies improvements [Rainer Popella]\n- Hint usage added to puzzle stats [Bart Uliasz, Rainer Popella]\n- Added option to choose filters when random puzzle button is clicked [Bart Uliasz]\n- Visual keyboard improvements and fixes [Bart Uliasz]\n- Lots of bugfixes and improvements [Bart Uliasz, Rainer Popella]\n- New translation to Arabic! [E2EEAES256]\n- New translation to Galician! [José M.]\n- Existing translations updates [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
 </resources>
