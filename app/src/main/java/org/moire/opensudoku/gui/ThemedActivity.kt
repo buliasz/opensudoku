@@ -35,7 +35,9 @@ abstract class ThemedActivity : AppCompatActivity() {
 	protected fun recreateActivityIfThemeChanged() {
 		if (ThemeUtils.sTimestampOfLastThemeUpdate > timestampWhenApplyingTheme) {
 			Log.d(javaClass.simpleName, "Theme changed, recreating activity")
-			ActivityCompat.recreate(this)
+			if (!isFinishing && !isChangingConfigurations) {
+				ActivityCompat.recreate(this)
+			}
 		}
 	}
 
