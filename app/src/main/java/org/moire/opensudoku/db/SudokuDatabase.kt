@@ -31,6 +31,7 @@ import org.moire.opensudoku.gui.screen.title.RandomPuzzleFilter
 import java.io.Closeable
 import java.time.Instant
 import java.util.LinkedList
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /**
@@ -41,7 +42,7 @@ import java.util.concurrent.Executors
 class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	private val openHelper: DatabaseHelper = DatabaseHelper(context)
 	private val db: SQLiteDatabase = if (readOnly) openHelper.readableDatabase else openHelper.writableDatabase
-	private val executorService = Executors.newSingleThreadExecutor()
+	private var executorService: ExecutorService? = Executors.newSingleThreadExecutor()
 
 	// FOLDER METHODS
 
@@ -63,7 +64,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	}
 
 	fun getFolderListWithCountsAsync(loadedCallback: (List<FolderInfo>) -> Unit, sortOrder: String? = null) {
-		executorService.execute {
+		executorService?.execute {
 			try {
 				val folderInfo = getFolderList(true, sortOrder)
 				loadedCallback(folderInfo)
@@ -128,7 +129,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	}
 
 	fun getFolderInfoWithCountsAsync(folderId: Long, loadedCallback: (FolderInfo) -> Unit) {
-		executorService.execute {
+		executorService?.execute {
 			try {
 				val folderInfo = getFolderInfoWithCounts(folderId)
 				loadedCallback(folderInfo)
@@ -149,7 +150,7 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		sortOrder: String? = null,
 		loadedCallback: (Cursor) -> Unit
 	) {
-		executorService.execute {
+		executorService?.execute {
 			val cursor = getPuzzleListCursor(folderId, filter, sortOrder)
 			// Access count to trigger I/O on background thread
 			cursor.count
@@ -335,7 +336,8 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	fun folderExists(folderName: String): Boolean = getFolderInfo(folderName) != null
 
 	override fun close() {
-		executorService.shutdownNow()
+		executorService?.shutdownNow()
+		executorService = null
 		openHelper.close()
 	}
 }
