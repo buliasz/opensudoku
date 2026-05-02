@@ -74,12 +74,6 @@ android {
 		targetCompatibility = JavaVersion.VERSION_17
 	}
 
-	kotlin {
-		compilerOptions {
-			jvmTarget = JvmTarget.JVM_17
-		}
-	}
-
 	packaging {
 		jniLibs {
 			excludes += "META-INF/*"
@@ -95,6 +89,12 @@ android {
 
 	buildFeatures {
 		buildConfig = true
+	}
+}
+
+kotlin {
+	compilerOptions {
+		jvmTarget = JvmTarget.JVM_17
 	}
 }
 
