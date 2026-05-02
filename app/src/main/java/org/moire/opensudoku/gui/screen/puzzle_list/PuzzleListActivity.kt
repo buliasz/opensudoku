@@ -113,17 +113,27 @@ class PuzzleListActivity : ThemedActivity() {
 
 			val isShowTime = settings.isShowTime
 			val isShowMistakesCount = settings.isShowMistakeCounter
-			val puzzlesCursor = db.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder)
-			adapter = PuzzleListRecyclerAdapter(this, puzzlesCursor, ::playSudoku, isShowTime, isShowMistakesCount, settings.highlightWrongValues)
-			recyclerView = findViewById<RecyclerView?>(R.id.puzzle_list_recycler).apply {
-				adapter = this@PuzzleListActivity.adapter
-				layoutManager = LinearLayoutManager(this@PuzzleListActivity)
-			}
-			registerForContextMenu(recyclerView)
+			db.getPuzzleListCursorAsync(folderID, listFilter, listSorter.sortOrder) { puzzlesCursor ->
+				runOnUiThread {
+					adapter = PuzzleListRecyclerAdapter(
+						this,
+						puzzlesCursor,
+						::playSudoku,
+						isShowTime,
+						isShowMistakesCount,
+						settings.highlightWrongValues
+					)
+					recyclerView = findViewById<RecyclerView?>(R.id.puzzle_list_recycler).apply {
+						adapter = this@PuzzleListActivity.adapter
+						layoutManager = LinearLayoutManager(this@PuzzleListActivity)
+					}
+					registerForContextMenu(recyclerView)
 
-			registerDialogs(settings)
-			isInitialized = true
-			updateView()
+					registerDialogs(settings)
+					isInitialized = true
+					updateView()
+				}
+			}
 		}
 	}
 
@@ -375,7 +385,11 @@ class PuzzleListActivity : ThemedActivity() {
 		val isShowTime = settings.isShowTime
 		val isShowMistakesCount = settings.isShowMistakeCounter
 		val wrongValuesHighlightMode = settings.highlightWrongValues
-		adapter!!.updateGameList(viewModel.db!!.getPuzzleListCursor(folderID, listFilter, listSorter.sortOrder), isShowTime, isShowMistakesCount, wrongValuesHighlightMode)
+		viewModel.db!!.getPuzzleListCursorAsync(folderID, listFilter, listSorter.sortOrder) { cursor ->
+			runOnUiThread {
+				adapter!!.updateGameList(cursor, isShowTime, isShowMistakesCount, wrongValuesHighlightMode)
+			}
+		}
 	}
 
 	private fun updateFilterStatus() {

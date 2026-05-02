@@ -139,6 +139,25 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	}
 
 	/**
+	 * Returns list of sudoku game objects asynchronously
+	 *
+	 * @param folderId Primary key of folder.
+	 */
+	fun getPuzzleListCursorAsync(
+		folderId: Long = 0L,
+		filter: PuzzleListFilter? = null,
+		sortOrder: String? = null,
+		loadedCallback: (Cursor) -> Unit
+	) {
+		executorService.execute {
+			val cursor = getPuzzleListCursor(folderId, filter, sortOrder)
+			// Access count to trigger I/O on background thread
+			cursor.count
+			loadedCallback(cursor)
+		}
+	}
+
+	/**
 	 * Inserts new puzzle folder into the database.
 	 *
 	 * @param name    Name of the folder.
