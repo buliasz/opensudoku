@@ -28,6 +28,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.IconButton
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.utils.BackgroundColorPrefs
 
 
 class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
@@ -47,6 +48,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	private lateinit var enterNumberButton: MaterialButton
 	override var primaryMarksButton: MaterialButton? = null
 	override var secondaryMarksButton: MaterialButton? = null
+	override var backgroundColorButton: MaterialButton? = null
 	override var switchModeButton: Button? = null
 
 	override val nameResID: Int
@@ -81,8 +83,34 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				} else if (selectedDigit in 1..9) {
 					game.setCellSecondaryMarks(selCell, selCell.secondaryMarks.toggleNumber(selectedDigit), true)
 				}
+
+				MODE_EDIT_COLOR -> if (selectedDigit in 0..9) {
+					val newColor = if (selectedDigit == selCell.color) 0 else selectedDigit
+					game.setCellColor(selCell, newColor, true)
+				}
 			}
 		}
+	}
+
+	private val numberButtonLongClicked by lazy {
+		createColorLongClickListener(context, controlPanel) {
+			update()
+			boardView.reloadCustomColors()
+		}
+	}
+
+	private val clearButtonLongClicked = View.OnLongClickListener {
+		when (controlPanel.editMode) {
+			MODE_EDIT_PRIMARY_MARKS -> game.clearAllPrimaryMarksManual()
+			MODE_EDIT_SECONDARY_MARKS -> game.clearAllSecondaryMarksManual()
+			MODE_EDIT_COLOR -> {
+				game.clearAllColorsManual()
+				boardView.reloadCustomColors()
+			}
+			else -> return@OnLongClickListener false
+		}
+		update()
+		true
 	}
 
 	private val modeButtonClicked = View.OnClickListener { v: View ->
@@ -120,6 +148,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			button.scalingMultiplier = boardView.fontSet.requiredRatio()
 			button.maxChar = boardView.fontSet.maxChar
 			button.setOnClickListener(numberButtonClicked)
+			button.setOnLongClickListener(numberButtonLongClicked)
 			button.showNumbersPlaced = this.controlPanel.showDigitCount
 			button.enableAllNumbersPlaced = this.controlPanel.highlightCompletedValues
 			button.backgroundTintList = colorBackground
@@ -130,6 +159,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		val clearButton = imPanelView.findViewById<IconButton>(R.id.button_clear)
 		clearButton.tag = 0
 		clearButton.setOnClickListener(numberButtonClicked)
+		clearButton.setOnLongClickListener(clearButtonLongClicked)
 		clearButton.backgroundTintList = colorBackground
 		clearButton.iconTint = colorValueText
 		this.clearButton = clearButton
@@ -158,6 +188,14 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			isVisible = this@IMSelectOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
+		backgroundColorButton = imPanelView.findViewById<MaterialButton>(R.id.background_color).apply {
+			tag = MODE_EDIT_COLOR
+			setOnClickListener(modeButtonClicked)
+			backgroundTintList = colorBackground
+			isEnabled = !boardView.board.isEditMode
+			isVisible = this@IMSelectOnTap.controlPanel.isBackgroundColorEnabled
+		}
+
 		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
@@ -179,6 +217,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 	}
 
 	override fun update() {
+		val isColorMode = controlPanel.editMode == MODE_EDIT_COLOR
+		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
 		val isInputAllowed = selectedCell?.isEditable == true || boardView.board.isEditMode
 		clearButton.isEnabled = isInputAllowed
 
@@ -189,6 +229,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				enterNumberButton.isChecked = true
 				primaryMarksButton?.isChecked = false
 				secondaryMarksButton?.isChecked = false
+				backgroundColorButton?.isChecked = false
 				selectedCell?.let { buttonsToCheck.add(it.value) }
 			}
 
@@ -196,6 +237,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				enterNumberButton.isChecked = false
 				primaryMarksButton?.isChecked = true
 				secondaryMarksButton?.isChecked = false
+				backgroundColorButton?.isChecked = false
 				selectedCell?.let { buttonsToCheck = it.primaryMarks.marksValues }
 			}
 
@@ -203,7 +245,16 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				enterNumberButton.isChecked = false
 				primaryMarksButton?.isChecked = false
 				secondaryMarksButton?.isChecked = true
+				backgroundColorButton?.isChecked = false
 				selectedCell?.let { buttonsToCheck = it.secondaryMarks.marksValues }
+			}
+
+			MODE_EDIT_COLOR -> {
+				enterNumberButton.isChecked = false
+				primaryMarksButton?.isChecked = false
+				secondaryMarksButton?.isChecked = false
+				backgroundColorButton?.isChecked = true
+				selectedCell?.let { buttonsToCheck = if (it.color != 0) mutableListOf(it.color) else mutableListOf() }
 			}
 		}
 		val valuesUseCount = game.board.valuesUseCount
@@ -217,6 +268,12 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 
 			// Check the button if necessary
 			button.isChecked = buttonsToCheck.contains(tag)
+
+			if (isColorMode) {
+				button.backgroundTintList = ColorStateList.valueOf(BackgroundColorPrefs.getColor(context, tag))
+			} else {
+				button.backgroundTintList = colorBackground
+			}
 
 			// Update the count of numbers placed
 			val valueCount = valuesUseCount[tag]

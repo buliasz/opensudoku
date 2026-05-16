@@ -409,6 +409,7 @@ class SudokuPlayActivity : ThemedActivity() {
 		imControlPanel.showDigitCount = viewModel.settings.isShowNumberTotals
 		imControlPanel.highlightCompletedValues = isHighlightCompletedValues
 		imControlPanel.isDoubleMarksEnabled = viewModel.settings.doubleMarksMode != DoubleMarksMode.SINGLE
+		imControlPanel.isBackgroundColorEnabled = viewModel.settings.isBackgroundColorEnabled
 		imControlPanel.activateFirstInputMethod() // make sure that some input method is activated
 		viewModel.restoreInputState(imControlPanel)
 		if (!sudokuBoard.isReadOnlyPreview) {

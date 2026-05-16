@@ -46,8 +46,9 @@ class IMControlPanel : LinearLayout {
 
 	internal var editMode = InputMethod.MODE_EDIT_VALUE
 		set(value) {
-			field = if (boardView.board.isEditMode) InputMethod.MODE_EDIT_VALUE
+			field = if (boardView.board.isEditMode && value != InputMethod.MODE_EDIT_COLOR) InputMethod.MODE_EDIT_VALUE
 				else if (value == InputMethod.MODE_EDIT_SECONDARY_MARKS && !isDoubleMarksEnabled) InputMethod.MODE_EDIT_PRIMARY_MARKS
+				else if (value == InputMethod.MODE_EDIT_COLOR && !isBackgroundColorEnabled) InputMethod.MODE_EDIT_VALUE
 			 	else value
 		}
 
@@ -78,6 +79,20 @@ class IMControlPanel : LinearLayout {
 				_inputMethods.forEach {
 					it.secondaryMarksButton?.isVisible = value
 				}
+			}
+		}
+
+	var isBackgroundColorEnabled: Boolean = true
+		set(value) {
+			if (value != field) {
+				field = value
+				if (editMode == InputMethod.MODE_EDIT_COLOR && !value) {
+					editMode = InputMethod.MODE_EDIT_VALUE
+				}
+				_inputMethods.forEach {
+					it.backgroundColorButton?.isVisible = value
+				}
+				currentInputMethod?.update()
 			}
 		}
 	private val onCellTapListener = { cell: Cell ->
@@ -162,6 +177,7 @@ class IMControlPanel : LinearLayout {
 			if (boardView.board.isEditMode) editMode = InputMethod.MODE_EDIT_VALUE
 			activeMethod.primaryMarksButton?.isEnabled = !boardView.board.isEditMode
 			activeMethod.secondaryMarksButton?.isEnabled = !boardView.board.isEditMode && isDoubleMarksEnabled
+			activeMethod.backgroundColorButton?.isEnabled = !boardView.board.isEditMode
 			activeMethod.activate()
 			hintsQueue?.showOneTimeHint(activeMethod.inputMethodName!!, activeMethod.nameResID, activeMethod.helpResID)
 		}

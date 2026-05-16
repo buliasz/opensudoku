@@ -32,6 +32,7 @@ import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.utils.BackgroundColorPrefs
 import org.moire.opensudoku.gui.screen.game_play.Timer
 import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.FontSelector
@@ -121,6 +122,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	val backgroundHighlighted = Paint()
 	val backgroundMarksHighlighted = Paint()
 	val backgroundInvalid = Paint()
+	val backgroundCustomColor = Paint()
 	val selectedCellFrame = Paint()
 	val line = Paint()
 	val sectorLine = Paint()
@@ -142,6 +144,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private var numberTop = 0
 	private var marksTop = 0f
 	private var sectorLineWidth = 0
+
+	private val customColors = IntArray(10)
 
 	var fontSet: FontSelector
 
@@ -221,6 +225,11 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				else if (shouldHighlightWholeCellForSameMark(cell)) {
 					backgroundPaint = backgroundMarksHighlighted
 					textMarkPaint.color = textMarkHighlightedColor
+				}
+				// Custom background color - only if editable, empty, and NO other background was "set" by highlights or filled state.
+				else if (cell.isEditable && cell.value == 0 && cell.color != 0) {
+					backgroundPaint = backgroundCustomColor
+					backgroundCustomColor.color = customColors[cell.color]
 				}
 
 				// Draw the cell background
@@ -522,6 +531,20 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// Invalid values
 		textInvalid.color = getColor(context, Colors.TEXT_ERROR)
 		backgroundInvalid.color = getColor(context, Colors.BACKGROUND_ERROR)
+
+		for (i in 1..9) {
+			customColors[i] = BackgroundColorPrefs.getColor(context, i)
+		}
+	}
+
+	/**
+	 * Reloads custom background colors from preferences and redraws the board.
+	 */
+	fun reloadCustomColors() {
+		for (i in 1..9) {
+			customColors[i] = BackgroundColorPrefs.getColor(context, i)
+		}
+		invalidate()
 	}
 
 	fun setGame(game: SudokuGame) {
@@ -781,9 +804,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		blinker.blink(digit)
 	}
 
-
 	companion object {
-
 		const val DEFAULT_BOARD_SIZE = 100
 
 		private class Blinker(private val sudokuBoard: SudokuBoardView) : Timer(250) {

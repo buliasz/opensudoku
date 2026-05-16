@@ -414,7 +414,12 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		 * Primary marks added
 		 */
 		var DATA_VERSION_4 = 4
-		var CURRENT_DATA_VERSION = DATA_VERSION_4
+
+		/**
+		 * Custom background colors added
+		 */
+		var DATA_VERSION_5 = 5
+		var CURRENT_DATA_VERSION = DATA_VERSION_5
 		private val DATA_PATTERN_VERSION_PLAIN = Pattern.compile("^\\d{81}$")
 
 		// version: <version:1..4>
@@ -430,6 +435,9 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		)
 		private val DATA_PATTERN_VERSION_4 = Pattern.compile(
 			"""^version: 4\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<secondaryMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+		)
+		private val DATA_PATTERN_VERSION_5 = Pattern.compile(
+			"""^version: 5\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<secondaryMarks>\d{1,3})[|](?<color>\d)[|](?<isEditable>[01])[|]){81}$"""
 		)
 
 		/**
@@ -534,6 +542,9 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 			}
 			if (DATA_PATTERN_VERSION_4.matcher(data).matches()) {
 				return DATA_VERSION_4
+			}
+			if (DATA_PATTERN_VERSION_5.matcher(data).matches()) {
+				return DATA_VERSION_5
 			}
 			return -2
 		}

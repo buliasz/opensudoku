@@ -16,12 +16,16 @@ import android.content.ContentValues
 import android.os.SystemClock
 import org.moire.opensudoku.db.PuzzlesColumn
 import org.moire.opensudoku.game.command.AbstractCommand
+import org.moire.opensudoku.game.command.ClearAllColorsCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
+import org.moire.opensudoku.game.command.ClearAllPrimaryMarksCommand
+import org.moire.opensudoku.game.command.ClearAllSecondaryMarksCommand
 import org.moire.opensudoku.game.command.CommandStack
 import org.moire.opensudoku.game.command.EditCellPrimaryMarksCommand
 import org.moire.opensudoku.game.command.EditCellSecondaryMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
+import org.moire.opensudoku.game.command.SetCellColorCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import java.time.Instant
@@ -205,6 +209,14 @@ class SudokuGame(board: SudokuBoard) {
 		return false
 	}
 
+	fun setCellColor(cell: Cell, color: Int, isManual: Boolean): Boolean {
+		if (cell.color != color) {
+			executeCommand(SetCellColorCommand(cell, color), isManual)
+			return true
+		}
+		return false
+	}
+
 	private fun executeCommand(c: AbstractCommand, isManual: Boolean) {
 		commandStack.execute(c, isManual)
 	}
@@ -333,6 +345,12 @@ class SudokuGame(board: SudokuBoard) {
 		get() = board.isSolved
 
 	fun clearAllMarksManual() = executeCommand(ClearAllMarksCommand(), true)
+
+	fun clearAllPrimaryMarksManual() = executeCommand(ClearAllPrimaryMarksCommand(), true)
+
+	fun clearAllSecondaryMarksManual() = executeCommand(ClearAllSecondaryMarksCommand(), true)
+
+	fun clearAllColorsManual() = executeCommand(ClearAllColorsCommand(), true)
 
 	/**
 	 * Fills in possible values which can be entered in each cell.

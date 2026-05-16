@@ -89,6 +89,22 @@ abstract class AbstractCommand {
 			CommandDef(EditCellSecondaryMarksCommand::class.java.simpleName, "c8",
 				object : CommandCreatorFunction {
 					override fun create(): AbstractCommand = EditCellSecondaryMarksCommand()
+				}),
+			CommandDef(SetCellColorCommand::class.java.simpleName, "c9",
+				object : CommandCreatorFunction {
+					override fun create(): AbstractCommand = SetCellColorCommand()
+				}),
+			CommandDef(ClearAllPrimaryMarksCommand::class.java.simpleName, "c10",
+				object : CommandCreatorFunction {
+					override fun create(): AbstractCommand = ClearAllPrimaryMarksCommand()
+				}),
+			CommandDef(ClearAllSecondaryMarksCommand::class.java.simpleName, "c11",
+				object : CommandCreatorFunction {
+					override fun create(): AbstractCommand = ClearAllSecondaryMarksCommand()
+				}),
+			CommandDef(ClearAllColorsCommand::class.java.simpleName, "c12",
+				object : CommandCreatorFunction {
+					override fun create(): AbstractCommand = ClearAllColorsCommand()
 				})
 		)
 

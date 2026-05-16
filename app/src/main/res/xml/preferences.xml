@@ -56,6 +56,12 @@
 			app:fragment="org.moire.opensudoku.gui.fragments.CustomDarkThemeFragment"
 			app:iconSpaceReserved="false"
 			/>
+		<Preference
+			android:key="background_colors"
+			android:title="@string/background_colors_title"
+			app:fragment="org.moire.opensudoku.gui.fragments.BackgroundColorFragment"
+			app:iconSpaceReserved="false"
+			/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/board_view_settings"
@@ -114,6 +120,13 @@
 			android:defaultValue="123456789"
 			app:iconSpaceReserved="false"
 			android:summary="%s"
+			/>
+		<SwitchPreference
+			android:key="background_color_enabled"
+			android:title="@string/enable_background_colors"
+			android:summary="@string/enable_background_colors_summary"
+			android:defaultValue="true"
+			app:iconSpaceReserved="false"
 			/>
 		<SeekBarPreference
 			app:iconSpaceReserved="false"

@@ -40,7 +40,7 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
 		super.deserialize(data, dataVersion)
 		var marksSize = data.nextToken().toInt()
-		for (i in 0..<marksSize) {
+		repeat(marksSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
 			primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
@@ -51,7 +51,7 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 			return
 		}
 		marksSize = data.nextToken().toInt()
-		for (i in 0..<marksSize) {
+		repeat(marksSize) {
 			val row = data.nextToken().toInt()
 			val col = data.nextToken().toInt()
 			secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))

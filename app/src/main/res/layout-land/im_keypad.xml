@@ -216,7 +216,21 @@
 			app:iconGravity="textStart"
 			app:iconTint="?attr/colorOnSurface"
 			app:iconPadding="0dp"
-			android:checkable="false" />
+			android:checkable="true" />
+
+		<org.moire.opensudoku.gui.IconButton
+			android:id="@+id/background_color"
+			style="@style/keypadButton"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			app:layout_row="4"
+			app:layout_column="1"
+			app:layout_columnWeight="1"
+			app:layout_rowWeight="1"
+			app:layout_gravity="fill"
+			app:icon="@drawable/ic_background_color"
+			app:iconGravity="textStart"
+			app:iconPadding="0dp" />
 
 		<Button
 			android:id="@+id/switch_input_mode"
@@ -224,9 +238,8 @@
 			android:layout_width="0dp"
 			android:layout_height="0dp"
 			app:layout_row="4"
-			app:layout_column="1"
-			app:layout_columnSpan="2"
-			app:layout_columnWeight="2"
+			app:layout_column="2"
+			app:layout_columnWeight="1"
 			app:layout_rowWeight="1"
 			app:layout_gravity="fill"
 			app:cornerRadius="4dp"
