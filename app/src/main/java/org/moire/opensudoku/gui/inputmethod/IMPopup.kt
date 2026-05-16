@@ -43,6 +43,9 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 	override var secondaryMarksButton: MaterialButton? = null
 		get() = editCellDialog?.secondaryMarksButton
 
+	override var backgroundColorButton: MaterialButton? = null
+		get() = editCellDialog?.backgroundColorButton
+
 	/**
 	 * Occurs when user selects number in EditCellDialog.
 	 * Occurs when user edits marks in EditCellDialog
@@ -65,6 +68,7 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 		if (editCellDialog == null) {
 			editCellDialog = IMPopupDialog(parent, context, boardView, controlPanel).apply {
 				cellUpdateCallback = ::onCellUpdate
+				colorUpdateCallback = { color -> game.setCellColor(selectedCell, color, true) }
 				setOnDismissListener(onPopupDismissedListener)
 				setShowNumberTotals(controlPanel.showDigitCount)
 				setHighlightCompletedValues(controlPanel.highlightCompletedValues)
@@ -100,6 +104,7 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 		if (cell.isEditable || boardView.board.isEditMode) {
 			ensureEditCellDialog()
 			editCellDialog!!.setHighlightedValue(cell.value)
+			editCellDialog!!.setHighlightedColor(cell.color)
 			editCellDialog!!.setPrimaryMarks(cell.primaryMarks.marksValues)
 			editCellDialog!!.setSecondaryMarks(cell.secondaryMarks.marksValues)
 			val valuesUseCount = game.board.valuesUseCount
@@ -126,13 +131,16 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 		val imPanelView = super.createControlPanelView(abbrName)
 		highlightKeypadButtons = digitButtons!!.toMutableMap() // copy map as it will be overwritten by popup dialog later
 
+		// In Popup mode, the sidebar keypad should not react to long clicks (only the popup dialog should).
+		digitButtons?.values?.forEach { it.setOnLongClickListener(null) }
+
 		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
 			setTextColor(makeTextColorStateList(boardView))
 			backgroundTintList = makeBackgroundColorStateList(boardView)
 		}
-		listOf(R.id.enter_number, R.id.primary_mark, R.id.secondary_mark, R.id.button_clear).forEach { imPanelView.findViewById<MaterialButton>(it).hide() }
+		listOf(R.id.enter_number, R.id.primary_mark, R.id.secondary_mark, R.id.background_color, R.id.button_clear).forEach { imPanelView.findViewById<MaterialButton>(it).hide() }
 		if (boardView.sameValueHighlightMode  == SameValueHighlightMode.NONE || boardView.sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY) {
 			listOf(R.id.button_1, R.id.button_2, R.id.button_3, R.id.button_4, R.id.button_5, R.id.button_6, R.id.button_7, R.id.button_8, R.id.button_9)
 				.forEach { id -> imPanelView.findViewById<MaterialButton>(id).hide() }

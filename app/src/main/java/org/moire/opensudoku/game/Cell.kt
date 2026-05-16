@@ -104,6 +104,17 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 		}
 
 	/**
+	 * Custom background color index (0-9, 0 means no color).
+	 */
+	var color: Int = 0
+		set(value) {
+			@Suppress("HardCodedStringLiteral")
+			require(value in 0..9) { "Color index must be between 0-9." }
+			field = value
+			onChange()
+		}
+
+	/**
 	 * Primary marks attached to the cell.
 	 */
 	var primaryMarks: CellMarks = primaryMark
@@ -209,6 +220,9 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 						secondaryMarks.serialize(data)
 					}
 				}
+				if (dataVersion >= SudokuBoard.DATA_VERSION_5) {
+					data.append(color).append("|")
+				}
 				data.append(if (isEditable) "1" else "0").append("|")
 			}
 		}
@@ -233,6 +247,9 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 			cell.primaryMarks = CellMarks.deserialize(data.nextToken(), version)
 			if (version >= SudokuBoard.DATA_VERSION_4) {
 				cell.secondaryMarks = CellMarks.deserialize(data.nextToken(), version)
+			}
+			if (version >= SudokuBoard.DATA_VERSION_5) {
+				cell.color = data.nextToken().toInt()
 			}
 			cell.isEditable = data.nextToken() == "1"
 			return cell

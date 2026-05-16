@@ -27,6 +27,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.utils.BackgroundColorPrefs
 
 /**
  * This class represents following type of number input workflow: Number buttons are displayed
@@ -50,6 +51,7 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 	override var switchModeButton: Button? = null
 	override var primaryMarksButton: MaterialButton? = null
 	override var secondaryMarksButton: MaterialButton? = null
+	override var backgroundColorButton: MaterialButton? = null
 
 	private val numberButtonClicked = View.OnClickListener { v: View ->
 		val newValue = v.tag as Int
@@ -60,6 +62,13 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 		}
 		onSelectedNumberChanged()
 		update()
+	}
+
+	private val numberButtonLongClicked by lazy {
+		createColorLongClickListener(context, controlPanel) {
+			update()
+			boardView.reloadCustomColors()
+		}
 	}
 
 	private val onCellsChangeListener = {
@@ -109,6 +118,7 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 					scalingMultiplier = boardView.fontSet.requiredRatio()
 					maxChar = boardView.fontSet.maxChar
 					setOnClickListener(numberButtonClicked)
+					setOnLongClickListener(numberButtonLongClicked)
 					showNumbersPlaced = this@IMInsertOnTap.controlPanel.showDigitCount
 					enableAllNumbersPlaced = this@IMInsertOnTap.controlPanel.highlightCompletedValues
 					backgroundTintList = colorBackground
@@ -148,6 +158,13 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			isVisible = this@IMInsertOnTap.controlPanel.isDoubleMarksEnabled
 		}
 
+		backgroundColorButton = imPanelView.findViewById<MaterialButton>(R.id.background_color).apply {
+			tag = MODE_EDIT_COLOR
+			setOnClickListener(modeButtonClicked)
+			backgroundTintList = colorBackground
+			isEnabled = !boardView.board.isEditMode
+		}
+
 		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
 			isEnabled = controlPanel.isSwitchModeButtonEnabled
@@ -159,23 +176,36 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 	}
 
 	override fun update() {
+		val isColorMode = controlPanel.editMode == MODE_EDIT_COLOR
+		val colorBackground: ColorStateList = makeBackgroundColorStateList(boardView)
+
 		when (controlPanel.editMode) {
 			MODE_EDIT_VALUE -> {
 				enterNumberButton.isChecked = true
 				primaryMarksButton?.isChecked = false
 				secondaryMarksButton?.isChecked = false
+				backgroundColorButton?.isChecked = false
 			}
 
 			MODE_EDIT_PRIMARY_MARKS -> {
 				enterNumberButton.isChecked = false
 				primaryMarksButton?.isChecked = true
 				secondaryMarksButton?.isChecked = false
+				backgroundColorButton?.isChecked = false
 			}
 
 			MODE_EDIT_SECONDARY_MARKS -> {
 				enterNumberButton.isChecked = false
 				primaryMarksButton?.isChecked = false
 				secondaryMarksButton?.isChecked = true
+				backgroundColorButton?.isChecked = false
+			}
+
+			MODE_EDIT_COLOR -> {
+				enterNumberButton.isChecked = false
+				primaryMarksButton?.isChecked = false
+				secondaryMarksButton?.isChecked = false
+				backgroundColorButton?.isChecked = true
 			}
 		}
 		val valuesUseCount = game.board.valuesUseCount
@@ -186,6 +216,12 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 				button.requestFocus()
 			} else {
 				button.isChecked = false
+			}
+
+			if (isColorMode) {
+				button.backgroundTintList = ColorStateList.valueOf(BackgroundColorPrefs.getColor(context, tag))
+			} else {
+				button.backgroundTintList = colorBackground
 			}
 
 			// Update the count of numbers placed
@@ -249,6 +285,10 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 					boardView.clearCellSelection()
 				}
 				game.setCellValue(cell, selectedDigit, true)
+			}
+
+			MODE_EDIT_COLOR -> {
+				game.setCellColor(cell, selectedDigit, true)
 			}
 		}
 	}

@@ -17,11 +17,13 @@ import android.content.res.ColorStateList
 import android.view.View
 import android.widget.Button
 import com.google.android.material.button.MaterialButton
+import net.margaritov.preference.colorpicker.ColorPickerDialog
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.utils.BackgroundColorPrefs
 import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
 
 /**
@@ -31,6 +33,7 @@ abstract class InputMethod {
 	abstract var switchModeButton: Button?
 	abstract var primaryMarksButton: MaterialButton?
 	abstract var secondaryMarksButton: MaterialButton?
+	abstract var backgroundColorButton: MaterialButton?
 
 	protected lateinit var context: Context
 	protected lateinit var controlPanel: IMControlPanel
@@ -110,6 +113,28 @@ abstract class InputMethod {
 		const val MODE_EDIT_VALUE = 0
 		const val MODE_EDIT_PRIMARY_MARKS = 1
 		const val MODE_EDIT_SECONDARY_MARKS = 2
+		const val MODE_EDIT_COLOR = 3
+
+		/**
+		 * Creates a long click listener for number buttons that allows changing the background color
+		 * when in color edit mode.
+		 */
+		fun createColorLongClickListener(context: Context, controlPanel: IMControlPanel, updateCallback: () -> Unit): View.OnLongClickListener {
+			return View.OnLongClickListener { v: View ->
+				if (controlPanel.editMode == MODE_EDIT_COLOR) {
+					val index = v.tag as Int
+					val initialColor = BackgroundColorPrefs.getColor(context, index)
+					val dialog = ColorPickerDialog(context, initialColor, context.getString(R.string.background_colors_title))
+					dialog.setOnColorChangedListener { color ->
+						BackgroundColorPrefs.setColor(context, index, color)
+						updateCallback()
+					}
+					dialog.show()
+					return@OnLongClickListener true
+				}
+				false
+			}
+		}
 
 		/**
 		 * Generates a [ColorStateList] using colors from boardView suitable

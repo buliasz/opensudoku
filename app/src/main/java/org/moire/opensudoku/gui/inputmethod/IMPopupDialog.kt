@@ -23,6 +23,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard.Companion.SUDOKU_SIZE
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.utils.BackgroundColorPrefs
 
 /**
  * Dialog for selecting and entering values and marks.
@@ -31,11 +32,12 @@ import org.moire.opensudoku.gui.SudokuBoardView
  *
  * When entering a mark the dialog remains open, to allow multiple marks to be entered at once.
  */
-class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBoardView, val controlPanel: IMControlPanel) : Dialog(context) {
+class IMPopupDialog(val parent: ViewGroup, context: Context, private val boardView: SudokuBoardView, val controlPanel: IMControlPanel) : Dialog(context) {
 	private val inflater: LayoutInflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 	val numberButtons: MutableMap<Int, NumberButton> = HashMap()
 
 	private var highlightedValue = 0
+	private var highlightedColor = 0
 	private val primaryMarksSelectedNumbers: MutableSet<Int> = HashSet()
 	private val secondaryMarksSelectedNumbers: MutableSet<Int> = HashSet()
 	private var showNumberTotals = false
@@ -45,11 +47,13 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 	private val enterNumberButton: MaterialButton
 	val primaryMarksButton: MaterialButton
 	val secondaryMarksButton: MaterialButton
+	var backgroundColorButton: MaterialButton? = null
 
 	/**
 	 * Callback to be invoked when user selects a new cell value and/or primary/secondary marks.
 	 */
 	internal lateinit var cellUpdateCallback: ((value: Int, primaryMarks: Array<Int>, secondaryMarks: Array<Int>) -> Unit)
+	internal var colorUpdateCallback: ((color: Int) -> Unit)? = null
 
 	private val valueCount: Array<Int> = Array(SUDOKU_SIZE + 1) { 0 }
 
@@ -71,6 +75,17 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			} else {
 				secondaryMarksSelectedNumbers.remove(number)
 			}
+
+			InputMethod.MODE_EDIT_COLOR -> {
+				syncAndDismissColor(number)
+			}
+		}
+	}
+
+	private val numberButtonLongClicked by lazy {
+		InputMethod.createColorLongClickListener(context, controlPanel) {
+			update()
+			boardView.reloadCustomColors()
 		}
 	}
 
@@ -89,6 +104,9 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 
 			InputMethod.MODE_EDIT_SECONDARY_MARKS ->                     // Clear the secondary marks. Dialog should stay visible
 				setSecondaryMarks(emptyList())
+
+			InputMethod.MODE_EDIT_COLOR ->
+				syncAndDismissColor(0)
 		}
 		update() // don't close, update the view in the marks edit modes
 	}
@@ -101,6 +119,11 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 	/** Synchronises state with the hosting activity and dismisses the dialog  */
 	private fun syncAndDismiss(newValue: Int) {
 		cellUpdateCallback(newValue, primaryMarksSelectedNumbers.toTypedArray(), secondaryMarksSelectedNumbers.toTypedArray())
+		dismiss()
+	}
+
+	private fun syncAndDismissColor(color: Int) {
+		colorUpdateCallback?.invoke(color)
 		dismiss()
 	}
 
@@ -126,6 +149,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			b.maxChar = boardView.fontSet.maxChar
 			b.scalingMultiplier = boardView.fontSet.requiredRatio()
 			b.setOnClickListener(numberButtonClicked)
+			b.setOnLongClickListener(numberButtonLongClicked)
 			b.enableAllNumbersPlaced = highlightCompletedValues
 			b.backgroundTintList = colorBackground
 			b.setTextColor(colorValueText)
@@ -164,12 +188,20 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 			iconTint = colorValueText
 		}
 
+		backgroundColorButton = keypad.findViewById<MaterialButton>(R.id.background_color).apply {
+			tag = InputMethod.MODE_EDIT_COLOR
+			setOnClickListener(modeButtonClicked)
+			backgroundTintList = colorBackground
+		}
+
 		val closeButton = keypad.findViewById<View>(R.id.button_close)
 		closeButton.setOnClickListener(closeButtonListener)
 		setContentView(keypad)
 	}
 
 	private fun update() {
+		val isColorMode = controlPanel.editMode == InputMethod.MODE_EDIT_COLOR
+		val colorBackground: ColorStateList = InputMethod.makeBackgroundColorStateList(boardView)
 		// Determine which buttons to check, based on the value / marks in the selected cell
 		val buttonsToHighlight: List<Int>
 		when (controlPanel.editMode) {
@@ -177,6 +209,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 				enterNumberButton.isChecked = true
 				primaryMarksButton.isChecked = false
 				secondaryMarksButton.isChecked = false
+				backgroundColorButton?.isChecked = false
 				buttonsToHighlight = listOf(highlightedValue)
 			}
 
@@ -184,6 +217,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 				enterNumberButton.isChecked = false
 				primaryMarksButton.isChecked = true
 				secondaryMarksButton.isChecked = false
+				backgroundColorButton?.isChecked = false
 				buttonsToHighlight = ArrayList(primaryMarksSelectedNumbers)
 			}
 
@@ -191,7 +225,16 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 				enterNumberButton.isChecked = false
 				primaryMarksButton.isChecked = false
 				secondaryMarksButton.isChecked = true
+				backgroundColorButton?.isChecked = false
 				buttonsToHighlight = ArrayList(secondaryMarksSelectedNumbers)
+			}
+
+			InputMethod.MODE_EDIT_COLOR -> {
+				enterNumberButton.isChecked = false
+				primaryMarksButton.isChecked = false
+				secondaryMarksButton.isChecked = false
+				backgroundColorButton?.isChecked = true
+				buttonsToHighlight = listOf(highlightedColor)
 			}
 
 			else ->                 // Can't happen
@@ -202,6 +245,12 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 
 			// Check the button if necessary
 			button.isChecked = buttonsToHighlight.contains(tag)
+
+			if (isColorMode) {
+				button.backgroundTintList = ColorStateList.valueOf(BackgroundColorPrefs.getColor(context, tag))
+			} else {
+				button.backgroundTintList = colorBackground
+			}
 
 			// Update the count of numbers placed
 			if (valueCount.isNotEmpty()) {
@@ -232,6 +281,11 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 
 	fun setHighlightedValue(value: Int) {
 		highlightedValue = value
+		update()
+	}
+
+	fun setHighlightedColor(color: Int) {
+		highlightedColor = color
 		update()
 	}
 

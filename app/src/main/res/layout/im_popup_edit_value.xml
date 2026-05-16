@@ -131,6 +131,35 @@
 				app:iconGravity="textStart"
 				/>
 		</TableRow>
+
+		<TableRow
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			>
+
+			<View
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				/>
+
+			<View
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				/>
+
+			<View
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				/>
+
+			<org.moire.opensudoku.gui.IconButton
+				android:id="@+id/background_color"
+				style="@style/popupButton"
+				android:contentDescription="@string/background"
+				app:icon="@drawable/ic_background_color"
+				app:iconGravity="textStart"
+				/>
+		</TableRow>
 	</TableLayout>
 
 	<LinearLayout

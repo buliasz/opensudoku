@@ -22,6 +22,7 @@ import org.moire.opensudoku.game.command.EditCellPrimaryMarksCommand
 import org.moire.opensudoku.game.command.EditCellSecondaryMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksCommand
 import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
+import org.moire.opensudoku.game.command.SetCellColorCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import java.time.Instant
@@ -179,6 +180,14 @@ class SudokuGame(board: SudokuBoard) {
 	fun setCellSecondaryMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
 		if (cell.isEditable && cell.secondaryMarks != marks) {
 			executeCommand(EditCellSecondaryMarksCommand(cell, marks), isManual)
+			return true
+		}
+		return false
+	}
+
+	fun setCellColor(cell: Cell, color: Int, isManual: Boolean): Boolean {
+		if (cell.color != color) {
+			executeCommand(SetCellColorCommand(cell, color), isManual)
 			return true
 		}
 		return false

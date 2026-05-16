@@ -574,4 +574,5 @@
 	<string name="font_alphabet" translatable="false">ABCDEFGHI</string>
 	<string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
 	<string name="font_chinese_numbers" translatable="false">一二三四五六七八九</string>
+    <string name="background_colors_title">Background color helper set</string>
 </resources>
