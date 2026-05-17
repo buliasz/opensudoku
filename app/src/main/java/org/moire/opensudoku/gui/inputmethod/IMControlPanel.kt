@@ -48,6 +48,7 @@ class IMControlPanel : LinearLayout {
 		set(value) {
 			field = if (boardView.board.isEditMode && value != InputMethod.MODE_EDIT_COLOR) InputMethod.MODE_EDIT_VALUE
 				else if (value == InputMethod.MODE_EDIT_SECONDARY_MARKS && !isDoubleMarksEnabled) InputMethod.MODE_EDIT_PRIMARY_MARKS
+				else if (value == InputMethod.MODE_EDIT_COLOR && !isBackgroundColorEnabled) InputMethod.MODE_EDIT_VALUE
 			 	else value
 		}
 
@@ -85,12 +86,13 @@ class IMControlPanel : LinearLayout {
 		set(value) {
 			if (value != field) {
 				field = value
-				if (editMode == InputMethod.MODE_EDIT_COLOR) {
+				if (editMode == InputMethod.MODE_EDIT_COLOR && !value) {
 					editMode = InputMethod.MODE_EDIT_VALUE
 				}
 				_inputMethods.forEach {
 					it.backgroundColorButton?.isVisible = value
 				}
+				currentInputMethod?.update()
 			}
 		}
 	private val onCellTapListener = { cell: Cell ->
