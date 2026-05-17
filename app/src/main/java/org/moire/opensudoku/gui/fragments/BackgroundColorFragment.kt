@@ -50,7 +50,7 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 			updateButtonAppearance(btn, color)
 			btn.setOnClickListener {
 				currentButtonIndex = i
-				openColorPicker(color)
+				openColorPicker(i, color)
 			}
 			btns[i] = btn
 		}
@@ -65,8 +65,8 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 		btn.setTextColor(if (whiteContrast >= blackContrast) Color.WHITE else Color.BLACK)
 	}
 
-	private fun openColorPicker(initialColor: Int) {
-		val dialog = ColorPickerDialog(requireContext(), initialColor, "Choose background color")
+	private fun openColorPicker(index: Int, initialColor: Int) {
+		val dialog = ColorPickerDialog(requireContext(), initialColor, getString(R.string.choose_background_color_for, index))
 		dialog.setOnColorChangedListener(this)
 		dialog.show()
 	}

@@ -124,7 +124,7 @@ abstract class InputMethod {
 				if (controlPanel.editMode == MODE_EDIT_COLOR) {
 					val index = v.tag as Int
 					val initialColor = BackgroundColorPrefs.getColor(context, index)
-					val dialog = ColorPickerDialog(context, initialColor, context.getString(R.string.background_colors_title))
+					val dialog = ColorPickerDialog(context, initialColor, context.getString(R.string.choose_background_color_for, index))
 					dialog.setOnColorChangedListener { color ->
 						BackgroundColorPrefs.setColor(context, index, color)
 						updateCallback()
