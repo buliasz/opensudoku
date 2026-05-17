@@ -18,6 +18,7 @@ import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard.Companion.SUDOKU_SIZE
@@ -192,6 +193,7 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, private val boardVi
 			tag = InputMethod.MODE_EDIT_COLOR
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
+			isVisible = this@IMPopupDialog.controlPanel.isBackgroundColorEnabled
 		}
 
 		val closeButton = keypad.findViewById<View>(R.id.button_close)

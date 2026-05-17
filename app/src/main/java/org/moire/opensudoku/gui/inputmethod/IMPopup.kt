@@ -74,6 +74,7 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 				setHighlightCompletedValues(controlPanel.highlightCompletedValues)
 				digitButtons = numberButtons
 				secondaryMarksButton.isVisible = controlPanel.isDoubleMarksEnabled
+				backgroundColorButton?.isVisible = controlPanel.isBackgroundColorEnabled
 			}
 		}
 	}

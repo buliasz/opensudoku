@@ -66,6 +66,7 @@ private const val INSERT_ON_TAP = "insert_on_tap"
 private const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
 private const val HIGHLIGHT_SIMILAR = "highlight_similar"
 private const val SELECT_ON_TAP = "select_on_tap"
+private const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
 private const val SHOW_HINTS = "show_hints"
 const val LIGHT_THEME_KEY = "light_theme"
 const val DARK_THEME_KEY = "dark_theme"
@@ -162,6 +163,8 @@ class GameSettings(val context: Context) {
         get() = preferences.getBoolean(SHOW_NUMBER_TOTALS, false)
     val doubleMarksMode
         get() = DoubleMarksMode.fromString(preferences.getString(DOUBLE_MARKS_MODE_KEY, ""))
+    val isBackgroundColorEnabled
+        get() = preferences.getBoolean(BACKGROUND_COLOR_ENABLED, true)
     val isShowHints
         get() = preferences.getBoolean(SHOW_HINTS, true)
 

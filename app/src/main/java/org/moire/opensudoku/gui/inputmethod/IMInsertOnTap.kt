@@ -163,6 +163,7 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			setOnClickListener(modeButtonClicked)
 			backgroundTintList = colorBackground
 			isEnabled = !boardView.board.isEditMode
+			isVisible = this@IMInsertOnTap.controlPanel.isBackgroundColorEnabled
 		}
 
 		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {

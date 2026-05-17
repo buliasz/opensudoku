@@ -80,6 +80,19 @@ class IMControlPanel : LinearLayout {
 				}
 			}
 		}
+
+	var isBackgroundColorEnabled: Boolean = true
+		set(value) {
+			if (value != field) {
+				field = value
+				if (editMode == InputMethod.MODE_EDIT_COLOR) {
+					editMode = InputMethod.MODE_EDIT_VALUE
+				}
+				_inputMethods.forEach {
+					it.backgroundColorButton?.isVisible = value
+				}
+			}
+		}
 	private val onCellTapListener = { cell: Cell ->
 		if (activeMethodIndex != -1) {
 			_inputMethods[activeMethodIndex].onCellTapped(cell)

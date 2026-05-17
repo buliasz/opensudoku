@@ -126,13 +126,11 @@
 		<item>@string/popup</item>
 		<item>@string/insert_on_tap</item>
 		<item>@string/select_on_tap</item>
-		<item>@string/background_colors_title</item>
 	</string-array>
 	<string-array name="input_modes_values" translatable="false">
 		<item>im_popup</item>
 		<item>insert_on_tap</item>
 		<item>select_on_tap</item>
-		<item>background_color</item>
 	</string-array>
 
 	<string-array name="import_strategy_list_texts">

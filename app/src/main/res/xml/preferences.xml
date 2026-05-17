@@ -121,6 +121,13 @@
 			app:iconSpaceReserved="false"
 			android:summary="%s"
 			/>
+		<SwitchPreference
+			android:key="background_color_enabled"
+			android:title="@string/enable_background_colors"
+			android:summary="@string/enable_background_colors_summary"
+			android:defaultValue="true"
+			app:iconSpaceReserved="false"
+			/>
 		<SeekBarPreference
 			app:iconSpaceReserved="false"
 			android:key="screen_border_size"
