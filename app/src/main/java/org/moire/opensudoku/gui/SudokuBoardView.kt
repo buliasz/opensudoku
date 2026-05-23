@@ -34,6 +34,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.screen.game_play.Timer
 import org.moire.opensudoku.utils.Colors
+import org.moire.opensudoku.utils.FontSelector
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -138,10 +139,12 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 	private lateinit var _board: SudokuBoard
 	private var isInitialized = false
 	private val bounds = Rect()
-	private var numberLeft = 0
 	private var numberTop = 0
 	private var marksTop = 0f
 	private var sectorLineWidth = 0
+
+	var fontSet: FontSelector
+
 
 	init {
 		isFocusable = true
@@ -156,6 +159,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		textMarkFocused.isAntiAlias = true
 		setAllColorsFromThemedContext(context)
 		contentDescription = context.getString(R.string.sudoku_board_widget)
+		fontSet = FontSelector(context)
 	}
 
 	override fun onDraw(canvas: Canvas) {
@@ -228,7 +232,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				val value = cell.value
 				if (value != 0) {
 					if (value != blinkingDigit) { // draw the digit if not in the blinking phase, otherwise hide the digit
-						canvas.drawText("$value", (cellLeft + numberLeft).toFloat(), cellTop + numberTop - numberAscent, valuePaint)
+						val numberLeft = ((cellWidth - textValue.measureText(fontSet.convert(value))) / 2).toInt()
+						canvas.drawText(fontSet.convert(value), (cellLeft + numberLeft).toFloat(), cellTop + numberTop - numberAscent, valuePaint)
 					}
 				} else {
 					drawCellMarks(cell, cellLeft, cellTop, canvas)
@@ -434,7 +439,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 	private fun drawCellMarkAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas, value: Int) {
 		val (posX, posY) = getCellMarkXY(row0Cols, row1Cols, position, cellLeft, cellTop)
-		val markValueStr = "$value"
+		val markValueStr = fontSet.convert(value)
 		val originalColor = textMarkPaint.color // we need to restore the color for the rest of marks in this cell
 		if (value == highlightedValue) textMarkPaint.color = textMarkHighlightedColor
 
@@ -600,12 +605,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		textHighlighted.textSize = cellTextSize
 
 		// compute offsets in each cell to center the rendered number
-		numberLeft = ((cellWidth - textValue.measureText("9")) / 2).toInt()
 		numberTop = ((cellHeight - textValue.textSize) / 2).toInt()
 
 		// add some offset because in some resolutions marks are cut-off in the top
 		marksTop = cellHeight / 50.0f
-		marksTextSize = (cellHeight - marksTop * 2) / 3.0f
+		// shrink if char is too wide
+		marksTextSize = (cellHeight - marksTop * 2) / 3.0f * fontSet.requiredRatio()
+
 		sectorLineWidth = computeSectorLineWidth(width, height)
 		selectedCellFrame.style = Paint.Style.STROKE
 		selectedCellFrame.strokeWidth = sectorLineWidth.toFloat()
@@ -775,7 +781,9 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		blinker.blink(digit)
 	}
 
+
 	companion object {
+
 		const val DEFAULT_BOARD_SIZE = 100
 
 		private class Blinker(private val sudokuBoard: SudokuBoardView) : Timer(250) {

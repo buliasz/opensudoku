@@ -311,12 +311,12 @@ class SudokuPlayActivity : ThemedActivity() {
 				game.hintUsage = hintUsage
 			}
 			// show the next step message
-			NextStepHintDialogFragment().showMessage(supportFragmentManager, nextStep.nextStepText)
+			val hintText = sudokuBoard.fontSet.replaceDigitsInBraces(nextStep.nextStepText)
+			NextStepHintDialogFragment().showMessage(supportFragmentManager, hintText)
 		}
 		NextStepHintDialogFragment.onDialogFinished = ::disableHighlight
 	}
-
-	private fun updateUndoButtonState() {
+		private fun updateUndoButtonState() {
 		optionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !sudokuBoard.isReadOnlyPreview && (viewModel.game?.hasSomethingToUndo() == true)
 	}
 
@@ -371,6 +371,8 @@ class SudokuPlayActivity : ThemedActivity() {
 		if (!sudokuBoard.isReadOnlyPreview) {
 			sudokuBoard.onSelectedCellUpdate(sudokuBoard.selectedCell)
 		}
+
+		sudokuBoard.fontSet.refresh()
 		updateTime()
 		viewModel.highlightedCells?.let { highlightCellsAndSelectFirst(it) }
 	}

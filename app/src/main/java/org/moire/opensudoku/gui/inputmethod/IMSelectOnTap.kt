@@ -116,6 +116,9 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		for (num in numberButtons.keys) {
 			val button = numberButtons[num]!!
 			button.tag = num
+			button.symbolToDisplay = boardView.fontSet.convert(num)
+			button.scalingMultiplier = boardView.fontSet.requiredRatio()
+			button.maxChar = boardView.fontSet.maxChar
 			button.setOnClickListener(numberButtonClicked)
 			button.showNumbersPlaced = this.controlPanel.showDigitCount
 			button.enableAllNumbersPlaced = this.controlPanel.highlightCompletedValues

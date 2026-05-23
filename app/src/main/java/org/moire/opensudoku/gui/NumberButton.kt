@@ -1,5 +1,5 @@
 /*
- * This file is part of Open Sudoku - an open-source Sudoku game.
+ * This file is part of Open S udoku - an open-source Sudoku game.
  * Copyright (C) 2009-2025 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
@@ -46,6 +46,21 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 			}
 		}
 
+	/** the widest char in the set */
+	internal var maxChar = 'X'
+
+	/** Display SYMBOL instead of number in TAG */
+ 	internal var symbolToDisplay: String = "X"
+		set(value) {
+			if (field != value) {
+				field = value
+				invalidate()
+			}
+		}
+
+	/** textSize multiplier to fit into the cell */
+	internal var scalingMultiplier: Float
+
 	/** Count of the number of times this number is placed in the puzzle  */
 	private var numbersPlaced = 0
 
@@ -55,16 +70,18 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 	/** Bounds of the text to display  */
 	private val textBounds = Rect()
 
+
 	init {
 		enterNumberPaint.isAntiAlias = true
 		numbersPlacedPaint.isAntiAlias = true
+		scalingMultiplier = 1f
 	}
 
 	override fun onSizeChanged(w: Int, h: Int, oldWidth: Int, oldHeight: Int) {
 		super.onSizeChanged(w, h, oldWidth, oldHeight)
 
-		// Adjust key text sizes
-		val third = h / 3f
+		// Adjust key text size, shrink if too wide
+		val third = h / 3f * scalingMultiplier
 		enterNumberPaint.textSize = third * 2
 		numbersPlacedPaint.textSize = third / 1.5f
 	}
@@ -74,36 +91,36 @@ class NumberButton(context: Context, attrs: AttributeSet?) : MaterialButton(cont
 		val top = paddingTop
 		val right = width - paddingRight
 		val bottom = height - paddingBottom
-		val midX = ((right - left) / 2.0 + left).toFloat()
+		val midX = ((right + left) / 2.0).toFloat()
 		val midY = ((bottom + top) / 2.0).toFloat()
 		var textHeight: Float
 		var textWidth: Float
-		var number = "$tag"
 
 		// Large numbers, vertically/horizontally centered, with optional small number at
 		// the right showing the placed count.
 		enterNumberPaint.color = currentTextColor
-		enterNumberPaint.getTextBounds(number, 0, 1, textBounds)
+		enterNumberPaint.getTextBounds(symbolToDisplay, 0, 1, textBounds)
 		textHeight = textBounds.height().toFloat()
-		textWidth = enterNumberPaint.measureText(number, 0, 1)
-		canvas.drawText(number, 0, 1, midX - textWidth / 2, midY + textHeight / 2, enterNumberPaint)
+		textWidth = enterNumberPaint.measureText(symbolToDisplay, 0, 1)
+		canvas.drawText(symbolToDisplay, 0, 1, midX - textWidth / 2, midY + textHeight / 2, enterNumberPaint)
 
 		if (showNumbersPlaced) {
-			// Initial offset is immediately to the right of the large number
+			// Initial offset is immediately to the right of the largest number
+			textWidth = enterNumberPaint.measureText(maxChar.toString(), 0, 1)
 			val initialXOffset = midX + textWidth / 2
 
 			// It's possible to enter more than 9 copies of a number in to the grid. Rather
 			// than try and scale a 2 digit string, set it to "X", to both indicate an
 			// error, and because "X" is the Roman numeral for 10.
-			number = if (numbersPlaced <= 9) "$numbersPlaced" else "X"
+			val btnNumberCnt = if (numbersPlaced <= 9) "$numbersPlaced" else "X"
 			numbersPlacedPaint.color = currentTextColor
 			if (isEnabled) numbersPlacedPaint.alpha = (255 * 0.68).toInt()
-			numbersPlacedPaint.getTextBounds(number, 0, 1, textBounds)
+			numbersPlacedPaint.getTextBounds(maxChar.toString(), 0, 1, textBounds)
 			textHeight = textBounds.height().toFloat()
-			textWidth = numbersPlacedPaint.measureText(number, 0, 1)
+			textWidth = numbersPlacedPaint.measureText(maxChar.toString(), 0, 1)
 
 			// Draw the smaller number 1/4 of its width to the right of the large number
-			canvas.drawText(number, initialXOffset + textWidth / 4, midY + textHeight / 2, numbersPlacedPaint)
+			canvas.drawText(btnNumberCnt, initialXOffset + textWidth / 4, midY + textHeight / 2, numbersPlacedPaint)
 		}
 	}
 

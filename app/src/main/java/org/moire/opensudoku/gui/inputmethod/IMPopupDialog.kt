@@ -122,6 +122,9 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, boardView: SudokuBo
 
 		for ((key, b) in numberButtons) {
 			b.tag = key
+			b.symbolToDisplay = boardView.fontSet.convert(key)
+			b.maxChar = boardView.fontSet.maxChar
+			b.scalingMultiplier = boardView.fontSet.requiredRatio()
 			b.setOnClickListener(numberButtonClicked)
 			b.enableAllNumbersPlaced = highlightCompletedValues
 			b.backgroundTintList = colorBackground

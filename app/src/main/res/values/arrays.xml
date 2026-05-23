@@ -162,4 +162,16 @@
 		<item>corner</item>
 		<item>positional</item>
 	</string-array>
+	<string-array name="display_font_entries" translatable="false">
+		<item>@string/font_latin_numbers</item>
+		<item>@string/font_alphabet</item>
+		<item>@string/font_arabic_numbers</item>
+		<item>@string/font_chinese_numbers</item>
+	</string-array>
+	<string-array name="display_font_values" translatable="false">
+		<item>123456789</item>
+		<item>ABCDEFGHI</item>
+		<item>١٢٣٤٥٦٧٨٩</item>
+		<item>一二三四五六七八九</item>
+	</string-array>
 </resources>
