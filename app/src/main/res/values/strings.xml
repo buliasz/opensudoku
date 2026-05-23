@@ -570,4 +570,8 @@
     <string name="single_pencil_marks">Single pencil marks</string>
     <string name="double_pencil_marks_with_corner">Double marks, secondary in corners</string>
     <string name="double_pencil_marks_with_positional">Double marks, secondary positional</string>
+	<string name="font_latin_numbers" translatable="false">123456789</string>
+	<string name="font_alphabet" translatable="false">ABCDEFGHI</string>
+	<string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
+	<string name="font_chinese_numbers" translatable="false">一二三四五六七八九</string>
 </resources>

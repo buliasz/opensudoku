@@ -105,6 +105,9 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			for ((key, button) in numberButtons) {
 				button.run {
 					tag = key
+					symbolToDisplay = boardView.fontSet.convert(key)
+					scalingMultiplier = boardView.fontSet.requiredRatio()
+					maxChar = boardView.fontSet.maxChar
 					setOnClickListener(numberButtonClicked)
 					showNumbersPlaced = this@IMInsertOnTap.controlPanel.showDigitCount
 					enableAllNumbersPlaced = this@IMInsertOnTap.controlPanel.highlightCompletedValues

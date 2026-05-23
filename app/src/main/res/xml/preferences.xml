@@ -105,6 +105,16 @@
 			android:defaultValue="corner"
 			app:iconSpaceReserved="false"
 			/>
+		<ListPreference
+			android:title="Board symbols"
+			android:key="display_font_selector"
+			android:dialogTitle="Select the character set to use"
+			android:entries="@array/display_font_entries"
+			android:entryValues="@array/display_font_values"
+			android:defaultValue="123456789"
+			app:iconSpaceReserved="false"
+			android:summary="%s"
+			/>
 		<SeekBarPreference
 			app:iconSpaceReserved="false"
 			android:key="screen_border_size"

@@ -82,6 +82,7 @@ private const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 private const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
 private const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
 private const val OLD_COLOR_PREFERENCE_PREFIX = "custom_theme_color"
+private const val FONT_SELECTOR = "display_font_selector"
 
 class GameSettings(val context: Context) {
     private val preferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -201,6 +202,10 @@ class GameSettings(val context: Context) {
     var uiMode
         get() = preferences.getString(UI_MODE_KEY, UI_MODE_SYSTEM)!!
         set(value) = preferences.edit { putString(UI_MODE_KEY, value) }
+
+	var selectedFont: String
+		get() = preferences.getString(FONT_SELECTOR, "123456789")!!
+		set(value) = preferences.edit { putString(FONT_SELECTOR,value) }
 
     // Custom types
     val importStrategy
