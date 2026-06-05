@@ -10,9 +10,7 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="select_on_tap">Selecteaza pe atingere celula</string>
     <string name="highlight_directly_wrong_values">Doar valori care incalca regulile Sudoku</string>
     <string name="first_run_hint">Sunt cateva moduri de inserare care pot fi folosite pentru a insera numere in puzzle. Ca sa va puteti familiariza cu aceste moduri, vor fi cateva sugestii afisate. Puteti anula aceste sugestii in setarile jocului.</string>
@@ -90,4 +88,11 @@
     <string name="that_is_all">Asta e tot</string>
     <string name="highlight_wrong_values_summary">Evidentiaza celule cu valori incorecte (notitele sunt ignorate)</string>
     <string name="move_right_on_insert_summary">Muta selectia cu o celula la dreapta cand se aplica o valoare.</string>
+    <string name="homepage_introduction">Mai multe informații (inclusiv cum să raportezi idei și probleme) pot fi găsite pe pagina acasă a proiectului:</string>
+    <string name="old_developers_label">Autori precedenți</string>
+    <string name="with_mistakes">Cu erori</string>
+    <string name="with_hints">Cu indicii</string>
+    <string name="unsolved">Nerezolvat</string>
+    <string name="congrats_hints">\nUtilizare indicii: %d puncte</string>
+    <string name="im_popup_hint">Acum ești în modul de introducere <i>Popup</i>. Alege orice celulă prin atingere pentru a edita conținutul ei. Observă butonul din colțul din dreapta de jos. Îl poți folosi pentru a schimba între modurile de introducere.</string>
 </resources>
