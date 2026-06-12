@@ -45,9 +45,9 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, private val boardVi
 
 	/** True if buttons with completed values should be highlighted  */
 	private var highlightCompletedValues = false
-	private val enterNumberButton: MaterialButton
-	val primaryMarksButton: MaterialButton
-	val secondaryMarksButton: MaterialButton
+	private var enterNumberButton: MaterialButton
+	var primaryMarksButton: MaterialButton
+	var secondaryMarksButton: MaterialButton
 	var backgroundColorButton: MaterialButton? = null
 
 	/**
@@ -78,7 +78,8 @@ class IMPopupDialog(val parent: ViewGroup, context: Context, private val boardVi
 			}
 
 			InputMethod.MODE_EDIT_COLOR -> {
-				syncAndDismissColor(number)
+				val newColor = if (number == highlightedColor) 0 else number
+				syncAndDismissColor(newColor)
 			}
 		}
 	}

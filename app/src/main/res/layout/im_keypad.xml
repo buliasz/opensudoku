@@ -104,7 +104,7 @@
 			app:iconGravity="textStart"
 			app:iconTint="?attr/colorOnSurface"
 			app:iconPadding="0dp"
-			android:checkable="false" />
+			android:checkable="true" />
 
 		<!-- Row 1 -->
 		<org.moire.opensudoku.gui.NumberButton

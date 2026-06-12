@@ -16,7 +16,10 @@ import android.content.ContentValues
 import android.os.SystemClock
 import org.moire.opensudoku.db.PuzzlesColumn
 import org.moire.opensudoku.game.command.AbstractCommand
+import org.moire.opensudoku.game.command.ClearAllColorsCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
+import org.moire.opensudoku.game.command.ClearAllPrimaryMarksCommand
+import org.moire.opensudoku.game.command.ClearAllSecondaryMarksCommand
 import org.moire.opensudoku.game.command.CommandStack
 import org.moire.opensudoku.game.command.EditCellPrimaryMarksCommand
 import org.moire.opensudoku.game.command.EditCellSecondaryMarksCommand
@@ -321,6 +324,12 @@ class SudokuGame(board: SudokuBoard) {
 		get() = board.isSolved
 
 	fun clearAllMarksManual() = executeCommand(ClearAllMarksCommand(), true)
+
+	fun clearAllPrimaryMarksManual() = executeCommand(ClearAllPrimaryMarksCommand(), true)
+
+	fun clearAllSecondaryMarksManual() = executeCommand(ClearAllSecondaryMarksCommand(), true)
+
+	fun clearAllColorsManual() = executeCommand(ClearAllColorsCommand(), true)
 
 	/**
 	 * Fills in possible values which can be entered in each cell.

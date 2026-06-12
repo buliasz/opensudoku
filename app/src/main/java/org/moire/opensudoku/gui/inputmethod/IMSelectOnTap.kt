@@ -85,7 +85,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 				}
 
 				MODE_EDIT_COLOR -> if (selectedDigit in 0..9) {
-					game.setCellColor(selCell, selectedDigit, true)
+					val newColor = if (selectedDigit == selCell.color) 0 else selectedDigit
+					game.setCellColor(selCell, newColor, true)
 				}
 			}
 		}
@@ -96,6 +97,20 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			update()
 			boardView.reloadCustomColors()
 		}
+	}
+
+	private val clearButtonLongClicked = View.OnLongClickListener {
+		when (controlPanel.editMode) {
+			MODE_EDIT_PRIMARY_MARKS -> game.clearAllPrimaryMarksManual()
+			MODE_EDIT_SECONDARY_MARKS -> game.clearAllSecondaryMarksManual()
+			MODE_EDIT_COLOR -> {
+				game.clearAllColorsManual()
+				boardView.reloadCustomColors()
+			}
+			else -> return@OnLongClickListener false
+		}
+		update()
+		true
 	}
 
 	private val modeButtonClicked = View.OnClickListener { v: View ->
@@ -144,6 +159,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		val clearButton = imPanelView.findViewById<IconButton>(R.id.button_clear)
 		clearButton.tag = 0
 		clearButton.setOnClickListener(numberButtonClicked)
+		clearButton.setOnLongClickListener(clearButtonLongClicked)
 		clearButton.backgroundTintList = colorBackground
 		clearButton.iconTint = colorValueText
 		this.clearButton = clearButton

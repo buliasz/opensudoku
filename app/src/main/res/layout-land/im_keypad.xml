@@ -216,7 +216,7 @@
 			app:iconGravity="textStart"
 			app:iconTint="?attr/colorOnSurface"
 			app:iconPadding="0dp"
-			android:checkable="false" />
+			android:checkable="true" />
 
 		<org.moire.opensudoku.gui.IconButton
 			android:id="@+id/background_color"

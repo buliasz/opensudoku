@@ -24,6 +24,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.utils.BackgroundColorPrefs
+import org.moire.opensudoku.utils.FontSelector
 import org.moire.opensudoku.utils.ThemeUtils.dimmedColor
 
 /**
@@ -124,7 +125,8 @@ abstract class InputMethod {
 				if (controlPanel.editMode == MODE_EDIT_COLOR) {
 					val index = v.tag as Int
 					val initialColor = BackgroundColorPrefs.getColor(context, index)
-					val dialog = ColorPickerDialog(context, initialColor, context.getString(R.string.choose_background_color_for, index))
+					val symbol = FontSelector(context).convert(index)
+					val dialog = ColorPickerDialog(context, initialColor, context.getString(R.string.choose_background_color_for, symbol))
 					dialog.setOnColorChangedListener { color ->
 						BackgroundColorPrefs.setColor(context, index, color)
 						updateCallback()

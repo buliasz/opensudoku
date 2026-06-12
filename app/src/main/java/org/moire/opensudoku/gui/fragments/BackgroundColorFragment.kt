@@ -24,6 +24,7 @@ import net.margaritov.preference.colorpicker.ColorPickerDialog
 import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.utils.BackgroundColorPrefs
+import org.moire.opensudoku.utils.FontSelector
 
 
 class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedListener {
@@ -34,6 +35,7 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 		val ctx = requireContext()
 		requireActivity().setTitle(R.string.background_colors_title)
 		val view = inflater.inflate(R.layout.background_color, container, false)
+		val fontSet = FontSelector(ctx)
 
 		// initialize buttons and colors
 		val buttonIds = intArrayOf(
@@ -46,6 +48,9 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 			val resId = buttonIds[i - 1]
 			val btn = view.findViewById<NumberButton>(resId)
 			btn.tag = i
+			btn.symbolToDisplay = fontSet.convert(i)
+			btn.maxChar = fontSet.maxChar
+			btn.scalingMultiplier = fontSet.requiredRatio()
 			val color = BackgroundColorPrefs.getColor(ctx, i)
 			updateButtonAppearance(btn, color)
 			btn.setOnClickListener {
@@ -59,14 +64,15 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 	}
 
 	private fun updateButtonAppearance(btn: NumberButton, color: Int) {
-		btn.setBackgroundColor(color)
+		btn.backgroundTintList = android.content.res.ColorStateList.valueOf(color)
 		val whiteContrast = ColorUtils.calculateContrast(Color.WHITE, color)
 		val blackContrast = ColorUtils.calculateContrast(Color.BLACK, color)
 		btn.setTextColor(if (whiteContrast >= blackContrast) Color.WHITE else Color.BLACK)
 	}
 
 	private fun openColorPicker(index: Int, initialColor: Int) {
-		val dialog = ColorPickerDialog(requireContext(), initialColor, getString(R.string.choose_background_color_for, index))
+		val fontSet = FontSelector(requireContext())
+		val dialog = ColorPickerDialog(requireContext(), initialColor, getString(R.string.choose_background_color_for, fontSet.convert(index)))
 		dialog.setOnColorChangedListener(this)
 		dialog.show()
 	}

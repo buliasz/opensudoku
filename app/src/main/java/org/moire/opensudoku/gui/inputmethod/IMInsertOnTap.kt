@@ -71,6 +71,20 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 		}
 	}
 
+	private val clearButtonLongClicked = View.OnLongClickListener {
+		when (controlPanel.editMode) {
+			MODE_EDIT_PRIMARY_MARKS -> game.clearAllPrimaryMarksManual()
+			MODE_EDIT_SECONDARY_MARKS -> game.clearAllSecondaryMarksManual()
+			MODE_EDIT_COLOR -> {
+				game.clearAllColorsManual()
+				boardView.reloadCustomColors()
+			}
+			else -> return@OnLongClickListener false
+		}
+		update()
+		true
+	}
+
 	private val onCellsChangeListener = {
 		if (isActive) {
 			update()
@@ -130,6 +144,7 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 		clearButton = imPanelView.findViewById<MaterialButton>(R.id.button_clear).apply {
 			tag = 0
 			setOnClickListener(numberButtonClicked)
+			setOnLongClickListener(clearButtonLongClicked)
 			backgroundTintList = colorBackground
 			iconTint = colorValueText
 		}
@@ -289,7 +304,8 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			}
 
 			MODE_EDIT_COLOR -> {
-				game.setCellColor(cell, selectedDigit, true)
+				val newColor = if (selectedDigit == cell.color) 0 else selectedDigit
+				game.setCellColor(cell, newColor, true)
 			}
 		}
 	}
