@@ -11,9 +11,9 @@
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="select_on_tap">Selecteaza pe atingere celula</string>
-    <string name="highlight_directly_wrong_values">Doar valori care incalca regulile Sudoku</string>
-    <string name="first_run_hint">Sunt cateva moduri de inserare care pot fi folosite pentru a insera numere in puzzle. Ca sa va puteti familiariza cu aceste moduri, vor fi cateva sugestii afisate. Puteti anula aceste sugestii in setarile jocului.</string>
+    <string name="select_on_tap">Selectare prin atingere celulă</string>
+    <string name="highlight_directly_wrong_values">Doar valori care încalcă direct regulile Sudoku</string>
+    <string name="first_run_hint">Sunt câteva moduri de inserare care pot fi folosite pentru a insera numere in puzzle. Ca să va puteți familiariza cu aceste moduri, vor fi câteva sugestii afișate. Puteți anula aceste sugestii în setările jocului.</string>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editeaza puzzle</string>
     <string name="version">Open Sudoku v.%s</string>
@@ -74,20 +74,20 @@
     <string name="settings">Setari</string>
     <string name="game_settings">Setari joc</string>
     <string name="board_view_settings">Setari vizualizare tabel Sudoku</string>
-    <string name="highlight_indirectly_wrong_values">Valori care nu sunt solutia finala</string>
-    <string name="input_methods">Setari introducere</string>
+    <string name="highlight_indirectly_wrong_values">Valori care nu corespund soluției finale</string>
+    <string name="input_methods">Setări introducere</string>
     <string name="popup">Popup</string>
-    <string name="insert_on_tap">Insereaza pe atingere celula</string>
-    <string name="move_right_on_insert">Misca la dreapta pe inserare valoare</string>
-    <string name="select_on_tap_abbr">Selecteaza la atingere celula</string>
-    <string name="popup_abbr">Popup la atingere celula</string>
-    <string name="insert_on_tap_abbr">Inserare la atingere celula</string>
-    <string name="welcome">Bine ati venit!</string>
+    <string name="insert_on_tap">Inserare prin atingere celulă</string>
+    <string name="move_right_on_insert">Mișcă la dreapta cu inserarea valorii</string>
+    <string name="select_on_tap_abbr">Selectare prin atingere celulă</string>
+    <string name="popup_abbr">Popup la atingere celulă</string>
+    <string name="insert_on_tap_abbr">Inserare la atingere celulă</string>
+    <string name="welcome">Bine ați venit!</string>
     <string name="hint">Sugestie</string>
     <string name="help">Ajutor</string>
     <string name="that_is_all">Asta e tot</string>
-    <string name="highlight_wrong_values_summary">Evidentiaza celule cu valori incorecte (notitele sunt ignorate)</string>
-    <string name="move_right_on_insert_summary">Muta selectia cu o celula la dreapta cand se aplica o valoare.</string>
+    <string name="highlight_wrong_values_summary">Evidențiază celule cu valori incorecte (notițele sunt ignorate)</string>
+    <string name="move_right_on_insert_summary">Mută selecția cu o celulă la dreapta când se aplică o valoare.</string>
     <string name="homepage_introduction">Mai multe informații (inclusiv cum să raportezi idei și probleme) pot fi găsite pe pagina acasă a proiectului:</string>
     <string name="old_developers_label">Autori precedenți</string>
     <string name="with_mistakes">Cu erori</string>
@@ -95,4 +95,19 @@
     <string name="unsolved">Nerezolvat</string>
     <string name="congrats_hints">\nUtilizare indicii: %d puncte</string>
     <string name="im_popup_hint">Acum ești în modul de introducere <i>Popup</i>. Alege orice celulă prin atingere pentru a edita conținutul ei. Observă butonul din colțul din dreapta de jos. Îl poți folosi pentru a schimba între modurile de introducere.</string>
+    <string name="game">Alte setări de joc</string>
+    <string name="show_hints">Indicii de prima deschidere</string>
+    <string name="show_hints_summary">Afișează indicii care te ghidează prin controalele aplicației.</string>
+    <string name="show_time">Afișează timpul</string>
+    <string name="show_time_summary">Afișează timpul pe durata rezolvării puzzle-ului.</string>
+    <string name="puzzle_created">Noul puzzle a fost salvat</string>
+    <string name="puzzle_updated">Puzzle-ul a fost salvat</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">S-a procesat %s puzzle.</item>
+        <item quantity="few">S-au procesat %s puzzle-uri.</item>
+        <item quantity="other">S-au procesat %s puzzle-uri.</item>
+    </plurals>
+    <string name="import_title">Importare</string>
+    <string name="found_n_puzzles">S-au găsit %d puzzle-uri…</string>
+    <string name="checking_duplicates">Verificând puzzle-uri Sudoku existente…</string>
 </resources>
