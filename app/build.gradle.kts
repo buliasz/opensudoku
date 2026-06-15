@@ -114,6 +114,10 @@ dependencies {
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
 	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
 
+	// dependencies needed for Sudoku scanning
+	implementation("org.opencv:opencv:5.0.0") // camera view
+	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
+
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.3.21")
 	testImplementation("io.kotest:kotest-assertions-core:6.1.11")
 
