@@ -115,7 +115,7 @@ dependencies {
 	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
 
 	// dependencies needed for Sudoku scanning
-	implementation("org.opencv:opencv:4.13.0") // camera view
+	implementation("org.opencv:opencv:5.0.0") // camera view
 	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
 
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.3.21")

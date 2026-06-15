@@ -47,6 +47,7 @@ import org.opencv.core.MatOfPoint2f
 import org.opencv.core.Point
 import org.opencv.core.Scalar
 import org.opencv.core.Size
+import org.opencv.geometry.Geometry
 import org.opencv.imgproc.Imgproc
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -468,7 +469,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 			Point(maxWidth - PERSPECTIVE_CORRECTION_PADDING, maxHeight - PERSPECTIVE_CORRECTION_PADDING),
 			Point(PERSPECTIVE_CORRECTION_PADDING.toDouble(), maxHeight - PERSPECTIVE_CORRECTION_PADDING)
 		)
-		val transform = Imgproc.getPerspectiveTransform(rect, dst)
+		val transform = Geometry.getPerspectiveTransform(rect, dst)
 		Imgproc.warpPerspective(srcImage, dstImage, transform, Size(maxWidth, maxHeight))
 	}
 
@@ -556,8 +557,8 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		var imax = 0
 		for (i in contours.indices) {
 			val contour: Mat = contours[i]
-			if (Imgproc.contourArea(contour) > maxA) {
-				maxA = Imgproc.contourArea(contour)
+			if (Geometry.contourArea(contour) > maxA) {
+				maxA = Geometry.contourArea(contour)
 				imax = i
 			}
 		}
@@ -565,8 +566,8 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		// Approximate the contour to an equilateral
 		val c2f = MatOfPoint2f(*contours[imax].toArray())
 		val approx = MatOfPoint2f()
-		val perimeter = Imgproc.arcLength(c2f, true)
-		Imgproc.approxPolyDP(c2f, approx, 0.01 * perimeter, true)
+		val perimeter = Geometry.arcLength(c2f, true)
+		Geometry.approxPolyDP(c2f, approx, 0.01 * perimeter, true)
 		return approx
 	}
 
