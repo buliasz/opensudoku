@@ -609,4 +609,5 @@
     <string name="enable_background_colors">Enable background colors</string>
     <string name="enable_background_colors_summary">Enables a fourth edit mode to paint cell backgrounds using the helper color set.</string>
     <string name="choose_background_color_for">Choose background color for %1$s</string>
+    <string name="reset">Reset</string>
 </resources>
