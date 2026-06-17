@@ -216,6 +216,7 @@ object ThemeUtils {
 			backgroundEvenGivenValueCells.color = customColors.colorEvenGivenValueCellsBackground
 			textInvalid.color = customColors.colorInvalidText
 			backgroundInvalid.color = customColors.colorInvalidBackground
+			reloadCustomColors()
 		}
 	}
 

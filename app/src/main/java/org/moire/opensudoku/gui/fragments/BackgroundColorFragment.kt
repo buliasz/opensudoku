@@ -60,6 +60,14 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 			btns[i] = btn
 		}
 
+		view.findViewById<View>(R.id.btn_reset).setOnClickListener {
+			BackgroundColorPrefs.resetColors(ctx)
+			for (i in 1..9) {
+				val color = BackgroundColorPrefs.getColor(ctx, i)
+				btns[i]?.let { updateButtonAppearance(it, color) }
+			}
+		}
+
 		return view
 	}
 
