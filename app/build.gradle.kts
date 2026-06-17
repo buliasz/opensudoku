@@ -13,19 +13,6 @@
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-/*
- * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2025-2025 by Open Sudoku authors.
- *
- * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
- * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
- * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
- */
-
 //file:noinspection HardCodedStringLiteral
 plugins {
 	id("com.android.application")
@@ -84,7 +71,6 @@ android {
 	}
 
 	lint {
-		checkReleaseBuilds = false
 	}
 
 	buildFeatures {
@@ -118,7 +104,7 @@ dependencies {
 	implementation("org.opencv:opencv:5.0.0") // camera view
 	implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1") // text recognition
 
-	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.3.21")
+	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.2.10")
 	testImplementation("io.kotest:kotest-assertions-core:6.2.0")
 
 	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")

@@ -37,11 +37,11 @@
 		<item name="android:textSize">17sp</item>
 	</style>
 
-	<style name="myPopupHeader" parent="TextAppearance.AppCompat.Widget.PopupMenu.Header">
+	<style name="myPopupHeader" parent="TextAppearance.Material3.LabelLarge">
 		<item name="android:textSize">17sp</item>
 	</style>
 
-	<style name="AppTheme.AlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+	<style name="AppTheme.AlertDialog" parent="Theme.Material3.DayNight.Dialog.Alert">
 		<item name="colorOnPrimary">?android:attr/textColor</item>
 		<item name="android:textColorLink">#3737FF</item>
 	</style>
