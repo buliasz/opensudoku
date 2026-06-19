@@ -511,4 +511,9 @@
     <string name="hint_strategy_level_advanced">Avancerad</string>
     <string name="hint_strategy_level_master">Mästare</string>
     <string name="changes_in_v4_6_0">- Ny mappsorteringsfunktion [Rainer Popella]\n- Ny översättning till katalanska! [Joan Montané]\n- Buggfixar/förbättringar [Bart Uliasz]\n- Uppdateringar av befintliga översättningar [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
+    <string name="background_colors_title">Anpassade färger för cellfärgning</string>
+    <string name="enable_background_colors">Aktivera cellfärgning</string>
+    <string name="enable_background_colors_summary">Aktiverar ett fjärde redigeringsläge för att måla cellbakgrunder med hjälp av de anpassade färgerna.</string>
+    <string name="choose_background_color_for">Välj bakgrundsfärg för %1$s</string>
+    <string name="reset">Återställ</string>
 </resources>
