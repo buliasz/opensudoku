@@ -209,10 +209,17 @@
     </string>
     <string name="theme_paper">Paper</string>
     <string name="theme_graph_paper">Graph Paper</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_paper_light">Paper Light</string>
+    <string name="theme_graph_paper_light">Graph Paper Light</string>
+    <string name="theme_custom_dark">Custom Dark</string>
+    <string name="theme_custom_light">Custom Light</string>
+    <string name="theme_default">Dark</string>
     <string name="theme_high_contrast">High Contrast</string>
     <string name="theme_inverted_high_contrast">Inverted High Contrast</string>
     <string name="light_theme_colors_title">Light Theme Colors</string>
     <string name="dark_theme_colors_title">Dark Theme Colors</string>
+    <string name="custom_theme_disabled_summary">Choose \"Custom Theme\" in \"Theme\" setting above to enable this section.</string>
     <string name="cell_border">Cell border</string>
     <string name="box_border">Box border</string>
     <string name="cell_value_title">Cell value</string>
@@ -330,6 +337,7 @@
 	<string name="rating_puzzle_level">Level ➠ %1$s</string>
 	<string name="rating_puzzle_rating_value">Rating ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Used strategies ➠</string>
+    <string name="rating_used_strategies">Used strategies ➠</string>
     <string name="cells_solved_of">%1$s cells solved of %2$s</string>
     <string name="sound">Sound</string>
     <string name="scan_puzzle">Scan puzzle</string>
