@@ -1,3 +1,10 @@
+**4.7**
+- New Puzzle Rating feature \[Rainer Popella\]
+- New feature to select fonts for digits \[Andras Porjesz\]
+- New translation to Greek! \[Michalis\]
+- Bugfixes/improvements \[Bart Uliasz\]
+- Existing translations updates \[大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia\]
+
 **4.6**
 - New folders sorting feature \[Rainer Popella\]
 - Bugfixes/improvements \[Bart Uliasz\]
