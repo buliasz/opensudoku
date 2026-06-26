@@ -135,13 +135,13 @@
     <string name="set_checkpoint">Definir checkpoint</string>
     <string name="undo_to_checkpoint">Desfaz até o checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Quer realmente desfazer tudo até o último checkpoint?</string>
-    <string name="highlight_similar_cells">Destacar células semelhantes</string>
-    <string name="highlight_similar_cells_summary">Destaca células com valores semelhantes.</string>
+    <string name="highlight_similar_cells">Destacar células de valor semelhantes</string>
+    <string name="highlight_similar_cells_summary">Destaca células com valores semelhantes à célula selecionada.</string>
     <string name="bidirectional_selection">Seleção bidirecional</string>
     <string name="bidirectional_selection_summary">No modo de entrada Número Simples, a seleção de uma célula não
 		editável automaticamente seleciona o botão correspondente e vice-versa.
 	</string>
-    <string name="contributors_label">Colaboradores</string>
+    <string name="contributors_label">Outros Colaboradores de Código</string>
     <string name="theme_paper">Paper</string>
     <string name="theme_graph_paper">Graph Paper</string>
     <string name="theme_light">Light</string>
@@ -180,9 +180,9 @@
     <string name="theme_amethyst">Ametista</string>
     <string name="theme_ruby">Rubi</string>
     <string name="app_color_primary_title">Cor principal do aplicativo</string>
-    <string name="app_color_primary_summary">Barra de status, botões, tonalidade</string>
+    <string name="app_color_primary_summary">Barra de status, botões, tonalidade.</string>
     <string name="app_color_accent_title">Cor de destaque</string>
-    <string name="app_color_accent_summary">Switches e outros widgets</string>
+    <string name="app_color_accent_summary">Switches e outros widgets.</string>
     <string name="highlight_similar_marks">Destacar notas semelhantes</string>
     <string name="highlight_similar_marks_summary">Destacar células com valores de notas semelhantes</string>
     <string name="resume">Retomar</string>
@@ -299,4 +299,9 @@
     <string name="dark_theme">Tema escuro</string>
     <string name="puzzles_have_been_exported_with_corrupted">A tarefa de exportação foi concluída, mas infelizmente %d quebra-cabeças foram corrompidos e ignorados</string>
     <string name="corrupted_count">Jogos corrompidos %d ignorados</string>
+    <plurals name="puzzle_processed_status">
+        <item quantity="one">%s desafio processado.</item>
+        <item quantity="many">%s desafios processados.</item>
+    </plurals>
+    <string name="dark_theme_colors_title">Cores do Tema Noturno</string>
 </resources>
