@@ -509,4 +509,5 @@
     <string name="enable_background_colors_summary">启用第四种编辑模式，用自定义颜色集涂绘格子背景色。</string>
     <string name="choose_background_color_for">选择 %1$s 背景色</string>
     <string name="reset">重置</string>
+    <string name="changes_in_v4_7_0">- 新的谜题打分功能 [Rainer Popella]\n- 选择数字字体的新功能 [Andras Porjesz]\n- 新的希腊语翻译！[Michalis]\n- Bug 修复/改进[Bart Uliasz]\n- 更新现有翻译 [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
 </resources>
