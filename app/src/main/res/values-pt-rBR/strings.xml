@@ -161,7 +161,7 @@
     <string name="solve_puzzle_confirm">Tem certeza de que deseja ver a solução?</string>
     <string name="used_solver">Você usou o solucionador para ver a solução!</string>
     <string name="puzzle_has_no_solution">Este quebra-cabeça não tem solução.</string>
-    <string name="puzzle_has_multiple_solutions">Este é um quebra-cabeça inválido porque tem várias soluções.</string>
+    <string name="puzzle_has_multiple_solutions">Este é um jogo inválido porquê tem várias soluções.</string>
     <string name="puzzle_already_exists">Este quebra-cabeça é válido, mas já existe na pasta %s.</string>
     <string name="hint_confirm">Isso preencherá o valor correto para a célula selecionada. Você quer continuar?</string>
     <string name="you_cant_modify_this_cell">Você não pode obter uma dica para essa célula.</string>
@@ -205,7 +205,7 @@
     <string name="invalid_mime_type">Tipo MIME inválido, verifique o conteúdo da área de transferência</string>
     <string name="reset_all_puzzles">Reiniciar tudo</string>
     <string name="reset_all_puzzles_confirm">Tem certeza de que deseja redefinir todos os quebra-cabeças desta pasta?</string>
-    <string name="fill_all_marks">Preencha notas com todos os valores</string>
+    <string name="fill_all_marks">Preencha notas primárias com 1..9</string>
     <string name="ui_mode_title">Modo de interface</string>
     <string name="dark_mode_light">Modo claro</string>
     <string name="dark_mode_dark">Modo escuro</string>
@@ -224,7 +224,7 @@
     <string name="pref_error_summary">Células contendo valores inválidos</string>
     <string name="pref_even_title">Até caixas</string>
     <string name="pref_even_summary">Células em caixas 3x3 pares</string>
-    <string name="do_you_want_to_save_anyway">Pressione OK se quiser salvá-lo de qualquer maneira.</string>
+    <string name="do_you_want_to_save_anyway">Ainda quer salvá-lo de qualquer maneira?</string>
     <string name="do_you_want_to_save">Pressione OK para salvar o quebra-cabeça.</string>
     <string name="found_n_puzzles">Encontrado %d quebra-cabeças…</string>
     <string name="folder_already_exists">A pasta com esse nome já existe. Use o nome exclusivo da pasta.</string>
@@ -236,7 +236,7 @@
     <string name="cell_value">valor da célula</string>
     <string name="user_note_value">valor da nota do usuário</string>
     <string name="scan_puzzle">Quebra-cabeça de varredura</string>
-    <string name="values_only">Valores</string>
+    <string name="values_only">Destacar somente valores iguais</string>
     <string name="hint_no_step_found">Nenhuma etapa encontrada usando as estratégias implementadas :-(</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Atualizado %d quebra-cabeça já existente com um jogo em andamento salvo.</item>
@@ -249,7 +249,7 @@
         <item quantity="other">%d novos quebra-cabeças foram importados.</item>
     </plurals>
     <string name="privacy_policy">Política de Privacidade</string>
-    <string name="whole_cells">Células</string>
+    <string name="whole_cells">Destacar células inteiras</string>
     <string name="import_strategy_title">Importar estratégia</string>
     <string name="import_strategy_summary">Definir estratégia de importação</string>
     <string name="import_strategy_no_duplicates">Sem duplicados: se o quebra-cabeça já existir em qualquer pasta não será importado</string>
@@ -304,4 +304,14 @@
         <item quantity="many">%s desafios processados.</item>
     </plurals>
     <string name="dark_theme_colors_title">Cores do Tema Noturno</string>
+    <string name="sort_folders_by">Ordenar pastas por</string>
+    <string name="sort_folders_by_name">Nome</string>
+    <string name="sort_folders_by_folder_date">Data</string>
+    <string name="sort_folders_by_id">ID interno</string>
+    <string name="rating_puzzle">Avaliação do jogo</string>
+    <string name="rating_puzzle_name">Avaliando jogo ➠ %1$s</string>
+    <string name="rating_stop_after_n_steps">Processo de avaliação parou após %1$s passos!</string>
+    <string name="cells_solved_of">%1$s células resolvidas de %2$s</string>
+    <string name="hint_strategies_menue_item">Dica - Estratégias</string>
+    <string name="hint_strategies_dialog_title">Dica - Estratégias</string>
 </resources>
