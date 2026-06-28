@@ -123,11 +123,11 @@ class PuzzleListActivity : ThemedActivity() {
 						isShowMistakesCount,
 						settings.highlightWrongValues
 					)
-					recyclerView = findViewById<RecyclerView?>(R.id.puzzle_list_recycler).apply {
+					recyclerView = findViewById<RecyclerView>(R.id.puzzle_list_recycler)?.apply {
 						adapter = this@PuzzleListActivity.adapter
 						layoutManager = LinearLayoutManager(this@PuzzleListActivity)
 					}
-					registerForContextMenu(recyclerView)
+					recyclerView?.let { registerForContextMenu(it) }
 
 					registerDialogs(settings)
 					isInitialized = true
