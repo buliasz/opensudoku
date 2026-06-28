@@ -22,7 +22,7 @@ import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter.Companion.SORT_BY_CREATED
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter.Companion.SORT_BY_LAST_PLAYED
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListSorter.Companion.SORT_BY_TIME
-import kotlin.test.Ignore
+import org.junit.jupiter.api.Disabled
 import kotlin.test.Test
 
 class PuzzleListSorterTest {
@@ -68,7 +68,7 @@ class PuzzleListSorterTest {
 	}
 
 	@Test
-	@Ignore("This test is failing because the sort order is not being set correctly")
+	@Disabled("This test is failing because the sort order is not being set correctly")
 	fun `should handle invalid sort types when creating `() {
 		val sorter1 = PuzzleListSorter(sortType = -1)
 		sorter1.sortType.shouldBeEqual(0)
