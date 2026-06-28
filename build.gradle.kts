@@ -1,3 +1,9 @@
+buildscript {
+	dependencies {
+		classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0")
+	}
+}
+
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
  * Copyright (C) 2026 by Open Sudoku authors.
