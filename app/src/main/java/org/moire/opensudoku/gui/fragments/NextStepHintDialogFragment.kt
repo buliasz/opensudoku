@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.gui.fragments
 
+import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
@@ -22,6 +23,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.nextstep.NextStep
 
 
 class NextStepHintDialogFragment : DialogFragment() {
@@ -31,7 +33,12 @@ class NextStepHintDialogFragment : DialogFragment() {
 		if (message != null) {
 			builder.setMessage(message)
 		}
-		builder.setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int -> onDialogFinished?.invoke() }
+		builder.setNeutralButton(android.R.string.ok) { _: DialogInterface?, _: Int -> onDialogFinished?.invoke() }
+		if (showApplyButton)
+			builder.setPositiveButton(R.string.hint_apply_nextstep) {
+				_: DialogInterface?,
+				_: Int -> onDialogApplyNextStep?.invoke()
+			}
 		return builder.create()
 	}
 
@@ -49,13 +56,21 @@ class NextStepHintDialogFragment : DialogFragment() {
 		onDialogFinished?.invoke()
 	}
 
-	fun showMessage(manager: FragmentManager, newMessage: String) {
-		message = newMessage
+	fun showMessage(manager: FragmentManager, message: String,
+					showApplyButton: Boolean,
+					nextStep: NextStep) {
+		Companion.message = message
+		Companion.showApplyButton = showApplyButton
+		Companion.nextStep = nextStep
 		show(manager, this.javaClass.simpleName)
 	}
 
 	companion object {
 		var onDialogFinished: (() -> Unit)? = null
+		var onDialogApplyNextStep: (() -> Unit)? = null
 		var message: String? = null
+		var showApplyButton: Boolean = false
+		@SuppressLint("StaticFieldLeak")
+		var nextStep: NextStep? = null
 	}
 }

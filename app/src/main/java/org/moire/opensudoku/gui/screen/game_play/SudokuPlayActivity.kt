@@ -42,6 +42,7 @@ import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.SudokuBoardView
@@ -310,13 +311,21 @@ class SudokuPlayActivity : ThemedActivity() {
 				}
 				game.hintUsage = hintUsage
 			}
-			// show the next step message
+			// show the next step dialog with the hint message
+			// and the possibility to execute the next step
 			val hintText = sudokuBoard.fontSet.replaceDigitsInBraces(nextStep.nextStepText)
-			NextStepHintDialogFragment().showMessage(supportFragmentManager, hintText)
+			val applyNextStepPossible = (hintLevel == HintLevels.LEVEL4) &&
+				(nextStep.nextStepState == NextStepStates.STEP_FOUND)
+			NextStepHintDialogFragment().showMessage(supportFragmentManager,
+				hintText,
+				applyNextStepPossible,
+				nextStep)
 		}
 		NextStepHintDialogFragment.onDialogFinished = ::disableHighlight
+		NextStepHintDialogFragment.onDialogApplyNextStep = ::applyNextStep
 	}
-		private fun updateUndoButtonState() {
+
+	private fun updateUndoButtonState() {
 		optionsMenu.findItem(OptionsMenuItems.UNDO_ACTION.id)?.isEnabled = !sudokuBoard.isReadOnlyPreview && (viewModel.game?.hasSomethingToUndo() == true)
 	}
 
@@ -564,6 +573,41 @@ class SudokuPlayActivity : ThemedActivity() {
 			sudokuBoard.sameValueHighlightMode = configuredHighlightMode
 		}
 		viewModel.highlightedCells = null
+	}
+
+	/*
+	 * apply next step, will be called from the hint dialog by the user
+	 */
+	private fun applyNextStep() {
+		// get stored next step from the dialog
+		val nextStep = NextStepHintDialogFragment.nextStep
+		if (nextStep!!.nextStepState == NextStepStates.STEP_FOUND) {
+			// set new values in game
+			if (nextStep.nextStepActionSetValues.isNotEmpty()) {
+				for (valueCells in nextStep.nextStepActionSetValues) {
+					for (cell in valueCells.value) {
+						viewModel.game?.setCellValue(cell, valueCells.key, false)
+					}
+				}
+			}
+			// remove candidates in game
+			if (nextStep.nextStepActionRemoveCandidates.isNotEmpty()) {
+				for (candidateCells in nextStep.nextStepActionRemoveCandidates) {
+					for (cell in candidateCells.value) {
+						viewModel.game?.removeNumberFromCellPrimaryMarks(
+							cell,
+							candidateCells.key,
+							false
+						)
+					}
+				}
+			}
+		}
+		disableHighlight()
+		// Create a "clean" board and input panel
+		sudokuBoard.highlightedValue = 0
+		imControlPanel.selectedNumber = 0
+		imControlPanel.currentInputMethod?.update()
 	}
 
 	private fun restartGame() {
