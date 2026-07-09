@@ -527,4 +527,5 @@
     <string name="enable_background_colors_summary">Włącza czwarty tryb wprowadzania umożliwiający kolorowanie komórek.</string>
     <string name="choose_background_color_for">Wybierz kolor tła dla %1$s</string>
     <string name="reset">Domyślne</string>
+    <string name="hint_apply_nextstep">Zastosuj</string>
 </resources>
