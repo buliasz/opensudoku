@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -185,7 +185,7 @@ class PuzzleListActivity : ThemedActivity() {
 						SimpleDialog().show(supportFragmentManager, R.string.puzzle_has_multiple_solutions)
 						return@setListener
 					} else {
-						"SUID: " + SuidGenerator3F().encode(puzzle.board)
+						getString(R.string.suid_prefix) + SuidGenerator3F().encode(puzzle.board)
 					}
 				}
 				else -> puzzle.board.originalValues

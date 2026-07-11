@@ -178,6 +178,7 @@
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_easy">Easy</string>
     <string name="what_is_new">Latest changes</string>
+    <string name="whats_new">What\’s New</string>
     <string name="show_number_totals">Show Number Totals</string>
     <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
@@ -558,7 +559,7 @@
     <string name="changes_in_v4_5">- Puzzle difficulty rating function introduced [Rainer Popella]\n- Themes functionality reimplemented [Bart Uliasz]\n- Reworked pencil marks look and behaviour [Bart Uliasz]\n- New \"Hint\" strategies (Simple Coloring Type 1 and 2, X-Chain, XY-Chain) [Rainer Popella]\n- Existing \"Hint\" strategies improvements [Rainer Popella]\n- Hint usage added to puzzle stats [Bart Uliasz, Rainer Popella]\n- Added option to choose filters when random puzzle button is clicked [Bart Uliasz]\n- Visual keyboard improvements and fixes [Bart Uliasz]\n- Lots of bugfixes and improvements [Bart Uliasz, Rainer Popella]\n- New translation to Arabic! [E2EEAES256]\n- New translation to Galician! [José M.]\n- Existing translations updates [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
     <string name="changes_in_v4_6_0">- New folders sorting feature [Rainer Popella] \n- New translation to Catalan! [Joan Montané] \n- Bugfixes/improvements [Bart Uliasz] \n- Existing translations updates [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_7_0">- New Puzzle Rating feature [Rainer Popella]\n- New feature to select fonts for digits [Andras Porjesz]\n- New translation to Greek! [Michalis]\n- Bugfixes/improvements [Bart Uliasz]\n- Existing translations updates [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
-    <string name="changes_in_dev">- Puzzle scanning using camera [Bart Uliasz, Nik Clayton]</string>
+    <string name="experimental_features_description">- Puzzle scanning using camera [Bart Uliasz, Nik Clayton]</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
     <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
     <string name="puzzle_already_saved">Puzzle already saved</string>
@@ -590,4 +591,15 @@
     <string name="enable_background_colors_summary">Enables a fourth edit mode to paint cell backgrounds using the custom colors set.</string>
     <string name="choose_background_color_for">Choose background color for %1$s</string>
     <string name="reset">Reset</string>
+    <string name="colors">Colors</string>
+    <string name="board_symbols">Board symbols</string>
+    <string name="select_the_character_set_to_use">Select the character set to use</string>
+    <string name="select_which_types_of_pencil_marks_you_want_to_enable">Select which types of pencil marks you want to enable</string>
+    <string name="enable_input_modes">Enable input modes</string>
+    <string name="enable_input_modes_you_want_to_use">Enable input modes you want to use</string>
+    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">Choose which input modes do you want to be able to switch between during the game play.</string>
+    <string name="editable_cells">Editable cells</string>
+    <string name="experimental_features">Experimental Features</string>
+    <string name="camera_initialization_failed">Camera initialization failed!</string>
+    <string name="suid_prefix">"SUID: "</string>
 </resources>
