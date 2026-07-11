@@ -26,5 +26,6 @@ class RawGameData(
     val commandStack: String,
     val userNote: String,
 	val ratingLevel: Int,
-	val ratingValue: Int
+	val ratingValue: Int,
+	val suid: String?
 )

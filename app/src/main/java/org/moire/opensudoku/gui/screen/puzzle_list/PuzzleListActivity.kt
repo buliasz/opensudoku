@@ -122,7 +122,8 @@ class PuzzleListActivity : ThemedActivity() {
 						::playSudoku,
 						isShowTime,
 						isShowMistakesCount,
-						settings.highlightWrongValues
+						settings.highlightWrongValues,
+						db
 					)
 					recyclerView = findViewById<RecyclerView>(R.id.puzzle_list_recycler)?.apply {
 						adapter = this@PuzzleListActivity.adapter

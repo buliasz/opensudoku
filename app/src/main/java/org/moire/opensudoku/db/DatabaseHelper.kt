@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -170,7 +170,8 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 				"${PuzzlesColumn.COMMAND_STACK} Text," +					// 10
 				"${PuzzlesColumn.USER_NOTE} Text," +						// 11
 				"${PuzzlesColumn.RATING_LEVEL} INTEGER DEFAULT 0," +		// 12
-				"${PuzzlesColumn.RATING_VALUE}  INTEGER DEFAULT 0);"		// 13
+				"${PuzzlesColumn.RATING_VALUE}  INTEGER DEFAULT 0," +		// 13
+				"${PuzzlesColumn.SUID} TEXT);"								// 14
 		)
 	}
 
@@ -200,6 +201,9 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 			}
 			if (oldVersion < 15) {
 				doChangesForV15(db)
+			}
+			if (oldVersion < 16) {
+				doChangesForV16(db)
 			}
 		}
 	}
@@ -325,6 +329,12 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 	private fun doChangesForV15(db: SQLiteDatabase) {
 		db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_level INTEGER DEFAULT 0;")
 		db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_value INTEGER DEFAULT 0;")
+	}
+
+	/** do changes in DB for V16: add new column to table "puzzles" - suid
+	 */
+	private fun doChangesForV16(db: SQLiteDatabase) {
+		db.execSQL("ALTER TABLE puzzles ADD COLUMN ${PuzzlesColumn.SUID} TEXT;")
 	}
 
 }

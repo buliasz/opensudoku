@@ -293,6 +293,12 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		}
 	}
 
+	internal fun updatePuzzleSuid(puzzleId: Long, suid: String) {
+		db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
+			put(PuzzlesColumn.SUID.nme, suid)
+		}, "${PuzzlesColumn.ID}=${puzzleId}", null)
+	}
+
 	internal fun resetAllPuzzles(folderID: Long) {
 		db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
 			putNull(PuzzlesColumn.CELLS_DATA.nme)
@@ -362,6 +368,7 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		commandStack.deserialize(rawGameData.commandStack, dataVersion)
 		ratingLevel = rawGameData.ratingLevel
 		ratingValue = rawGameData.ratingValue
+		suid = rawGameData.suid
 	}
 }
 
@@ -381,7 +388,8 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",
 			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.cid) ?: "",
 			ratingLevel = cursor.getInt(PuzzlesColumn.RATING_LEVEL.cid),
-			ratingValue = cursor.getInt(PuzzlesColumn.RATING_VALUE.cid)
+			ratingValue = cursor.getInt(PuzzlesColumn.RATING_VALUE.cid),
+			suid = cursor.getString(PuzzlesColumn.SUID.cid)
 		)
 		return gameData
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
