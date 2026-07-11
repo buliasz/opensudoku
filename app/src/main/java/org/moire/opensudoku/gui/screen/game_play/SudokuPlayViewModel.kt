@@ -14,14 +14,20 @@
 package org.moire.opensudoku.gui.screen.game_play
 
 import android.app.Application
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.DbKeeperViewModel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
+import org.moire.opensudoku.gui.rating.PuzzleRating
+import org.moire.opensudoku.gui.rating.RatingResultState
 
 data class SudokuPlayUiState(
 	var playedGame: SudokuGame? = null
@@ -55,12 +61,38 @@ class SudokuPlayViewModel(application: Application) : DbKeeperViewModel(applicat
 					)
 				}
 				_initFinishedState.update { true }
+				if (game.ratingLevel < 1) {
+					ratePuzzle()
+				}
+			}
+		}
+	}
+
+	private fun ratePuzzle() {
+		viewModelScope.launch(Dispatchers.Default) {
+			val currentGame = game ?: return@launch
+			val tempBoard = currentGame.board.copyOriginal(false)
+			val tempGame = SudokuGame(tempBoard)
+			val puzzleRating = PuzzleRating(tempGame, getApplication())
+			val state = puzzleRating.startRatingOriginal()
+			if (state == RatingResultState.RATING_FINISHED) {
+				currentGame.ratingLevel = puzzleRating.getRatingLevel()
+				currentGame.ratingValue = puzzleRating.getRatingValue()
+				updatePuzzleInDB()
+			} else if (state == RatingResultState.RATING_INCOMPLETE) {
+				currentGame.ratingLevel = StrategyLevelIds.MASTER.getStrategyLevelId()
+				currentGame.ratingValue = 999
+				updatePuzzleInDB()
 			}
 		}
 	}
 
 	fun updatePuzzleInDB() {
 		game?.let { db?.updatePuzzle(it) }
+	}
+
+	fun getFolderName(): String? {
+		return game?.let { db?.getFolderInfo(it.folderId)?.name }
 	}
 
 	override fun onCleared() {
