@@ -299,6 +299,12 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 		}, "${PuzzlesColumn.ID}=${puzzleId}", null)
 	}
 
+	internal fun updatePuzzleSolution(puzzleId: Long, solution: String?) {
+		db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
+			if (solution == null) putNull(PuzzlesColumn.SOLUTION.nme) else put(PuzzlesColumn.SOLUTION.nme, solution)
+		}, "${PuzzlesColumn.ID}=${puzzleId}", null)
+	}
+
 	internal fun resetAllPuzzles(folderID: Long) {
 		db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
 			putNull(PuzzlesColumn.CELLS_DATA.nme)
@@ -369,6 +375,7 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		ratingLevel = rawGameData.ratingLevel
 		ratingValue = rawGameData.ratingValue
 		suid = rawGameData.suid
+		solution = rawGameData.solution
 	}
 }
 
@@ -389,7 +396,8 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.cid) ?: "",
 			ratingLevel = cursor.getInt(PuzzlesColumn.RATING_LEVEL.cid),
 			ratingValue = cursor.getInt(PuzzlesColumn.RATING_VALUE.cid),
-			suid = cursor.getString(PuzzlesColumn.SUID.cid)
+			suid = cursor.getString(PuzzlesColumn.SUID.cid),
+			solution = cursor.getString(PuzzlesColumn.SOLUTION.cid)
 		)
 		return gameData
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted

@@ -39,13 +39,47 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	var solutionCount: Int = -1
 		get() {
 			if (field == -1) {
-				val (solutionCount, validSolution) = SudokuSolver.solve(this@SudokuBoard)
-				field = solutionCount
-				if (validSolution != null && !isEditMode) setSolution(validSolution)
+				val cachedSolution = game?.solution
+				if (cachedSolution != null) {
+					if (cachedSolution == "none") {
+						field = 0
+					} else {
+						deserializeSolution(cachedSolution)
+						field = 1
+					}
+				}
+				if (field == -1) {
+					val (solutionCount, validSolution) = SudokuSolver.solve(this@SudokuBoard)
+					field = solutionCount
+					if (validSolution != null && !isEditMode) {
+						setSolution(validSolution)
+					}
+				}
 			}
 			return field
 		}
 		private set
+
+	internal var game: SudokuGame? = null
+
+	private fun deserializeSolution(solutionData: String) {
+		var pos = 0
+		for (row in 0..<SUDOKU_SIZE) {
+			for (col in 0..<SUDOKU_SIZE) {
+				getCell(row, col).solution = solutionData[pos++].digitToInt()
+			}
+		}
+	}
+
+	fun serializeSolution(): String {
+		val sb = StringBuilder()
+		cells.forEach { row ->
+			row.forEach { cell ->
+				sb.append(cell.solution)
+			}
+		}
+		return sb.toString()
+	}
 
 	private fun setSolution(validSolution: java.util.ArrayList<Array<Int>>) {
 		for (rowColumnValue in validSolution) {

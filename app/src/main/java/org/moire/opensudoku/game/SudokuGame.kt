@@ -31,6 +31,9 @@ import org.moire.opensudoku.game.command.SetCellValueCommand
 import java.time.Instant
 
 class SudokuGame(board: SudokuBoard) {
+	init {
+		board.game = this
+	}
 	var id: Long = -1
 	var folderId: Long = -1
 	var created: Long = 0
@@ -47,6 +50,8 @@ class SudokuGame(board: SudokuBoard) {
 	var userNote: String = ""
 
 	var suid: String? = null
+
+	var solution: String? = null
 
 	// rating of the puzzle
 	var ratingLevel: Int = 0
@@ -66,6 +71,12 @@ class SudokuGame(board: SudokuBoard) {
 			field = newCells
 			newCells.validateAllCells()
 			commandStack = CommandStack(newCells)
+			field.ensureOnChangeListener {
+				if (field.isEditMode) {
+					suid = null
+					solution = null
+				}
+			}
 		}
 
 	var onHasUndoChangedListener: (() -> Unit)? = null
@@ -115,11 +126,18 @@ class SudokuGame(board: SudokuBoard) {
 				put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
 				put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
 				put(PuzzlesColumn.SUID.nme, suid)
+				put(PuzzlesColumn.SOLUTION.nme, solution)
 			}
 		}
 
 	init {
 		state = GAME_STATE_NOT_STARTED
+		this.board.ensureOnChangeListener {
+			if (this.board.isEditMode) {
+				suid = null
+				solution = null
+			}
+		}
 	}
 
 	/**

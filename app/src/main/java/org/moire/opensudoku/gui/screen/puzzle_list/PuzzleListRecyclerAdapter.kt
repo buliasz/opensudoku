@@ -125,7 +125,18 @@ internal class PuzzleListRecyclerAdapter(
 					if (game.solutionCount == 1) {
 						val encoded = SuidGenerator3F().encode(game.board)
 						db?.updatePuzzleSuid(game.id, encoded)
+						if (game.solution == null) {
+							val sol = game.board.serializeSolution()
+							db?.updatePuzzleSolution(game.id, sol)
+							game.solution = sol
+						}
 						"SUID: $encoded"
+					} else if (game.solutionCount == 0) {
+						if (game.solution == null) {
+							db?.updatePuzzleSolution(game.id, "none")
+							game.solution = "none"
+						}
+						null
 					} else null
 				}.also { suidCache[game.id] = it }
 			}
