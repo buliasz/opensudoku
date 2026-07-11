@@ -44,8 +44,10 @@ import org.moire.opensudoku.game.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.gui.SuidGenerator3F
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
@@ -59,6 +61,13 @@ import org.moire.opensudoku.gui.inputmethod.IMSelectOnTap
 import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.addAll
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.getValue
@@ -500,6 +509,11 @@ class SudokuPlayActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.PUZZLE_INFO.id -> {
+				showPuzzleInfo()
+				return true
+			}
+
 			OptionsMenuItems.HELP.id -> {
 				hintsQueue.showHint(R.string.help, R.string.help_text)
 				return true
@@ -652,6 +666,60 @@ class SudokuPlayActivity : ThemedActivity() {
 		sudokuBoard.moveCellSelectionTo(cell.rowIndex, cell.columnIndex)
 	}
 
+	private fun showPuzzleInfo() {
+		val game = viewModel.game ?: return
+		val folderName = viewModel.getFolderName() ?: ""
+
+		val sb = StringBuilder()
+		if (folderName.isNotEmpty()) {
+			sb.append(getString(R.string.folder_name)).append(": ").append(folderName).append("\n")
+		}
+
+		if (game.created != 0L) {
+			sb.append(getString(R.string.created_at, getDateAndTimeForHumans(game.created))).append("\n")
+		}
+
+		sb.append(getString(R.string.congrats_mistakes, game.mistakeCounter ?: 0).trim()).append("\n")
+		sb.append(getString(R.string.congrats_hints, game.hintUsage ?: 0).trim()).append("\n")
+
+		if (game.userNote.isNotEmpty()) {
+			sb.append(getString(R.string.note)).append(" ").append(game.userNote).append("\n")
+		}
+
+		if (game.ratingLevel >= 1) {
+			sb.append(getString(R.string.rating)).append(":  ")
+			sb.append(StrategyLevelIds.getStrategyLevel(game.ratingLevel).getStrategyLevelName(this))
+			if (game.ratingValue > 0) {
+				sb.append("  ...  ").append(game.ratingValue)
+			}
+			sb.append("\n")
+		}
+
+		val suid = game.suid ?: if (game.solutionCount == 1) SuidGenerator3F().encode(game.board) else null
+		if (suid != null) {
+			sb.append(getString(R.string.suid_prefix)).append(suid).append("\n")
+		}
+
+		SimpleDialog(DialogParams().apply {
+			iconId = R.drawable.ic_info
+			titleId = R.string.puzzle_info
+			message = sb.toString().trim()
+		}).show(supportFragmentManager)
+	}
+
+	private fun getDateAndTimeForHumans(epochMilliseconds: Long): String {
+		val dateTime = LocalDateTime.ofEpochSecond(epochMilliseconds / 1000, 0, localZoneOffset)
+		val today = LocalDate.now()
+		val yesterday = today.minusDays(1)
+		return if (dateTime.isAfter(today.atStartOfDay())) {
+			getString(R.string.today_at_time, dateTime.toLocalTime().format(timeFormatter))
+		} else if (dateTime.isAfter(yesterday.atStartOfDay())) {
+			getString(R.string.yesterday_at_time, dateTime.toLocalTime().format(timeFormatter))
+		} else {
+			getString(R.string.on_date, dateTime.format(dateTimeFormatter))
+		}
+	}
+
 	/**
 	 * Update the time of game-play.
 	 */
@@ -739,10 +807,15 @@ class SudokuPlayActivity : ThemedActivity() {
 			SOLVE_PUZZLE(R.string.solve_puzzle),
 			RESET(R.string.restart, R.drawable.ic_restore, 'r'),
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
+			PUZZLE_INFO(R.string.puzzle_info, R.drawable.ic_info),
 			HELP(R.string.help, R.drawable.ic_help, 'h');
 
 			override val id = ordinal + Menu.FIRST
 		}
+
+		private val localZoneOffset: ZoneOffset = ZoneId.systemDefault().rules.getOffset(Instant.now())
+		private val dateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
+		private val timeFormatter = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 
 		// This class implements the game clock.  All it does is update the status each tick.
 		class GameTimerUpdater(private val onEachStep: () -> Unit) : Timer(1000) {
