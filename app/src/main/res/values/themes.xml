@@ -50,4 +50,10 @@
 		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
 		<item name="backgroundTint">?attr/colorSecondaryContainer</item>
 	</style>
+
+	<style name="AppTheme.DarkDialog" parent="Theme.Material3.Dark.Dialog.Alert" />
+	<style name="AppTheme.LightDialog" parent="Theme.Material3.Light.Dialog.Alert" />
+
+	<style name="AppTheme.DarkOnly" parent="Theme.Material3.Dark.NoActionBar" />
+	<style name="AppTheme.LightOnly" parent="Theme.Material3.Light.NoActionBar" />
 </resources>

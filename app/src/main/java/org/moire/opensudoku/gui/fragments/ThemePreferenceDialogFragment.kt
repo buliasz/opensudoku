@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -13,6 +13,9 @@
 
 package org.moire.opensudoku.gui.fragments
 
+import android.app.Dialog
+import android.content.Context
+import android.content.res.Configuration
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
@@ -21,6 +24,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.res.ResourcesCompat
 import androidx.preference.ListPreference
 import androidx.preference.ListPreferenceDialogFragmentCompat
@@ -29,6 +33,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.radiobutton.MaterialRadioButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.DARK_THEME_KEY
+import org.moire.opensudoku.game.LIGHT_THEME_KEY
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.fragments.ThemePreferenceDialogFragment.ThemeAdapter.ViewHolder
 import org.moire.opensudoku.utils.ThemeUtils
@@ -105,12 +111,47 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		}
 	}
 
+	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+		val baseContext = requireContext()
+		val key = arguments?.getString(ARG_KEY)
+		val forceNightMode = if (key == LIGHT_THEME_KEY) Configuration.UI_MODE_NIGHT_NO else if (key == DARK_THEME_KEY) Configuration.UI_MODE_NIGHT_YES else null
+		val themeRes = if (key == DARK_THEME_KEY) R.style.AppTheme_DarkDialog
+		else if (key == LIGHT_THEME_KEY) R.style.AppTheme_LightDialog
+		else 0
+
+		val themedContext = if (forceNightMode != null) {
+			val config = Configuration(baseContext.resources.configuration)
+			config.uiMode = forceNightMode or (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
+			val themeWrapper = object : ContextThemeWrapper(baseContext, themeRes) {
+				override fun getSystemService(name: String): Any? {
+					if (LAYOUT_INFLATER_SERVICE == name) {
+						return LayoutInflater.from(baseContext).cloneInContext(this)
+					}
+					return super.getSystemService(name)
+				}
+			}
+			themeWrapper.applyOverrideConfiguration(config)
+			themeWrapper
+		} else {
+			baseContext
+		}
+
+		val builder = AlertDialog.Builder(themedContext, themeRes)
+		onPrepareDialogBuilder(builder)
+
+		builder.setPositiveButton(listPreference.positiveButtonText, this)
+		builder.setNegativeButton(listPreference.negativeButtonText, this)
+
+		return builder.create()
+	}
+
 	override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
-		val inflater = LayoutInflater.from(context)
+		val themedContext = builder.context
+		val inflater = LayoutInflater.from(themedContext)
 		val preferenceView = inflater.inflate(R.layout.preference_dialog_sudoku_board_theme, null)
 		boardView = preferenceView.findViewById(R.id.preference_board_view)
 		val recyclerView = preferenceView.findViewById<RecyclerView>(R.id.theme_list)
-		val layoutManager = LinearLayoutManager(requireContext())
+		val layoutManager = LinearLayoutManager(themedContext)
 		recyclerView.layoutManager = layoutManager
 		if (listState != null) {
 			layoutManager.onRestoreInstanceState(listState)
@@ -118,7 +159,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		} else {
 			layoutManager.scrollToPosition(clickedDialogEntryIndex)
 		}
-		adapter = ThemeAdapter(entries)
+		adapter = ThemeAdapter(entries, themedContext)
 		recyclerView.adapter = adapter
 		adapter.onItemClickListener = onItemClickListener
 		prepareBoardPreviewView("${entryValues[clickedDialogEntryIndex]}")
@@ -137,12 +178,12 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		}
 	}
 
-	internal inner class ThemeAdapter(private val entries: Array<CharSequence?>) : RecyclerView.Adapter<ViewHolder?>() {
+	internal inner class ThemeAdapter(private val entries: Array<CharSequence?>, private val themedContext: Context) : RecyclerView.Adapter<ViewHolder?>() {
 		internal var onItemClickListener: View.OnClickListener? = null
 
 		/** Drawable for icon that indicates this theme enforces dark mode  */
-		private val darkModeIcon: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.ic_baseline_dark_mode, requireContext().theme)
-		private val lightModeIcon: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.ic_baseline_light_mode, requireContext().theme)
+		private val darkModeIcon: Drawable? = ResourcesCompat.getDrawable(themedContext.resources, R.drawable.ic_baseline_dark_mode, themedContext.theme)
+		private val lightModeIcon: Drawable? = ResourcesCompat.getDrawable(themedContext.resources, R.drawable.ic_baseline_light_mode, themedContext.theme)
 
 		internal inner class ViewHolder(itemView: MaterialRadioButton) : RecyclerView.ViewHolder(itemView) {
 			val radioButton: MaterialRadioButton
@@ -155,7 +196,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		}
 
 		override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-			val v = LayoutInflater.from(parent.context)
+			val v = LayoutInflater.from(themedContext)
 				.inflate(R.layout.preference_dialog_theme_listitem, parent, false) as MaterialRadioButton
 			return ViewHolder(v)
 		}
