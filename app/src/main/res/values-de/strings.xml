@@ -399,7 +399,7 @@
     <string name="hint_strategy_remote_pair_candidates">⊞ Kandidaten ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_candidates">⊞ Kandidaten Pivot , Z ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_wing_w">⊞ Wing W ➠ %1$s ➠ %2$s</string>
-    <string name="changes_in_dev">• Räsel-Erfassung mittels Kamera [Bart Uliasz, Nik Clayton]</string>
+    <string name="experimental_features_description">• Räsel-Erfassung mittels Kamera [Bart Uliasz, Nik Clayton]</string>
     <string name="hint_strategy_fish_basic_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_cells">⊞ Zellen ➠ %1$s</string>
     <string name="hint_strategy_naked_group_candidates">⊞ Kandidaten ➠ %1$s</string>

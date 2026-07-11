@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -112,7 +112,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 		if (!OpenCVLoader.initLocal()) {
 			Log.e(TAG, "OpenCV initialization failed!")
-			Toast.makeText(this, "OpenCV initialization failed!", Toast.LENGTH_LONG).show()
+			Toast.makeText(this, getString(R.string.camera_initialization_failed), Toast.LENGTH_LONG).show()
 			finish()
 			return
 		}
@@ -390,7 +390,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	 */
 	private fun compositeDebugInfo() {
 		if (SHOW_ADDITIONAL_DEBUG_COUNTERS_INFO) {
-			@SuppressLint("DefaultLocale") val text = "Debug info enabled, frame count:$frameCount, OCR count: $ocrCount"
+			@SuppressLint("DefaultLocale") val text = "Debug info enabled, frame count: $frameCount, OCR count: $ocrCount"
 			val textPosition = Point(0.0, (imageRGBA.height() - 40).toDouble())
 			Imgproc.putText(imageRGBA, text, textPosition, Imgproc.FONT_HERSHEY_DUPLEX, 2.0, RED)
 		}

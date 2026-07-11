@@ -349,7 +349,7 @@
     <string name="hint_remove_candidates_from">✎ elimina candidatos %1$s de %2$s</string>
     <string name="play_random_puzzle">Jugar puzle aleatorio no resuelto</string>
     <string name="changes_in_v4_5">- Se ha introducido la función de clasificación de dificultad de los puzles [Rainer Popella]\n- Se ha reimplementado la funcionalidad de temas [Bart Uliasz]\n- Se ha rediseñado el aspecto y el comportamiento de las marcas de lápiz [Bart Uliasz]\n- Nuevas estrategias de \"pistas\" (Coloreado simple tipo 1 y 2, Cadena X, Cadena XY) [Rainer Popella]\n- Mejoras en las estrategias de \"pistas\" existentes [Rainer Popella]\n- Se ha añadido el uso de pistas a las estadísticas de los puzles [Bart Uliasz, Rainer Popella]\n- Se ha añadido la opción de elegir filtros al hacer clic en el botón de rompecabezas aleatorio [Bart Uliasz]\n- Mejoras y correcciones en el teclado visual [Bart Uliasz]\n- Numerosas correcciones de errores y mejoras [Bart Uliasz, Rainer Popella]\n- ¡Nueva traducción al Árabe! [E2EEAES256]\n- ¡Nueva traducción al Gallego! [José M.]\n- Actualización de las traducciones [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
-    <string name="changes_in_dev">- Escaneo de puzles usando la cámara [Bart Uliasz, Nik Clayton]</string>
+    <string name="experimental_features_description">- Escaneo de puzles usando la cámara [Bart Uliasz, Nik Clayton]</string>
     <string name="puzzle_already_saved">Puzle ya guardado</string>
     <string name="hint_replace_value">✎ cambia %1$s por %2$s</string>
     <string name="puzzle_value_suid">SUID (Identificador único del sudoku)</string>

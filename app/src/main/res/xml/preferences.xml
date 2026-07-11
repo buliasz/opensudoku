@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><!--
   ~ This file is part of Open Sudoku - an open-source Sudoku game.
-  ~ Copyright (C) 2009-2025 by Open Sudoku authors.
+  ~ Copyright (C) 2009-2026 by Open Sudoku authors.
   ~
   ~ This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
   ~ Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -14,7 +14,7 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 	<PreferenceCategory
-		android:title="Colors"
+		android:title="@string/colors"
 		app:iconSpaceReserved="false">
 		<ListPreference
 			android:key="ui_mode"
@@ -99,16 +99,16 @@
 			android:title="@string/enable_double_marks"
 			android:key="double_marks_mode"
 			android:summary="@string/enable_double_marks_summary"
-			android:dialogTitle="Select which types of pencil marks you want to enable"
+			android:dialogTitle="@string/select_which_types_of_pencil_marks_you_want_to_enable"
 			android:entries="@array/double_pencil_marks_entries"
 			android:entryValues="@array/double_pencil_marks_values"
 			android:defaultValue="corner"
 			app:iconSpaceReserved="false"
 			/>
 		<ListPreference
-			android:title="Board symbols"
+			android:title="@string/board_symbols"
 			android:key="display_font_selector"
-			android:dialogTitle="Select the character set to use"
+			android:dialogTitle="@string/select_the_character_set_to_use"
 			android:entries="@array/display_font_entries"
 			android:entryValues="@array/display_font_values"
 			android:defaultValue="123456789"
@@ -132,9 +132,9 @@
 		app:iconSpaceReserved="false">
 		<MultiSelectListPreference
 			android:key="selected_input_modes"
-			android:title="Enable input modes"
-			android:dialogTitle="Enable input modes you want to use"
-			android:summary="Choose which input modes do you want to be able to switch between during the game play."
+			android:title="@string/enable_input_modes"
+			android:dialogTitle="@string/enable_input_modes_you_want_to_use"
+			android:summary="@string/choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play"
 			android:entries="@array/input_modes_entries"
 			android:entryValues="@array/input_modes_values"
 			android:defaultValue="@array/input_modes_values"

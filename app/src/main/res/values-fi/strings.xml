@@ -359,7 +359,7 @@
     <string name="hint_strategy_bug1_cell">⊞ Solu ➠ %1$s</string>
     <string name="highlight_wrong_values">Korosta väärän numeron sisältävät solut</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ US-Kandidaatit ➠ %1$s</string>
-    <string name="changes_in_dev">- Pulman skannaaminen kameraa käyttäen [Bart Uliasz, Nik Clayton]</string>
+    <string name="experimental_features_description">- Pulman skannaaminen kameraa käyttäen [Bart Uliasz, Nik Clayton]</string>
     <string name="hint_strategy_pointing_extra">⊞ Laatikko %1$s ➠ Rivi %2$s</string>
     <string name="hint_strategy_claiming_extra">⊞ Rivi %1$s ➠ Laatikko %2$s</string>
     <string name="hint_strategy_unique_rectangle_cells">⊞ US-Solut ➠ %1$s</string>

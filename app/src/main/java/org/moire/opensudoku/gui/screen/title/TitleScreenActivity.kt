@@ -197,6 +197,11 @@ class TitleScreenActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.WHATS_NEW.id -> {
+				Changelog().show(supportFragmentManager, Changelog::class.simpleName)
+				return true
+			}
+
 			OptionsMenuItems.ABOUT.id -> {
 				aboutDialog.show(supportFragmentManager, "AboutDialog")
 				return true
@@ -259,6 +264,7 @@ class TitleScreenActivity : ThemedActivity() {
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 's'),
 			SAVE_LOGS(R.string.save_logs, R.drawable.ic_save, 'l'),
 			HINT_STRATEGIES(R.string.hint_strategies_menue_item, R.drawable.ic_auto_fix, 'h'),
+			WHATS_NEW(R.string.whats_new, R.drawable.ic_info, 'w'),
 			ABOUT(R.string.about, R.drawable.ic_info, 'a');
 
 			override val id = ordinal + Menu.FIRST
