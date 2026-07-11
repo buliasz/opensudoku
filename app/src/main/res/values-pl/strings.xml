@@ -528,4 +528,18 @@
     <string name="choose_background_color_for">Wybierz kolor tła dla %1$s</string>
     <string name="reset">Domyślne</string>
     <string name="hint_apply_nextstep">Zastosuj</string>
+    <string name="puzzle_info">Informacje o łamigłówce</string>
+    <string name="playing_random_puzzle_toast">Uruchomiono łamigłówkę z katalogu %s . Szczegóły w opcji \'Informacje o łamigłówce\'.</string>
+    <string name="whats_new">Co nowego</string>
+    <string name="colors">Kolory</string>
+    <string name="board_symbols">Symbole do gry</string>
+    <string name="select_the_character_set_to_use">Wybierz znaki do gry</string>
+    <string name="select_which_types_of_pencil_marks_you_want_to_enable">Wybierz które typy adnotacji chcesz włączyć</string>
+    <string name="enable_input_modes">Włącz tryby wprowadzania</string>
+    <string name="enable_input_modes_you_want_to_use">Włącz tryby wprowadzania, których chcesz używać</string>
+    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">Wybierz tryby wprowadzania między którymi będziesz mógł się przełączać w czasie gry.</string>
+    <string name="editable_cells">Edytowalne komórki</string>
+    <string name="experimental_features">Funkcje eksperymentalne</string>
+    <string name="camera_initialization_failed">Nie można zainicjalizować kamery!</string>
+    <string name="suid_prefix">"SUID: "</string>
 </resources>
