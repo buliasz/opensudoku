@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -15,13 +15,13 @@ package org.moire.opensudoku.gui.fragments
 
 import android.app.AlertDialog
 import android.app.Dialog
+import android.content.Context
 import android.content.DialogInterface
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
-import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
@@ -31,6 +31,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.annotation.ColorInt
 import androidx.annotation.Keep
+import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
@@ -66,6 +67,37 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	private var settings: GameSettings? = null
 	private val theme = if (isLightTheme) THEME_CUSTOM_LIGHT else THEME_CUSTOM_DARK
 	private lateinit var defaultTheme: ThemeUtil
+
+	private var themedContext: Context? = null
+
+	override fun getContext(): Context? {
+		val baseContext = super.getContext() ?: return null
+		if (themedContext == null) {
+			val config = Configuration(baseContext.resources.configuration)
+			config.uiMode = (if (isLightTheme) Configuration.UI_MODE_NIGHT_NO else Configuration.UI_MODE_NIGHT_YES) or
+					(config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
+			
+			val themeWrapper = object : ContextThemeWrapper(baseContext, if (isLightTheme) R.style.AppTheme_LightOnly else R.style.AppTheme_DarkOnly) {
+				override fun getSystemService(name: String): Any? {
+					if (LAYOUT_INFLATER_SERVICE == name) {
+						return LayoutInflater.from(baseContext).cloneInContext(this)
+					}
+					return super.getSystemService(name)
+				}
+			}
+			themeWrapper.applyOverrideConfiguration(config)
+			themedContext = themeWrapper
+		}
+		return themedContext
+	}
+
+	override fun onGetLayoutInflater(savedInstanceState: Bundle?): LayoutInflater {
+		val themedContext = context
+		if (themedContext != null && themedContext !== super.getContext()) {
+			return LayoutInflater.from(themedContext)
+		}
+		return super.onGetLayoutInflater(savedInstanceState)
+	}
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(if (isLightTheme) R.xml.preferences_custom_theme_light else R.xml.preferences_custom_theme_dark, rootKey)
@@ -161,7 +193,7 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	}
 
 	private fun showCopyFromExistingThemeDialog() {
-		val builder = AlertDialog.Builder(requireActivity())
+		val builder = AlertDialog.Builder(requireContext())
 		builder.setTitle(R.string.select_theme)
 		builder.setNegativeButton(android.R.string.cancel, null)
 		val themeNames = requireContext().resources.getStringArray(if (isLightTheme) R.array.light_theme_names else R.array.dark_theme_names)
@@ -177,7 +209,7 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	}
 
 	private fun showCreateFromSingleColorDialog() {
-		val colorDialog = ColorPickerDialog(context, settings!!.customColors(isLightTheme).colorPrimary, "Choose the base color")
+		val colorDialog = ColorPickerDialog(requireContext(), settings!!.customColors(isLightTheme).colorPrimary, "Choose the base color")
 		colorDialog.alphaSliderVisible = false
 		colorDialog.hexValueEnabled = true
 		colorDialog.setOnColorChangedListener(::createCustomThemeFromSingleColor)
