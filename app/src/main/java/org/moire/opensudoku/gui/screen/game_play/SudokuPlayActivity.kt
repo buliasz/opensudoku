@@ -140,8 +140,21 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		if (!viewModel.initFinished.value) lifecycleScope.launch {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
-				viewModel.initFinished.collect {
-					alertIfGameIsNotSolvable()
+				viewModel.initFinished.collect { finished ->
+					if (finished) {
+						alertIfGameIsNotSolvable()
+						viewModel.game?.let { game ->
+							if (game.solution == null) {
+								if (game.board.solutionCount == 1) {
+									game.solution = game.board.serializeSolution()
+									viewModel.updatePuzzleInDB()
+								} else if (game.board.solutionCount == 0) {
+									game.solution = "none"
+									viewModel.updatePuzzleInDB()
+								}
+							}
+						}
+					}
 				}
 			}
 		}

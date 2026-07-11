@@ -171,7 +171,8 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 				"${PuzzlesColumn.USER_NOTE} Text," +						// 11
 				"${PuzzlesColumn.RATING_LEVEL} INTEGER DEFAULT 0," +		// 12
 				"${PuzzlesColumn.RATING_VALUE}  INTEGER DEFAULT 0," +		// 13
-				"${PuzzlesColumn.SUID} TEXT);"								// 14
+				"${PuzzlesColumn.SUID} TEXT," +								// 14
+				"${PuzzlesColumn.SOLUTION} TEXT);"							// 15
 		)
 	}
 
@@ -204,6 +205,9 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 			}
 			if (oldVersion < 16) {
 				doChangesForV16(db)
+			}
+			if (oldVersion < 17) {
+				doChangesForV17(db)
 			}
 		}
 	}
@@ -335,6 +339,12 @@ class DatabaseHelper internal constructor(private val context: Context) : SQLite
 	 */
 	private fun doChangesForV16(db: SQLiteDatabase) {
 		db.execSQL("ALTER TABLE puzzles ADD COLUMN ${PuzzlesColumn.SUID} TEXT;")
+	}
+
+	/** do changes in DB for V17: add new column to table "puzzles"  - solution
+	 */
+	private fun doChangesForV17(db: SQLiteDatabase) {
+		db.execSQL("ALTER TABLE puzzles ADD COLUMN ${PuzzlesColumn.SOLUTION} TEXT;")
 	}
 
 }
