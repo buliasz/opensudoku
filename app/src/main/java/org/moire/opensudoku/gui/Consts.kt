@@ -20,6 +20,7 @@ object Tag {
 	const val FOLDER = "folder"
 	const val GAME = "game"
 	const val PUZZLE_ID = "puzzle_id"
+	const val IS_RANDOM_PUZZLE = "is_random_puzzle"
 	const val CELL_COLLECTION = "cell_collection"
 	const val FOLDER_ID = ColumnName.FOLDER_ID
 	const val CREATED = ColumnName.CREATED

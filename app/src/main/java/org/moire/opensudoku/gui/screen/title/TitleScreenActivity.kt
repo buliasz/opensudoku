@@ -30,6 +30,7 @@ import androidx.annotation.StringRes
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.gui.Tag.IS_RANDOM_PUZZLE
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.AboutDialogFragment
@@ -147,6 +148,7 @@ class TitleScreenActivity : ThemedActivity() {
 
 		val intentToPlay = Intent(this@TitleScreenActivity, SudokuPlayActivity::class.java)
 		intentToPlay.putExtra(PUZZLE_ID, randomPuzzleID)
+		intentToPlay.putExtra(IS_RANDOM_PUZZLE, true)
 		startActivity(intentToPlay)
 	}
 

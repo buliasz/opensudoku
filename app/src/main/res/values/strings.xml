@@ -127,6 +127,7 @@
     <string name="hint">Hint</string>
     <string name="help">Help</string>
     <string name="puzzle_info">Puzzle info</string>
+    <string name="playing_random_puzzle_toast">Playing puzzle from %s folder. Check \'Puzzle info\' option for details.</string>
     <string name="that_is_all">That\'s all</string>
     <string name="first_run_hint">There are several input modes which you can use to fill in the puzzle. In order to help you get familiar with these modes,
         there will be several hints displayed as you go through them. You can disable these hints in the game settings.
