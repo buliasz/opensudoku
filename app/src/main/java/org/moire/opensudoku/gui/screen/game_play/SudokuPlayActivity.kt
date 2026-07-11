@@ -48,6 +48,7 @@ import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.SuidGenerator3F
+import org.moire.opensudoku.gui.Tag.IS_RANDOM_PUZZLE
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.DialogParams
@@ -97,6 +98,7 @@ class SudokuPlayActivity : ThemedActivity() {
 	private lateinit var solveOneCellValue: SimpleDialog
 	private lateinit var puzzleSolvedDialog: SimpleDialog
 	private var isViewInitFinished = false
+	private var isRandomPuzzle = false
 	private var audioService: AudioManager? = null
 	private var maxVolume = 0
 	private var isAudioAvailable: Boolean? = null
@@ -144,6 +146,7 @@ class SudokuPlayActivity : ThemedActivity() {
 
 		if (!viewModel.initStarted) { // activity runs for the first time, read game from the database
 			val sudokuGameID = intent.getLongExtra(PUZZLE_ID, 0)
+			isRandomPuzzle = intent.getBooleanExtra(IS_RANDOM_PUZZLE, false)
 			viewModel.init(sudokuGameID)
 		}
 
@@ -151,6 +154,15 @@ class SudokuPlayActivity : ThemedActivity() {
 			repeatOnLifecycle(Lifecycle.State.STARTED) {
 				viewModel.initFinished.collect { finished ->
 					if (finished) {
+						if (isRandomPuzzle) {
+							val folderName = viewModel.getFolderName() ?: ""
+							Toast.makeText(
+								applicationContext,
+								getString(R.string.playing_random_puzzle_toast, folderName),
+								Toast.LENGTH_LONG
+							).show()
+							isRandomPuzzle = false // Show only once
+						}
 						alertIfGameIsNotSolvable()
 						viewModel.game?.let { game ->
 							if (game.solution == null) {
