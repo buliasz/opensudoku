@@ -14,7 +14,9 @@
 package org.moire.opensudoku.gui.fragments
 
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.os.Bundle
+import android.os.Parcelable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -54,6 +56,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 	private lateinit var entries: Array<CharSequence?>
 	private lateinit var entryValues: Array<CharSequence>
 	private lateinit var adapter: ThemeAdapter
+	private var listState: Parcelable? = null
 
 	private val listPreference: ListPreference
 		get() = preference as ListPreference
@@ -82,6 +85,12 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 			clickedDialogEntryIndex = savedInstanceState.getInt(SAVE_STATE_INDEX, 0)
 			entries = savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRIES)!!
 			entryValues = savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRY_VALUES)!!
+			listState = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+				savedInstanceState.getParcelable(SAVE_STATE_LIST_STATE, Parcelable::class.java)
+			} else {
+				@Suppress("DEPRECATION")
+				savedInstanceState.getParcelable(SAVE_STATE_LIST_STATE)
+			}
 		}
 	}
 
@@ -90,6 +99,10 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		outState.putInt(SAVE_STATE_INDEX, clickedDialogEntryIndex)
 		outState.putCharSequenceArray(SAVE_STATE_ENTRIES, entries)
 		outState.putCharSequenceArray(SAVE_STATE_ENTRY_VALUES, entryValues)
+		val recyclerView = dialog?.findViewById<RecyclerView>(R.id.theme_list)
+		if (recyclerView != null) {
+			outState.putParcelable(SAVE_STATE_LIST_STATE, recyclerView.layoutManager?.onSaveInstanceState())
+		}
 	}
 
 	override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
@@ -99,7 +112,12 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		val recyclerView = preferenceView.findViewById<RecyclerView>(R.id.theme_list)
 		val layoutManager = LinearLayoutManager(requireContext())
 		recyclerView.layoutManager = layoutManager
-		layoutManager.scrollToPosition(clickedDialogEntryIndex)
+		if (listState != null) {
+			layoutManager.onRestoreInstanceState(listState)
+			listState = null
+		} else {
+			layoutManager.scrollToPosition(clickedDialogEntryIndex)
+		}
 		adapter = ThemeAdapter(entries)
 		recyclerView.adapter = adapter
 		adapter.onItemClickListener = onItemClickListener
@@ -170,6 +188,7 @@ class ThemePreferenceDialogFragment : ListPreferenceDialogFragmentCompat() {
 		private const val SAVE_STATE_INDEX = "ThemePreferenceDialogFragment.index"
 		private const val SAVE_STATE_ENTRIES = "ThemePreferenceDialogFragment.entries"
 		private const val SAVE_STATE_ENTRY_VALUES = "ThemePreferenceDialogFragment.entryValues"
+		private const val SAVE_STATE_LIST_STATE = "ThemePreferenceDialogFragment.listState"
 		fun newInstance(key: String?): ThemePreferenceDialogFragment {
 			val fragment = ThemePreferenceDialogFragment()
 			val bundle = Bundle(1)
