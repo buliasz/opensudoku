@@ -42,6 +42,8 @@ class SudokuGame(board: SudokuBoard) {
 
 	var userNote: String = ""
 
+	var suid: String? = null
+
 	// rating of the puzzle
 	var ratingLevel: Int = 0
 	var ratingValue: Int = 0
@@ -108,6 +110,7 @@ class SudokuGame(board: SudokuBoard) {
 				put(PuzzlesColumn.FOLDER_ID.nme, folderId)
 				put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
 				put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
+				put(PuzzlesColumn.SUID.nme, suid)
 			}
 		}
 

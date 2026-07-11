@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.R
 import org.moire.opensudoku.db.RawGameData
+import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.db.extractSudokuGameFromRawData
 import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
@@ -60,6 +61,7 @@ internal class PuzzleListRecyclerAdapter(
 	private var isShowTime: Boolean,
 	private var isShowMistakesCount: Boolean,
 	private var highlightWrongValuesMode: WrongValueHighlightMode,
+	private val db: SudokuDatabase? = null,
 ) : RecyclerView.Adapter<PuzzleListRecyclerAdapter.ViewHolder?>(), Closeable {
 	private val adapterScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 	private val suidCache = mutableMapOf<Long, String?>()
@@ -116,9 +118,17 @@ internal class PuzzleListRecyclerAdapter(
 			}
 
 			// precalculate SUID out of UI scope for slow devices
-			val suid = suidCache[game.id] ?: withContext(Dispatchers.Default) {
-				if (game.solutionCount == 1) "SUID: " + SuidGenerator3F().encode(game.board) else null
-			}.also { suidCache[game.id] = it }
+			val suid = if (game.suid != null) {
+				"SUID: ${game.suid}"
+			} else {
+				suidCache[game.id] ?: withContext(Dispatchers.Default) {
+					if (game.solutionCount == 1) {
+						val encoded = SuidGenerator3F().encode(game.board)
+						db?.updatePuzzleSuid(game.id, encoded)
+						"SUID: $encoded"
+					} else null
+				}.also { suidCache[game.id] = it }
+			}
 
 			holder.itemView.setOnClickListener { onClickListener(game.id) }
 			holder.itemView.setOnCreateContextMenuListener { menu, _, _ ->
