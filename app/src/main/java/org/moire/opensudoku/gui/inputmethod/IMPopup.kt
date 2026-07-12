@@ -54,9 +54,12 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 		var manualRecorded = game.setCellPrimaryMarks(selectedCell, CellMarks.fromIntArray(primaryMarks), true)
 		manualRecorded = game.setCellSecondaryMarks(selectedCell, CellMarks.fromIntArray(secondaryMarks), !manualRecorded) || manualRecorded
 		if (value != -1) {
-			val newValue = if (value == selectedCell.value) 0 else value
-			game.setCellValue(selectedCell, newValue, !manualRecorded)
+			setCellValue(selectedCell, value, !manualRecorded)
 		}
+	}
+
+	override fun onValueEntered(cell: Cell, value: Int) {
+		// In Popup mode we don't want to clear selection or do anything else that InsertOnTap does
 	}
 
 	/**

@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -16,6 +16,7 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.view.View
 import android.widget.Button
+import androidx.appcompat.app.AlertDialog
 import com.google.android.material.button.MaterialButton
 import net.margaritov.preference.colorpicker.ColorPickerDialog
 import org.moire.opensudoku.R
@@ -109,6 +110,44 @@ abstract class InputMethod {
 	 * Called when cell is tapped.
 	 */
 	open fun onCellTapped(cell: Cell) {}
+
+	/**
+	 * Sets the cell value, with confirmation if it's an overwrite in play mode.
+	 */
+	protected fun setCellValue(cell: Cell, value: Int, record: Boolean = true) {
+		val isInvalid = if (cell.value != 0 && (boardView.board.isEditMode || cell.isEditable)) {
+			if (boardView.board.isEditMode || boardView.highlightIndirectlyWrongValues) {
+				!cell.isCorrect
+			} else if (boardView.highlightDirectlyWrongValues) {
+				boardView.board.validateAllCells()
+				!cell.isValid
+			} else {
+				false
+			}
+		} else {
+			false
+		}
+
+		if (value != 0 && cell.value != 0 && cell.value != value && !boardView.board.isEditMode && !isInvalid) {
+			AlertDialog.Builder(context)
+				.setMessage(R.string.overwrite_confirmation)
+				.setPositiveButton(android.R.string.ok) { _, _ ->
+					game.setCellValue(cell, value, record)
+					onValueEntered(cell, value)
+				}
+				.setNegativeButton(android.R.string.cancel, null)
+				.show()
+		} else {
+			val valToSet = if (value != 0 && value == cell.value) 0 else value
+			game.setCellValue(cell, valToSet, record)
+			onValueEntered(cell, valToSet)
+		}
+	}
+
+	/**
+	 * Called after cell value is set.
+	 */
+	protected open fun onValueEntered(cell: Cell, value: Int) {}
 
 	companion object {
 		const val MODE_EDIT_VALUE = 0

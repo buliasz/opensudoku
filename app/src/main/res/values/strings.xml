@@ -244,6 +244,7 @@
     <string name="you_cant_modify_this_cell">You can\'t modify this cell. It\'s the original puzzle value.</string>
     <string name="check_validity">Check validity</string>
     <string name="puzzle_solvable">This puzzle is valid (has only one solution).</string>
+    <string name="overwrite_confirmation">This cell already has a value. Do you want to overwrite it?</string>
     <string name="copy_from_existing_theme">Copy from existing theme</string>
     <string name="theme_amoled" translatable="false">AMOLED</string>
     <string name="theme_latte">Caramel Latte</string>

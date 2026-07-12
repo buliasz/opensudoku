@@ -296,17 +296,19 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 
 			MODE_EDIT_VALUE -> {
 				// Normal flow, just set the value (or clear it if it is repeated click)
-				if (selectedDigit == cell.value) {
-					selectedDigit = 0
-					boardView.clearCellSelection()
-				}
-				game.setCellValue(cell, selectedDigit, true)
+				setCellValue(cell, selectedDigit, true)
 			}
 
 			MODE_EDIT_COLOR -> {
 				val newColor = if (selectedDigit == cell.color) 0 else selectedDigit
 				game.setCellColor(cell, newColor, true)
 			}
+		}
+	}
+
+	override fun onValueEntered(cell: Cell, value: Int) {
+		if (value == 0) {
+			boardView.clearCellSelection()
 		}
 	}
 }
