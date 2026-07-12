@@ -511,4 +511,18 @@
     <string name="reset">重置</string>
     <string name="changes_in_v4_7_0">- 新的谜题打分功能 [Rainer Popella]\n- 选择数字字体的新功能 [Andras Porjesz]\n- 新的希腊语翻译！[Michalis]\n- Bug 修复/改进[Bart Uliasz]\n- 更新现有翻译 [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
     <string name="hint_apply_nextstep">应用</string>
+    <string name="puzzle_info">谜题信息</string>
+    <string name="playing_random_puzzle_toast">正在玩来自 %s 文件夹的谜题。查看“谜题信息”获取详情。</string>
+    <string name="whats_new">版本变化</string>
+    <string name="colors">颜色</string>
+    <string name="board_symbols">盘面符号</string>
+    <string name="select_the_character_set_to_use">选择要使用的字符集</string>
+    <string name="select_which_types_of_pencil_marks_you_want_to_enable">选择要启用哪些类型的铅笔记号</string>
+    <string name="enable_input_modes">启用输入模式</string>
+    <string name="enable_input_modes_you_want_to_use">启用想使用的输入模式</string>
+    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">选择玩游戏时你想要能切换哪些输入模式。</string>
+    <string name="editable_cells">可编辑的游戏格</string>
+    <string name="experimental_features">实验性功能</string>
+    <string name="camera_initialization_failed">相机初始化失败！</string>
+    <string name="suid_prefix">"SUID: "</string>
 </resources>
