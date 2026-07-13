@@ -174,4 +174,11 @@
 		<item>١٢٣٤٥٦٧٨٩</item>
 		<item>一二三四五六七八九</item>
 	</string-array>
+
+	<string-array name="experimental_features_entries">
+		<item>@string/scan_puzzle_with_camera</item>
+	</string-array>
+	<string-array name="experimental_features_values" translatable="false">
+		<item>scan_puzzle</item>
+	</string-array>
 </resources>
