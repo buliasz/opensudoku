@@ -68,6 +68,7 @@ class PuzzleListActivity : ThemedActivity() {
 	private lateinit var filterStatus: TextView
 	private lateinit var listFilter: PuzzleListFilter
 	private lateinit var listSorter: PuzzleListSorter
+	private lateinit var settings: GameSettings
 
 	private var folderID: Long = 0
 	private var recyclerView: RecyclerView? = null
@@ -84,7 +85,7 @@ class PuzzleListActivity : ThemedActivity() {
 		require(intent.hasExtra(Tag.FOLDER_ID)) { "No '${Tag.FOLDER_ID}' extra provided, exiting." }
 		folderID = intent.getLongExtra(Tag.FOLDER_ID, 0)
 
-		val settings = GameSettings(applicationContext)
+		settings = GameSettings(applicationContext)
 		listFilter = PuzzleListFilter(this).apply {
 			showStateNotStarted = settings.isShowNotStarted
 			showStatePlaying = settings.isShowPlaying
@@ -233,6 +234,7 @@ class PuzzleListActivity : ThemedActivity() {
 
 	fun updateView() {
 		updateList()
+		invalidateOptionsMenu()
 	}
 
 	override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -249,7 +251,10 @@ class PuzzleListActivity : ThemedActivity() {
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {
 		super.onCreateOptionsMenu(menu)
 
-		menu.addAll(OptionsMenuItems.entries)
+		val menuItems = OptionsMenuItems.entries.filter {
+			it != OptionsMenuItems.SCAN || settings.isScanPuzzleEnabled
+		}
+		menu.addAll(menuItems)
 
 		// Generate any additional actions that can be performed on the
 		// overall list. In a normal install, there are no additional
@@ -392,7 +397,6 @@ class PuzzleListActivity : ThemedActivity() {
 		if (!isInitialized) return
 		updateTitle()
 		updateFilterStatus()
-		val settings = GameSettings(applicationContext)
 		val isShowTime = settings.isShowTime
 		val isShowMistakesCount = settings.isShowMistakeCounter
 		val wrongValuesHighlightMode = settings.highlightWrongValues

@@ -238,5 +238,14 @@
 			android:defaultValue="false"
 			app:iconSpaceReserved="false"
 			/>
+		<MultiSelectListPreference
+			android:key="experimental_features_v2"
+			android:title="@string/experimental_features"
+			android:summary="@string/experimental_features_summary"
+			android:entries="@array/experimental_features_entries"
+			android:entryValues="@array/experimental_features_values"
+			app:useSimpleSummaryProvider="true"
+			app:iconSpaceReserved="false"
+			/>
 	</PreferenceCategory>
 </PreferenceScreen>

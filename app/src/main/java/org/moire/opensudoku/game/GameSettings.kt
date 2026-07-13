@@ -68,6 +68,7 @@ private const val HIGHLIGHT_SIMILAR = "highlight_similar"
 private const val SELECT_ON_TAP = "select_on_tap"
 private const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
 private const val SHOW_HINTS = "show_hints"
+private const val EXPERIMENTAL_FEATURES_ENABLED = "experimental_features_v2"
 const val LIGHT_THEME_KEY = "light_theme"
 const val DARK_THEME_KEY = "dark_theme"
 const val THEME_OPENSUDOKU = "opensudoku"
@@ -167,6 +168,10 @@ class GameSettings(val context: Context) {
         get() = preferences.getBoolean(BACKGROUND_COLOR_ENABLED, true)
     val isShowHints
         get() = preferences.getBoolean(SHOW_HINTS, true)
+    val experimentalFeatures
+        get() = preferences.getStringSet(EXPERIMENTAL_FEATURES_ENABLED, emptySet())
+    val isScanPuzzleEnabled
+        get() = experimentalFeatures?.contains("scan_puzzle") == true
 
     // puzzle filter saved checkboxes states
     var isShowNotStarted
