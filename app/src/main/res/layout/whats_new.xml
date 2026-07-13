@@ -34,7 +34,7 @@
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
 			android:gravity="center_horizontal"
-			android:text="@string/experimental_features"
+			android:text="4.8.0"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText"
 			/>
@@ -44,9 +44,8 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="6dp"
-			android:autoLink="all"
 			android:gravity="fill_horizontal"
-			android:text="@string/experimental_features_description"
+			android:text="@string/changes_in_v4_8_0"
 			/>
 
 		<TextView
