@@ -380,7 +380,6 @@
     <string name="cells_solved_of">%1$s celle risolte di %2$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Cella ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ Celle coinvolte ➠ %1$s</string>
-    <string name="experimental_features_description">- Scansione del puzzle tramite fotocamera [Bart Uliasz, Nik Clayton]</string>
     <string name="could_not_find_any_puzzle_matching_the_criteria">Non è stato possibile trovare alcun puzzle corrispondente ai criteri.</string>
     <string name="hint_remove_candidates_from">✎ rimuovi i candidati %1$s da %2$s</string>
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Riga ➠ %1$s ➠ %2$s</string>

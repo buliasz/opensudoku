@@ -314,7 +314,6 @@
     <string name="hint_strategy_fish_basic_4n">Медуза</string>
     <string name="hint_strategy_turbot_2_string_kite">Turbot - Двухстропный воздушный змей</string>
     <string name="hint_strategy_fish_basic_2n">X-крыло</string>
-    <string name="experimental_features_description">• Сканирование головоломок через камеру [Bart Uliasz, Nik Clayton]</string>
     <string name="invalid_puzzle">Неправильная головоломка</string>
     <string name="pref_selected_summary">Индикатор фокуса выбранных ячеек.</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ УП кандидаты ➠ %1$s</string>
