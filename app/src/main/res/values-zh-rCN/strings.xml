@@ -524,4 +524,7 @@
     <string name="experimental_features">实验性功能</string>
     <string name="camera_initialization_failed">相机初始化失败！</string>
     <string name="suid_prefix">"SUID: "</string>
+    <string name="experimental_features_summary">启用未完全测试或仍在开发的实验性功能</string>
+    <string name="scan_puzzle_with_camera">用相机扫描谜题</string>
+    <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
 </resources>
