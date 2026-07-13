@@ -40,7 +40,7 @@ import java.util.concurrent.Executors
  * You have to close connection when you're done with the database.
  */
 class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
-	private val openHelper: DatabaseHelper = DatabaseHelper(context)
+	private val openHelper: DatabaseHelper = DatabaseHelper.getInstance(context)
 	private val db: SQLiteDatabase = if (readOnly) openHelper.readableDatabase else openHelper.writableDatabase
 	private var executorService: ExecutorService? = Executors.newSingleThreadExecutor()
 
@@ -350,7 +350,8 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 	override fun close() {
 		executorService?.shutdownNow()
 		executorService = null
-		openHelper.close()
+		// Do not close openHelper here as it is a singleton shared by multiple SudokuDatabase instances.
+		// The SQLite database will be closed when the application process is terminated.
 	}
 }
 

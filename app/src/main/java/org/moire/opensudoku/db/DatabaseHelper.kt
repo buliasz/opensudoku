@@ -30,7 +30,23 @@ import java.time.Instant
 /**
  * This class helps open, create, and upgrade the database file.
  */
-class DatabaseHelper internal constructor(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+class DatabaseHelper private constructor(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+	companion object {
+		@Volatile
+		private var instance: DatabaseHelper? = null
+
+		fun getInstance(context: Context): DatabaseHelper {
+			return instance ?: synchronized(this) {
+				instance ?: DatabaseHelper(context.applicationContext).also { instance = it }
+			}
+		}
+	}
+
+	override fun onConfigure(db: SQLiteDatabase) {
+		super.onConfigure(db)
+		db.enableWriteAheadLogging()
+	}
+
 	override fun onOpen(db: SQLiteDatabase?) {
 		super.onOpen(db)
 		if (db == null || FoldersColumn.indexesUpdated) return
