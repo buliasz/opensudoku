@@ -20,5 +20,5 @@ buildscript {
 //file:noinspection HardCodedStringLiteral
 
 plugins {
-	id("com.android.application") version "9.2.1" apply false
+	id("com.android.application") version "9.3.0" apply false
 }
