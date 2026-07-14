@@ -527,4 +527,5 @@
     <string name="experimental_features_summary">启用未完全测试或仍在开发的实验性功能</string>
     <string name="scan_puzzle_with_camera">用相机扫描谜题</string>
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
+    <string name="changes_in_v4_8_0">- 游戏屏菜单中新增“谜题信息”选项 [Bart Uliasz]\n- 设置中新增“实验性功能选项” [Bart Uliasz]\n- 新增实验性功能：使用相机扫描谜题 [Bart Uliasz, Nik Clayton]\n- 新增单元格值覆盖确认 [Bart Uliasz]\n- 提示功能新增“应用”按钮 [Rainer Popella]\n- 新增随机谜题文件夹信息 toast [Bart Uliasz]\n- 缓存 SUID 和解决方法改善性能 [Bart Uliasz]\n- 修复数据库稳定性问题 [Bart Uliasz]\n- Bug 修复和稳定性改进 [Bart Uliasz, Rainer Popella]\n- 更新现有翻译 [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
 </resources>
