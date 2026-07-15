@@ -515,4 +515,24 @@
     <string name="enable_background_colors_summary">Aktiverar ett fjärde redigeringsläge för att måla cellbakgrunder med hjälp av de anpassade färgerna.</string>
     <string name="choose_background_color_for">Välj bakgrundsfärg för %1$s</string>
     <string name="reset">Återställ</string>
+    <string name="experimental_features">Experimentella funktioner</string>
+    <string name="experimental_features_summary">Aktivera experimentella funktioner som inte är helt testade eller fortfarande är under utveckling</string>
+    <string name="scan_puzzle_with_camera">Skanna pussel med kamera</string>
+    <string name="puzzle_info">Pusselinformation</string>
+    <string name="playing_random_puzzle_toast">Spelar pussel från mappen %s. Kontrollera alternativet \"Pusselinformation\" för mer information.</string>
+    <string name="whats_new">Vad är nytt</string>
+    <string name="overwrite_confirmation">Den här cellen har redan ett värde. Vill du skriva över det?</string>
+    <string name="hint_apply_nextstep">Tillämpa</string>
+    <string name="changes_in_v4_7_0">- Ny pusselvärderingsfunktion [Rainer Popella]\n- Ny funktion för att välja teckensnitt för siffror [Andras Porjesz]\n- Ny översättning till grekiska! [Michalis]\n- Bugfixar/förbättringar [Bart Uliasz]\n- Befintliga översättningsuppdateringar [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
+    <string name="colors">Färger</string>
+    <string name="board_symbols">Brädsymboler</string>
+    <string name="select_the_character_set_to_use">Välj den teckenuppsättning som ska användas</string>
+    <string name="select_which_types_of_pencil_marks_you_want_to_enable">Välj vilka typer av blyertsmarkeringar du vill aktivera</string>
+    <string name="enable_input_modes">Aktivera inmatningslägen</string>
+    <string name="enable_input_modes_you_want_to_use">Aktivera inmatningslägen du vill använda</string>
+    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">Välj vilka inmatningslägen du vill kunna växla mellan under spelets gång.</string>
+    <string name="editable_cells">Redigerbara celler</string>
+    <string name="camera_initialization_failed">Kamerainitialiseringen misslyckades!</string>
+    <string name="suid_prefix">"SUID: "</string>
+    <string name="changes_in_v4_8_0">- Nytt alternativ för \"Pusselinfo\" i spelskärmsmenyn [Bart Uliasz]\n- Nytt alternativ för \"Experimentella funktioner\" i Inställningar [Bart Uliasz]\n- Ny pusselskanning med hjälp av kamerans experimentella funktion [Bart Uliasz, Nik Clayton]\n- Ny bekräftelse av överskrivning av cellvärden [Bart Uliasz]\n- Ny \"Tillämpa\"-knapp för ledtrådsfunktionen [Rainer Popella]\n- Lade till en slumpmässig pusselmappsruta [Bart Uliasz]\n- Prestandaförbättringar genom att cacha SUID och lösningar [Bart Uliasz]\n- Åtgärdade problem med databasstabilitet [Bart Uliasz]\n- Buggfixar och stabilitetsförbättringar [Bart Uliasz, Rainer Popella]\n- Uppdateringar av befintliga översättningar [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
 </resources>
