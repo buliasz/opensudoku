@@ -541,4 +541,8 @@
     <string name="experimental_features">Funkcje eksperymentalne</string>
     <string name="camera_initialization_failed">Nie można zainicjalizować kamery!</string>
     <string name="suid_prefix">"SUID: "</string>
+    <string name="experimental_features_summary">Włącz funkcje eksperymentalne, które wciąż są wymagają testów i rozwoju</string>
+    <string name="scan_puzzle_with_camera">Skanuj łamigłówkę przy pomocy kamery</string>
+    <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
+    <string name="changes_in_v4_8_0">- Nowa funckja \"Informacje o łamigłówce\" w menu gry [Bart Uliasz]\n- Nowa opcja \"Funkcje eksperymentalne\" w Ustawieniach [Bart Uliasz]\n- Nowa eksperymentalna funkcja skanowania łamigłówek przy pomocy kamery [Bart Uliasz, Nik Clayton]\n- Nowe zapytanie o potwierdzenie nadpisania wpisanej już wartości [Bart Uliasz]\n- Nowy przycisk \'Zastosuj\' dla podpowiedzi [Rainer Popella]\n- Powiadomienie o folderze z którego uruchomiono losową łamigłówkę [Bart Uliasz]\n- Przyspieszenie aplikacji poprzez zapis rozwiązania i SUID w bazie danych [Bart Uliasz]\n- Naprawiono problemy ze stabilnością bazy danych [Bart Uliasz]\n- Poprawki błędów i stabilności [Bart Uliasz, Rainer Popella]\n- Rozwój tłumaczeń [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
 </resources>
