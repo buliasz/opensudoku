@@ -26,10 +26,16 @@ import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.utils.BackgroundColorPrefs
 import org.moire.opensudoku.utils.FontSelector
 
-
-class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedListener {
+open class BackgroundColorFragment(private val themeIsLight: Boolean? = null) : Fragment(), ColorPickerDialog.OnColorChangedListener {
 	private var currentButtonIndex: Int = -1
 	private val btns = arrayOfNulls<NumberButton>(10)
+	var isLightTheme: Boolean = true
+		private set
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		isLightTheme = themeIsLight ?: arguments?.getBoolean("isLightTheme", true) ?: true
+	}
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
 		val ctx = requireContext()
@@ -51,7 +57,7 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 			btn.symbolToDisplay = fontSet.convert(i)
 			btn.maxChar = fontSet.maxChar
 			btn.scalingMultiplier = fontSet.requiredRatio()
-			val color = BackgroundColorPrefs.getColor(ctx, i)
+			val color = BackgroundColorPrefs.getColor(ctx, i, isLightTheme)
 			updateButtonAppearance(btn, color)
 			btn.setOnClickListener {
 				currentButtonIndex = i
@@ -61,9 +67,9 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 		}
 
 		view.findViewById<View>(R.id.btn_reset).setOnClickListener {
-			BackgroundColorPrefs.resetColors(ctx)
+			BackgroundColorPrefs.resetColors(ctx, isLightTheme)
 			for (i in 1..9) {
-				val color = BackgroundColorPrefs.getColor(ctx, i)
+				val color = BackgroundColorPrefs.getColor(ctx, i, isLightTheme)
 				btns[i]?.let { updateButtonAppearance(it, color) }
 			}
 		}
@@ -86,7 +92,7 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 	}
 
 	private fun setColor(index: Int, color: Int) {
-		BackgroundColorPrefs.setColor(requireContext(), index, color)
+		BackgroundColorPrefs.setColor(requireContext(), index, color, isLightTheme)
 	}
 
 	override fun onColorChanged(color: Int) {
@@ -97,3 +103,6 @@ class BackgroundColorFragment : Fragment(), ColorPickerDialog.OnColorChangedList
 		btns[idx]?.let { updateButtonAppearance(it, color) }
 	}
 }
+
+class LightBackgroundColorFragment : BackgroundColorFragment(true)
+class DarkBackgroundColorFragment : BackgroundColorFragment(false)

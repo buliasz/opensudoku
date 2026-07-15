@@ -56,12 +56,6 @@
 			app:fragment="org.moire.opensudoku.gui.fragments.CustomDarkThemeFragment"
 			app:iconSpaceReserved="false"
 			/>
-		<Preference
-			android:key="background_colors"
-			android:title="@string/background_colors_title"
-			app:fragment="org.moire.opensudoku.gui.fragments.BackgroundColorFragment"
-			app:iconSpaceReserved="false"
-			/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/board_view_settings"

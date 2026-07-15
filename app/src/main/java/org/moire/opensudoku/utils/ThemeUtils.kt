@@ -74,7 +74,18 @@ enum class Colors(val suffix: String, val attr: Int) {
 	EVEN_MARKS_TEXT("EvenMarksText", mattr.colorOnSurfaceVariant),
 	EVEN_BACKGROUND("EvenBackground", mattr.colorSurfaceVariant),
 	EVEN_GIVEN_VALUE_TEXT("EvenGivenValueText", mattr.colorOnPrimaryContainer),
-	EVEN_GIVEN_VALUE_BACKGROUND("EvenGivenValueBackground", mattr.colorPrimaryVariant);
+	EVEN_GIVEN_VALUE_BACKGROUND("EvenGivenValueBackground", mattr.colorPrimaryVariant),
+
+	// Cell coloring custom colors
+	VALUE_1("Value1", R.attr.colorValue1),
+	VALUE_2("Value2", R.attr.colorValue2),
+	VALUE_3("Value3", R.attr.colorValue3),
+	VALUE_4("Value4", R.attr.colorValue4),
+	VALUE_5("Value5", R.attr.colorValue5),
+	VALUE_6("Value6", R.attr.colorValue6),
+	VALUE_7("Value7", R.attr.colorValue7),
+	VALUE_8("Value8", R.attr.colorValue8),
+	VALUE_9("Value9", R.attr.colorValue9);
 
 	fun key(isLightTheme: Boolean): String {
 		return if (isLightTheme) "custom_light_theme_color$suffix" else "custom_dark_theme_color$suffix"
@@ -146,6 +157,7 @@ const val COLOR_DIM_FACTOR = 0.33
 
 object ThemeUtils {
 	var sTimestampOfLastThemeUpdate: Long = 0
+	var nightModeOverride: Int? = null
 	private val alphaShifted = ceil(COLOR_DIM_FACTOR * 0xFF).toInt() shl 24
 
 	fun isDarkTheme(themeCode: String): Boolean {
@@ -156,17 +168,22 @@ object ThemeUtils {
 		}
 	}
 
+	fun getDesiredNightMode(context: Context): Int {
+		val settings = GameSettings(context)
+		return when (settings.uiMode) {
+			UI_MODE_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+			UI_MODE_DARK -> AppCompatDelegate.MODE_NIGHT_YES
+			else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+		}
+	}
+
 	fun setThemeFromPreferences(activity: Activity) {
 		val settings = GameSettings(activity)
 
 		val currentNightMode = AppCompatDelegate.getDefaultNightMode()
 		// A dark theme overrides the UI mode, and is always in night mode. Otherwise, follow the user's preference.
 		// If the UI mode has changed then signal the caller to recreate.
-		val newNightMode: Int = when (settings.uiMode) {
-			UI_MODE_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
-			UI_MODE_DARK -> AppCompatDelegate.MODE_NIGHT_YES
-			else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-		}
+		val newNightMode: Int = nightModeOverride ?: getDesiredNightMode(activity)
 		if (newNightMode != currentNightMode) {
 			AppCompatDelegate.setDefaultNightMode(newNightMode)
 		}

@@ -13,12 +13,15 @@
 package org.moire.opensudoku.utils
 
 import android.content.Context
+import android.util.TypedValue
 import androidx.core.graphics.ColorUtils
+import androidx.preference.PreferenceManager
+import org.moire.opensudoku.R
+import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_DARK
+import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_LIGHT
 
 object BackgroundColorPrefs {
-
-	private const val PREFS = "settings_background_colors"
-	private val keys = (1..9).map { "color_$it" }
 
 	private val defaultHues = floatArrayOf(
 		0f,   // Red
@@ -32,26 +35,85 @@ object BackgroundColorPrefs {
 		320f  // Pink
 	)
 
-	fun getKey(index: Int) = keys[index - 1]
+	fun getThemeKey(index: Int, isLightTheme: Boolean): String {
+		return Colors.fromSuffix("Value$index").key(isLightTheme)
+	}
 
-	fun getColor(context: Context, index: Int): Int {
-		val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-		val key = getKey(index)
-		if (prefs.contains(key)) {
-			return prefs.getInt(key, 0)
+	fun getColor(context: Context, index: Int, isLightThemeOverride: Boolean? = null): Int {
+		val themeKey = GameSettings(context).theme
+		val isLightTheme = isLightThemeOverride ?: !ThemeUtils.isDarkTheme(themeKey)
+		val isCustomTheme = themeKey == THEME_CUSTOM_LIGHT || themeKey == THEME_CUSTOM_DARK
+
+		if (isLightThemeOverride != null || isCustomTheme) {
+			val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+			val key = getThemeKey(index, isLightTheme)
+			if (prefs.contains(key)) {
+				return prefs.getInt(key, 0)
+			}
+			
+			// Fallback to old storage for migration
+			val oldPrefs = context.getSharedPreferences("settings_background_colors", Context.MODE_PRIVATE)
+			val oldKey = if (isLightTheme) "light_color_$index" else "dark_color_$index"
+			if (oldPrefs.contains(oldKey)) {
+				val color = oldPrefs.getInt(oldKey, 0)
+				// Migrate
+				prefs.edit().putInt(key, color).apply()
+				return color
+			}
+			// Legacy global key
+			val legacyKey = "color_$index"
+			if (oldPrefs.contains(legacyKey)) {
+				val color = oldPrefs.getInt(legacyKey, 0)
+				// Migrate
+				prefs.edit().putInt(key, color).apply()
+				return color
+			}
 		}
+
+		// Try to get from theme
+		val attr = getAttrForIndex(index)
+		val typedValue = TypedValue()
+		if (context.theme.resolveAttribute(attr, typedValue, true)) {
+			return if (typedValue.resourceId != 0) {
+				context.getColor(typedValue.resourceId)
+			} else {
+				typedValue.data
+			}
+		}
+
 		return getDefaultColor(context, index)
 	}
 
-	fun setColor(context: Context, index: Int, color: Int) {
-		val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-		prefs.edit().putInt(getKey(index), color).apply()
+	private fun getAttrForIndex(index: Int): Int {
+		return when (index) {
+			1 -> R.attr.colorValue1
+			2 -> R.attr.colorValue2
+			3 -> R.attr.colorValue3
+			4 -> R.attr.colorValue4
+			5 -> R.attr.colorValue5
+			6 -> R.attr.colorValue6
+			7 -> R.attr.colorValue7
+			8 -> R.attr.colorValue8
+			9 -> R.attr.colorValue9
+			else -> com.google.android.material.R.attr.colorSurface
+		}
 	}
 
-	fun resetColors(context: Context) {
-		val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+	fun setColor(context: Context, index: Int, color: Int, isLightThemeOverride: Boolean? = null) {
+		val themeKey = GameSettings(context).theme
+		val isLightTheme = isLightThemeOverride ?: !ThemeUtils.isDarkTheme(themeKey)
+		val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+		prefs.edit().putInt(getThemeKey(index, isLightTheme), color).apply()
+	}
+
+	fun resetColors(context: Context, isLightThemeOverride: Boolean? = null) {
+		val themeKey = GameSettings(context).theme
+		val isLightTheme = isLightThemeOverride ?: !ThemeUtils.isDarkTheme(themeKey)
+		val prefs = PreferenceManager.getDefaultSharedPreferences(context)
 		val editor = prefs.edit()
-		keys.forEach { editor.remove(it) }
+		for (i in 1..9) {
+			editor.remove(getThemeKey(i, isLightTheme))
+		}
 		editor.apply()
 	}
 

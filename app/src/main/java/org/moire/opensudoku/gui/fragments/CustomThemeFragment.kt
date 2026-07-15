@@ -68,37 +68,6 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	private val theme = if (isLightTheme) THEME_CUSTOM_LIGHT else THEME_CUSTOM_DARK
 	private lateinit var defaultTheme: ThemeUtil
 
-	private var themedContext: Context? = null
-
-	override fun getContext(): Context? {
-		val baseContext = super.getContext() ?: return null
-		if (themedContext == null) {
-			val config = Configuration(baseContext.resources.configuration)
-			config.uiMode = (if (isLightTheme) Configuration.UI_MODE_NIGHT_NO else Configuration.UI_MODE_NIGHT_YES) or
-					(config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
-			
-			val themeWrapper = object : ContextThemeWrapper(baseContext, if (isLightTheme) R.style.AppTheme_LightOnly else R.style.AppTheme_DarkOnly) {
-				override fun getSystemService(name: String): Any? {
-					if (LAYOUT_INFLATER_SERVICE == name) {
-						return LayoutInflater.from(baseContext).cloneInContext(this)
-					}
-					return super.getSystemService(name)
-				}
-			}
-			themeWrapper.applyOverrideConfiguration(config)
-			themedContext = themeWrapper
-		}
-		return themedContext
-	}
-
-	override fun onGetLayoutInflater(savedInstanceState: Bundle?): LayoutInflater {
-		val themedContext = context
-		if (themedContext != null && themedContext !== super.getContext()) {
-			return LayoutInflater.from(themedContext)
-		}
-		return super.onGetLayoutInflater(savedInstanceState)
-	}
-
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(if (isLightTheme) R.xml.preferences_custom_theme_light else R.xml.preferences_custom_theme_dark, rootKey)
 		setDefaultColorsIfNotSaved(preferenceScreen)
@@ -229,7 +198,7 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 
 		val themeColors = themeWrapper.theme.obtainStyledAttributes(attributes)
 		for (i in attributes.indices) {
-			findPreference<ColorPickerPreference>(preferenceKeys[i])!!.onColorChanged(themeColors.getColor(i, Color.GRAY))
+			findPreference<ColorPickerPreference>(preferenceKeys[i])?.onColorChanged(themeColors.getColor(i, Color.GRAY))
 		}
 		themeColors.recycle()
 	}
@@ -246,7 +215,7 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 		val colorHighlightedText = colorOn(colorPrimary)
 
 		// set the colors
-		val colorMapping = mapOf(
+		val colorMapping = mutableMapOf(
 			Colors.LINE to colorTertiary,
 			Colors.SECTOR_LINE to colorTertiary,
 			Colors.VALUE_TEXT to colorValueText,
@@ -268,8 +237,19 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 			Colors.EVEN_GIVEN_VALUE_TEXT to Color.TRANSPARENT,
 			Colors.EVEN_GIVEN_VALUE_BACKGROUND to Color.TRANSPARENT,
 		)
+
+		for (i in 1..9) {
+			val hue = (i - 1) * 40f // simple spread
+			val color = if (isLightTheme) {
+				ColorUtils.HSLToColor(floatArrayOf(hue, 0.4f, 0.9f))
+			} else {
+				ColorUtils.HSLToColor(floatArrayOf(hue, 0.6f, 0.2f))
+			}
+			colorMapping[Colors.fromSuffix("Value$i")] = color
+		}
+
 		for ((color, newValue) in colorMapping) {
-			findPreference<ColorPickerPreference>(color.key(isLightTheme))!!.onColorChanged(newValue)
+			findPreference<ColorPickerPreference>(color.key(isLightTheme))?.onColorChanged(newValue)
 		}
 	}
 

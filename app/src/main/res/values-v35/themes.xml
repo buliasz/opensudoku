@@ -15,4 +15,10 @@
 	<style name="AppTheme" parent="AppThemeCommon">
 		<item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
 	</style>
+
+	<style name="AppTheme.NoActionBar" parent="AppThemeCommon">
+		<item name="windowActionBar">false</item>
+		<item name="windowNoTitle">true</item>
+		<item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+	</style>
 </resources>
