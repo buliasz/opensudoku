@@ -14,22 +14,37 @@
 package org.moire.opensudoku.gui.screen
 
 import android.os.Bundle
+import android.view.MenuItem
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import com.google.android.material.appbar.MaterialToolbar
 import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.ThemedActivity
+import org.moire.opensudoku.gui.fragments.BackgroundColorFragment
+import org.moire.opensudoku.gui.fragments.CustomThemeFragment
 import org.moire.opensudoku.gui.fragments.GameSettingsFragment
+import org.moire.opensudoku.utils.ThemeUtils
 
 class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback, FragmentManager.OnBackStackChangedListener {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+		theme.applyStyle(R.style.AppTheme_NoActionBar, true)
 		setContentView(R.layout.preferences_host)
+
+		val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
 		supportFragmentManager.addOnBackStackChangedListener(this)
 		if (savedInstanceState == null) {
 			supportFragmentManager.beginTransaction()
 				.replace(R.id.preferences_content, GameSettingsFragment())
 				.commit()
+		} else {
+			// Fragments are restored, update override if necessary
+			updateNightModeOverride()
 		}
 	}
 
@@ -48,11 +63,45 @@ class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPrefer
 		return true
 	}
 
+	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == android.R.id.home) {
+			@Suppress("DEPRECATION")
+			onBackPressed()
+			return true
+		}
+		return super.onOptionsItemSelected(item)
+	}
+
 	override fun onBackStackChanged() {
-		// One of the nested fragments (e.g., CustomThemeFragment) may have changed a preference
-		// that changes the color/theme. Check whenever the backstack changes, so that when the
-		// user returns from a nested fragment the activity will recreate with the new colors
-		// if appropriate.
 		recreateActivityIfThemeChanged()
+		updateNightModeOverride()
+	}
+
+	private fun updateNightModeOverride() {
+		val fragment = supportFragmentManager.findFragmentById(R.id.preferences_content)
+		val desiredMode = when (fragment) {
+			is CustomThemeFragment -> {
+				if (fragment.isLightTheme) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
+			}
+			is BackgroundColorFragment -> {
+				if (fragment.isLightTheme) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
+			}
+			else -> null
+		}
+
+		if (ThemeUtils.nightModeOverride != desiredMode) {
+			ThemeUtils.nightModeOverride = desiredMode
+			val modeToSet = desiredMode ?: ThemeUtils.getDesiredNightMode(this)
+			AppCompatDelegate.setDefaultNightMode(modeToSet)
+		}
+	}
+
+	override fun onDestroy() {
+		super.onDestroy()
+		// Clear override when activity is destroyed to not affect other parts of the app
+		// unless we are just recreating.
+		if (isFinishing) {
+			ThemeUtils.nightModeOverride = null
+		}
 	}
 }

@@ -123,6 +123,7 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 	private fun updateThemeKeysVisibility() {
 		val uiMode = findPreference<ListPreference>(UI_MODE_KEY)?.value
 		val isLightThemeEnabled = uiMode != UI_MODE_DARK
+		val isDarkThemeEnabled = uiMode != UI_MODE_LIGHT
 
 		val lightThemePref = findPreference<ListPreference>(LIGHT_THEME_KEY)!!
 		if (!Themes.isLightKey(lightThemePref.value)) lightThemePref.value = THEME_OPENSUDOKU
@@ -132,9 +133,9 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 
 		val darkThemePref = findPreference<ListPreference>(DARK_THEME_KEY)!!
 		if (!Themes.isDarkKey(darkThemePref.value)) darkThemePref.value = THEME_AMOLED
-		darkThemePref.isVisible = uiMode != UI_MODE_LIGHT
+		darkThemePref.isVisible = isDarkThemeEnabled
 		val darkColorsPreference = findPreference<Preference>("dark_theme_colors")!!
-		darkColorsPreference.isVisible = uiMode != UI_MODE_LIGHT && darkThemePref.value == THEME_CUSTOM_DARK
+		darkColorsPreference.isVisible = isDarkThemeEnabled && darkThemePref.value == THEME_CUSTOM_DARK
 	}
 
 	override fun onResume() {

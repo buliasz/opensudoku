@@ -46,5 +46,16 @@
 
         <!-- Grid lines (sector and cell) -->
         <item name="colorOutline">#0a8f08</item>
+
+        <!-- Cell coloring custom colors -->
+        <item name="colorValue1">#521414</item>
+        <item name="colorValue2">#523314</item>
+        <item name="colorValue3">#525214</item>
+        <item name="colorValue4">#145214</item>
+        <item name="colorValue5">#145252</item>
+        <item name="colorValue6">#143352</item>
+        <item name="colorValue7">#141452</item>
+        <item name="colorValue8">#331452</item>
+        <item name="colorValue9">#521433</item>
     </style>
 </resources>

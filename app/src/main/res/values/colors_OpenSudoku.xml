@@ -46,5 +46,16 @@
 		<!-- Even numbered box (editable cells): text and background  -->
 		<item name="colorOnSurfaceVariant">?attr/colorOnSurface</item>
 		<item name="colorSurfaceVariant">@android:color/transparent</item> <!-- transparent disables even/non-even difference -->
+
+		<!-- Cell coloring custom colors -->
+		<item name="colorValue1">#fcebeb</item>
+		<item name="colorValue2">#fcf4eb</item>
+		<item name="colorValue3">#fcfceb</item>
+		<item name="colorValue4">#ebfceb</item>
+		<item name="colorValue5">#ebfcfc</item>
+		<item name="colorValue6">#ebf4fc</item>
+		<item name="colorValue7">#ebebfc</item>
+		<item name="colorValue8">#f4ebfc</item>
+		<item name="colorValue9">#fcebfc</item>
 	</style>
 </resources>

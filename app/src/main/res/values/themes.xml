@@ -31,6 +31,17 @@
 		<item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
 		<item name="android:itemTextAppearance">@style/myCustomMenuTextAppearance</item>
 		<item name="android:textAppearancePopupMenuHeader">@style/myPopupHeader</item>
+
+		<!-- Cell coloring custom colors -->
+		<item name="colorValue1">#fcebeb</item>
+		<item name="colorValue2">#fcf4eb</item>
+		<item name="colorValue3">#fcfceb</item>
+		<item name="colorValue4">#ebfceb</item>
+		<item name="colorValue5">#ebfcfc</item>
+		<item name="colorValue6">#ebf4fc</item>
+		<item name="colorValue7">#ebebfc</item>
+		<item name="colorValue8">#f4ebfc</item>
+		<item name="colorValue9">#fcebfc</item>
 	</style>
 
 	<style name="myCustomMenuTextAppearance" parent="@android:style/TextAppearance.Widget.IconMenu.Item">
@@ -46,14 +57,37 @@
 		<item name="android:textColorLink">#3737FF</item>
 	</style>
 
+	<style name="AppTheme.NoActionBar" parent="AppThemeCommon">
+		<item name="windowActionBar">false</item>
+		<item name="windowNoTitle">true</item>
+	</style>
+
 	<style name="AppTheme.TextButton" parent="Widget.Material3.Button.TextButton.Dialog">
 		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
 		<item name="backgroundTint">?attr/colorSecondaryContainer</item>
 	</style>
 
-	<style name="AppTheme.DarkDialog" parent="Theme.Material3.Dark.Dialog.Alert" />
-	<style name="AppTheme.LightDialog" parent="Theme.Material3.Light.Dialog.Alert" />
+	<style name="AppTheme.DarkDialog" parent="Theme.Material3.Dark.Dialog.Alert">
+		<item name="android:textColor">@color/dimmable_white</item>
+		<item name="android:textColorHint">#AEAEAE</item>
+		<item name="android:textColorLink">#7373FF</item>
+	</style>
+	<style name="AppTheme.LightDialog" parent="Theme.Material3.Light.Dialog.Alert">
+		<item name="android:textColor">@color/dimmable_black</item>
+		<item name="android:textColorHint">#757575</item>
+		<item name="android:textColorLink">#5C5CFF</item>
+	</style>
 
-	<style name="AppTheme.DarkOnly" parent="Theme.Material3.Dark.NoActionBar" />
-	<style name="AppTheme.LightOnly" parent="Theme.Material3.Light.NoActionBar" />
+	<style name="AppTheme.DarkOnly" parent="Theme.Material3.Dark.NoActionBar">
+		<item name="android:textColor">@color/dimmable_white</item>
+		<item name="android:textColorHint">#AEAEAE</item>
+		<item name="android:textColorLink">#7373FF</item>
+		<item name="alertDialogTheme">@style/AppTheme.DarkDialog</item>
+	</style>
+	<style name="AppTheme.LightOnly" parent="Theme.Material3.Light.NoActionBar">
+		<item name="android:textColor">@color/dimmable_black</item>
+		<item name="android:textColorHint">#757575</item>
+		<item name="android:textColorLink">#5C5CFF</item>
+		<item name="alertDialogTheme">@style/AppTheme.LightDialog</item>
+	</style>
 </resources>
