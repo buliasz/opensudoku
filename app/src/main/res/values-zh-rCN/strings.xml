@@ -503,7 +503,7 @@
     <string name="hint_strategy_level_advanced">高级</string>
     <string name="hint_strategy_level_master">大师</string>
     <string name="changes_in_v4_6_0">- 新增文件夹排序功能 [Rainer Popella]\n- 新的加泰罗尼亚语翻译！[Joan Montané]\n- Bug 修复/改进 [Bart Uliasz] \n- 更新现有翻译 [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
-    <string name="background_colors_title">自定义格子背景色</string>
+    <string name="background_colors_title">修改单元格着色颜色</string>
     <string name="enable_background_colors">启用格子着色</string>
     <string name="enable_background_colors_summary">启用第四种编辑模式，用自定义颜色集涂绘格子背景色。</string>
     <string name="choose_background_color_for">选择 %1$s 背景色</string>
@@ -527,5 +527,7 @@
     <string name="experimental_features_summary">启用未完全测试或仍在开发的实验性功能</string>
     <string name="scan_puzzle_with_camera">用相机扫描谜题</string>
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
-    <string name="changes_in_v4_8_0">- 游戏屏菜单中新增“谜题信息”选项 [Bart Uliasz]\n- 设置中新增“实验性功能选项” [Bart Uliasz]\n- 新增实验性功能：使用相机扫描谜题 [Bart Uliasz, Nik Clayton]\n- 新增单元格值覆盖确认 [Bart Uliasz]\n- 提示功能新增“应用”按钮 [Rainer Popella]\n- 新增随机谜题文件夹信息 toast [Bart Uliasz]\n- 缓存 SUID 和解决方法改善性能 [Bart Uliasz]\n- 修复数据库稳定性问题 [Bart Uliasz]\n- Bug 修复和稳定性改进 [Bart Uliasz, Rainer Popella]\n- 更新现有翻译 [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
+    <string name="changes_in_v4_8_0">- 游戏屏菜单中新增“谜题信息”选项 [Bart Uliasz]\n- 设置中新增“实验性功能选项” [Bart Uliasz]\n- 新增实验性单元格着色功能 [Andras Porjesz]\n- 新增实验性功能：使用相机扫描谜题 [Bart Uliasz, Nik Clayton]\n- 新增单元格值覆盖确认 [Bart Uliasz]\n- 提示功能新增“应用”按钮 [Rainer Popella]\n- 新增随机谜题文件夹信息 toast [Bart Uliasz]\n- 缓存 SUID 和解决方法改善性能 [Bart Uliasz]\n- 修复数据库稳定性问题 [Bart Uliasz]\n- Bug 修复和稳定性改进 [Bart Uliasz, Rainer Popella]\n- 更新现有翻译 [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
+    <string name="edit">编辑</string>
+    <string name="cell_coloring">单元格着色</string>
 </resources>
