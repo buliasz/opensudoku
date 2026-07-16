@@ -1,8 +1,8 @@
 **4.8**
 - New 'Puzzle info' option in game screen menu \[Bart Uliasz\]
 - New 'Experimental Functions' option in Settings \[Bart Uliasz\]
-- New puzzle scanning using camera experimental function \[Bart Uliasz, Nik Clayton\]
-- New cell coloring experimental function \[Andras Porjesz\]
+- New puzzle scanning using camera experimental feature \[Bart Uliasz, Nik Clayton\]
+- New cell coloring experimental feature \[Andras Porjesz\]
 - New cell value overwrite confirmation \[Bart Uliasz\]
 - New 'Apply' button for hint function \[Rainer Popella\]
 - Added random puzzle folder info toast \[Bart Uliasz\]
