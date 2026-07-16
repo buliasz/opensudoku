@@ -64,12 +64,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 		if (selCell != null) {
 			when (controlPanel.editMode) {
 				MODE_EDIT_VALUE -> if (selectedDigit in 0..9) {
-					if (selectedDigit == selCell.value) selectedDigit = 0
-					game.setCellValue(selCell, selectedDigit, true)
-					boardView.highlightedValue = selectedDigit
-					if (isMoveCellSelectionOnPress) {
-						boardView.moveCellSelectionRight()
-					}
+					setCellValue(selCell, selectedDigit, true)
 				}
 
 				MODE_EDIT_PRIMARY_MARKS -> if (selectedDigit == 0) {
@@ -89,6 +84,13 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 					game.setCellColor(selCell, newColor, true)
 				}
 			}
+		}
+	}
+
+	override fun onValueEntered(cell: Cell, value: Int) {
+		boardView.highlightedValue = value
+		if (isMoveCellSelectionOnPress && value != 0) {
+			boardView.moveCellSelectionRight()
 		}
 	}
 

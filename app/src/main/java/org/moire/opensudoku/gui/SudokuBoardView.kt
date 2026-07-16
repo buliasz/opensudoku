@@ -23,6 +23,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.animation.AlphaAnimation
 import android.view.animation.Animation
+import androidx.appcompat.app.AlertDialog
 import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
@@ -696,9 +697,7 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 					} else if (event.isShiftPressed) {
 						game.setCellSecondaryMarks(selectedCell, CellMarks.EMPTY, true)
 					} else {
-						game.setCellValue(selectedCell, 0, true)
-						highlightedValue = 0
-						if (moveCellSelectionOnPress) moveCellSelectionRight()
+						setCellValue(selectedCell, 0)
 					}
 				}
 				return true
@@ -717,14 +716,39 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 			} else if (doubleMarksMode != DoubleMarksMode.SINGLE && event.isShiftPressed) {    // add or remove number in secondary marks
 				game.setCellSecondaryMarks(selectedCell, selectedCell.secondaryMarks.toggleNumber(selNumber), true)
 			} else {  // enter number in cell
-				game.setCellValue(selectedCell, selNumber, true)
-				highlightedValue = selNumber
-				if (moveCellSelectionOnPress) moveCellSelectionRight()
+				setCellValue(selectedCell, selNumber)
 			}
 			return true
 		}
 
 		return false
+	}
+
+	/**
+	 * Sets the cell value, with confirmation if it's an overwrite in play mode.
+	 */
+	private fun setCellValue(cell: Cell, value: Int) {
+		if (value != 0 && cell.value != 0 && cell.value != value && !board.isEditMode && !shouldHighlightAsInvalid(cell)) {
+			AlertDialog.Builder(context)
+				.setMessage(R.string.overwrite_confirmation)
+				.setPositiveButton(android.R.string.ok) { _, _ ->
+					game.setCellValue(cell, value, true)
+					onValueEntered(value)
+				}
+				.setNegativeButton(android.R.string.cancel, null)
+				.show()
+		} else {
+			val valToSet = if (value != 0 && value == cell.value) 0 else value
+			game.setCellValue(cell, valToSet, true)
+			onValueEntered(valToSet)
+		}
+	}
+
+	private fun onValueEntered(value: Int) {
+		highlightedValue = value
+		if (moveCellSelectionOnPress && value != 0) {
+			moveCellSelectionRight()
+		}
 	}
 
 	/**

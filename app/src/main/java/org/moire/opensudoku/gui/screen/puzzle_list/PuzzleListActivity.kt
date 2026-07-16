@@ -39,6 +39,7 @@ import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.screen.puzzle_edit.PuzzleEditActivity
 import org.moire.opensudoku.gui.exporting.PuzzleExportActivity
 import org.moire.opensudoku.gui.screen.game_play.SudokuPlayActivity
+import org.moire.opensudoku.gui.screen.SudokuScanActivity
 import org.moire.opensudoku.gui.SuidGenerator3F
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.ThemedActivity
@@ -347,6 +348,15 @@ class PuzzleListActivity : ThemedActivity() {
 				return true
 			}
 
+			OptionsMenuItems.SCAN.id -> { // Launch activity to insert a new item
+				scanActivityResult.launch(
+					Intent(this, SudokuScanActivity::class.java)
+						.setAction(Intent.ACTION_INSERT)
+						.putExtra(Tag.FOLDER_ID, folderID)    // we need to know folder in which the new puzzle will be stored
+				)
+				return true
+			}
+
 			OptionsMenuItems.SETTINGS.id -> {
 				startActivity(Intent(this, GameSettingsActivity::class.java))
 				return true
@@ -428,6 +438,7 @@ class PuzzleListActivity : ThemedActivity() {
 			FILTER(R.string.filter, R.drawable.ic_view, 'f'),
 			INSERT(R.string.add_puzzle, R.drawable.ic_add, 'i'),
 			PASTE(android.R.string.paste, R.drawable.ic_add, 'p'),
+			SCAN(R.string.scan_puzzle, R.drawable.ic_baseline_photo_camera, 'c'),
 			RESET_ALL(R.string.reset_all_puzzles, R.drawable.ic_eraser, 'r'),
 			EXPORT_FOLDER(R.string.export_folder, R.drawable.ic_share, 'e'),
 			SETTINGS(R.string.settings, R.drawable.ic_settings, 'o');
