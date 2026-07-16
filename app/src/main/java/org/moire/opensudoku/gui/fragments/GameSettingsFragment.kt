@@ -56,15 +56,26 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 	}
 
 	override fun onDisplayPreferenceDialog(preference: Preference) {
-		if (preference.key != LIGHT_THEME_KEY && preference.key != DARK_THEME_KEY) {
+		if (preference.key != LIGHT_THEME_KEY && preference.key != DARK_THEME_KEY && preference.key != UI_MODE_KEY) {
 			super.onDisplayPreferenceDialog(preference)
 			return
 		}
 
-		val f: ThemePreferenceDialogFragment = ThemePreferenceDialogFragment.newInstance(preference.key)
-		@Suppress("DEPRECATION")    // known bug in Preferences library https://stackoverflow.com/a/74230035/7926219
-		f.setTargetFragment(this, 0)
-		f.show(parentFragmentManager, javaClass.simpleName)
+		val fragmentClass = if (preference.key == UI_MODE_KEY) {
+			ListSelectionFragment::class.java.name
+		} else {
+			ThemeSelectionFragment::class.java.name
+		}
+
+		val pref = Preference(requireContext()).apply {
+			fragment = fragmentClass
+			key = preference.key
+			title = preference.title
+			extras.putString("key", preference.key)
+		}
+		@Suppress("DEPRECATION")
+		(requireActivity() as? PreferenceFragmentCompat.OnPreferenceStartFragmentCallback)
+			?.onPreferenceStartFragment(this, pref)
 	}
 
 	override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
@@ -90,17 +101,11 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 			}
 
 			LIGHT_THEME_KEY -> {
-				val themeName = sharedPreferences.getString(key, THEME_OPENSUDOKU)
-				val customThemePreference = findPreference<Preference>("light_theme_colors")!!
-				customThemePreference.isVisible = themeName == THEME_CUSTOM_LIGHT
 				ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
 				activity?.recreate()
 			}
 
 			DARK_THEME_KEY -> {
-				val themeName = sharedPreferences.getString(key, THEME_AMOLED)
-				val customThemePreference = findPreference<Preference>("dark_theme_colors")!!
-				customThemePreference.isVisible = themeName == THEME_CUSTOM_DARK
 				ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
 				activity?.recreate()
 			}
@@ -128,19 +133,16 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 		val lightThemePref = findPreference<ListPreference>(LIGHT_THEME_KEY)!!
 		if (!Themes.isLightKey(lightThemePref.value)) lightThemePref.value = THEME_OPENSUDOKU
 		lightThemePref.isVisible = isLightThemeEnabled
-		val lightColorsPreference = findPreference<Preference>("light_theme_colors")!!
-		lightColorsPreference.isVisible = isLightThemeEnabled && lightThemePref.value == THEME_CUSTOM_LIGHT
 
 		val darkThemePref = findPreference<ListPreference>(DARK_THEME_KEY)!!
 		if (!Themes.isDarkKey(darkThemePref.value)) darkThemePref.value = THEME_AMOLED
 		darkThemePref.isVisible = isDarkThemeEnabled
-		val darkColorsPreference = findPreference<Preference>("dark_theme_colors")!!
-		darkColorsPreference.isVisible = isDarkThemeEnabled && darkThemePref.value == THEME_CUSTOM_DARK
 	}
 
 	override fun onResume() {
 		super.onResume()
 		preferenceManager.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
+		updateThemeKeysVisibility()
 	}
 
 	override fun onPause() {

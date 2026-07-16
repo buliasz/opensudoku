@@ -254,13 +254,12 @@
 	</PreferenceCategory>
 
 	<PreferenceCategory
-		android:title="@string/background_colors_title"
+		android:title="@string/cell_coloring"
 		app:iconSpaceReserved="false"
 		>
 		<Preference
 			android:key="custom_light_background_colors"
 			android:title="@string/background_colors_title"
-			app:fragment="org.moire.opensudoku.gui.fragments.LightBackgroundColorFragment"
 			app:iconSpaceReserved="false"
 			/>
 	</PreferenceCategory>

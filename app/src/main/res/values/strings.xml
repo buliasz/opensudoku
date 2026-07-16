@@ -12,6 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
+    <string name="edit">Edit</string>
     <string name="edit_puzzle">Edit puzzle</string>
     <string name="version">Open Sudoku v.%s</string>
     <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
@@ -593,7 +594,8 @@
 	<string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
 	<string name="font_chinese_numbers" translatable="false">一二三四五六七八九</string>
 	<string name="font_greek_letters" translatable="false">αβγδεζηθι</string>
-    <string name="background_colors_title">Cell Coloring Custom Colors</string>
+    <string name="cell_coloring">Cell Coloring</string>
+    <string name="background_colors_title">Modify Cell Coloring Colors</string>
     <string name="enable_background_colors">Enable cell coloring</string>
     <string name="enable_background_colors_summary">Enables a fourth edit mode to paint cell backgrounds using the custom colors set.</string>
     <string name="choose_background_color_for">Choose background color for %1$s</string>

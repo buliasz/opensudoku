@@ -18,9 +18,30 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<RadioButton xmlns:android="http://schemas.android.com/apk/res/android"
-	android:id="@android:id/text1"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	android:layout_marginEnd="12dp"
-	/>
+	android:paddingStart="12dp"
+	android:paddingEnd="12dp"
+	>
+
+	<com.google.android.material.radiobutton.MaterialRadioButton
+		android:id="@android:id/text1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_alignParentStart="true"
+		android:layout_toStartOf="@+id/edit_button"
+		/>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/edit_button"
+		style="@style/AppTheme.TextButton"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_alignParentEnd="true"
+		android:layout_centerVertical="true"
+		android:text="@string/edit"
+		android:visibility="gone"
+		/>
+</RelativeLayout>

@@ -32,13 +32,8 @@
 			android:entries="@array/light_theme_names"
 			android:entryValues="@array/light_theme_codes"
 			android:defaultValue="opensudoku"
+			android:widgetLayout="@layout/preference_widget_light"
 			app:useSimpleSummaryProvider="true"
-			app:iconSpaceReserved="false"
-			/>
-		<Preference
-			android:key="light_theme_colors"
-			android:title="@string/light_theme_colors_title"
-			app:fragment="org.moire.opensudoku.gui.fragments.CustomLightThemeFragment"
 			app:iconSpaceReserved="false"
 			/>
 		<ListPreference
@@ -47,13 +42,8 @@
 			android:entries="@array/dark_theme_names"
 			android:entryValues="@array/dark_theme_codes"
 			android:defaultValue="amoled"
+			android:widgetLayout="@layout/preference_widget_dark"
 			app:useSimpleSummaryProvider="true"
-			app:iconSpaceReserved="false"
-			/>
-		<Preference
-			android:key="dark_theme_colors"
-			android:title="@string/dark_theme_colors_title"
-			app:fragment="org.moire.opensudoku.gui.fragments.CustomDarkThemeFragment"
 			app:iconSpaceReserved="false"
 			/>
 	</PreferenceCategory>
