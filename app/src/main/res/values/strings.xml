@@ -112,7 +112,6 @@
     <string name="settings">Settings</string>
     <string name="experimental_features">Experimental Features</string>
     <string name="experimental_features_summary">Enable experimental features that are not fully tested or still in development</string>
-    <string name="cell_coloring">Cell Coloring</string>
     <string name="scan_puzzle_with_camera">Scan Puzzle with camera</string>
     <string name="game_settings">Game Settings</string>
     <string name="board_view_settings">Sudoku Board View Settings</string>
