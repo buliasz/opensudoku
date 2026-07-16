@@ -72,6 +72,12 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 		setPreferencesFromResource(if (isLightTheme) R.xml.preferences_custom_theme_light else R.xml.preferences_custom_theme_dark, rootKey)
 		setDefaultColorsIfNotSaved(preferenceScreen)
 		settings = GameSettings(requireContext())
+
+		val prefKey = if (isLightTheme) "custom_light_background_colors" else "custom_dark_background_colors"
+		findPreference<androidx.preference.Preference>(prefKey)?.setOnPreferenceClickListener {
+			BackgroundColorFragment.newInstance(isLightTheme).show(parentFragmentManager, "BackgroundColorDialog")
+			true
+		}
 	}
 
 	private fun setDefaultColorsIfNotSaved(preferenceGroup: PreferenceGroup) {

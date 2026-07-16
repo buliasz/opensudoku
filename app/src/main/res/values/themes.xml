@@ -62,9 +62,16 @@
 		<item name="windowNoTitle">true</item>
 	</style>
 
-	<style name="AppTheme.TextButton" parent="Widget.Material3.Button.TextButton.Dialog">
-		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
-		<item name="backgroundTint">?attr/colorSecondaryContainer</item>
+	<style name="AppTheme.TextButton" parent="Widget.Material3.Button.TonalButton">
+		<item name="android:textColor">@color/edit_button_text</item>
+		<item name="backgroundTint">@color/edit_button_background</item>
+		<item name="cornerRadius">4dp</item>
+		<item name="android:minHeight">0dp</item>
+		<item name="android:minWidth">0dp</item>
+		<item name="android:paddingLeft">8dp</item>
+		<item name="android:paddingRight">8dp</item>
+		<item name="android:paddingTop">4dp</item>
+		<item name="android:paddingBottom">4dp</item>
 	</style>
 
 	<style name="AppTheme.DarkDialog" parent="Theme.Material3.Dark.Dialog.Alert">

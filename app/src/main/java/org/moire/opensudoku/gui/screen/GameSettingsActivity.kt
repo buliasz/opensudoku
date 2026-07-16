@@ -25,9 +25,11 @@ import org.moire.opensudoku.gui.ThemedActivity
 import org.moire.opensudoku.gui.fragments.BackgroundColorFragment
 import org.moire.opensudoku.gui.fragments.CustomThemeFragment
 import org.moire.opensudoku.gui.fragments.GameSettingsFragment
+import org.moire.opensudoku.gui.fragments.ListSelectionFragment
+import org.moire.opensudoku.gui.fragments.ThemeSelectionFragment
 import org.moire.opensudoku.utils.ThemeUtils
 
-class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback, FragmentManager.OnBackStackChangedListener {
+class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback, FragmentManager.OnBackStackChangedListener, ListSelectionFragment.ListSelectionListener {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		theme.applyStyle(R.style.AppTheme_NoActionBar, true)
@@ -77,14 +79,29 @@ class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPrefer
 		updateNightModeOverride()
 	}
 
+	override fun onListSelectionChanged() {
+		updateNightModeOverride()
+	}
+
 	private fun updateNightModeOverride() {
 		val fragment = supportFragmentManager.findFragmentById(R.id.preferences_content)
 		val desiredMode = when (fragment) {
+			is ThemeSelectionFragment -> {
+				if (fragment.isLightTheme) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
+			}
 			is CustomThemeFragment -> {
 				if (fragment.isLightTheme) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
 			}
 			is BackgroundColorFragment -> {
 				if (fragment.isLightTheme) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
+			}
+			is ListSelectionFragment -> {
+				when (fragment.currentValue) {
+					"light" -> AppCompatDelegate.MODE_NIGHT_NO
+					"dark" -> AppCompatDelegate.MODE_NIGHT_YES
+					"system" -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+					else -> null
+				}
 			}
 			else -> null
 		}

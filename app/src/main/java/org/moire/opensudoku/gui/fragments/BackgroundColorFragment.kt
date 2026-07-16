@@ -13,20 +13,20 @@
 
 package org.moire.opensudoku.gui.fragments
 
+import android.app.Dialog
 import android.graphics.Color
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.ColorUtils
-import androidx.fragment.app.Fragment
+import androidx.fragment.app.DialogFragment
 import net.margaritov.preference.colorpicker.ColorPickerDialog
 import org.moire.opensudoku.R
 import org.moire.opensudoku.gui.NumberButton
 import org.moire.opensudoku.utils.BackgroundColorPrefs
 import org.moire.opensudoku.utils.FontSelector
 
-open class BackgroundColorFragment(private val themeIsLight: Boolean? = null) : Fragment(), ColorPickerDialog.OnColorChangedListener {
+open class BackgroundColorFragment : DialogFragment(), ColorPickerDialog.OnColorChangedListener {
 	private var currentButtonIndex: Int = -1
 	private val btns = arrayOfNulls<NumberButton>(10)
 	var isLightTheme: Boolean = true
@@ -34,13 +34,12 @@ open class BackgroundColorFragment(private val themeIsLight: Boolean? = null) : 
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		isLightTheme = themeIsLight ?: arguments?.getBoolean("isLightTheme", true) ?: true
+		isLightTheme = arguments?.getBoolean("isLightTheme", true) ?: true
 	}
 
-	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+	override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 		val ctx = requireContext()
-		requireActivity().setTitle(R.string.background_colors_title)
-		val view = inflater.inflate(R.layout.background_color, container, false)
+		val view = layoutInflater.inflate(R.layout.background_color, null)
 		val fontSet = FontSelector(ctx)
 
 		// initialize buttons and colors
@@ -74,7 +73,11 @@ open class BackgroundColorFragment(private val themeIsLight: Boolean? = null) : 
 			}
 		}
 
-		return view
+		return AlertDialog.Builder(ctx)
+			.setTitle(R.string.background_colors_title)
+			.setView(view)
+			.setPositiveButton(R.string.close, null)
+			.create()
 	}
 
 	private fun updateButtonAppearance(btn: NumberButton, color: Int) {
@@ -102,7 +105,17 @@ open class BackgroundColorFragment(private val themeIsLight: Boolean? = null) : 
 		// update button background immediately
 		btns[idx]?.let { updateButtonAppearance(it, color) }
 	}
+
+	companion object {
+		fun newInstance(isLightTheme: Boolean): BackgroundColorFragment {
+			val fragment = BackgroundColorFragment()
+			val args = Bundle()
+			args.putBoolean("isLightTheme", isLightTheme)
+			fragment.arguments = args
+			return fragment
+		}
+	}
 }
 
-class LightBackgroundColorFragment : BackgroundColorFragment(true)
-class DarkBackgroundColorFragment : BackgroundColorFragment(false)
+class LightBackgroundColorFragment : BackgroundColorFragment()
+class DarkBackgroundColorFragment : BackgroundColorFragment()
