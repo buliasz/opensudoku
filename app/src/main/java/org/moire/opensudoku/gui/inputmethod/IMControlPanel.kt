@@ -90,7 +90,7 @@ class IMControlPanel : LinearLayout {
 					editMode = InputMethod.MODE_EDIT_VALUE
 				}
 				_inputMethods.forEach {
-					it.backgroundColorButton?.isVisible = value
+					it.onBackgroundColorEnabledChanged(value)
 				}
 				currentInputMethod?.update()
 			}

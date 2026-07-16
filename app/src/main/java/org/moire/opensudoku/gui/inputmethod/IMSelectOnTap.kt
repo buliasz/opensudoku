@@ -197,6 +197,7 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			isEnabled = !boardView.board.isEditMode
 			isVisible = this@IMSelectOnTap.controlPanel.isBackgroundColorEnabled
 		}
+		sideBarBackgroundColorButton = backgroundColorButton
 
 		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
@@ -204,6 +205,8 @@ class IMSelectOnTap(val parent: ViewGroup) : InputMethod() {
 			setTextColor(colorValueText)
 			backgroundTintList = colorBackground
 		}
+
+		onBackgroundColorEnabledChanged(this.controlPanel.isBackgroundColorEnabled)
 
 		return imPanelView
 	}

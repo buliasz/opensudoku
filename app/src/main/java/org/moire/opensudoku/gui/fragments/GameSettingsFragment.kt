@@ -37,6 +37,9 @@ import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.Themes
 
 const val UI_MODE_KEY = "ui_mode"
+const val EXPERIMENTAL_FEATURES_ENABLED = "experimental_features_v2"
+const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
+const val BACKGROUND_COLORS = "background_colors"
 const val THEME_CUSTOM_LIGHT = "custom_light"
 const val THEME_CUSTOM_DARK = "custom_dark"
 
@@ -44,6 +47,7 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(R.xml.preferences, rootKey)
 		updateThemeKeysVisibility()
+		updateExperimentalFeaturesVisibility()
 	}
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -100,7 +104,19 @@ class GameSettingsFragment : PreferenceFragmentCompat(), TargetFragment, OnShare
 				ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
 				activity?.recreate()
 			}
+
+			EXPERIMENTAL_FEATURES_ENABLED -> {
+				updateExperimentalFeaturesVisibility()
+			}
 		}
+	}
+
+	private fun updateExperimentalFeaturesVisibility() {
+		val experimentalFeatures = preferenceManager.sharedPreferences?.getStringSet(EXPERIMENTAL_FEATURES_ENABLED, emptySet())
+		val isCellColoringEnabled = experimentalFeatures?.contains("cell_coloring") == true
+
+		findPreference<Preference>(BACKGROUND_COLOR_ENABLED)?.isVisible = isCellColoringEnabled
+		findPreference<Preference>(BACKGROUND_COLORS)?.isVisible = isCellColoringEnabled
 	}
 
 	// update visibility of theme preference buttons

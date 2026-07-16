@@ -144,6 +144,9 @@ class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {
 			setTextColor(makeTextColorStateList(boardView))
 			backgroundTintList = makeBackgroundColorStateList(boardView)
 		}
+		sideBarBackgroundColorButton = imPanelView.findViewById(R.id.background_color)
+		onBackgroundColorEnabledChanged(this.controlPanel.isBackgroundColorEnabled)
+
 		listOf(R.id.enter_number, R.id.primary_mark, R.id.secondary_mark, R.id.background_color, R.id.button_clear).forEach { imPanelView.findViewById<MaterialButton>(it).hide() }
 		if (boardView.sameValueHighlightMode  == SameValueHighlightMode.NONE || boardView.sameValueHighlightMode == SameValueHighlightMode.HINTS_ONLY) {
 			listOf(R.id.button_1, R.id.button_2, R.id.button_3, R.id.button_4, R.id.button_5, R.id.button_6, R.id.button_7, R.id.button_8, R.id.button_9)
