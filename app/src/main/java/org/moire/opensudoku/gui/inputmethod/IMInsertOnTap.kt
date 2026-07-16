@@ -180,6 +180,7 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			isEnabled = !boardView.board.isEditMode
 			isVisible = this@IMInsertOnTap.controlPanel.isBackgroundColorEnabled
 		}
+		sideBarBackgroundColorButton = backgroundColorButton
 
 		switchModeButton = imPanelView.findViewById<Button>(R.id.switch_input_mode).apply {
 			text = abbrName
@@ -187,6 +188,8 @@ open class IMInsertOnTap(open val parent: ViewGroup) : InputMethod() {
 			setTextColor(colorValueText)
 			backgroundTintList = colorBackground
 		}
+
+		onBackgroundColorEnabledChanged(this.controlPanel.isBackgroundColorEnabled)
 
 		return imPanelView
 	}

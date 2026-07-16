@@ -14,9 +14,12 @@ package org.moire.opensudoku.gui.inputmethod
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
+import androidx.gridlayout.widget.GridLayout
 import com.google.android.material.button.MaterialButton
 import net.margaritov.preference.colorpicker.ColorPickerDialog
 import org.moire.opensudoku.R
@@ -36,6 +39,7 @@ abstract class InputMethod {
 	abstract var primaryMarksButton: MaterialButton?
 	abstract var secondaryMarksButton: MaterialButton?
 	abstract var backgroundColorButton: MaterialButton?
+	var sideBarBackgroundColorButton: MaterialButton? = null
 
 	protected lateinit var context: Context
 	protected lateinit var controlPanel: IMControlPanel
@@ -100,6 +104,34 @@ abstract class InputMethod {
 	protected open fun onActivated() {}
 	protected open fun onDeactivated() {}
 	abstract fun update()
+
+	fun onBackgroundColorEnabledChanged(enabled: Boolean) {
+		backgroundColorButton?.isVisible = enabled
+		sideBarBackgroundColorButton?.isVisible = enabled
+
+		val switchButton = switchModeButton ?: return
+		val params = switchButton.layoutParams as? GridLayout.LayoutParams ?: return
+
+		val isLandscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+		if (enabled) {
+			if (isLandscape) {
+				params.columnSpec = GridLayout.spec(2, 1, GridLayout.FILL, 1f)
+				params.rowSpec = GridLayout.spec(4, 1, GridLayout.FILL, 1f)
+			} else {
+				params.rowSpec = GridLayout.spec(2, 1, GridLayout.FILL, 1f)
+				params.columnSpec = GridLayout.spec(4, 1, GridLayout.FILL, 1f)
+			}
+		} else {
+			if (isLandscape) {
+				params.columnSpec = GridLayout.spec(1, 2, GridLayout.FILL, 2f)
+				params.rowSpec = GridLayout.spec(4, 1, GridLayout.FILL, 1f)
+			} else {
+				params.rowSpec = GridLayout.spec(1, 2, GridLayout.FILL, 2f)
+				params.columnSpec = GridLayout.spec(4, 1, GridLayout.FILL, 1f)
+			}
+		}
+		switchButton.layoutParams = params
+	}
 
 	/**
 	 * Called when cell is selected. Please note that cell selection can change without direct user interaction.
