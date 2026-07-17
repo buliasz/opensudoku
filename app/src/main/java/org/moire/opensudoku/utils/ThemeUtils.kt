@@ -190,8 +190,16 @@ object ThemeUtils {
 
 		val theme = settings.theme
 		when (theme) {
-			THEME_CUSTOM_LIGHT -> activity.setTheme(findClosestStyle(activity, true))
-			THEME_CUSTOM_DARK -> activity.setTheme(findClosestStyle(activity, false))
+			THEME_CUSTOM_LIGHT -> {
+				val baseTheme = settings.getCustomBaseTheme(true)
+				if (baseTheme != null) activity.setTheme(Themes.getStyleResId(baseTheme))
+				else activity.setTheme(findClosestStyle(activity, true))
+			}
+			THEME_CUSTOM_DARK -> {
+				val baseTheme = settings.getCustomBaseTheme(false)
+				if (baseTheme != null) activity.setTheme(Themes.getStyleResId(baseTheme))
+				else activity.setTheme(findClosestStyle(activity, false))
+			}
 			else -> activity.setTheme(Themes.getStyleResId(theme))
 		}
 	}

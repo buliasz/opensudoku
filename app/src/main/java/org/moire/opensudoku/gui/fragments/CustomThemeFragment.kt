@@ -15,7 +15,6 @@ package org.moire.opensudoku.gui.fragments
 
 import android.app.AlertDialog
 import android.app.Dialog
-import android.content.Context
 import android.content.DialogInterface
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
@@ -45,6 +44,7 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.GameSettings.ThemeUtil
 import org.moire.opensudoku.gui.SudokuBoardView
+import org.moire.opensudoku.gui.ThemeColorPreference
 import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.HSL
 import org.moire.opensudoku.utils.ThemeUtils
@@ -71,12 +71,40 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		setPreferencesFromResource(if (isLightTheme) R.xml.preferences_custom_theme_light else R.xml.preferences_custom_theme_dark, rootKey)
 		setDefaultColorsIfNotSaved(preferenceScreen)
+		updateEvenBoxColoringVisibility()
 		settings = GameSettings(requireContext())
 
 		val prefKey = if (isLightTheme) "custom_light_background_colors" else "custom_dark_background_colors"
 		findPreference<androidx.preference.Preference>(prefKey)?.setOnPreferenceClickListener {
 			BackgroundColorFragment.newInstance(isLightTheme).show(parentFragmentManager, "BackgroundColorDialog")
 			true
+		}
+
+		val baseThemePrefKey = if (isLightTheme) "custom_light_base_theme" else "custom_dark_base_theme"
+		findPreference<ThemeColorPreference>(baseThemePrefKey)?.apply {
+			setOnPreferenceClickListener {
+				val dialog = BaseThemeColorFragment.newInstance(isLightTheme)
+				dialog.onThemeSelected = { themeKey ->
+					settings?.setCustomBaseTheme(isLightTheme, themeKey)
+
+					updateBaseThemePreference(this, themeKey)
+					ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
+					requireActivity().recreate()
+				}
+				dialog.show(parentFragmentManager, "BaseThemeColorDialog")
+				true
+			}
+			updateBaseThemePreference(this, settings?.getCustomBaseTheme(isLightTheme))
+		}
+	}
+
+	private fun updateBaseThemePreference(preference: ThemeColorPreference, themeKey: String?) {
+		if (themeKey != null) {
+			val themeWrapper = ContextThemeWrapper(requireContext(), Themes.getStyleResId(themeKey))
+			val colorPrimary = ThemeUtils.getContextThemeColor(themeWrapper, android.R.attr.colorPrimary)
+			preference.setPreviewColor(colorPrimary)
+		} else {
+			preference.setPreviewColor(Color.TRANSPARENT)
 		}
 	}
 
@@ -103,6 +131,23 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	private fun getDefaultColor(colorKey: String): Int {
 		val color = Colors.fromSuffix(colorKey)
 		return defaultTheme.getColor(color.attr)
+	}
+
+	private fun updateEvenBoxColoringVisibility() {
+		val checkboxKey = if (isLightTheme) "pref_enable_even_box_coloring_light" else "pref_enable_even_box_coloring_dark"
+		val isEnabled = preferenceManager.sharedPreferences?.getBoolean(checkboxKey, false) ?: false
+
+		val evenColors = listOf(
+			Colors.EVEN_TEXT,
+			Colors.EVEN_MARKS_TEXT,
+			Colors.EVEN_BACKGROUND,
+			Colors.EVEN_GIVEN_VALUE_TEXT,
+			Colors.EVEN_GIVEN_VALUE_BACKGROUND
+		)
+
+		for (color in evenColors) {
+			findPreference<androidx.preference.Preference>(color.key(isLightTheme))?.isVisible = isEnabled
+		}
 	}
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -272,6 +317,7 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 
 	override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
 		updateThemePreview()
+		updateEvenBoxColoringVisibility()
 		ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
 	}
 

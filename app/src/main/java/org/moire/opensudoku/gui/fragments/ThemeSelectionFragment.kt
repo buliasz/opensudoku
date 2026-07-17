@@ -60,6 +60,8 @@ class ThemeSelectionFragment : Fragment() {
 		// Update the preference immediately
 		if (listPreference.callChangeListener(value)) {
 			listPreference.value = value
+			ThemeUtils.sTimestampOfLastThemeUpdate = System.currentTimeMillis()
+			requireActivity().recreate()
 		}
 	}
 

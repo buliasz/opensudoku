@@ -71,6 +71,8 @@ private const val SHOW_HINTS = "show_hints"
 private const val EXPERIMENTAL_FEATURES_ENABLED = "experimental_features_v2"
 const val LIGHT_THEME_KEY = "light_theme"
 const val DARK_THEME_KEY = "dark_theme"
+const val CUSTOM_LIGHT_BASE_THEME_KEY = "custom_light_base_theme"
+const val CUSTOM_DARK_BASE_THEME_KEY = "custom_dark_base_theme"
 const val THEME_OPENSUDOKU = "opensudoku"
 const val THEME_AMOLED = "amoled"
 private const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
@@ -240,6 +242,14 @@ class GameSettings(val context: Context) {
 
     fun customColors(isLightTheme: Boolean): CustomColorsPreferences {
         return if (isLightTheme) customLightColors else customDarkColors
+    }
+
+    fun getCustomBaseTheme(isLightTheme: Boolean): String? {
+        return preferences.getString(if (isLightTheme) CUSTOM_LIGHT_BASE_THEME_KEY else CUSTOM_DARK_BASE_THEME_KEY, null)
+    }
+
+    fun setCustomBaseTheme(isLightTheme: Boolean, themeKey: String) {
+        preferences.edit { putString(if (isLightTheme) CUSTOM_LIGHT_BASE_THEME_KEY else CUSTOM_DARK_BASE_THEME_KEY, themeKey) }
     }
 
     inner class CustomColorsPreferences(val isLightTheme: Boolean) {

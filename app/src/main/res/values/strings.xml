@@ -226,6 +226,10 @@
     <string name="theme_inverted_high_contrast">Inverted High Contrast</string>
     <string name="light_theme_colors_title">Light Theme Colors</string>
     <string name="dark_theme_colors_title">Dark Theme Colors</string>
+    <string name="primary_color_title">Primary color</string>
+    <string name="select_primary_color">Select primary color</string>
+    <string name="primary_color_summary">Select primary color for menus, buttons, etc.</string>
+    <string name="primary_color_explanation">Because of Android limitation this color can only be selected from app-predefined color themes.</string>
     <string name="custom_theme_disabled_summary">Choose \"Custom Theme\" in \"Theme\" setting above to enable this section.</string>
     <string name="cell_border">Cell border</string>
     <string name="box_border">Box border</string>

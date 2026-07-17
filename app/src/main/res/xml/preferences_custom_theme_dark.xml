@@ -16,6 +16,13 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	>
+	<org.moire.opensudoku.gui.ThemeColorPreference
+		android:key="custom_dark_base_theme"
+		android:title="@string/primary_color_title"
+		android:summary="@string/primary_color_summary"
+		app:iconSpaceReserved="false"
+		/>
+
 	<PreferenceCategory
 		android:summary="@string/pref_border_summary"
 		android:title="@string/pref_border_title"
@@ -211,7 +218,6 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			hexValue="true"
-			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenText"
 			android:title="@string/cell_value_title"
 			app:iconSpaceReserved="false"
@@ -220,7 +226,6 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			hexValue="true"
-			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenMarksText"
 			android:title="@string/pencil_marks_text"
 			app:iconSpaceReserved="false"
@@ -229,7 +234,6 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			hexValue="true"
-			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenBackground"
 			android:title="@string/background"
 			app:iconSpaceReserved="false"
@@ -238,7 +242,6 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			hexValue="true"
-			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenGivenValueText"
 			android:title="@string/even_box_given_cell_value"
 			app:iconSpaceReserved="false"
@@ -247,7 +250,6 @@
 		<net.margaritov.preference.colorpicker.ColorPickerPreference
 			alphaSlider="true"
 			hexValue="true"
-			android:dependency="pref_enable_even_box_coloring_dark"
 			android:key="custom_dark_theme_colorEvenGivenValueBackground"
 			android:title="@string/even_box_given_cell_background"
 			app:iconSpaceReserved="false"

@@ -20,6 +20,7 @@
 		<item name="colorSecondary">?attr/colorPrimary</item> <!-- e.g. settings section titles -->
 
 		<item name="colorPrimaryDark">?attr/colorOutline</item> <!-- this one is used for the system status bar -->
+		<item name="android:statusBarColor">?attr/colorPrimaryDark</item>
 		<item name="android:background">?attr/colorSurface</item> <!-- for compatibility with older Androids -->
 
 		<!-- light mode specific colors -->
@@ -58,6 +59,11 @@
 	</style>
 
 	<style name="AppTheme.NoActionBar" parent="AppThemeCommon">
+		<item name="windowActionBar">false</item>
+		<item name="windowNoTitle">true</item>
+	</style>
+
+	<style name="NoActionBarOverlay" parent="">
 		<item name="windowActionBar">false</item>
 		<item name="windowNoTitle">true</item>
 	</style>

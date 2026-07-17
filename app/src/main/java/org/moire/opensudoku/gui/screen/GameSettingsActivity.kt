@@ -32,7 +32,7 @@ import org.moire.opensudoku.utils.ThemeUtils
 class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback, FragmentManager.OnBackStackChangedListener, ListSelectionFragment.ListSelectionListener {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		theme.applyStyle(R.style.AppTheme_NoActionBar, true)
+		theme.applyStyle(R.style.NoActionBarOverlay, true)
 		setContentView(R.layout.preferences_host)
 
 		val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
