@@ -27,8 +27,8 @@ import org.moire.opensudoku.utils.ThemeUtils
 abstract class ThemedActivity : AppCompatActivity() {
 	private var timestampWhenApplyingTheme: Long = 0
 	override fun onCreate(savedInstanceState: Bundle?) {
-		super.onCreate(savedInstanceState)
 		ThemeUtils.setThemeFromPreferences(this)
+		super.onCreate(savedInstanceState)
 		timestampWhenApplyingTheme = System.currentTimeMillis()
 	}
 
