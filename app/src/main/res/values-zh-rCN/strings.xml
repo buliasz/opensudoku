@@ -530,4 +530,8 @@
     <string name="changes_in_v4_8_0">- 游戏屏菜单中新增“谜题信息”选项 [Bart Uliasz]\n- 设置中新增“实验性功能选项” [Bart Uliasz]\n- 新增实验性单元格着色功能 [Andras Porjesz]\n- 新增实验性功能：使用相机扫描谜题 [Bart Uliasz, Nik Clayton]\n- 新增单元格值覆盖确认 [Bart Uliasz]\n- 提示功能新增“应用”按钮 [Rainer Popella]\n- 新增随机谜题文件夹信息 toast [Bart Uliasz]\n- 缓存 SUID 和解决方法改善性能 [Bart Uliasz]\n- 修复数据库稳定性问题 [Bart Uliasz]\n- Bug 修复和稳定性改进 [Bart Uliasz, Rainer Popella]\n- 更新现有翻译 [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
     <string name="edit">编辑</string>
     <string name="cell_coloring">单元格着色</string>
+    <string name="primary_color_title">主色</string>
+    <string name="select_primary_color">选择主色</string>
+    <string name="primary_color_summary">选择菜单、按钮等元素的主色。</string>
+    <string name="primary_color_explanation">由于 Android 系统的限制，只能从应用预定义的颜色主题中选择这个颜色。</string>
 </resources>
