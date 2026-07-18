@@ -394,7 +394,7 @@
     <string name="audio_service_is_not_available">Служба аудио не доступна</string>
     <string name="hint_strategy_claiming_pair">Заблокированный кандидат Тип 2 - Требовательная пара</string>
     <string name="full_change_log">Полный журнал изменений предыдущих версий доступен в CHANGELOG.md:</string>
-	<string name="hint_strategy_wxyz_wing_candidates">⊞ Кандидаты Поворот , Z ➠ %1$s</string>
+    <string name="hint_strategy_wxyz_wing_candidates">⊞ Кандидаты Поворот , Z ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_wing_x">⊞ Крыло X ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_wxyz_wing_wing_y">⊞ Крыло Y ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_remote_pair_candidates">⊞ Кандидаты ➠ %1$s</string>
