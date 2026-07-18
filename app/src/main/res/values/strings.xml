@@ -90,7 +90,8 @@
     <string name="on_date">on %s</string>
     <string name="add_puzzle">Add puzzle</string>
     <string name="filter">Filter</string>
-    <string name="filter_by_game_state">Filter by game state</string>
+    <string name="filter_by_game_state">Show only any of</string>
+    <string name="filter_and_also">And only</string>
     <string name="folders">Folders</string>
     <string name="delete_puzzle_confirm">Are you sure you want to delete selected puzzle?</string>
     <string name="reset_puzzle_confirm">Are you sure you want to reset selected puzzle?</string>

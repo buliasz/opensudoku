@@ -90,6 +90,8 @@ class PuzzleListActivity : ThemedActivity() {
 			showStateNotStarted = settings.isShowNotStarted
 			showStatePlaying = settings.isShowPlaying
 			showStateCompleted = settings.isShowCompleted
+			showStateWithMistakes = settings.isShowWithMistakes
+			showStateWithHints = settings.isShowWithHints
 		}
 
 		listSorter = PuzzleListSorter().apply {
@@ -159,6 +161,8 @@ class PuzzleListActivity : ThemedActivity() {
 			settings.isShowNotStarted = FilterDialogFragment.listFilter.showStateNotStarted
 			settings.isShowPlaying = FilterDialogFragment.listFilter.showStatePlaying
 			settings.isShowCompleted = FilterDialogFragment.listFilter.showStateCompleted
+			settings.isShowWithMistakes = FilterDialogFragment.listFilter.showStateWithMistakes
+			settings.isShowWithHints = FilterDialogFragment.listFilter.showStateWithHints
 			listFilter = FilterDialogFragment.listFilter
 			updateList()
 		}

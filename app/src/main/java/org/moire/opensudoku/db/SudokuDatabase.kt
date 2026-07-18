@@ -332,14 +332,25 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			qb.appendWhere("${PuzzlesColumn.FOLDER_ID}=$folderId")
 		}
 		if (filter != null) {
-			if (!filter.showStateCompleted) {
-				qb.appendWhere(" and " + PuzzlesColumn.STATE + "!=" + SudokuGame.GAME_STATE_COMPLETED)
+			val states = mutableListOf<Int>()
+			if (filter.showStateNotStarted) states.add(SudokuGame.GAME_STATE_NOT_STARTED)
+			if (filter.showStatePlaying) states.add(SudokuGame.GAME_STATE_PLAYING)
+			if (filter.showStateCompleted) states.add(SudokuGame.GAME_STATE_COMPLETED)
+
+			if (states.isNotEmpty()) {
+				qb.appendWhere(" AND ${PuzzlesColumn.STATE} IN (${states.joinToString(",")})")
 			}
-			if (!filter.showStateNotStarted) {
-				qb.appendWhere(" and " + PuzzlesColumn.STATE + "!=" + SudokuGame.GAME_STATE_NOT_STARTED)
+
+			val refinements = mutableListOf<String>()
+			if (filter.showStateWithMistakes) {
+				refinements.add("(${PuzzlesColumn.MISTAKE_COUNTER} > 0)")
 			}
-			if (!filter.showStatePlaying) {
-				qb.appendWhere(" and " + PuzzlesColumn.STATE + "!=" + SudokuGame.GAME_STATE_PLAYING)
+			if (filter.showStateWithHints) {
+				refinements.add("(${PuzzlesColumn.HINT_USAGE} > 0)")
+			}
+
+			if (refinements.isNotEmpty()) {
+				qb.appendWhere(" AND (${refinements.joinToString(" OR ")})")
 			}
 		}
 		return qb.query(db, null, null, null, null, null, sortOrder)
