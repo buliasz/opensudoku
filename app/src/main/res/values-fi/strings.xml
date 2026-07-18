@@ -384,7 +384,7 @@
     <string name="hint_strategy_pointing_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_5_extra_text">⊞ Lävistäjä-Solut ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_6_extra_text">⊞ Rajoitettu kandidaatti ➠ %1$s</string>
-	<string name="save_logs">Tallenna virheenkorjauslokeja</string>
+    <string name="save_logs">Tallenna virheenkorjauslokeja</string>
     <string name="logs_saved">Virheenkorjauslokit tallennettu</string>
     <string name="operation_cancelled">Operaatio keskeytetty</string>
     <string name="puzzles_have_been_exported_with_corrupted">Vienti toteutettiin, mutta valitettavasti %d pulmaa oli korruptoitunut ja ne ohitettiin</string>
