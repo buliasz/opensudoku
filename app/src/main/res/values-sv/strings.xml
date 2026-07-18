@@ -43,7 +43,7 @@
     <string name="on_date">%s</string>
     <string name="add_puzzle">Lägg till pussel</string>
     <string name="filter">Filtrera</string>
-    <string name="filter_by_game_state">Filtrera på spelstatus</string>
+    <string name="filter_by_game_state">Visa endast någon av</string>
     <string name="folders">Mappar</string>
     <string name="delete_puzzle_confirm">Är du säker på att du vill ta bort det markerade pusslet?</string>
     <string name="reset_puzzle_confirm">Är du säker på att du vill återställa det markerade pusslet?</string>
@@ -510,7 +510,7 @@
     <string name="hint_strategy_level_advanced">Avancerad</string>
     <string name="hint_strategy_level_master">Mästare</string>
     <string name="changes_in_v4_6_0">- Ny mappsorteringsfunktion [Rainer Popella]\n- Ny översättning till katalanska! [Joan Montané]\n- Buggfixar/förbättringar [Bart Uliasz]\n- Uppdateringar av befintliga översättningar [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
-    <string name="background_colors_title">Anpassade färger för cellfärgning</string>
+    <string name="background_colors_title">Ändra färger för cellfärgning</string>
     <string name="enable_background_colors">Aktivera cellfärgning</string>
     <string name="enable_background_colors_summary">Aktiverar ett fjärde redigeringsläge för att måla cellbakgrunder med hjälp av de anpassade färgerna.</string>
     <string name="choose_background_color_for">Välj bakgrundsfärg för %1$s</string>
@@ -534,5 +534,12 @@
     <string name="editable_cells">Redigerbara celler</string>
     <string name="camera_initialization_failed">Kamerainitialiseringen misslyckades!</string>
     <string name="suid_prefix">"SUID: "</string>
-    <string name="changes_in_v4_8_0">- Nytt alternativ för \"Pusselinfo\" i spelskärmsmenyn [Bart Uliasz]\n- Nytt alternativ för \"Experimentella funktioner\" i Inställningar [Bart Uliasz]\n- Ny pusselskanning med hjälp av kamerans experimentella funktion [Bart Uliasz, Nik Clayton]\n- Ny bekräftelse av överskrivning av cellvärden [Bart Uliasz]\n- Ny \"Tillämpa\"-knapp för ledtrådsfunktionen [Rainer Popella]\n- Lade till en slumpmässig pusselmappsruta [Bart Uliasz]\n- Prestandaförbättringar genom att cacha SUID och lösningar [Bart Uliasz]\n- Åtgärdade problem med databasstabilitet [Bart Uliasz]\n- Buggfixar och stabilitetsförbättringar [Bart Uliasz, Rainer Popella]\n- Uppdateringar av befintliga översättningar [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
+    <string name="changes_in_v4_8_0">- Nytt alternativ för \"Pusselinfo\" i spelskärmsmenyn [Bart Uliasz]\n- Nytt alternativ för \"Experimentella funktioner\" i Inställningar [Bart Uliasz]\n- Ny experimentell funktion för pusselskanning med kamera [Bart Uliasz, Nik Clayton]\n- Ny experimentell funktion för cellfärgläggning [Andras Porjesz]\n- Ny bekräftelse av överskrivning av cellvärden [Bart Uliasz]\n- Ny knapp för \"Tillämpa\" för ledtrådsfunktionen [Rainer Popella]\n- Lade till en slumpmässig informationsruta för pusselmappar [Bart Uliasz]\n- Prestandaförbättringar genom att cacha SUID och lösningar [Bart Uliasz]\n- Åtgärdade problem med databasens stabilitet [Bart Uliasz]\n- Buggfixar och stabilitetsförbättringar [Bart Uliasz, Rainer Popella]\n- Uppdateringar av befintliga översättningar [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
+    <string name="edit">Redigera</string>
+    <string name="filter_and_also">Och endast</string>
+    <string name="primary_color_title">Grundfärg</string>
+    <string name="select_primary_color">Välj grundfärg</string>
+    <string name="primary_color_summary">Välj grundfärg för menyer, knappar etc.</string>
+    <string name="primary_color_explanation">På grund av Android-begränsningar kan den här färgen endast väljas från appens fördefinierade färgteman.</string>
+    <string name="cell_coloring">Cellfärgning</string>
 </resources>
