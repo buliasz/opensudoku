@@ -27,6 +27,8 @@
 		<item>@string/not_started</item>
 		<item>@string/playing</item>
 		<item>@string/solved</item>
+		<item>@string/with_mistakes</item>
+		<item>@string/with_hints</item>
 	</string-array>
 	<string-array name="game_sort">
 		<item>@string/sort_creation_date</item>

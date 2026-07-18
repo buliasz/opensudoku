@@ -45,6 +45,8 @@ private const val SHOW_NUMBER_TOTALS = "show_number_totals"
 private const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
 private const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
 private const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
+private const val FILTER_STATE_WITH_MISTAKES = "filter_with_mistakes"
+private const val FILTER_STATE_WITH_HINTS = "filter_with_hints"
 private const val RANDOM_ONLY_UNSOLVED = "random_only_unsolved"
 private const val RANDOM_ONLY_WITH_MISTAKES = "random_only_with_mistakes"
 private const val RANDOM_ONLY_WITH_HINTS = "random_only_with_hints"
@@ -187,6 +189,12 @@ class GameSettings(val context: Context) {
     var isShowCompleted
         get() = preferences.getBoolean(FILTER_STATE_SOLVED, true)
         set(value) = preferences.edit { putBoolean(FILTER_STATE_SOLVED, value) }
+    var isShowWithMistakes
+        get() = preferences.getBoolean(FILTER_STATE_WITH_MISTAKES, false)
+        set(value) = preferences.edit { putBoolean(FILTER_STATE_WITH_MISTAKES, value) }
+    var isShowWithHints
+        get() = preferences.getBoolean(FILTER_STATE_WITH_HINTS, false)
+        set(value) = preferences.edit { putBoolean(FILTER_STATE_WITH_HINTS, value) }
 
     // random puzzle filter saved checkboxes states
     var randomOnlyUnsolved

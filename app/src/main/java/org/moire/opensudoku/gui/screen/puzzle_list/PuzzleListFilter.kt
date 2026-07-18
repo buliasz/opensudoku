@@ -19,19 +19,32 @@ class PuzzleListFilter(context: Context) {
 	var showStateNotStarted = true
 	var showStatePlaying = true
 	var showStateCompleted = true
+	var showStateWithMistakes = false
+	var showStateWithHints = false
 
 	// Those strings used below in [toString()] are necessary for [PuzzleListActivity.updateFilterStatus] function status string updates.
 	val notStartedStr = context.getString(R.string.not_started)
 	val playingStr = context.getString(R.string.playing)
 	val solvedStr = context.getString(R.string.solved)
+	val withMistakesStr = context.getString(R.string.with_mistakes)
+	val withHintsStr = context.getString(R.string.with_hints)
 
 	override fun toString(): String {
 		val visibleStates: MutableList<String?> = ArrayList()
 		if (showStateNotStarted) visibleStates.add(notStartedStr)
 		if (showStatePlaying) visibleStates.add(playingStr)
 		if (showStateCompleted) visibleStates.add(solvedStr)
-		return visibleStates.joinToString(", ")
+
+		val refinements: MutableList<String?> = ArrayList()
+		if (showStateWithMistakes) refinements.add(withMistakesStr)
+		if (showStateWithHints) refinements.add(withHintsStr)
+
+		var result = visibleStates.joinToString(", ")
+		if (refinements.isNotEmpty()) {
+			result += " (${refinements.joinToString(", ")})"
+		}
+		return result
 	}
 
-	val anyActive get() = !showStateNotStarted || !showStatePlaying || !showStateCompleted
+	val anyActive get() = !showStateNotStarted || !showStatePlaying || !showStateCompleted || showStateWithMistakes || showStateWithHints
 }
