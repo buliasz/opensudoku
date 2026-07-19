@@ -47,7 +47,7 @@
     <string name="on_date">"%s"</string>
     <string name="add_puzzle">添加谜题</string>
     <string name="filter">过滤</string>
-    <string name="filter_by_game_state">按游戏状态过滤</string>
+    <string name="filter_by_game_state">只显示特定状态的游戏</string>
     <string name="folders">分类</string>
     <string name="delete_puzzle_confirm">你确定要删除选中的谜题吗？</string>
     <string name="reset_puzzle_confirm">你确定要重置选中的谜题吗？</string>
@@ -534,4 +534,5 @@
     <string name="select_primary_color">选择主色</string>
     <string name="primary_color_summary">选择菜单、按钮等元素的主色。</string>
     <string name="primary_color_explanation">由于 Android 系统的限制，只能从应用预定义的颜色主题中选择这个颜色。</string>
+    <string name="filter_and_also">以及</string>
 </resources>
