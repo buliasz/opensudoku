@@ -46,6 +46,7 @@
 		<activity
 			android:name=".gui.screen.title.TitleScreenActivity"
 			android:exported="true"
+			android:screenOrientation="fullUser"
 			>
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>
@@ -115,7 +116,10 @@
 		<activity
 			android:name=".gui.screen.SudokuScanActivity"
 			android:label="@string/scan_puzzle"
-			android:screenOrientation="landscape" tools:ignore="DiscouragedApi"
+			android:screenOrientation="fullUser"
+			android:theme="@android:style/Theme.Translucent.NoTitleBar"
+			android:exported="true"
+			tools:ignore="DiscouragedApi"
 			/>
 		<activity
 			android:name=".gui.screen.GameSettingsActivity"
@@ -123,9 +127,5 @@
 			android:theme="@style/AppTheme.NoActionBar"
 			/>
 
-		<meta-data
-			android:name="com.google.mlkit.vision.DEPENDENCIES"
-			android:value="ocr"
-			/>
 	</application>
 </manifest>

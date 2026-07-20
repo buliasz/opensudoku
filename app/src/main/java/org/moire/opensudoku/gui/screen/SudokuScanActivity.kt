@@ -13,20 +13,17 @@
 
 package org.moire.opensudoku.gui.screen
 
-import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.util.Log
+import android.view.Surface
 import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
-import com.google.android.gms.tasks.Task
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.Text
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.TextRecognizer
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuBoard.Companion.SUDOKU_SIZE
@@ -38,7 +35,6 @@ import org.opencv.android.CameraBridgeViewBase
 import org.opencv.android.CameraBridgeViewBase.CvCameraViewFrame
 import org.opencv.android.CameraBridgeViewBase.CvCameraViewListener2
 import org.opencv.android.OpenCVLoader
-import org.opencv.android.Utils
 import org.opencv.core.Core
 import org.opencv.core.CvType
 import org.opencv.core.Mat
@@ -49,61 +45,23 @@ import org.opencv.core.Scalar
 import org.opencv.core.Size
 import org.opencv.geometry.Geometry
 import org.opencv.imgproc.Imgproc
-import kotlin.math.ceil
-import kotlin.math.floor
-import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
-import kotlin.math.sqrt
 
-// Number of required successful recognitions
 const val NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS = 3
 
 /**
- * Uses the device's camera to try and recognise a sudoku. The returned `Intent` will have a String extra that contains the details of the recognized board.
- *
- * Board recognition can be inaccurate. To guard against this, a recognized board must:
- *  * be valid (>= 17 digits, no repeats in rows, columns, or boxes)
- *  * have unique solution
- *  * have more digits than any board from a previous frame
- *
- * Recognition attempts run repeatedly. The board must be recognized `NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS` times (in total, not in sequence) before
- * it is returned to the calling activity.
+ * Uses the device's camera to try and recognise a sudoku.
  */
 class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	private lateinit var openCvCameraView: CameraBridgeViewBase
-
-	// Text recognition engine
-	private lateinit var textRecognizer: TextRecognizer
-
-	// The original camera image
-	private lateinit var imageRGBA: Mat
-
-	// Grey scale version of the camera image
-	private lateinit var imageRGBAG: Mat
-
-	// An image to overlay over the video feed, highlighting the centre of the screen
+	private lateinit var digitRecognizer: DigitRecognizer
 	private lateinit var imageViewFinder: Mat
-
-	// Warped / transformed version of the image to analyse
 	private var imageCorrected: Mat? = null
-
-	// Edge contours discovered in the camera image
 	private val contours: MutableList<MatOfPoint> = ArrayList()
-
-	// True if image analysis is in progress
 	private var isDuringOCR = false
-
-	// The last board recognized (can be invalid)
 	private var lastRecognizedBoard: Array<IntArray>? = null
-
-	// Successful recognition counter
 	private var successfulRecognitionCount = 0
-
-	// Best recognized CellCollection so far
 	private var bestCollection: SudokuBoard? = null
-
-	// Debug counters
 	private var ocrCount = 0
 	private var frameCount = 0
 
@@ -120,11 +78,15 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		this.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 		this.setContentView(R.layout.puzzle_scan)
 
+		val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
+		windowInsetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+		windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
+
 		openCvCameraView = findViewById<CameraBridgeViewBase>(R.id.camera_view).apply {
 			visibility = View.VISIBLE
 			setCvCameraViewListener(this@SudokuScanActivity)
 		}
-		textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+		digitRecognizer = DigitRecognizer(this)
 	}
 
 	public override fun onPause() {
@@ -142,216 +104,164 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	}
 
 	public override fun onDestroy() {
+		digitRecognizer.close()
 		super.onDestroy()
-		openCvCameraView.disableView()
 	}
 
 	override fun onCameraViewStarted(width: Int, height: Int) {
-		imageRGBA = Mat(height, width, CvType.CV_8UC4)
-		imageRGBAG = Mat(height, width, CvType.CV_8UC4)
+		Log.i(TAG, "onCameraViewStarted: ${width}x${height}")
+		// No manual View transformation.
 
-		// Create viewfinder overlay. Viewfinder leaves a rectangle that is 80% of the image height (i.e., a 10% margin top/bottom) in the middle of the screen,
-		// everything outside the square is darkened.
-		// The viewfinder dimensions aren't used when searching for the Sudoku board on the image, it's just an aid to the user to maximise the chance
-		// of getting a clean scan.
-		imageViewFinder = Mat.zeros(imageRGBA.size(), imageRGBA.type())
-		val margin = height * 0.1
-		val topLeft = Point(width / 2.0 - height / 2.0, margin)
-		val bottomRight = Point(width / 2.0 + height / 2.0, height - margin)
+		// Create viewfinder overlay. Matches camera buffer dimensions (landscape).
+		imageViewFinder = Mat.zeros(height, width, CvType.CV_8UC4)
+		val squareSide = min(width, height) * 0.8
+		val topLeft = Point((width - squareSide) / 2.0, (height - squareSide) / 2.0)
+		val bottomRight = Point((width + squareSide) / 2.0, (height + squareSide) / 2.0)
 		Imgproc.rectangle(imageViewFinder, topLeft, bottomRight, WHITE, Imgproc.FILLED)
 	}
 
 	override fun onCameraViewStopped() {
-		imageRGBA.release()
-		imageRGBAG.release()
 		imageViewFinder.release()
-		imageCorrected?.release()
+		synchronized(this) {
+			imageCorrected?.release()
+			imageCorrected = null
+		}
 	}
 
 	override fun onCameraFrame(inputFrame: CvCameraViewFrame): Mat {
-		frameCount += 1
-		imageRGBA = inputFrame.rgba()
+		val rgba = inputFrame.rgba()
+		val gray = inputFrame.gray()
+		frameCount++
 
-		// Don't analyse the frame if we're still analysing a prior frame
+		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+			display?.rotation
+		} else {
+			@Suppress("DEPRECATION")
+			(getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
+		}
+		val isPortrait = rotation == Surface.ROTATION_0 || rotation == Surface.ROTATION_180
+
+		// Use upright Mat for everything in portrait
+		val procRgba = if (isPortrait) {
+			val rotated = Mat()
+			Core.rotate(rgba, rotated, Core.ROTATE_90_CLOCKWISE)
+			rotated
+		} else {
+			rgba
+		}
+
+		val procGray = if (isPortrait) {
+			val rotated = Mat()
+			Core.rotate(gray, rotated, Core.ROTATE_90_CLOCKWISE)
+			rotated
+		} else {
+			gray
+		}
+
 		if (isDuringOCR) {
-			compositeViewFinder(imageRGBA, imageViewFinder)
-			compositeDebugInfo()
-			return imageRGBA
+			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
+			compositeDebugInfo(procRgba)
+			return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 		isDuringOCR = true
 
-		// Find the board
-		imageRGBAG = inputFrame.gray()
-		val boardContour = findSudokuBoardContour(imageRGBAG)
+		val boardContour = findSudokuBoardContour(procGray)
 		if (boardContour == null) {
-			compositeViewFinder(imageRGBA, imageViewFinder)
-			compositeDebugInfo()
+			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
+			compositeDebugInfo(procRgba)
 			isDuringOCR = false
-			return imageRGBA
+			return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 
-		// Draw the detected board contour as a green line around the board. As more successful scans are made the line gets thicker and greener.
+		// Draw on upright frame
 		val pts = MatOfPoint()
 		boardContour.convertTo(pts, CvType.CV_32S)
-		Imgproc.drawContours(imageRGBA, listOf(pts), 0, DARK_GREEN, 3 * 2)
+		Imgproc.drawContours(procRgba, listOf(pts), 0, DARK_GREEN, 6)
 
-		// Extract the sudoku grid from the grey-scale image and remove the perspective so it appears planar.
-		val imageToCorrect = imageRGBAG.clone()
-		removePerspective(imageRGBAG, imageToCorrect, boardContour)
+		val targetSize = 450.0
+		val imageToCorrect = Mat(targetSize.toInt(), targetSize.toInt(), CvType.CV_8UC1)
+		removePerspective(procGray, imageToCorrect, boardContour)
 
-		// If analysis found something other than a roughly-square grid that's at least 100px by 100px then the corrected image will be too small, and/or have
-		// odd dimensions. No sense in analysing it further.
 		val grid = imageToCorrect.getGridInfo()
 		if (grid.gridWidth < 100 || grid.gridHeight < 100) {
-			Log.d(TAG, "Skip frame, grid image is too small ${grid.gridWidth} x ${grid.gridHeight}")
-			compositeViewFinder(imageRGBA, imageViewFinder)
-			compositeDebugInfo()
+			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
+			compositeDebugInfo(procRgba)
 			isDuringOCR = false
-			return imageRGBA
+			imageToCorrect.release()
+			return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 
-		if (grid.gridWidth < grid.gridHeight * 0.85 || grid.gridWidth > grid.gridHeight * 1.15) {
-			Log.d(TAG, "Skip frame, corrected image is too far from square: ${grid.gridWidth} x ${grid.gridHeight}")
-			compositeViewFinder(imageRGBA, imageViewFinder)
-			compositeDebugInfo()
-			isDuringOCR = false
-			return imageRGBA
-		}
-
-		// Threshold and invert the image ahead of further analysis
 		Imgproc.threshold(imageToCorrect, imageToCorrect, 0.0, 255.0, Imgproc.THRESH_BINARY_INV + Imgproc.THRESH_OTSU)
+		val values = recognizeDigits(imageToCorrect)
+		analyzeOcrResult(values)
+		isDuringOCR = false
 
-		/*
-		// The following finding lines seems to be less effective than just removing the lines where they're expected to be. Let's keep the code though for
-		// some time just in case it will still be useful (2024-04-13)
+		compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
+		synchronized(this) {
+			imageCorrected?.release()
+			imageCorrected = imageToCorrect
+		}
+		compositeDebugInfo(procRgba)
 
-		// Identify and remove the grid lines
-		val lines = Mat()
-		val horizontalLines: List<MatOfPoint> = ArrayList()
-		val verticalLines: List<MatOfPoint> = ArrayList()
-
-		// Find the horizontal lines
-		val hKernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(50.0, 1.0))
-		Imgproc.morphologyEx(imageCorrected, lines, Imgproc.MORPH_OPEN, hKernel)
-		Imgproc.findContours(lines, horizontalLines, Mat(), Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
-
-		// Find the vertical lines
-		val vKernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(1.0, 40.0))
-		Imgproc.morphologyEx(imageCorrected, lines, Imgproc.MORPH_OPEN, vKernel)
-		Imgproc.findContours(lines, verticalLines, Mat(), Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
-
-		// Remove the found lines. This seems more effective than first removing the horizontal lines and then trying to detect the vertical lines, as removing
-		// the horizontal lines before finding the vertical lines leaves gaps in the image.
-		Imgproc.drawContours(imageCorrected, horizontalLines, -1, BLACK, 20)
-		Imgproc.drawContours(imageCorrected, verticalLines, -1, BLACK, 20)
-		 */
-
-		imageToCorrect.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, BLACK, 70)
-
-		// Build the image for text recognition
-		val bitmap = Bitmap.createBitmap(imageToCorrect.width(), imageToCorrect.height(), Bitmap.Config.ARGB_8888)
-		Utils.matToBitmap(imageToCorrect, bitmap)
-		val inputImage = InputImage.fromBitmap(bitmap, 0)
-
-		// Run the text recognizer
-		textRecognizer.process(inputImage).addOnCompleteListener(::deferredAnalyzeOcrResult)
-		compositeViewFinder(imageRGBA, imageViewFinder)
-		imageCorrected = imageToCorrect
-		compositeDebugInfo()
-		return imageRGBA
+		return finishFrame(procRgba, rgba, isPortrait, procGray)
 	}
 
-	private fun deferredAnalyzeOcrResult(ocrTask: Task<Text>) {
-		try {
-			analyzeOcrResult(ocrTask)
-		} finally {
-			isDuringOCR = false
+	private fun finishFrame(procRgba: Mat, originalRgba: Mat, isPortrait: Boolean, procGray: Mat): Mat {
+		if (isPortrait) {
+			// CRITICAL: Return a Mat that matches the ORIGINAL Landscape dimensions to avoid crash
+			Core.rotate(procRgba, originalRgba, Core.ROTATE_90_COUNTERCLOCKWISE)
+			procRgba.release()
+			procGray.release()
+			return originalRgba
 		}
+		return procRgba
 	}
 
-	private fun analyzeOcrResult(ocrTask: Task<Text>) {
-		if (!ocrTask.isSuccessful) {
-			return
+	private var uprightViewFinder: Mat? = null
+	private fun getUprightViewFinder(): Mat {
+		if (uprightViewFinder == null) {
+			uprightViewFinder = Mat()
+			Core.rotate(imageViewFinder, uprightViewFinder!!, Core.ROTATE_90_CLOCKWISE)
 		}
+		return uprightViewFinder!!
+	}
 
-		ocrCount += 1
-		val text = ocrTask.result
+	private fun recognizeDigits(image: Mat): Array<IntArray> {
 		val values = Array(SUDOKU_SIZE) { IntArray(SUDOKU_SIZE) }
-		var numbersRecognized = 0
-		val grid = imageCorrected!!.getGridInfo()
-
-		for (block in text.textBlocks) {
-			for (line in block.lines) {
-				for (element in line.elements) {
-					val rect = element.boundingBox
-					if (rect == null) {
-						Log.d(TAG, "Skip element, null rect")
-						continue
-					}
-
-					// Determine which cell the recognized number is in from the center of its bounding rectangle (corrected for padding)
-					var (row, col) = grid.getRowColForXY(rect.centerX(), rect.centerY())
-					if (row < 0 || row > 8) {
-						Log.d(TAG, "Skip element, row = $row")
-						continue
-					}
-					if (col < 0 || col > 8) {
-						Log.d(TAG, "Skip element, col = $col")
-						continue
-					}
-
-					// Work around an issue with MLKit -- very occasionally it seems to return the same element twice, which throws off
-					// the count of numbersRecognized. Skip this element if the board already contains a number here.
-					if (values[row][col] != 0) {
-						Log.d(TAG, "Skip element, seen entry at row=$row, col=$col")
-						continue
-					}
-					val numChars = element.text
-
-					// May have detected multiple numbers in a single element. For example, the two cells next to each other "6 | 8" may
-					// be detected as a single text, "68". If so, process each character separately.
-					for (i in numChars.indices) {
-						val c = autoConvertToDigits(element.text[i])
-						val number = c.code - '0'.code
-						if (number < 1 || number > 9) {
-							Log.d(TAG, "Skip character out of range: '$c' -> $number")
-							continue
-						}
-						numbersRecognized++
-						values[row][col] = number
-						col += 1
-						if (col >= SUDOKU_SIZE) {
-							break
-						}
-					}
+		val cellWidth = image.width() / SUDOKU_SIZE
+		val cellHeight = image.height() / SUDOKU_SIZE
+		val padding = (cellWidth * 0.15).toInt()
+		for (row in 0 until SUDOKU_SIZE) {
+			for (col in 0 until SUDOKU_SIZE) {
+				val x = col * cellWidth + padding
+				val y = row * cellHeight + padding
+				val w = cellWidth - 2 * padding
+				val h = cellHeight - 2 * padding
+				if (x < 0 || y < 0 || x + w > image.width() || y + h > image.height()) continue
+				val cell = image.submat(y, y + h, x, x + w)
+				if (Core.countNonZero(cell) > (w * h * 0.05)) {
+					values[row][col] = digitRecognizer.classify(cell)
 				}
+				cell.release()
 			}
 		}
+		return values
+	}
 
+	private fun analyzeOcrResult(values: Array<IntArray>) {
+		ocrCount++
+		var numbersRecognized = 0
+		for (row in 0 until SUDOKU_SIZE) {
+			for (col in 0 until SUDOKU_SIZE) {
+				if (values[row][col] != 0) numbersRecognized++
+			}
+		}
 		lastRecognizedBoard = values
-
-		// A solvable Sudoku board must have at least 17 given digits.
-		if (numbersRecognized < 17) {
-			Log.d(TAG, "Skip frame, numbersRecognized=$numbersRecognized, < 17")
-			return
-		}
-
-		// Cells must be in a valid state. An invalid state (e.g., two of the same
-		// number in a row, column, or box) indicates failed text recognition.
+		if (numbersRecognized < 17) return
 		val board = fromArray(values, false)
-		if (!board.validateAllCells()) {
-			Log.d(TAG, "Skip frame, invalid board")
-			return
-		}
-
-		if (SudokuSolver.countSolutions(board, 2) != 1) {
-			Log.d(TAG, "Skip frame, not a valid puzzle")
-			return
-		}
-
-		// Valid board with a unique solution has been recognised.
-		Log.d(TAG, "Valid board recognized")
-		successfulRecognitionCount += 1
+		if (!board.validateAllCells()) return
+		if (SudokuSolver.countSolutions(board, 2) != 1) return
+		successfulRecognitionCount++
 		if (board.valuesCount > (bestCollection?.valuesCount ?: 0)) {
 			bestCollection = board
 		}
@@ -361,227 +271,100 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		}
 	}
 
-	/**
-	 * Composites the viewfinder over the frame. The viewfinder shows where to aim, and information about the number of scans still to do.
-	 *
-	 * @param background the image to composite over
-	 * @param viewFinder an image to composite over `background`
-	 */
 	private fun compositeViewFinder(background: Mat, viewFinder: Mat) {
+		if (background.size() != viewFinder.size()) return
 		Core.addWeighted(background, 0.5, viewFinder, 0.3, 0.0, background)
-
-		// Marker starts 5% of the way down the image
 		val y = (background.height() * 0.05).toInt()
-
-		// Center-align the markers
 		val markerSize = 40
 		var x = background.width() / 2 - (NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS - 1) * markerSize * 2 / 2
-		var i = 1
-		while (i <= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
-			val color = if (i < successfulRecognitionCount) GREEN else RED
+		for (i in 1..NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
+			val color = if (i <= successfulRecognitionCount) GREEN else RED
 			Imgproc.drawMarker(background, Point(x.toDouble(), y.toDouble()), color, Imgproc.MARKER_SQUARE, markerSize)
 			x += markerSize * 2
-			i++
 		}
 	}
 
-	/**
-	 * Generates and composites debug information over the frame.
-	 */
-	private fun compositeDebugInfo() {
-		if (SHOW_ADDITIONAL_DEBUG_COUNTERS_INFO) {
-			@SuppressLint("DefaultLocale") val text = "Debug info enabled, frame count: $frameCount, OCR count: $ocrCount"
-			val textPosition = Point(0.0, (imageRGBA.height() - 40).toDouble())
-			Imgproc.putText(imageRGBA, text, textPosition, Imgproc.FONT_HERSHEY_DUPLEX, 2.0, RED)
-		}
-
-		val imageToShow = imageCorrected?.clone() ?: return
-
+	private fun compositeDebugInfo(background: Mat) {
+		val imageToShow = synchronized(this) { imageCorrected?.clone() } ?: return
+		if (imageToShow.empty()) { imageToShow.release(); return }
 		if (imageToShow.type() == CvType.CV_8UC1) {
 			Imgproc.cvtColor(imageToShow, imageToShow, Imgproc.COLOR_GRAY2BGRA)
 		}
-
-		imageToShow.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 70)
-
-		// The transformation that created debugImage may have made it too wide or tall. Scale it appropriately.
-		val maxHeight = imageRGBA.height()
-		val maxWidth = imageRGBA.width() / 2
-		val scaleX = maxWidth.toDouble() / imageToShow.width()
-		val scaleY = maxHeight.toDouble() / imageToShow.height()
-		val scale = max(scaleX, scaleY)
-		if (scale < 1) {
-			Imgproc.resize(imageToShow, imageToShow, Size(imageToShow.width() * scale, imageToShow.height() * scale))
+		
+		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+			display?.rotation
+		} else {
+			@Suppress("DEPRECATION")
+			(getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
 		}
-		lastRecognizedBoard?.let { imageToShow.printInValues(it) }
+		val isPortrait = rotation == Surface.ROTATION_0 || rotation == Surface.ROTATION_180
 
-		val sub = imageRGBA.submat(0, imageToShow.rows(), 0, imageToShow.cols())
-		Core.addWeighted(sub, 0.0, imageToShow, 1.0, 1.0, sub)
+		imageToShow.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 100)
+		lastRecognizedBoard?.let { imageToShow.printInValuesScaled(it, 1.0, isPortrait) }
 
-		imageToShow.release()
+		val scale = background.height() * 0.4 / imageToShow.height()
+		val displayMat = Mat()
+		Imgproc.resize(imageToShow, displayMat, Size(imageToShow.width() * scale, imageToShow.height() * scale))
+		
+		val rows = min(background.rows(), displayMat.rows())
+		val cols = min(background.cols(), displayMat.cols())
+		val sub = background.submat(0, rows, 0, cols)
+		val overlay = displayMat.submat(0, rows, 0, cols)
+		Core.addWeighted(sub, 0.0, overlay, 1.0, 0.0, sub)
+		overlay.release(); sub.release(); displayMat.release(); imageToShow.release()
 	}
 
-	/**
-	 * Corrects for possible errors in text recognition. MLKit does not support specifying a set of characters that should be recognised
-	 * (e.g., only digits), so some digits may be mis-recognized as letters or symbols.
-	 *
-	 * @param c Non-digit character that has been mis-recognized.
-	 * @return The most likely digit equivalent to the c.
-	 */
-	private fun autoConvertToDigits(c: Char): Char {
-		when (c) {
-			'|', 'I', 'l' -> return '1'
-			'Z' -> return '2'
-			'A' -> return '4'
-			'S' -> return '5'
-			'b' -> return '6'
-			'B' -> return '8'
-		}
-		return c
-	}
-
-	/**
-	 * Removes the perspective from an image. Assumes that a region of the image that should be (approximately) square has been identified.
-	 *
-	 * @param srcImage the image to correct
-	 * @param dstImage destination for the corrected image
-	 * @param contour contour defining a region of `srcImage` that should be approximately square after perspective correction
-	 */
 	private fun removePerspective(srcImage: Mat?, dstImage: Mat?, contour: MatOfPoint2f) {
 		val cornerPoints = findCornerPoints(contour.toArray())
-		val topLeft = cornerPoints[0]
-		val topRight = cornerPoints[1]
-		val bottomRight = cornerPoints[2]
-		val bottomLeft = cornerPoints[3]
-
-		// Compute new image width
-		val widthA = sqrt((bottomRight.x - bottomLeft.x).pow(2.0) + (bottomRight.y - bottomLeft.y).pow(2.0))
-		val widthB = sqrt((topRight.x - topLeft.x).pow(2.0) + (topRight.y - topLeft.y).pow(2.0))
-		val maxWidth = min(widthA, widthB)
-
-		// Compute the new image height
-		val heightA = sqrt((topRight.x - bottomRight.x).pow(2.0) + (topRight.y - bottomRight.y).pow(2.0))
-		val heightB = sqrt((topLeft.x - bottomLeft.x).pow(2.0) + (topLeft.y - bottomLeft.y).pow(2.0))
-		val maxHeight = min(heightA, heightB)
+		val targetSize = 450.0
+		val padding = 10.0
 		val rect = MatOfPoint2f(*cornerPoints)
 		val dst = MatOfPoint2f(
-			Point(PERSPECTIVE_CORRECTION_PADDING.toDouble(), PERSPECTIVE_CORRECTION_PADDING.toDouble()),
-			Point(maxWidth - PERSPECTIVE_CORRECTION_PADDING, PERSPECTIVE_CORRECTION_PADDING.toDouble()),
-			Point(maxWidth - PERSPECTIVE_CORRECTION_PADDING, maxHeight - PERSPECTIVE_CORRECTION_PADDING),
-			Point(PERSPECTIVE_CORRECTION_PADDING.toDouble(), maxHeight - PERSPECTIVE_CORRECTION_PADDING)
+			Point(padding, padding), Point(targetSize - padding, padding),
+			Point(targetSize - padding, targetSize - padding), Point(padding, targetSize - padding)
 		)
 		val transform = Geometry.getPerspectiveTransform(rect, dst)
-		Imgproc.warpPerspective(srcImage, dstImage, transform, Size(maxWidth, maxHeight))
+		Imgproc.warpPerspective(srcImage, dstImage, transform, Size(targetSize, targetSize))
+		rect.release(); dst.release(); transform.release()
 	}
 
-	/**
-	 * Finds the corner points in an array of [Point].
-	 *
-	 * @param points the points to check
-	 * @return array of 4 points, top-left, top-right, bottom-right, bottom-left, in that order.
-	 */
 	private fun findCornerPoints(points: Array<Point>): Array<Point> {
-		/*
-		 * To sort the points obtain the sum and differences of each point's X and Y coordinates.
-		 * The top-left point has the smallest sum.
-		 * The top-right point has the smallest difference.
-		 * The bottom-right point has the largest sum.
-		 * The bottom-left point has the largest difference.
-		 *
-		 * Consider this grid (origin is 0/0, top-left), with four points.
-		 * 0 1 2 3 4 5 6 7 8 9
-		 * 1
-		 * 2             *
-		 * 3
-		 * 4   *
-		 * 5                 *
-		 * 6
-		 * 7       *
-		 *
-		 * x  y     sum    diff (y-x)
-		 * 2  4      6      2          Smallest sum, top-left
-		 * 7  2      9     -5          Smallest diff, top-right
-		 * 9  5     14     -3          Largest sum, bottom-right
-		 * 4  7     11      3          Largest diff, bottom-left
-	     */
-
-		var maxSum = Double.MIN_VALUE
-		var maxSumIdx = 0
-		var minSum = Double.MAX_VALUE
-		var minSumIdx = 0
-		var maxDiff = Double.MIN_VALUE
-		var maxDiffIdx = 0
-		var minDiff = Double.MAX_VALUE
-		var minDiffIdx = 0
+		var maxSum = Double.MIN_VALUE; var maxSumIdx = 0
+		var minSum = Double.MAX_VALUE; var minSumIdx = 0
+		var maxDiff = Double.MIN_VALUE; var maxDiffIdx = 0
+		var minDiff = Double.MAX_VALUE; var minDiffIdx = 0
 		for (i in points.indices) {
 			val sum = points[i].x + points[i].y
 			val diff = points[i].y - points[i].x
-			if (sum > maxSum) {
-				maxSum = sum
-				maxSumIdx = i
-			}
-			if (sum < minSum) {
-				minSum = sum
-				minSumIdx = i
-			}
-			if (diff > maxDiff) {
-				maxDiff = diff
-				maxDiffIdx = i
-			}
-			if (diff < minDiff) {
-				minDiff = diff
-				minDiffIdx = i
-			}
+			if (sum > maxSum) { maxSum = sum; maxSumIdx = i }
+			if (sum < minSum) { minSum = sum; minSumIdx = i }
+			if (diff > maxDiff) { maxDiff = diff; maxDiffIdx = i }
+			if (diff < minDiff) { minDiff = diff; minDiffIdx = i }
 		}
 		return arrayOf(points[minSumIdx], points[minDiffIdx], points[maxSumIdx], points[maxDiffIdx])
 	}
 
-	/**
-	 * Finds the contour of a sudoku board in an image. The board is assumed to be the contour that has the greatest area.
-	 *
-	 * @param image image to search.
-	 * @return [Mat] that contains the contour of the board in `image`, or `null` if no contours were found.
-	 */
-	private fun findSudokuBoardContour(image: Mat?): MatOfPoint2f? {
+	private fun findSudokuBoardContour(detectionGray: Mat?): MatOfPoint2f? {
 		val edges = Mat()
-		Imgproc.Canny(image, edges, 200.0, 255.0)
-
-		// Get the contours. If no contours are detectable then there's no board.
+		Imgproc.Canny(detectionGray, edges, 200.0, 255.0)
 		contours.clear()
 		Imgproc.findContours(edges, contours, Mat(), Imgproc.RETR_TREE, Imgproc.CHAIN_APPROX_SIMPLE)
-		if (contours.isEmpty()) {
-			return null
-		}
-
-		// Find the contour with the largest area.
-		var maxA = 0.0
-		var imax = 0
+		if (contours.isEmpty()) { edges.release(); return null }
+		var maxA = 0.0; var imax = 0
 		for (i in contours.indices) {
-			val contour: Mat = contours[i]
-			if (Geometry.contourArea(contour) > maxA) {
-				maxA = Geometry.contourArea(contour)
-				imax = i
-			}
+			val area = Geometry.contourArea(contours[i])
+			if (area > maxA) { maxA = area; imax = i }
 		}
-
-		// Approximate the contour to an equilateral
 		val c2f = MatOfPoint2f(*contours[imax].toArray())
 		val approx = MatOfPoint2f()
 		val perimeter = Geometry.arcLength(c2f, true)
-		Geometry.approxPolyDP(c2f, approx, 0.01 * perimeter, true)
+		Geometry.approxPolyDP(c2f, approx, 0.02 * perimeter, true)
+		edges.release(); c2f.release()
 		return approx
 	}
 
 	companion object {
-		private val TAG = SudokuScanActivity::class.java.simpleName
-
-		// True if the debug overlay should be shown
-		private const val SHOW_ADDITIONAL_DEBUG_COUNTERS_INFO = false
-
-		// Amount of padding (px) to add around the board image during perspective correction
-		const val PERSPECTIVE_CORRECTION_PADDING = 10
-
-		// Colors
-		val BLACK = Scalar(0.0, 0.0, 0.0)
+		private const val TAG = "SudokuScanActivity"
 		val RED = Scalar(255.0, 0.0, 0.0)
 		val GREEN = Scalar(0.0, 255.0, 0.0)
 		val DARK_GREEN = Scalar(0.0, 127.0, 0.0)
@@ -589,43 +372,57 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	}
 }
 
-internal fun Mat.printInValues(lastRecognizedBoard: Array<IntArray>) {
-	val grid = getGridInfo()
-	val textLocation = Point()
-	lastRecognizedBoard.forEachIndexed { row, cols ->
-		cols.forEachIndexed { col, value ->
+internal fun Mat.printInValuesScaled(lastRecognizedBoard: Array<IntArray>, fontScaleBase: Double, rotate90CW: Boolean = false) {
+	val targetMat = if (rotate90CW) {
+		val rotated = Mat()
+		Core.rotate(this, rotated, Core.ROTATE_90_COUNTERCLOCKWISE)
+		rotated
+	} else {
+		this
+	}
+
+	val grid = targetMat.getGridInfo()
+	for (row in 0 until SUDOKU_SIZE) {
+		for (col in 0 until SUDOKU_SIZE) {
+			val value = if (rotate90CW) {
+				// Map row/col from original upright board to the CCW rotated Mat
+				// Original(r, c) -> RotatedCCW: new_r = SUDOKU_SIZE - 1 - c, new_c = r
+				lastRecognizedBoard[col][SUDOKU_SIZE - 1 - row]
+			} else {
+				lastRecognizedBoard[row][col]
+			}
+
 			if (value != 0) {
-				val textSize = Imgproc.getTextSize("$value", Imgproc.FONT_HERSHEY_DUPLEX, 1.5, 2, null)
-				textLocation.x = grid.getColX(col + 0.5) - textSize.width / 2
-				textLocation.y = grid.getRowY(row + 0.5) + textSize.height / 2
-				Imgproc.putText(this, "$value", textLocation, Imgproc.FONT_HERSHEY_DUPLEX, 1.5, SudokuScanActivity.RED, 2)
+				val text = "$value"
+				val font = Imgproc.FONT_HERSHEY_DUPLEX
+				val fontScale = 1.5 * fontScaleBase
+				val thickness = (2 * fontScaleBase).toInt().coerceAtLeast(1)
+				val textSize = Imgproc.getTextSize(text, font, fontScale, thickness, null)
+				
+				val textLocation = Point(
+					grid.getColX(col + 0.5) - textSize.width / 2, 
+					grid.getRowY(row + 0.5) + textSize.height / 2
+				)
+				Imgproc.putText(targetMat, text, textLocation, font, fontScale, SudokuScanActivity.RED, thickness)
 			}
 		}
 	}
+
+	if (rotate90CW) {
+		Core.rotate(targetMat, this, Core.ROTATE_90_CLOCKWISE)
+		targetMat.release()
+	}
 }
 
-// Draws in rows and columns
 internal fun Mat.drawGrid(rows: Int, cols: Int, color: Scalar, thicknessDivisor: Int) {
 	val grid = getGridInfo()
-	val start = Point()
-	val end = Point()
-
-	// horizontal lines
-	start.x = grid.minX
-	end.x = grid.maxX
-	var thickness = ceil(grid.gridHeight / thicknessDivisor).toInt()
 	for (row in 0..rows) {
-		grid.getRowY(row.toDouble()).let { start.y = it; end.y = it }
-		Imgproc.line(this, start, end, color, thickness)
+		val y = grid.getRowY(row.toDouble())
+		Imgproc.line(this, Point(grid.minX, y), Point(grid.maxX, y), color, (grid.gridHeight / thicknessDivisor).toInt().coerceAtLeast(1))
 	}
-
-	// vertical lines
-	start.y = grid.minY
-	end.y = grid.maxY
-	thickness = ceil(grid.gridWidth / thicknessDivisor).toInt()
 	for (col in 0..cols) {
-		grid.getColX(col.toDouble()).let { start.x = it; end.x = it }
-		Imgproc.line(this, start, end, color, thickness)
+		val x = grid.getColX(col.toDouble())
+		Imgproc.line(this, Point(x, grid.minY), Point(x, grid.maxY), color, (grid.gridWidth / thicknessDivisor).toInt().coerceAtLeast(1))
 	}
 }
 
@@ -635,33 +432,21 @@ internal fun Mat.getGridInfo(): GridParams {
 		yPadding = height().toDouble() / 60
 		minX = xPadding
 		minY = yPadding
-		maxX = (width()).toDouble() - xPadding
-		maxY = (height()).toDouble() - yPadding
+		maxX = width().toDouble() - xPadding
+		maxY = height().toDouble() - yPadding
 		gridWidth = maxX - minX
 		gridHeight = maxY - minY
 		cellWidth = gridWidth / SUDOKU_SIZE
-		cellHeight = gridWidth / SUDOKU_SIZE
+		cellHeight = gridHeight / SUDOKU_SIZE
 	}
 }
 
 class GridParams {
-	var xPadding: Double = 0.0
-	var yPadding: Double = 0.0
-	var minX: Double = 0.0
-	var maxX: Double = 0.0
-	var minY: Double = 0.0
-	var maxY: Double = 0.0
-	var gridHeight: Double = 0.0
-	var gridWidth: Double = 0.0
-	var cellHeight: Double = 0.0
-	var cellWidth: Double = 0.0
-
+	var xPadding: Double = 0.0; var yPadding: Double = 0.0
+	var minX: Double = 0.0; var maxX: Double = 0.0
+	var minY: Double = 0.0; var maxY: Double = 0.0
+	var gridHeight: Double = 0.0; var gridWidth: Double = 0.0
+	var cellHeight: Double = 0.0; var cellWidth: Double = 0.0
 	fun getColX(col: Double): Double = minX + gridWidth * col / SUDOKU_SIZE
-
 	fun getRowY(row: Double): Double = minY + gridHeight * row / SUDOKU_SIZE
-	fun getRowColForXY(x: Int, y: Int): Pair<Int, Int> {
-		val row: Int = floor((y - yPadding) / cellHeight).toInt()
-		val col: Int = floor((x - xPadding) / cellWidth).toInt()
-		return row to col
-	}
 }
