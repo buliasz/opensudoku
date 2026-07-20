@@ -110,7 +110,7 @@ dependencies {
 
 	// dependencies needed for Sudoku scanning
 	implementation("org.opencv:opencv:5.0.0.1") // camera view
-	implementation("org.tensorflow:tensorflow-lite:2.16.1")
+	implementation("org.tensorflow:tensorflow-lite:2.17.0")
 
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.4.10")
 	testImplementation("io.kotest:kotest-assertions-core:6.2.2")
