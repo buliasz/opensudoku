@@ -75,7 +75,7 @@ android {
 	}
 
 	androidResources {
-		noCompress += "tflite"
+		noCompress += listOf("tflite", "traineddata")
 	}
 
 	lint {
