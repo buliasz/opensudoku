@@ -66,7 +66,6 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	private var bestCollection: SudokuBoard? = null
 	private var ocrCount = 0
 	private var frameCount = 0
-	private var showDebug = false
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -176,7 +175,9 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		isDuringOCR = false
 
 		compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
-		synchronized(this) { imageCorrected?.release(); imageCorrected = imageToCorrect }
+		synchronized(this) {
+			imageCorrected?.release(); imageCorrected = imageToCorrect
+		}
 		compositeDebugInfo(procRgba)
 		return finishFrame(procRgba, rgba, isPortrait, procGray)
 	}
@@ -300,24 +301,54 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	}
 
 	private fun compositeDebugInfo(background: Mat) {
-		val (imageToShow, grid) = synchronized(this) { Pair(imageCorrected?.clone(), lastGridParams) }
-		if (imageToShow == null || imageToShow.empty()) { imageToShow?.release(); return }
-		if (imageToShow.type() == CvType.CV_8UC1) Imgproc.cvtColor(imageToShow, imageToShow, Imgproc.COLOR_GRAY2BGRA)
+		val (outputImage, grid) = synchronized(this) {
+			Pair(imageCorrected?.clone(), lastGridParams)
+		}
+		if (outputImage == null || outputImage.empty()) {
+			outputImage?.release(); return
+		}
+
+		if (outputImage.type() == CvType.CV_8UC1) Imgproc.cvtColor(outputImage, outputImage, Imgproc.COLOR_GRAY2BGRA)
+
 		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) display?.rotation else (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
 		val isPortrait = rotation == Surface.ROTATION_0 || rotation == Surface.ROTATION_180
-		if (showDebug) {
-			val debugOverlay = Mat.zeros(imageToShow.size(), imageToShow.type())
-			debugOverlay.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 100, grid)
-			lastRecognizedBoard?.let { debugOverlay.printInValuesScaled(it, 1.0, isPortrait, grid) }
-			Core.addWeighted(imageToShow, 1.0, debugOverlay, 0.7, 0.0, imageToShow); debugOverlay.release()
-		}
-		val scale = background.height() * 0.4 / imageToShow.height()
+
+		val imageToShow: Mat
+		// One is like showDebug = false (cleaned digits)
+		val leftPart = outputImage.clone()
+
+		// Other is "just the recognition part" (red overlay on black background)
+		val rightPart = Mat.zeros(outputImage.size(), outputImage.type())
+		rightPart.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 100, grid)
+		lastRecognizedBoard?.let { rightPart.printInValuesScaled(it, 1.0, isPortrait, grid) }
+
+		val combined = Mat(outputImage.rows(), outputImage.cols() * 2, outputImage.type())
+		val leftSub = combined.submat(0, outputImage.rows(), 0, outputImage.cols())
+		leftPart.copyTo(leftSub); leftSub.release(); leftPart.release()
+
+		val rightSub = combined.submat(0, outputImage.rows(), outputImage.cols(), outputImage.cols() * 2)
+		rightPart.copyTo(rightSub); rightSub.release(); rightPart.release()
+
+		imageToShow = combined
+		outputImage.release()
+
+		val scale = min(background.height() * 0.4 / imageToShow.height(), background.width() * 0.9 / imageToShow.width())
 		val displayMat = Mat()
-		val dw = (imageToShow.width() * scale).coerceAtLeast(10.0)
-		val dh = (imageToShow.height() * scale).coerceAtLeast(10.0)
-		Imgproc.resize(imageToShow, displayMat, Size(dw, dh))
-		val sub = background.submat(0, min(background.rows(), displayMat.rows()), 0, min(background.cols(), displayMat.cols()))
-		Core.addWeighted(sub, 0.0, displayMat.submat(0, sub.rows(), 0, sub.cols()), 1.0, 0.0, sub); sub.release(); displayMat.release(); imageToShow.release()
+		val dw = (imageToShow.width() * scale).coerceAtLeast(10.0).toInt()
+		val dh = (imageToShow.height() * scale).coerceAtLeast(10.0).toInt()
+		Imgproc.resize(imageToShow, displayMat, Size(dw.toDouble(), dh.toDouble()))
+
+		val startX = (background.cols() - dw) / 2
+		val startY = background.rows() - dh - 50 // 50px padding from bottom
+		val endX = startX + dw
+		val endY = startY + dh
+
+		if (startX >= 0 && startY >= 0 && endX <= background.cols() && endY <= background.rows()) {
+			val sub = background.submat(startY, endY, startX, endX)
+			Core.addWeighted(sub, 0.5, displayMat, 0.5, 0.0, sub)
+			sub.release()
+		}
+		displayMat.release(); imageToShow.release()
 	}
 
 	private fun removePerspective(srcImage: Mat?, dstImage: Mat?, contour: MatOfPoint2f, targetSize: Double) {
@@ -370,7 +401,7 @@ internal fun Mat.printInValuesScaled(lastRecognizedBoard: Array<IntArray>, fontS
 		for (col in 0 until SUDOKU_SIZE) {
 			val value = if (rotate90CW) lastRecognizedBoard[col][SUDOKU_SIZE - 1 - row] else lastRecognizedBoard[row][col]
 			if (value != 0) {
-				val text = "$value"; val font = Imgproc.FONT_HERSHEY_DUPLEX; val fontScale = 1.5 * fontScaleBase; val thickness = (2 * fontScaleBase).toInt().coerceAtLeast(1)
+				val text = "$value"; val font = Imgproc.FONT_HERSHEY_DUPLEX; val fontScale = 2.2 * fontScaleBase; val thickness = (3 * fontScaleBase).toInt().coerceAtLeast(1)
 				val textSize = Imgproc.getTextSize(text, font, fontScale, thickness, null)
 				val textLocation = Point(grid.getColX(col + 0.5) - textSize.width / 2, grid.getRowY(row + 0.5) + textSize.height / 2)
 				Imgproc.putText(targetMat, text, textLocation, font, fontScale, SudokuScanActivity.RED, thickness)
