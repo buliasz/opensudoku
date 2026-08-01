@@ -41,6 +41,7 @@ import org.opencv.core.Mat
 import org.opencv.core.MatOfPoint
 import org.opencv.core.MatOfPoint2f
 import org.opencv.core.Point
+import org.opencv.core.Rect
 import org.opencv.core.Scalar
 import org.opencv.core.Size
 import org.opencv.geometry.Geometry
@@ -57,13 +58,15 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	private lateinit var digitRecognizer: DigitRecognizer
 	private lateinit var imageViewFinder: Mat
 	private var imageCorrected: Mat? = null
+	private var lastGridParams: GridParams? = null
 	private val contours: MutableList<MatOfPoint> = ArrayList()
 	private var isDuringOCR = false
-	private var lastRecognizedBoard: Array<IntArray>? = null
+	internal var lastRecognizedBoard: Array<IntArray>? = null
 	private var successfulRecognitionCount = 0
 	private var bestCollection: SudokuBoard? = null
 	private var ocrCount = 0
 	private var frameCount = 0
+	private var showDebug = false
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -110,9 +113,6 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 	override fun onCameraViewStarted(width: Int, height: Int) {
 		Log.i(TAG, "onCameraViewStarted: ${width}x${height}")
-		// No manual View transformation.
-
-		// Create viewfinder overlay. Matches camera buffer dimensions (landscape).
 		imageViewFinder = Mat.zeros(height, width, CvType.CV_8UC4)
 		val squareSide = min(width, height) * 0.8
 		val topLeft = Point((width - squareSide) / 2.0, (height - squareSide) / 2.0)
@@ -133,320 +133,270 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		val gray = inputFrame.gray()
 		frameCount++
 
-		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-			display?.rotation
-		} else {
-			@Suppress("DEPRECATION")
-			(getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
-		}
+		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) display?.rotation else (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
 		val isPortrait = rotation == Surface.ROTATION_0 || rotation == Surface.ROTATION_180
 
-		// Use upright Mat for everything in portrait
-		val procRgba = if (isPortrait) {
-			val rotated = Mat()
-			Core.rotate(rgba, rotated, Core.ROTATE_90_CLOCKWISE)
-			rotated
-		} else {
-			rgba
-		}
-
-		val procGray = if (isPortrait) {
-			val rotated = Mat()
-			Core.rotate(gray, rotated, Core.ROTATE_90_CLOCKWISE)
-			rotated
-		} else {
-			gray
-		}
+		val procRgba = if (isPortrait) { val r = Mat(); Core.rotate(rgba, r, Core.ROTATE_90_CLOCKWISE); r } else rgba
+		val procGray = if (isPortrait) { val r = Mat(); Core.rotate(gray, r, Core.ROTATE_90_CLOCKWISE); r } else gray
 
 		if (isDuringOCR) {
 			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
-			compositeDebugInfo(procRgba)
-			return finishFrame(procRgba, rgba, isPortrait, procGray)
+			compositeDebugInfo(procRgba); return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 		isDuringOCR = true
 
 		val boardContour = findSudokuBoardContour(procGray)
 		if (boardContour == null) {
 			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
-			compositeDebugInfo(procRgba)
-			isDuringOCR = false
-			return finishFrame(procRgba, rgba, isPortrait, procGray)
+			compositeDebugInfo(procRgba); isDuringOCR = false; return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 
-		// Draw on upright frame
-		val pts = MatOfPoint()
-		boardContour.convertTo(pts, CvType.CV_32S)
-		Imgproc.drawContours(procRgba, listOf(pts), 0, DARK_GREEN, 6)
+		val pts = MatOfPoint(); boardContour.convertTo(pts, CvType.CV_32S); Imgproc.drawContours(procRgba, listOf(pts), 0, DARK_GREEN, 6)
 
-		val targetSize = 450.0
+		val targetSize = 900.0 
 		val imageToCorrect = Mat(targetSize.toInt(), targetSize.toInt(), CvType.CV_8UC1)
-		removePerspective(procGray, imageToCorrect, boardContour)
+		removePerspective(procGray, imageToCorrect, boardContour, targetSize)
 
-		val grid = imageToCorrect.getGridInfo()
+		val refinedRect = findRefinedGridRect(imageToCorrect)
+		val grid = imageToCorrect.getGridInfo(refinedRect)
 		if (grid.gridWidth < 100 || grid.gridHeight < 100) {
 			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
-			compositeDebugInfo(procRgba)
-			isDuringOCR = false
-			imageToCorrect.release()
-			return finishFrame(procRgba, rgba, isPortrait, procGray)
+			compositeDebugInfo(procRgba); isDuringOCR = false; imageToCorrect.release(); return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 
-		Imgproc.threshold(imageToCorrect, imageToCorrect, 0.0, 255.0, Imgproc.THRESH_BINARY_INV + Imgproc.THRESH_OTSU)
-		val values = recognizeDigits(imageToCorrect)
+		Imgproc.adaptiveThreshold(imageToCorrect, imageToCorrect, 255.0, Imgproc.ADAPTIVE_THRESH_GAUSSIAN_C, Imgproc.THRESH_BINARY_INV, 11, 2.0)
+		
+		// Denoise
+		val k = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(2.0, 2.0))
+		Imgproc.morphologyEx(imageToCorrect, imageToCorrect, Imgproc.MORPH_OPEN, k); k.release()
+		
+		imageToCorrect.blankOutGrid(grid)
+		val values = recognizeDigits(imageToCorrect, grid)
 		analyzeOcrResult(values)
 		isDuringOCR = false
 
 		compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
-		synchronized(this) {
-			imageCorrected?.release()
-			imageCorrected = imageToCorrect
-		}
+		synchronized(this) { imageCorrected?.release(); imageCorrected = imageToCorrect }
 		compositeDebugInfo(procRgba)
-
 		return finishFrame(procRgba, rgba, isPortrait, procGray)
 	}
 
 	private fun finishFrame(procRgba: Mat, originalRgba: Mat, isPortrait: Boolean, procGray: Mat): Mat {
-		if (isPortrait) {
-			// CRITICAL: Return a Mat that matches the ORIGINAL Landscape dimensions to avoid crash
-			Core.rotate(procRgba, originalRgba, Core.ROTATE_90_COUNTERCLOCKWISE)
-			procRgba.release()
-			procGray.release()
-			return originalRgba
-		}
+		if (isPortrait) { Core.rotate(procRgba, originalRgba, Core.ROTATE_90_COUNTERCLOCKWISE); procRgba.release(); procGray.release(); return originalRgba }
 		return procRgba
 	}
 
 	private var uprightViewFinder: Mat? = null
 	private fun getUprightViewFinder(): Mat {
-		if (uprightViewFinder == null) {
-			uprightViewFinder = Mat()
-			Core.rotate(imageViewFinder, uprightViewFinder!!, Core.ROTATE_90_CLOCKWISE)
-		}
+		if (uprightViewFinder == null) { uprightViewFinder = Mat(); Core.rotate(imageViewFinder, uprightViewFinder!!, Core.ROTATE_90_CLOCKWISE) }
 		return uprightViewFinder!!
 	}
 
-	private fun recognizeDigits(image: Mat): Array<IntArray> {
+	private fun recognizeDigits(image: Mat, grid: GridParams): Array<IntArray> {
 		val values = Array(SUDOKU_SIZE) { IntArray(SUDOKU_SIZE) }
-		val cellWidth = image.width() / SUDOKU_SIZE
-		val cellHeight = image.height() / SUDOKU_SIZE
-		val padding = (cellWidth * 0.15).toInt()
+		val cleanBoard = Mat.zeros(image.size(), image.type())
+
+		val cellW = (grid.gridWidth / SUDOKU_SIZE)
+		val cellH = (grid.gridHeight / SUDOKU_SIZE)
+		val padW = (cellW * 0.18).toInt()
+		val padH = (cellH * 0.18).toInt()
+		
 		for (row in 0 until SUDOKU_SIZE) {
 			for (col in 0 until SUDOKU_SIZE) {
-				val x = col * cellWidth + padding
-				val y = row * cellHeight + padding
-				val w = cellWidth - 2 * padding
-				val h = cellHeight - 2 * padding
+				val x = (grid.getColX(col.toDouble()) + padW).toInt()
+				val y = (grid.getRowY(row.toDouble()) + padH).toInt()
+				val w = (cellW - 2 * padW).toInt()
+				val h = (cellH - 2 * padH).toInt()
+
 				if (x < 0 || y < 0 || x + w > image.width() || y + h > image.height()) continue
-				val cell = image.submat(y, y + h, x, x + w)
-				if (Core.countNonZero(cell) > (w * h * 0.05)) {
+				val rawCell = image.submat(y, y + h, x, x + w)
+				val cell = cleanCell(rawCell)
+
+				if (Core.countNonZero(cell) > (w * h * 0.015)) {
 					values[row][col] = digitRecognizer.classify(cell)
+					val target = cleanBoard.submat(y, y + h, x, x + w); cell.copyTo(target); target.release()
 				}
-				cell.release()
+				cell.release(); rawCell.release()
 			}
 		}
+		synchronized(this) { lastGridParams = grid; cleanBoard.copyTo(image) }; cleanBoard.release()
 		return values
 	}
 
-	private fun analyzeOcrResult(values: Array<IntArray>) {
-		ocrCount++
-		var numbersRecognized = 0
-		for (row in 0 until SUDOKU_SIZE) {
-			for (col in 0 until SUDOKU_SIZE) {
-				if (values[row][col] != 0) numbersRecognized++
+	private fun findRefinedGridRect(warpedGray: Mat): Rect {
+		val thresh = Mat()
+		Imgproc.adaptiveThreshold(warpedGray, thresh, 255.0, Imgproc.ADAPTIVE_THRESH_GAUSSIAN_C, Imgproc.THRESH_BINARY_INV, 11, 2.0)
+		val horizontal = thresh.clone(); val vertical = thresh.clone(); val scale = 20
+		val horizontalStructure = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(horizontal.cols() / scale.toDouble(), 1.0))
+		Imgproc.erode(horizontal, horizontal, horizontalStructure); Imgproc.dilate(horizontal, horizontal, horizontalStructure)
+		val verticalStructure = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(1.0, vertical.rows() / scale.toDouble()))
+		Imgproc.erode(vertical, vertical, verticalStructure); Imgproc.dilate(vertical, vertical, verticalStructure)
+		val grid = Mat(); Core.add(horizontal, vertical, grid)
+		val contoursList = ArrayList<MatOfPoint>(); Imgproc.findContours(grid, contoursList, Mat(), Imgproc.RETR_LIST, Imgproc.CHAIN_APPROX_SIMPLE)
+		var maxArea = 0.0; var bestRect = Rect(0, 0, warpedGray.cols(), warpedGray.rows())
+		for (contour in contoursList) {
+			val area = Geometry.contourArea(contour)
+			if (area > maxArea) {
+				val rect = Geometry.boundingRect(contour)
+				val aspect = rect.width.toDouble() / rect.height
+				if (aspect in 0.8..1.2 && rect.width > warpedGray.cols() * 0.4) { maxArea = area; bestRect = rect }
 			}
 		}
-		lastRecognizedBoard = values
-		if (numbersRecognized < 17) return
-		val board = fromArray(values, false)
-		if (!board.validateAllCells()) return
-		if (SudokuSolver.countSolutions(board, 2) != 1) return
-		successfulRecognitionCount++
-		if (board.valuesCount > (bestCollection?.valuesCount ?: 0)) {
-			bestCollection = board
+		thresh.release(); horizontal.release(); vertical.release(); grid.release()
+		return bestRect
+	}
+
+	private fun cleanCell(cell: Mat): Mat {
+		val labels = Mat(); val stats = Mat(); val centroids = Mat()
+		val nLabels = Imgproc.connectedComponentsWithStats(cell, labels, stats, centroids)
+		var bestLabel = -1; var maxArea = 0; val minArea = cell.width() * cell.height() * 0.02
+		for (i in 1 until nLabels) {
+			val area = stats.get(i, Imgproc.CC_STAT_AREA)[0].toInt()
+			val w = stats.get(i, Imgproc.CC_STAT_WIDTH)[0].toInt()
+			val h = stats.get(i, Imgproc.CC_STAT_HEIGHT)[0].toInt()
+			val x = stats.get(i, Imgproc.CC_STAT_LEFT)[0].toInt()
+			val y = stats.get(i, Imgproc.CC_STAT_TOP)[0].toInt()
+			
+			val centerX = x + w / 2.0; val centerY = y + h / 2.0
+			val isCentral = Math.abs(centerX - cell.width() / 2.0) < cell.width() * 0.22 &&
+					Math.abs(centerY - cell.height() / 2.0) < cell.height() * 0.22
+			
+			// Filter out frame remnants
+			val touchesBorder = x <= 0 || y <= 0 || (x + w) >= cell.width() || (y + h) >= cell.height()
+
+			if (isCentral && !touchesBorder && area > maxArea && area > minArea) {
+				maxArea = area
+				bestLabel = i
+			}
 		}
+		val cleaned = Mat.zeros(cell.size(), cell.type())
+		if (bestLabel != -1) Core.compare(labels, Scalar(bestLabel.toDouble()), cleaned, Core.CMP_EQ)
+		labels.release(); stats.release(); centroids.release(); return cleaned
+	}
+
+	private fun analyzeOcrResult(values: Array<IntArray>) {
+		ocrCount++; var recognized = 0
+		for (r in 0 until SUDOKU_SIZE) for (c in 0 until SUDOKU_SIZE) if (values[r][c] != 0) recognized++
+		lastRecognizedBoard = values
+		if (recognized < 17) return
+		val board = fromArray(values, false)
+		if (!board.validateAllCells() || SudokuSolver.countSolutions(board, 2) != 1) return
+		successfulRecognitionCount++
+		if (board.valuesCount > (bestCollection?.valuesCount ?: 0)) bestCollection = board
 		if (successfulRecognitionCount >= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
-			this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, bestCollection!!.serialize()))
-			finish()
+			this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, bestCollection!!.serialize())); finish()
 		}
 	}
 
 	private fun compositeViewFinder(background: Mat, viewFinder: Mat) {
 		if (background.size() != viewFinder.size()) return
 		Core.addWeighted(background, 0.5, viewFinder, 0.3, 0.0, background)
-		val y = (background.height() * 0.05).toInt()
-		val markerSize = 40
+		val y = (background.height() * 0.05).toInt(); val markerSize = 40
 		var x = background.width() / 2 - (NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS - 1) * markerSize * 2 / 2
 		for (i in 1..NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
-			val color = if (i <= successfulRecognitionCount) GREEN else RED
-			Imgproc.drawMarker(background, Point(x.toDouble(), y.toDouble()), color, Imgproc.MARKER_SQUARE, markerSize)
+			Imgproc.drawMarker(background, Point(x.toDouble(), y.toDouble()), if (i <= successfulRecognitionCount) GREEN else RED, Imgproc.MARKER_SQUARE, markerSize)
 			x += markerSize * 2
 		}
 	}
 
 	private fun compositeDebugInfo(background: Mat) {
-		val imageToShow = synchronized(this) { imageCorrected?.clone() } ?: return
-		if (imageToShow.empty()) { imageToShow.release(); return }
-		if (imageToShow.type() == CvType.CV_8UC1) {
-			Imgproc.cvtColor(imageToShow, imageToShow, Imgproc.COLOR_GRAY2BGRA)
-		}
-		
-		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-			display?.rotation
-		} else {
-			@Suppress("DEPRECATION")
-			(getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
-		}
+		val (imageToShow, grid) = synchronized(this) { Pair(imageCorrected?.clone(), lastGridParams) }
+		if (imageToShow == null || imageToShow.empty()) { imageToShow?.release(); return }
+		if (imageToShow.type() == CvType.CV_8UC1) Imgproc.cvtColor(imageToShow, imageToShow, Imgproc.COLOR_GRAY2BGRA)
+		val rotation = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) display?.rotation else (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.rotation
 		val isPortrait = rotation == Surface.ROTATION_0 || rotation == Surface.ROTATION_180
-
-		imageToShow.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 100)
-		lastRecognizedBoard?.let { imageToShow.printInValuesScaled(it, 1.0, isPortrait) }
-
+		if (showDebug) {
+			val debugOverlay = Mat.zeros(imageToShow.size(), imageToShow.type())
+			debugOverlay.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 100, grid)
+			lastRecognizedBoard?.let { debugOverlay.printInValuesScaled(it, 1.0, isPortrait, grid) }
+			Core.addWeighted(imageToShow, 1.0, debugOverlay, 0.7, 0.0, imageToShow); debugOverlay.release()
+		}
 		val scale = background.height() * 0.4 / imageToShow.height()
 		val displayMat = Mat()
-		Imgproc.resize(imageToShow, displayMat, Size(imageToShow.width() * scale, imageToShow.height() * scale))
-		
-		val rows = min(background.rows(), displayMat.rows())
-		val cols = min(background.cols(), displayMat.cols())
-		val sub = background.submat(0, rows, 0, cols)
-		val overlay = displayMat.submat(0, rows, 0, cols)
-		Core.addWeighted(sub, 0.0, overlay, 1.0, 0.0, sub)
-		overlay.release(); sub.release(); displayMat.release(); imageToShow.release()
+		val dw = (imageToShow.width() * scale).coerceAtLeast(10.0)
+		val dh = (imageToShow.height() * scale).coerceAtLeast(10.0)
+		Imgproc.resize(imageToShow, displayMat, Size(dw, dh))
+		val sub = background.submat(0, min(background.rows(), displayMat.rows()), 0, min(background.cols(), displayMat.cols()))
+		Core.addWeighted(sub, 0.0, displayMat.submat(0, sub.rows(), 0, sub.cols()), 1.0, 0.0, sub); sub.release(); displayMat.release(); imageToShow.release()
 	}
 
-	private fun removePerspective(srcImage: Mat?, dstImage: Mat?, contour: MatOfPoint2f) {
+	private fun removePerspective(srcImage: Mat?, dstImage: Mat?, contour: MatOfPoint2f, targetSize: Double) {
 		val cornerPoints = findCornerPoints(contour.toArray())
-		val targetSize = 450.0
-		val padding = 10.0
-		val rect = MatOfPoint2f(*cornerPoints)
-		val dst = MatOfPoint2f(
-			Point(padding, padding), Point(targetSize - padding, padding),
-			Point(targetSize - padding, targetSize - padding), Point(padding, targetSize - padding)
-		)
-		val transform = Geometry.getPerspectiveTransform(rect, dst)
-		Imgproc.warpPerspective(srcImage, dstImage, transform, Size(targetSize, targetSize))
-		rect.release(); dst.release(); transform.release()
+		val centerX = cornerPoints.map { it.x }.average(); val centerY = cornerPoints.map { it.y }.average()
+		val shrunkPoints = cornerPoints.map { p -> Point(p.x + (centerX - p.x) * 0.05, p.y + (centerY - p.y) * 0.05) }.toTypedArray()
+		val padding = targetSize / 60.0; val rect = MatOfPoint2f(*shrunkPoints); val dst = MatOfPoint2f(Point(padding, padding), Point(targetSize - padding, padding), Point(targetSize - padding, targetSize - padding), Point(padding, targetSize - padding))
+		val transform = Geometry.getPerspectiveTransform(rect, dst); Imgproc.warpPerspective(srcImage, dstImage, transform, Size(targetSize, targetSize)); rect.release(); dst.release(); transform.release()
 	}
 
 	private fun findCornerPoints(points: Array<Point>): Array<Point> {
-		var maxSum = Double.MIN_VALUE; var maxSumIdx = 0
-		var minSum = Double.MAX_VALUE; var minSumIdx = 0
-		var maxDiff = Double.MIN_VALUE; var maxDiffIdx = 0
-		var minDiff = Double.MAX_VALUE; var minDiffIdx = 0
+		var maxSum = Double.MIN_VALUE; var maxSumIdx = 0; var minSum = Double.MAX_VALUE; var minSumIdx = 0
+		var maxDiff = Double.MIN_VALUE; var maxDiffIdx = 0; var minDiff = Double.MAX_VALUE; var minDiffIdx = 0
 		for (i in points.indices) {
-			val sum = points[i].x + points[i].y
-			val diff = points[i].y - points[i].x
-			if (sum > maxSum) { maxSum = sum; maxSumIdx = i }
-			if (sum < minSum) { minSum = sum; minSumIdx = i }
-			if (diff > maxDiff) { maxDiff = diff; maxDiffIdx = i }
-			if (diff < minDiff) { minDiff = diff; minDiffIdx = i }
+			val sum = points[i].x + points[i].y; val diff = points[i].y - points[i].x
+			if (sum > maxSum) { maxSum = sum; maxSumIdx = i }; if (sum < minSum) { minSum = sum; minSumIdx = i }
+			if (diff > maxDiff) { maxDiff = diff; maxDiffIdx = i }; if (diff < minDiff) { minDiff = diff; minDiffIdx = i }
 		}
 		return arrayOf(points[minSumIdx], points[minDiffIdx], points[maxSumIdx], points[maxDiffIdx])
 	}
 
 	private fun findSudokuBoardContour(detectionGray: Mat?): MatOfPoint2f? {
-		val edges = Mat()
-		Imgproc.Canny(detectionGray, edges, 200.0, 255.0)
-		contours.clear()
-		Imgproc.findContours(edges, contours, Mat(), Imgproc.RETR_TREE, Imgproc.CHAIN_APPROX_SIMPLE)
+		val edges = Mat(); Imgproc.Canny(detectionGray, edges, 200.0, 255.0)
+		contours.clear(); Imgproc.findContours(edges, contours, Mat(), Imgproc.RETR_TREE, Imgproc.CHAIN_APPROX_SIMPLE)
 		if (contours.isEmpty()) { edges.release(); return null }
 		var maxA = 0.0; var imax = 0
-		for (i in contours.indices) {
-			val area = Geometry.contourArea(contours[i])
-			if (area > maxA) { maxA = area; imax = i }
-		}
-		val c2f = MatOfPoint2f(*contours[imax].toArray())
-		val approx = MatOfPoint2f()
-		val perimeter = Geometry.arcLength(c2f, true)
-		Geometry.approxPolyDP(c2f, approx, 0.02 * perimeter, true)
-		edges.release(); c2f.release()
-		return approx
+		for (i in contours.indices) { val area = Geometry.contourArea(contours[i]); if (area > maxA) { maxA = area; imax = i } }
+		val c2f = MatOfPoint2f(*contours[imax].toArray()); val approx = MatOfPoint2f()
+		Geometry.approxPolyDP(c2f, approx, 0.01 * Geometry.arcLength(c2f, true), true); edges.release(); c2f.release(); return approx
 	}
 
 	companion object {
 		private const val TAG = "SudokuScanActivity"
-		val RED = Scalar(255.0, 0.0, 0.0)
-		val GREEN = Scalar(0.0, 255.0, 0.0)
-		val DARK_GREEN = Scalar(0.0, 127.0, 0.0)
-		val WHITE = Scalar(255.0, 255.0, 255.0)
+		val RED = Scalar(255.0, 0.0, 0.0); val GREEN = Scalar(0.0, 255.0, 0.0); val DARK_GREEN = Scalar(0.0, 127.0, 0.0); val WHITE = Scalar(255.0, 255.0, 255.0)
 	}
 }
 
-internal fun Mat.printInValuesScaled(lastRecognizedBoard: Array<IntArray>, fontScaleBase: Double, rotate90CW: Boolean = false) {
-	val targetMat = if (rotate90CW) {
-		val rotated = Mat()
-		Core.rotate(this, rotated, Core.ROTATE_90_COUNTERCLOCKWISE)
-		rotated
-	} else {
-		this
+internal fun Mat.blankOutGrid(grid: GridParams) {
+	val thickness = (grid.gridWidth / 80.0).toInt().coerceAtLeast(2)
+	for (i in 0..SUDOKU_SIZE) {
+		Imgproc.line(this, Point(grid.getColX(i.toDouble()), grid.minY), Point(grid.getColX(i.toDouble()), grid.maxY), Scalar(0.0), thickness)
+		Imgproc.line(this, Point(grid.minX, grid.getRowY(i.toDouble())), Point(grid.maxX, grid.getRowY(i.toDouble())), Scalar(0.0), thickness)
 	}
+}
 
-	val grid = targetMat.getGridInfo()
+internal fun Mat.printInValuesScaled(lastRecognizedBoard: Array<IntArray>, fontScaleBase: Double, rotate90CW: Boolean = false, gridParams: GridParams? = null) {
+	val targetMat = if (rotate90CW) { val r = Mat(); Core.rotate(this, r, Core.ROTATE_90_COUNTERCLOCKWISE); r } else this
+	val grid = gridParams ?: targetMat.getGridInfo()
 	for (row in 0 until SUDOKU_SIZE) {
 		for (col in 0 until SUDOKU_SIZE) {
-			val value = if (rotate90CW) {
-				// Map row/col from original upright board to the CCW rotated Mat
-				// Original(r, c) -> RotatedCCW: new_r = SUDOKU_SIZE - 1 - c, new_c = r
-				lastRecognizedBoard[col][SUDOKU_SIZE - 1 - row]
-			} else {
-				lastRecognizedBoard[row][col]
-			}
-
+			val value = if (rotate90CW) lastRecognizedBoard[col][SUDOKU_SIZE - 1 - row] else lastRecognizedBoard[row][col]
 			if (value != 0) {
-				val text = "$value"
-				val font = Imgproc.FONT_HERSHEY_DUPLEX
-				val fontScale = 1.5 * fontScaleBase
-				val thickness = (2 * fontScaleBase).toInt().coerceAtLeast(1)
+				val text = "$value"; val font = Imgproc.FONT_HERSHEY_DUPLEX; val fontScale = 1.5 * fontScaleBase; val thickness = (2 * fontScaleBase).toInt().coerceAtLeast(1)
 				val textSize = Imgproc.getTextSize(text, font, fontScale, thickness, null)
-				
-				val textLocation = Point(
-					grid.getColX(col + 0.5) - textSize.width / 2, 
-					grid.getRowY(row + 0.5) + textSize.height / 2
-				)
+				val textLocation = Point(grid.getColX(col + 0.5) - textSize.width / 2, grid.getRowY(row + 0.5) + textSize.height / 2)
 				Imgproc.putText(targetMat, text, textLocation, font, fontScale, SudokuScanActivity.RED, thickness)
 			}
 		}
 	}
-
-	if (rotate90CW) {
-		Core.rotate(targetMat, this, Core.ROTATE_90_CLOCKWISE)
-		targetMat.release()
-	}
+	if (rotate90CW) { Core.rotate(targetMat, this, Core.ROTATE_90_CLOCKWISE); targetMat.release() }
 }
 
-internal fun Mat.drawGrid(rows: Int, cols: Int, color: Scalar, thicknessDivisor: Int) {
-	val grid = getGridInfo()
-	for (row in 0..rows) {
-		val y = grid.getRowY(row.toDouble())
-		Imgproc.line(this, Point(grid.minX, y), Point(grid.maxX, y), color, (grid.gridHeight / thicknessDivisor).toInt().coerceAtLeast(1))
-	}
-	for (col in 0..cols) {
-		val x = grid.getColX(col.toDouble())
-		Imgproc.line(this, Point(x, grid.minY), Point(x, grid.maxY), color, (grid.gridWidth / thicknessDivisor).toInt().coerceAtLeast(1))
-	}
+internal fun Mat.drawGrid(rows: Int, cols: Int, color: Scalar, thicknessDivisor: Int, gridParams: GridParams? = null) {
+	val grid = gridParams ?: getGridInfo()
+	for (row in 0..rows) Imgproc.line(this, Point(grid.minX, grid.getRowY(row.toDouble())), Point(grid.maxX, grid.getRowY(row.toDouble())), color, (grid.gridHeight / thicknessDivisor).toInt().coerceAtLeast(1))
+	for (col in 0..cols) Imgproc.line(this, Point(grid.getColX(col.toDouble()), grid.minY), Point(grid.getColX(col.toDouble()), grid.maxY), color, (grid.gridWidth / thicknessDivisor).toInt().coerceAtLeast(1))
 }
 
-internal fun Mat.getGridInfo(): GridParams {
+internal fun Mat.getGridInfo(rect: Rect? = null): GridParams {
 	return GridParams().apply {
-		xPadding = width().toDouble() / 60
-		yPadding = height().toDouble() / 60
-		minX = xPadding
-		minY = yPadding
-		maxX = width().toDouble() - xPadding
-		maxY = height().toDouble() - yPadding
-		gridWidth = maxX - minX
-		gridHeight = maxY - minY
-		cellWidth = gridWidth / SUDOKU_SIZE
-		cellHeight = gridHeight / SUDOKU_SIZE
+		if (rect != null) { minX = rect.x.toDouble(); minY = rect.y.toDouble(); maxX = (rect.x + rect.width).toDouble(); maxY = (rect.y + rect.height).toDouble() }
+		else { val p = width().toDouble() / 60; minX = p; minY = p; maxX = width().toDouble() - p; maxY = height().toDouble() - p }
+		gridWidth = maxX - minX; gridHeight = maxY - minY; cellWidth = gridWidth / SUDOKU_SIZE; cellHeight = gridHeight / SUDOKU_SIZE
 	}
 }
 
 class GridParams {
-	var xPadding: Double = 0.0; var yPadding: Double = 0.0
-	var minX: Double = 0.0; var maxX: Double = 0.0
-	var minY: Double = 0.0; var maxY: Double = 0.0
-	var gridHeight: Double = 0.0; var gridWidth: Double = 0.0
-	var cellHeight: Double = 0.0; var cellWidth: Double = 0.0
+	var minX: Double = 0.0; var maxX: Double = 0.0; var minY: Double = 0.0; var maxY: Double = 0.0
+	var gridHeight: Double = 0.0; var gridWidth: Double = 0.0; var cellHeight: Double = 0.0; var cellWidth: Double = 0.0
 	fun getColX(col: Double): Double = minX + gridWidth * col / SUDOKU_SIZE
 	fun getRowY(row: Double): Double = minY + gridHeight * row / SUDOKU_SIZE
 }
