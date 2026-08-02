@@ -33,4 +33,12 @@
 		opencv:camera_id="any"
 		tools:ignore="MissingClass"
 		/>
+
+	<Button
+		android:id="@+id/button_edit"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="bottom|end"
+		android:layout_margin="16dp"
+		android:text="@string/edit" />
 </FrameLayout>
