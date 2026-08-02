@@ -20,6 +20,7 @@ import android.util.Log
 import android.view.Surface
 import android.view.View
 import android.view.WindowManager
+import android.widget.Button
 import android.widget.Toast
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -87,6 +88,18 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		openCvCameraView = findViewById<CameraBridgeViewBase>(R.id.camera_view).apply {
 			visibility = View.VISIBLE
 			setCvCameraViewListener(this@SudokuScanActivity)
+		}
+		findViewById<Button>(R.id.button_edit).setOnClickListener {
+			synchronized(this) {
+				val board = lastRecognizedBoard?.let { fromArray(it, false) }
+				val boardToSave = board ?: bestCollection
+				if (boardToSave != null) {
+					this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, boardToSave.serialize()))
+					finish()
+				} else {
+					Toast.makeText(this, "No Sudoku recognized yet", Toast.LENGTH_SHORT).show()
+				}
+			}
 		}
 		digitRecognizer = DigitRecognizer(this)
 	}
@@ -278,14 +291,16 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	private fun analyzeOcrResult(values: Array<IntArray>) {
 		ocrCount++; var recognized = 0
 		for (r in 0 until SUDOKU_SIZE) for (c in 0 until SUDOKU_SIZE) if (values[r][c] != 0) recognized++
-		lastRecognizedBoard = values
+		synchronized(this) { lastRecognizedBoard = values }
 		if (recognized < 17) return
 		val board = fromArray(values, false)
 		if (!board.validateAllCells() || SudokuSolver.countSolutions(board, 2) != 1) return
-		successfulRecognitionCount++
-		if (board.valuesCount > (bestCollection?.valuesCount ?: 0)) bestCollection = board
-		if (successfulRecognitionCount >= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
-			this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, bestCollection!!.serialize())); finish()
+		synchronized(this) {
+			successfulRecognitionCount++
+			if (board.valuesCount > (bestCollection?.valuesCount ?: 0)) bestCollection = board
+			if (successfulRecognitionCount >= NUMBER_OF_REQUIRED_VALID_PUZZLE_RECOGNITIONS) {
+				this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, bestCollection!!.serialize())); finish()
+			}
 		}
 	}
 
@@ -301,8 +316,8 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	}
 
 	private fun compositeDebugInfo(background: Mat) {
-		val (outputImage, grid) = synchronized(this) {
-			Pair(imageCorrected?.clone(), lastGridParams)
+		val (outputImage, grid, recognizedBoard) = synchronized(this) {
+			Triple(imageCorrected?.clone(), lastGridParams, lastRecognizedBoard)
 		}
 		if (outputImage == null || outputImage.empty()) {
 			outputImage?.release(); return
@@ -320,7 +335,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		// Other is "just the recognition part" (red overlay on black background)
 		val rightPart = Mat.zeros(outputImage.size(), outputImage.type())
 		rightPart.drawGrid(SUDOKU_SIZE, SUDOKU_SIZE, RED, 100, grid)
-		lastRecognizedBoard?.let { rightPart.printInValuesScaled(it, 1.0, isPortrait, grid) }
+		recognizedBoard?.let { rightPart.printInValuesScaled(it, 1.0, isPortrait, grid) }
 
 		val combined = Mat(outputImage.rows(), outputImage.cols() * 2, outputImage.type())
 		val leftSub = combined.submat(0, outputImage.rows(), 0, outputImage.cols())
