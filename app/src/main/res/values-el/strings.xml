@@ -23,7 +23,7 @@
     <string name="with_mistakes">Με λάθη</string>
     <string name="with_hints">Με υποδείξεις</string>
     <string name="unsolved">Άλυτα</string>
-    <string name="not_started">Δεν έχουν ξεκινήσει</string>
+    <string name="not_started">Δεν έχει ξεκινήσει</string>
     <string name="last_played_at">Τελευταίο παιχνίδι %s</string>
     <string name="created_at">Δημιουργήθηκε %s</string>
     <string name="today_at_time">σήμερα στις %s</string>
@@ -450,4 +450,14 @@
     <string name="logs_saved">Τα αρχεία καταγραφής σφαλμάτων αποθηκεύτηκαν</string>
     <string name="operation_cancelled">Η λειτουργία ακυρώθηκε</string>
     <string name="could_not_find_any_puzzle_matching_the_criteria">Δεν βρέθηκε κανένα παζλ που να ανταποκρίνεται στα κριτήρια.</string>
+    <string name="edit">Επεξεργασία</string>
+    <string name="filter_and_also">Και μόνο</string>
+    <string name="experimental_features">Πειραματικά χαρακτηριστικά</string>
+    <string name="experimental_features_summary">Ενεργοποίηση πειραματικών χαρακτηριστικών που δεν έχουν ελεγχθεί πλήρως ή βρίσκονται ακόμα σε ανάπτυξη</string>
+    <string name="puzzle_info">Πληροφορίες Puzzle</string>
+    <string name="whats_new">Τι νέο υπάρχει</string>
+    <string name="theme_light">Φωτεινό</string>
+    <string name="theme_default">Σκοτεινό</string>
+    <string name="primary_color_title">Κύριο χρώμα</string>
+    <string name="select_primary_color">Επιλογή κύριου χρώματος</string>
 </resources>
