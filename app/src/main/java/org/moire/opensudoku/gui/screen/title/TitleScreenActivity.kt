@@ -27,6 +27,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.nextstep.StrategyIds
@@ -62,6 +65,20 @@ class TitleScreenActivity : ThemedActivity() {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.activity_title_screen)
+
+		val root = findViewById<View>(R.id.title_screen_root)
+		ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			val margin = (30 * resources.displayMetrics.density).toInt()
+			view.updatePadding(
+				left = systemBars.left + margin,
+				top = systemBars.top + margin,
+				right = systemBars.right + margin,
+				bottom = systemBars.bottom + margin
+			)
+			insets
+		}
+
 		resumeButton = findViewById(R.id.resume_button)
 		randomUnsolvedButton = findViewById(R.id.random_unsolved_button)
 		challengeButton = findViewById(R.id.challenge_button)

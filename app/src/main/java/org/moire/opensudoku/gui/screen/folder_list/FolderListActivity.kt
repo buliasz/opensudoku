@@ -29,6 +29,9 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
@@ -75,6 +78,18 @@ class FolderListActivity : ThemedActivity() {
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.folder_list)
+
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { view, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			view.updatePadding(
+				left = systemBars.left,
+				top = systemBars.top,
+				right = systemBars.right,
+				bottom = systemBars.bottom
+			)
+			insets
+		}
+
 		setTitle(R.string.folders)
 		setDefaultKeyMode(DEFAULT_KEYS_SHORTCUT)
 		findViewById<View>(R.id.get_more_puzzles_from_os1).setOnClickListener { openWebpage("https://opensudoku.moire.org/") }

@@ -20,11 +20,15 @@ import android.util.Log
 import android.view.Surface
 import android.view.View
 import android.view.WindowManager
+import android.graphics.Color
 import android.widget.Button
 import android.widget.Toast
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.updateLayoutParams
+import android.view.ViewGroup.MarginLayoutParams
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuBoard.Companion.SUDOKU_SIZE
@@ -72,6 +76,10 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	private var frameCount = 0
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
+		WindowCompat.setDecorFitsSystemWindows(window, false)
+		window.statusBarColor = Color.TRANSPARENT
+		window.navigationBarColor = Color.TRANSPARENT
+
 		super.onCreate(savedInstanceState)
 
 		if (!OpenCVLoader.initLocal()) {
@@ -83,6 +91,17 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 		this.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 		this.setContentView(R.layout.puzzle_scan)
+
+		val editButton = findViewById<Button>(R.id.button_edit)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.puzzle_scan_root)) { _, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			val margin = (16 * resources.displayMetrics.density).toInt()
+			editButton.updateLayoutParams<MarginLayoutParams> {
+				bottomMargin = systemBars.bottom + margin
+				rightMargin = systemBars.right + margin
+			}
+			insets
+		}
 
 		val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
 		windowInsetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
