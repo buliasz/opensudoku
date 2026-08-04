@@ -26,6 +26,9 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -56,6 +59,18 @@ class PuzzleEditActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 
 		setContentView(R.layout.sudoku_edit)
+
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root_layout)) { view, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			view.updatePadding(
+				left = systemBars.left,
+				top = systemBars.top,
+				right = systemBars.right,
+				bottom = systemBars.bottom
+			)
+			insets
+		}
+
 		val boardView = findViewById<SudokuBoardView>(R.id.board_view)
 
 		if (!viewModel.initialized) {

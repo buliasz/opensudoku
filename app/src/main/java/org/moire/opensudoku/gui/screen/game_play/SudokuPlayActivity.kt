@@ -28,6 +28,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -138,6 +141,18 @@ class SudokuPlayActivity : ThemedActivity() {
 		rootLayout = findViewById(R.id.play_root_layout)
 		sudokuBoard = findViewById(R.id.play_board_view)
 		imControlPanel = findViewById(R.id.input_methods)
+
+		ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			val screenPadding = viewModel.settings.screenBorderSize
+			view.updatePadding(
+				left = systemBars.left + screenPadding,
+				top = systemBars.top + screenPadding,
+				right = systemBars.right + screenPadding,
+				bottom = systemBars.bottom + screenPadding
+			)
+			insets
+		}
 
 		hintsQueue = HintsQueue(this)
 		gameTimer = GameTimerUpdater(::updateTime)
@@ -371,8 +386,6 @@ class SudokuPlayActivity : ThemedActivity() {
 	fun updateView() {
 		if (!isViewInitFinished) return
 		// read game settings
-		val screenPadding = viewModel.settings.screenBorderSize
-		rootLayout.setPadding(screenPadding, screenPadding, screenPadding, screenPadding)
 		fillInValidMarksEnabled = viewModel.settings.fillInMarksEnabled
 		bellEnabled = viewModel.settings.bellEnabled
 		ThemeUtils.applyConfiguredThemeToSudokuBoardView(sudokuBoard, this)
