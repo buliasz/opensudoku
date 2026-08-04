@@ -1,3 +1,11 @@
+**4.9**
+- Experimental Puzzle Scanning feature improvements (portrait scanning support, new 'Edit' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) \[Bart Uliasz\]
+- New 'with mistakes' and 'with hints' filter options \[Bart Uliasz\]
+- Improved primary color selection for custom themes \[Bart Uliasz\]
+- Full edge-to-edge support for all major screens \[Bart Uliasz\]
+- Updated targetSdk to 37 \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, Andreas Pettersson, hamburger2048\]
+
 **4.8**
 - New 'Puzzle info' option in game screen menu \[Bart Uliasz\]
 - New 'Experimental Functions' option in Settings \[Bart Uliasz\]
@@ -9,19 +17,19 @@
 - Performance improvements by caching SUID and solutions \[Bart Uliasz\]
 - Fixed database stability issues \[Bart Uliasz\]
 - Bugfixes and stability improvements \[Bart Uliasz, Rainer Popella\]
-- Existing translations updates \[Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella\]
+- Translations updates \[Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella\]
 
 **4.7**
 - New Puzzle Rating feature \[Rainer Popella\]
 - New feature to select fonts for digits \[Andras Porjesz\]
 - New translation to Greek! \[Michalis\]
 - Bugfixes/improvements \[Bart Uliasz\]
-- Existing translations updates \[大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia\]
+- Translations updates \[大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia\]
 
 **4.6**
 - New folders sorting feature \[Rainer Popella\]
 - Bugfixes/improvements \[Bart Uliasz\]
-- Existing translations updates \[大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella\]
+- Translations updates \[大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella\]
 
 **4.5**
 
@@ -36,7 +44,7 @@
 - Lots of bugfixes and improvements \[Bart Uliasz, Rainer Popella\]
 - New translation to Arabic! \[E2EEAES256\]
 - New translation to Galician! \[José M.\]
-- Existing translations updates \[AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit\]
+- Translations updates \[AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit\]
 
 **4.4**
 
@@ -61,7 +69,7 @@
 - Updated "About" and "What's new" dialogs. \[Bart Uliasz\]
 - New translation to Finnish! \[Joonas Reinholm\]
 - New translation to Tamil! \[தமிழ்நேரம் - anishprabu.t\]
-- Existing translations updates. \[Bart Uliasz, Ettore Atalan, Jens Persson, Óscar García Amor, Rainer Popella\]
+- Translations updates. \[Bart Uliasz, Ettore Atalan, Jens Persson, Óscar García Amor, Rainer Popella\]
 
 **4.2**
 
