@@ -20,12 +20,12 @@ plugins {
 
 android {
 	namespace = "org.moire.opensudoku"
-	compileSdk = 35
+	compileSdk = 37
 
 	defaultConfig {
 		applicationId = "org.moire.opensudoku"
 		minSdk = 26
-		targetSdk = 35
+		targetSdk = 37
 		versionCode = 20260713
 		versionName = "4.8.0"
 
@@ -97,24 +97,24 @@ tasks.withType<Test> {
 }
 
 dependencies {
-	implementation("androidx.preference:preference:1.2.1")
-	implementation("androidx.gridlayout:gridlayout:1.1.0")
-	implementation("com.google.android.material:material:1.14.0")
+	implementation(libs.preference)
+	implementation(libs.gridlayout)
+	implementation(libs.material)
 
 	// The original net.margaritov.preference.colorpicker.ColorPickerPreference does not work
 	// with androidx.preference.Preference.
 	// This fork does, but is not published to a repository, so use the module direct from
 	// GitHub. Gradle source dependencies do not support specifying a git ref or tag, so for
 	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
-	implementation("com.github.attenzione:android-ColorPickerPreference:1.2.1")
+	implementation(libs.android.colorpickerpreference)
 
 	// dependencies needed for Sudoku scanning
-	implementation("org.opencv:opencv:5.0.0.1") // camera view
-	implementation("org.tensorflow:tensorflow-lite:2.17.0")
+	implementation(libs.opencv) // camera view
+	implementation(libs.tensorflow.lite)
 
-	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5:2.4.10")
-	testImplementation("io.kotest:kotest-assertions-core:6.2.3")
+	testImplementation(libs.kotlin.test.junit5)
+	testImplementation(libs.kotest.assertions.core)
 
-	androidTestImplementation("androidx.test.ext:junit-ktx:1.3.0")
-	androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+	androidTestImplementation(libs.junit.ktx)
+	androidTestImplementation(libs.espresso.core)
 }
