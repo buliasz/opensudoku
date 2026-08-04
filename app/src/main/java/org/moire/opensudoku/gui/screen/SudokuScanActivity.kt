@@ -62,6 +62,9 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 	private var lastGridParams: GridParams? = null
 	private val contours: MutableList<MatOfPoint> = ArrayList()
 	private var isDuringOCR = false
+	private var lastBoardContour: MatOfPoint2f? = null
+	private var lastBoardContourVisual: MatOfPoint? = null
+	private var contourPersistence = 0
 	internal var lastRecognizedBoard: Array<IntArray>? = null
 	private var successfulRecognitionCount = 0
 	private var bestCollection: SudokuBoard? = null
@@ -137,6 +140,10 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		synchronized(this) {
 			imageCorrected?.release()
 			imageCorrected = null
+			lastBoardContour?.release()
+			lastBoardContour = null
+			lastBoardContourVisual?.release()
+			lastBoardContourVisual = null
 		}
 	}
 
@@ -151,23 +158,56 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 		val procRgba = if (isPortrait) { val r = Mat(); Core.rotate(rgba, r, Core.ROTATE_90_CLOCKWISE); r } else rgba
 		val procGray = if (isPortrait) { val r = Mat(); Core.rotate(gray, r, Core.ROTATE_90_CLOCKWISE); r } else gray
 
-		if (isDuringOCR) {
+		val boardContour = findSudokuBoardContour(procGray)
+		if (boardContour != null) {
+			val pts = MatOfPoint()
+			boardContour.convertTo(pts, CvType.CV_32S)
+			synchronized(this) {
+				lastBoardContour?.release()
+				lastBoardContourVisual?.release()
+				lastBoardContour = boardContour
+				lastBoardContourVisual = pts
+				contourPersistence = 10 // Stay for 10 frames
+			}
+		} else {
+			synchronized(this) {
+				contourPersistence--
+				if (contourPersistence <= 0) {
+					lastBoardContour?.release()
+					lastBoardContour = null
+					lastBoardContourVisual?.release()
+					lastBoardContourVisual = null
+				}
+			}
+		}
+
+		synchronized(this) {
+			if (contourPersistence > 0 && lastBoardContourVisual != null) {
+				Imgproc.drawContours(procRgba, listOf(lastBoardContourVisual), 0, DARK_GREEN, 6)
+			}
+		}
+
+		if (isDuringOCR || frameCount % 3 != 0) {
+			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
+			compositeDebugInfo(procRgba); return finishFrame(procRgba, rgba, isPortrait, procGray)
+		}
+
+		val currentContour = synchronized(this) { 
+			val c = lastBoardContour ?: return@synchronized null
+			val copy = MatOfPoint2f()
+			c.copyTo(copy)
+			copy
+		}
+		if (currentContour == null) {
 			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
 			compositeDebugInfo(procRgba); return finishFrame(procRgba, rgba, isPortrait, procGray)
 		}
 		isDuringOCR = true
 
-		val boardContour = findSudokuBoardContour(procGray)
-		if (boardContour == null) {
-			compositeViewFinder(procRgba, if (isPortrait) getUprightViewFinder() else imageViewFinder)
-			compositeDebugInfo(procRgba); isDuringOCR = false; return finishFrame(procRgba, rgba, isPortrait, procGray)
-		}
-
-		val pts = MatOfPoint(); boardContour.convertTo(pts, CvType.CV_32S); Imgproc.drawContours(procRgba, listOf(pts), 0, DARK_GREEN, 6)
-
 		val targetSize = 900.0 
 		val imageToCorrect = Mat(targetSize.toInt(), targetSize.toInt(), CvType.CV_8UC1)
-		removePerspective(procGray, imageToCorrect, boardContour, targetSize)
+		removePerspective(procGray, imageToCorrect, currentContour, targetSize)
+		currentContour.release()
 
 		val refinedRect = findRefinedGridRect(imageToCorrect)
 		val grid = imageToCorrect.getGridInfo(refinedRect)
@@ -224,13 +264,15 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 				if (x < 0 || y < 0 || x + w > image.width() || y + h > image.height()) continue
 				val rawCell = image.submat(y, y + h, x, x + w)
-				val cell = cleanCell(rawCell)
-
-				if (Core.countNonZero(cell) > (w * h * 0.015)) {
-					values[row][col] = digitRecognizer.classify(cell)
-					val target = cleanBoard.submat(y, y + h, x, x + w); cell.copyTo(target); target.release()
+				if (Core.countNonZero(rawCell) > (w * h * 0.01)) {
+					val cell = cleanCell(rawCell)
+					if (Core.countNonZero(cell) > (w * h * 0.015)) {
+						values[row][col] = digitRecognizer.classify(cell)
+						val target = cleanBoard.submat(y, y + h, x, x + w); cell.copyTo(target); target.release()
+					}
+					cell.release()
 				}
-				cell.release(); rawCell.release()
+				rawCell.release()
 			}
 		}
 		synchronized(this) { lastGridParams = grid; cleanBoard.copyTo(image) }; cleanBoard.release()

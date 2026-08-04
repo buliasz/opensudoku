@@ -32,6 +32,8 @@ import java.nio.channels.FileChannel
  */
 class DigitRecognizer(context: Context, modelName: String = "mnist.tflite") {
     private val interpreter: Interpreter
+    private val inputBuffer = ByteBuffer.allocateDirect(4 * 28 * 28).apply { order(ByteOrder.nativeOrder()) }
+    private val pixelData = ByteArray(28 * 28)
 
     init {
         val modelFile = loadModelFile(context, modelName)
@@ -100,12 +102,10 @@ class DigitRecognizer(context: Context, modelName: String = "mnist.tflite") {
         Imgproc.warpAffine(digit20, normalized, transMat, Size(28.0, 28.0))
         transMat.release()
 
-        val inputBuffer = ByteBuffer.allocateDirect(4 * 28 * 28)
-        inputBuffer.order(ByteOrder.nativeOrder())
-        for (rIdx in 0 until 28) {
-            for (cIdx in 0 until 28) {
-                inputBuffer.putFloat(normalized.get(rIdx, cIdx)[0].toFloat() / 255.0f)
-            }
+        inputBuffer.rewind()
+        normalized.get(0, 0, pixelData)
+        for (pixel in pixelData) {
+            inputBuffer.putFloat((pixel.toInt() and 0xFF) / 255.0f)
         }
 
         val output = Array(1) { FloatArray(10) }
