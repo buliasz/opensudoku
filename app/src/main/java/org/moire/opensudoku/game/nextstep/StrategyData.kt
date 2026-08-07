@@ -65,7 +65,6 @@ enum class StrategyLevelIds {
 				else -> NONE
 			}
 		}
-
 	}
 }
 
