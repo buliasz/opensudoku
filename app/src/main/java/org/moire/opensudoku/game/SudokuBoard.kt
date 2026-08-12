@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -28,6 +28,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	private lateinit var columns: Array<CellGroup>
 	private var isAllValidated = false
 	private var lastAllValid = false
+	private var batchUpdateCount = 0
 
 	var originalValues: String = ""
 		get() {
@@ -153,6 +154,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 * @return True if validation is successful.
 	 */
 	fun validateAllCells(): Boolean {
+		if (batchUpdateCount > 0) return true
 		if (isAllValidated) return lastAllValid
 		// first set all cells as valid
 		markAllCellsAsValid()
@@ -351,6 +353,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 * Notify all registered listeners that something has changed.
 	 */
 	fun onChange() {
+		if (batchUpdateCount > 0) return
 		isAllValidated = false
 		synchronized(changeListeners) {
 			for (listener in changeListeners) {
@@ -360,6 +363,24 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		if (isEditMode) {
 			originalValues = ""
 			solutionCount = -1
+		}
+	}
+
+	/**
+	 * Starts a batch update. During a batch update, [onChange] calls are ignored
+	 * and [validateAllCells] is skipped.
+	 */
+	fun beginBatchUpdate() {
+		batchUpdateCount++
+	}
+
+	/**
+	 * Ends a batch update. If this was the last nested batch update, [onChange] is called.
+	 */
+	fun endBatchUpdate() {
+		batchUpdateCount--
+		if (batchUpdateCount == 0) {
+			onChange()
 		}
 	}
 

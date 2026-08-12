@@ -78,20 +78,24 @@ class CommandStack(private val board: SudokuBoard) {
 	fun undoToCheckpoint() {
 		if (isEmpty) return
 
+		board.beginBatchUpdate()
 		var c: AbstractCommand
 		do {
 			c = pop()
 			c.undo()
 		} while (!isEmpty && commandStack.peek() !is CheckpointCommand)
+		board.endBatchUpdate()
 
 		board.validateAllCells()
 	}
 
 	fun undoToSolvableState() {
 		require(board.solutionCount == 1) { "This puzzle has " + board.solutionCount + " solutions" }
+		board.beginBatchUpdate()
 		while (!isEmpty && board.hasMistakes) {
 			undo()
 		}
+		board.endBatchUpdate()
 		board.validateAllCells()
 	}
 

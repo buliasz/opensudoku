@@ -97,6 +97,7 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 	 */
 	var value: Int = value
 		set(value) {
+			if (field == value) return
 			@Suppress("HardCodedStringLiteral")
 			require(value in 0..9) { "Value must be between 0-9." }
 			field = value
@@ -108,6 +109,7 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 	 */
 	var color: Int = 0
 		set(value) {
+			if (field == value) return
 			@Suppress("HardCodedStringLiteral")
 			require(value in 0..9) { "Color index must be between 0-9." }
 			field = value
@@ -119,6 +121,7 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 	 */
 	var primaryMarks: CellMarks = primaryMark
 		set(newValue) {
+			if (field == newValue) return
 			field = newValue
 			onChange()
 		}
@@ -128,6 +131,7 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
 	 */
 	var secondaryMarks: CellMarks = secondaryMark
 		set(newValue) {
+			if (field == newValue) return
 			field = newValue
 			onChange()
 		}
