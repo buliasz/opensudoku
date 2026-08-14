@@ -30,6 +30,9 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	private var lastAllValid = false
 	private var batchUpdateCount = 0
 
+	private var valuesUseCountCache: Array<Int>? = null
+	private var valuesCountCache: Int? = null
+
 	var originalValues: String = ""
 		get() {
 			if (isEditMode) field = serialize(DATA_VERSION_PLAIN) // in edit mode update always
@@ -206,6 +209,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 * and sector. This is a destructive operation in that the existing marks are overwritten.
 	 */
 	fun fillInPrimaryMarks() {
+		beginBatchUpdate()
 		cells.forEach { row ->
 			row.forEach { cell ->
 				cell.run {
@@ -218,6 +222,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 				}
 			}
 		}
+		endBatchUpdate()
 	}
 
 	/**
@@ -225,6 +230,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 * This is a destructive operation in that the existing main marks are overwritten.
 	 */
 	fun fillInPrimaryMarksWithAllValues() {
+		beginBatchUpdate()
 		cells.forEach { row ->
 			row.forEach { cell ->
 				cell.primaryMarks = CellMarks()
@@ -233,12 +239,14 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 				}
 			}
 		}
+		endBatchUpdate()
 	}
 
 	fun removeMarksForChangedCell(cell: Cell, number: Int) {
 		if (number < 1 || number > 9) {
 			return
 		}
+		beginBatchUpdate()
 		val cells: MutableList<Cell> = ArrayList()
 		cells.addAll(listOf(*(cell.row ?: return).cells))
 		cells.addAll(listOf(*(cell.column ?: return).cells))
@@ -247,6 +255,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 			c.primaryMarks = c.primaryMarks.removeNumber(number)
 			c.secondaryMarks = c.secondaryMarks.removeNumber(number)
 		}
+		endBatchUpdate()
 	}
 
 	/**
@@ -255,12 +264,14 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 */
 	val valuesUseCount: Array<Int>
 		get() {
+			valuesUseCountCache?.let { return it }
 			val valuesUseCount = Array(SUDOKU_SIZE + 1) { 0 }
 			cells.forEach { row ->
 				row.forEach { cell ->
 					valuesUseCount[cell.value] += 1
 				}
 			}
+			valuesUseCountCache = valuesUseCount
 			return valuesUseCount
 		}
 
@@ -270,6 +281,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	 */
 	val valuesCount: Int
 		get() {
+			valuesCountCache?.let { return it }
 			var valuesCount = 0
 			cells.forEach { row ->
 				row.forEach { cell ->
@@ -278,6 +290,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 					}
 				}
 			}
+			valuesCountCache = valuesCount
 			return valuesCount
 		}
 
@@ -355,6 +368,8 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 	fun onChange() {
 		if (batchUpdateCount > 0) return
 		isAllValidated = false
+		valuesUseCountCache = null
+		valuesCountCache = null
 		synchronized(changeListeners) {
 			for (listener in changeListeners) {
 				listener()

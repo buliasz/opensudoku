@@ -59,6 +59,28 @@ class SudokuBoardBatchUpdateTest {
         // Expectation: only 1 notification for the entire batch.
         onChangeCount shouldBe 1
         
-        println("onChangeCount before fix: $onChangeCount")
+        println("onChangeCount after fix: $onChangeCount")
+    }
+
+    @Test
+    fun `should only trigger one notification for complex individual commands`() {
+        val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val board = SudokuBoard.fromString(puzzle, false)
+        val commandStack = CommandStack(board)
+        
+        var onChangeCount = 0
+        board.ensureOnChangeListener { onChangeCount++ }
+
+        // A command that modifies many cells: fillInPrimaryMarks()
+        // We'll simulate this with a custom command if needed, but fillInPrimaryMarks() itself
+        // is now wrapped in begin/end batch updates.
+        
+        onChangeCount = 0
+        board.fillInPrimaryMarks()
+        onChangeCount shouldBe 1
+
+        onChangeCount = 0
+        board.fillInPrimaryMarksWithAllValues()
+        onChangeCount shouldBe 1
     }
 }
