@@ -48,14 +48,14 @@
 		<item name="colorSurfaceVariant">@android:color/transparent</item> <!-- transparent disables even/non-even difference -->
 
 		<!-- Cell coloring custom colors -->
-		<item name="colorValue1">#fcebeb</item>
-		<item name="colorValue2">#fcf4eb</item>
-		<item name="colorValue3">#fcfceb</item>
-		<item name="colorValue4">#ebfceb</item>
-		<item name="colorValue5">#ebfcfc</item>
-		<item name="colorValue6">#ebf4fc</item>
-		<item name="colorValue7">#ebebfc</item>
-		<item name="colorValue8">#f4ebfc</item>
-		<item name="colorValue9">#fcebfc</item>
+		<item name="colorValue1">#FFC0C0</item>
+		<item name="colorValue2">#FFEDB2</item>
+		<item name="colorValue3">#FEFFD2</item>
+		<item name="colorValue4">#D8FFD8</item>
+		<item name="colorValue5">#D2FFFF</item>
+		<item name="colorValue6">#D2EBFF</item>
+		<item name="colorValue7">#DAD2FF</item>
+		<item name="colorValue8">#F0D2FF</item>
+		<item name="colorValue9">#FFB0FF</item>
 	</style>
 </resources>
