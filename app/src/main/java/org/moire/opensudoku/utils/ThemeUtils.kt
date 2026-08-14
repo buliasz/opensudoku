@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2009-2025 by Open Sudoku authors.
+ * Copyright (C) 2009-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -275,7 +275,7 @@ object ThemeUtils {
 			isFocusable = false
 			// This provides a sample of an in-progress game that will demonstrate all of the possible scenarios that
 			// have different theme colors applied to them.
-			board = SudokuBoard.deserialize(
+			val boardData = SudokuBoard.deserialize(
 				"version: 4\n" +
 						"9|32|0|0|0|42|10|1|3|0|0|1|0|2|2|1|7|0|0|0|5|32|0|1|0|40|8|1|8|0|0|0|1|0|0|1|" +
 						"5|32|0|0|0|42|10|1|8|0|0|1|0|6|2|1|1|0|0|0|0|36|32|1|0|40|8|1|7|0|0|0|9|0|0|1|" +
@@ -288,6 +288,20 @@ object ThemeUtils {
 						"3|65|1|1|5|0|0|0|6|0|0|0|0|129|128|1|9|128|0|1|0|65|64|1|0|192|128|1|4|0|0|1|2|192|0|1|",
 				false
 			).first
+
+			if (GameSettings(context).isCellColoringExperimentalEnabled) {
+				var colorIndex = 1
+				for (r in 3..5) {
+					for (c in 6..8) {
+						val cell = boardData.getCell(r, c)
+						cell.color = colorIndex++
+						cell.value = 0
+						cell.isEditable = true
+					}
+				}
+			}
+
+			board = boardData
 			board.validateAllCells()
 			moveCellSelectionTo(2, 1)
 			touchedCell = boardView.board.getCell(1, 3)
