@@ -54,25 +54,33 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 	internal var highlightedValue = 0
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var highlightDirectlyWrongValues = false
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var highlightIndirectlyWrongValues = false
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
 	internal var sameValueHighlightMode = SameValueHighlightMode.NONE
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var doubleMarksMode: DoubleMarksMode = DoubleMarksMode.WITH_CORNER
 	internal var isEvenBoxColoringEnabled: Boolean = true
