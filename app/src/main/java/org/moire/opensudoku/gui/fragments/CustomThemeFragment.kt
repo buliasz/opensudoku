@@ -99,13 +99,14 @@ open class CustomThemeFragment(val isLightTheme: Boolean) : PreferenceFragmentCo
 	}
 
 	private fun updateBaseThemePreference(preference: ThemeColorPreference, themeKey: String?) {
-		if (themeKey != null) {
-			val themeWrapper = ContextThemeWrapper(requireContext(), Themes.getStyleResId(themeKey))
-			val colorPrimary = ThemeUtils.getContextThemeColor(themeWrapper, android.R.attr.colorPrimary)
-			preference.setPreviewColor(colorPrimary)
+		val themeResId = if (themeKey != null) {
+			Themes.getStyleResId(themeKey)
 		} else {
-			preference.setPreviewColor(Color.TRANSPARENT)
+			ThemeUtils.findClosestStyle(requireContext(), isLightTheme)
 		}
+		val themeWrapper = ContextThemeWrapper(requireContext(), themeResId)
+		val colorPrimary = ThemeUtils.getContextThemeColor(themeWrapper, android.R.attr.colorPrimary)
+		preference.setPreviewColor(colorPrimary)
 	}
 
 	private fun setDefaultColorsIfNotSaved(preferenceGroup: PreferenceGroup) {
