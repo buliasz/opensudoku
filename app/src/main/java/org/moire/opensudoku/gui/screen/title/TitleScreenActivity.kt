@@ -73,7 +73,8 @@ class TitleScreenActivity : ThemedActivity() {
 		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
 		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-			val margin = (30 * resources.displayMetrics.density).toInt()
+			val isLandscape = resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+			val margin = (if (isLandscape) 16 else 30) * resources.displayMetrics.density.toInt()
 			appBarLayout.updatePadding(
 				left = systemBars.left,
 				top = systemBars.top,
