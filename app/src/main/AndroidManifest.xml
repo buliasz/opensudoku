@@ -47,6 +47,7 @@
 			android:name=".gui.screen.title.TitleScreenActivity"
 			android:exported="true"
 			android:screenOrientation="fullUser"
+			android:theme="@style/AppTheme.NoActionBar"
 			>
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>
@@ -54,12 +55,19 @@
 				<category android:name="android.intent.category.LAUNCHER"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".gui.screen.folder_list.FolderListActivity"/>
-		<activity android:name=".gui.screen.puzzle_list.PuzzleListActivity"/>
+		<activity
+			android:name=".gui.screen.folder_list.FolderListActivity"
+			android:theme="@style/AppTheme.NoActionBar"
+			/>
+		<activity
+			android:name=".gui.screen.puzzle_list.PuzzleListActivity"
+			android:theme="@style/AppTheme.NoActionBar"
+			/>
 		<activity
 			android:name=".gui.screen.puzzle_edit.PuzzleEditActivity"
 			android:exported="false"
 			android:label="@string/edit_puzzle"
+			android:theme="@style/AppTheme.NoActionBar"
 			>
 			<intent-filter>
 				<action android:name="android.intent.action.INSERT"/>
@@ -69,7 +77,8 @@
 			</intent-filter>
 		</activity>
 		<activity android:name=".gui.importing.PuzzleImportActivity"
-			android:exported="true">
+			android:exported="true"
+			android:theme="@style/AppTheme.NoActionBar">
 			<intent-filter>
 				<category android:name="android.intent.category.DEFAULT"/>
 				<category android:name="android.intent.category.BROWSABLE"/>
@@ -110,9 +119,14 @@
 				<data android:mimeType="*/*"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".gui.exporting.PuzzleExportActivity"/>
-		<activity android:name=".gui.rating.PuzzleRatingActivity"/>
-		<activity android:name=".gui.screen.game_play.SudokuPlayActivity"/>
+		<activity android:name=".gui.exporting.PuzzleExportActivity"
+			android:theme="@style/AppTheme.NoActionBar"/>
+		<activity android:name=".gui.rating.PuzzleRatingActivity"
+			android:theme="@style/AppTheme.NoActionBar"/>
+		<activity
+			android:name=".gui.screen.game_play.SudokuPlayActivity"
+			android:theme="@style/AppTheme.NoActionBar"
+			/>
 		<activity
 			android:name=".gui.screen.SudokuScanActivity"
 			android:label="@string/scan_puzzle"

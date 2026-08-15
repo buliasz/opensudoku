@@ -14,7 +14,7 @@
 <resources>
 	<style name="AppTheme" parent="AppThemeCommon" />
 
-	<style name="AppThemeCommon" parent="Theme.Material3.DayNight">
+	<style name="AppThemeCommon" parent="Theme.Material3.DayNight.NoActionBar">
 		<!-- all modes overrides -->
 		<!-- colorPrimary: is defined in each theme, it is also used for example for selected theme indicator -->
 		<item name="colorSecondary">?attr/colorPrimary</item> <!-- e.g. settings section titles -->
@@ -43,6 +43,9 @@
 		<item name="colorValue7">#DAD2FF</item>
 		<item name="colorValue8">#F0D2FF</item>
 		<item name="colorValue9">#FFB0FF</item>
+
+		<item name="windowActionBar">false</item>
+		<item name="windowNoTitle">true</item>
 	</style>
 
 	<style name="myCustomMenuTextAppearance" parent="@android:style/TextAppearance.Widget.IconMenu.Item">

@@ -79,11 +79,19 @@ class FolderListActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.folder_list)
 
-		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { view, insets ->
+		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-			view.updatePadding(
+			appBarLayout.updatePadding(
 				left = systemBars.left,
 				top = systemBars.top,
+				right = systemBars.right
+			)
+			findViewById<View>(R.id.folder_list_recycler).updatePadding(
+				left = systemBars.left,
 				right = systemBars.right,
 				bottom = systemBars.bottom
 			)

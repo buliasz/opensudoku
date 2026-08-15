@@ -66,13 +66,22 @@ class TitleScreenActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.activity_title_screen)
 
-		val root = findViewById<View>(R.id.title_screen_root)
-		ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+
+		val content = findViewById<View>(R.id.title_screen_content)
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 			val margin = (30 * resources.displayMetrics.density).toInt()
-			view.updatePadding(
+			appBarLayout.updatePadding(
+				left = systemBars.left,
+				top = systemBars.top,
+				right = systemBars.right
+			)
+			content.updatePadding(
 				left = systemBars.left + margin,
-				top = systemBars.top + margin,
+				top = margin,
 				right = systemBars.right + margin,
 				bottom = systemBars.bottom + margin
 			)
@@ -237,6 +246,7 @@ class TitleScreenActivity : ThemedActivity() {
 	private fun updateView() {
 		setupResumeAndRandomButton()
 		setupChallengeButton()
+		invalidateOptionsMenu()
 	}
 
 	private fun saveLogs() {
