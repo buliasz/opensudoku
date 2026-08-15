@@ -12,7 +12,7 @@
   -->
 
 <resources>
-    <style name="AppTheme.Ruby">
+    <style name="AppTheme.Ruby" parent="AppThemeCommon">
         <!-- Grid lines (sector and cell) -->
         <item name="colorOutline">#dd191d</item>
 

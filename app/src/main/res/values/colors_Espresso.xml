@@ -12,7 +12,7 @@
   -->
 
 <resources>
-    <style name="AppTheme.Espresso">
+    <style name="AppTheme.Espresso" parent="AppThemeCommon">
         <!-- Grid lines (sector and cell) -->
         <item name="colorOutline">#432712</item>
 

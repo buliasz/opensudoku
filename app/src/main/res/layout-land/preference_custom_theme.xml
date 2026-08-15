@@ -20,6 +20,7 @@
 	android:orientation="horizontal"
 	android:weightSum="2"
 	android:padding="16dp"
+	android:background="?attr/colorSurface"
 	>
 
 	<androidx.constraintlayout.widget.ConstraintLayout
