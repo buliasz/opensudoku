@@ -15,6 +15,7 @@ package org.moire.opensudoku.gui.fragments
 
 import android.app.Dialog
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -65,6 +66,18 @@ class BaseThemeColorFragment : DialogFragment() {
 			.setView(view)
 			.setNegativeButton(android.R.string.cancel, null)
 			.create()
+	}
+
+	override fun onStart() {
+		super.onStart()
+		if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+			dialog?.window?.let { window ->
+				val params = window.attributes
+				params.width = (resources.displayMetrics.widthPixels * 0.9).toInt()
+				params.height = (resources.displayMetrics.heightPixels * 0.95).toInt()
+				window.attributes = params
+			}
+		}
 	}
 
 	private data class ThemeItem(val key: String, val color: Int, val hue: Float)

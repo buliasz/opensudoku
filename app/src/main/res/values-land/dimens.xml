@@ -14,4 +14,5 @@
 
 <resources>
 	<dimen name="color_button_size">48dp</dimen>
+	<dimen name="color_item_padding">2dp</dimen>
 </resources>
