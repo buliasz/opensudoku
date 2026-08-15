@@ -138,16 +138,26 @@ class SudokuPlayActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 
 		setContentView(R.layout.sudoku_play)
+
+		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
 		rootLayout = findViewById(R.id.play_root_layout)
 		sudokuBoard = findViewById(R.id.play_board_view)
 		imControlPanel = findViewById(R.id.input_methods)
 
-		ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, insets ->
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 			val screenPadding = viewModel.settings.screenBorderSize
-			view.updatePadding(
+			appBarLayout.updatePadding(
+				left = systemBars.left,
+				top = systemBars.top,
+				right = systemBars.right
+			)
+			rootLayout.updatePadding(
 				left = systemBars.left + screenPadding,
-				top = systemBars.top + screenPadding,
 				right = systemBars.right + screenPadding,
 				bottom = systemBars.bottom + screenPadding
 			)
@@ -490,6 +500,10 @@ class SudokuPlayActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == android.R.id.home) {
+			onBackPressedDispatcher.onBackPressed()
+			return true
+		}
 		if (!isViewInitFinished) return super.onOptionsItemSelected(item)
 
 		when (item.itemId) {

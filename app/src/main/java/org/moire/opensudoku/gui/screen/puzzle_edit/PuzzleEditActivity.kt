@@ -21,6 +21,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -60,11 +61,24 @@ class PuzzleEditActivity : ThemedActivity() {
 
 		setContentView(R.layout.sudoku_edit)
 
-		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root_layout)) { view, insets ->
+		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root_layout)) { _, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-			view.updatePadding(
+			appBarLayout.updatePadding(
 				left = systemBars.left,
 				top = systemBars.top,
+				right = systemBars.right
+			)
+			findViewById<View>(R.id.board_view).updatePadding(
+				left = systemBars.left,
+				right = systemBars.right
+			)
+			findViewById<View>(R.id.input_methods).updatePadding(
+				left = systemBars.left,
 				right = systemBars.right,
 				bottom = systemBars.bottom
 			)
@@ -176,6 +190,10 @@ class PuzzleEditActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == android.R.id.home) {
+			onBackPressedDispatcher.onBackPressed()
+			return true
+		}
 		when (item.itemId) {
 			OptionsMenuItems.COPY.id -> {
 				copyToClipboard()
