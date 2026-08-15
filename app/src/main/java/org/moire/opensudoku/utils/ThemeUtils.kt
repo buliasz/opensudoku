@@ -310,13 +310,13 @@ object ThemeUtils {
 		}
 	}
 
-	fun findClosestStyle(activity: Activity, isLightTheme: Boolean): Int {
+	fun findClosestStyle(context: Context, isLightTheme: Boolean): Int {
 		var minDifference = Float.MAX_VALUE
 		var closestTheme = Themes.OPENSUDOKU
 		var difference: Float
 		for (theme in Themes.entries) {
 			if (theme.isLight != isLightTheme) continue
-			difference = getThemeDistance(activity, theme, isLightTheme)
+			difference = getThemeDistance(context, theme, isLightTheme)
 			if (difference < minDifference) {
 				minDifference = difference
 				closestTheme = theme
