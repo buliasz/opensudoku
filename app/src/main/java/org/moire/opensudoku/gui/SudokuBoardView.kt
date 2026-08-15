@@ -605,33 +605,15 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		val heightSize = MeasureSpec.getSize(heightMeasureSpec)
 		var width: Int
 		var height: Int
-		if (widthMode == MeasureSpec.EXACTLY) {
+		if (widthMode == MeasureSpec.EXACTLY || widthMode == MeasureSpec.AT_MOST) {
 			width = widthSize
 		} else {
 			width = DEFAULT_BOARD_SIZE
-			if (widthMode == MeasureSpec.AT_MOST && width > widthSize) {
-				width = widthSize
-			}
 		}
-		if (heightMode == MeasureSpec.EXACTLY) {
+		if (heightMode == MeasureSpec.EXACTLY || heightMode == MeasureSpec.AT_MOST) {
 			height = heightSize
 		} else {
 			height = DEFAULT_BOARD_SIZE
-			if (heightMode == MeasureSpec.AT_MOST && height > heightSize) {
-				height = heightSize
-			}
-		}
-		if (widthMode != MeasureSpec.EXACTLY) {
-			width = height
-		}
-		if (heightMode != MeasureSpec.EXACTLY) {
-			height = width
-		}
-		if (widthMode == MeasureSpec.AT_MOST && width > widthSize) {
-			width = widthSize
-		}
-		if (heightMode == MeasureSpec.AT_MOST && height > heightSize) {
-			height = heightSize
 		}
 
 		// Ensure the board is square
