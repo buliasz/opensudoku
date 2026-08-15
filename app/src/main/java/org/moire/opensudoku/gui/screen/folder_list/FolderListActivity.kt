@@ -81,6 +81,7 @@ class FolderListActivity : ThemedActivity() {
 
 		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
 		setSupportActionBar(toolbar)
+		supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
 		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
 		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
@@ -239,6 +240,10 @@ class FolderListActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == android.R.id.home) {
+			onBackPressedDispatcher.onBackPressed()
+			return true
+		}
 		when (item.itemId) {
 			OptionsMenuItems.ADD.id -> {
 				AddFolderDialogFragment().show(supportFragmentManager, "")

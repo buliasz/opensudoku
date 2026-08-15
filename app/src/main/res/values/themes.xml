@@ -22,11 +22,12 @@
 		<item name="colorPrimaryDark">?attr/colorOutline</item> <!-- this one is used for the system status bar -->
 		<item name="android:statusBarColor">?attr/colorPrimaryDark</item>
 		<item name="android:background">?attr/colorSurface</item> <!-- for compatibility with older Androids -->
+		<item name="android:windowBackground">?attr/colorSurface</item>
 
-		<!-- light mode specific colors -->
-		<item name="android:textColor">@color/dimmable_black</item>
-		<item name="android:textColorHint">#757575</item>
-		<item name="android:textColorLink">#5C5CFF</item>
+		<!-- modes overrides -->
+		<item name="android:textColor">?attr/colorOnSurface</item>
+		<item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+		<item name="android:textColorLink">?attr/colorPrimary</item>
 
 		<!-- dialogs etc. -->
 		<item name="alertDialogTheme">@style/AppTheme.AlertDialog</item>
@@ -84,26 +85,26 @@
 	</style>
 
 	<style name="AppTheme.DarkDialog" parent="Theme.Material3.Dark.Dialog.Alert">
-		<item name="android:textColor">@color/dimmable_white</item>
-		<item name="android:textColorHint">#AEAEAE</item>
-		<item name="android:textColorLink">#7373FF</item>
+		<item name="android:textColor">?attr/colorOnSurface</item>
+		<item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+		<item name="android:textColorLink">?attr/colorPrimary</item>
 	</style>
 	<style name="AppTheme.LightDialog" parent="Theme.Material3.Light.Dialog.Alert">
-		<item name="android:textColor">@color/dimmable_black</item>
-		<item name="android:textColorHint">#757575</item>
-		<item name="android:textColorLink">#5C5CFF</item>
+		<item name="android:textColor">?attr/colorOnSurface</item>
+		<item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+		<item name="android:textColorLink">?attr/colorPrimary</item>
 	</style>
 
 	<style name="AppTheme.DarkOnly" parent="Theme.Material3.Dark.NoActionBar">
-		<item name="android:textColor">@color/dimmable_white</item>
-		<item name="android:textColorHint">#AEAEAE</item>
-		<item name="android:textColorLink">#7373FF</item>
+		<item name="android:textColor">?attr/colorOnSurface</item>
+		<item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+		<item name="android:textColorLink">?attr/colorPrimary</item>
 		<item name="alertDialogTheme">@style/AppTheme.DarkDialog</item>
 	</style>
 	<style name="AppTheme.LightOnly" parent="Theme.Material3.Light.NoActionBar">
-		<item name="android:textColor">@color/dimmable_black</item>
-		<item name="android:textColorHint">#757575</item>
-		<item name="android:textColorLink">#5C5CFF</item>
+		<item name="android:textColor">?attr/colorOnSurface</item>
+		<item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+		<item name="android:textColorLink">?attr/colorPrimary</item>
 		<item name="alertDialogTheme">@style/AppTheme.LightDialog</item>
 	</style>
 </resources>

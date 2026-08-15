@@ -12,7 +12,7 @@
   -->
 
 <resources>
-    <style name="AppTheme.Forest">
+    <style name="AppTheme.Forest" parent="AppThemeCommon">
         <!-- Editable cells: text and background -->
         <item name="colorOnSurface">#cccccc</item>
         <item name="colorSurface">#000000</item>

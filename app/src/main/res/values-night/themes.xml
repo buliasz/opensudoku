@@ -15,10 +15,6 @@
 	<style name="AppTheme" parent="AppThemeCommonNight" />
 
 	<style name="AppThemeCommonNight" parent="AppThemeCommon">
-		<item name="android:textColor">@color/dimmable_white</item>
-		<item name="android:textColorHint">#AEAEAE</item>
-		<item name="android:textColorLink">#7373FF</item>
-
 		<!-- Cell coloring custom colors -->
 		<item name="colorValue1">#991111</item>
 		<item name="colorValue2">#995511</item>

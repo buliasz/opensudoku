@@ -12,7 +12,7 @@
   -->
 
 <resources>
-    <style name="AppTheme.GraphPaperDark">
+    <style name="AppTheme.GraphPaperDark" parent="AppThemeCommon">
         <!-- Grid lines (sector and cell) -->
         <item name="colorOutline">#757575</item>
 
