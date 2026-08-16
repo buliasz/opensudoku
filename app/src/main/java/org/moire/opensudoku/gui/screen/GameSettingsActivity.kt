@@ -16,6 +16,9 @@ package org.moire.opensudoku.gui.screen
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
@@ -38,6 +41,17 @@ class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPrefer
 		val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
 		setSupportActionBar(toolbar)
 		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		val preferencesContent = findViewById<android.view.View>(R.id.preferences_content)
+		val root = findViewById<android.view.View>(R.id.preferences_host_root)
+		ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			appBarLayout.updatePadding(left = systemBars.left, top = systemBars.top, right = systemBars.right)
+			preferencesContent.updatePadding(left = systemBars.left, right = systemBars.right, bottom = systemBars.bottom)
+			insets
+		}
+
 
 		supportFragmentManager.addOnBackStackChangedListener(this)
 		if (savedInstanceState == null) {
@@ -67,8 +81,7 @@ class GameSettingsActivity : ThemedActivity(), PreferenceFragmentCompat.OnPrefer
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
 		if (item.itemId == android.R.id.home) {
-			@Suppress("DEPRECATION")
-			onBackPressed()
+			onBackPressedDispatcher.onBackPressed()
 			return true
 		}
 		return super.onOptionsItemSelected(item)

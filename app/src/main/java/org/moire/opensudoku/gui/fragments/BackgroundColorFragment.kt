@@ -16,7 +16,6 @@ package org.moire.opensudoku.gui.fragments
 import android.app.Dialog
 import android.graphics.Color
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.DialogFragment
@@ -65,19 +64,25 @@ open class BackgroundColorFragment : DialogFragment(), ColorPickerDialog.OnColor
 			btns[i] = btn
 		}
 
-		view.findViewById<View>(R.id.btn_reset).setOnClickListener {
+		return AlertDialog.Builder(ctx)
+			.setTitle(R.string.background_colors_title)
+			.setView(view)
+			.setPositiveButton(R.string.close, null)
+			.setNeutralButton(R.string.reset, null)
+			.create()
+	}
+
+	override fun onStart() {
+		super.onStart()
+		val dialog = dialog as? AlertDialog
+		dialog?.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+			val ctx = requireContext()
 			BackgroundColorPrefs.resetColors(ctx, isLightTheme)
 			for (i in 1..9) {
 				val color = BackgroundColorPrefs.getColor(ctx, i, isLightTheme)
 				btns[i]?.let { updateButtonAppearance(it, color) }
 			}
 		}
-
-		return AlertDialog.Builder(ctx)
-			.setTitle(R.string.background_colors_title)
-			.setView(view)
-			.setPositiveButton(R.string.close, null)
-			.create()
 	}
 
 	private fun updateButtonAppearance(btn: NumberButton, color: Int) {

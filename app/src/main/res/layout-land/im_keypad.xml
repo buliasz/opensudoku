@@ -232,7 +232,7 @@
 			app:iconGravity="textStart"
 			app:iconPadding="0dp" />
 
-		<Button
+		<com.google.android.material.button.MaterialButton
 			android:id="@+id/switch_input_mode"
 			style="@style/Widget.Material3.Button.TonalButton"
 			android:layout_width="0dp"
@@ -244,9 +244,14 @@
 			app:layout_gravity="fill"
 			app:cornerRadius="4dp"
 			android:textSize="16sp"
+			app:autoSizeTextType="uniform"
+			app:autoSizeMinTextSize="8sp"
+			app:autoSizeMaxTextSize="16sp"
 			android:padding="0dp"
 			android:insetLeft="4dp"
-			android:insetRight="4dp" />
+			android:insetRight="4dp"
+			android:insetTop="0dp"
+			android:insetBottom="0dp" />
 
 	</androidx.gridlayout.widget.GridLayout>
 

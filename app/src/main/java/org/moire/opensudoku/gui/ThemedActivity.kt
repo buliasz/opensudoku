@@ -28,8 +28,8 @@ import org.moire.opensudoku.utils.ThemeUtils
 abstract class ThemedActivity : AppCompatActivity() {
 	private var timestampWhenApplyingTheme: Long = 0
 	override fun onCreate(savedInstanceState: Bundle?) {
-		enableEdgeToEdge()
 		ThemeUtils.setThemeFromPreferences(this)
+		enableEdgeToEdge()
 		super.onCreate(savedInstanceState)
 		timestampWhenApplyingTheme = System.currentTimeMillis()
 	}

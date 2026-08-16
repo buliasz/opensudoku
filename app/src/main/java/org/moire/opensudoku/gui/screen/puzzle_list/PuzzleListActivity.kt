@@ -82,11 +82,20 @@ class PuzzleListActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 		setContentView(R.layout.sudoku_list)
 
-		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { view, insets ->
+		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-			view.updatePadding(
+			appBarLayout.updatePadding(
 				left = systemBars.left,
 				top = systemBars.top,
+				right = systemBars.right
+			)
+			findViewById<View>(R.id.puzzle_list_recycler).updatePadding(
+				left = systemBars.left,
 				right = systemBars.right,
 				bottom = systemBars.bottom
 			)
@@ -345,6 +354,10 @@ class PuzzleListActivity : ThemedActivity() {
 	}
 
 	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == android.R.id.home) {
+			onBackPressedDispatcher.onBackPressed()
+			return true
+		}
 		when (item.itemId) {
 			OptionsMenuItems.INSERT.id -> { // Launch activity to insert a new item
 				startActivity(

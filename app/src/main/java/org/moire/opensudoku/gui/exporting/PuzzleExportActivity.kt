@@ -17,11 +17,15 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.view.MenuItem
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -46,7 +50,21 @@ class PuzzleExportActivity : ThemedActivity() {
 		super.onCreate(savedInstanceState)
 
 		setContentView(R.layout.progress)
-		setTitle(R.string.export)
+
+		val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+		setSupportActionBar(toolbar)
+		supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+		val appBarLayout = findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.app_bar_layout)
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
+			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+			appBarLayout.updatePadding(
+				left = systemBars.left,
+				top = systemBars.top,
+				right = systemBars.right
+			)
+			insets
+		}
 
 		registerDialogsListeners()
 
@@ -166,5 +184,13 @@ class PuzzleExportActivity : ThemedActivity() {
 
 		val exportTask = ExportTask(exportParams)
 		viewModel.init(applicationContext, exportTask)
+	}
+
+	override fun onOptionsItemSelected(item: MenuItem): Boolean {
+		if (item.itemId == android.R.id.home) {
+			onBackPressedDispatcher.onBackPressed()
+			return true
+		}
+		return super.onOptionsItemSelected(item)
 	}
 }

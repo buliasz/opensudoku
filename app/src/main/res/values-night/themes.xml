@@ -15,20 +15,16 @@
 	<style name="AppTheme" parent="AppThemeCommonNight" />
 
 	<style name="AppThemeCommonNight" parent="AppThemeCommon">
-		<item name="android:textColor">@color/dimmable_white</item>
-		<item name="android:textColorHint">#AEAEAE</item>
-		<item name="android:textColorLink">#7373FF</item>
-
 		<!-- Cell coloring custom colors -->
-		<item name="colorValue1">#521414</item>
-		<item name="colorValue2">#523314</item>
-		<item name="colorValue3">#525214</item>
-		<item name="colorValue4">#145214</item>
-		<item name="colorValue5">#145252</item>
-		<item name="colorValue6">#143352</item>
-		<item name="colorValue7">#141452</item>
-		<item name="colorValue8">#331452</item>
-		<item name="colorValue9">#521433</item>
+		<item name="colorValue1">#991111</item>
+		<item name="colorValue2">#995511</item>
+		<item name="colorValue3">#999911</item>
+		<item name="colorValue4">#119911</item>
+		<item name="colorValue5">#119999</item>
+		<item name="colorValue6">#115599</item>
+		<item name="colorValue7">#111199</item>
+		<item name="colorValue8">#551199</item>
+		<item name="colorValue9">#9911CC</item>
 	</style>
 
 	<style name="AppTheme.AlertDialog" parent="Theme.Material3.DayNight.Dialog.Alert">

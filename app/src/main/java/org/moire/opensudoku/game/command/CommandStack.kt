@@ -42,11 +42,13 @@ class CommandStack(private val board: SudokuBoard) {
 	}
 
 	fun execute(command: AbstractCommand, isManual: Boolean) {
+		board.beginBatchUpdate()
 		if (isManual) {
 			push(ManualActionCommand())
 		}
 		push(command)
 		command.execute()
+		board.endBatchUpdate()
 	}
 
 	fun undo(): Cell? {
@@ -54,6 +56,7 @@ class CommandStack(private val board: SudokuBoard) {
 			return null
 		}
 
+		board.beginBatchUpdate()
 		var lastCommand: AbstractCommand
 		var cellUndone: Cell? = null
 
@@ -64,6 +67,7 @@ class CommandStack(private val board: SudokuBoard) {
 			}
 		} while (!isEmpty && lastCommand !is ManualActionCommand)
 
+		board.endBatchUpdate()
 		board.validateAllCells()
 		return cellUndone
 	}
@@ -78,20 +82,24 @@ class CommandStack(private val board: SudokuBoard) {
 	fun undoToCheckpoint() {
 		if (isEmpty) return
 
+		board.beginBatchUpdate()
 		var c: AbstractCommand
 		do {
 			c = pop()
 			c.undo()
 		} while (!isEmpty && commandStack.peek() !is CheckpointCommand)
+		board.endBatchUpdate()
 
 		board.validateAllCells()
 	}
 
 	fun undoToSolvableState() {
 		require(board.solutionCount == 1) { "This puzzle has " + board.solutionCount + " solutions" }
+		board.beginBatchUpdate()
 		while (!isEmpty && board.hasMistakes) {
 			undo()
 		}
+		board.endBatchUpdate()
 		board.validateAllCells()
 	}
 

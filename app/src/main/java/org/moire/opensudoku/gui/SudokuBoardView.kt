@@ -54,25 +54,33 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 	internal var highlightedValue = 0
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var highlightDirectlyWrongValues = false
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var highlightIndirectlyWrongValues = false
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
 	internal var sameValueHighlightMode = SameValueHighlightMode.NONE
 		set(value) {
-			field = value
-			postInvalidate()
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
 		}
 	internal var doubleMarksMode: DoubleMarksMode = DoubleMarksMode.WITH_CORNER
 	internal var isEvenBoxColoringEnabled: Boolean = true
@@ -171,13 +179,15 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		super.onDraw(canvas)
 
 		if (!isInitialized) return
-		val width = width - paddingRight
-		val height = height - paddingBottom
+		val boardWidth = width
+		val boardHeight = height
 		val paddingLeft = paddingLeft
 		val paddingTop = paddingTop
+		val paddingRight = paddingRight
+		val paddingBottom = paddingBottom
 
 		// Ensure the whole canvas starts with the background colour, in case any other colours are transparent.
-		canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), background)
+		canvas.drawRect(0f, 0f, boardWidth.toFloat(), boardHeight.toFloat(), background)
 
 		// draw cells
 		var cellLeft: Int
@@ -274,13 +284,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		// draw vertical lines
 		for (c in 0..9) {
 			val x = c * cellWidth + paddingLeft
-			canvas.drawLine(x, paddingTop.toFloat(), x, height.toFloat(), line)
+			canvas.drawLine(x, paddingTop.toFloat(), x, (boardHeight - paddingBottom).toFloat(), line)
 		}
 
 		// draw horizontal lines
 		for (rowIndex in 0..9) {
 			val y = rowIndex * cellHeight + paddingTop
-			canvas.drawLine(paddingLeft.toFloat(), y, width.toFloat(), y, line)
+			canvas.drawLine(paddingLeft.toFloat(), y, (boardWidth - paddingRight).toFloat(), y, line)
 		}
 		val sectorLineWidth1 = sectorLineWidth / 2
 		val sectorLineWidth2 = sectorLineWidth1 + sectorLineWidth % 2
@@ -289,13 +299,25 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		var c = 0
 		while (c <= 9) {
 			val x = c * cellWidth + paddingLeft
-			canvas.drawRect(x - sectorLineWidth1, paddingTop.toFloat(), x + sectorLineWidth2, height.toFloat(), sectorLine)
+			canvas.drawRect(
+				x - sectorLineWidth1,
+				paddingTop.toFloat(),
+				x + sectorLineWidth2,
+				(boardHeight - paddingBottom).toFloat(),
+				sectorLine
+			)
 			c += 3
 		}
 		var r = 0
 		while (r <= 9) {
 			val y = r * cellHeight + paddingTop
-			canvas.drawRect(paddingLeft.toFloat(), y - sectorLineWidth1, width.toFloat(), y + sectorLineWidth2, sectorLine)
+			canvas.drawRect(
+				paddingLeft.toFloat(),
+				y - sectorLineWidth1,
+				(boardWidth - paddingRight).toFloat(),
+				y + sectorLineWidth2,
+				sectorLine
+			)
 			r += 3
 		}
 	}
@@ -583,33 +605,15 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		val heightSize = MeasureSpec.getSize(heightMeasureSpec)
 		var width: Int
 		var height: Int
-		if (widthMode == MeasureSpec.EXACTLY) {
+		if (widthMode == MeasureSpec.EXACTLY || widthMode == MeasureSpec.AT_MOST) {
 			width = widthSize
 		} else {
 			width = DEFAULT_BOARD_SIZE
-			if (widthMode == MeasureSpec.AT_MOST && width > widthSize) {
-				width = widthSize
-			}
 		}
-		if (heightMode == MeasureSpec.EXACTLY) {
+		if (heightMode == MeasureSpec.EXACTLY || heightMode == MeasureSpec.AT_MOST) {
 			height = heightSize
 		} else {
 			height = DEFAULT_BOARD_SIZE
-			if (heightMode == MeasureSpec.AT_MOST && height > heightSize) {
-				height = heightSize
-			}
-		}
-		if (widthMode != MeasureSpec.EXACTLY) {
-			width = height
-		}
-		if (heightMode != MeasureSpec.EXACTLY) {
-			height = width
-		}
-		if (widthMode == MeasureSpec.AT_MOST && width > widthSize) {
-			width = widthSize
-		}
-		if (heightMode == MeasureSpec.AT_MOST && height > heightSize) {
-			height = heightSize
 		}
 
 		// Ensure the board is square
