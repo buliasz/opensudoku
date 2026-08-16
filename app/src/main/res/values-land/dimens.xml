@@ -15,4 +15,5 @@
 <resources>
 	<dimen name="color_button_size">48dp</dimen>
 	<dimen name="color_item_padding">2dp</dimen>
+	<dimen name="popup_button_size">56dp</dimen>
 </resources>
