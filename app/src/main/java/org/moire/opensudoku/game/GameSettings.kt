@@ -137,7 +137,7 @@ class GameSettings(val context: Context) {
     val fillInMarksEnabled
         get() = preferences.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)
     val isValidatePencilMarks
-        get() = preferences.getBoolean(VALIDATE_PENCIL_MARKS, true)
+        get() = preferences.getBoolean(VALIDATE_PENCIL_MARKS, false)
     var bellEnabled
         get() = preferences.getBoolean(BELL_ENABLED, false)
         set(value) = preferences.edit { putBoolean(BELL_ENABLED, value) }
