@@ -349,8 +349,8 @@
     <string name="rating_puzzle">Rating of the puzzle</string>
     <string name="rating_puzzle_name">Rating puzzle ➠ %1$s</string>
     <string name="rating_stop_after_n_steps">Rating process stopped after %1$s steps!</string>
-	<string name="rating_puzzle_level">Level ➠ %1$s</string>
-	<string name="rating_puzzle_rating_value">Rating ➠ %1$s</string>
+    <string name="rating_puzzle_level">Level ➠ %1$s</string>
+    <string name="rating_puzzle_rating_value">Rating ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Used strategies ➠</string>
     <string name="rating_used_strategies">Used strategies ➠</string>
     <string name="cells_solved_of">%1$s cells solved of %2$s</string>
@@ -366,7 +366,7 @@
     <string name="hint_level_3_title">strategy, values and cells</string>
     <string name="hint_level_4_title">strategy, values, cells and actions</string>
     <string name="hint_no_step_found">No next step found using the implemented strategies 😞</string>
-	<string name="hint_apply_nextstep">Apply</string>
+    <string name="hint_apply_nextstep">Apply</string>
     <string name="hint_strategy_no_step_found">Next step not found</string>
     <string name="hint_strategy_wrong_value">Wrong value</string>
     <string name="hint_strategy_wrong_value_cell"> ⊞ Cell ➠ %1$s</string>
@@ -528,10 +528,10 @@
     <string name="hint_strategy_x_chain_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_x_chain_start"> ⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells"> ⊞ Cells ➠ %1$s</string>
-	<string name="hint_strategy_level_basic">Basic</string>
-	<string name="hint_strategy_level_intermediate">Intermediate</string>
-	<string name="hint_strategy_level_advanced">Advanced</string>
-	<string name="hint_strategy_level_master">Master</string>
+    <string name="hint_strategy_level_basic">Basic</string>
+    <string name="hint_strategy_level_intermediate">Intermediate</string>
+    <string name="hint_strategy_level_advanced">Advanced</string>
+    <string name="hint_strategy_level_master">Master</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
@@ -575,7 +575,7 @@
     <string name="changes_in_v4_7_0">- New Puzzle Rating feature [Rainer Popella]\n- New feature to select fonts for digits [Andras Porjesz]\n- New translation to Greek! [Michalis]\n- Bugfixes/improvements [Bart Uliasz]\n- Translations updates [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
     <string name="changes_in_v4_8_0">- New \'Puzzle info\' option in game screen menu [Bart Uliasz]\n- New \'Experimental Functions\' option in Settings [Bart Uliasz]\n- New puzzle scanning using camera experimental feature [Bart Uliasz, Nik Clayton]\n- New cell coloring experimental feature [Andras Porjesz]\n- New cell value overwrite confirmation [Bart Uliasz]\n- New \'Apply\' button for hint function [Rainer Popella]\n- Added random puzzle folder info toast [Bart Uliasz]\n- Performance improvements by caching SUID and solutions [Bart Uliasz]\n- Fixed database stability issues [Bart Uliasz]\n- Bugfixes and stability improvements [Bart Uliasz, Rainer Popella]\n- Translations updates [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
     <string name="changes_in_v4_9_0">- Experimental Puzzle Scanning feature improvements (portrait scanning support, new \'Edit\' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) [Bart Uliasz]\n- New \'with mistakes\' and \'with hints\' filter options [Bart Uliasz]\n- Improved primary color selection for custom themes [Bart Uliasz]\n- Full edge-to-edge support for all major screens [Bart Uliasz]\n- Updated targetSdk to 37 [Bart Uliasz]\n- Translations updates [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_10_0">- Add \'Validate pencil marks\' feature to highlight invalid marks [Bart Uliasz]\n- Fix landscape pop-up keypad visibility and button sizing [Bart Uliasz]\n- Refactor SudokuBoardView measurement and update landscape layout [Bart Uliasz]\n- Optimize BaseThemeColor and \'Modify Cell Coloring Colors\' dialogs for landscape mode [Bart Uliasz]\n- Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]\n- Performance optimizations: caching game stats, batch updates for commands, and guarding UI redraws [Bart Uliasz]\n- Fix ANR during batch undo operations [Bart Uliasz]\n- Fix UI clipping and centering issues across multiple screens [Bart Uliasz]\n- Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]\n- Translations updates [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v4_10_0">- New \'Validate pencil marks\' feature to highlight clearly invalid marks [Bart Uliasz]\n- Fix multiple landscape visibility issues (board and keypad) [Bart Uliasz]\n- Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]\n- Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]\n- Fix App Not Responding issues during batch undo operations [Bart Uliasz]\n- Performance optimizations [Bart Uliasz]\n- Translations updates [Bart Uliasz, Michalis, hamburger2048]</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
     <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
     <string name="puzzle_already_saved">Puzzle already saved</string>
@@ -597,11 +597,11 @@
     <string name="single_pencil_marks">Single pencil marks</string>
     <string name="double_pencil_marks_with_corner">Double marks, secondary in corners</string>
     <string name="double_pencil_marks_with_positional">Double marks, secondary positional</string>
-	<string name="font_latin_numbers" translatable="false">123456789</string>
-	<string name="font_alphabet" translatable="false">ABCDEFGHI</string>
-	<string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
-	<string name="font_chinese_numbers" translatable="false">一二三四五六七八九</string>
-	<string name="font_greek_letters" translatable="false">αβγδεζηθι</string>
+    <string name="font_latin_numbers" translatable="false">123456789</string>
+    <string name="font_alphabet" translatable="false">ABCDEFGHI</string>
+    <string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
+    <string name="font_chinese_numbers" translatable="false">一二三四五六七八九</string>
+    <string name="font_greek_letters" translatable="false">αβγδεζηθι</string>
     <string name="cell_coloring">Cell Coloring</string>
     <string name="background_colors_title">Modify Cell Coloring Colors</string>
     <string name="enable_background_colors">Enable cell coloring</string>
