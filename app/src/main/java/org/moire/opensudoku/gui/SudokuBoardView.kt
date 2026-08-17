@@ -73,6 +73,13 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				postInvalidate()
 			}
 		}
+	internal var highlightInvalidPencilMarks = true
+		set(value) {
+			if (field != value) {
+				field = value
+				postInvalidate()
+			}
+		}
 	internal var highlightTouchedCell = true
 	internal var autoHideTouchedCellHint = true
 	internal var sameValueHighlightMode = SameValueHighlightMode.NONE
@@ -387,7 +394,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				}
 
 				cell.primaryMarks.marksValues.forEachIndexed { index, value ->
-					drawCellMarkAt(0, numberOfCols + 2 * positionShift, index + positionShift, cellLeft, cellTop, canvas, value)
+					val isInvalid = highlightInvalidPencilMarks && (cell.row?.contains(value) == true || cell.column?.contains(value) == true || cell.sector?.contains(value) == true)
+					drawCellMarkAt(0, numberOfCols + 2 * positionShift, index + positionShift, cellLeft, cellTop, canvas, value, isInvalid)
 				}
 			}
 
@@ -405,7 +413,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 
 				cell.secondaryMarks.marksValues.forEachIndexed { index, value ->
 					val position = getSecondaryMarkPosition(cell.secondaryMarks.marksValues, index)
-					drawCellMarkAt(5, 0, position, cellLeft, cellTop, canvas, value)
+					val isInvalid = highlightInvalidPencilMarks && (cell.row?.contains(value) == true || cell.column?.contains(value) == true || cell.sector?.contains(value) == true)
+					drawCellMarkAt(5, 0, position, cellLeft, cellTop, canvas, value, isInvalid)
 				}
 			}
 
@@ -417,7 +426,8 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 				drawHighlightCircleAt(3, 3, highlightedValue - 1, cellLeft, cellTop, canvas)
 			}
 			for (value in cell.primaryMarks.marksValues) {
-				drawCellMarkAt(3, 3, value - 1, cellLeft, cellTop, canvas, value)
+				val isInvalid = highlightInvalidPencilMarks && (cell.row?.contains(value) == true || cell.column?.contains(value) == true || cell.sector?.contains(value) == true)
+				drawCellMarkAt(3, 3, value - 1, cellLeft, cellTop, canvas, value, isInvalid)
 			}
 		}
 	}
@@ -469,11 +479,15 @@ class SudokuBoardView(context: Context, attrs: AttributeSet? = null) : View(cont
 		}
 	}
 
-	private fun drawCellMarkAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas, value: Int) {
+	private fun drawCellMarkAt(row0Cols: Int, row1Cols: Int, position: Int, cellLeft: Int, cellTop: Int, canvas: Canvas, value: Int, isInvalid: Boolean = false) {
 		val (posX, posY) = getCellMarkXY(row0Cols, row1Cols, position, cellLeft, cellTop)
+		if (isInvalid) {
+			canvas.drawCircle(posX, posY, textMarkPaint.textSize * 0.55f, backgroundInvalid)
+		}
 		val markValueStr = fontSet.convert(value)
 		val originalColor = textMarkPaint.color // we need to restore the color for the rest of marks in this cell
 		if (value == highlightedValue) textMarkPaint.color = textMarkHighlightedColor
+		if (isInvalid) textMarkPaint.color = textInvalid.color
 
 		textMarkPaint.textAlign = Paint.Align.LEFT
 		textMarkPaint.getTextBounds(markValueStr, 0, 1, bounds)
