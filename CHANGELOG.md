@@ -1,3 +1,15 @@
+**4.10**
+- Add 'Validate pencil marks' option to highlight clearly invalid marks \[Bart Uliasz\]
+- Fix landscape pop-up keypad visibility and button sizing \[Bart Uliasz\]
+- Refactor SudokuBoardView measurement and update landscape layout \[Bart Uliasz\]
+- Optimize BaseThemeColor and 'Modify Cell Coloring Colors' dialogs for landscape mode \[Bart Uliasz\]
+- Improve theme selection UI and primary color preview in custom themes \[Bart Uliasz\]
+- Performance optimizations: caching game stats, batch updates for commands, and guarding UI redraws \[Bart Uliasz\]
+- Fix ANR during batch undo operations \[Bart Uliasz\]
+- Fix UI clipping and centering issues across multiple screens \[Bart Uliasz\]
+- Improve edge-to-edge compliance and fix UI overlaps \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, Michalis, hamburger2048\]
+
 **4.9**
 - Experimental Puzzle Scanning feature improvements (portrait scanning support, new 'Edit' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) \[Bart Uliasz\]
 - New 'with mistakes' and 'with hints' filter options \[Bart Uliasz\]
