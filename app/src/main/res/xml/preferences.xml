@@ -79,6 +79,13 @@
 			app:iconSpaceReserved="false"
 			/>
 		<SwitchPreference
+			android:key="validate_pencil_marks"
+			android:title="@string/validate_pencil_marks_title"
+			android:summary="@string/validate_pencil_marks_summary"
+			android:defaultValue="false"
+			app:iconSpaceReserved="false"
+			/>
+		<SwitchPreference
 			android:key="highlight_touched_cell"
 			android:title="@string/highlight_touched_cell"
 			android:summary="@string/highlight_touched_cell_summary"

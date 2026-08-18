@@ -307,6 +307,7 @@ object ThemeUtils {
 			touchedCell = boardView.board.getCell(1, 3)
 			sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
 			highlightDirectlyWrongValues = true
+			highlightInvalidPencilMarks = true
 		}
 	}
 

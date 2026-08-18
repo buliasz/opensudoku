@@ -1,6 +1,6 @@
 /*
  * This file is part of Open Sudoku - an open-source Sudoku game.
- * Copyright (C) 2025-2025 by Open Sudoku authors.
+ * Copyright (C) 2025-2026 by Open Sudoku authors.
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
  * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
@@ -59,6 +59,7 @@ private const val SCHEMA_VERSION = "schema_version"
 private const val SCREEN_BORDER_SIZE = "screen_border_size"
 private const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
 private const val FILL_IN_VALID_MARKS_ENABLED = "fill_in_marks_enabled"
+private const val VALIDATE_PENCIL_MARKS = "validate_pencil_marks"
 private const val BELL_ENABLED = "bell_enabled"
 private const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 private const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
@@ -135,6 +136,8 @@ class GameSettings(val context: Context) {
     // Boolean
     val fillInMarksEnabled
         get() = preferences.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)
+    val isValidatePencilMarks
+        get() = preferences.getBoolean(VALIDATE_PENCIL_MARKS, false)
     var bellEnabled
         get() = preferences.getBoolean(BELL_ENABLED, false)
         set(value) = preferences.edit { putBoolean(BELL_ENABLED, value) }
