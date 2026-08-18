@@ -48,6 +48,7 @@
 			android:exported="true"
 			android:screenOrientation="fullUser"
 			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"
 			>
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>
@@ -58,16 +59,19 @@
 		<activity
 			android:name=".gui.screen.folder_list.FolderListActivity"
 			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"
 			/>
 		<activity
 			android:name=".gui.screen.puzzle_list.PuzzleListActivity"
 			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"
 			/>
 		<activity
 			android:name=".gui.screen.puzzle_edit.PuzzleEditActivity"
 			android:exported="false"
 			android:label="@string/edit_puzzle"
 			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"
 			>
 			<intent-filter>
 				<action android:name="android.intent.action.INSERT"/>
@@ -78,7 +82,8 @@
 		</activity>
 		<activity android:name=".gui.importing.PuzzleImportActivity"
 			android:exported="true"
-			android:theme="@style/AppTheme.NoActionBar">
+			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize">
 			<intent-filter>
 				<category android:name="android.intent.category.DEFAULT"/>
 				<category android:name="android.intent.category.BROWSABLE"/>
@@ -120,12 +125,15 @@
 			</intent-filter>
 		</activity>
 		<activity android:name=".gui.exporting.PuzzleExportActivity"
-			android:theme="@style/AppTheme.NoActionBar"/>
+			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"/>
 		<activity android:name=".gui.rating.PuzzleRatingActivity"
-			android:theme="@style/AppTheme.NoActionBar"/>
+			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"/>
 		<activity
 			android:name=".gui.screen.game_play.SudokuPlayActivity"
 			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"
 			/>
 		<activity
 			android:name=".gui.screen.SudokuScanActivity"
@@ -133,12 +141,14 @@
 			android:screenOrientation="fullUser"
 			android:theme="@android:style/Theme.Translucent.NoTitleBar"
 			android:exported="true"
+			android:windowSoftInputMode="adjustResize"
 			tools:ignore="DiscouragedApi"
 			/>
 		<activity
 			android:name=".gui.screen.GameSettingsActivity"
 			android:label="@string/game_settings"
 			android:theme="@style/AppTheme.NoActionBar"
+			android:windowSoftInputMode="adjustResize"
 			/>
 
 	</application>

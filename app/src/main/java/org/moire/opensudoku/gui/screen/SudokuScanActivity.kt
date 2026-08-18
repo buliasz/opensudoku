@@ -13,14 +13,12 @@
 
 package org.moire.opensudoku.gui.screen
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.Surface
 import android.view.View
 import android.view.WindowManager
-import android.graphics.Color
 import android.widget.Button
 import android.widget.Toast
 import androidx.core.view.ViewCompat
@@ -77,9 +75,6 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		WindowCompat.setDecorFitsSystemWindows(window, false)
-		window.statusBarColor = Color.TRANSPARENT
-		window.navigationBarColor = Color.TRANSPARENT
-
 		super.onCreate(savedInstanceState)
 
 		if (!OpenCVLoader.initLocal()) {

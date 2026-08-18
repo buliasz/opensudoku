@@ -19,8 +19,7 @@
 		<!-- colorPrimary: is defined in each theme, it is also used for example for selected theme indicator -->
 		<item name="colorSecondary">?attr/colorPrimary</item> <!-- e.g. settings section titles -->
 
-		<item name="colorPrimaryDark">?attr/colorOutline</item> <!-- this one is used for the system status bar -->
-		<item name="android:statusBarColor">?attr/colorPrimaryDark</item>
+		<item name="colorPrimaryDark">?attr/colorOutline</item>
 		<item name="android:background">?attr/colorSurface</item> <!-- for compatibility with older Androids -->
 		<item name="android:windowBackground">?attr/colorSurface</item>
 
