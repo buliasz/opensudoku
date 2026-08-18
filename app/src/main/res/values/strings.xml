@@ -526,7 +526,9 @@
     <string name="hint_strategy_x_chain_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_x_chain_start"> ⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells"> ⊞ Cells ➠ %1$s</string>
-	<string name="hint_strategy_sue_de_coq_basic">SDC - Sue de Coq (basic)</string>
+	<string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
+	<string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Type 1 (4x)</string>
+	<string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Type 2 (5x)</string>
 	<string name="hint_strategy_level_basic">Basic</string>
 	<string name="hint_strategy_level_intermediate">Intermediate</string>
 	<string name="hint_strategy_level_advanced">Advanced</string>

@@ -146,7 +146,7 @@ enum class NextStepStates() {
 
 /**
  * Abstract class for the computing of a next step for:
- * - a classic sudoku puzzle
+ * - a classic Sudoku puzzle
  * - with a size of 9x9
  * - with candidates for each unsolved cell
  * - using different strategies implemented in subclasses
