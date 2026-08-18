@@ -535,5 +535,8 @@
     <string name="primary_color_summary">选择菜单、按钮等元素的主色。</string>
     <string name="primary_color_explanation">由于 Android 系统的限制，只能从应用预定义的颜色主题中选择这个颜色。</string>
     <string name="filter_and_also">以及</string>
-    <string name="changes_in_v4_9_0">- 改进实验性谜题扫描功能 (竖屏扫描支持， 新“编辑” 按钮，迁移 OCR 引擎到兼容 FOSS 的TensorFlow Lite) [Bart Uliasz]\n- 新的 \'有错误\' 和 \'有提示\' 筛选器选项 [Bart Uliasz]\n- 改进自定义主题的主颜色选择[Bart Uliasz]\n- 所有主要屏幕完整支持全面屏[Bart Uliasz]\n- 更新 targetSdk 到 37 [Bart Uliasz]\n- 翻译更新 [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
+    <string name="changes_in_v4_9_0">- 改进实验性谜题扫描功能 (竖屏扫描支持， 新“编辑” 按钮，迁移 OCR 引擎到兼容 FOSS 的TensorFlow Lite) [Bart Uliasz]\n- 新的 \'有错误\' 和 \'有提示\' 筛选器选项 [Bart Uliasz]\n- 改进自定义主题的主颜色选择[Bart Uliasz]\n- 所有主要屏幕完整支持无边框设计[Bart Uliasz]\n- 更新 targetSdk 到 37 [Bart Uliasz]\n- 翻译更新 [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
+    <string name="validate_pencil_marks_title">高亮明显错误的铅笔记号</string>
+    <string name="validate_pencil_marks_summary">高亮破坏数独基本规则的铅笔记号（值已经在行、列或九宫格中）。</string>
+    <string name="changes_in_v4_10_0">- 新增“验证铅笔记号”功能突出显示明显错误的记号 [Bart Uliasz]\n- 修复多处横屏可见性问题 （游戏板和数字键盘）[Bart Uliasz]\n- 改进无边框设计遵从和修复 UI 重叠 [Bart Uliasz]\n- 完善主题选择 UI 和自定义主题中的主色预览 [Bart Uliasz]\n- 修复批量撤销操作期间的应用未响应问题 [Bart Uliasz]\n- 性能优化 [Bart Uliasz]\n- 翻译更新 [Bart Uliasz, Michalis, hamburger2048]</string>
 </resources>
