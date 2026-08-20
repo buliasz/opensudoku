@@ -267,6 +267,15 @@ abstract class NextStep( private val context: Context ) {
 		return text
 	}
 
+	/** nextStepActionRemoveCandidatesAddCell
+	 * This function adds a cell where a specific candidate can be removed
+	 */
+	fun nextStepActionRemoveCandidatesAddCell(candidate: Int, cell: Cell) {
+		val cells = nextStepActionRemoveCandidates.getOrDefault(candidate,mutableListOf())
+		cells.add(cell)
+		nextStepActionRemoveCandidates[candidate] = cells
+	}
+
 	/** getNextStepActionRemoveCandidatesAsText
 	 * This function convert the action list to remove candidates to text.
 	 */
