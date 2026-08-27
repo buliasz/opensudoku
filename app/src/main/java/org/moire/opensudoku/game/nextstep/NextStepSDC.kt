@@ -50,18 +50,13 @@ class NextStepSDC(
 	 *
 	 * Message:
 	 *
-	 *  "SDC - Sue de Coq - Type 1 (4x)"
-	 *  ?" ⊞ Start ➠ [ r1c4 ]{2,4}  []->"
-	 *  ?" ⊞ Cells ➠ [ r1c1 ][ r1c2 ][ r8c2 ][ r8c5 ]"
-	 *  ?" ⊞ Candidates ➠ {2,4}{4,1{1,7}{7,2}"
-	 * 	?" ✎ remove candidate {2} from [ r1c5,r8c4 ]"
+	 *  "SDC - Sue de Coq - Type 1 (N4)"
+	 *  " ⊞ Line cell ➠ [ r7c2 ] ➠ {5,7}"
+	 *  " ⊞ Block cell ➠ [ r8c6 ] ➠ {1,3}"
+	 *  " ⊞ Subset cells ➠ [ r7c4,r7c5 ]"
+	 * 	" ✎ remove candidate {3} from [ r9c4,r9c5,r9c6 ]"
 	 *
-	 *  "SDC - Sue de Coq - Type 2 (5x)"
-	 *  ?" ⊞ Start ➠ [ r4c3 ]{1,5}  <-[]->"
-	 *  ?" ⊞ Cells ➠ ..[ r4c3 ][ r9c3 ][ r9c8 ][ r9c4 ][ r4c4 ].."
-	 *  ?" ⊞ Candidates ➠ ..{1,5}{5,7}{7,1}{1,8}{8,1}.."
-	 * 	?" ✎ remove candidate {1} from [ r4c2,r4c7 ]"
-	 * 	?" ✎ remove candidate {5} from [ r2c3 ]"
+	 *  "SDC - Sue de Coq - Type 2 (N5)"
 	 *
 	 */
 	private fun checkForSDC(): Boolean {
@@ -130,8 +125,9 @@ class NextStepSDC(
 
 					// three cells -> check type 2
 					if (subSetCells.size > 2) {
-						println("ToDo: check type 3")
-						println("ToDo: ${lineType.toString()} ${biValueCellLine.gridAddress} , ${biValueCellBlock.gridAddress}  , ${candidatesAll}  ${getCellsGridAddress(subSetCells)}")
+						continue@forBiValueCellBlock
+						//println("ToDo: check type 3")
+						//println("ToDo: ${lineType.toString()} ${biValueCellLine.gridAddress} , ${biValueCellBlock.gridAddress}  , ${candidatesAll}  ${getCellsGridAddress(subSetCells)}")
 					}
 
 					// two or three cells -> check type 1
@@ -260,7 +256,7 @@ class NextStepSDC(
 					"[${biValueCellBlock.gridAddress}] ➠ ${formatCellMarks(biValueCellBlock)}"
 				)
 				nextStepText += "\n" + context.getString(
-					R.string.hint_strategy_sue_de_coq_block,
+					R.string.hint_strategy_sue_de_coq_subset,
 					getCellsGridAddress(subSetCells)
 				)
 				cellsToHighlight[HintHighlight.REGION] =
@@ -280,7 +276,7 @@ class NextStepSDC(
 					"[${biValueCellBlock.gridAddress}] ➠ ${formatCellMarks(biValueCellBlock)}"
 				)
 				nextStepText += "\n" + context.getString(
-					R.string.hint_strategy_sue_de_coq_block,
+					R.string.hint_strategy_sue_de_coq_subset,
 					getCellsGridAddress(subSetCells)
 				)
 				nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()

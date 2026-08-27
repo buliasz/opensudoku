@@ -380,7 +380,7 @@ enum class StrategyIds {
 			BASIC_FISH_4N_JELLYFISH-> Pair(80,240)		//   80, 240
 			WXYZ_WING -> Pair(260,520)					//  260, 520
 			//SUE_DE_COQ
-			SUE_DE_COQ_TYPE_1 -> Pair(9999,9999)		//  ?, ?
+			SUE_DE_COQ_TYPE_1 -> Pair(300,600)			//  300, 600
 			SUE_DE_COQ_TYPE_2 -> Pair(9999,9999)		//  ?, ?
 			BASIC_FISH_5N_STARFISH-> Pair(100,300)		//  100, 300
 			BASIC_FISH_6N_WHALE-> Pair(120,360)			//  120, 360
