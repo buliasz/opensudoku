@@ -82,7 +82,7 @@
     <string name="select_on_tap_abbr">Selectare prin atingere celulă</string>
     <string name="popup_abbr">Popup la atingere celulă</string>
     <string name="insert_on_tap_abbr">Inserare la atingere celulă</string>
-    <string name="welcome">Bine ați venit!</string>
+    <string name="welcome">Bine ai venit</string>
     <string name="hint">Sugestie</string>
     <string name="help">Ajutor</string>
     <string name="that_is_all">Asta e tot</string>
@@ -110,4 +110,13 @@
     <string name="import_title">Importare</string>
     <string name="found_n_puzzles">S-au găsit %d puzzle-uri…</string>
     <string name="checking_duplicates">Verificând puzzle-uri Sudoku existente…</string>
+    <string name="edit">Editează</string>
+    <string name="filter_and_also">Și doar</string>
+    <string name="experimental_features">Funcții experimentale</string>
+    <string name="experimental_features_summary">Pornește funcții experimentale care nu sunt testate complet și sunt încă în creare</string>
+    <string name="scan_puzzle_with_camera">Scanează Puzzle cu camera</string>
+    <string name="puzzle_info">Informații despre puzzle</string>
+    <string name="playing_random_puzzle_toast">Se joacă puzzle-ul din folderul %s. Uită-te în \'Informați despre puzzle\' pentru detalii.</string>
+    <string name="invalid_format">Format invalid; importarea a fost anulată</string>
+    <string name="no_puzzles_found">Niciun puzzle găsit</string>
 </resources>
