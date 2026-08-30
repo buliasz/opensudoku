@@ -152,11 +152,10 @@ class NextStepSDC(
 								subSetCellsCombination[1].primaryMarks.marksValues).toSet().toList()
 						if (!subSetCandidates.containsAll(candidatesAll)) continue@forCombination
 						// get action cells for row/col
-						var possibleActionCells = listOf<Cell>()
-						if (lineType == LineTypes.LineRow) {
-							possibleActionCells = board.getHousesRows()[biValueCellLine.rowIndex].cells.toList()
+						var possibleActionCells = if (lineType == LineTypes.LineRow) {
+							board.getHousesRows()[biValueCellLine.rowIndex].cells.toList()
 						} else {
-							possibleActionCells = board.getHousesColumns()[biValueCellLine.columnIndex].cells.toList()
+							board.getHousesColumns()[biValueCellLine.columnIndex].cells.toList()
 						}
 						forX@ for (cell in possibleActionCells) {
 							if (cell.value != 0) continue@forX
