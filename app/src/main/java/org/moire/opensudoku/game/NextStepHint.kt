@@ -91,13 +91,6 @@ class NextStepHint(private val context: Context,
 		if ( nextStep.search() ) return nextStep
 
 
-		// ToDo TEST
-		// check for SDC - Sue De Coq
-		nextStep = NextStepSDC(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-		// ToDo TEST
-
-
 		// check for Full House (Last Digit)
 		nextStep = NextStepLastDigit(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
@@ -211,8 +204,8 @@ class NextStepHint(private val context: Context,
 		if ( nextStep.search() ) return nextStep
 
 		// check for SDC - Sue De Coq
-		//nextStep = NextStepSDC(context,board,hintLevel) ToDo
-		//if ( nextStep.search() ) return nextStep
+		nextStep = NextStepSDC(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
 
 		// check for Starfish -> Fish Basic Group with size 5
 		nextStep = NextStepFish5nStarfish(context,board,hintLevel)

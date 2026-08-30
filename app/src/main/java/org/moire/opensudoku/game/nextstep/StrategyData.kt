@@ -153,6 +153,7 @@ enum class StrategyIds {
 			BASIC_FISH_GROUP,
 			CHUTE_REMOTE_PAIR,
 			SUE_DE_COQ,
+			StrategyIds.SUE_DE_COQ_TYPE_2, //TODO: remove if strategy is implemented
 			NO_NEXT_STEP_FOUND)
 		return (this !in nonStrategies)
 	}
