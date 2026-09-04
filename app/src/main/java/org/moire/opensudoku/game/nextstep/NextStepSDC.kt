@@ -124,10 +124,16 @@ class NextStepSDC(
 					if (subSetCells.size < 2) continue@forBiValueCellBlock
 
 					// three cells -> check type 2
-					if (subSetCells.size > 2) {
-						continue@forBiValueCellBlock
-						//println("ToDo: check type 3")
-						//println("ToDo: ${lineType.toString()} ${biValueCellLine.gridAddress} , ${biValueCellBlock.gridAddress}  , ${candidatesAll}  ${getCellsGridAddress(subSetCells)}")
+					if (subSetCells.size == 3) {
+						val subSetCandidates = (subSetCells[0].primaryMarks.marksValues +
+							subSetCells[1].primaryMarks.marksValues +
+							subSetCells[2].primaryMarks.marksValues).toSet().toList()
+						// subset should contain 5 candidates = 2 * bi-value + 1 * extra
+						if (subSetCandidates.size != 5) continue@forBiValueCellBlock
+						// subset should contain value of bi-value cells
+						if (!subSetCandidates.containsAll(candidatesAll)) continue@forBiValueCellBlock
+
+						println("ToDo: check type 2 - ${lineType.toString()} ${biValueCellLine.gridAddress} , ${biValueCellBlock.gridAddress}  , ${candidatesAll}  ${getCellsGridAddress(subSetCells)}")
 					}
 
 					// two or three cells -> check type 1
