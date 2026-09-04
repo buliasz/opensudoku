@@ -539,4 +539,10 @@
     <string name="validate_pencil_marks_title">高亮明显错误的铅笔记号</string>
     <string name="validate_pencil_marks_summary">高亮破坏数独基本规则的铅笔记号（值已经在行、列或九宫格中）。</string>
     <string name="changes_in_v4_10_0">- 新增“验证铅笔记号”功能突出显示明显错误的记号 [Bart Uliasz]\n- 修复多处横屏可见性问题 （游戏板和数字键盘）[Bart Uliasz]\n- 改进无边框设计遵从和修复 UI 重叠 [Bart Uliasz]\n- 完善主题选择 UI 和自定义主题中的主色预览 [Bart Uliasz]\n- 修复批量撤销操作期间的应用未响应问题 [Bart Uliasz]\n- 性能优化 [Bart Uliasz]\n- 翻译更新 [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="hint_strategy_sue_de_coq">融合待定数组</string>
+    <string name="hint_strategy_sue_de_coq_type_1">融合待定数组 - 类型1 (N4)</string>
+    <string name="hint_strategy_sue_de_coq_type_2">融合待定数组 - 类型2 (N5)</string>
+    <string name="hint_strategy_sue_de_coq_line">⊞ 行单元格 ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_block">⊞ 块单元格 ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_subset">⊞ 子集单元格 ➠ %1$s</string>
 </resources>
