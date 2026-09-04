@@ -546,4 +546,10 @@
     <string name="validate_pencil_marks_summary">Markerar blyertsmarkeringar som bryter mot grundläggande Sudoku-regler (värdet finns redan i rad, kolumn eller ruta).</string>
     <string name="changes_in_v4_9_0">- Förbättringar av experimentella pusselskanningsfunktioner (stöd för porträttskanning, ny \"Redigera\"-knapp, OCR-motor migrerad till FOSS-kompatibel TensorFlow Lite) [Bart Uliasz]\n- Nya filteralternativ för \"med misstag\" och \"med ledtrådar\" [Bart Uliasz]\n- Förbättrat primärfärgsval för anpassade teman [Bart Uliasz]\n- Fullständigt stöd från kant till kant för alla större skärmar [Bart Uliasz]\n- Uppdaterad targetSdk till 37 [Bart Uliasz]\n- Översättningsuppdateringar [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
     <string name="changes_in_v4_10_0">- Ny funktion för att \"Validera blyertsmärken\" för att markera tydligt ogiltiga markeringar [Bart Uliasz]\n- Åtgärda flera problem med landskapsvisning (bräda och tangentsats) [Bart Uliasz]\n- Förbättra kant-till-kant-efterlevnad och åtgärda överlappningar i användargränssnittet [Bart Uliasz]\n- Förbättra användargränssnittet för temaval och förhandsgranskning av primärfärg i anpassade teman [Bart Uliasz]\n- Åtgärda problem med att appen inte svarar under ångringsåtgärder i grupp [Bart Uliasz]\n- Prestandaoptimeringar [Bart Uliasz]\n- Översättningsuppdateringar [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
+    <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>
+    <string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Typ 2 (N5)</string>
+    <string name="hint_strategy_sue_de_coq_line">⊞ Linjecell ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_block">⊞ Blockcell ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_subset">⊞ Delmängdsceller ➠ %1$s</string>
 </resources>
