@@ -37,6 +37,41 @@ class NextStepSDC(
 		LineCol
 	}
 
+	/** sdcData
+	 *  structure to keep the data of a sdc
+	 */
+	private data class SDCData(var strategy: StrategyIds = StrategyIds.NONE) {
+
+		var lineCell = Cell()
+			//get() = field
+			set(value) {
+				field = value
+				this.biValueCandidates = (lineCell.primaryMarks.marksValues +
+					blockCell.primaryMarks.marksValues).sorted()
+			}
+
+		var blockCell = Cell()
+			//get() = field
+			set(value) {
+				field = value
+				this.biValueCandidates = (lineCell.primaryMarks.marksValues +
+					blockCell.primaryMarks.marksValues).sorted()
+			}
+
+		// will be set by setting lineCell or blockCell
+		var biValueCandidates = listOf<Int>()
+
+		// common cells in line and block, no solved, with 2..5 candidates
+		var lineBlockCells = listOf<Cell>()
+
+		var lineType: LineTypes = LineTypes.LineRow
+
+		var subSetCells = listOf<Cell>()
+
+		// only for type 2
+		var subSetExtraCandidate: Int = 0
+	}
+
 	/** checkForSDC()
 	 *
 	 * - SDC = Sue de Coq = Two-Sector Disjoint Subsets
@@ -64,173 +99,269 @@ class NextStepSDC(
 		// search all bi-value cells
 		val biValueCells = getBoardBiValueCells(board)
 
-		// find first bi-value cell in row or column = biValueCellLine
-		forBiValueCellLine@ for (biValueCellLine in biValueCells) {
+		// find first bi-value cell in row or column => lineCell
+		forLineCell@ for (lineCell in biValueCells) {
 			// use in line type ROW and COL
 			forLineType@ for (lineType in LineTypes.entries) {
-				// find second bi-value in block = biValueCellBlock
-				forBiValueCellBlock@ for (biValueCellBlock in biValueCells) {
-					// different cell
-					if (biValueCellLine == biValueCellBlock) continue@forBiValueCellBlock
-					// not in the same block
-					if (biValueCellLine.sectorIndex == biValueCellBlock.sectorIndex) continue@forBiValueCellBlock
-					// not in the same row/column
-					if (lineType == LineTypes.LineRow) {
-						if (biValueCellLine.rowIndex == biValueCellBlock.rowIndex) continue@forBiValueCellBlock
-					} else {
-						if (biValueCellLine.columnIndex == biValueCellBlock.columnIndex) continue@forBiValueCellBlock
-					}
-					// not the same candidates
-					for (candidate in biValueCellLine.primaryMarks.marksValues) {
-						if (biValueCellBlock.primaryMarks.hasNumber(candidate)) continue@forBiValueCellBlock
-					}
-					// must be in the same block line
-					if (lineType == LineTypes.LineRow) {
-						val sectorIndexLine = biValueCellLine.sectorIndex / 3
-						val sectorIndexBlock = biValueCellBlock.sectorIndex / 3
-						if (sectorIndexLine != sectorIndexBlock) continue@forBiValueCellBlock
-					} else {
-						val sectorIndexLine = biValueCellLine.sectorIndex % 3
-						val sectorIndexBlock = biValueCellBlock.sectorIndex % 3
-						if (sectorIndexLine != sectorIndexBlock) continue@forBiValueCellBlock
-					}
-					// collect candidatesAll
-					val candidatesAll = (biValueCellLine.primaryMarks.marksValues + biValueCellBlock.primaryMarks.marksValues).sorted()
-					// collect subset cells
-					val rowBlockCells = mutableListOf<Cell>()
-					if (lineType == LineTypes.LineRow) {
-						val rowX = biValueCellLine.rowIndex
-						val col1 = (biValueCellBlock.sectorIndex % 3) * 3
-						rowBlockCells.add(board.getCell(rowX,col1))
-						rowBlockCells.add(board.getCell(rowX,col1+1))
-						rowBlockCells.add(board.getCell(rowX,col1+2))
-					} else {
-						val colX = biValueCellLine.columnIndex
-						val row1 = (biValueCellBlock.sectorIndex / 3) * 3
-						rowBlockCells.add(board.getCell(row1,colX))
-						rowBlockCells.add(board.getCell(row1+1,colX))
-						rowBlockCells.add(board.getCell(row1+2,colX))
-					}
+				// find second bi-value in block => blockCell
+				forBlockCell@ for (blockCell in biValueCells) {
 
-					// remove ready cells and cells with the wrong count of candidates
-					val subSetCells = mutableListOf<Cell>()
-					for (cell in rowBlockCells) {
-						if (cell.value == 0
-							&& cell.primaryMarks.marksValues.size >= 2
-							&& cell.primaryMarks.marksValues.size <= 5) subSetCells.add(cell)
-					}
+					// fill SDC data
+					val sdc = SDCData()
+					sdc.lineCell = lineCell
+					sdc.blockCell = blockCell
+					sdc.lineType = lineType
 
-					// two or three cells are needed
-					if (subSetCells.size < 2) continue@forBiValueCellBlock
+					// find the 2 or 3 cells in the line and check count of candidates
+					if (!findLineBlockCells(sdc)) continue@forBlockCell
 
-					// three cells -> check type 2
-					if (subSetCells.size == 3) {
-						val subSetCandidates = (subSetCells[0].primaryMarks.marksValues +
-							subSetCells[1].primaryMarks.marksValues +
-							subSetCells[2].primaryMarks.marksValues).toSet().toList()
-						// subset should contain 5 candidates = 2 * bi-value + 1 * extra
-						if (subSetCandidates.size != 5) continue@forBiValueCellBlock
-						// subset should contain value of bi-value cells
-						if (!subSetCandidates.containsAll(candidatesAll)) continue@forBiValueCellBlock
-
-						println("ToDo: check type 2 - ${lineType.toString()} ${biValueCellLine.gridAddress} , ${biValueCellBlock.gridAddress}  , ${candidatesAll}  ${getCellsGridAddress(subSetCells)}")
-					}
-
-					// two or three cells -> check type 1
-					val subSetCellsType2 = mutableListOf<Cell>()
-					forMarkValueCheck@ for (cell in subSetCells) {
-						// only 2 up 4 candidates are allowed
-						if (cell.primaryMarks.marksValues.size <= 4) {
-							// only candidates of the bi-value cells are allowed
-							for (markValue in cell.primaryMarks.marksValues) {
-								if (markValue !in candidatesAll) continue@forMarkValueCheck
-							}
-							subSetCellsType2.add(cell)
-						}
-					}
-					if (subSetCellsType2.size < 2) continue@forBiValueCellBlock
-
-					// check each pair of cells for possible actions
-					val subSetCellsCombinations = combinations(subSetCellsType2,2)
-					forCombination@ for (subSetCellsCombination in subSetCellsCombinations) {
-						// check that all candidates are in the subset
-						val subSetCandidates = (subSetCellsCombination[0].primaryMarks.marksValues +
-								subSetCellsCombination[1].primaryMarks.marksValues).toSet().toList()
-						if (!subSetCandidates.containsAll(candidatesAll)) continue@forCombination
-						// get action cells for row/col
-						var possibleActionCells = if (lineType == LineTypes.LineRow) {
-							board.getHousesRows()[biValueCellLine.rowIndex].cells.toList()
-						} else {
-							board.getHousesColumns()[biValueCellLine.columnIndex].cells.toList()
-						}
-						forX@ for (cell in possibleActionCells) {
-							if (cell.value != 0) continue@forX
-							if (cell in subSetCellsCombination) continue@forX
-							if (cell == biValueCellLine) continue@forX
-							for (candidate in biValueCellLine.primaryMarks.marksValues) {
-								if (cell.primaryMarks.hasNumber(candidate)) {
-									nextStepActionRemoveCandidatesAddCell(candidate,cell)
-								}
-							}
-						}
-
-						// get action cells for block
-						possibleActionCells = board.getHousesSectors()[biValueCellBlock.sectorIndex].cells.toList()
-						forX@ for (cell in possibleActionCells) {
-							if (cell.value != 0) continue@forX
-							if (cell in subSetCellsCombination) continue@forX
-							if (cell == biValueCellBlock) continue@forX
-							for (candidate in biValueCellBlock.primaryMarks.marksValues) {
-								if (cell.primaryMarks.hasNumber(candidate)) {
-									nextStepActionRemoveCandidatesAddCell(candidate,cell)
-								}
-							}
-						}
-
-						// action found?
-						if (nextStepActionRemoveCandidates.isNotEmpty()) {
-							buildMessageSDC1(biValueCellLine,
-											 biValueCellBlock,
-											 subSetCellsCombination,
-											 lineType)
+					// three cells -> check type 2 before check for type 1
+					if (sdc.lineBlockCells.size == 3) {
+						if (checkForSDCType2(sdc)) {
+							buildMessageSDC(sdc)
 							return true
 						}
+					}
 
-					}// forCombination@
-				}// forBiValueCellBlock@
-			} // forLineType@
-		}// forBiValueCellLine@
+					// two or three cells -> check for type 1
+					if (checkForSDCType1(sdc)) {
+						buildMessageSDC(sdc)
+						return true
+					}
+
+				}// forBlockCell@
+			}// forLineType@
+		}// forLineCell@
 
 		// no SDC found
 		return false
 	}
 
-	/** buildMessageForSDC1()
+
+	/** checkForSDCType1()
 	 */
-	private fun buildMessageSDC1(biValueCellLine: Cell,
-								 biValueCellBlock: Cell,
-								 subSetCells: List<Cell>,
-								 lineType: LineTypes) {
+	private fun checkForSDCType1(sdc: SDCData): Boolean {
+
+		// find possible subset cells
+		val possibleSubSetCells = mutableListOf<Cell>()
+		forMarkValueCheck@ for (cell in sdc.lineBlockCells) {
+			// only 2 up 4 candidates are allowed
+			if (cell.primaryMarks.marksValues.size <= 4) {
+				// only candidates of the bi-value cells are allowed
+				for (markValue in cell.primaryMarks.marksValues) {
+					if (markValue !in sdc.biValueCandidates) continue@forMarkValueCheck
+				}
+				possibleSubSetCells.add(cell)
+			}
+		}
+		if (possibleSubSetCells.size < 2) return false
+
+		// in case of 3 cells build combinations of 2 cells
+		val subSetCellsCombinations = combinations(possibleSubSetCells,2)
+
+		// check each pair of cells for possible actions
+		forCombination@ for (subSetCellsCombination in subSetCellsCombinations) {
+
+			// check that all candidates are in the subset
+			val subSetCandidates = (subSetCellsCombination[0].primaryMarks.marksValues +
+				subSetCellsCombination[1].primaryMarks.marksValues).toSet().toList()
+			if (!subSetCandidates.containsAll(sdc.biValueCandidates)) continue@forCombination
+
+			// get action cells for row/col
+			var possibleActionCells = if (sdc.lineType == LineTypes.LineRow) {
+				board.getHousesRows()[sdc.lineCell.rowIndex].cells.toList()
+			} else {
+				board.getHousesColumns()[sdc.lineCell.columnIndex].cells.toList()
+			}
+			forX@ for (cell in possibleActionCells) {
+				if (cell.value != 0) continue@forX
+				if (cell in subSetCellsCombination) continue@forX
+				if (cell == sdc.lineCell) continue@forX
+				for (candidate in sdc.lineCell.primaryMarks.marksValues) {
+					if (cell.primaryMarks.hasNumber(candidate)) {
+						nextStepActionRemoveCandidatesAddCell(candidate,cell)
+					}
+				}
+			}
+
+			// get action cells for block
+			possibleActionCells = board.getHousesSectors()[sdc.blockCell.sectorIndex].cells.toList()
+			forX@ for (cell in possibleActionCells) {
+				if (cell.value != 0) continue@forX
+				if (cell in subSetCellsCombination) continue@forX
+				if (cell == sdc.blockCell) continue@forX
+				for (candidate in sdc.blockCell.primaryMarks.marksValues) {
+					if (cell.primaryMarks.hasNumber(candidate)) {
+						nextStepActionRemoveCandidatesAddCell(candidate,cell)
+					}
+				}
+			}
+
+			// action found?
+			if (nextStepActionRemoveCandidates.isNotEmpty()) {
+				sdc.subSetCells = subSetCellsCombination
+				sdc.strategy = StrategyIds.SUE_DE_COQ_TYPE_1
+				return true
+			}
+
+		}// forCombination@
+		return false
+	}
+
+
+	/** checkForSDCType2()
+	 */
+	private fun checkForSDCType2(sdc: SDCData): Boolean {
+
+		// build list with different candidates in subset
+		val subSetCandidates = (sdc.lineBlockCells[0].primaryMarks.marksValues +
+			sdc.lineBlockCells[1].primaryMarks.marksValues +
+			sdc.lineBlockCells[2].primaryMarks.marksValues).toSet().toList()
+
+		// subset should contain 5 different candidates = 2 * bi-value + 1 * extra
+		if (subSetCandidates.size != 5) return false
+
+		// subset should contain values of bi-value cells
+		if (!subSetCandidates.containsAll(sdc.biValueCandidates)) return false
+
+		// get subset extra candidate
+		val subSetExtraCandidate = subSetCandidates.filter { it !in sdc.biValueCandidates }.toList().first()
+
+		// get action cells for row/col
+		var possibleActionCells = if (sdc.lineType == LineTypes.LineRow) {
+			board.getHousesRows()[sdc.lineCell.rowIndex].cells.toList()
+		} else {
+			board.getHousesColumns()[sdc.lineCell.columnIndex].cells.toList()
+		}
+		forX@ for (cell in possibleActionCells) {
+			if (cell.value != 0) continue@forX
+			if (cell in sdc.lineBlockCells) continue@forX
+			if (cell == sdc.lineCell) continue@forX
+			for (candidate in sdc.lineCell.primaryMarks.marksValues) {
+				if (cell.primaryMarks.hasNumber(candidate)) {
+					nextStepActionRemoveCandidatesAddCell(candidate,cell)
+				}
+			}
+			if (cell.primaryMarks.hasNumber(subSetExtraCandidate)) {
+				nextStepActionRemoveCandidatesAddCell(subSetExtraCandidate,cell)
+			}
+		}
+
+		// get action cells for block
+		possibleActionCells = board.getHousesSectors()[sdc.blockCell.sectorIndex].cells.toList()
+		forX@ for (cell in possibleActionCells) {
+			if (cell.value != 0) continue@forX
+			if (cell in sdc.lineBlockCells) continue@forX
+			if (cell == sdc.blockCell) continue@forX
+			for (candidate in sdc.blockCell.primaryMarks.marksValues) {
+				if (cell.primaryMarks.hasNumber(candidate)) {
+					nextStepActionRemoveCandidatesAddCell(candidate,cell)
+				}
+			}
+			if (cell.primaryMarks.hasNumber(subSetExtraCandidate)) {
+				nextStepActionRemoveCandidatesAddCell(subSetExtraCandidate,cell)
+			}
+		}
+
+		// action found?
+		if (nextStepActionRemoveCandidates.isNotEmpty()) {
+			sdc.subSetExtraCandidate = subSetExtraCandidate
+			sdc.subSetCells = sdc.lineBlockCells
+			sdc.strategy = StrategyIds.SUE_DE_COQ_TYPE_2
+			return true
+		}
+
+		return false
+	}
+
+
+	/** findLineBlockCells()
+	 */
+	private fun findLineBlockCells(sdc: SDCData): Boolean {
+
+		// not the same cells
+		if (sdc.lineCell == sdc.blockCell) return false
+
+		// not in the same block
+		if (sdc.lineCell.sectorIndex == sdc.blockCell.sectorIndex) return false
+
+		// not in the same row/column
+		if (sdc.lineType == LineTypes.LineRow) {
+			if (sdc.lineCell.rowIndex == sdc.blockCell.rowIndex) return false
+		} else {
+			if (sdc.lineCell.columnIndex == sdc.blockCell.columnIndex) return false
+		}
+
+		// not the same candidates
+		for (candidate in sdc.lineCell.primaryMarks.marksValues) {
+			if (sdc.blockCell.primaryMarks.hasNumber(candidate)) return false
+		}
+
+		// must be in the same block line
+		if (sdc.lineType == LineTypes.LineRow) {
+			val sectorIndexLine = sdc.lineCell.sectorIndex / 3
+			val sectorIndexBlock = sdc.blockCell.sectorIndex / 3
+			if (sectorIndexLine != sectorIndexBlock) return false
+		} else {
+			val sectorIndexLine = sdc.lineCell.sectorIndex % 3
+			val sectorIndexBlock = sdc.blockCell.sectorIndex % 3
+			if (sectorIndexLine != sectorIndexBlock) return false
+		}
+
+		// collect possible cells
+		val possibleCells = mutableListOf<Cell>()
+		if (sdc.lineType == LineTypes.LineRow) {
+			val rowX = sdc.lineCell.rowIndex
+			val col1 = (sdc.blockCell.sectorIndex % 3) * 3
+			possibleCells.add(board.getCell(rowX,col1))
+			possibleCells.add(board.getCell(rowX,col1+1))
+			possibleCells.add(board.getCell(rowX,col1+2))
+		} else {
+			val colX = sdc.lineCell.columnIndex
+			val row1 = (sdc.blockCell.sectorIndex / 3) * 3
+			possibleCells.add(board.getCell(row1,colX))
+			possibleCells.add(board.getCell(row1+1,colX))
+			possibleCells.add(board.getCell(row1+2,colX))
+		}
+
+		// remove ready cells and cells with the wrong count of candidates
+		val lineBlockCells = mutableListOf<Cell>()
+		for (cell in possibleCells) {
+			if (cell.value == 0
+				&& cell.primaryMarks.marksValues.size >= 2
+				&& cell.primaryMarks.marksValues.size <= 5) lineBlockCells.add(cell)
+		}
+		if (lineBlockCells.size < 2) return false
+
+		// found cells
+		sdc.lineBlockCells = lineBlockCells.toList()
+		return true
+	}
+
+
+	/** buildMessageForSDC()
+	 */
+	private fun buildMessageSDC(sdc: SDCData) {
 
 		nextStepState = NextStepStates.STEP_FOUND
-		nextStepStrategyId = StrategyIds.SUE_DE_COQ_TYPE_1
+		nextStepStrategyId = sdc.strategy
 		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
 
 		var regionCells = mutableListOf<Cell>()
-		if (lineType == LineTypes.LineRow) {
-			regionCells.addAll(biValueCellLine.row!!.cells)
+		if (sdc.lineType == LineTypes.LineRow) {
+			regionCells.addAll(sdc.lineCell.row!!.cells)
 		} else {
-			regionCells.addAll(biValueCellLine.column!!.cells)
+			regionCells.addAll(sdc.lineCell.column!!.cells)
 		}
-		regionCells.addAll(biValueCellBlock.sector!!.cells)
+		regionCells.addAll(sdc.blockCell.sector!!.cells)
 		regionCells = regionCells.toSet().toList() as MutableList
 
 		val actionCells = nextStepActionRemoveCandidates.values.flatten().toSet().toList()
 
 		var causeCells = mutableListOf<Cell>()
-		causeCells.add(biValueCellLine)
-		causeCells.add(biValueCellBlock)
-		causeCells.addAll(subSetCells)
+		causeCells.add(sdc.lineCell)
+		causeCells.add(sdc.blockCell)
+		causeCells.addAll(sdc.subSetCells)
 		causeCells = causeCells.toSet().toList() as MutableList
 
 		when (hintLevel) {
@@ -242,11 +373,11 @@ class NextStepSDC(
 				nextStepText = nextStepStrategyName
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_line,
-					formatCellMarks(biValueCellLine)
+					formatCellMarks(sdc.lineCell)
 				)
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_block,
-					formatCellMarks(biValueCellBlock)
+					formatCellMarks(sdc.blockCell)
 				)
 			}
 
@@ -254,16 +385,22 @@ class NextStepSDC(
 				nextStepText = nextStepStrategyName
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_line,
-					"[${biValueCellLine.gridAddress}] ➠ ${formatCellMarks(biValueCellLine)}"
+					"[${sdc.lineCell.gridAddress}] ➠ ${formatCellMarks(sdc.lineCell)}"
 				)
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_block,
-					"[${biValueCellBlock.gridAddress}] ➠ ${formatCellMarks(biValueCellBlock)}"
+					"[${sdc.blockCell.gridAddress}] ➠ ${formatCellMarks(sdc.blockCell)}"
 				)
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_subset,
-					getCellsGridAddress(subSetCells)
+					getCellsGridAddress(sdc.subSetCells)
 				)
+				if (sdc.strategy == StrategyIds.SUE_DE_COQ_TYPE_2) {
+					nextStepText += "\n" + context.getString(
+						R.string.hint_strategy_sue_de_coq_extra_candidate,
+						"{${sdc.subSetExtraCandidate}}"
+					)
+				}
 				cellsToHighlight[HintHighlight.REGION] =
 					regionCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.CAUSE] =
@@ -274,16 +411,22 @@ class NextStepSDC(
 				nextStepText = nextStepStrategyName
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_line,
-					"[${biValueCellLine.gridAddress}] ➠ ${formatCellMarks(biValueCellLine)}"
+					"[${sdc.lineCell.gridAddress}] ➠ ${formatCellMarks(sdc.lineCell)}"
 				)
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_block,
-					"[${biValueCellBlock.gridAddress}] ➠ ${formatCellMarks(biValueCellBlock)}"
+					"[${sdc.blockCell.gridAddress}] ➠ ${formatCellMarks(sdc.blockCell)}"
 				)
 				nextStepText += "\n" + context.getString(
 					R.string.hint_strategy_sue_de_coq_subset,
-					getCellsGridAddress(subSetCells)
+					getCellsGridAddress(sdc.subSetCells)
 				)
+				if (sdc.strategy == StrategyIds.SUE_DE_COQ_TYPE_2) {
+					nextStepText += "\n" + context.getString(
+						R.string.hint_strategy_sue_de_coq_extra_candidate,
+						"{${sdc.subSetExtraCandidate}}"
+					)
+				}
 				nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 				cellsToHighlight[HintHighlight.REGION] =
 					regionCells.map { it.rowIndex to it.columnIndex }

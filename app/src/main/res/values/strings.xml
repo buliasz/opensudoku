@@ -534,6 +534,7 @@
 	<string name="hint_strategy_sue_de_coq_line"> ⊞ Line cell ➠ %1$s</string>
 	<string name="hint_strategy_sue_de_coq_block"> ⊞ Block cell ➠ %1$s</string>
 	<string name="hint_strategy_sue_de_coq_subset"> ⊞ Subset cells ➠ %1$s</string>
+	<string name="hint_strategy_sue_de_coq_extra_candidate"> ⊞ Extra candidate ➠ %1$s</string>
 	<string name="hint_strategy_level_basic">Basic</string>
 	<string name="hint_strategy_level_intermediate">Intermediate</string>
 	<string name="hint_strategy_level_advanced">Advanced</string>

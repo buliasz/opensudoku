@@ -90,11 +90,6 @@ class NextStepHint(private val context: Context,
 		nextStep = NextStepObsoleteCandidate(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
-		//TODO: only for testing
-		// check for SDC - Sue De Coq
-		nextStep = NextStepSDC(context,board,hintLevel)
-		if ( nextStep.search() ) return nextStep
-
 		// check for Full House (Last Digit)
 		nextStep = NextStepLastDigit(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
