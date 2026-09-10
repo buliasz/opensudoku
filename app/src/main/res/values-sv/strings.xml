@@ -552,4 +552,5 @@
     <string name="hint_strategy_sue_de_coq_line">⊞ Linjecell ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_block">⊞ Blockcell ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ Delmängdsceller ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Extra kandidat ➠ %1$s</string>
 </resources>
