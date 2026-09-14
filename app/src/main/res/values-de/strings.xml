@@ -538,4 +538,11 @@
     <string name="camera_initialization_failed">Kamerainitialisierung fehlgeschlagen!</string>
     <string name="suid_prefix">"SUID: "</string>
     <string name="filter_and_also">und nur</string>
+    <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
+    <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>
+    <string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Typ 2 (N5)</string>
+    <string name="hint_strategy_sue_de_coq_line">⊞ Zelle in Reihe ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_block">⊞ Zelle in Block ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_subset">⊞ Zellen in Subset ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Extra-Kandidat ➠ %1$s</string>
 </resources>
