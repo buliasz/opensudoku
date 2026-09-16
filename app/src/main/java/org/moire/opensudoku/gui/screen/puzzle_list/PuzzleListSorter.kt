@@ -24,20 +24,24 @@ class PuzzleListSorter(sortType: Int = SORT_BY_CREATED, var isAscending: Boolean
 
 	val sortOrder: String
 		get() {
-			val sortBy = when (sortType) {
-				SORT_BY_CREATED -> PuzzlesColumn.CREATED.nme
-				SORT_BY_TIME -> PuzzlesColumn.TIME.nme
-				SORT_BY_LAST_PLAYED -> PuzzlesColumn.LAST_PLAYED.nme
-				else -> PuzzlesColumn.CREATED.nme
-			}
 			val order = if (isAscending) " ASC" else " DESC"
-			return sortBy + order
+			val sortBy = when (sortType) {
+				SORT_BY_CREATED -> PuzzlesColumn.CREATED.nme + order
+				SORT_BY_TIME -> PuzzlesColumn.TIME.nme + order
+				SORT_BY_LAST_PLAYED -> PuzzlesColumn.LAST_PLAYED.nme + order
+				// Rating -> first LEVEL and VALUE
+				SORT_BY_RATING -> PuzzlesColumn.RATING_LEVEL.nme + order +
+									"," + PuzzlesColumn.RATING_VALUE.nme + order
+				else -> PuzzlesColumn.CREATED.nme + order
+			}
+			return sortBy
 		}
 
 	companion object {
 		const val SORT_BY_CREATED = 0
 		const val SORT_BY_TIME = 1
 		const val SORT_BY_LAST_PLAYED = 2
-		private const val SORT_TYPE_OPTIONS_LENGTH = 3
+		const val SORT_BY_RATING = 3
+		private const val SORT_TYPE_OPTIONS_LENGTH = 4
 	}
 }
