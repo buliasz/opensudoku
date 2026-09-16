@@ -34,6 +34,7 @@
 		<item>@string/sort_creation_date</item>
 		<item>@string/sort_play_time</item>
 		<item>@string/sort_last_played</item>
+		<item>@string/sort_rating</item>
 	</string-array>
 	<string-array name="puzzle_value_types">
 		<item>@string/puzzle_value_current</item>
