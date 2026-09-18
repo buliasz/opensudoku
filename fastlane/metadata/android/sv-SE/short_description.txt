@@ -1,0 +1,1 @@
+Open Sudoku är ett Sudoku-spel med öppen källkod.
