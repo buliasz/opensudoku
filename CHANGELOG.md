@@ -1,3 +1,8 @@
+**4.11**
+- New "Hint" strategies: SDC (Sue de Coq) Type 1 and Type 2 \[Rainer Popella\]
+- New 'Sort puzzles by rating' feature \[Rainer Popella\]
+- Translations updates \[Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella\]
+
 **4.10**
 - Add 'Validate pencil marks' option to highlight clearly invalid marks \[Bart Uliasz\]
 - Fix landscape pop-up keypad visibility and button sizing \[Bart Uliasz\]

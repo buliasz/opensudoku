@@ -34,6 +34,26 @@
 			android:layout_marginTop="6dp"
 			android:layout_marginBottom="2dp"
 			android:gravity="center_horizontal"
+			android:text="4.11.0"
+			android:textStyle="bold"
+			tools:ignore="HardcodedText"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:gravity="fill_horizontal"
+			android:text="@string/changes_in_v4_11_0"
+			/>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="2dp"
+			android:gravity="center_horizontal"
 			android:text="4.10.0"
 			android:textStyle="bold"
 			tools:ignore="HardcodedText"
