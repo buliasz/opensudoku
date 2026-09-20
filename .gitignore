@@ -43,5 +43,5 @@ captures/
 # AI Agent artifacts
 .artifacts/
 
-# Local release protocol
-RELEASE_PROTOCOL.md
+# Local release protocol folder
+release_protocol/

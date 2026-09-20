@@ -1,0 +1,3 @@
+- New "Hint" strategies: SDC (Sue de Coq) Type 1 and Type 2 [Rainer Popella]
+- New 'Sort puzzles by rating' feature [Rainer Popella]
+- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]
