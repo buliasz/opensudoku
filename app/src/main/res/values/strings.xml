@@ -528,10 +528,17 @@
     <string name="hint_strategy_x_chain_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_x_chain_start"> ⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells"> ⊞ Cells ➠ %1$s</string>
-    <string name="hint_strategy_level_basic">Basic</string>
-    <string name="hint_strategy_level_intermediate">Intermediate</string>
-    <string name="hint_strategy_level_advanced">Advanced</string>
-    <string name="hint_strategy_level_master">Master</string>
+	<string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
+	<string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Type 1 (N4)</string>
+	<string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Type 2 (N5)</string>
+	<string name="hint_strategy_sue_de_coq_line"> ⊞ Line cell ➠ %1$s</string>
+	<string name="hint_strategy_sue_de_coq_block"> ⊞ Block cell ➠ %1$s</string>
+	<string name="hint_strategy_sue_de_coq_subset"> ⊞ Subset cells ➠ %1$s</string>
+	<string name="hint_strategy_sue_de_coq_extra_candidate"> ⊞ Extra candidate ➠ %1$s</string>
+	<string name="hint_strategy_level_basic">Basic</string>
+	<string name="hint_strategy_level_intermediate">Intermediate</string>
+	<string name="hint_strategy_level_advanced">Advanced</string>
+	<string name="hint_strategy_level_master">Master</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>

@@ -40,6 +40,7 @@ import org.moire.opensudoku.game.nextstep.NextStepNotFound
 import org.moire.opensudoku.game.nextstep.NextStepObsoleteCandidate
 import org.moire.opensudoku.game.nextstep.NextStepPointingPairTriple
 import org.moire.opensudoku.game.nextstep.NextStepRemotePair
+import org.moire.opensudoku.game.nextstep.NextStepSDC
 import org.moire.opensudoku.game.nextstep.NextStepSimpleColoring
 import org.moire.opensudoku.game.nextstep.NextStepTurbot2StringKite
 import org.moire.opensudoku.game.nextstep.NextStepTurbotCrane
@@ -199,6 +200,10 @@ class NextStepHint(private val context: Context,
 
 		// check for WXYZ-Wing
 		nextStep = NextStepWXYZWing(context,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for SDC - Sue De Coq
+		nextStep = NextStepSDC(context,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Starfish -> Fish Basic Group with size 5

@@ -65,7 +65,6 @@ enum class StrategyLevelIds {
 				else -> NONE
 			}
 		}
-
 	}
 }
 
@@ -131,6 +130,9 @@ enum class StrategyIds {
 	UNIQUE_RECTANGLE_TYPE_7,
 	BASIC_FISH_4N_JELLYFISH,
 	WXYZ_WING,
+	SUE_DE_COQ,
+	SUE_DE_COQ_TYPE_1,
+	SUE_DE_COQ_TYPE_2,
 	BASIC_FISH_5N_STARFISH,
 	BASIC_FISH_6N_WHALE,
 	BASIC_FISH_7N_LEVIATHAN,
@@ -149,7 +151,8 @@ enum class StrategyIds {
 			POINTING_GROUP,
 			CLAIMING_GROUP,
 			BASIC_FISH_GROUP,
-			CHUTE_REMOTE_PAIR, // Group
+			CHUTE_REMOTE_PAIR,
+			SUE_DE_COQ,
 			NO_NEXT_STEP_FOUND)
 		return (this !in nonStrategies)
 	}
@@ -216,6 +219,9 @@ enum class StrategyIds {
 			UNIQUE_RECTANGLE_TYPE_7 -> context.getString(R.string.hint_strategy_unique_rectangle_type_7)
 			BASIC_FISH_4N_JELLYFISH -> context.getString(R.string.hint_strategy_fish_basic_4n)
 			WXYZ_WING -> context.getString(R.string.hint_strategy_wxyz_wing)
+			SUE_DE_COQ -> context.getString(R.string.hint_strategy_sue_de_coq)
+			SUE_DE_COQ_TYPE_1 -> context.getString(R.string.hint_strategy_sue_de_coq_type_1)
+			SUE_DE_COQ_TYPE_2 -> context.getString(R.string.hint_strategy_sue_de_coq_type_2)
 			BASIC_FISH_5N_STARFISH -> context.getString(R.string.hint_strategy_fish_basic_5n)
 			BASIC_FISH_6N_WHALE -> context.getString(R.string.hint_strategy_fish_basic_6n)
 			BASIC_FISH_7N_LEVIATHAN -> context.getString(R.string.hint_strategy_fish_basic_7n)
@@ -286,6 +292,9 @@ enum class StrategyIds {
 			UNIQUE_RECTANGLE_TYPE_7 -> StrategyLevelIds.MASTER
 			BASIC_FISH_4N_JELLYFISH -> StrategyLevelIds.MASTER
 			WXYZ_WING -> StrategyLevelIds.MASTER
+			SUE_DE_COQ -> StrategyLevelIds.MASTER
+			SUE_DE_COQ_TYPE_1 -> StrategyLevelIds.MASTER
+			SUE_DE_COQ_TYPE_2 -> StrategyLevelIds.MASTER
 			BASIC_FISH_5N_STARFISH -> StrategyLevelIds.MASTER
 			BASIC_FISH_6N_WHALE -> StrategyLevelIds.MASTER
 			BASIC_FISH_7N_LEVIATHAN -> StrategyLevelIds.MASTER
@@ -370,6 +379,9 @@ enum class StrategyIds {
 			UNIQUE_RECTANGLE_TYPE_7 -> Pair(350,510)	//  350, 510
 			BASIC_FISH_4N_JELLYFISH-> Pair(80,240)		//   80, 240
 			WXYZ_WING -> Pair(260,520)					//  260, 520
+			//SUE_DE_COQ
+			SUE_DE_COQ_TYPE_1 -> Pair(300,500)			//  300, 500
+			SUE_DE_COQ_TYPE_2 -> Pair(330,560)			//  350, 560
 			BASIC_FISH_5N_STARFISH-> Pair(100,300)		//  100, 300
 			BASIC_FISH_6N_WHALE-> Pair(120,360)			//  120, 360
 			BASIC_FISH_7N_LEVIATHAN-> Pair(140,4000) 	//  140, 400
