@@ -553,5 +553,6 @@
     <string name="hint_strategy_sue_de_coq_block">⊞ Blockcell ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ Delmängdsceller ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Extra kandidat ➠ %1$s</string>
-    <string name="sort_rating">Betyg</string>
+    <string name="sort_rating">Gradering</string>
+    <string name="changes_in_v4_11_0">- Nya strategier för tips: SDC (Sue de Coq) typ 1 och typ 2 [Rainer Popella]\n- Ny funktion för att sortera pussel efter svårighetsgrad [Rainer Popella]\n- Uppdaterade översättningar [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
 </resources>
