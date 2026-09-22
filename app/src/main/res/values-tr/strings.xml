@@ -56,7 +56,6 @@
     <string name="filter_active">Şunlar gösteriliyor: %s</string>
     <string name="undo">Geri al</string>
     <string name="clear_all_marks">Tüm notları sil</string>
-    <string name="fill_in_valid_marks"></string>
     <string name="restart">Tekrar başlat</string>
     <string name="congrats">Tebrikler, bulmacayı çözdünüz!</string>
     <string name="congrats_duration">\nSüre: %s</string>
@@ -217,8 +216,6 @@
     <string name="pref_highlighted_summary">Vurgulanan değere sahip hücreler/notlar.</string>
     <string name="pref_error_title">Geçersiz değerler</string>
     <string name="pref_error_summary">Geçersiz değerler içeren hücreler.</string>
-    <string name="pref_even_title"></string>
-    <string name="pref_even_summary"></string>
     <string name="do_you_want_to_save_anyway">Yine de kaydetmek istiyor musunuz?</string>
     <string name="do_you_want_to_save">Değişiklikleri kaydetmek istiyor musunuz?</string>
     <string name="found_n_puzzles">%d bulmaca bulundu…</string>
