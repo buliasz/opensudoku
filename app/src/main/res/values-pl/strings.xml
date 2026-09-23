@@ -556,4 +556,13 @@
     <string name="validate_pencil_marks_title">Wyróżnij wyraźnie błędne adnotacje</string>
     <string name="validate_pencil_marks_summary">Wyróżnia adnotacje łamiące podstawowe zasady Sudoku (ta sama wartość w wierszu, kolumnie lub bloku).</string>
     <string name="changes_in_v4_10_0">- Dodanot funkcjonalność \'Wyróżnij błędne adnotacje\' [Bart Uliasz]\n- Naprawiono błędy graficzne w trybie poziomym (dot. planszy i klawiatury ekranowej) [Bart Uliasz]\n- Poprawki ustawień kolorów i optymalizacje [Bart Uliasz]\n- Poprawki wydajności gry i wyświetlania [Bart Uliasz]\n- Naprawa problemów z blokowaniem się aplikacji przy operacji wycofywania ostatnich ruchów [Bart Uliasz]\n- Aktualizacje tłumaczeń [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="sort_rating">Klasyfikacja</string>
+    <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
+    <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>
+    <string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Typ 2 (N5)</string>
+    <string name="hint_strategy_sue_de_coq_line">⊞ Komórka w linii ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_block">⊞ Komórka w bloku ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_subset">⊞ Komórki podzbioru ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Ekstra kandydat ➠ %1$s</string>
+    <string name="changes_in_v4_11_0">- Nowe strategie \"Podpowiedzi\": SDC (Sue de Coq) Typ 1 i 2 [Rainer Popella]\n- Nowa funkcja \'Sortuj wg klasyfikacji\' [Rainer Popella]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
 </resources>
