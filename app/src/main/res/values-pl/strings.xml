@@ -564,5 +564,6 @@
     <string name="hint_strategy_sue_de_coq_block">⊞ Komórka w bloku ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ Komórki podzbioru ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Ekstra kandydat ➠ %1$s</string>
+    <string name="changes_in_v4_11_1">- Poprawki układu edge-to-edge na potrzeby konsoli Google Play [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
     <string name="changes_in_v4_11_0">- Nowe strategie \"Podpowiedzi\": SDC (Sue de Coq) Typ 1 i 2 [Rainer Popella]\n- Nowa funkcja \'Sortuj wg klasyfikacji\' [Rainer Popella]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
 </resources>

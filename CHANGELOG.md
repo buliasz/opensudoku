@@ -1,3 +1,7 @@
+**4.11.1**
+- Edge-to-edge layout updates for Play Console requirements \[Bart Uliasz\]
+- Translations updates \[Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide\]
+
 **4.11**
 - New "Hint" strategies: SDC (Sue de Coq) Type 1 and Type 2 \[Rainer Popella\]
 - New 'Sort puzzles by rating' feature \[Rainer Popella\]

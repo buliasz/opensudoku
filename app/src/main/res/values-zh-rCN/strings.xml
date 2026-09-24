@@ -547,5 +547,6 @@
     <string name="hint_strategy_sue_de_coq_subset">⊞ 子集单元格 ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ 额外候选 ➠ %1$s</string>
     <string name="sort_rating">评分</string>
+    <string name="changes_in_v4_11_1">- 针对 Google Play 控制台要求的全面屏/边到边布局更新 [Bart Uliasz]\n- 翻译更新 [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
     <string name="changes_in_v4_11_0">- 新“提示”策略：融合待定数组类型1和类型2[Rainer Popella]\n- 新功能：按评分排列谜题顺序 [Rainer Popella]\n- 翻译更新 [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
 </resources>
