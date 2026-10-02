@@ -24,6 +24,7 @@ import org.moire.opensudoku.db.forEach
 import org.moire.opensudoku.db.gameCreated
 import org.moire.opensudoku.db.gameId
 import org.moire.opensudoku.db.originalValues
+import org.moire.opensudoku.db.ratingStrategiesDeserialize
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED
@@ -132,13 +133,33 @@ class OpenSudokuImportTask(private val uri: Uri, importStrategy: ImportStrategyT
 						lastPlayed = parser.getAttributeValue(null, Tag.LAST_PLAYED).toLong()
 						state = parser.getAttributeValue(null, Tag.STATE).toInt()
 						mistakeCounter = parser.getAttributeValue(null, Tag.MISTAKE_COUNTER)?.toInt()
-						hintUsage = parser.getAttributeValue(null, Tag.HINT_USAGE)?.toIntOrNull()?:0
+						hintUsage = parser.getAttributeValue(null, Tag.HINT_USAGE)?.toIntOrNull() ?: 0
 						playingDuration = parser.getAttributeValue(null, Tag.TIME).toLong()
 						userNote = parser.getAttributeValue(null, Tag.USER_NOTE)
-						commandStack.deserialize(parser.getAttributeValue(null, Tag.COMMAND_STACK), dataVersion)
-						ratingLevel = parser.getAttributeValue(null, Tag.RATING_LEVEL)?.toIntOrNull()?:0
-						ratingValue = if (ratingLevel > 0)
-							parser.getAttributeValue(null, Tag.RATING_VALUE)?.toIntOrNull()?:0 else 0
+						commandStack.deserialize(
+							parser.getAttributeValue(null, Tag.COMMAND_STACK),
+							dataVersion )
+						// read rating fields
+						ratingLevel = parser.getAttributeValue(null,
+								Tag.RATING_LEVEL)?.toIntOrNull() ?: 0
+						if (ratingLevel == 0) {
+							ratingValue = 0
+							ratingStrategies = ratingStrategiesDeserialize("")
+						} else {
+							ratingValue = parser.getAttributeValue( null,
+								Tag.RATING_VALUE)?.toIntOrNull() ?: 0
+							if (ratingValue == 0){
+								ratingStrategies = ratingStrategiesDeserialize("")
+							} else {
+								val ratingStrategiesTxt = parser.getAttributeValue(null,
+									Tag.RATING_STRATEGIES)
+								ratingStrategies = if (ratingStrategiesTxt == null) {
+									ratingStrategiesDeserialize("")
+								} else {
+									ratingStrategiesDeserialize(ratingStrategiesTxt)
+								}
+							}
+						}
 
 						when(importStrategy){
 							ImportStrategyTypes.NoDup ->

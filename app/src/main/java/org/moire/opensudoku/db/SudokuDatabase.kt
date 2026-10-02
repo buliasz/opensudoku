@@ -26,6 +26,7 @@ import androidx.core.database.getIntOrNull
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.screen.puzzle_list.PuzzleListFilter
 import org.moire.opensudoku.gui.screen.title.RandomPuzzleFilter
 import java.io.Closeable
@@ -276,17 +277,26 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 
 	/** Update only the ratings for one puzzle
 	 *
-	 * @param puzzleId    ... key for the puzzle in the table
-	 * @param ratingLevel ... new value for the rating level
-	 * @param ratingValue ... new value for the rating value
+	 * @param puzzleId ........... key for the puzzle in the table
+	 * @param ratingVersion ...... version of rating configuration used for this rating
+	 * @param ratingLevel ........ new value for the rating level
+	 * @param ratingValue ........ new value for the rating value
+	 * @param ratingStrategies ... new value for the rating strategies used
      *
 	 * no returns
 	 *
 	 */
-	internal fun updatePuzzleRating(puzzleId: Long, ratingLevel: Int, ratingValue: Int) {
+	internal fun updatePuzzleRating(puzzleId: Long,
+									ratingVersion: Int,
+									ratingLevel: Int,
+									ratingValue: Int,
+									ratingStrategies: Map<StrategyIds,Int>) {
+		val ratingStrategiesTxt = ratingStrategiesSerialize(ratingStrategies)
 		val rowCnt = db.update(PUZZLES_TABLE_NAME, ContentValues().apply {
+			put(PuzzlesColumn.RATING_VERSION.nme, ratingVersion)
 			put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
 			put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
+			put(PuzzlesColumn.RATING_STRATEGIES.nme, ratingStrategiesTxt)
 		}, "${PuzzlesColumn.ID}=${puzzleId}", null)
 		if (rowCnt != 1) {
 			throw SQLException("Failed to update the rating a puzzle.")
@@ -315,8 +325,10 @@ class SudokuDatabase(context: Context, readOnly: Boolean) : Closeable {
 			put(PuzzlesColumn.TIME.nme, 0)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
+			put(PuzzlesColumn.RATING_VERSION.nme, 0)
 			put(PuzzlesColumn.RATING_LEVEL.nme, 0)
 			put(PuzzlesColumn.RATING_VALUE.nme, 0)
+			put(PuzzlesColumn.RATING_STRATEGIES.nme, "")
 		}, "${PuzzlesColumn.FOLDER_ID}=$folderID", null)
 	}
 
@@ -384,8 +396,10 @@ internal fun extractSudokuGameFromRawData(rawGameData: RawGameData?, isEditMode:
 		userNote = rawGameData.userNote
 		folderId = rawGameData.folderId
 		commandStack.deserialize(rawGameData.commandStack, dataVersion)
+		ratingVersion = rawGameData.ratingVersion
 		ratingLevel = rawGameData.ratingLevel
 		ratingValue = rawGameData.ratingValue
+		ratingStrategies = ratingStrategiesDeserialize(rawGameData.ratingStrategies.toString())
 		suid = rawGameData.suid
 		solution = rawGameData.solution
 	}
@@ -406,10 +420,12 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 			cellsData = cursor.getString(cellsDataColumnIndex),
 			commandStack = cursor.getString(PuzzlesColumn.COMMAND_STACK.cid) ?: "",
 			userNote = cursor.getString(PuzzlesColumn.USER_NOTE.cid) ?: "",
+			ratingVersion = cursor.getInt(PuzzlesColumn.RATING_VERSION.cid),
 			ratingLevel = cursor.getInt(PuzzlesColumn.RATING_LEVEL.cid),
 			ratingValue = cursor.getInt(PuzzlesColumn.RATING_VALUE.cid),
 			suid = cursor.getString(PuzzlesColumn.SUID.cid),
-			solution = cursor.getString(PuzzlesColumn.SOLUTION.cid)
+			solution = cursor.getString(PuzzlesColumn.SOLUTION.cid),
+			ratingStrategies = cursor.getString(PuzzlesColumn.RATING_STRATEGIES.cid)
 		)
 		return gameData
 	} catch (e: Exception) {    // this shouldn't normally happen, db corrupted
@@ -417,6 +433,34 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 		return null
 	}
 }
+
+// serialize a map of rating strategy and count in to a string
+internal fun ratingStrategiesSerialize(ratingStrategies: Map<StrategyIds,Int>): String {
+	var ratingStrategiesTxt = ""
+	for (e in ratingStrategies){
+		ratingStrategiesTxt += "S" + e.key.id.toString()
+		ratingStrategiesTxt += "*" + e.value.toString()
+	}
+	return ratingStrategiesTxt
+}
+
+// serialize a string to a map of rating strategy and count
+internal fun ratingStrategiesDeserialize(ratingStrategiesTxt: String): Map<StrategyIds,Int> {
+	val ratingStrategies = mutableMapOf<StrategyIds,Int>()
+	if (ratingStrategiesTxt.length < 4) return ratingStrategies
+	for (mapEntry in ratingStrategiesTxt.split("S")) {
+	 	val mapEntryElements = mapEntry.split("*")
+	 	if (mapEntryElements.size == 2) {
+			val strategy = StrategyIds.fromId(mapEntryElements.first().toInt())
+			if (strategy != null) {
+				val count = mapEntryElements.last().toInt()
+				if (count > 0) ratingStrategies[strategy] = count
+			}
+	 	}
+	}
+	return ratingStrategies
+}
+
 
 internal fun Cursor.forEach(callback: ((Cursor) -> Unit)) {
 	if (moveToFirst()) {
@@ -450,3 +494,4 @@ internal val Cursor.folderInfo: FolderInfo
 	get() = FolderInfo(folderId, name, folderCreated)
 
 const val DB_TAG = "SudokuDatabase"
+

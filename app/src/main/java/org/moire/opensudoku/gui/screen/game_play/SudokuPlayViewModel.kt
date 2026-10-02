@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import org.moire.opensudoku.game.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.DbKeeperViewModel
 import org.moire.opensudoku.gui.inputmethod.IMControlPanel
@@ -61,7 +62,8 @@ class SudokuPlayViewModel(application: Application) : DbKeeperViewModel(applicat
 					)
 				}
 				_initFinishedState.update { true }
-				if (game.ratingLevel < 1) {
+				// update rating for the puzzle if it is missing or done with an old version
+				if (game.ratingLevel < 1 || game.ratingVersion < StrategyIds.RATING_VERSION) {
 					ratePuzzle()
 				}
 			}
@@ -76,12 +78,16 @@ class SudokuPlayViewModel(application: Application) : DbKeeperViewModel(applicat
 			val puzzleRating = PuzzleRating(tempGame, getApplication())
 			val state = puzzleRating.startRatingOriginal()
 			if (state == RatingResultState.RATING_FINISHED) {
+				currentGame.ratingVersion = StrategyIds.RATING_VERSION
 				currentGame.ratingLevel = puzzleRating.getRatingLevel()
 				currentGame.ratingValue = puzzleRating.getRatingValue()
+				currentGame.ratingStrategies = puzzleRating.getStrategyUsedMap()
 				updatePuzzleInDB()
 			} else if (state == RatingResultState.RATING_INCOMPLETE) {
+				currentGame.ratingVersion = StrategyIds.RATING_VERSION
 				currentGame.ratingLevel = StrategyLevelIds.MASTER.getStrategyLevelId()
 				currentGame.ratingValue = 999
+				currentGame.ratingStrategies = puzzleRating.getStrategyUsedMap()
 				updatePuzzleInDB()
 			}
 		}

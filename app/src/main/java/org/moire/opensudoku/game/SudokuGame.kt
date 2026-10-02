@@ -15,6 +15,7 @@ package org.moire.opensudoku.game
 import android.content.ContentValues
 import android.os.SystemClock
 import org.moire.opensudoku.db.PuzzlesColumn
+import org.moire.opensudoku.db.ratingStrategiesSerialize
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllColorsCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
@@ -28,6 +29,7 @@ import org.moire.opensudoku.game.command.FillInMarksWithAllValuesCommand
 import org.moire.opensudoku.game.command.SetCellColorCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import java.time.Instant
 
 class SudokuGame(board: SudokuBoard) {
@@ -54,8 +56,10 @@ class SudokuGame(board: SudokuBoard) {
 	var solution: String? = null
 
 	// rating of the puzzle
+	var ratingVersion: Int = 0
 	var ratingLevel: Int = 0
 	var ratingValue: Int = 0
+	var ratingStrategies:  Map<StrategyIds, Int> = mapOf()
 
 	private var isSolverUsed = false
 	internal var isRemoveMarksOnEntry = true
@@ -123,8 +127,10 @@ class SudokuGame(board: SudokuBoard) {
 				put(PuzzlesColumn.USER_NOTE.nme, userNote)
 				put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
 				put(PuzzlesColumn.FOLDER_ID.nme, folderId)
+				put(PuzzlesColumn.RATING_VERSION.nme, ratingVersion)
 				put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
 				put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
+				put(PuzzlesColumn.RATING_STRATEGIES.nme, ratingStrategiesSerialize(ratingStrategies))
 				put(PuzzlesColumn.SUID.nme, suid)
 				put(PuzzlesColumn.SOLUTION.nme, solution)
 			}
@@ -334,8 +340,10 @@ class SudokuGame(board: SudokuBoard) {
 		lastPlayed = 0
 		state = GAME_STATE_NOT_STARTED
 		isSolverUsed = false
+		//ratingVersion = 0  ... do not reset
 		//ratingLevel = 0  ... do not reset
 		//ratingValue = 0  ... do not reset
+		//ratingStrategies = mapOf()  ... do not reset
 	}
 
 	/**

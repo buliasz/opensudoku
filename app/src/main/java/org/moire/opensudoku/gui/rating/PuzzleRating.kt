@@ -165,11 +165,21 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 		return ratingResultState
 	}
 
+	private fun buildStrategyUsedMap(): Map<StrategyIds,Int>{
+		val used = mutableMapOf<StrategyIds,Int>()
+		for (e in strategyTextMap.toSortedMap()) {
+			used[e.key] = strategyCountMap[e.key] as Int
+		}
+		return used
+	}
+
+	fun getStrategyUsedMap(): Map<StrategyIds,Int>{ return buildStrategyUsedMap() }
+
 	private fun buildStrategyUsedTable(): String{
 		var txt = ""
-		for (e in strategyTextMap.toSortedMap()) {
-			val c = strategyCountMap[e.key]
-			txt += "${"%3d".format(c)} * ${e.value} \n"
+		val used = getStrategyUsedMap()
+		for( e in used) {
+			txt += "${"%3d".format(e.value)} * ${e.key.getStrategyName(context)} \n"
 		}
 		return txt
 	}

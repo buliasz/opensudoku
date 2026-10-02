@@ -23,6 +23,7 @@ import org.moire.opensudoku.db.ALL_IDS
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.db.extractSudokuGameFromCursorRow
 import org.moire.opensudoku.db.forEach
+import org.moire.opensudoku.db.ratingStrategiesSerialize
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.screen.folder_list.FolderTaskModel
@@ -117,6 +118,7 @@ class ExportTask(val exportParams: ExportTaskParams) : FolderTaskModel() {
 		serializer.attribute("", Tag.COMMAND_STACK, game.commandStack.serialize())
 		serializer.attribute("", Tag.RATING_LEVEL, game.ratingLevel.toString())
 		serializer.attribute("", Tag.RATING_VALUE, game.ratingValue.toString())
+		serializer.attribute("", Tag.RATING_STRATEGIES,  ratingStrategiesSerialize(game.ratingStrategies))
 		serializer.endTag("", Tag.GAME)
 	}
 
