@@ -74,6 +74,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlin.collections.component1
 import kotlin.collections.component2
+import kotlin.collections.iterator
 import kotlin.getValue
 
 class SudokuPlayActivity : ThemedActivity() {
@@ -726,18 +727,27 @@ class SudokuPlayActivity : ThemedActivity() {
 			sb.append(getString(R.string.note)).append(" ").append(game.userNote).append("\n")
 		}
 
+		val suid = game.suid ?: if (game.solutionCount == 1) SuidGenerator3F().encode(game.board) else null
+		if (suid != null) {
+			sb.append(getString(R.string.suid_prefix)).append(suid).append("\n")
+		}
+
 		if (game.ratingLevel >= 1) {
+			// show rating level, value and used strategies
 			sb.append(getString(R.string.rating)).append(":  ")
 			sb.append(StrategyLevelIds.getStrategyLevel(game.ratingLevel).getStrategyLevelName(this))
 			if (game.ratingValue > 0) {
 				sb.append("  ...  ").append(game.ratingValue)
 			}
+			if (game.ratingStrategies.isNotEmpty()) {
+				sb.append("  ...\n")
+				var txt = ""
+				for( e in game.ratingStrategies) {
+					txt += "   ${"%3d".format(e.value)} * ${e.key.getStrategyName(this)} \n"
+				}
+				sb.append(txt)
+			}
 			sb.append("\n")
-		}
-
-		val suid = game.suid ?: if (game.solutionCount == 1) SuidGenerator3F().encode(game.board) else null
-		if (suid != null) {
-			sb.append(getString(R.string.suid_prefix)).append(suid).append("\n")
 		}
 
 		SimpleDialog(DialogParams().apply {

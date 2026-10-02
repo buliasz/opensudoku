@@ -36,7 +36,7 @@
  *   {n,n} ... list of values or candidates
  *   (h) ..... house
  *   (h,h) ... list of houses
- *   [c] ..... cell                   !! KDocUnresolvedReference -> we use "[ c ]" to avoid this problem
+ *   [ c ] ..... cell                   !! KDocUnresolvedReference -> we use "[ c ]" to avoid this problem
  *   [c,c] ... list of cells
  *
  * Detailed documentation will be found in each class.
@@ -164,7 +164,7 @@ abstract class NextStep( private val context: Context ) {
 		protected set
 
 	/** nextStepUsedStrategy...
-	 * These two variables contain the Id and the text of the strategy found for the NextStep.
+	 * These two variables contain the ID and the text of the strategy found for the NextStep.
 	 */
 	var nextStepStrategyId: StrategyIds = StrategyIds.NONE
 		protected set
@@ -195,7 +195,7 @@ abstract class NextStep( private val context: Context ) {
 		protected set
 
 	/** cellsToHighlight
-	 *  cellsToHighlight contains for each map all cells even if they are also in another map
+	 *  This variable contains for each map all cells even if they are also in another map
 	 *  Example for "hidden pairs":
 	 *   - the REGION-map contains all cells including the CAUSE-cells and the TARGET-cells
 	 *   - the CAUSE-map contains the TARGET-cells too
@@ -209,7 +209,7 @@ abstract class NextStep( private val context: Context ) {
 	 * This function tries to find a next step using a strategy. There is one special case: this
 	 * function should also be used to do the pre-checks.
 	 *
-	 * The function uses the parameter board and hint level from the class constructor. It return
+	 * The function uses the parameter board and hint level from the class constructor. It returns
 	 * the following data:
 	 *  - boolean : true = next step found / false = no next step found
 	 *  			true = pre-check failed / false = pre-check done successfully

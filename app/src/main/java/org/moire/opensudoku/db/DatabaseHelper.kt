@@ -188,7 +188,9 @@ class DatabaseHelper private constructor(private val context: Context) : SQLiteO
 				"${PuzzlesColumn.RATING_LEVEL} INTEGER DEFAULT 0," +		// 12
 				"${PuzzlesColumn.RATING_VALUE}  INTEGER DEFAULT 0," +		// 13
 				"${PuzzlesColumn.SUID} TEXT," +								// 14
-				"${PuzzlesColumn.SOLUTION} TEXT);"							// 15
+				"${PuzzlesColumn.SOLUTION} TEXT," +  						// 15
+				"${PuzzlesColumn.RATING_STRATEGIES} TEXT," +	    		// 16
+				"${PuzzlesColumn.RATING_LEVEL} INTEGER DEFAULT 0);"	        // 17
 		)
 	}
 
@@ -224,6 +226,12 @@ class DatabaseHelper private constructor(private val context: Context) : SQLiteO
 			}
 			if (oldVersion < 17) {
 				doChangesForV17(db)
+			}
+			if (oldVersion < 18) {
+				doChangesForV18(db)
+			}
+			if (oldVersion < 19) {
+				doChangesForV19(db)
 			}
 		}
 	}
@@ -286,8 +294,10 @@ class DatabaseHelper private constructor(private val context: Context) : SQLiteO
 			put(PuzzlesColumn.ORIGINAL_VALUES.nme, originalValues)
 			put(PuzzlesColumn.USER_NOTE.nme, "")
 			put(PuzzlesColumn.COMMAND_STACK.nme, "")
+			put(PuzzlesColumn.RATING_VERSION.nme, 0)
 			put(PuzzlesColumn.RATING_LEVEL.nme, 0)
 			put(PuzzlesColumn.RATING_VALUE.nme, 0)
+			put(PuzzlesColumn.RATING_STRATEGIES.nme, "")
 		})
 	}
 
@@ -361,6 +371,18 @@ class DatabaseHelper private constructor(private val context: Context) : SQLiteO
 	 */
 	private fun doChangesForV17(db: SQLiteDatabase) {
 		db.execSQL("ALTER TABLE puzzles ADD COLUMN ${PuzzlesColumn.SOLUTION} TEXT;")
+	}
+
+	/** do changes in DB for V18: add new column to table "puzzles"  - rating_strategies
+	 */
+	private fun doChangesForV18(db: SQLiteDatabase) {
+		db.execSQL("ALTER TABLE puzzles ADD COLUMN ${PuzzlesColumn.RATING_STRATEGIES} TEXT;")
+	}
+
+	/** do changes in DB for V19: add new column to table "puzzles"  - rating_version
+	 */
+	private fun doChangesForV19(db: SQLiteDatabase) {
+		db.execSQL("ALTER TABLE puzzles ADD COLUMN ${PuzzlesColumn.RATING_VERSION} INTEGER DEFAULT 0;")
 	}
 
 }

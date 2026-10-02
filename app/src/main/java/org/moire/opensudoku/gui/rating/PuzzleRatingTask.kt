@@ -21,6 +21,7 @@ import org.moire.opensudoku.R
 import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.folder_list.FolderTaskModel
 import org.moire.opensudoku.gui.SuidGenerator3F
@@ -58,22 +59,36 @@ class PuzzleRatingTask(val puzzleRatingParams: PuzzleRatingTaskParams) : FolderT
 				return false
 			}
 			RatingResultState.RATING_FINISHED -> {
+				// update game
+				game.ratingVersion = StrategyIds.RATING_VERSION
+				game.ratingLevel = puzzleRating.getRatingLevel()
+				game.ratingValue = puzzleRating.getRatingValue()
+				game.ratingStrategies = puzzleRating.getStrategyUsedMap()
 				// update rating for the puzzle in the database
 				SudokuDatabase(context, false).use { db ->
 					db.updatePuzzleRating(game.id,
-						puzzleRating.getRatingLevel(),
-						puzzleRating.getRatingValue())
+						game.ratingVersion,
+						game.ratingLevel,
+						game.ratingValue,
+						game.ratingStrategies)
 				}
 				puzzleRatingParams.fileName = puzzleRating.getRatingText()
 				return true
 			}
 			RatingResultState.RATING_INCOMPLETE -> {
+				// update game
+				game.ratingVersion = StrategyIds.RATING_VERSION
+				game.ratingLevel = StrategyLevelIds.MASTER.getStrategyLevelId()
+				game.ratingValue = 999
+				game.ratingStrategies = puzzleRating.getStrategyUsedMap()
 				// update rating for the puzzle in the database
 				// -> currently: finished with "NO STEP FOUND"
 				SudokuDatabase(context, false).use { db ->
 					db.updatePuzzleRating(game.id,
-						StrategyLevelIds.MASTER.getStrategyLevelId(),
-						999)
+						game.ratingVersion,
+						game.ratingLevel,
+						game.ratingValue,
+						game.ratingStrategies)
 				}
 				puzzleRatingParams.fileName = puzzleRating.getIncompleteRatingText()
 				return false

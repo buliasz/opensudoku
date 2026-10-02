@@ -25,8 +25,10 @@ class RawGameData(
     val cellsData: String,
     val commandStack: String,
     val userNote: String,
+	val ratingVersion: Int,
 	val ratingLevel: Int,
 	val ratingValue: Int,
+    val ratingStrategies: String?,
 	val suid: String?,
 	val solution: String?
 )
