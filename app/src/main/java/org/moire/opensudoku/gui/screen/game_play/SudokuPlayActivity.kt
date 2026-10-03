@@ -739,6 +739,9 @@ class SudokuPlayActivity : ThemedActivity() {
 			if (game.ratingValue > 0) {
 				sb.append("  ...  ").append(game.ratingValue)
 			}
+			if (game.ratingVersion < StrategyIds.RATING_VERSION) {
+				sb.append("   🚫")
+			}
 			if (game.ratingStrategies.isNotEmpty()) {
 				sb.append("  ...\n")
 				var txt = ""

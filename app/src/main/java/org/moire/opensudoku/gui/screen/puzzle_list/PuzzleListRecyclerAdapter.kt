@@ -37,6 +37,7 @@ import org.moire.opensudoku.db.extractSudokuGameFromRawData
 import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.WrongValueHighlightMode
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.game_play.PlayingDurationFormat
 import org.moire.opensudoku.gui.SudokuBoardView
@@ -198,6 +199,7 @@ internal class PuzzleListRecyclerAdapter(
 				if (game.ratingValue > 0) {
 					ratingText += "  ...  ${game.ratingValue}"
 				}
+				if (game.ratingVersion < StrategyIds.RATING_VERSION) ratingText += " 🚫"
 				holder.rating.text = ratingText
 			}
 		}
