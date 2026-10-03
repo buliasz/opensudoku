@@ -1,0 +1,160 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.ui.game
+
+import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.shouldBe
+import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.ui.control.SudokuEditMode
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+
+class SudokuGameStateTest {
+
+    private lateinit var game: SudokuGame
+    private lateinit var gameState: SudokuGameState
+
+    // Puzzle with solution
+    private val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+
+    @BeforeTest
+    fun setUp() {
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        game = SudokuGame(board)
+        gameState = SudokuGameState(game, "Test Puzzle")
+    }
+
+    @Test
+    fun testInitialState() {
+        gameState.title shouldBe "Test Puzzle"
+        gameState.selectedRow shouldBe -1
+        gameState.selectedCol shouldBe -1
+        gameState.selectedCell shouldBe null
+        gameState.highlightedValue shouldBe 0
+        gameState.editMode shouldBe SudokuEditMode.VALUE
+        gameState.isPaused shouldBe false
+        gameState.isCompleted shouldBe false
+    }
+
+    @Test
+    fun testSelectCellUpdatesHighlightedValue() {
+        // (0, 1) has value 5 (given)
+        gameState.selectCell(0, 1)
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 1
+        gameState.selectedCell.shouldNotBeNull()
+        gameState.highlightedValue shouldBe 5
+
+        // (0, 0) is empty (0)
+        gameState.selectCell(0, 0)
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
+    fun testInputDigitInValueMode() {
+        // (0, 0) is editable
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.VALUE
+
+        gameState.inputDigit(3)
+        gameState.selectedCell?.value shouldBe 3
+        gameState.canUndo shouldBe true
+        gameState.highlightedValue shouldBe 3
+
+        // Tapping the same digit again clears it (toggle behavior)
+        gameState.inputDigit(3)
+        gameState.selectedCell?.value shouldBe 0
+    }
+
+    @Test
+    fun testCannotModifyGivenCell() {
+        // (0, 1) is given (value 5)
+        gameState.selectCell(0, 1)
+        gameState.inputDigit(9)
+        gameState.selectedCell?.value shouldBe 5
+    }
+
+    @Test
+    fun testInputCornerNotes() {
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+
+        gameState.inputDigit(3)
+        gameState.selectedCell?.primaryMarks?.hasNumber(3) shouldBe true
+
+        // Toggle removes the mark
+        gameState.inputDigit(3)
+        gameState.selectedCell?.primaryMarks?.hasNumber(3) shouldBe false
+    }
+
+    @Test
+    fun testInputCenterNotes() {
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+
+        gameState.inputDigit(7)
+        gameState.selectedCell?.secondaryMarks?.hasNumber(7) shouldBe true
+
+        // Toggle removes the mark
+        gameState.inputDigit(7)
+        gameState.selectedCell?.secondaryMarks?.hasNumber(7) shouldBe false
+    }
+
+    @Test
+    fun testEraseAction() {
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(4)
+        gameState.selectedCell?.value shouldBe 4
+
+        gameState.eraseSelectedCell()
+        gameState.selectedCell?.value shouldBe 0
+    }
+
+    @Test
+    fun testUndoAction() {
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(8)
+        gameState.selectedCell?.value shouldBe 8
+
+        gameState.undo()
+        gameState.selectedCell?.value shouldBe 0
+    }
+
+    @Test
+    fun testHintSolvesCell() {
+        // Find an empty cell
+        val emptyCell = game.board.getCell(0, 0)
+        emptyCell.value shouldBe 0
+
+        gameState.requestHint()
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 0
+        emptyCell.value shouldBe emptyCell.solution
+        (emptyCell.value > 0) shouldBe true
+    }
+
+    @Test
+    fun testDigitsPlacedCount() {
+        val expectedInitial5s = puzzleString.count { it == '5' }
+        val countBefore = gameState.digitsPlacedCount[5] ?: 0
+        countBefore shouldBe expectedInitial5s
+
+        // Place another 5 at (0, 0)
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(5)
+
+        gameState.digitsPlacedCount[5] shouldBe (countBefore + 1)
+    }
+}
