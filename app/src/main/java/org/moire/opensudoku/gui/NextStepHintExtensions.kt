@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.gui
 
+import android.annotation.SuppressLint
 import android.content.Context
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuBoard
@@ -20,11 +21,17 @@ import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.StringResolver
 
 fun Context.asStringResolver(): StringResolver = object : StringResolver {
-	override fun getString(stringResId: Int, vararg formatArgs: Any): String =
-		this@asStringResolver.getString(stringResId, *formatArgs)
+	@SuppressLint("DiscouragedApi")
+	override fun getString(stringRes: String, vararg formatArgs: Any): String {
+		val id = resources.getIdentifier(stringRes, "string", packageName)
+		return if (id != 0) this@asStringResolver.getString(id, *formatArgs) else stringRes
+	}
 
-	override fun getQuantityString(pluralsResId: Int, quantity: Int, vararg formatArgs: Any): String =
-		this@asStringResolver.resources.getQuantityString(pluralsResId, quantity, *formatArgs)
+	@SuppressLint("DiscouragedApi")
+	override fun getQuantityString(pluralsRes: String, quantity: Int, vararg formatArgs: Any): String {
+		val id = resources.getIdentifier(pluralsRes, "plurals", packageName)
+		return if (id != 0) this@asStringResolver.resources.getQuantityString(id, quantity, *formatArgs) else pluralsRes
+	}
 }
 
 fun NextStepHint(context: Context, board: SudokuBoard, hintLevel: HintLevels): NextStepHint =
