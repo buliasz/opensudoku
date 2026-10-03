@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -28,9 +27,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 open class NextStepNakedGroup(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		// This methode is not implemented in this class!
@@ -248,13 +247,13 @@ open class NextStepNakedGroup(
 					}
 					nextStepStrategyName = if (groupTypeName=="Naked") {
 						when(groupSize) {
-							2,3,4 -> nextStepStrategyId.getStrategyName(context)
-							else -> context.getString(R.string.hint_strategy_naked_group,"$groupSize")
+							2,3,4 -> nextStepStrategyId.getStrategyName(stringResolver)
+							else -> stringResolver.getString(R.string.hint_strategy_naked_group,"$groupSize")
 						}
 					} else {
 						when(groupSize) {
-							2,3 -> nextStepStrategyId.getStrategyName(context)
-							else -> context.getString(R.string.hint_strategy_locked_group,"$groupSize")
+							2,3 -> nextStepStrategyId.getStrategyName(stringResolver)
+							else -> stringResolver.getString(R.string.hint_strategy_locked_group,"$groupSize")
 						}
 					}
 
@@ -266,19 +265,19 @@ open class NextStepNakedGroup(
 						}
 						HintLevels.LEVEL2 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_naked_group_candidates,
 								"{${candidates}}")
 						}
 						HintLevels.LEVEL3 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_naked_group_candidates,
 								"{${candidates}}")
-							nextStepText += "\n" + context.resources.getQuantityString(
+							nextStepText += "\n" + stringResolver.getQuantityString(
 								R.plurals.hint_strategy_naked_group_house,((houseAdrList.length-1)),
 								"(${houseAdrList})")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_naked_group_cells,
 								getCellsGridAddress(cellsFound))
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
@@ -286,13 +285,13 @@ open class NextStepNakedGroup(
 						}
 						HintLevels.LEVEL4 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_naked_group_candidates,
 								"{${candidates}}")
-							nextStepText += "\n" + context.resources.getQuantityString(
+							nextStepText += "\n" + stringResolver.getQuantityString(
 								R.plurals.hint_strategy_naked_group_house,(houseAdrList.length-1),
 								"(${houseAdrList})")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_naked_group_cells,
 								getCellsGridAddress(cellsFound))
 							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()

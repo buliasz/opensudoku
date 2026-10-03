@@ -17,7 +17,7 @@ import android.app.Application
 import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
 import android.util.Log
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 
 class OpenSudoku : Application() {
 	init {

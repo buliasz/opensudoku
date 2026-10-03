@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -28,9 +27,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 open class NextStepHiddenGroup(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		// This methode is not implemented in this class!
@@ -78,8 +77,8 @@ open class NextStepHiddenGroup(
 
 		nextStepStrategyName =
 			when(groupSize) {
-				2,3,4 -> nextStepStrategyId.getStrategyName(context)
-				else -> context.getString(R.string.hint_strategy_hidden_group,"$groupSize")
+				2,3,4 -> nextStepStrategyId.getStrategyName(stringResolver)
+				else -> stringResolver.getString(R.string.hint_strategy_hidden_group,"$groupSize")
 			}
 
 		// loop over all house types
@@ -157,19 +156,19 @@ open class NextStepHiddenGroup(
 							}
 							HintLevels.LEVEL2 -> {
 								nextStepText = nextStepStrategyName
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_candidates,
 									msgValues)
 							}
 							HintLevels.LEVEL3 -> {
 								nextStepText = nextStepStrategyName
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_candidates,
 									msgValues)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_house,
 									msgHouse)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_cells,
 									msgCells)
 								cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
@@ -177,13 +176,13 @@ open class NextStepHiddenGroup(
 							}
 							HintLevels.LEVEL4 -> {
 								nextStepText = nextStepStrategyName
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_candidates,
 									msgValues)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_house,
 									msgHouse)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_hidden_group_cells,
 									msgCells)
 								nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()

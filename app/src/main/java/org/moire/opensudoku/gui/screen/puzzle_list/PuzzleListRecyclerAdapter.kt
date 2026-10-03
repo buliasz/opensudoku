@@ -36,12 +36,13 @@ import org.moire.opensudoku.db.SudokuDatabase
 import org.moire.opensudoku.db.extractSudokuGameFromRawData
 import org.moire.opensudoku.db.getRawGameData
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.WrongValueHighlightMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.game_play.PlayingDurationFormat
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.SuidGenerator3F
+import org.moire.opensudoku.gui.getStrategyLevelName
 import org.moire.opensudoku.utils.Colors
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.ThemeUtils.dimmedColor

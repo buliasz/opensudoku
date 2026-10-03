@@ -13,22 +13,19 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.HintHighlight
-import java.util.LinkedList
-import java.util.Queue
 
 /** Strategy: XY-Chain
  * Search for a XY-Chain and check if it is a Loop.
  * Start with four cells in a chain and stop with 12 cells.
  */
 class NextStepXYChain(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForXYChain()
@@ -209,7 +206,7 @@ class NextStepXYChain(
 		val biValueCells = getBoardBiValueCells(board)
 
 		// create inial list of chains
-		val chainQueue: Queue<ChainData> = LinkedList()
+		val chainQueue = ArrayDeque<ChainData>()
 		for (cell in biValueCells) {
 			for (candidate in cell.primaryMarks.marksValues) {
 				val chain = ChainData(candidate,cell)
@@ -219,7 +216,7 @@ class NextStepXYChain(
 
 		// loop thru queue until chain ends or 12 cells reached
 		whileQueue@ while (chainQueue.isNotEmpty()) {
-			val baseChain = chainQueue.remove()
+			val baseChain = chainQueue.removeFirst()
 			// get all possible cells for the next cell in the chain
 			val possibleChainCells = getNextPossibleChainCells(baseChain)
 			if (possibleChainCells.isEmpty()) continue@whileQueue
@@ -305,7 +302,7 @@ class NextStepXYChain(
 			StrategyIds.XY_CHAIN_LOOP
 		else
 			StrategyIds.XY_CHAIN
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		val pincerCells = if (chainIsLoop) {
 			chain.chainCells()
@@ -320,7 +317,7 @@ class NextStepXYChain(
 
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
@@ -328,15 +325,15 @@ class NextStepXYChain(
 
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_cells,
 					chain.getCellsString(chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_candidates,
 					chain.getCandidateString(chainIsLoop)
 				)
@@ -348,15 +345,15 @@ class NextStepXYChain(
 
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_cells,
 					chain.getCellsString(chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_xy_chain_candidates,
 					chain.getCandidateString(chainIsLoop)
 				)

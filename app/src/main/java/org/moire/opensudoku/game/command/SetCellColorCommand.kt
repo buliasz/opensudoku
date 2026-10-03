@@ -14,7 +14,7 @@
 package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
-import java.util.StringTokenizer
+import org.moire.opensudoku.game.StringTokenizer
 
 class SetCellColorCommand(cell: Cell, private var newColor: Int) : AbstractSingleCellCommand(cell) {
 

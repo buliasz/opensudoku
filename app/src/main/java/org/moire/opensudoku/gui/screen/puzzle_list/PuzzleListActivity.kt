@@ -34,9 +34,10 @@ import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.DbKeeperViewModel
+import org.moire.opensudoku.gui.getDetail
 import org.moire.opensudoku.gui.screen.folder_list.FolderListActivity
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.screen.puzzle_edit.PuzzleEditActivity

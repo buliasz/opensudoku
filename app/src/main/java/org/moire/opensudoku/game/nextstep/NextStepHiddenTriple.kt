@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
 /** Strategy: Hidden Triple
@@ -28,9 +27,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepHiddenTriple(
-	context: Context,
+	stringResolver: StringResolver,
 	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepHiddenGroup( context, board, hintLevel )
+	hintLevel: HintLevels ): NextStepHiddenGroup( stringResolver, board, hintLevel )
 {
 
 	override fun search(): Boolean {

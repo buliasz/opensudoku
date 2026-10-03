@@ -29,8 +29,8 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.radiobutton.MaterialRadioButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.DARK_THEME_KEY
-import org.moire.opensudoku.game.LIGHT_THEME_KEY
+import org.moire.opensudoku.gui.settings.DARK_THEME_KEY
+import org.moire.opensudoku.gui.settings.LIGHT_THEME_KEY
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.utils.ThemeUtils
 

@@ -17,12 +17,6 @@
  */
 package org.moire.opensudoku.game
 
-import android.content.Context
-import org.moire.opensudoku.R
-
-/**
- * Some information about folder, used in FolderListActivity.
- */
 class FolderInfo(val id: Long, val name: String, val created: Long) {
 	/**
 	 * Total count of puzzles in the folder.
@@ -38,34 +32,4 @@ class FolderInfo(val id: Long, val name: String, val created: Long) {
 	 * Count of puzzles in "playing" state in the folder.
 	 */
 	var playingCount = 0
-
-	fun getDetail(c: Context): String {
-		val sb = StringBuilder()
-		sb.append(c.resources.getQuantityString(R.plurals.n_puzzles, puzzleCount, puzzleCount))
-		if (puzzleCount > 0) {
-			// there are some puzzles
-			val unsolvedCount = puzzleCount - solvedCount
-
-			// if there are any playing or unsolved puzzles, add info about them
-			if (playingCount != 0 || unsolvedCount != 0) {
-				sb.append(" (")
-				if (playingCount != 0) {
-					sb.append(c.getString(R.string.n_playing, playingCount))
-					if (unsolvedCount != 0) {
-						sb.append(", ")
-					}
-				}
-				if (unsolvedCount != 0) {
-					sb.append(c.getString(R.string.n_unsolved, unsolvedCount))
-				}
-				sb.append(")")
-			}
-
-			// maybe all puzzles are solved?
-			if (unsolvedCount == 0 && puzzleCount != 0) {
-				sb.append(" (").append(c.getString(R.string.all_solved)).append(")")
-			}
-		}
-		return "$sb"
-	}
 }

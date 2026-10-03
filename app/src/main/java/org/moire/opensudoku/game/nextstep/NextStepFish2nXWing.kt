@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
 /** Strategy: X-Wing
@@ -28,9 +27,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepFish2nXWing(
-	context: Context,
+	stringResolver: StringResolver,
 	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepFishBasicGroup( context, board, hintLevel )
+	hintLevel: HintLevels ): NextStepFishBasicGroup( stringResolver, board, hintLevel )
 {
 
 	override fun search(): Boolean {

@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Turbot Skyscraper
  */
 class NextStepTurbotSkyscraper(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForTurbotSkyscraper()
@@ -172,7 +171,7 @@ class NextStepTurbotSkyscraper(
 						// skyscraper with action found
 						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.TURBOT_SKYSCRAPER
-						nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+						nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 						val strategyName = if (orientation == HouseTypes.ROW) {
 							"$nextStepStrategyName (R)"
 						} else {
@@ -226,29 +225,29 @@ class NextStepTurbotSkyscraper(
 
 							HintLevels.LEVEL2 -> {
 								nextStepText = strategyName
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_candidate,
 									"{$candidateX}")
 							}
 
 							HintLevels.LEVEL3 -> {
 								nextStepText = strategyName
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_candidate,
 									"{$candidateX}")
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
 									getCellsGridAddress(listOf(b1,b2))
 								)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_walls,
 									if (baseInRow)
 										"(c${r1.columnIndex+1},c${r2.columnIndex+1})"
 									else
 										"(r${r1.rowIndex+1},r${r2.rowIndex+1})",
 								)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellsGridAddress(listOf(r1,r2))
 								)
@@ -260,22 +259,22 @@ class NextStepTurbotSkyscraper(
 
 							HintLevels.LEVEL4 -> {
 								nextStepText = strategyName
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_candidate,
 									"{$candidateX}")
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_base,
 									if (baseInRow) "(r${b1.rowIndex+1})" else "(c${b1.columnIndex+1})",
 									getCellsGridAddress(listOf(b1,b2))
 								)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_walls,
 									if (baseInRow)
 										"(c${r1.columnIndex+1},c${r2.columnIndex+1})"
 									else
 										"(r${r1.rowIndex+1},r${r2.rowIndex+1})",
 								)
-								nextStepText += "\n" + context.getString(
+								nextStepText += "\n" + stringResolver.getString(
 									R.string.hint_strategy_turbot_skyscraper_roofs,
 									getCellsGridAddress(listOf(r1,r2))
 								)

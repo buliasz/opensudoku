@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -28,9 +27,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepMissingCandidate(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context)
+	private val hintLevel: HintLevels ): NextStep(stringResolver)
 {
 
 	override fun search(): Boolean {
@@ -58,26 +57,26 @@ class NextStepMissingCandidate(
 				val missingCandidate = missingCell.solution
 				nextStepState = NextStepStates.PROBLEM_FOUND
 				nextStepStrategyId = StrategyIds.MISSING_CANDIDATES
-				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+				nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 				when (hintLevel) {
 					HintLevels.LEVEL1 -> {
 						nextStepText = "$nextStepStrategyName\n\n"
-						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
+						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
 					}
 
 					HintLevels.LEVEL2 -> {
 						nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n\n"
-						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
+						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
 					}
 
 					HintLevels.LEVEL3 -> {
 						nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n"
 						nextStepText +=
-							context.getString(
+							stringResolver.getString(
 								R.string.hint_strategy_missing_candidate_cell,
 								"[${missingCell.gridAddress}]"
 							) + "\n\n"
-						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
+						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
 						cellsToHighlight[HintHighlight.CAUSE] =
 							listOf(missingCell.rowIndex to missingCell.columnIndex)
 					}
@@ -85,16 +84,16 @@ class NextStepMissingCandidate(
 					HintLevels.LEVEL4 -> {
 						nextStepText = "$nextStepStrategyName: {$missingCandidate}\n"
 						nextStepText +=
-							context.getString(
+							stringResolver.getString(
 								R.string.hint_strategy_missing_candidate_cell,
 								"[${missingCell.gridAddress}]"
 							) + "\n"
 						nextStepText +=
-							context.getString(
+							stringResolver.getString(
 								R.string.hint_add_candidate_into,
 								"{$missingCandidate}","[${missingCell.gridAddress}]"
 							) + "\n\n"
-						nextStepText += context.getString(R.string.hint_strategy_missing_candidate_note)
+						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
 						cellsToHighlight[HintHighlight.CAUSE] =
 							listOf(missingCell.rowIndex to missingCell.columnIndex)
 						cellsToHighlight[HintHighlight.TARGET] =

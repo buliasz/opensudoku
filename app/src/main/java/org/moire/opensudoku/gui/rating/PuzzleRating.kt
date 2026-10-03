@@ -17,6 +17,9 @@ import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.gui.asStringResolver
+import org.moire.opensudoku.gui.getStrategyLevelName
+import org.moire.opensudoku.gui.getStrategyName
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStepStates
@@ -95,7 +98,7 @@ class PuzzleRating(val game: SudokuGame, val context: Context) {
 		for (stepNbr in 1..1000) {
 			stepDataList.add(PuzzleRatingStepData())
 			stepDataList.last().ratingStepNBr = stepNbr
-			val nextStepHint = NextStepHint(context, game.board, HintLevels.LEVEL4)
+			val nextStepHint = NextStepHint(context.asStringResolver(), game.board, HintLevels.LEVEL4)
 			val nextStep = nextStepHint.getNextStepHint()
 			stepDataList.last().nextStepText = nextStep.nextStepText
 			stepDataList.last().nextStepStrategyId = nextStep.nextStepStrategyId

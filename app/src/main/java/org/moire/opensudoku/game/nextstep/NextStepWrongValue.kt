@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -27,9 +26,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepWrongValue(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context)
+	private val hintLevel: HintLevels ): NextStep(stringResolver)
 {
 
 	override fun search(): Boolean {
@@ -57,24 +56,24 @@ class NextStepWrongValue(
 				val correctValue = wrongCell.solution
 				nextStepState = NextStepStates.PROBLEM_FOUND
 				nextStepStrategyId = StrategyIds.WRONG_VALUES
-				nextStepStrategyName  = nextStepStrategyId.getStrategyName(context)
+				nextStepStrategyName  = nextStepStrategyId.getStrategyName(stringResolver)
 				when (hintLevel) {
 				   HintLevels.LEVEL1 -> { nextStepText = nextStepStrategyName }
 				   HintLevels.LEVEL2 -> { nextStepText = "$nextStepStrategyName: {${wrongValue}}" }
 				   HintLevels.LEVEL3 -> {
 					   nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
 					   nextStepText +=
-						   context.getString(R.string.hint_strategy_wrong_value_cell,
+						   stringResolver.getString(R.string.hint_strategy_wrong_value_cell,
 							   "[${wrongCell.gridAddress}]")
 					   cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
 				   }
 				   HintLevels.LEVEL4 -> {
 					   nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
 					   nextStepText +=
-						   context.getString(R.string.hint_strategy_wrong_value_cell,
+						   stringResolver.getString(R.string.hint_strategy_wrong_value_cell,
 							   "[${wrongCell.gridAddress}]\n")
 					   nextStepText +=
-						   context.getString(R.string.hint_replace_value,
+						   stringResolver.getString(R.string.hint_replace_value,
 							   "{$wrongValue}","{$correctValue}")
 					   cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
 					   cellsToHighlight[HintHighlight.TARGET] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)

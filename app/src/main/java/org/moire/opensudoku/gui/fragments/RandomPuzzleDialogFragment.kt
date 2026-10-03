@@ -23,7 +23,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.setFragmentResult
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.gui.screen.title.RandomPuzzleFilter
 
 class RandomPuzzleDialogFragment : DialogFragment() {

@@ -12,10 +12,6 @@
  */
 package org.moire.opensudoku.game
 
-import android.content.ContentValues
-import android.os.SystemClock
-import org.moire.opensudoku.db.PuzzlesColumn
-import org.moire.opensudoku.db.ratingStrategiesSerialize
 import org.moire.opensudoku.game.command.AbstractCommand
 import org.moire.opensudoku.game.command.ClearAllColorsCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
@@ -30,7 +26,8 @@ import org.moire.opensudoku.game.command.SetCellColorCommand
 import org.moire.opensudoku.game.command.SetCellValueAndRemoveMarksCommand
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.game.nextstep.StrategyIds
-import java.time.Instant
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 class SudokuGame(board: SudokuBoard) {
 	init {
@@ -68,8 +65,6 @@ class SudokuGame(board: SudokuBoard) {
 	internal var onPuzzleSolvedListener: (() -> Unit)? = null
 	internal var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
 	internal var onInvalidDigitEnteredListener: (() -> Unit)? = null
-	private var activeFromTime: Long = -1 // time when current activity has become active.
-
 	var board: SudokuBoard = board
 		internal set(newCells) {
 			field = newCells
@@ -95,44 +90,23 @@ class SudokuGame(board: SudokuBoard) {
 			field.onEmptyChangeListener = onHasUndoChangedListener
 		}
 
+	private var activeTimeMark: TimeMark? = null
+
 	private val isPaused: Boolean
-		get() = activeFromTime == -1L
+		get() = activeTimeMark == null
 
 	var lastPlayed: Long = 0
-		get() = (if (isPaused) field else Instant.now().toEpochMilli())
+		get() = (if (isPaused) field else System.currentTimeMillis())
 
 	/**
 	 * Time of game-play in milliseconds.
 	 */
 	var playingDuration: Long = 0
-		get() = (if (isPaused) field else field + SystemClock.uptimeMillis() - activeFromTime)
+		get() = if (isPaused) field else field + (activeTimeMark?.elapsedNow()?.inWholeMilliseconds ?: 0L)
 		set(value) {
 			field = value
 			if (!isPaused) {
-				activeFromTime = SystemClock.uptimeMillis()
-			}
-		}
-
-	val contentValues: ContentValues
-		get() {
-			return ContentValues().apply {
-				put(PuzzlesColumn.ORIGINAL_VALUES.nme, board.originalValues)
-				put(PuzzlesColumn.CELLS_DATA.nme, board.serialize())
-				put(PuzzlesColumn.CREATED.nme, created)
-				put(PuzzlesColumn.LAST_PLAYED.nme, lastPlayed)
-				put(PuzzlesColumn.STATE.nme, state)
-				put(PuzzlesColumn.MISTAKE_COUNTER.nme, mistakeCounter)
-				put(PuzzlesColumn.HINT_USAGE.nme, hintUsage)
-				put(PuzzlesColumn.TIME.nme, playingDuration)
-				put(PuzzlesColumn.USER_NOTE.nme, userNote)
-				put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
-				put(PuzzlesColumn.FOLDER_ID.nme, folderId)
-				put(PuzzlesColumn.RATING_VERSION.nme, ratingVersion)
-				put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
-				put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
-				put(PuzzlesColumn.RATING_STRATEGIES.nme, ratingStrategiesSerialize(ratingStrategies))
-				put(PuzzlesColumn.SUID.nme, suid)
-				put(PuzzlesColumn.SOLUTION.nme, solution)
+				activeTimeMark = TimeSource.Monotonic.markNow()
 			}
 		}
 
@@ -264,7 +238,7 @@ class SudokuGame(board: SudokuBoard) {
 	fun resume() {
 		// reset time we have spent playing so far, so time when activity was not active
 		// will not be part of the game play time
-		activeFromTime = SystemClock.uptimeMillis()
+		activeTimeMark = TimeSource.Monotonic.markNow()
 	}
 
 	/**
@@ -273,9 +247,9 @@ class SudokuGame(board: SudokuBoard) {
 	fun pause() {
 		// save time, we have spent playing so far - it will be reset after resuming
 		val lastPlayingDuration = playingDuration // getter calculated value
-		activeFromTime = -1L
+		activeTimeMark = null
 		playingDuration = lastPlayingDuration
-		lastPlayed = Instant.now().toEpochMilli()
+		lastPlayed = System.currentTimeMillis()
 	}
 
 	val solutionCount: Int
@@ -376,7 +350,7 @@ class SudokuGame(board: SudokuBoard) {
 		const val GAME_STATE_COMPLETED = 2
 		fun createEmptyGame(isEditMode: Boolean): SudokuGame {
 			val game = SudokuGame(SudokuBoard.createEmpty(isEditMode))
-			game.created = Instant.now().toEpochMilli() // set creation time
+			game.created = System.currentTimeMillis() // set creation time
 			return game
 		}
 	}

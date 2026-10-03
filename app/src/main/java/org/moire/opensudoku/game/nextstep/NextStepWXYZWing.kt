@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: WXYZ Wing
  */
 class NextStepWXYZWing(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForWXYZWing()
@@ -197,7 +196,7 @@ class NextStepWXYZWing(
 								// found cells where Z can be removed
 								nextStepState = NextStepStates.STEP_FOUND
 								nextStepStrategyId = StrategyIds.WXYZ_WING
-								nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+								nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 								//var regionCells = listOf<Cell>()
 								val regionCells = if (wingCellsHouseType  == HouseTypes.ROW) {
@@ -222,21 +221,21 @@ class NextStepWXYZWing(
 
 									HintLevels.LEVEL2 -> {
 										nextStepText = nextStepStrategyName
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_candidates
 											,"$candidatesPivot , {$candidateZ}")
 									}
 
 									HintLevels.LEVEL3 -> {
 										nextStepText = nextStepStrategyName
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_candidates
 											,"$candidatesPivot , {$candidateZ}")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_pivot
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_pivot
 											,candidatesPivotWXYZ , "[${pivotCell.gridAddress}]")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_w
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_wing_w
 											,candidatesWingW, "[${wingCellW.gridAddress}]")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_x
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_wing_x
 											,candidatesWingX, "[${wingCellX.gridAddress}]")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_y
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_wing_y
 											,candidatesWingY, "[${wingCellY.gridAddress}]")
 										cellsToHighlight[HintHighlight.REGION] =
 											regionCells.map { it.rowIndex to it.columnIndex }
@@ -246,15 +245,15 @@ class NextStepWXYZWing(
 
 									HintLevels.LEVEL4 -> {
 										nextStepText = nextStepStrategyName
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_candidates
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_candidates
 											,"$candidatesPivot , {$candidateZ}")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_pivot
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_pivot
 											,candidatesPivotWXYZ , "[${pivotCell.gridAddress}]")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_w
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_wing_w
 											,candidatesWingW, "[${wingCellW.gridAddress}]")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_x
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_wing_x
 											,candidatesWingX, "[${wingCellX.gridAddress}]")
-										nextStepText += "\n" + context.getString(R.string.hint_strategy_wxyz_wing_wing_y
+										nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_wxyz_wing_wing_y
 											,candidatesWingY, "[${wingCellY.gridAddress}]")
 										nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 										cellsToHighlight[HintHighlight.REGION] =

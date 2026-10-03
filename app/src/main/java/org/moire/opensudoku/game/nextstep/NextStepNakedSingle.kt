@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -21,9 +20,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Naked Single
  */
 class NextStepNakedSingle(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForNakedSingle()
@@ -50,7 +49,7 @@ class NextStepNakedSingle(
 				val actionCandidate = cell.primaryMarks.marksValues.first()
 				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = StrategyIds.NAKED_SINGLE
-				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+				nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 				nextStepActionSetValues[actionCandidate] = mutableListOf(cell)
 				when(hintLevel) {
 					HintLevels.LEVEL1 -> {
@@ -58,16 +57,16 @@ class NextStepNakedSingle(
 					}
 					HintLevels.LEVEL2 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_naked_single_candidate,
 							"{$actionCandidate}")
 					}
 					HintLevels.LEVEL3 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_naked_single_candidate,
 							"{$actionCandidate}")
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_naked_single_cell,
 							"[${cell.gridAddress}]")
 						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
@@ -75,10 +74,10 @@ class NextStepNakedSingle(
 					}
 					HintLevels.LEVEL4 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_naked_single_candidate,
 							"{$actionCandidate}")
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_naked_single_cell,
 							"[${cell.gridAddress}]")
 						nextStepText += "\n" + getNextStepActionSetValuesAsText()

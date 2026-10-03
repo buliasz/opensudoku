@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: XY Wing
  */
 class NextStepXYWing(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForXYWing()
@@ -139,7 +138,7 @@ class NextStepXYWing(
 						// we have found a y-wing with work to do
 						nextStepState = NextStepStates.STEP_FOUND
 						nextStepStrategyId = StrategyIds.XY_WING
-						nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+						nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 						nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 						val candidatesPivot = formatCellMarks(pivotCell)
 						val candidatesPivotXY = "{$candidateX,$candidateY}"
@@ -151,31 +150,31 @@ class NextStepXYWing(
 							}
 							HintLevels.LEVEL2 -> {
 								nextStepText = nextStepStrategyName
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_candidates
 									,"$candidatesPivot + {$candidateZ}")
 							}
 							HintLevels.LEVEL3 -> {
 								nextStepText = nextStepStrategyName
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_candidates
 									,"$candidatesPivot + {$candidateZ}")
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_pivot
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_pivot
 									,candidatesPivotXY, "[${pivotCell.gridAddress}]")
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_x
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_wing_x
 									,candidatesWingX, "[${wingCellX.gridAddress}]")
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_y
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_wing_y
 									,candidatesWingY, "[${wingCellY.gridAddress}]")
 								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }
 								cellsToHighlight[HintHighlight.CAUSE] = listOf(wingCellY, wingCellX, pivotCell).map { it.rowIndex to it.columnIndex }
 							}
 							HintLevels.LEVEL4 -> {
 								nextStepText = nextStepStrategyName
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_candidates
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_candidates
 									,"$candidatesPivot + {$candidateZ}")
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_pivot
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_pivot
 									,candidatesPivotXY, "[${pivotCell.gridAddress}]")
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_x
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_wing_x
 									,candidatesWingX, "[${wingCellX.gridAddress}]")
-								nextStepText += "\n" + context.getString(R.string.hint_strategy_xy_wing_wing_y
+								nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_xy_wing_wing_y
 									,candidatesWingY, "[${wingCellY.gridAddress}]")
 								nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 								cellsToHighlight[HintHighlight.REGION] = visibleCells.map { it.rowIndex to it.columnIndex }

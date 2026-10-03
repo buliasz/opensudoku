@@ -31,7 +31,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.Tag.IS_RANDOM_PUZZLE
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
@@ -40,6 +40,7 @@ import org.moire.opensudoku.gui.fragments.AboutDialogFragment
 import org.moire.opensudoku.gui.fragments.DialogParams
 import org.moire.opensudoku.gui.fragments.RandomPuzzleDialogFragment
 import org.moire.opensudoku.gui.fragments.SimpleDialog
+import org.moire.opensudoku.gui.getStrategyNameListGroupByLevel
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.screen.folder_list.FolderListActivity
 import org.moire.opensudoku.gui.screen.game_play.SudokuPlayActivity

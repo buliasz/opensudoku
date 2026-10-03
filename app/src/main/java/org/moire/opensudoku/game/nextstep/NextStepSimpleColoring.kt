@@ -13,13 +13,10 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
-import java.util.LinkedList
-import java.util.Queue
 import kotlin.collections.mutableListOf
 
 /** Strategy: Simple Coloring
@@ -28,9 +25,9 @@ import kotlin.collections.mutableListOf
  *
  */
 class NextStepSimpleColoring(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForSimpleColoringType1Type2()
@@ -171,7 +168,7 @@ class NextStepSimpleColoring(
 	private fun buildMessageForType1(network: Network,actionCells: List<Cell>) {
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.SIMPLE_COLORING_TYPE_1
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 		nextStepActionRemoveCandidates[network.candidate] = actionCells as MutableList
 		when(hintLevel) {
 			HintLevels.LEVEL1 -> {
@@ -179,18 +176,18 @@ class NextStepSimpleColoring(
 			}
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_candidate
 					,"{${network.candidate}}")
 			}
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_candidate
 					,"{${network.candidate}}")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_startcell
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_startcell
 					,"[${network.startCell.gridAddress}]")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_a
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_a
 					,getCellsGridAddress(network.groupCells[0]!!))
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_b
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_b
 					,getCellsGridAddress(network.groupCells[1]!!))
 				cellsToHighlight[HintHighlight.REGION] =
 					network.groupCells[0]!!.map { it.rowIndex to it.columnIndex }
@@ -199,13 +196,13 @@ class NextStepSimpleColoring(
 			}
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_candidate
 					,"{${network.candidate}}")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_startcell
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_startcell
 					,"[${network.startCell.gridAddress}]")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_a
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_a
 					,getCellsGridAddress(network.groupCells[0]!!))
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_b
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1_cellgroup_b
 					,getCellsGridAddress(network.groupCells[1]!!))
 				nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 				cellsToHighlight[HintHighlight.REGION] =
@@ -226,7 +223,7 @@ class NextStepSimpleColoring(
 
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.SIMPLE_COLORING_TYPE_2
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		var setActionCells = mutableListOf<Cell>()
 		if (falseGroups.size == 1) {
@@ -236,9 +233,9 @@ class NextStepSimpleColoring(
 		}
 
 		val falseText = if (falseGroups.first()==0)
-			context.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_a_false)
+			stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_a_false)
 		else
-			context.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_b_false)
+			stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_b_false)
 
 		when(hintLevel) {
 			HintLevels.LEVEL1 -> {
@@ -246,18 +243,18 @@ class NextStepSimpleColoring(
 			}
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_candidate
 					,"{${network.candidate}}")
 			}
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_candidate
 					,"{${network.candidate}}")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_startcell
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_startcell
 					,"[${network.startCell.gridAddress}]")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_a
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_a
 					,getCellsGridAddress(network.groupCells[0]!!))
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_b
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_b
 					,getCellsGridAddress(network.groupCells[1]!!))
 				nextStepText += "\n$falseText"
 				cellsToHighlight[HintHighlight.REGION] =
@@ -267,13 +264,13 @@ class NextStepSimpleColoring(
 			}
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_candidate
 					,"{${network.candidate}}")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_startcell
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_startcell
 					,"[${network.startCell.gridAddress}]")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_a
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_a
 					,getCellsGridAddress(network.groupCells[0]!!))
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_b
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2_cellgroup_b
 					,getCellsGridAddress(network.groupCells[1]!!))
 				nextStepText += "\n$falseText"
 				nextStepText += "\n" + getNextStepActionSetValuesAsText()
@@ -312,12 +309,12 @@ class NextStepSimpleColoring(
 	 *
 	 */
 	private fun buildNetwork(network: Network): Network {
-		val nodeQueue: Queue<Cell> = LinkedList()
+		val nodeQueue = ArrayDeque<Cell>()
 		network.networkCells.add(network.startCell)
 		network.groupCells[0]!!.add(network.startCell)
 		nodeQueue.add(network.startCell)
 		while (nodeQueue.isNotEmpty()) {
-			val cell = nodeQueue.remove()
+			val cell = nodeQueue.removeFirst()
 			val group = if ( cell in network.groupCells[0]!!) network.groupCells[1] else network.groupCells[0]
 			for (houseCells in listOf(cell.row!!.cells,cell.column!!.cells,cell.sector!!.cells)) {
 				val cells = houseCells

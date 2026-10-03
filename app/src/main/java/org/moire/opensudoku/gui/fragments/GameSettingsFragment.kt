@@ -26,13 +26,13 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.DARK_THEME_KEY
-import org.moire.opensudoku.game.LIGHT_THEME_KEY
-import org.moire.opensudoku.game.THEME_AMOLED
-import org.moire.opensudoku.game.THEME_OPENSUDOKU
-import org.moire.opensudoku.game.UI_MODE_DARK
-import org.moire.opensudoku.game.UI_MODE_LIGHT
-import org.moire.opensudoku.game.UI_MODE_SYSTEM
+import org.moire.opensudoku.gui.settings.DARK_THEME_KEY
+import org.moire.opensudoku.gui.settings.LIGHT_THEME_KEY
+import org.moire.opensudoku.gui.settings.THEME_AMOLED
+import org.moire.opensudoku.gui.settings.THEME_OPENSUDOKU
+import org.moire.opensudoku.gui.settings.UI_MODE_DARK
+import org.moire.opensudoku.gui.settings.UI_MODE_LIGHT
+import org.moire.opensudoku.gui.settings.UI_MODE_SYSTEM
 import org.moire.opensudoku.utils.ThemeUtils
 import org.moire.opensudoku.utils.Themes
 

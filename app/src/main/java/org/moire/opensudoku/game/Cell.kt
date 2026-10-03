@@ -13,8 +13,6 @@
 
 package org.moire.opensudoku.game
 
-import java.util.StringTokenizer
-
 enum class HintHighlight {
 	// possible level of highLighting of hint for a cell
 	// the program logic takes care that the highest level is visible for the user

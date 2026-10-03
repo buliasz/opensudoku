@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -25,9 +24,9 @@ import kotlin.collections.mutableListOf
 /** Strategy: Remote Pair
  */
 class NextStepRemotePair(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForRemotePair()
@@ -202,7 +201,7 @@ class NextStepRemotePair(
 					regionCells = regionCells.toSet().toMutableList()
 					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.REMOTE_PAIR
-					nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+					nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {
@@ -210,18 +209,18 @@ class NextStepRemotePair(
 						}
 						HintLevels.LEVEL2 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_candidates
 								,remotePairCandidates)
 						}
 						HintLevels.LEVEL3 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_candidates
 								,remotePairCandidates)
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_houses
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_houses
 								,chainHouses)
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_chain
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_chain
 								,getCellsGridAddress(chainCells))
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_cells
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_cells
 								,getCellsGridAddress(remotePairCells))
 							cellsToHighlight[HintHighlight.REGION] =
 								regionCells.map { it.rowIndex to it.columnIndex }
@@ -230,13 +229,13 @@ class NextStepRemotePair(
 						}
 						HintLevels.LEVEL4 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_candidates
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_candidates
 								,remotePairCandidates)
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_houses
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_houses
 								,chainHouses)
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_chain
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_chain
 								,getCellsGridAddress(chainCells))
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_remote_pair_cells
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_remote_pair_cells
 								,getCellsGridAddress(remotePairCells))
 							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 							cellsToHighlight[HintHighlight.REGION] =

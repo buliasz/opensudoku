@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
 /** Strategy: Hidden Quad
@@ -27,9 +26,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Hidden Group" with size 4.
  */
 class NextStepHiddenQuad(
-	context: Context,
+	stringResolver: StringResolver,
 	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepHiddenGroup( context, board, hintLevel )
+	hintLevel: HintLevels ): NextStepHiddenGroup( stringResolver, board, hintLevel )
 {
 
 	override fun search(): Boolean {

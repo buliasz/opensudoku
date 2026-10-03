@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -24,9 +23,9 @@ import kotlin.collections.addAll
  * also: Locked Candidate Type 2 == Claiming
  */
 class NextStepClaimingPairTriple(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForClaimingPairTriple()
@@ -120,8 +119,8 @@ class NextStepClaimingPairTriple(
 							else-> StrategyIds.CLAIMING_GROUP
 						}
 						nextStepStrategyName = when (cells.size) {
-							2,3 -> nextStepStrategyId.getStrategyName(context)
-							else->  context.getString(R.string.hint_strategy_claiming_group,"${cells.size}")
+							2,3 -> nextStepStrategyId.getStrategyName(stringResolver)
+							else->  stringResolver.getString(R.string.hint_strategy_claiming_group,"${cells.size}")
 						}
 						if (cellsToWorkOn.isNotEmpty()) {
 							nextStepState = NextStepStates.STEP_FOUND
@@ -136,27 +135,27 @@ class NextStepClaimingPairTriple(
 								}
 								HintLevels.LEVEL2 -> {
 									nextStepText = nextStepStrategyName
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_candidate,
 										msgCandidate)
 								}
 								HintLevels.LEVEL3 -> {
 									nextStepText = nextStepStrategyName
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_candidate,
 										msgCandidate)
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_cells,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_cells,
 										getCellsGridAddress(cells))
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_extra,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_extra,
 										msgLine,msgBox)
 									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 									cellsToHighlight[HintHighlight.CAUSE] = cells.map { it.rowIndex to it.columnIndex }
 								}
 								HintLevels.LEVEL4 -> {
 									nextStepText = nextStepStrategyName
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_candidate,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_candidate,
 										msgCandidate)
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_cells,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_cells,
 										getCellsGridAddress(cells))
-									nextStepText += "\n" + context.getString(R.string.hint_strategy_claiming_extra,
+									nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_claiming_extra,
 										msgLine,msgBox)
 									nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 									cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }

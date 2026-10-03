@@ -48,7 +48,7 @@ import org.moire.opensudoku.utils.OptionsMenuItem
 import org.moire.opensudoku.utils.addAll
 import kotlin.getValue
 import androidx.core.net.toUri
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.gui.screen.title.Changelog
 import org.moire.opensudoku.gui.DbKeeperViewModel
 import org.moire.opensudoku.gui.screen.GameSettingsActivity

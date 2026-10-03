@@ -13,13 +13,10 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
-import java.util.LinkedList
-import java.util.Queue
 import kotlin.collections.mutableMapOf
 
 /** Strategy: X-Chain
@@ -27,9 +24,9 @@ import kotlin.collections.mutableMapOf
  * Start with four link in a chain and stop with 9 links.
  */
 class NextStepXChain(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForXChain()
@@ -202,7 +199,7 @@ class NextStepXChain(
 		val startCellMap = getBoardStartCellMap(board)
 
 		// create inial list of chains
-		val chainQueue: Queue<ChainData> = LinkedList()
+		val chainQueue = ArrayDeque<ChainData>()
 		for (candidate in startCellMap.keys) {
 			for (cell in startCellMap[candidate]!!) {
 				val chain = ChainData(candidate,cell)
@@ -212,7 +209,7 @@ class NextStepXChain(
 
 		// loop thru queue until chain ends or 9 link reached
 		whileQueue@ while (chainQueue.isNotEmpty()) {
-			val currentChain = chainQueue.remove()
+			val currentChain = chainQueue.removeFirst()
 
 			// get all next possible links for last cell in chain
 			val nextLinkMustBeStrong = ((currentChain.linkCount+1)%2)!=0
@@ -297,7 +294,7 @@ class NextStepXChain(
 			StrategyIds.X_CHAIN_LOOP
 		else
 			StrategyIds.X_CHAIN
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		val pincerCells = if (chainIsLoop) {
 			chain.cells
@@ -312,11 +309,11 @@ class NextStepXChain(
 
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_candidate,
 					"{${chain.candidate}}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
@@ -324,15 +321,15 @@ class NextStepXChain(
 
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_candidate,
 					"{${chain.candidate}}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_cells,
 					chain.getCellsString(chainIsLoop)
 				)
@@ -344,15 +341,15 @@ class NextStepXChain(
 
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_candidate,
 					"{${chain.candidate}}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_cells,
 					chain.getCellsString(chainIsLoop)
 				)
@@ -376,7 +373,7 @@ class NextStepXChain(
 		val chainIsLoop = true
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.X_CHAIN_ONE_ENDPOINT
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		val pincerCells = listOf(chain.startCell,chain.endCell)
 
@@ -387,11 +384,11 @@ class NextStepXChain(
 
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_candidate,
 					"{${chain.candidate}}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_start,
 					chain.getStartString(chainIsLoop = chainIsLoop)
 				)
@@ -399,15 +396,15 @@ class NextStepXChain(
 
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_candidate,
 					"{${chain.candidate}}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_cells,
 					chain.getCellsString(chainIsLoop)
 				)
@@ -419,15 +416,15 @@ class NextStepXChain(
 
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_candidate,
 					"{${chain.candidate}}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_start,
 					chain.getStartString(chainIsLoop=chainIsLoop)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_x_chain_cells,
 					chain.getCellsString(chainIsLoop)
 				)

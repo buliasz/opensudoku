@@ -16,7 +16,7 @@ package org.moire.opensudoku.game.command
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.CellMarks
-import java.util.StringTokenizer
+import org.moire.opensudoku.game.StringTokenizer
 
 abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 	protected var primaryMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()

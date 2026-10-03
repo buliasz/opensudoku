@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
 
@@ -23,15 +22,15 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepNotFound(
-	context: Context,
+	stringResolver: StringResolver,
 	@Suppress("unused") private val board: SudokuBoard,
-	@Suppress("unused") private val hintLevel: HintLevels ): NextStep(context) {
+	@Suppress("unused") private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	init {
 		nextStepState = NextStepStates.STEP_NOT_FOUND
 		nextStepStrategyId = StrategyIds.NO_NEXT_STEP_FOUND
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
-		nextStepText = context.getString(R.string.hint_no_step_found)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
+		nextStepText = stringResolver.getString(R.string.hint_no_step_found)
 
 	}
 

@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Hidden Single
  */
 class NextStepHiddenSingle(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForHiddenSingle()
@@ -80,7 +79,7 @@ class NextStepHiddenSingle(
 					val actionCell = numberCellMap[actionCandidate]!!
 					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.HIDDEN_SINGLE
-					nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+					nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 					nextStepActionSetValues[actionCandidate] = mutableListOf(actionCell)
 					when(hintLevel) {
 						HintLevels.LEVEL1 -> {
@@ -88,19 +87,19 @@ class NextStepHiddenSingle(
 						}
 						HintLevels.LEVEL2 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_candidate,
 								"{$actionCandidate}")
 						}
 						HintLevels.LEVEL3 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_candidate,
 								"{$actionCandidate}")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_house,
 								"(${houseType.houseAdr(actionCell)})")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_cell,
 								"[${actionCell.gridAddress}]")
 							cellsToHighlight[HintHighlight.REGION] = houseCells.cells
@@ -110,13 +109,13 @@ class NextStepHiddenSingle(
 						}
 						HintLevels.LEVEL4 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_candidate,
 								"{$actionCandidate}")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_house,
 								"(${houseType.houseAdr(actionCell)})")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_hidden_single_cell,
 								"[${actionCell.gridAddress}]")
 							nextStepText += "\n" + getNextStepActionSetValuesAsText()

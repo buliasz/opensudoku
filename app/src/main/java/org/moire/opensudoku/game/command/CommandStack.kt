@@ -15,12 +15,11 @@ package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuBoard
-import java.util.Stack
-import java.util.StringTokenizer
+import org.moire.opensudoku.game.StringTokenizer
 
 class CommandStack(private val board: SudokuBoard) {
 
-	private val commandStack = Stack<AbstractCommand>()
+	private val commandStack = ArrayDeque<AbstractCommand>()
 	var onEmptyChangeListener: (() -> Unit)? = null
 	var isEmpty = true // true if no commands are recorded on this CommandStack
 		set(value) {
@@ -73,7 +72,7 @@ class CommandStack(private val board: SudokuBoard) {
 	}
 
 	fun setCheckpoint() {
-		if (!isEmpty && commandStack.peek() is CheckpointCommand) return // the checkpoint is already there
+		if (!isEmpty && commandStack.lastOrNull() is CheckpointCommand) return // the checkpoint is already there
 		push(CheckpointCommand())
 	}
 
@@ -87,7 +86,7 @@ class CommandStack(private val board: SudokuBoard) {
 		do {
 			c = pop()
 			c.undo()
-		} while (!isEmpty && commandStack.peek() !is CheckpointCommand)
+		} while (!isEmpty && commandStack.lastOrNull() !is CheckpointCommand)
 		board.endBatchUpdate()
 
 		board.validateAllCells()
@@ -124,14 +123,14 @@ class CommandStack(private val board: SudokuBoard) {
 		if (command is AbstractCellCommand) {
 			command.cells = board
 		}
-		commandStack.push(command)
+		commandStack.addLast(command)
 		if (command !is CheckpointCommand) {
 			isEmpty = false
 		}
 	}
 
 	private fun pop(): AbstractCommand {
-		val lastCommand = commandStack.pop()
+		val lastCommand = commandStack.removeLast()
 		@Suppress("UsePropertyAccessSyntax")
 		isEmpty = commandStack.isEmpty()
 		return lastCommand
@@ -154,7 +153,7 @@ class CommandStack(private val board: SudokuBoard) {
 	}
 
 	fun clean() {
-		commandStack.empty()
+		commandStack.clear()
 		isEmpty = true
 	}
 }

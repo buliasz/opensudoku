@@ -17,8 +17,6 @@
  */
 package org.moire.opensudoku.game
 
-import java.util.StringTokenizer
-
 /**
  * Marks attached to a cell. Immutable objects.
  */
@@ -103,10 +101,8 @@ class CellMarks(private val binaryValue: Int = 0) {
 			var markValue = 0
 			if (pencilMarks != "" && pencilMarks != "-") {
 				if (version == SudokuBoard.DATA_VERSION_1) {
-					val tokenizer = StringTokenizer(pencilMarks, ",")
-					while (tokenizer.hasMoreTokens()) {
-						val value = tokenizer.nextToken()
-						if (value != "-") {
+					for (value in pencilMarks.split(",")) {
+						if (value.isNotEmpty() && value != "-") {
 							val number = value.toInt()
 							markValue = markValue or (1 shl number - 1)
 						}
