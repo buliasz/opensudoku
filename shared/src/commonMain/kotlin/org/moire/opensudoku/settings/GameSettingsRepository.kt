@@ -1,0 +1,253 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.settings
+
+import com.russhwolf.settings.Settings
+import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
+
+const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
+const val DOUBLE_MARKS_MODE_KEY = "double_marks_mode"
+const val EVEN_BOX_COLORING_ENABLED_LIGHT = "pref_enable_even_box_coloring_light"
+const val EVEN_BOX_COLORING_ENABLED_DARK = "pref_enable_even_box_coloring_dark"
+const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
+const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
+const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
+const val SHOW_NUMBER_TOTALS = "show_number_totals"
+const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
+const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
+const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
+const val FILTER_STATE_WITH_MISTAKES = "filter_with_mistakes"
+const val FILTER_STATE_WITH_HINTS = "filter_with_hints"
+const val RANDOM_ONLY_UNSOLVED = "random_only_unsolved"
+const val RANDOM_ONLY_WITH_MISTAKES = "random_only_with_mistakes"
+const val RANDOM_ONLY_WITH_HINTS = "random_only_with_hints"
+const val SORT_TYPE = "sort_type"
+const val SORT_ORDER = "sort_order"
+const val SHOW_TIME = "show_time"
+const val SHOW_MISTAKE_COUNTER = "show_mistake_counter"
+const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
+const val SCHEMA_VERSION = "schema_version"
+const val SCREEN_BORDER_SIZE = "screen_border_size"
+const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
+const val FILL_IN_VALID_MARKS_ENABLED = "fill_in_marks_enabled"
+const val VALIDATE_PENCIL_MARKS = "validate_pencil_marks"
+const val BELL_ENABLED = "bell_enabled"
+const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
+const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
+const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
+const val HIGHLIGHT_SIMILAR = "highlight_similar"
+const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
+const val SHOW_HINTS = "show_hints"
+const val LIGHT_THEME_KEY = "light_theme"
+const val DARK_THEME_KEY = "dark_theme"
+const val CUSTOM_LIGHT_BASE_THEME_KEY = "custom_light_base_theme"
+const val CUSTOM_DARK_BASE_THEME_KEY = "custom_dark_base_theme"
+const val THEME_OPENSUDOKU = "opensudoku"
+const val THEME_AMOLED = "amoled"
+const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
+const val UI_MODE_KEY = "ui_mode_key"
+const val UI_MODE_SYSTEM = "system"
+const val UI_MODE_LIGHT = "light"
+const val UI_MODE_DARK = "dark"
+const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
+const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
+const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
+const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
+const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
+const val FONT_SELECTOR = "display_font_selector"
+
+class GameSettingsRepository(val settings: Settings) {
+
+    var schemaVersion: Int
+        get() = settings.getInt(SCHEMA_VERSION, 20240205)
+        set(value) = settings.putInt(SCHEMA_VERSION, value)
+
+    var screenBorderSize: Int
+        get() = settings.getInt(SCREEN_BORDER_SIZE, 0)
+        set(value) = settings.putInt(SCREEN_BORDER_SIZE, value)
+
+    var sortType: Int
+        get() = settings.getInt(SORT_TYPE, 0)
+        set(value) = settings.putInt(SORT_TYPE, value)
+
+    var isSortAscending: Boolean
+        get() = settings.getBoolean(SORT_ORDER, false)
+        set(value) = settings.putBoolean(SORT_ORDER, value)
+
+    var lastGameSelectedRow: Int
+        get() = settings.getInt(LAST_GAME_SELECTED_ROW, -1)
+        set(value) = settings.putInt(LAST_GAME_SELECTED_ROW, value)
+
+    var lastGameSelectedColumn: Int
+        get() = settings.getInt(LAST_GAME_SELECTED_COLUMN, -1)
+        set(value) = settings.putInt(LAST_GAME_SELECTED_COLUMN, value)
+
+    var selectedInputMethod: Int
+        get() = settings.getInt(ACTIVE_INPUT_METHOD_INDEX, -1)
+        set(value) = settings.putInt(ACTIVE_INPUT_METHOD_INDEX, value)
+
+    var lastGameKeyboardSelectedNumber: Int
+        get() = settings.getInt(INPUT_METHOD_SELECTED_NUMBER, 0)
+        set(value) = settings.putInt(INPUT_METHOD_SELECTED_NUMBER, value)
+
+    var lastGameKeyboardEditMode: Int
+        get() = settings.getInt(INPUT_METHOD_EDIT_MODE, 0)
+        set(value) = settings.putInt(INPUT_METHOD_EDIT_MODE, value)
+
+    var lastGamePuzzleId: Long
+        get() = settings.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0L)
+        set(value) {
+            if (value != lastGamePuzzleId) {
+                settings.putLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, value)
+                lastGameSelectedRow = -1
+                lastGameSelectedColumn = -1
+                lastGameKeyboardEditMode = 0
+                lastGameKeyboardSelectedNumber = 0
+            }
+        }
+
+    var fillInMarksEnabled: Boolean
+        get() = settings.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)
+        set(value) = settings.putBoolean(FILL_IN_VALID_MARKS_ENABLED, value)
+
+    var isValidatePencilMarks: Boolean
+        get() = settings.getBoolean(VALIDATE_PENCIL_MARKS, false)
+        set(value) = settings.putBoolean(VALIDATE_PENCIL_MARKS, value)
+
+    var bellEnabled: Boolean
+        get() = settings.getBoolean(BELL_ENABLED, false)
+        set(value) = settings.putBoolean(BELL_ENABLED, value)
+
+    var highlightWrongValues: WrongValueHighlightMode
+        get() = WrongValueHighlightMode.fromString(settings.getString(HIGHLIGHT_WRONG_VALUES, ""))
+        set(value) = settings.putString(HIGHLIGHT_WRONG_VALUES, value.toPreferenceValue())
+
+    var highlightTouchedCell: Boolean
+        get() = settings.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
+        set(value) = settings.putBoolean(HIGHLIGHT_TOUCHED_CELL, value)
+
+    var isRemoveMarksOnInput: Boolean
+        get() = settings.getBoolean(REMOVE_MARKS_ON_INPUT, true)
+        set(value) = settings.putBoolean(REMOVE_MARKS_ON_INPUT, value)
+
+    var isShowTime: Boolean
+        get() = settings.getBoolean(SHOW_TIME, true)
+        set(value) = settings.putBoolean(SHOW_TIME, value)
+
+    var isShowMistakeCounter: Boolean
+        get() = settings.getBoolean(SHOW_MISTAKE_COUNTER, true)
+        set(value) = settings.putBoolean(SHOW_MISTAKE_COUNTER, value)
+
+    var isHighlightCompletedValues: Boolean
+        get() = settings.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
+        set(value) = settings.putBoolean(HIGHLIGHT_COMPLETED_VALUES, value)
+
+    var isMoveCellSelectionOnPress: Boolean
+        get() = settings.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
+        set(value) = settings.putBoolean(IM_MOVE_RIGHT_ON_INSERT, value)
+
+    var isBidirectionalSelection: Boolean
+        get() = settings.getBoolean(BIDIRECTIONAL_SELECTION, true)
+        set(value) = settings.putBoolean(BIDIRECTIONAL_SELECTION, value)
+
+    var isHighlightSimilar: Boolean
+        get() = settings.getBoolean(HIGHLIGHT_SIMILAR, true)
+        set(value) = settings.putBoolean(HIGHLIGHT_SIMILAR, value)
+
+    var isShowNumberTotals: Boolean
+        get() = settings.getBoolean(SHOW_NUMBER_TOTALS, false)
+        set(value) = settings.putBoolean(SHOW_NUMBER_TOTALS, value)
+
+    var doubleMarksMode: DoubleMarksMode
+        get() = DoubleMarksMode.fromString(settings.getString(DOUBLE_MARKS_MODE_KEY, ""))
+        set(value) = settings.putString(DOUBLE_MARKS_MODE_KEY, value.toPreferenceValue())
+
+    var isBackgroundColorEnabled: Boolean
+        get() = settings.getBoolean(BACKGROUND_COLOR_ENABLED, true)
+        set(value) = settings.putBoolean(BACKGROUND_COLOR_ENABLED, value)
+
+    var isShowHints: Boolean
+        get() = settings.getBoolean(SHOW_HINTS, true)
+        set(value) = settings.putBoolean(SHOW_HINTS, value)
+
+    var isShowPuzzleListOnStartup: Boolean
+        get() = settings.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
+        set(value) = settings.putBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, value)
+
+    var isShowNotStarted: Boolean
+        get() = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
+        set(value) = settings.putBoolean(FILTER_STATE_NOT_STARTED, value)
+
+    var isShowPlaying: Boolean
+        get() = settings.getBoolean(FILTER_STATE_PLAYING, true)
+        set(value) = settings.putBoolean(FILTER_STATE_PLAYING, value)
+
+    var isShowCompleted: Boolean
+        get() = settings.getBoolean(FILTER_STATE_SOLVED, true)
+        set(value) = settings.putBoolean(FILTER_STATE_SOLVED, value)
+
+    var isShowWithMistakes: Boolean
+        get() = settings.getBoolean(FILTER_STATE_WITH_MISTAKES, false)
+        set(value) = settings.putBoolean(FILTER_STATE_WITH_MISTAKES, value)
+
+    var isShowWithHints: Boolean
+        get() = settings.getBoolean(FILTER_STATE_WITH_HINTS, false)
+        set(value) = settings.putBoolean(FILTER_STATE_WITH_HINTS, value)
+
+    var randomOnlyUnsolved: Boolean
+        get() = settings.getBoolean(RANDOM_ONLY_UNSOLVED, true)
+        set(value) = settings.putBoolean(RANDOM_ONLY_UNSOLVED, value)
+
+    var randomOnlyWithMistakes: Boolean
+        get() = settings.getBoolean(RANDOM_ONLY_WITH_MISTAKES, false)
+        set(value) = settings.putBoolean(RANDOM_ONLY_WITH_MISTAKES, value)
+
+    var randomOnlyWithHints: Boolean
+        get() = settings.getBoolean(RANDOM_ONLY_WITH_HINTS, false)
+        set(value) = settings.putBoolean(RANDOM_ONLY_WITH_HINTS, value)
+
+    var uiMode: String
+        get() = settings.getString(UI_MODE_KEY, UI_MODE_SYSTEM)
+        set(value) = settings.putString(UI_MODE_KEY, value)
+
+    var theme: String
+        get() = settings.getString(LIGHT_THEME_KEY, THEME_OPENSUDOKU)
+        set(value) = settings.putString(LIGHT_THEME_KEY, value)
+
+    var darkTheme: String
+        get() = settings.getString(DARK_THEME_KEY, THEME_AMOLED)
+        set(value) = settings.putString(DARK_THEME_KEY, value)
+
+    var selectedFont: String
+        get() = settings.getString(FONT_SELECTOR, "123456789")
+        set(value) = settings.putString(FONT_SELECTOR, value)
+
+    val sameValueHighlightMode: SameValueHighlightMode
+        get() {
+            return if (settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)) {
+                SameValueHighlightMode.fromString(settings.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values"))
+            } else {
+                SameValueHighlightMode.NONE
+            }
+        }
+
+    fun hasKey(key: String): Boolean = settings.hasKey(key)
+
+    fun remove(key: String) = settings.remove(key)
+
+    fun clear() = settings.clear()
+}

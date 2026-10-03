@@ -1,0 +1,243 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.repository
+
+import app.cash.sqldelight.db.SqlDriver
+import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.nulls.shouldBeNull
+import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.shouldBe
+import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.db.createTestDriver
+import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.command.SetCellValueCommand
+import org.moire.opensudoku.game.nextstep.StrategyIds
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+
+class SudokuRepositoryTest {
+
+    private lateinit var driver: SqlDriver
+    private lateinit var database: OpenSudokuDatabase
+    private lateinit var repository: SqlDelightSudokuRepository
+
+    @BeforeTest
+    fun setUp() {
+        driver = createTestDriver()
+        database = OpenSudokuDatabase(driver)
+        repository = SqlDelightSudokuRepository(database)
+    }
+
+    @AfterTest
+    fun tearDown() {
+        driver.close()
+    }
+
+    @Test
+    fun testFolderCrudAndCounts() {
+        val folder1 = repository.insertFolder("Easy", 1000L)
+        folder1.id shouldBe 1L
+        folder1.name shouldBe "Easy"
+        folder1.created shouldBe 1000L
+
+        repository.folderExists("Easy") shouldBe true
+        repository.folderExists("Nonexistent") shouldBe false
+
+        val fetched = repository.getFolderInfo(folder1.id)
+        fetched.shouldNotBeNull()
+        fetched.name shouldBe "Easy"
+
+        val fetchedByName = repository.getFolderInfoByName("Easy")
+        fetchedByName.shouldNotBeNull()
+        fetchedByName.id shouldBe folder1.id
+
+        // Rename
+        repository.renameFolder(folder1.id, "Very Easy")
+        repository.getFolderInfo(folder1.id)?.name shouldBe "Very Easy"
+
+        // Insert second folder
+        repository.insertFolder("Medium", 2000L)
+        val list = repository.getFolderList(withCounts = false)
+        list shouldHaveSize 2
+
+        // Delete folder
+        repository.deleteFolder(folder1.id)
+        repository.getFolderInfo(folder1.id).shouldBeNull()
+    }
+
+    @Test
+    fun testPuzzleInsertAndRetrieval() {
+        val folder = repository.insertFolder("TestFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_NOT_STARTED
+        }
+
+        val puzzleId = repository.insertPuzzle(game)
+        puzzleId shouldBe 1L
+
+        val loaded = repository.getPuzzle(puzzleId)
+        loaded.shouldNotBeNull()
+        loaded.id shouldBe puzzleId
+        loaded.folderId shouldBe folder.id
+        loaded.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        loaded.board.originalValues shouldBe puzzleString
+
+        // Find by original values
+        val found = repository.findPuzzle(puzzleString)
+        found.shouldNotBeNull()
+        found.id shouldBe puzzleId
+    }
+
+    @Test
+    fun testPuzzleUpdateAndCounts() {
+        val folder = repository.insertFolder("CountsFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_NOT_STARTED
+        }
+        val puzzleId = repository.insertPuzzle(game)
+
+        // Initial counts
+        var folderWithCounts = repository.getFolderInfoWithCounts(folder.id)
+        folderWithCounts.shouldNotBeNull()
+        folderWithCounts.puzzleCount shouldBe 1
+        folderWithCounts.solvedCount shouldBe 0
+        folderWithCounts.playingCount shouldBe 0
+
+        // Play and modify game
+        val cell = game.board.getCell(0, 0)
+        game.setCellValue(cell, 3, true)
+        game.state = SudokuGame.GAME_STATE_PLAYING
+        game.playingDuration = 120L
+        game.mistakeCounter = 2
+        game.hintUsage = 1
+        repository.updatePuzzle(game)
+
+        val updatedGame = repository.getPuzzle(puzzleId)
+        updatedGame.shouldNotBeNull()
+        updatedGame.state shouldBe SudokuGame.GAME_STATE_PLAYING
+        updatedGame.playingDuration shouldBe 120L
+        updatedGame.mistakeCounter shouldBe 2
+        updatedGame.hintUsage shouldBe 1
+        updatedGame.board.getCell(0, 0).value shouldBe 3
+        updatedGame.hasSomethingToUndo() shouldBe true
+
+        folderWithCounts = repository.getFolderInfoWithCounts(folder.id)
+        folderWithCounts.shouldNotBeNull()
+        folderWithCounts.playingCount shouldBe 1
+
+        // Complete game
+        game.state = SudokuGame.GAME_STATE_COMPLETED
+        repository.updatePuzzle(game)
+        folderWithCounts = repository.getFolderInfoWithCounts(folder.id)
+        folderWithCounts.shouldNotBeNull()
+        folderWithCounts.solvedCount shouldBe 1
+        folderWithCounts.playingCount shouldBe 0
+    }
+
+    @Test
+    fun testRatingAndSuidUpdates() {
+        val folder = repository.insertFolder("RatingFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply { folderId = folder.id }
+        val puzzleId = repository.insertPuzzle(game)
+
+        val strategies = mapOf(
+            StrategyIds.HIDDEN_SINGLE to 3,
+            StrategyIds.NAKED_PAIR to 1
+        )
+        repository.updatePuzzleRating(puzzleId, 2, 3, 450, strategies)
+        repository.updatePuzzleSuid(puzzleId, "suid-12345")
+        repository.updatePuzzleSolution(puzzleId, "123456789...")
+
+        val loaded = repository.getPuzzle(puzzleId)
+        loaded.shouldNotBeNull()
+        loaded.ratingVersion shouldBe 2
+        loaded.ratingLevel shouldBe 3
+        loaded.ratingValue shouldBe 450
+        loaded.ratingStrategies[StrategyIds.HIDDEN_SINGLE] shouldBe 3
+        loaded.ratingStrategies[StrategyIds.NAKED_PAIR] shouldBe 1
+        loaded.suid shouldBe "suid-12345"
+        loaded.solution shouldBe "123456789..."
+    }
+
+    @Test
+    fun testResetAllPuzzles() {
+        val folder = repository.insertFolder("ResetFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_PLAYING
+            playingDuration = 300L
+            mistakeCounter = 5
+        }
+        val puzzleId = repository.insertPuzzle(game)
+
+        repository.resetAllPuzzles(folder.id)
+
+        val resetGame = repository.getPuzzle(puzzleId)
+        resetGame.shouldNotBeNull()
+        resetGame.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        resetGame.playingDuration shouldBe 0L
+        resetGame.mistakeCounter shouldBe 0
+        resetGame.hintUsage shouldBe 0
+    }
+
+    @Test
+    fun testCascadingDeleteFolder() {
+        val folder = repository.insertFolder("CascadeFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply { folderId = folder.id }
+        val puzzleId = repository.insertPuzzle(game)
+
+        repository.deleteFolder(folder.id)
+
+        repository.getFolderInfo(folder.id).shouldBeNull()
+        repository.getPuzzle(puzzleId).shouldBeNull()
+    }
+
+    @Test
+    fun testDatabaseSeeder() {
+        DatabaseSeeder.seedIfEmpty(database, "Easy", "Medium", "Hard")
+
+        val folders = repository.getFolderList(withCounts = true)
+        folders shouldHaveSize 3
+
+        folders[0].name shouldBe "Easy"
+        folders[0].puzzleCount shouldBe 30
+
+        folders[1].name shouldBe "Medium"
+        folders[1].puzzleCount shouldBe 30
+
+        folders[2].name shouldBe "Hard"
+        folders[2].puzzleCount shouldBe 30
+
+        val allPuzzles = repository.getPuzzlesForFolder(folders[0].id)
+        allPuzzles shouldHaveSize 30
+
+        // Idempotency: second run shouldn't re-seed
+        DatabaseSeeder.seedIfEmpty(database, "Easy", "Medium", "Hard")
+        repository.getFolderList() shouldHaveSize 3
+    }
+}

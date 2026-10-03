@@ -1,0 +1,120 @@
+CREATE TABLE puzzles (
+    _id INTEGER PRIMARY KEY AUTOINCREMENT,
+    folder_id INTEGER,
+    created INTEGER NOT NULL DEFAULT 0,
+    state INTEGER NOT NULL DEFAULT 0,
+    time INTEGER NOT NULL DEFAULT 0,
+    mistake_counter INTEGER DEFAULT NULL,
+    hint_usage INTEGER DEFAULT NULL,
+    last_played INTEGER NOT NULL DEFAULT 0,
+    original_values TEXT NOT NULL,
+    cells_data TEXT,
+    command_stack TEXT,
+    user_note TEXT,
+    rating_level INTEGER NOT NULL DEFAULT 0,
+    rating_value INTEGER NOT NULL DEFAULT 0,
+    suid TEXT,
+    solution TEXT,
+    rating_strategies TEXT,
+    rating_version INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX puzzles_folder_id_idx ON puzzles(folder_id);
+CREATE INDEX puzzles_original_values_idx ON puzzles(original_values);
+
+selectAll:
+SELECT * FROM puzzles;
+
+selectById:
+SELECT * FROM puzzles WHERE _id = :id;
+
+selectByOriginalValues:
+SELECT * FROM puzzles WHERE original_values = :originalValues LIMIT 1;
+
+selectByFolderId:
+SELECT * FROM puzzles WHERE folder_id = :folderId ORDER BY _id ASC;
+
+countPuzzlesByStateForFolder:
+SELECT state, COUNT(*) AS count FROM puzzles WHERE folder_id = :folderId GROUP BY state;
+
+insertPuzzle:
+INSERT INTO puzzles (
+    folder_id, created, state, time, mistake_counter, hint_usage,
+    last_played, original_values, cells_data, command_stack, user_note,
+    rating_level, rating_value, suid, solution, rating_strategies, rating_version
+) VALUES (
+    :folder_id, :created, :state, :time, :mistake_counter, :hint_usage,
+    :last_played, :original_values, :cells_data, :command_stack, :user_note,
+    :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version
+);
+
+insertPuzzleWithId:
+INSERT OR REPLACE INTO puzzles (
+    _id, folder_id, created, state, time, mistake_counter, hint_usage,
+    last_played, original_values, cells_data, command_stack, user_note,
+    rating_level, rating_value, suid, solution, rating_strategies, rating_version
+) VALUES (
+    :id, :folder_id, :created, :state, :time, :mistake_counter, :hint_usage,
+    :last_played, :original_values, :cells_data, :command_stack, :user_note,
+    :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version
+);
+
+updatePuzzle:
+UPDATE puzzles SET
+    folder_id = :folder_id,
+    created = :created,
+    state = :state,
+    time = :time,
+    mistake_counter = :mistake_counter,
+    hint_usage = :hint_usage,
+    last_played = :last_played,
+    original_values = :original_values,
+    cells_data = :cells_data,
+    command_stack = :command_stack,
+    user_note = :user_note,
+    rating_level = :rating_level,
+    rating_value = :rating_value,
+    suid = :suid,
+    solution = :solution,
+    rating_strategies = :rating_strategies,
+    rating_version = :rating_version
+WHERE _id = :id;
+
+updatePuzzleRating:
+UPDATE puzzles SET
+    rating_version = :rating_version,
+    rating_level = :rating_level,
+    rating_value = :rating_value,
+    rating_strategies = :rating_strategies
+WHERE _id = :id;
+
+updatePuzzleSuid:
+UPDATE puzzles SET suid = :suid WHERE _id = :id;
+
+updatePuzzleSolution:
+UPDATE puzzles SET solution = :solution WHERE _id = :id;
+
+resetPuzzlesInFolder:
+UPDATE puzzles SET
+    cells_data = NULL,
+    last_played = 0,
+    state = 1,
+    mistake_counter = 0,
+    hint_usage = 0,
+    time = 0,
+    user_note = '',
+    command_stack = '',
+    rating_version = 0,
+    rating_level = 0,
+    rating_value = 0,
+    rating_strategies = ''
+WHERE folder_id = :folderId;
+
+deletePuzzle:
+DELETE FROM puzzles WHERE _id = :id;
+
+deletePuzzlesInFolder:
+DELETE FROM puzzles WHERE folder_id = :folderId;
+
+lastInsertRowId:
+SELECT last_insert_rowid();

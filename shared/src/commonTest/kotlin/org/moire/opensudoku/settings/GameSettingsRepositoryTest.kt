@@ -1,0 +1,136 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.settings
+
+import com.russhwolf.settings.MapSettings
+import io.kotest.matchers.shouldBe
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+
+class GameSettingsRepositoryTest {
+
+    private lateinit var mapSettings: MapSettings
+    private lateinit var repository: GameSettingsRepository
+
+    @BeforeTest
+    fun setUp() {
+        mapSettings = MapSettings()
+        repository = GameSettingsRepository(mapSettings)
+    }
+
+    @Test
+    fun testDefaultValues() {
+        repository.schemaVersion shouldBe 20240205
+        repository.screenBorderSize shouldBe 0
+        repository.sortType shouldBe 0
+        repository.isSortAscending shouldBe false
+        repository.lastGameSelectedRow shouldBe -1
+        repository.lastGameSelectedColumn shouldBe -1
+        repository.selectedInputMethod shouldBe -1
+        repository.lastGameKeyboardSelectedNumber shouldBe 0
+        repository.lastGameKeyboardEditMode shouldBe 0
+        repository.lastGamePuzzleId shouldBe 0L
+
+        repository.fillInMarksEnabled shouldBe false
+        repository.isValidatePencilMarks shouldBe false
+        repository.bellEnabled shouldBe false
+        repository.highlightWrongValues shouldBe WrongValueHighlightMode.INDIRECT
+        repository.highlightTouchedCell shouldBe true
+        repository.isRemoveMarksOnInput shouldBe true
+        repository.isShowTime shouldBe true
+        repository.isShowMistakeCounter shouldBe true
+        repository.isHighlightCompletedValues shouldBe true
+        repository.isMoveCellSelectionOnPress shouldBe false
+        repository.isBidirectionalSelection shouldBe true
+        repository.isHighlightSimilar shouldBe true
+        repository.isShowNumberTotals shouldBe false
+        repository.doubleMarksMode shouldBe DoubleMarksMode.WITH_CORNER
+        repository.isBackgroundColorEnabled shouldBe true
+        repository.isShowHints shouldBe true
+        repository.isShowPuzzleListOnStartup shouldBe false
+
+        repository.isShowNotStarted shouldBe true
+        repository.isShowPlaying shouldBe true
+        repository.isShowCompleted shouldBe true
+        repository.isShowWithMistakes shouldBe false
+        repository.isShowWithHints shouldBe false
+
+        repository.randomOnlyUnsolved shouldBe true
+        repository.randomOnlyWithMistakes shouldBe false
+        repository.randomOnlyWithHints shouldBe false
+
+        repository.uiMode shouldBe "system"
+        repository.theme shouldBe "opensudoku"
+        repository.darkTheme shouldBe "amoled"
+        repository.selectedFont shouldBe "123456789"
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+    }
+
+    @Test
+    fun testMutationsAndPersistence() {
+        repository.bellEnabled = true
+        repository.bellEnabled shouldBe true
+
+        repository.isSortAscending = true
+        repository.isSortAscending shouldBe true
+
+        repository.sortType = 2
+        repository.sortType shouldBe 2
+
+        repository.highlightWrongValues = WrongValueHighlightMode.DIRECT
+        repository.highlightWrongValues shouldBe WrongValueHighlightMode.DIRECT
+
+        repository.doubleMarksMode = DoubleMarksMode.WITH_POSITIONAL
+        repository.doubleMarksMode shouldBe DoubleMarksMode.WITH_POSITIONAL
+
+        repository.uiMode = "dark"
+        repository.uiMode shouldBe "dark"
+
+        repository.isShowWithMistakes = true
+        repository.isShowWithMistakes shouldBe true
+    }
+
+    @Test
+    fun testLastGamePuzzleIdChangeResetsInputSelection() {
+        repository.lastGameSelectedRow = 4
+        repository.lastGameSelectedColumn = 5
+        repository.lastGameKeyboardSelectedNumber = 7
+        repository.lastGameKeyboardEditMode = 1
+
+        repository.lastGamePuzzleId = 42L
+
+        repository.lastGamePuzzleId shouldBe 42L
+        repository.lastGameSelectedRow shouldBe -1
+        repository.lastGameSelectedColumn shouldBe -1
+        repository.lastGameKeyboardSelectedNumber shouldBe 0
+        repository.lastGameKeyboardEditMode shouldBe 0
+    }
+
+    @Test
+    fun testSameValueHighlightModeWhenDisabled() {
+        mapSettings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, false)
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NONE
+    }
+
+    @Test
+    fun testClear() {
+        repository.bellEnabled = true
+        repository.bellEnabled shouldBe true
+        repository.clear()
+        repository.bellEnabled shouldBe false
+    }
+}

@@ -1,0 +1,52 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.repository
+
+import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.StrategyIds
+
+interface SudokuRepository {
+    fun getFolderList(withCounts: Boolean = false): List<FolderInfo>
+    fun getFolderInfo(folderId: Long): FolderInfo?
+    fun getFolderInfoByName(name: String): FolderInfo?
+    fun getFolderInfoWithCounts(folderId: Long): FolderInfo?
+    fun insertFolder(name: String, created: Long = 0L): FolderInfo
+    fun renameFolder(folderId: Long, name: String)
+    fun deleteFolder(folderId: Long)
+    fun folderExists(folderName: String): Boolean
+
+    fun getPuzzle(puzzleId: Long, isEditMode: Boolean = false): SudokuGame?
+    fun findPuzzle(originalValues: String, isEditMode: Boolean = false): SudokuGame?
+    fun getPuzzlesForFolder(folderId: Long, isEditMode: Boolean = false): List<SudokuGame>
+    fun insertPuzzle(game: SudokuGame): Long
+    fun insertPuzzleWithId(game: SudokuGame)
+    fun updatePuzzle(game: SudokuGame): Int
+    fun updatePuzzleRating(
+        puzzleId: Long,
+        ratingVersion: Int,
+        ratingLevel: Int,
+        ratingValue: Int,
+        ratingStrategies: Map<StrategyIds, Int>
+    )
+    fun updatePuzzleSuid(puzzleId: Long, suid: String)
+    fun updatePuzzleSolution(puzzleId: Long, solution: String?)
+    fun resetAllPuzzles(folderId: Long)
+    fun deletePuzzle(puzzleId: Long)
+    fun getRandomPuzzleId(
+        unsolved: Boolean = false,
+        withMistakes: Boolean = false,
+        withHints: Boolean = false
+    ): Long?
+}

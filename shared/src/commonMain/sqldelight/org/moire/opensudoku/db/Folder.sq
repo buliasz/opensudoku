@@ -1,0 +1,32 @@
+CREATE TABLE folders (
+    _id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created INTEGER NOT NULL,
+    name TEXT NOT NULL UNIQUE
+);
+
+selectAll:
+SELECT _id, created, name FROM folders ORDER BY _id ASC;
+
+selectAllOrderByName:
+SELECT _id, created, name FROM folders ORDER BY name ASC;
+
+selectById:
+SELECT _id, created, name FROM folders WHERE _id = :id;
+
+selectByName:
+SELECT _id, created, name FROM folders WHERE name = :name;
+
+insertFolder:
+INSERT INTO folders (created, name) VALUES (:created, :name);
+
+insertFolderWithId:
+INSERT OR REPLACE INTO folders (_id, created, name) VALUES (:id, :created, :name);
+
+updateFolderName:
+UPDATE folders SET name = :name WHERE _id = :id;
+
+deleteFolder:
+DELETE FROM folders WHERE _id = :id;
+
+lastInsertRowId:
+SELECT last_insert_rowid();
