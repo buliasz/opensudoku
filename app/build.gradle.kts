@@ -97,6 +97,7 @@ tasks.withType<Test> {
 }
 
 dependencies {
+	implementation(project(":shared"))
 	implementation(libs.preference)
 	implementation(libs.gridlayout)
 	implementation(libs.material)
