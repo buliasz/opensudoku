@@ -1,0 +1,220 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.repository
+
+import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.currentTimeMillis
+import org.moire.opensudoku.game.nextstep.StrategyIds
+
+class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : SudokuRepository {
+
+    private val folderQueries = database.folderQueries
+    private val puzzleQueries = database.puzzleQueries
+
+    override fun getFolderList(withCounts: Boolean): List<FolderInfo> {
+        val folders = folderQueries.selectAll().executeAsList().map { it.toFolderInfo() }
+        if (withCounts) {
+            folders.forEach { supplyCounts(it) }
+        }
+        return folders
+    }
+
+    override fun getFolderInfo(folderId: Long): FolderInfo? {
+        return folderQueries.selectById(folderId).executeAsOneOrNull()?.toFolderInfo()
+    }
+
+    override fun getFolderInfoByName(name: String): FolderInfo? {
+        return folderQueries.selectByName(name).executeAsOneOrNull()?.toFolderInfo()
+    }
+
+    override fun getFolderInfoWithCounts(folderId: Long): FolderInfo? {
+        val folder = getFolderInfo(folderId) ?: return null
+        supplyCounts(folder)
+        return folder
+    }
+
+    private fun supplyCounts(folder: FolderInfo) {
+        val counts = puzzleQueries.countPuzzlesByStateForFolder(folder.id).executeAsList()
+        folder.puzzleCount = 0
+        folder.solvedCount = 0
+        folder.playingCount = 0
+        for (row in counts) {
+            val count = row.count.toInt()
+            folder.puzzleCount += count
+            if (row.state.toInt() == SudokuGame.GAME_STATE_COMPLETED) {
+                folder.solvedCount = count
+            } else if (row.state.toInt() == SudokuGame.GAME_STATE_PLAYING) {
+                folder.playingCount = count
+            }
+        }
+    }
+
+    override fun insertFolder(name: String, created: Long): FolderInfo {
+        val existing = getFolderInfoByName(name)
+        if (existing != null) return existing
+
+        val creationTime = if (created > 0L) created else currentTimeMillis()
+        folderQueries.insertFolder(creationTime, name)
+        val rowId = folderQueries.lastInsertRowId().executeAsOne()
+        return FolderInfo(rowId, name, creationTime)
+    }
+
+    override fun renameFolder(folderId: Long, name: String) {
+        folderQueries.updateFolderName(name, folderId)
+    }
+
+    override fun deleteFolder(folderId: Long) {
+        database.transaction {
+            puzzleQueries.deletePuzzlesInFolder(folderId)
+            folderQueries.deleteFolder(folderId)
+        }
+    }
+
+    override fun folderExists(folderName: String): Boolean {
+        return getFolderInfoByName(folderName) != null
+    }
+
+    override fun getPuzzle(puzzleId: Long, isEditMode: Boolean): SudokuGame? {
+        return puzzleQueries.selectById(puzzleId).executeAsOneOrNull()?.toSudokuGame(isEditMode)
+    }
+
+    override fun findPuzzle(originalValues: String, isEditMode: Boolean): SudokuGame? {
+        return puzzleQueries.selectByOriginalValues(originalValues).executeAsOneOrNull()?.toSudokuGame(isEditMode)
+    }
+
+    override fun getPuzzlesForFolder(folderId: Long, isEditMode: Boolean): List<SudokuGame> {
+        return puzzleQueries.selectByFolderId(folderId).executeAsList().map { it.toSudokuGame(isEditMode) }
+    }
+
+    override fun insertPuzzle(game: SudokuGame): Long {
+        puzzleQueries.insertPuzzle(
+            folder_id = game.folderId,
+            created = game.created,
+            state = game.state.toLong(),
+            time = game.playingDuration,
+            mistake_counter = game.mistakeCounter?.toLong(),
+            hint_usage = game.hintUsage?.toLong(),
+            last_played = game.lastPlayed,
+            original_values = game.board.originalValues,
+            cells_data = game.board.serialize(),
+            command_stack = game.commandStack.serialize(),
+            user_note = game.userNote,
+            rating_level = game.ratingLevel.toLong(),
+            rating_value = game.ratingValue.toLong(),
+            suid = game.suid,
+            solution = game.solution,
+            rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
+            rating_version = game.ratingVersion.toLong()
+        )
+        val rowId = puzzleQueries.lastInsertRowId().executeAsOne()
+        game.id = rowId
+        return rowId
+    }
+
+    override fun insertPuzzleWithId(game: SudokuGame) {
+        puzzleQueries.insertPuzzleWithId(
+            id = game.id,
+            folder_id = game.folderId,
+            created = game.created,
+            state = game.state.toLong(),
+            time = game.playingDuration,
+            mistake_counter = game.mistakeCounter?.toLong(),
+            hint_usage = game.hintUsage?.toLong(),
+            last_played = game.lastPlayed,
+            original_values = game.board.originalValues,
+            cells_data = game.board.serialize(),
+            command_stack = game.commandStack.serialize(),
+            user_note = game.userNote,
+            rating_level = game.ratingLevel.toLong(),
+            rating_value = game.ratingValue.toLong(),
+            suid = game.suid,
+            solution = game.solution,
+            rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
+            rating_version = game.ratingVersion.toLong()
+        )
+    }
+
+    override fun updatePuzzle(game: SudokuGame): Int {
+        puzzleQueries.updatePuzzle(
+            folder_id = game.folderId,
+            created = game.created,
+            state = game.state.toLong(),
+            time = game.playingDuration,
+            mistake_counter = game.mistakeCounter?.toLong(),
+            hint_usage = game.hintUsage?.toLong(),
+            last_played = game.lastPlayed,
+            original_values = game.board.originalValues,
+            cells_data = game.board.serialize(),
+            command_stack = game.commandStack.serialize(),
+            user_note = game.userNote,
+            rating_level = game.ratingLevel.toLong(),
+            rating_value = game.ratingValue.toLong(),
+            suid = game.suid,
+            solution = game.solution,
+            rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
+            rating_version = game.ratingVersion.toLong(),
+            id = game.id
+        )
+        return 1
+    }
+
+    override fun updatePuzzleRating(
+        puzzleId: Long,
+        ratingVersion: Int,
+        ratingLevel: Int,
+        ratingValue: Int,
+        ratingStrategies: Map<StrategyIds, Int>
+    ) {
+        puzzleQueries.updatePuzzleRating(
+            rating_version = ratingVersion.toLong(),
+            rating_level = ratingLevel.toLong(),
+            rating_value = ratingValue.toLong(),
+            rating_strategies = ratingStrategiesSerialize(ratingStrategies),
+            id = puzzleId
+        )
+    }
+
+    override fun updatePuzzleSuid(puzzleId: Long, suid: String) {
+        puzzleQueries.updatePuzzleSuid(suid, puzzleId)
+    }
+
+    override fun updatePuzzleSolution(puzzleId: Long, solution: String?) {
+        puzzleQueries.updatePuzzleSolution(solution, puzzleId)
+    }
+
+    override fun resetAllPuzzles(folderId: Long) {
+        puzzleQueries.resetPuzzlesInFolder(folderId)
+    }
+
+    override fun deletePuzzle(puzzleId: Long) {
+        puzzleQueries.deletePuzzle(puzzleId)
+    }
+
+    override fun getRandomPuzzleId(
+        unsolved: Boolean,
+        withMistakes: Boolean,
+        withHints: Boolean
+    ): Long? {
+        val all = puzzleQueries.selectAll().executeAsList()
+        val filtered = all.filter { p ->
+            if (unsolved && p.state == SudokuGame.GAME_STATE_COMPLETED.toLong()) return@filter false
+            if (withMistakes && (p.state == SudokuGame.GAME_STATE_NOT_STARTED.toLong() || (p.mistake_counter ?: 0L) <= 0L)) return@filter false
+            if (withHints && (p.state == SudokuGame.GAME_STATE_NOT_STARTED.toLong() || (p.hint_usage ?: 0L) <= 0L)) return@filter false
+            true
+        }
+        return filtered.shuffled().firstOrNull()?._id
+    }
+}
