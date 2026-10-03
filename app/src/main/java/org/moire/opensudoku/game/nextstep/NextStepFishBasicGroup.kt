@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellGroup
@@ -32,9 +31,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 open class NextStepFishBasicGroup(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		// This methode is not implemented in this class!
@@ -123,8 +122,8 @@ open class NextStepFishBasicGroup(
 			}
 		nextStepStrategyName =
 			when(fishSize) {
-				2,3,4,5,6,7 -> nextStepStrategyId.getStrategyName(context)
-				else -> context.getString(R.string.hint_strategy_fish_basic_group,"${fishSize}")
+				2,3,4,5,6,7 -> nextStepStrategyId.getStrategyName(stringResolver)
+				else -> stringResolver.getString(R.string.hint_strategy_fish_basic_group,"${fishSize}")
 			}
 		var strategyName: String
 
@@ -232,20 +231,20 @@ open class NextStepFishBasicGroup(
 						}
 						HintLevels.LEVEL2 -> {
 							nextStepText = strategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_fish_basic_candidate
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_fish_basic_candidate
 								, "{$candidateX}")
 						}
 						HintLevels.LEVEL3 -> {
 							nextStepText = strategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_fish_basic_candidate
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_fish_basic_candidate
 								, "{$candidateX}")
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_fish_basic_cells
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_fish_basic_cells
 								, getCellsGridAddress(baseSetCells)	)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_fish_basic_base_set,
 								(baseSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "r${n + 1}" else "c${n + 1}" })
 							)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_fish_basic_cover_set,
 								(coverSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "c${n + 1}" else "r${n + 1}" })
 							)
@@ -256,15 +255,15 @@ open class NextStepFishBasicGroup(
 						}
 						HintLevels.LEVEL4 -> {
 							nextStepText = strategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_fish_basic_candidate
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_fish_basic_candidate
 								, "{$candidateX}")
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_fish_basic_cells
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_fish_basic_cells
 								, getCellsGridAddress(baseSetCells)	)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_fish_basic_base_set,
 								(baseSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "r${n + 1}" else "c${n + 1}" })
 							)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_fish_basic_cover_set,
 								(coverSetLineIndexList.joinToString(",", "(", ")") { n -> if (orientationRow) "c${n + 1}" else "r${n + 1}" })
 							)

@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.SudokuBoard
@@ -23,9 +22,9 @@ import org.moire.opensudoku.game.HintHighlight
  * Search for an SDC Type 1 or Type 2.
  */
 class NextStepSDC(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForSDC()
@@ -345,7 +344,7 @@ class NextStepSDC(
 
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = sdc.strategy
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		var regionCells = mutableListOf<Cell>()
 		if (sdc.lineType == LineTypes.LineRow) {
@@ -371,11 +370,11 @@ class NextStepSDC(
 
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_line,
 					formatCellMarks(sdc.lineCell)
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_block,
 					formatCellMarks(sdc.blockCell)
 				)
@@ -383,20 +382,20 @@ class NextStepSDC(
 
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_line,
 					"[${sdc.lineCell.gridAddress}] ➠ ${formatCellMarks(sdc.lineCell)}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_block,
 					"[${sdc.blockCell.gridAddress}] ➠ ${formatCellMarks(sdc.blockCell)}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_subset,
 					getCellsGridAddress(sdc.subSetCells)
 				)
 				if (sdc.strategy == StrategyIds.SUE_DE_COQ_TYPE_2) {
-					nextStepText += "\n" + context.getString(
+					nextStepText += "\n" + stringResolver.getString(
 						R.string.hint_strategy_sue_de_coq_extra_candidate,
 						"{${sdc.subSetExtraCandidate}}"
 					)
@@ -409,20 +408,20 @@ class NextStepSDC(
 
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_line,
 					"[${sdc.lineCell.gridAddress}] ➠ ${formatCellMarks(sdc.lineCell)}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_block,
 					"[${sdc.blockCell.gridAddress}] ➠ ${formatCellMarks(sdc.blockCell)}"
 				)
-				nextStepText += "\n" + context.getString(
+				nextStepText += "\n" + stringResolver.getString(
 					R.string.hint_strategy_sue_de_coq_subset,
 					getCellsGridAddress(sdc.subSetCells)
 				)
 				if (sdc.strategy == StrategyIds.SUE_DE_COQ_TYPE_2) {
-					nextStepText += "\n" + context.getString(
+					nextStepText += "\n" + stringResolver.getString(
 						R.string.hint_strategy_sue_de_coq_extra_candidate,
 						"{${sdc.subSetExtraCandidate}}"
 					)

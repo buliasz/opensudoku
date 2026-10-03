@@ -16,7 +16,7 @@ package org.moire.opensudoku.utils
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Rect
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 
 class FontSelector(private val context: Context) {
 

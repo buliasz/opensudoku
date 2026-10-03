@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -21,9 +20,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: XYZ Wing
  */
 class NextStepXYZWing(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForXYZWing()
@@ -154,7 +153,7 @@ class NextStepXYZWing(
 							// found cells where Z can be removed
 							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.XYZ_WING
-							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 							nextStepActionRemoveCandidates[candidateZ] = cellsToWorkOn as MutableList
 							val candidateX = pivotCell.primaryMarks.marksValues
 								.toSet().subtract(wingYCell.primaryMarks.marksValues.toSet()).first()

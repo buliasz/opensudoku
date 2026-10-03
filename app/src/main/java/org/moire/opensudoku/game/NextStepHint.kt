@@ -13,7 +13,7 @@
 
 package org.moire.opensudoku.game
 
-import android.content.Context
+import org.moire.opensudoku.game.nextstep.StringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepBUG
@@ -70,7 +70,7 @@ import org.moire.opensudoku.game.nextstep.NextStepXYZWing
  *
  * A list of the implemented strategies can be found in the class NextStep.
  */
-class NextStepHint(private val context: Context,
+class NextStepHint(private val stringResolver: StringResolver,
 				   private val board: SudokuBoard,
 	               private val hintLevel: HintLevels) {
 
@@ -79,147 +79,147 @@ class NextStepHint(private val context: Context,
 		var nextStep: Any?
 
 		// check for wrong values
-		nextStep = NextStepWrongValue(context,board,hintLevel)
+		nextStep = NextStepWrongValue(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for missing candidates
-		nextStep = NextStepMissingCandidate(context,board,hintLevel)
+		nextStep = NextStepMissingCandidate(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for obsolete candidates
-		nextStep = NextStepObsoleteCandidate(context,board,hintLevel)
+		nextStep = NextStepObsoleteCandidate(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Full House (Last Digit)
-		nextStep = NextStepLastDigit(context,board,hintLevel)
+		nextStep = NextStepLastDigit(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Single
-		nextStep = NextStepNakedSingle(context,board,hintLevel)
+		nextStep = NextStepNakedSingle(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Single
-		nextStep = NextStepHiddenSingle(context,board,hintLevel)
+		nextStep = NextStepHiddenSingle(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Pair / Locked Pair -> Naked Group with size 2
-		nextStep = NextStepNakedPair(context,board,hintLevel)
+		nextStep = NextStepNakedPair(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Pair -> Hidden Group with size 2
-		nextStep = NextStepHiddenPair(context,board,hintLevel)
+		nextStep = NextStepHiddenPair(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Pointing Pair / Pointing Triple
-		nextStep = NextStepPointingPairTriple(context,board,hintLevel)
+		nextStep = NextStepPointingPairTriple(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Claiming Pair / Claiming Triple
-		nextStep = NextStepClaimingPairTriple(context,board,hintLevel)
+		nextStep = NextStepClaimingPairTriple(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Triple / Locked Triple -> Naked Group with size 3
-		nextStep = NextStepNakedTriple(context,board,hintLevel)
+		nextStep = NextStepNakedTriple(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Triple -> Hidden Group with size 3
-		nextStep = NextStepHiddenTriple(context,board,hintLevel)
+		nextStep = NextStepHiddenTriple(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Naked Quad -> Naked Group with size 4
-		nextStep = NextStepNakedQuad(context,board,hintLevel)
+		nextStep = NextStepNakedQuad(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Hidden Quad -> Hidden Group with size 4
-		nextStep = NextStepHiddenQuad(context,board,hintLevel)
+		nextStep = NextStepHiddenQuad(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for X-Wing -> Fish Basic Group with size 2
-		nextStep = NextStepFish2nXWing(context,board,hintLevel)
+		nextStep = NextStepFish2nXWing(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot Skyscraper
-		nextStep = NextStepTurbotSkyscraper(context,board,hintLevel)
+		nextStep = NextStepTurbotSkyscraper(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot 2-String-Kite
-		nextStep = NextStepTurbot2StringKite(context,board,hintLevel)
+		nextStep = NextStepTurbot2StringKite(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Turbot Crane
-		nextStep = NextStepTurbotCrane(context,board,hintLevel)
+		nextStep = NextStepTurbotCrane(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for XY-Wing
-		nextStep = NextStepXYWing(context,board,hintLevel)
+		nextStep = NextStepXYWing(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for XYZ-Wing
-		nextStep = NextStepXYZWing(context,board,hintLevel)
+		nextStep = NextStepXYZWing(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Remote Pair
-		nextStep = NextStepRemotePair(context,board,hintLevel)
+		nextStep = NextStepRemotePair(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Chute Remote Pair
-		nextStep = NextStepChuteRemotePair(context,board,hintLevel)
+		nextStep = NextStepChuteRemotePair(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Simple Coloring Type 1 and 2
-		nextStep = NextStepSimpleColoring(context,board,hintLevel)
+		nextStep = NextStepSimpleColoring(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Empty Rectangle
-		nextStep = NextStepEmptyRectangle(context,board,hintLevel)
+		nextStep = NextStepEmptyRectangle(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Swordfish -> Fish Basic Group with size 3
-		nextStep = NextStepFish3nSwordfish(context,board,hintLevel)
+		nextStep = NextStepFish3nSwordfish(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for X-Chain
-		nextStep = NextStepXChain(context,board,hintLevel)
+		nextStep = NextStepXChain(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for XY-Chain
-		nextStep = NextStepXYChain(context,board,hintLevel)
+		nextStep = NextStepXYChain(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for BUG
-		nextStep = NextStepBUG(context,board,hintLevel)
+		nextStep = NextStepBUG(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Unique Rectangle Type 1-7
-		nextStep = NextStepUniqueRectangle(context,board,hintLevel)
+		nextStep = NextStepUniqueRectangle(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Jellyfish -> Fish Basic Group with size 4
-		nextStep = NextStepFish4nJellyfish(context,board,hintLevel)
+		nextStep = NextStepFish4nJellyfish(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for WXYZ-Wing
-		nextStep = NextStepWXYZWing(context,board,hintLevel)
+		nextStep = NextStepWXYZWing(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for SDC - Sue De Coq
-		nextStep = NextStepSDC(context,board,hintLevel)
+		nextStep = NextStepSDC(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Starfish -> Fish Basic Group with size 5
-		nextStep = NextStepFish5nStarfish(context,board,hintLevel)
+		nextStep = NextStepFish5nStarfish(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Whale -> Fish Basic Group with size 6
-		nextStep = NextStepFish6nWhale(context,board,hintLevel)
+		nextStep = NextStepFish6nWhale(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// check for Leviathan -> Fish Basic Group with size 7
-		nextStep = NextStepFish7nLeviathan(context,board,hintLevel)
+		nextStep = NextStepFish7nLeviathan(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// no next step found
-		nextStep = NextStepNotFound(context,board,hintLevel)
+		nextStep = NextStepNotFound(stringResolver,board,hintLevel)
 		return nextStep
 	}
 

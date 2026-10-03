@@ -22,6 +22,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.gui.getDetail
 import org.moire.opensudoku.utils.addAll
 
 internal class FolderListRecyclerAdapter(

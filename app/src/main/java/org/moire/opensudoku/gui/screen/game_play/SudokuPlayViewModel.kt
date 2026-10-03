@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.StrategyIds

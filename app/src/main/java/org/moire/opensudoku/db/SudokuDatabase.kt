@@ -434,6 +434,27 @@ internal fun getRawGameData(cursor: Cursor): RawGameData? {
 	}
 }
 
+internal val SudokuGame.contentValues: ContentValues
+	get() = ContentValues().apply {
+		put(PuzzlesColumn.ORIGINAL_VALUES.nme, board.originalValues)
+		put(PuzzlesColumn.CELLS_DATA.nme, board.serialize())
+		put(PuzzlesColumn.CREATED.nme, created)
+		put(PuzzlesColumn.LAST_PLAYED.nme, lastPlayed)
+		put(PuzzlesColumn.STATE.nme, state)
+		put(PuzzlesColumn.MISTAKE_COUNTER.nme, mistakeCounter)
+		put(PuzzlesColumn.HINT_USAGE.nme, hintUsage)
+		put(PuzzlesColumn.TIME.nme, playingDuration)
+		put(PuzzlesColumn.USER_NOTE.nme, userNote)
+		put(PuzzlesColumn.COMMAND_STACK.nme, commandStack.serialize())
+		put(PuzzlesColumn.FOLDER_ID.nme, folderId)
+		put(PuzzlesColumn.RATING_VERSION.nme, ratingVersion)
+		put(PuzzlesColumn.RATING_LEVEL.nme, ratingLevel)
+		put(PuzzlesColumn.RATING_VALUE.nme, ratingValue)
+		put(PuzzlesColumn.RATING_STRATEGIES.nme, ratingStrategiesSerialize(ratingStrategies))
+		put(PuzzlesColumn.SUID.nme, suid)
+		put(PuzzlesColumn.SOLUTION.nme, solution)
+	}
+
 // serialize a map of rating strategy and count in to a string
 internal fun ratingStrategiesSerialize(ratingStrategies: Map<StrategyIds,Int>): String {
 	var ratingStrategiesTxt = ""

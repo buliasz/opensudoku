@@ -14,7 +14,7 @@ package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
-import java.util.StringTokenizer
+import org.moire.opensudoku.game.StringTokenizer
 
 class EditCellPrimaryMarksCommand : AbstractSingleCellCommand {
 	private lateinit var marks: CellMarks

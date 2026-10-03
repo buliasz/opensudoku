@@ -21,8 +21,8 @@ import com.google.android.material.button.MaterialButton
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
-import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.NumberButton
 
 class IMPopup(override val parent: ViewGroup) : IMInsertOnTap(parent) {

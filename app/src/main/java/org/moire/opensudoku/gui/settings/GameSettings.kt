@@ -11,7 +11,7 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package org.moire.opensudoku.game
+package org.moire.opensudoku.gui.settings
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -24,6 +24,7 @@ import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
+import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.fragments.UI_MODE_KEY
 import org.moire.opensudoku.gui.importing.ImportStrategyTypes

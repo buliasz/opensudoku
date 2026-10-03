@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -35,9 +34,9 @@ import kotlin.collections.set
  *
  */
 class NextStepBUG(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForBUG()
@@ -101,7 +100,7 @@ class NextStepBUG(
 		// all check done -> valid BUG+1 found
 		nextStepState = NextStepStates.STEP_FOUND
 		nextStepStrategyId = StrategyIds.BUG1
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		val regionCells = mutableListOf<Cell>() // hole board -> no display needed
 		// causeCells
@@ -115,16 +114,16 @@ class NextStepBUG(
 			}
 			HintLevels.LEVEL2 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_candidate
 					,"{$targetCandidate}")
 			}
 			HintLevels.LEVEL3 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_candidate
 					,"{$targetCandidate}")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cell
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_cell
 					, "[${targetCell.gridAddress}]" )
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cells_involved
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_cells_involved
 					, getCellsGridAddress(causeCells.toSet().sortedBy { it.gridAddress }.toList()) )
 				cellsToHighlight[HintHighlight.REGION] =
 					regionCells.map { it.rowIndex to it.columnIndex }
@@ -133,11 +132,11 @@ class NextStepBUG(
 			}
 			HintLevels.LEVEL4 -> {
 				nextStepText = nextStepStrategyName
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_candidate
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_candidate
 					,"{$targetCandidate}")
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cell
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_cell
 					, "[${targetCell.gridAddress}]" )
-				nextStepText += "\n" + context.getString(R.string.hint_strategy_bug1_cells_involved
+				nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_bug1_cells_involved
 					, getCellsGridAddress(causeCells.toSet().sortedBy { it.gridAddress }.toList()) )
 				nextStepText += "\n" + getNextStepActionSetValuesAsText()
 				cellsToHighlight[HintHighlight.REGION] =

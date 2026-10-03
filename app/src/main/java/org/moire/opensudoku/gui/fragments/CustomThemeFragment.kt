@@ -41,8 +41,8 @@ import net.margaritov.preference.colorpicker.ColorPickerDialog
 import net.margaritov.preference.colorpicker.ColorPickerPreference
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.GameSettings
-import org.moire.opensudoku.game.GameSettings.ThemeUtil
+import org.moire.opensudoku.gui.settings.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings.ThemeUtil
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.ThemeColorPreference
 import org.moire.opensudoku.utils.Colors

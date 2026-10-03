@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.SudokuBoard
 
@@ -31,13 +30,13 @@ enum class StrategyLevelIds {
 	ADVANCED,
 	MASTER;
 
-	fun getStrategyLevelName(context: Context) : String {
+	fun getStrategyLevelName(stringResolver: StringResolver) : String {
 		val strategyLevelName = when( this ) {
 			NONE -> "./."
-			BASIC -> context.getString(R.string.hint_strategy_level_basic)
-			INTERMEDIATE -> context.getString(R.string.hint_strategy_level_intermediate)
-			ADVANCED -> context.getString(R.string.hint_strategy_level_advanced)
-			MASTER -> context.getString(R.string.hint_strategy_level_master)
+			BASIC -> stringResolver.getString(R.string.hint_strategy_level_basic)
+			INTERMEDIATE -> stringResolver.getString(R.string.hint_strategy_level_intermediate)
+			ADVANCED -> stringResolver.getString(R.string.hint_strategy_level_advanced)
+			MASTER -> stringResolver.getString(R.string.hint_strategy_level_master)
 		}
 		return strategyLevelName
 	}
@@ -160,74 +159,74 @@ enum class StrategyIds(val id: Int)  {
 	}
 
 
-	fun getStrategyName(context: Context) : String {
+	fun getStrategyName(stringResolver: StringResolver) : String {
 		val strategyName = when( this ) {
 			// keep the same order as in definition
 			NONE -> this.name
-			WRONG_VALUES -> context.getString(R.string.hint_strategy_wrong_value)
-			MISSING_CANDIDATES -> context.getString(R.string.hint_strategy_missing_candidate)
-			OBSOLETE_CANDIDATES -> context.getString(R.string.hint_strategy_obsolete_candidate)
-			LAST_DIGIT -> context.getString(R.string.hint_strategy_last_digit)
-			NAKED_SINGLE -> context.getString(R.string.hint_strategy_naked_single)
-			HIDDEN_SINGLE -> context.getString(R.string.hint_strategy_hidden_single)
-			NAKED_GROUP -> context.getString(R.string.hint_strategy_naked_group," > 4")
-			NAKED_PAIR -> context.getString(R.string.hint_strategy_naked_pair)
-			LOCKED_GROUP -> context.getString(R.string.hint_strategy_locked_group," > 3")
-			LOCKED_PAIR -> context.getString(R.string.hint_strategy_locked_pair)
-			HIDDEN_GROUP -> context.getString(R.string.hint_strategy_hidden_group," > 4")
-			HIDDEN_PAIR -> context.getString(R.string.hint_strategy_hidden_pair)
-			POINTING_GROUP -> context.getString(R.string.hint_strategy_pointing_group," > 4")
-			POINTING_PAIR -> context.getString(R.string.hint_strategy_pointing_pair)
-			POINTING_TRIPLE -> context.getString(R.string.hint_strategy_pointing_triple)
-			CLAIMING_GROUP -> context.getString(R.string.hint_strategy_claiming_group," > 3")
-			CLAIMING_PAIR -> context.getString(R.string.hint_strategy_claiming_pair)
-			CLAIMING_TRIPLE -> context.getString(R.string.hint_strategy_claiming_triple)
-			NAKED_TRIPLE -> context.getString(R.string.hint_strategy_naked_triple)
-			LOCKED_TRIPLE -> context.getString(R.string.hint_strategy_locked_triple)
-			HIDDEN_TRIPLE-> context.getString(R.string.hint_strategy_hidden_triple)
-			NAKED_QUAD -> context.getString(R.string.hint_strategy_naked_quad)
-			HIDDEN_QUAD -> context.getString(R.string.hint_strategy_hidden_quad)
-			BASIC_FISH_GROUP -> context.getString(R.string.hint_strategy_fish_basic_group," > 7")
-			BASIC_FISH_2N_X_WING -> context.getString(R.string.hint_strategy_fish_basic_2n)
-			REMOTE_PAIR -> context.getString(R.string.hint_strategy_remote_pair)
-			CHUTE_REMOTE_PAIR -> context.getString(R.string.hint_strategy_chute_remote_pair_unknown)
-			CHUTE_REMOTE_PAIR_SINGLE -> context.getString(R.string.hint_strategy_chute_remote_pair_single)
-			CHUTE_REMOTE_PAIR_DOUBLE -> context.getString(R.string.hint_strategy_chute_remote_pair_double)
-			CHUTE_REMOTE_PAIR_BONUS -> context.getString(R.string.hint_strategy_chute_remote_pair_bonus)
-			SIMPLE_COLORING_TYPE_1 -> context.getString(R.string.hint_strategy_simple_coloring_type_1)
-			SIMPLE_COLORING_TYPE_2 -> context.getString(R.string.hint_strategy_simple_coloring_type_2)
-			TURBOT_SKYSCRAPER -> context.getString(R.string.hint_strategy_turbot_skyscraper)
-			TURBOT_2_STRING_KITE -> context.getString(R.string.hint_strategy_turbot_2_string_kite)
-			TURBOT_CRANE -> context.getString(R.string.hint_strategy_turbot_crane)
-			EMPTY_RECTANGLE -> context.getString(R.string.hint_strategy_empty_rectangle)
-			BASIC_FISH_3N_SWORDFISH -> context.getString(R.string.hint_strategy_fish_basic_3n)
-			XY_WING -> context.getString(R.string.hint_strategy_xy_wing)
-			XYZ_WING -> context.getString(R.string.hint_strategy_xyz_wing)
-			X_CHAIN -> context.getString(R.string.hint_strategy_x_chain)
-			X_CHAIN_LOOP -> context.getString(R.string.hint_strategy_x_chain_loop)
-			X_CHAIN_ONE_ENDPOINT -> context.getString(R.string.hint_strategy_x_chain_one_endpoint)
-			XY_CHAIN -> context.getString(R.string.hint_strategy_xy_chain)
-			XY_CHAIN_LOOP -> context.getString(R.string.hint_strategy_xy_chain_loop)
-			BUG1 -> context.getString(R.string.hint_strategy_bug1)
-			UNIQUE_RECTANGLE_TYPE_1 -> context.getString(R.string.hint_strategy_unique_rectangle_type_1)
-			UNIQUE_RECTANGLE_TYPE_1M -> context.getString(R.string.hint_strategy_unique_rectangle_type_1m)
-			UNIQUE_RECTANGLE_TYPE_2 -> context.getString(R.string.hint_strategy_unique_rectangle_type_2)
-			UNIQUE_RECTANGLE_TYPE_3 -> context.getString(R.string.hint_strategy_unique_rectangle_type_3)
-			UNIQUE_RECTANGLE_TYPE_4 -> context.getString(R.string.hint_strategy_unique_rectangle_type_4)
-			UNIQUE_RECTANGLE_TYPE_4M -> context.getString(R.string.hint_strategy_unique_rectangle_type_4m)
-			UNIQUE_RECTANGLE_TYPE_5 -> context.getString(R.string.hint_strategy_unique_rectangle_type_5)
-			UNIQUE_RECTANGLE_TYPE_5P -> context.getString(R.string.hint_strategy_unique_rectangle_type_5p)
-			UNIQUE_RECTANGLE_TYPE_6 -> context.getString(R.string.hint_strategy_unique_rectangle_type_6)
-			UNIQUE_RECTANGLE_TYPE_7 -> context.getString(R.string.hint_strategy_unique_rectangle_type_7)
-			BASIC_FISH_4N_JELLYFISH -> context.getString(R.string.hint_strategy_fish_basic_4n)
-			WXYZ_WING -> context.getString(R.string.hint_strategy_wxyz_wing)
-			SUE_DE_COQ -> context.getString(R.string.hint_strategy_sue_de_coq)
-			SUE_DE_COQ_TYPE_1 -> context.getString(R.string.hint_strategy_sue_de_coq_type_1)
-			SUE_DE_COQ_TYPE_2 -> context.getString(R.string.hint_strategy_sue_de_coq_type_2)
-			BASIC_FISH_5N_STARFISH -> context.getString(R.string.hint_strategy_fish_basic_5n)
-			BASIC_FISH_6N_WHALE -> context.getString(R.string.hint_strategy_fish_basic_6n)
-			BASIC_FISH_7N_LEVIATHAN -> context.getString(R.string.hint_strategy_fish_basic_7n)
-			NO_NEXT_STEP_FOUND -> context.getString(R.string.hint_strategy_no_step_found)
+			WRONG_VALUES -> stringResolver.getString(R.string.hint_strategy_wrong_value)
+			MISSING_CANDIDATES -> stringResolver.getString(R.string.hint_strategy_missing_candidate)
+			OBSOLETE_CANDIDATES -> stringResolver.getString(R.string.hint_strategy_obsolete_candidate)
+			LAST_DIGIT -> stringResolver.getString(R.string.hint_strategy_last_digit)
+			NAKED_SINGLE -> stringResolver.getString(R.string.hint_strategy_naked_single)
+			HIDDEN_SINGLE -> stringResolver.getString(R.string.hint_strategy_hidden_single)
+			NAKED_GROUP -> stringResolver.getString(R.string.hint_strategy_naked_group," > 4")
+			NAKED_PAIR -> stringResolver.getString(R.string.hint_strategy_naked_pair)
+			LOCKED_GROUP -> stringResolver.getString(R.string.hint_strategy_locked_group," > 3")
+			LOCKED_PAIR -> stringResolver.getString(R.string.hint_strategy_locked_pair)
+			HIDDEN_GROUP -> stringResolver.getString(R.string.hint_strategy_hidden_group," > 4")
+			HIDDEN_PAIR -> stringResolver.getString(R.string.hint_strategy_hidden_pair)
+			POINTING_GROUP -> stringResolver.getString(R.string.hint_strategy_pointing_group," > 4")
+			POINTING_PAIR -> stringResolver.getString(R.string.hint_strategy_pointing_pair)
+			POINTING_TRIPLE -> stringResolver.getString(R.string.hint_strategy_pointing_triple)
+			CLAIMING_GROUP -> stringResolver.getString(R.string.hint_strategy_claiming_group," > 3")
+			CLAIMING_PAIR -> stringResolver.getString(R.string.hint_strategy_claiming_pair)
+			CLAIMING_TRIPLE -> stringResolver.getString(R.string.hint_strategy_claiming_triple)
+			NAKED_TRIPLE -> stringResolver.getString(R.string.hint_strategy_naked_triple)
+			LOCKED_TRIPLE -> stringResolver.getString(R.string.hint_strategy_locked_triple)
+			HIDDEN_TRIPLE-> stringResolver.getString(R.string.hint_strategy_hidden_triple)
+			NAKED_QUAD -> stringResolver.getString(R.string.hint_strategy_naked_quad)
+			HIDDEN_QUAD -> stringResolver.getString(R.string.hint_strategy_hidden_quad)
+			BASIC_FISH_GROUP -> stringResolver.getString(R.string.hint_strategy_fish_basic_group," > 7")
+			BASIC_FISH_2N_X_WING -> stringResolver.getString(R.string.hint_strategy_fish_basic_2n)
+			REMOTE_PAIR -> stringResolver.getString(R.string.hint_strategy_remote_pair)
+			CHUTE_REMOTE_PAIR -> stringResolver.getString(R.string.hint_strategy_chute_remote_pair_unknown)
+			CHUTE_REMOTE_PAIR_SINGLE -> stringResolver.getString(R.string.hint_strategy_chute_remote_pair_single)
+			CHUTE_REMOTE_PAIR_DOUBLE -> stringResolver.getString(R.string.hint_strategy_chute_remote_pair_double)
+			CHUTE_REMOTE_PAIR_BONUS -> stringResolver.getString(R.string.hint_strategy_chute_remote_pair_bonus)
+			SIMPLE_COLORING_TYPE_1 -> stringResolver.getString(R.string.hint_strategy_simple_coloring_type_1)
+			SIMPLE_COLORING_TYPE_2 -> stringResolver.getString(R.string.hint_strategy_simple_coloring_type_2)
+			TURBOT_SKYSCRAPER -> stringResolver.getString(R.string.hint_strategy_turbot_skyscraper)
+			TURBOT_2_STRING_KITE -> stringResolver.getString(R.string.hint_strategy_turbot_2_string_kite)
+			TURBOT_CRANE -> stringResolver.getString(R.string.hint_strategy_turbot_crane)
+			EMPTY_RECTANGLE -> stringResolver.getString(R.string.hint_strategy_empty_rectangle)
+			BASIC_FISH_3N_SWORDFISH -> stringResolver.getString(R.string.hint_strategy_fish_basic_3n)
+			XY_WING -> stringResolver.getString(R.string.hint_strategy_xy_wing)
+			XYZ_WING -> stringResolver.getString(R.string.hint_strategy_xyz_wing)
+			X_CHAIN -> stringResolver.getString(R.string.hint_strategy_x_chain)
+			X_CHAIN_LOOP -> stringResolver.getString(R.string.hint_strategy_x_chain_loop)
+			X_CHAIN_ONE_ENDPOINT -> stringResolver.getString(R.string.hint_strategy_x_chain_one_endpoint)
+			XY_CHAIN -> stringResolver.getString(R.string.hint_strategy_xy_chain)
+			XY_CHAIN_LOOP -> stringResolver.getString(R.string.hint_strategy_xy_chain_loop)
+			BUG1 -> stringResolver.getString(R.string.hint_strategy_bug1)
+			UNIQUE_RECTANGLE_TYPE_1 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_1)
+			UNIQUE_RECTANGLE_TYPE_1M -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_1m)
+			UNIQUE_RECTANGLE_TYPE_2 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_2)
+			UNIQUE_RECTANGLE_TYPE_3 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_3)
+			UNIQUE_RECTANGLE_TYPE_4 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_4)
+			UNIQUE_RECTANGLE_TYPE_4M -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_4m)
+			UNIQUE_RECTANGLE_TYPE_5 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_5)
+			UNIQUE_RECTANGLE_TYPE_5P -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_5p)
+			UNIQUE_RECTANGLE_TYPE_6 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_6)
+			UNIQUE_RECTANGLE_TYPE_7 -> stringResolver.getString(R.string.hint_strategy_unique_rectangle_type_7)
+			BASIC_FISH_4N_JELLYFISH -> stringResolver.getString(R.string.hint_strategy_fish_basic_4n)
+			WXYZ_WING -> stringResolver.getString(R.string.hint_strategy_wxyz_wing)
+			SUE_DE_COQ -> stringResolver.getString(R.string.hint_strategy_sue_de_coq)
+			SUE_DE_COQ_TYPE_1 -> stringResolver.getString(R.string.hint_strategy_sue_de_coq_type_1)
+			SUE_DE_COQ_TYPE_2 -> stringResolver.getString(R.string.hint_strategy_sue_de_coq_type_2)
+			BASIC_FISH_5N_STARFISH -> stringResolver.getString(R.string.hint_strategy_fish_basic_5n)
+			BASIC_FISH_6N_WHALE -> stringResolver.getString(R.string.hint_strategy_fish_basic_6n)
+			BASIC_FISH_7N_LEVIATHAN -> stringResolver.getString(R.string.hint_strategy_fish_basic_7n)
+			NO_NEXT_STEP_FOUND -> stringResolver.getString(R.string.hint_strategy_no_step_found)
 		}
 		return strategyName
 	}
@@ -415,29 +414,29 @@ enum class StrategyIds(val id: Int)  {
 
 		fun fromId(id: Int): StrategyIds? = entries.find { it.id == id }
 
-		fun getStrategyNameList(context: Context): List<String> {
+		fun getStrategyNameList(stringResolver: StringResolver): List<String> {
 			// List of strategies sorted by usage in code
 			val strategyNameList = mutableListOf<String>()
 			for (s in StrategyIds.entries) {
 				if ( s.isStrategy() ) {
-					strategyNameList.add( "➠ " + s.getStrategyName(context) )
+					strategyNameList.add( "➠ " + s.getStrategyName(stringResolver) )
 				}
 			}
 			return strategyNameList
 		}
 
-		fun getStrategyNameListGroupByLevel(context: Context): List<String> {
+		fun getStrategyNameListGroupByLevel(stringResolver: StringResolver): List<String> {
 			// List of strategies grouped by level
 			val itemList = mutableListOf<String>()
 			for (s in StrategyLevelIds.entries) {
 				if (s == StrategyLevelIds.NONE) continue
 				val k = s.ordinal * 1000
-				itemList.add( "%04d ".format(k) + "\n" + s.getStrategyLevelName(context) + "\n")
+				itemList.add( "%04d ".format(k) + "\n" + s.getStrategyLevelName(stringResolver) + "\n")
 			}
 			for (s in StrategyIds.entries) {
 				if ( s.isStrategy() ) {
 					val k = s.getStrategyLevel().ordinal * 1000 + s.ordinal
-					itemList.add( "%04d ".format(k) + " ➠ " + s.getStrategyName(context))
+					itemList.add( "%04d ".format(k) + " ➠ " + s.getStrategyName(stringResolver))
 				}
 			}
 			val itemListSorted = itemList.sorted()
@@ -445,7 +444,7 @@ enum class StrategyIds(val id: Int)  {
 			return itemListFormated
 		}
 
-		fun getStrategyNameListWithRatingValues(context: Context): List<String> {
+		fun getStrategyNameListWithRatingValues(stringResolver: StringResolver): List<String> {
 			// List of strategies sorted by rating and name
 			val lstRatingName = mutableListOf<String>()
 			for (s in StrategyIds.entries) {
@@ -455,7 +454,7 @@ enum class StrategyIds(val id: Int)  {
 						+ "-"
 						+ "%04d".format(strategyValues.second)
 						+ " "
-						+ s.getStrategyName(context))
+						+ s.getStrategyName(stringResolver))
 				}
 			}
 			val lstRatingNameSorted = lstRatingName.sorted()

@@ -17,7 +17,7 @@ import android.util.TypedValue
 import androidx.core.graphics.ColorUtils
 import androidx.preference.PreferenceManager
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_DARK
 import org.moire.opensudoku.gui.fragments.THEME_CUSTOM_LIGHT
 

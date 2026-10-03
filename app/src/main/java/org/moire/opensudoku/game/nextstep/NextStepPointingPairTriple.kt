@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -23,9 +22,9 @@ import kotlin.collections.addAll
 /** Strategy: Pointing Pair / Pointing Triple
  */
 class NextStepPointingPairTriple(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForPointingPairTriple()
@@ -102,8 +101,8 @@ class NextStepPointingPairTriple(
 					else-> StrategyIds.POINTING_GROUP
 				}
 				nextStepStrategyName = when (pointingCells.size) {
-					2,3 -> nextStepStrategyId.getStrategyName(context)
-					else-> context.getString(R.string.hint_strategy_pointing_group,"${pointingCells.size}")
+					2,3 -> nextStepStrategyId.getStrategyName(stringResolver)
+					else-> stringResolver.getString(R.string.hint_strategy_pointing_group,"${pointingCells.size}")
 				}
 
 				var stepFound = false
@@ -148,27 +147,27 @@ class NextStepPointingPairTriple(
 						}
 						HintLevels.LEVEL2 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_candidate,
 								"{$pointingCandidate}")
 						}
 						HintLevels.LEVEL3 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_candidate,
 								"{$pointingCandidate}")
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_cells,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_cells,
 								getCellsGridAddress(pointingCells))
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_extra,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_extra,
 								msgBox,msgLine)
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 							cellsToHighlight[HintHighlight.CAUSE] = pointingCells.map { it.rowIndex to it.columnIndex }
 						}
 						HintLevels.LEVEL4 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_candidate,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_candidate,
 								"{$pointingCandidate}")
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_cells,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_cells,
 								getCellsGridAddress(pointingCells))
-							nextStepText += "\n" + context.getString(R.string.hint_strategy_pointing_extra,
+							nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_pointing_extra,
 								msgBox,msgLine)
 							nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 							cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }

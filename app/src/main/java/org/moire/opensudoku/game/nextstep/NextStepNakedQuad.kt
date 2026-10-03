@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
 /** Strategy: Naked Quad
@@ -27,9 +26,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Naked Group" with size 4.
  */
 class NextStepNakedQuad(
-	context: Context,
+	stringResolver: StringResolver,
 	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepNakedGroup( context, board, hintLevel )
+	hintLevel: HintLevels ): NextStepNakedGroup( stringResolver, board, hintLevel )
 {
 
 	override fun search(): Boolean {

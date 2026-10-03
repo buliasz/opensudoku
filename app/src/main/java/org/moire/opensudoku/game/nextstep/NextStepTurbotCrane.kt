@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Turbot Crane
  */
 class NextStepTurbotCrane(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForTurbotCrane()
@@ -111,7 +110,7 @@ class NextStepTurbotCrane(
 							// crane with needed user action found
 							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.TURBOT_CRANE
-							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 							nextStepActionRemoveCandidates[candidateX] = cellsToRemoveX.toMutableList()
 
 							// setup regionCells
@@ -150,38 +149,38 @@ class NextStepTurbotCrane(
 								}
 								HintLevels.LEVEL2 -> {
 									nextStepText = nextStepStrategyName
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_turbot_crane_candidate,
 										"{$candidateX}")
 								}
 								HintLevels.LEVEL3 -> {
 									nextStepText = nextStepStrategyName
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_turbot_crane_candidate,
 										"{$candidateX}")
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_turbot_crane_box,
 										"(b${cellNode1.sectorIndex+1})",
 										getCellsGridAddress(listOf(cellNode1,cellNode2))
 									)
 									if (weakLinkInRow) {
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode2.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										)
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode3.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
 										)
 									} else {
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode2.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										)
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode3.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
@@ -194,32 +193,32 @@ class NextStepTurbotCrane(
 								}
 								HintLevels.LEVEL4 -> {
 									nextStepText = nextStepStrategyName
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_turbot_crane_candidate,
 										"{$candidateX}")
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_turbot_crane_box,
 										"(b${cellNode1.sectorIndex+1})",
 										getCellsGridAddress(listOf(cellNode1,cellNode2))
 									)
 									if (weakLinkInRow) {
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode2.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										)
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode3.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))
 										)
 									} else {
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_col,
 											"(c${cellNode2.columnIndex + 1})",
 											getCellsGridAddress(listOf(cellNode2,cellNode3))
 										)
-										nextStepText += "\n" + context.getString(
+										nextStepText += "\n" + stringResolver.getString(
 											R.string.hint_strategy_turbot_crane_row,
 											"(r${cellNode3.rowIndex + 1})",
 											getCellsGridAddress(listOf(cellNode3,cellNode4))

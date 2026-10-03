@@ -13,9 +13,6 @@
 
 package org.moire.opensudoku.game
 
-import java.util.StringTokenizer
-import java.util.regex.Pattern
-
 /**
  * Collection of Sudoku cells. This class in fact represents one Sudoku board (9x9).
  */
@@ -85,7 +82,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		return sb.toString()
 	}
 
-	private fun setSolution(validSolution: java.util.ArrayList<Array<Int>>) {
+	private fun setSolution(validSolution: List<Array<Int>>) {
 		for (rowColumnValue in validSolution) {
 			val row = rowColumnValue[0]
 			val column = rowColumnValue[1]
@@ -456,24 +453,24 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		 */
 		var DATA_VERSION_5 = 5
 		var CURRENT_DATA_VERSION = DATA_VERSION_5
-		private val DATA_PATTERN_VERSION_PLAIN = Pattern.compile("^\\d{81}$")
+		private val DATA_PATTERN_VERSION_PLAIN = Regex("""^\d{81}$""")
 
 		// version: <version:1..4>
 		// <value:1..9>|<marks>|<editable:0,1> x81
-		private val DATA_PATTERN_VERSION_1 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 1\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>(?<mark>\d,)+|-)[|](?<isEditable>[01])[|]){81}$"""
+		private val DATA_PATTERN_VERSION_1 = Regex(   // legacy OpenSudoku format
+			"""^version: 1\n(\d[|](\d,|-)+[|][01][|]){81}$"""
 		)
-		private val DATA_PATTERN_VERSION_2 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 2\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|]{1,2}(?<isEditable>[01])[|]){81}$"""
+		private val DATA_PATTERN_VERSION_2 = Regex(   // legacy OpenSudoku format
+			"""^version: 2\n(\d[|]\d{1,3}[|]{1,2}[01][|]){81}$"""
 		)
-		private val DATA_PATTERN_VERSION_3 = Pattern.compile(   // legacy OpenSudoku format
-			"""^version: 3\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+		private val DATA_PATTERN_VERSION_3 = Regex(   // legacy OpenSudoku format
+			"""^version: 3\n(\d[|]\d{1,3}[|][01][|]){81}$"""
 		)
-		private val DATA_PATTERN_VERSION_4 = Pattern.compile(
-			"""^version: 4\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<secondaryMarks>\d{1,3})[|](?<isEditable>[01])[|]){81}$"""
+		private val DATA_PATTERN_VERSION_4 = Regex(
+			"""^version: 4\n(\d[|]\d{1,3}[|]\d{1,3}[|][01][|]){81}$"""
 		)
-		private val DATA_PATTERN_VERSION_5 = Pattern.compile(
-			"""^version: 5\n(?<nodeInfo>(?<value>\d)[|](?<primaryMarks>\d{1,3})[|](?<secondaryMarks>\d{1,3})[|](?<color>\d)[|](?<isEditable>[01])[|]){81}$"""
+		private val DATA_PATTERN_VERSION_5 = Regex(
+			"""^version: 5\n(\d[|]\d{1,3}[|]\d{1,3}[|]\d[|][01][|]){81}$"""
 		)
 
 		/**
@@ -564,22 +561,22 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 			if (data == null) {
 				return -2
 			}
-			if (DATA_PATTERN_VERSION_PLAIN.matcher(data).matches()) {
+			if (DATA_PATTERN_VERSION_PLAIN.matches(data)) {
 				return DATA_VERSION_PLAIN
 			}
-			if (DATA_PATTERN_VERSION_1.matcher(data).matches()) {
+			if (DATA_PATTERN_VERSION_1.matches(data)) {
 				return DATA_VERSION_1
 			}
-			if (DATA_PATTERN_VERSION_2.matcher(data).matches()) {
+			if (DATA_PATTERN_VERSION_2.matches(data)) {
 				return DATA_VERSION_2
 			}
-			if (DATA_PATTERN_VERSION_3.matcher(data).matches()) {
+			if (DATA_PATTERN_VERSION_3.matches(data)) {
 				return DATA_VERSION_3
 			}
-			if (DATA_PATTERN_VERSION_4.matcher(data).matches()) {
+			if (DATA_PATTERN_VERSION_4.matches(data)) {
 				return DATA_VERSION_4
 			}
-			if (DATA_PATTERN_VERSION_5.matcher(data).matches()) {
+			if (DATA_PATTERN_VERSION_5.matches(data)) {
 				return DATA_VERSION_5
 			}
 			return -2

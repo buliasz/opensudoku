@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
 /** Strategy: Jellyfish
@@ -27,9 +26,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Fish Basic Group" with size 4.
  */
 class NextStepFish4nJellyfish(
-	context: Context,
+	stringResolver: StringResolver,
 	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepFishBasicGroup( context, board, hintLevel )
+	hintLevel: HintLevels ): NextStepFishBasicGroup( stringResolver, board, hintLevel )
 {
 
 	override fun search(): Boolean {

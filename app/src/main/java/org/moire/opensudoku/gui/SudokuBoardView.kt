@@ -28,10 +28,10 @@ import com.google.android.material.color.MaterialColors
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
-import org.moire.opensudoku.game.DoubleMarksMode
 import org.moire.opensudoku.game.HintHighlight
-import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuBoard
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.utils.BackgroundColorPrefs
 import org.moire.opensudoku.gui.screen.game_play.Timer

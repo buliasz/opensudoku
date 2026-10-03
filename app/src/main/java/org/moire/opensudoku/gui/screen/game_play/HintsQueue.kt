@@ -17,7 +17,7 @@ import android.content.DialogInterface
 import android.content.SharedPreferences
 import androidx.appcompat.app.AlertDialog
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.gui.ThemedActivity
 import java.util.LinkedList
 import java.util.Queue

@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -21,9 +20,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Last Digit (Full House)
  */
 class NextStepLastDigit(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForLastDigit()
@@ -59,7 +58,7 @@ class NextStepLastDigit(
 				val setValue = emptyCell.solution
 				nextStepState = NextStepStates.STEP_FOUND
 				nextStepStrategyId = StrategyIds.LAST_DIGIT
-				nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+				nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 				nextStepActionSetValues[setValue] = mutableListOf(emptyCell)
 				when(hintLevel) {
 					HintLevels.LEVEL1 -> {
@@ -67,16 +66,16 @@ class NextStepLastDigit(
 					}
 					HintLevels.LEVEL2 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_last_digit_value,
 							"{$setValue}")
 					}
 					HintLevels.LEVEL3 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_last_digit_value,
 							"{$setValue}")
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_last_digit_house,
 							"(${houseType.houseAdr(emptyCell)})")
 						cellsToHighlight[HintHighlight.REGION] = houseCells.cells.map { it.rowIndex to it.columnIndex }
@@ -84,10 +83,10 @@ class NextStepLastDigit(
 					}
 					HintLevels.LEVEL4 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_last_digit_value,
 							"{$setValue}")
-						nextStepText += "\n" + context.getString(
+						nextStepText += "\n" + stringResolver.getString(
 							R.string.hint_strategy_last_digit_house,
 							"(${houseType.houseAdr(emptyCell)})")
 						nextStepText += "\n" + getNextStepActionSetValuesAsText()

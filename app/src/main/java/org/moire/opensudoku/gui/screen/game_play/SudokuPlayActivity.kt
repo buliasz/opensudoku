@@ -38,12 +38,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
-import org.moire.opensudoku.game.DoubleMarksMode
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.NextStepHint
-import org.moire.opensudoku.game.SameValueHighlightMode
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.WrongValueHighlightMode
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
@@ -51,6 +51,9 @@ import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.screen.GameSettingsActivity
 import org.moire.opensudoku.gui.SudokuBoardView
 import org.moire.opensudoku.gui.SuidGenerator3F
+import org.moire.opensudoku.gui.asStringResolver
+import org.moire.opensudoku.gui.getStrategyLevelName
+import org.moire.opensudoku.gui.getStrategyName
 import org.moire.opensudoku.gui.Tag.IS_RANDOM_PUZZLE
 import org.moire.opensudoku.gui.Tag.PUZZLE_ID
 import org.moire.opensudoku.gui.ThemedActivity
@@ -341,7 +344,7 @@ class SudokuPlayActivity : ThemedActivity() {
 				else -> HintLevels.LEVEL4
 			}
 			// try to get a next step
-			val nextStepHint = NextStepHint(applicationContext, game.board, hintLevel)
+			val nextStepHint = NextStepHint(applicationContext.asStringResolver(), game.board, hintLevel)
 			// get the result of the search for a next step
 			val nextStep = nextStepHint.getNextStepHint()
 			highlightCellsAndSelectFirst(nextStep.cellsToHighlight)

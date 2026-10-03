@@ -15,7 +15,7 @@ package org.moire.opensudoku.gui.screen.title
 
 import android.app.Application
 import org.moire.opensudoku.R
-import org.moire.opensudoku.game.GameSettings
+import org.moire.opensudoku.gui.settings.GameSettings
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuGame.Companion.GAME_STATE_NOT_STARTED

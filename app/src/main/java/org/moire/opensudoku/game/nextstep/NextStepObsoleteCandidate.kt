@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
@@ -27,9 +26,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepObsoleteCandidate(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context)
+	private val hintLevel: HintLevels ): NextStep(stringResolver)
 {
 
 	override fun search(): Boolean {
@@ -62,7 +61,7 @@ class NextStepObsoleteCandidate(
 							val obsoleteGroup = group
 							nextStepState = NextStepStates.PROBLEM_FOUND
 							nextStepStrategyId = StrategyIds.OBSOLETE_CANDIDATES
-							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 							nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)
 							when (hintLevel) {
 								HintLevels.LEVEL1 -> {
@@ -76,7 +75,7 @@ class NextStepObsoleteCandidate(
 								HintLevels.LEVEL3 -> {
 									nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
 									nextStepText +=
-										context.getString(
+										stringResolver.getString(
 											R.string.hint_strategy_wrong_value_cell,
 											"[${obsoleteCell.gridAddress}]"
 										)
@@ -90,7 +89,7 @@ class NextStepObsoleteCandidate(
 								HintLevels.LEVEL4 -> {
 									nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
 									nextStepText +=
-										context.getString(
+										stringResolver.getString(
 											R.string.hint_strategy_obsolete_candidate_cell,
 											"[${obsoleteCell.gridAddress}]\n"
 										)

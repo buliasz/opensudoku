@@ -18,7 +18,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.game.SudokuBoard
 
 /** Strategy: Naked Pair / Locked Pair
@@ -27,9 +26,9 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Naked Group" with size 2.
  */
 class NextStepNakedPair(
-	context: Context,
+	stringResolver: StringResolver,
 	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepNakedGroup( context, board, hintLevel )
+	hintLevel: HintLevels ): NextStepNakedGroup( stringResolver, board, hintLevel )
 {
 
 	override fun search(): Boolean {

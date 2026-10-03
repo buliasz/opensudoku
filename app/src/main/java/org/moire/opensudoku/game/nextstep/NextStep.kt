@@ -127,7 +127,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -151,7 +150,7 @@ enum class NextStepStates() {
  * - with candidates for each unsolved cell
  * - using different strategies implemented in subclasses
  */
-abstract class NextStep( private val context: Context ) {
+abstract class NextStep( private val stringResolver: StringResolver ) {
 
 	/** allowed digits for values and candidates
 	 */
@@ -256,7 +255,7 @@ abstract class NextStep( private val context: Context ) {
 		val setValues = nextStepActionSetValues.keys.sorted()
 		for (setValue in setValues)
 		{
-			text += context.getString(R.string.hint_enter_value_into,
+			text += stringResolver.getString(R.string.hint_enter_value_into,
 				"{$setValue}",
 				getCellsGridAddress( nextStepActionSetValues[setValue]!!.toList() )
 			)
@@ -286,7 +285,7 @@ abstract class NextStep( private val context: Context ) {
 		{
 			var actionCells = nextStepActionRemoveCandidates[actionCandidate]!!.toList()
 			actionCells = actionCells.sortedWith(compareBy(Cell::rowIndex, Cell::columnIndex))
-			text += context.getString(
+			text += stringResolver.getString(
 				R.string.hint_remove_candidate_from,
 				"{$actionCandidate}",	getCellsGridAddress(actionCells)
 			)

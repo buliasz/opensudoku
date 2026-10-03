@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Empty Rectangle
  */
 class NextStepEmptyRectangle(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForEmptyRectangle()
@@ -185,7 +184,7 @@ class NextStepEmptyRectangle(
 							// Empty Rectangle with action found
 							nextStepState = NextStepStates.STEP_FOUND
 							nextStepStrategyId = StrategyIds.EMPTY_RECTANGLE
-							nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+							nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 							val strategyName = nextStepStrategyName + if (pairInRow) " (R)" else " (C)"
 							nextStepActionRemoveCandidates[candidateX] = listOf(cellC).toMutableList()
 
@@ -255,27 +254,27 @@ class NextStepEmptyRectangle(
 								}
 								HintLevels.LEVEL2 -> {
 									nextStepText = strategyName
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_candidate,
 										"{$candidateX}")
 								}
 								HintLevels.LEVEL3 -> {
 									nextStepText = strategyName
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_candidate,
 										"{$candidateX}")
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_pair,
 										"(${(if (pairInRow) pairCellA.rowAddress else pairCellA.columnAddress)})",
 										getCellsGridAddress(listOf(pairCellA,pairCellB))
 									)
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_box,
 										"(${(if (pairInRow) pairCellA.columnAddress else pairCellA.rowAddress)})",
 										"(${boxCellsLineA.first().sectorAddress})",
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 									)
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_cell,
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 										"[${cellC.gridAddress}]"
@@ -287,21 +286,21 @@ class NextStepEmptyRectangle(
 								}
 								HintLevels.LEVEL4 -> {
 									nextStepText = strategyName
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_candidate,
 										"{$candidateX}")
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_pair,
 										"(${(if (pairInRow) pairCellA.rowAddress else pairCellA.columnAddress)})",
 										getCellsGridAddress(listOf(pairCellA,pairCellB))
 									)
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_box,
 										"(${(if (pairInRow) pairCellA.columnAddress else pairCellA.rowAddress)})",
 										"(${boxCellsLineA.first().sectorAddress})",
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 									)
-									nextStepText += "\n" + context.getString(
+									nextStepText += "\n" + stringResolver.getString(
 										R.string.hint_strategy_empty_rectangle_cell,
 										"(${(if (pairInRow) cellC.rowAddress else cellC.columnAddress)})",
 										"[${cellC.gridAddress}]"

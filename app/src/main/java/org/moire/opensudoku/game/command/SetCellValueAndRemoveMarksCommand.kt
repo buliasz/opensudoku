@@ -14,7 +14,7 @@
 package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
-import java.util.StringTokenizer
+import org.moire.opensudoku.game.StringTokenizer
 
 class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
 	private var cellRow = 0

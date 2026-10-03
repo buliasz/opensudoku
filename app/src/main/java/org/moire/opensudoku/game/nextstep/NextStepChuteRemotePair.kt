@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Chute Remote Pair
  */
 class NextStepChuteRemotePair(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForChuteRemotePair()
@@ -214,7 +213,7 @@ class NextStepChuteRemotePair(
 					else -> StrategyIds.CHUTE_REMOTE_PAIR
 				}
 				nextStepStrategyName = when (crpType) {
-					"S","D","B" -> nextStepStrategyId.getStrategyName(context)
+					"S","D","B" -> nextStepStrategyId.getStrategyName(stringResolver)
 					else -> "Chute Remote Pair (unknown)"
 				}
 
@@ -233,18 +232,18 @@ class NextStepChuteRemotePair(
 					}
 					HintLevels.LEVEL2 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_candidates
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_candidates
 							,formatCellMarks(biValue))
 					}
 					HintLevels.LEVEL3 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_candidates
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_candidates
 							,formatCellMarks(biValue))
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_chute
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_chute
 							,chuteBoxesText)
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_pair
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_pair
 							, getCellsGridAddress(cellPair) )
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_check
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_check
 							, getCellsGridAddress(checkCells) )
 						cellsToHighlight[HintHighlight.REGION] = regionCells
 							.map { it.rowIndex to it.columnIndex }
@@ -253,13 +252,13 @@ class NextStepChuteRemotePair(
 					}
 					HintLevels.LEVEL4 -> {
 						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_candidates
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_candidates
 							,formatCellMarks(biValue))
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_chute
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_chute
 							,chuteBoxesText)
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_pair
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_pair
 							, getCellsGridAddress(cellPair) )
-						nextStepText += "\n" + context.getString(R.string.hint_strategy_chute_remote_pair_check
+						nextStepText += "\n" + stringResolver.getString(R.string.hint_strategy_chute_remote_pair_check
 							, getCellsGridAddress(checkCells) )
 						nextStepText += "\n" + getNextStepActionRemoveCandidatesAsText()
 						cellsToHighlight[HintHighlight.REGION] = regionCells

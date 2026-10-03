@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.game.nextstep
 
-import android.content.Context
 import org.moire.opensudoku.R
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
@@ -22,9 +21,9 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Turbot 2-String-Kite
  */
 class NextStepTurbot2StringKite(
-	private val context: Context,
+	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(context) {
+	private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
 	override fun search(): Boolean {
 		return checkForTurbot2StringKite()
@@ -110,7 +109,7 @@ class NextStepTurbot2StringKite(
 					// 2-string kite with action found
 					nextStepState = NextStepStates.STEP_FOUND
 					nextStepStrategyId = StrategyIds.TURBOT_2_STRING_KITE
-					nextStepStrategyName = nextStepStrategyId.getStrategyName(context)
+					nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 					var regionCells = mutableListOf<Cell>()
 					regionCells.addAll(cellBR.row!!.cells)
@@ -125,27 +124,27 @@ class NextStepTurbot2StringKite(
 
 						HintLevels.LEVEL2 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_candidate,
 								"{$candidateX}")
 						}
 
 						HintLevels.LEVEL3 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_candidate,
 								"{$candidateX}")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
 								getCellsGridAddress(listOf(cellOR,cellBR))
 							)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
 								getCellsGridAddress(listOf(cellBR,cellBC))
 							)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
 								getCellsGridAddress(listOf(cellBC,cellOC))
@@ -158,20 +157,20 @@ class NextStepTurbot2StringKite(
 
 						HintLevels.LEVEL4 -> {
 							nextStepText = nextStepStrategyName
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_candidate,
 								"{$candidateX}")
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_row,
 								"(r${cellOR.rowIndex+1})",
 								getCellsGridAddress(listOf(cellOR,cellBR))
 							)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_box,
 								"(b${cellBR.sectorIndex+1})",
 								getCellsGridAddress(listOf(cellBR,cellBC))
 							)
-							nextStepText += "\n" + context.getString(
+							nextStepText += "\n" + stringResolver.getString(
 								R.string.hint_strategy_turbot_2_string_kite_col,
 								"(c${cellOC.columnIndex+1})",
 								getCellsGridAddress(listOf(cellBC,cellOC))
