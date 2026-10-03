@@ -45,3 +45,11 @@ captures/
 
 # Local release protocol folder
 release_protocol/
+
+# iOS and Xcode
+iosApp/build/
+iosApp/.build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
