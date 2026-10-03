@@ -4,4 +4,4 @@
 - New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]
 - Enhanced puzzle import & export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]
 - UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]
-- Translations updates [AndyRn.t.me, Bart Uliasz, Diego Pierotto, Dragos Miron, Dream X, E2EEAES256, gallegonovato, guy-teube, Joan Montané, Joaquim Pedroto Costa, Joonas Reinholm, kaajjo, Libor Rejč, Luan M. D. Lima, Maksim_220 Кабанов, Michalis, michte, Muha Aliss, ONE (LonelyChinaDay), Óscar García Amor, Poesty Li, Porrumentzio, Rainer Popella, RainSlide, Stankendesokies, தமிழ்நேரம்]
+- Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]
