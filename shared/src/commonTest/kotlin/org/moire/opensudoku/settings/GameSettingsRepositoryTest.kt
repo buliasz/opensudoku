@@ -127,6 +127,21 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
+    fun testMigrateLegacySettings() {
+        val legacySettings = MapSettings()
+        legacySettings.putString("theme", "amoled")
+        val repo = GameSettingsRepository(legacySettings)
+        repo.darkTheme shouldBe "amoled"
+        repo.uiMode shouldBe "dark"
+
+        val paperSettings = MapSettings()
+        paperSettings.putString("theme", "paper")
+        val repoPaper = GameSettingsRepository(paperSettings)
+        repoPaper.theme shouldBe "paper"
+        repoPaper.uiMode shouldBe "light"
+    }
+
+    @Test
     fun testClear() {
         repository.bellEnabled = true
         repository.bellEnabled shouldBe true

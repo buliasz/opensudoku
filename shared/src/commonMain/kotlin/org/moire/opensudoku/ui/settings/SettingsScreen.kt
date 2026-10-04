@@ -14,6 +14,7 @@
 package org.moire.opensudoku.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,10 +39,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.settings.GameSettingsRepository
+import org.moire.opensudoku.settings.THEME_AMOLED
+import org.moire.opensudoku.settings.THEME_HIGH_CONTRAST
+import org.moire.opensudoku.settings.THEME_OPENSUDOKU
+import org.moire.opensudoku.settings.THEME_PAPER
+import org.moire.opensudoku.settings.UI_MODE_DARK
+import org.moire.opensudoku.settings.UI_MODE_LIGHT
+import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -49,9 +59,20 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 fun SettingsScreen(
     settingsRepository: GameSettingsRepository?,
     onNavigateBack: () -> Unit,
+    onSettingsChanged: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
+
+    var uiMode by remember {
+        mutableStateOf(settingsRepository?.uiMode ?: UI_MODE_SYSTEM)
+    }
+    var lightTheme by remember {
+        mutableStateOf(settingsRepository?.theme ?: THEME_OPENSUDOKU)
+    }
+    var darkTheme by remember {
+        mutableStateOf(settingsRepository?.darkTheme ?: THEME_AMOLED)
+    }
 
     var showTime by remember {
         mutableStateOf(settingsRepository?.isShowTime ?: true)
@@ -59,11 +80,20 @@ fun SettingsScreen(
     var showMistakes by remember {
         mutableStateOf(settingsRepository?.isShowMistakeCounter ?: true)
     }
+    var showNumberTotals by remember {
+        mutableStateOf(settingsRepository?.isShowNumberTotals ?: false)
+    }
     var highlightTouched by remember {
         mutableStateOf(settingsRepository?.highlightTouchedCell ?: true)
     }
     var highlightSimilar by remember {
         mutableStateOf(settingsRepository?.isHighlightSimilar ?: true)
+    }
+    var highlightCompleted by remember {
+        mutableStateOf(settingsRepository?.isHighlightCompletedValues ?: true)
+    }
+    var highlightWrong by remember {
+        mutableStateOf(settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT)
     }
     var removeMarksOnInput by remember {
         mutableStateOf(settingsRepository?.isRemoveMarksOnInput ?: true)
@@ -84,33 +114,87 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .padding(paddingValues),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Gameplay Section
+            // --- APPEARANCE & THEMES ---
             item {
-                SectionHeader("Gameplay & Display")
+                SectionHeader("Appearance & Themes")
             }
 
+            // UI Mode: System / Light / Dark
             item {
-                SettingSwitchRow(
-                    title = "Show Timer",
-                    subtitle = "Display elapsed playing time during game",
-                    checked = showTime,
-                    onCheckedChange = { checked ->
-                        showTime = checked
-                        settingsRepository?.isShowTime = checked
+                SegmentedPickerRow(
+                    title = "Theme Mode",
+                    options = listOf(
+                        UI_MODE_SYSTEM to "System",
+                        UI_MODE_LIGHT to "Light",
+                        UI_MODE_DARK to "Dark"
+                    ),
+                    selected = uiMode,
+                    onSelectedChange = { newMode ->
+                        uiMode = newMode
+                        settingsRepository?.uiMode = newMode
+                        onSettingsChanged()
                     }
                 )
             }
 
+            // Light Theme Variant
+            if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_LIGHT) {
+                item {
+                    SegmentedPickerRow(
+                        title = "Light Theme Palette",
+                        options = listOf(
+                            THEME_OPENSUDOKU to "Classic",
+                            THEME_PAPER to "Paper (Sepia)",
+                            THEME_HIGH_CONTRAST to "High Contrast"
+                        ),
+                        selected = lightTheme,
+                        onSelectedChange = { newTheme ->
+                            lightTheme = newTheme
+                            settingsRepository?.theme = newTheme
+                            onSettingsChanged()
+                        }
+                    )
+                }
+            }
+
+            // Dark Theme Variant
+            if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_DARK) {
+                item {
+                    SegmentedPickerRow(
+                        title = "Dark Theme Palette",
+                        options = listOf(
+                            THEME_OPENSUDOKU to "Dark Gray",
+                            THEME_AMOLED to "AMOLED (Pure Black)"
+                        ),
+                        selected = darkTheme,
+                        onSelectedChange = { newDarkTheme ->
+                            darkTheme = newDarkTheme
+                            settingsRepository?.darkTheme = newDarkTheme
+                            onSettingsChanged()
+                        }
+                    )
+                }
+            }
+
+            // --- GAMEPLAY RULES ---
             item {
-                SettingSwitchRow(
-                    title = "Show Mistake Counter",
-                    subtitle = "Track and display number of incorrect inputs",
-                    checked = showMistakes,
-                    onCheckedChange = { checked ->
-                        showMistakes = checked
-                        settingsRepository?.isShowMistakeCounter = checked
+                SectionHeader("Gameplay & Highlighting")
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Highlight Incorrect Values",
+                    options = listOf(
+                        WrongValueHighlightMode.DIRECT to "Immediate",
+                        WrongValueHighlightMode.INDIRECT to "On Conflict",
+                        WrongValueHighlightMode.OFF to "Off"
+                    ),
+                    selected = highlightWrong,
+                    onSelectedChange = { newMode ->
+                        highlightWrong = newMode
+                        settingsRepository?.highlightWrongValues = newMode
                     }
                 )
             }
@@ -118,7 +202,7 @@ fun SettingsScreen(
             item {
                 SettingSwitchRow(
                     title = "Highlight Touched Cell",
-                    subtitle = "Highlight the row, column, and 3x3 block of the selected cell",
+                    subtitle = "Highlight row, column, and 3x3 block of active cell",
                     checked = highlightTouched,
                     onCheckedChange = { checked ->
                         highlightTouched = checked
@@ -130,7 +214,7 @@ fun SettingsScreen(
             item {
                 SettingSwitchRow(
                     title = "Highlight Similar Numbers",
-                    subtitle = "Highlight all matching numbers on the board",
+                    subtitle = "Highlight all cells with the same number as selected",
                     checked = highlightSimilar,
                     onCheckedChange = { checked ->
                         highlightSimilar = checked
@@ -141,12 +225,65 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
+                    title = "Highlight Completed Numbers",
+                    subtitle = "Dim numbers on keypad once all 9 are placed",
+                    checked = highlightCompleted,
+                    onCheckedChange = { checked ->
+                        highlightCompleted = checked
+                        settingsRepository?.isHighlightCompletedValues = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
                     title = "Auto-remove Pencil Marks",
-                    subtitle = "Automatically erase notes in row, column, and block when digit is entered",
+                    subtitle = "Erase notes in row, column, and block when digit is placed",
                     checked = removeMarksOnInput,
                     onCheckedChange = { checked ->
                         removeMarksOnInput = checked
                         settingsRepository?.isRemoveMarksOnInput = checked
+                    }
+                )
+            }
+
+            // --- DISPLAY & CONTROLS ---
+            item {
+                SectionHeader("Display")
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Show Playing Timer",
+                    subtitle = "Track and show elapsed time during gameplay",
+                    checked = showTime,
+                    onCheckedChange = { checked ->
+                        showTime = checked
+                        settingsRepository?.isShowTime = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Show Mistake Counter",
+                    subtitle = "Count and display number of incorrect inputs",
+                    checked = showMistakes,
+                    onCheckedChange = { checked ->
+                        showMistakes = checked
+                        settingsRepository?.isShowMistakeCounter = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Show Number Totals",
+                    subtitle = "Show counts of remaining digits below keypad",
+                    checked = showNumberTotals,
+                    onCheckedChange = { checked ->
+                        showNumberTotals = checked
+                        settingsRepository?.isShowNumberTotals = checked
                     }
                 )
             }
@@ -162,8 +299,65 @@ private fun SectionHeader(title: String) {
         fontSize = 14.sp,
         fontWeight = FontWeight.Bold,
         color = colors.cellSelectedBorder,
-        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
+        modifier = Modifier.padding(top = 10.dp, bottom = 4.dp)
     )
+}
+
+@Composable
+private fun <T> SegmentedPickerRow(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelectedChange: (T) -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.keypadButtonBackground)
+            .padding(14.dp)
+    ) {
+        Text(
+            text = title,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.textGivenValue
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            for ((value, label) in options) {
+                val isSelected = selected == value
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (isSelected) colors.cellSelectedBorder else colors.background)
+                        .border(
+                            1.dp,
+                            if (isSelected) colors.cellSelectedBorder else colors.gridLine,
+                            RoundedCornerShape(8.dp)
+                        )
+                        .clickable { onSelectedChange(value) }
+                        .padding(vertical = 10.dp, horizontal = 4.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = label,
+                        fontSize = 12.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isSelected) Color.White else colors.keypadButtonContent
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -191,7 +385,7 @@ private fun SettingSwitchRow(
             Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
                 Text(
                     text = title,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.textGivenValue
                 )

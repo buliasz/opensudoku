@@ -26,8 +26,11 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
+import org.moire.opensudoku.settings.THEME_AMOLED
+import org.moire.opensudoku.settings.THEME_OPENSUDOKU
 import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
+import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import org.moire.opensudoku.ui.folder.FolderListScreen
 import org.moire.opensudoku.ui.game.OpenSudokuPlayScreen
 import org.moire.opensudoku.ui.game.SudokuGameState
@@ -56,16 +59,25 @@ fun OpenSudokuApp(
 ) {
     val navController = rememberNavigationController(initialScreen)
     var refreshTrigger by remember { mutableStateOf(0) }
+    var settingsVersion by remember { mutableStateOf(0) }
 
-    // Theme resolution: check settings if present, else fallback
+    // Reactively resolve theme mode and active palette
+    settingsVersion // read to trigger recomposition when settings change
     val systemDark = isSystemInDarkTheme()
-    val isDark = when (settingsRepository?.uiMode) {
+    val uiMode = settingsRepository?.uiMode ?: UI_MODE_SYSTEM
+    val isDark = when (uiMode) {
         UI_MODE_DARK -> true
         UI_MODE_LIGHT -> false
         else -> darkTheme || systemDark
     }
 
-    OpenSudokuTheme(darkTheme = isDark) {
+    val themeVariant = if (isDark) {
+        settingsRepository?.darkTheme ?: THEME_AMOLED
+    } else {
+        settingsRepository?.theme ?: THEME_OPENSUDOKU
+    }
+
+    OpenSudokuTheme(darkTheme = isDark, themeVariant = themeVariant) {
         when (val screen = navController.currentScreen) {
             is Screen.Title -> {
                 val lastPuzzleId = settingsRepository?.lastGamePuzzleId ?: 0L
@@ -163,6 +175,9 @@ fun OpenSudokuApp(
                     onNavigateBack = {
                         navController.popBackStack()
                     },
+                    onSettingsChanged = {
+                        settingsVersion++
+                    },
                     modifier = modifier
                 )
             }
@@ -201,8 +216,15 @@ private fun PlayScreenContainer(
         settingsRepository?.lastGamePuzzleId = puzzleId
     }
 
+    val showTime = settingsRepository?.isShowTime ?: true
+    val showMistakes = settingsRepository?.isShowMistakeCounter ?: true
+    val showNumberTotals = settingsRepository?.isShowNumberTotals ?: false
+
     OpenSudokuPlayScreen(
         gameState = gameState,
+        showTime = showTime,
+        showMistakes = showMistakes,
+        showNumberTotals = showNumberTotals,
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)

@@ -23,9 +23,16 @@ import androidx.compose.runtime.CompositionLocalProvider
 @Composable
 fun OpenSudokuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    themeVariant: String = "opensudoku",
     content: @Composable () -> Unit
 ) {
-    val sudokuColors = if (darkTheme) DarkSudokuColors else LightSudokuColors
+    val sudokuColors = when {
+        darkTheme && themeVariant == "amoled" -> AmoledSudokuColors
+        darkTheme -> DarkSudokuColors
+        themeVariant == "paper" -> PaperSudokuColors
+        themeVariant == "high_contrast" -> HighContrastSudokuColors
+        else -> LightSudokuColors
+    }
     val materialColors = if (darkTheme) {
         darkColorScheme(
             primary = sudokuColors.cellSelectedBorder,

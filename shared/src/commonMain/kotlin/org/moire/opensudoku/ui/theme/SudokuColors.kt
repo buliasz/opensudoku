@@ -93,4 +93,79 @@ val DarkSudokuColors = SudokuColorScheme(
     isDark = true
 )
 
+val AmoledSudokuColors = SudokuColorScheme(
+    background = Color(0xFF000000),
+    surface = Color(0xFF0A0A0A),
+    cellBackground = Color(0xFF000000),
+    cellEvenBoxBackground = Color(0xFF111111),
+    cellGivenBackground = Color(0xFF050505),
+    cellTouchedBackground = Color(0xFF142436),
+    cellHighlightedBackground = Color(0xFF3D3212),
+    cellInvalidBackground = Color(0xFF451010),
+    cellSelectedBorder = Color(0xFF64B5F6),
+    gridLine = Color(0xFF262626),
+    sectorLine = Color(0xFFEEEEEE),
+    textValue = Color(0xFF90CAF9),
+    textGivenValue = Color(0xFFFFFFFF),
+    textTouched = Color(0xFFBBDEFB),
+    textHighlighted = Color(0xFFFFE082),
+    textInvalid = Color(0xFFFF5252),
+    textMark = Color(0xFFB0BEC5),
+    textMarkHighlighted = Color(0xFFFFCC80),
+    keypadButtonBackground = Color(0xFF161616),
+    keypadButtonContent = Color(0xFFFFFFFF),
+    activeModeBackground = Color(0xFF1976D2),
+    isDark = true
+)
+
+val PaperSudokuColors = SudokuColorScheme(
+    background = Color(0xFFF7EED8),
+    surface = Color(0xFFFCF6E8),
+    cellBackground = Color(0xFFFCF6E8),
+    cellEvenBoxBackground = Color(0xFFEFE2C6),
+    cellGivenBackground = Color(0xFFF3E8CE),
+    cellTouchedBackground = Color(0xFFE2D1B2),
+    cellHighlightedBackground = Color(0xFFFFECB3),
+    cellInvalidBackground = Color(0xFFFFCDD2),
+    cellSelectedBorder = Color(0xFF8D6E63),
+    gridLine = Color(0xFFD7CCC8),
+    sectorLine = Color(0xFF4E342E),
+    textValue = Color(0xFF3E2723),
+    textGivenValue = Color(0xFF1B0000),
+    textTouched = Color(0xFF5D4037),
+    textHighlighted = Color(0xFFE65100),
+    textInvalid = Color(0xFFB71C1C),
+    textMark = Color(0xFF6D4C41),
+    textMarkHighlighted = Color(0xFFBF360C),
+    keypadButtonBackground = Color(0xFFEFE0C2),
+    keypadButtonContent = Color(0xFF3E2723),
+    activeModeBackground = Color(0xFFD7CCC8),
+    isDark = false
+)
+
+val HighContrastSudokuColors = SudokuColorScheme(
+    background = Color(0xFFFFFFFF),
+    surface = Color(0xFFFFFFFF),
+    cellBackground = Color(0xFFFFFFFF),
+    cellEvenBoxBackground = Color(0xFFEDEDED),
+    cellGivenBackground = Color(0xFFF5F5F5),
+    cellTouchedBackground = Color(0xFFD6E4FF),
+    cellHighlightedBackground = Color(0xFFFFF066),
+    cellInvalidBackground = Color(0xFFFFB4AB),
+    cellSelectedBorder = Color(0xFF003366),
+    gridLine = Color(0xFF757575),
+    sectorLine = Color(0xFF000000),
+    textValue = Color(0xFF002277),
+    textGivenValue = Color(0xFF000000),
+    textTouched = Color(0xFF001155),
+    textHighlighted = Color(0xFFB35900),
+    textInvalid = Color(0xFF990000),
+    textMark = Color(0xFF424242),
+    textMarkHighlighted = Color(0xFF804000),
+    keypadButtonBackground = Color(0xFFE0E0E0),
+    keypadButtonContent = Color(0xFF000000),
+    activeModeBackground = Color(0xFFADC6FF),
+    isDark = false
+)
+
 val LocalSudokuColors = staticCompositionLocalOf { LightSudokuColors }

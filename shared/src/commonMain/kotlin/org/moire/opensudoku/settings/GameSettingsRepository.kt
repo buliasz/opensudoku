@@ -58,6 +58,9 @@ const val CUSTOM_LIGHT_BASE_THEME_KEY = "custom_light_base_theme"
 const val CUSTOM_DARK_BASE_THEME_KEY = "custom_dark_base_theme"
 const val THEME_OPENSUDOKU = "opensudoku"
 const val THEME_AMOLED = "amoled"
+const val THEME_PAPER = "paper"
+const val THEME_HIGH_CONTRAST = "high_contrast"
+const val LEGACY_THEME_KEY = "theme"
 const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
 const val UI_MODE_KEY = "ui_mode_key"
 const val UI_MODE_SYSTEM = "system"
@@ -71,6 +74,40 @@ const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
 const val FONT_SELECTOR = "display_font_selector"
 
 class GameSettingsRepository(val settings: Settings) {
+
+    init {
+        migrateLegacySettingsIfNeeded()
+    }
+
+    fun migrateLegacySettingsIfNeeded() {
+        if (settings.hasKey(LEGACY_THEME_KEY)) {
+            val legacyTheme = settings.getString(LEGACY_THEME_KEY, "")
+            if (legacyTheme.isNotEmpty()) {
+                when (legacyTheme) {
+                    THEME_AMOLED -> {
+                        if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_AMOLED
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
+                    }
+                    "dark" -> {
+                        if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_OPENSUDOKU
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
+                    }
+                    "light", "default" -> {
+                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_OPENSUDOKU
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
+                    }
+                    THEME_PAPER -> {
+                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_PAPER
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
+                    }
+                    THEME_HIGH_CONTRAST -> {
+                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_HIGH_CONTRAST
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
+                    }
+                }
+            }
+        }
+    }
 
     var schemaVersion: Int
         get() = settings.getInt(SCHEMA_VERSION, 20240205)
