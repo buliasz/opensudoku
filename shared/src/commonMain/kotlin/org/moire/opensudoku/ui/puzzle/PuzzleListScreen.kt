@@ -53,7 +53,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.DefaultStringResolver
+import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 enum class PuzzleStatusFilter {
@@ -84,6 +88,7 @@ fun PuzzleListScreen(
     onExportFolder: () -> Unit = {},
     onImportPuzzles: () -> Unit = {},
     onCopyPuzzle: (SudokuGame) -> Unit = {},
+    onUpdatePuzzleRating: ((puzzleId: Long, level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
@@ -101,6 +106,7 @@ fun PuzzleListScreen(
     // Dialog states
     var resettingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var deletingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
+    var ratingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
 
     // Counts for filter chips
     val notStartedCount = remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_NOT_STARTED } }
@@ -325,6 +331,7 @@ fun PuzzleListScreen(
                             onClick = { onPuzzleClicked(game.id) },
                             onEdit = { onEditPuzzle(game.id) },
                             onCopy = { onCopyPuzzle(game) },
+                            onRate = { ratingPuzzle = game },
                             onReset = { resettingPuzzle = game },
                             onDelete = { deletingPuzzle = game }
                         )
@@ -387,6 +394,18 @@ fun PuzzleListScreen(
             }
         )
     }
+
+    // Puzzle Rating Dialog
+    ratingPuzzle?.let { game ->
+        PuzzleRatingDialog(
+            game = game,
+            onDismiss = { ratingPuzzle = null },
+            onApplyRating = { level, value, strategies ->
+                onUpdatePuzzleRating?.invoke(game.id, level, value, strategies)
+                ratingPuzzle = null
+            }
+        )
+    }
 }
 
 @Composable
@@ -423,6 +442,7 @@ private fun PuzzleRow(
     onClick: () -> Unit,
     onEdit: () -> Unit = {},
     onCopy: () -> Unit = {},
+    onRate: () -> Unit = {},
     onReset: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -466,6 +486,24 @@ private fun PuzzleRow(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.textGivenValue
                 )
+
+                if (game.ratingLevel > 0) {
+                    val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
+                    val levelColor = when (levelEnum) {
+                        StrategyLevelIds.BASIC -> Color(0xFF2E7D32)
+                        StrategyLevelIds.INTERMEDIATE -> Color(0xFF1976D2)
+                        StrategyLevelIds.ADVANCED -> Color(0xFFE65100)
+                        StrategyLevelIds.MASTER -> Color(0xFF6A1B9A)
+                        else -> colors.cellSelectedBorder
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "⭐ ${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${game.ratingValue}m)",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = levelColor
+                    )
+                }
 
                 if ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0) {
                     Spacer(modifier = Modifier.height(2.dp))
@@ -518,6 +556,13 @@ private fun PuzzleRow(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false }
                     ) {
+                        DropdownMenuItem(
+                            text = { Text("⭐  Rate Difficulty") },
+                            onClick = {
+                                showMenu = false
+                                onRate()
+                            }
+                        )
                         DropdownMenuItem(
                             text = { Text("Edit Clues") },
                             onClick = {

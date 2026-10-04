@@ -55,12 +55,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
 import org.moire.opensudoku.ui.control.SudokuHeader
 import org.moire.opensudoku.ui.control.SudokuKeypad
+import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
@@ -91,6 +94,7 @@ fun OpenSudokuPlayScreen(
     // Dialog states
     var showOptionsMenu by remember { mutableStateOf(false) }
     var showInfoDialog by remember { mutableStateOf(false) }
+    var showRatingDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearNotesDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
@@ -155,6 +159,13 @@ fun OpenSudokuPlayScreen(
                                 onClick = {
                                     showOptionsMenu = false
                                     showInfoDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("⭐  Rate Difficulty") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showRatingDialog = true
                                 }
                             )
 
@@ -598,6 +609,13 @@ fun OpenSudokuPlayScreen(
                         if (gameState.hasCheckpoint) {
                             InfoRow(label = "Checkpoint", value = "Active 🔖")
                         }
+                        if (gameState.game.ratingLevel > 0) {
+                            val levelEnum = StrategyLevelIds.getStrategyLevel(gameState.game.ratingLevel)
+                            InfoRow(
+                                label = "Difficulty Rating",
+                                value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${gameState.game.ratingValue}m)"
+                            )
+                        }
                         if (gameState.game.userNote.isNotBlank()) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Text("Note:", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
@@ -613,6 +631,24 @@ fun OpenSudokuPlayScreen(
                     TextButton(onClick = { showInfoDialog = false }) {
                         Text("Close", fontWeight = FontWeight.Bold)
                     }
+                }
+            )
+        }
+
+        // Puzzle Difficulty Rating Dialog
+        if (showRatingDialog) {
+            PuzzleRatingDialog(
+                game = gameState.game,
+                onDismiss = { showRatingDialog = false },
+                onApplyRating = { level, value, strategies ->
+                    gameState.game.ratingLevel = level
+                    gameState.game.ratingValue = value
+                    gameState.game.ratingStrategies = strategies
+                    gameState.game.ratingVersion = 1
+                    gameState.onStateChanged?.invoke()
+                    showRatingDialog = false
+                    val levelName = StrategyLevelIds.getStrategyLevel(level).getStrategyLevelName(DefaultStringResolver)
+                    bannerMessage = "Rating saved: $levelName ($value min)"
                 }
             )
         }
