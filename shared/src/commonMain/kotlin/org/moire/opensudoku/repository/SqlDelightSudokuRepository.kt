@@ -195,6 +195,10 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         puzzleQueries.updatePuzzleSolution(solution, puzzleId)
     }
 
+    override fun updateUserNote(puzzleId: Long, userNote: String) {
+        puzzleQueries.updateUserNote(user_note = userNote, id = puzzleId)
+    }
+
     override fun resetAllPuzzles(folderId: Long) {
         puzzleQueries.resetPuzzlesInFolder(folderId)
     }

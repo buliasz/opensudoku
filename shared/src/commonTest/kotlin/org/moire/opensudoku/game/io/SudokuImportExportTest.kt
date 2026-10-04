@@ -79,6 +79,13 @@ class SudokuImportExportTest {
     }
 
     @Test
+    fun exportSinglePuzzleTest() {
+        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val game = SudokuGame(board)
+        SudokuImportExport.exportSinglePuzzle(game) shouldBe sampleSdm1
+    }
+
+    @Test
     fun parseEmptyOrInvalidText() {
         SudokuImportExport.parse("") shouldHaveSize 0
         SudokuImportExport.parse("   ") shouldHaveSize 0

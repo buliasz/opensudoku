@@ -94,6 +94,9 @@ UPDATE puzzles SET suid = :suid WHERE _id = :id;
 updatePuzzleSolution:
 UPDATE puzzles SET solution = :solution WHERE _id = :id;
 
+updateUserNote:
+UPDATE puzzles SET user_note = :user_note WHERE _id = :id;
+
 resetPuzzlesInFolder:
 UPDATE puzzles SET
     cells_data = NULL,
