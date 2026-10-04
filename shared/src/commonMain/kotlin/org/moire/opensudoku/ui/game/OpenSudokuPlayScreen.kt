@@ -14,23 +14,43 @@
 package org.moire.opensudoku.ui.game
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import org.moire.opensudoku.game.nextstep.NextStep
+import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
 import org.moire.opensudoku.ui.control.SudokuHeader
@@ -48,6 +68,26 @@ fun OpenSudokuPlayScreen(
     onSettingsClicked: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
+
+    // Active timer loop
+    LaunchedEffect(gameState.isPaused, gameState.isCompleted) {
+        if (!gameState.isPaused && !gameState.isCompleted) {
+            gameState.resume()
+            while (true) {
+                delay(1000L)
+                gameState.tick()
+            }
+        } else if (gameState.isPaused) {
+            gameState.pause()
+        }
+    }
+
+    // Dialog states
+    var showOptionsMenu by remember { mutableStateOf(false) }
+    var showResetDialog by remember { mutableStateOf(false) }
+    var showClearNotesDialog by remember { mutableStateOf(false) }
+    var showSolvePuzzleDialog by remember { mutableStateOf(false) }
+    var activeHint by remember { mutableStateOf<NextStep?>(null) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -71,10 +111,64 @@ fun OpenSudokuPlayScreen(
                 showMistakes = showMistakes,
                 onNavigateBack = onNavigateBack,
                 onSettingsClicked = onSettingsClicked,
-                onPauseToggleClicked = { gameState.isPaused = !gameState.isPaused }
+                onPauseToggleClicked = {
+                    gameState.isPaused = !gameState.isPaused
+                },
+                actions = {
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { showOptionsMenu = true }
+                                .padding(horizontal = 6.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "⋮",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.keypadButtonContent
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = showOptionsMenu,
+                            onDismissRequest = { showOptionsMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Clear All Notes") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showClearNotesDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Fill In Valid Notes") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    gameState.fillInValidMarks()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Reset Puzzle") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showResetDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Solve Puzzle (Give Up)", color = Color(0xFFD32F2F)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showSolvePuzzleDialog = true
+                                }
+                            )
+                        }
+                    }
+                }
             )
 
-            // Interactive Sudoku Board
+            // Interactive Sudoku Board with Pause Mask Overlay
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -88,9 +182,60 @@ fun OpenSudokuPlayScreen(
                     selectedCol = gameState.selectedCol,
                     highlightedValue = gameState.highlightedValue,
                     onCellClicked = { row, col ->
-                        gameState.selectCell(row, col)
+                        if (!gameState.isPaused) {
+                            gameState.selectCell(row, col)
+                        }
                     }
                 )
+
+                // Frosted Pause Overlay when game is paused
+                if (gameState.isPaused) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.background.copy(alpha = 0.94f))
+                            .clickable { gameState.isPaused = false },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(24.dp)
+                        ) {
+                            Text(text = "⏸", fontSize = 44.sp)
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(
+                                text = "Game Paused",
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textGivenValue
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "Board hidden while clock is stopped.",
+                                fontSize = 13.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.7f),
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Button(
+                                onClick = { gameState.isPaused = false },
+                                shape = RoundedCornerShape(8.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = colors.cellSelectedBorder
+                                )
+                            ) {
+                                Text(
+                                    text = "Resume",
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = Color.White
+                                )
+                            }
+                        }
+                    }
+                }
             }
 
             // Controls & Keypad section
@@ -101,11 +246,21 @@ fun OpenSudokuPlayScreen(
             ) {
                 SudokuControls(
                     editMode = gameState.editMode,
-                    canUndo = gameState.canUndo,
-                    onEditModeChanged = { newMode -> gameState.editMode = newMode },
-                    onUndoClicked = { gameState.undo() },
-                    onEraseClicked = { gameState.eraseSelectedCell() },
-                    onHintClicked = { gameState.requestHint() }
+                    canUndo = gameState.canUndo && !gameState.isPaused,
+                    onEditModeChanged = { newMode ->
+                        if (!gameState.isPaused) gameState.editMode = newMode
+                    },
+                    onUndoClicked = {
+                        if (!gameState.isPaused) gameState.undo()
+                    },
+                    onEraseClicked = {
+                        if (!gameState.isPaused) gameState.eraseSelectedCell()
+                    },
+                    onHintClicked = {
+                        if (!gameState.isPaused) {
+                            activeHint = gameState.findNextStepHint()
+                        }
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -114,21 +269,174 @@ fun OpenSudokuPlayScreen(
                     digitsPlacedCount = gameState.digitsPlacedCount,
                     showDigitCount = showNumberTotals,
                     highlightedDigit = gameState.highlightedValue,
-                    onDigitClicked = { digit -> gameState.inputDigit(digit) }
+                    onDigitClicked = { digit ->
+                        if (!gameState.isPaused) gameState.inputDigit(digit)
+                    }
                 )
             }
         }
 
+        // --- DIALOGS ---
+
+        // Solver-Guided Hint Dialog
+        activeHint?.let { hint ->
+            val isStepFound = hint.nextStepState == NextStepStates.STEP_FOUND
+            val isProblemFound = hint.nextStepState == NextStepStates.PROBLEM_FOUND
+
+            val titleText = when {
+                isProblemFound -> "⚠️ Check Your Work"
+                isStepFound -> "💡 Hint: ${hint.nextStepStrategyName.ifBlank { "Next Step" }}"
+                else -> "💡 Hint Guidance"
+            }
+
+            val explanation = when {
+                hint.nextStepText.isNotBlank() -> hint.nextStepText
+                isStepFound -> "A logical deduction is available using ${hint.nextStepStrategyName}."
+                else -> "No logical next step was found with current notes. Would you like to solve a cell?"
+            }
+
+            AlertDialog(
+                onDismissRequest = { activeHint = null },
+                title = { Text(titleText, fontWeight = FontWeight.Bold) },
+                text = {
+                    Column {
+                        Text(explanation, fontSize = 14.sp)
+                    }
+                },
+                confirmButton = {
+                    if (isStepFound) {
+                        TextButton(
+                            onClick = {
+                                gameState.applyNextStep(hint)
+                                activeHint = null
+                            }
+                        ) {
+                            Text("Apply Step", fontWeight = FontWeight.Bold)
+                        }
+                    } else if (!isProblemFound) {
+                        TextButton(
+                            onClick = {
+                                gameState.solveSelectedCell()
+                                activeHint = null
+                            }
+                        ) {
+                            Text("Solve Cell", fontWeight = FontWeight.Bold)
+                        }
+                    } else {
+                        TextButton(onClick = { activeHint = null }) {
+                            Text("OK")
+                        }
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { activeHint = null }) {
+                        Text("Close")
+                    }
+                }
+            )
+        }
+
+        // Reset Puzzle Dialog
+        if (showResetDialog) {
+            AlertDialog(
+                onDismissRequest = { showResetDialog = false },
+                title = { Text("Reset Puzzle") },
+                text = {
+                    Text("Are you sure you want to reset this puzzle? All entered values, pencil notes, and elapsed time will be cleared.")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            gameState.reset()
+                            showResetDialog = false
+                        }
+                    ) {
+                        Text("Reset", color = Color(0xFFD32F2F))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showResetDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
+        // Clear All Notes Dialog
+        if (showClearNotesDialog) {
+            AlertDialog(
+                onDismissRequest = { showClearNotesDialog = false },
+                title = { Text("Clear All Notes") },
+                text = {
+                    Text("Are you sure you want to clear all pencil notes across the entire board?")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            gameState.clearAllMarks()
+                            showClearNotesDialog = false
+                        }
+                    ) {
+                        Text("Clear Notes")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showClearNotesDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
+        // Solve Puzzle (Give Up) Dialog
+        if (showSolvePuzzleDialog) {
+            AlertDialog(
+                onDismissRequest = { showSolvePuzzleDialog = false },
+                title = { Text("Solve Puzzle") },
+                text = {
+                    Text("Are you sure you want to automatically solve the entire puzzle? This will complete the game.")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            gameState.solvePuzzle()
+                            showSolvePuzzleDialog = false
+                        }
+                    ) {
+                        Text("Solve Entire Board", color = Color(0xFFD32F2F))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showSolvePuzzleDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
         // Victory Dialog
         if (gameState.isCompleted) {
+            val minutes = gameState.elapsedSeconds / 60
+            val seconds = gameState.elapsedSeconds % 60
+            val mistakes = gameState.mistakesCount ?: 0
+
             AlertDialog(
                 onDismissRequest = { },
                 title = { Text("🎉 Puzzle Solved!") },
                 text = {
-                    Text(
-                        "Congratulations! You completed the puzzle in " +
-                                "${gameState.elapsedSeconds / 60}m ${gameState.elapsedSeconds % 60}s."
-                    )
+                    Column {
+                        Text(
+                            "Congratulations! You solved the puzzle in ${minutes}m ${seconds}s."
+                        )
+                        if (mistakes > 0) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                "Total mistakes: $mistakes",
+                                fontSize = 13.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.8f)
+                            )
+                        }
+                    }
                 },
                 confirmButton = {
                     Button(onClick = onNavigateBack) {
