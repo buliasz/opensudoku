@@ -74,3 +74,21 @@ enum class DoubleMarksMode {
         }
     }
 }
+
+enum class InputMethodMode(val id: Int, val title: String, val shortName: String) {
+    CONTROL_PANEL(0, "Cell-First (Control Panel)", "Cell-First"),
+    INSERT_ON_TAP(1, "Digit-First (Insert on Tap)", "Digit-First"),
+    POPUP_DIAL(2, "Popup Dial (Cell Popup)", "Popup Dial");
+
+    fun next(): InputMethodMode = when (this) {
+        CONTROL_PANEL -> INSERT_ON_TAP
+        INSERT_ON_TAP -> POPUP_DIAL
+        POPUP_DIAL -> CONTROL_PANEL
+    }
+
+    companion object {
+        fun fromId(id: Int): InputMethodMode {
+            return entries.firstOrNull { it.id == id } ?: CONTROL_PANEL
+        }
+    }
+}

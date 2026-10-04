@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.THEME_AMOLED
@@ -72,6 +73,10 @@ fun SettingsScreen(
     }
     var darkTheme by remember {
         mutableStateOf(settingsRepository?.darkTheme ?: THEME_AMOLED)
+    }
+
+    var activeInputMethod by remember {
+        mutableStateOf(settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL)
     }
 
     var showTime by remember {
@@ -243,6 +248,28 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         removeMarksOnInput = checked
                         settingsRepository?.isRemoveMarksOnInput = checked
+                    }
+                )
+            }
+
+            // --- INPUT METHOD ---
+            item {
+                SectionHeader("Input Method")
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Default Input Method",
+                    options = listOf(
+                        InputMethodMode.CONTROL_PANEL to "Cell-First",
+                        InputMethodMode.INSERT_ON_TAP to "Digit-First",
+                        InputMethodMode.POPUP_DIAL to "Popup Dial"
+                    ),
+                    selected = activeInputMethod,
+                    onSelectedChange = { newMode ->
+                        activeInputMethod = newMode
+                        settingsRepository?.activeInputMethod = newMode
+                        onSettingsChanged()
                     }
                 )
             }
