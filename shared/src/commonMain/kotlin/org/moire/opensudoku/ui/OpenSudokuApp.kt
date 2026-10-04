@@ -201,6 +201,10 @@ fun OpenSudokuApp(
                         val sdm = SudokuImportExport.exportSinglePuzzle(game)
                         clipboardManager.setText(AnnotatedString(sdm))
                     },
+                    onUpdatePuzzleRating = { puzzleId, level, value, strategies ->
+                        repository?.updatePuzzleRating(puzzleId, 1, level, value, strategies)
+                        refreshTrigger++
+                    },
                     onNavigateBack = {
                         navController.popBackStack()
                         refreshTrigger++

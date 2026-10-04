@@ -62,7 +62,17 @@ object DefaultStringResolver : StringResolver {
         "hint_strategy_remote_pair" to "Remote Pair",
         "hint_strategy_xy_wing" to "XY-Wing",
         "hint_strategy_xyz_wing" to "XYZ-Wing",
-        "hint_strategy_unique_rectangle" to "Unique Rectangle"
+        "hint_strategy_unique_rectangle" to "Unique Rectangle",
+        "puzzle_has_no_solution" to "Puzzle has no solution",
+        "puzzle_has_multiple_solutions" to "Puzzle has multiple solutions",
+        "rating_stop_after_n_steps" to "Rating stopped after %s steps",
+        "rating_puzzle_used_strategies" to "Strategies Used:",
+        "rating_puzzle_level" to "Level: %s",
+        "rating_puzzle_rating_value" to "Rating: %s min",
+        "hint_strategy_level_basic" to "Basic",
+        "hint_strategy_level_intermediate" to "Intermediate",
+        "hint_strategy_level_advanced" to "Advanced",
+        "hint_strategy_level_master" to "Master"
     )
 
     override fun getString(stringRes: String, vararg formatArgs: Any): String {
