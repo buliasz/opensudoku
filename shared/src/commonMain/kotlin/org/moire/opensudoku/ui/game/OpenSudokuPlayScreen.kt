@@ -41,6 +41,9 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 fun OpenSudokuPlayScreen(
     gameState: SudokuGameState,
     modifier: Modifier = Modifier,
+    showTime: Boolean = true,
+    showMistakes: Boolean = true,
+    showNumberTotals: Boolean = false,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null
 ) {
@@ -64,6 +67,8 @@ fun OpenSudokuPlayScreen(
                 elapsedSeconds = gameState.elapsedSeconds,
                 mistakesCount = gameState.mistakesCount,
                 isPaused = gameState.isPaused,
+                showTime = showTime,
+                showMistakes = showMistakes,
                 onNavigateBack = onNavigateBack,
                 onSettingsClicked = onSettingsClicked,
                 onPauseToggleClicked = { gameState.isPaused = !gameState.isPaused }
@@ -107,7 +112,7 @@ fun OpenSudokuPlayScreen(
 
                 SudokuKeypad(
                     digitsPlacedCount = gameState.digitsPlacedCount,
-                    showDigitCount = true,
+                    showDigitCount = showNumberTotals,
                     highlightedDigit = gameState.highlightedValue,
                     onDigitClicked = { digit -> gameState.inputDigit(digit) }
                 )
