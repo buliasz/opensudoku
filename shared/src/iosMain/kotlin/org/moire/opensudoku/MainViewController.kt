@@ -13,7 +13,14 @@
 
 package org.moire.opensudoku
 
+import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
+import org.moire.opensudoku.db.IosDatabaseDriverFactory
+import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.repository.DatabaseSeeder
+import org.moire.opensudoku.repository.SqlDelightSudokuRepository
+import org.moire.opensudoku.settings.GameSettingsRepository
+import org.moire.opensudoku.settings.IosSettingsFactory
 import org.moire.opensudoku.ui.OpenSudokuApp
 import platform.UIKit.UIViewController
 
@@ -22,5 +29,22 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
         enforceStrictPlistSanityCheck = false
     }
 ) {
-    OpenSudokuApp()
+    val database = remember {
+        val driver = IosDatabaseDriverFactory().createDriver()
+        val db = OpenSudokuDatabase(driver)
+        DatabaseSeeder.seedIfEmpty(db)
+        db
+    }
+    val repository = remember(database) {
+        SqlDelightSudokuRepository(database)
+    }
+    val settingsRepository = remember {
+        val settings = IosSettingsFactory().createSettings()
+        GameSettingsRepository(settings)
+    }
+
+    OpenSudokuApp(
+        repository = repository,
+        settingsRepository = settingsRepository
+    )
 }
