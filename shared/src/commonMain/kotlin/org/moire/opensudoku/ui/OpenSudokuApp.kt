@@ -205,6 +205,21 @@ fun OpenSudokuApp(
                         repository?.updatePuzzleRating(puzzleId, 1, level, value, strategies)
                         refreshTrigger++
                     },
+                    onUpdateUserNote = { puzzleId, note ->
+                        repository?.updateUserNote(puzzleId, note)
+                        refreshTrigger++
+                    },
+                    onResetFolder = {
+                        repository?.resetAllPuzzles(screen.folderId)
+                        refreshTrigger++
+                    },
+                    onImportParsedPuzzles = { list ->
+                        for (p in list) {
+                            val game = p.toSudokuGame(screen.folderId)
+                            repository?.insertPuzzle(game)
+                        }
+                        refreshTrigger++
+                    },
                     onNavigateBack = {
                         navController.popBackStack()
                         refreshTrigger++
