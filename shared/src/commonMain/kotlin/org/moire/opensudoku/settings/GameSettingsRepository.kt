@@ -73,6 +73,7 @@ const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
 const val INPUT_METHOD_EDIT_MODE = "input_method_edit_mode"
 const val FONT_SELECTOR = "display_font_selector"
+const val HAPTIC_FEEDBACK_ENABLED = "haptic_feedback_enabled"
 
 class GameSettingsRepository(val settings: Settings) {
 
@@ -286,6 +287,10 @@ class GameSettingsRepository(val settings: Settings) {
     var activeInputMethod: InputMethodMode
         get() = InputMethodMode.fromId(settings.getInt(ACTIVE_INPUT_METHOD_INDEX, 0))
         set(value) = settings.putInt(ACTIVE_INPUT_METHOD_INDEX, value.id)
+
+    var isHapticFeedbackEnabled: Boolean
+        get() = settings.getBoolean(HAPTIC_FEEDBACK_ENABLED, true)
+        set(value) = settings.putBoolean(HAPTIC_FEEDBACK_ENABLED, value)
 
     fun hasKey(key: String): Boolean = settings.hasKey(key)
 

@@ -64,7 +64,14 @@ fun OpenSudokuApp(
     initialScreen: Screen = Screen.Title,
     darkTheme: Boolean = false
 ) {
-    val navController = rememberNavigationController(initialScreen)
+    val resolvedInitialScreen = remember(initialScreen, settingsRepository?.isShowPuzzleListOnStartup) {
+        if (initialScreen == Screen.Title && settingsRepository?.isShowPuzzleListOnStartup == true) {
+            Screen.FolderList
+        } else {
+            initialScreen
+        }
+    }
+    val navController = rememberNavigationController(resolvedInitialScreen)
     val clipboardManager = LocalClipboardManager.current
     var refreshTrigger by remember { mutableStateOf(0) }
     var settingsVersion by remember { mutableStateOf(0) }
@@ -371,12 +378,18 @@ private fun PlayScreenContainer(
     val showTime = settingsRepository?.isShowTime ?: true
     val showMistakes = settingsRepository?.isShowMistakeCounter ?: true
     val showNumberTotals = settingsRepository?.isShowNumberTotals ?: false
+    val bellEnabled = settingsRepository?.bellEnabled ?: false
+    val isHapticEnabled = settingsRepository?.isHapticFeedbackEnabled ?: true
+    val screenBorderSize = settingsRepository?.screenBorderSize ?: 0
 
     OpenSudokuPlayScreen(
         gameState = gameState,
         showTime = showTime,
         showMistakes = showMistakes,
         showNumberTotals = showNumberTotals,
+        bellEnabled = bellEnabled,
+        isHapticFeedbackEnabled = isHapticEnabled,
+        screenBorderSize = screenBorderSize,
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)
