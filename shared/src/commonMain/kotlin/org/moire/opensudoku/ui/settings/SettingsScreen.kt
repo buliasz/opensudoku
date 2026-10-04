@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.settings.GameSettingsRepository
@@ -115,6 +116,9 @@ fun SettingsScreen(
     }
     var hapticFeedbackEnabled by remember {
         mutableStateOf(settingsRepository?.isHapticFeedbackEnabled ?: true)
+    }
+    var defaultHintLevel by remember {
+        mutableStateOf(settingsRepository?.defaultHintLevel ?: HintLevels.LEVEL1)
     }
 
     Scaffold(
@@ -382,6 +386,29 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         bellEnabled = checked
                         settingsRepository?.bellEnabled = checked
+                    }
+                )
+            }
+
+            // --- HINTS & ASSISTANCE ---
+            item {
+                SectionHeader("Hints & Assistance")
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Default Hint Detail",
+                    options = listOf(
+                        HintLevels.LEVEL1 to "1: Nudge",
+                        HintLevels.LEVEL2 to "2: Values",
+                        HintLevels.LEVEL3 to "3: Cells",
+                        HintLevels.LEVEL4 to "4: Full"
+                    ),
+                    selected = defaultHintLevel,
+                    onSelectedChange = { newLevel ->
+                        defaultHintLevel = newLevel
+                        settingsRepository?.defaultHintLevel = newLevel
+                        onSettingsChanged()
                     }
                 )
             }
