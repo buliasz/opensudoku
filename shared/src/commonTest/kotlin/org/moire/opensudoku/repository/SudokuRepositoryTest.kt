@@ -204,6 +204,30 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun testResetSinglePuzzle() {
+        val folder = repository.insertFolder("ResetSingleFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_PLAYING
+            playingDuration = 12345L
+            mistakeCounter = 3
+            hintUsage = 2
+        }
+        val puzzleId = repository.insertPuzzle(game)
+
+        repository.resetPuzzle(puzzleId)
+
+        val resetGame = repository.getPuzzle(puzzleId)
+        resetGame.shouldNotBeNull()
+        resetGame.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        resetGame.playingDuration shouldBe 0L
+        resetGame.mistakeCounter shouldBe 0
+        resetGame.hintUsage shouldBe 0
+    }
+
+    @Test
     fun testCascadingDeleteFolder() {
         val folder = repository.insertFolder("CascadeFolder", 1000L)
         val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"

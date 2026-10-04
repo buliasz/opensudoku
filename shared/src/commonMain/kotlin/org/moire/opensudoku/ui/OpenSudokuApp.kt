@@ -121,6 +121,22 @@ fun OpenSudokuApp(
                     onFolderClicked = { folderId, folderName ->
                         navController.navigateTo(Screen.PuzzleList(folderId, folderName))
                     },
+                    onAddFolder = { name ->
+                        repository?.insertFolder(name)
+                        refreshTrigger++
+                    },
+                    onRenameFolder = { folderId, newName ->
+                        repository?.renameFolder(folderId, newName)
+                        refreshTrigger++
+                    },
+                    onDeleteFolder = { folderId ->
+                        repository?.deleteFolder(folderId)
+                        refreshTrigger++
+                    },
+                    onResetFolder = { folderId ->
+                        repository?.resetAllPuzzles(folderId)
+                        refreshTrigger++
+                    },
                     onNavigateBack = {
                         navController.popBackStack()
                     },
@@ -141,6 +157,14 @@ fun OpenSudokuApp(
                     puzzles = puzzles,
                     onPuzzleClicked = { puzzleId ->
                         navController.navigateTo(Screen.Play(puzzleId))
+                    },
+                    onResetPuzzle = { puzzleId ->
+                        repository?.resetPuzzle(puzzleId)
+                        refreshTrigger++
+                    },
+                    onDeletePuzzle = { puzzleId ->
+                        repository?.deletePuzzle(puzzleId)
+                        refreshTrigger++
                     },
                     onNavigateBack = {
                         navController.popBackStack()

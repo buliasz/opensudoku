@@ -25,16 +25,28 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,15 +54,47 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
+enum class FolderSortOption {
+    NAME_ASC,
+    NAME_DESC,
+    PROGRESS_DESC,
+    PUZZLES_COUNT_DESC,
+    DATE_CREATED_DESC
+}
+
 @Composable
 fun FolderListScreen(
     folders: List<FolderInfo>,
     onFolderClicked: (Long, String) -> Unit,
+    onAddFolder: (String) -> Unit = {},
+    onRenameFolder: (Long, String) -> Unit = { _, _ -> },
+    onDeleteFolder: (Long) -> Unit = {},
+    onResetFolder: (Long) -> Unit = {},
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
+    var sortOption by remember { mutableStateOf(FolderSortOption.NAME_ASC) }
+    var showSortMenu by remember { mutableStateOf(false) }
+
+    // Dialog states
+    var showAddDialog by remember { mutableStateOf(false) }
+    var renamingFolder by remember { mutableStateOf<FolderInfo?>(null) }
+    var deletingFolder by remember { mutableStateOf<FolderInfo?>(null) }
+    var resettingFolder by remember { mutableStateOf<FolderInfo?>(null) }
+
+    val sortedFolders = remember(folders, sortOption) {
+        when (sortOption) {
+            FolderSortOption.NAME_ASC -> folders.sortedBy { it.name.lowercase() }
+            FolderSortOption.NAME_DESC -> folders.sortedByDescending { it.name.lowercase() }
+            FolderSortOption.PROGRESS_DESC -> folders.sortedByDescending {
+                if (it.puzzleCount > 0) it.solvedCount.toFloat() / it.puzzleCount else 0f
+            }
+            FolderSortOption.PUZZLES_COUNT_DESC -> folders.sortedByDescending { it.puzzleCount }
+            FolderSortOption.DATE_CREATED_DESC -> folders.sortedByDescending { it.created }
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -59,22 +103,105 @@ fun FolderListScreen(
             OpenSudokuTopBar(
                 title = "Puzzle Packs",
                 onNavigateBack = onNavigateBack,
-                onSettingsClicked = onSettingsClicked
+                onSettingsClicked = onSettingsClicked,
+                actions = {
+                    // Sort Button with dropdown
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { showSortMenu = true }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(text = "⇅", fontSize = 18.sp, color = colors.keypadButtonContent)
+                        }
+
+                        DropdownMenu(
+                            expanded = showSortMenu,
+                            onDismissRequest = { showSortMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Name (A to Z)") },
+                                onClick = {
+                                    sortOption = FolderSortOption.NAME_ASC
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Name (Z to A)") },
+                                onClick = {
+                                    sortOption = FolderSortOption.NAME_DESC
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Progress (% Solved)") },
+                                onClick = {
+                                    sortOption = FolderSortOption.PROGRESS_DESC
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Total Puzzles") },
+                                onClick = {
+                                    sortOption = FolderSortOption.PUZZLES_COUNT_DESC
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Date Created") },
+                                onClick = {
+                                    sortOption = FolderSortOption.DATE_CREATED_DESC
+                                    showSortMenu = false
+                                }
+                            )
+                        }
+                    }
+
+                    // Add Folder Button
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { showAddDialog = true }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.cellSelectedBorder)
+                    }
+                }
             )
         }
     ) { paddingValues ->
-        if (folders.isEmpty()) {
+        if (sortedFolders.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "No puzzle packs available.",
-                    color = colors.keypadButtonContent.copy(alpha = 0.6f),
-                    fontSize = 16.sp
-                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "No puzzle packs available.",
+                        color = colors.keypadButtonContent.copy(alpha = 0.6f),
+                        fontSize = 16.sp
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.cellSelectedBorder)
+                            .clickable { showAddDialog = true }
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = "Add Puzzle Pack",
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp
+                        )
+                    }
+                }
             }
         } else {
             LazyColumn(
@@ -84,25 +211,169 @@ fun FolderListScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(folders, key = { it.id }) { folder ->
+                items(sortedFolders, key = { it.id }) { folder ->
                     FolderCard(
                         folder = folder,
-                        onClick = { onFolderClicked(folder.id, folder.name) }
+                        onClick = { onFolderClicked(folder.id, folder.name) },
+                        onRename = { renamingFolder = folder },
+                        onReset = { resettingFolder = folder },
+                        onDelete = { deletingFolder = folder }
                     )
                 }
             }
         }
+    }
+
+    // --- DIALOGS ---
+
+    // Add Folder Dialog
+    if (showAddDialog) {
+        var folderNameInput by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showAddDialog = false },
+            title = { Text("New Puzzle Pack") },
+            text = {
+                Column {
+                    Text("Enter a name for this puzzle collection:")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = folderNameInput,
+                        onValueChange = { folderNameInput = it },
+                        singleLine = true,
+                        placeholder = { Text("e.g. Expert Pack") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val trimmed = folderNameInput.trim()
+                        if (trimmed.isNotEmpty()) {
+                            onAddFolder(trimmed)
+                            showAddDialog = false
+                        }
+                    },
+                    enabled = folderNameInput.isNotBlank()
+                ) {
+                    Text("Create")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddDialog = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
+    // Rename Folder Dialog
+    renamingFolder?.let { folder ->
+        var renameInput by remember(folder) { mutableStateOf(folder.name) }
+        AlertDialog(
+            onDismissRequest = { renamingFolder = null },
+            title = { Text("Rename Puzzle Pack") },
+            text = {
+                Column {
+                    Text("Enter a new name for '${folder.name}':")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = renameInput,
+                        onValueChange = { renameInput = it },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val trimmed = renameInput.trim()
+                        if (trimmed.isNotEmpty()) {
+                            onRenameFolder(folder.id, trimmed)
+                            renamingFolder = null
+                        }
+                    },
+                    enabled = renameInput.isNotBlank() && renameInput.trim() != folder.name
+                ) {
+                    Text("Rename")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { renamingFolder = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
+    // Reset Confirmation Dialog
+    resettingFolder?.let { folder ->
+        AlertDialog(
+            onDismissRequest = { resettingFolder = null },
+            title = { Text("Reset Pack Progress") },
+            text = {
+                Text("Are you sure you want to reset all puzzles in '${folder.name}'? All completion records and ongoing timers will be cleared.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onResetFolder(folder.id)
+                        resettingFolder = null
+                    }
+                ) {
+                    Text("Reset All", color = Color(0xFFD32F2F))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { resettingFolder = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
+    // Delete Confirmation Dialog
+    deletingFolder?.let { folder ->
+        AlertDialog(
+            onDismissRequest = { deletingFolder = null },
+            title = { Text("Delete Puzzle Pack") },
+            text = {
+                Text("Are you sure you want to delete '${folder.name}' and all ${folder.puzzleCount} puzzles inside it? This cannot be undone.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteFolder(folder.id)
+                        deletingFolder = null
+                    }
+                ) {
+                    Text("Delete", color = Color(0xFFD32F2F))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { deletingFolder = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
     }
 }
 
 @Composable
 private fun FolderCard(
     folder: FolderInfo,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onRename: () -> Unit,
+    onReset: () -> Unit,
+    onDelete: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    var showMenu by remember { mutableStateOf(false) }
+
     val total = folder.puzzleCount
     val solved = folder.solvedCount
+    val playing = folder.playingCount
     val progress = if (total > 0) solved.toFloat() / total.toFloat() else 0f
     val percentText = "${(progress * 100).toInt()}%"
 
@@ -114,30 +385,89 @@ private fun FolderCard(
             .clickable(onClick = onClick)
             .padding(16.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = folder.name,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = folder.name,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textGivenValue
+                    )
 
-                Text(
-                    text = "$solved / $total ($percentText)",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.cellSelectedBorder
-                )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(top = 2.dp)
+                    ) {
+                        Text(
+                            text = "$solved / $total solved ($percentText)",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.cellSelectedBorder
+                        )
+
+                        if (playing > 0) {
+                            Text(
+                                text = "•  ⏱ $playing in progress",
+                                fontSize = 12.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                            )
+                        }
+                    }
+                }
+
+                // Card overflow menu
+                Box {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { showMenu = true },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "⋮",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Rename Pack") },
+                            onClick = {
+                                showMenu = false
+                                onRename()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Reset Progress") },
+                            onClick = {
+                                showMenu = false
+                                onReset()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Delete Pack", color = Color(0xFFD32F2F)) },
+                            onClick = {
+                                showMenu = false
+                                onDelete()
+                            }
+                        )
+                    }
+                }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             LinearProgressIndicator(
                 progress = { progress },
