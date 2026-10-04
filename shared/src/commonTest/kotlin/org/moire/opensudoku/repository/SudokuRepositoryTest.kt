@@ -264,4 +264,30 @@ class SudokuRepositoryTest {
         DatabaseSeeder.seedIfEmpty(database, "Easy", "Medium", "Hard")
         repository.getFolderList() shouldHaveSize 3
     }
+
+    @Test
+    fun testUpdateUserNote() {
+        val folder = repository.insertFolder("NotesFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val game = SudokuGame(board).apply {
+            folderId = folder.id
+            userNote = "Initial note"
+        }
+        val puzzleId = repository.insertPuzzle(game)
+
+        val retrieved1 = repository.getPuzzle(puzzleId)
+        retrieved1.shouldNotBeNull()
+        retrieved1.userNote shouldBe "Initial note"
+
+        repository.updateUserNote(puzzleId, "Updated memo for strategy")
+        val retrieved2 = repository.getPuzzle(puzzleId)
+        retrieved2.shouldNotBeNull()
+        retrieved2.userNote shouldBe "Updated memo for strategy"
+
+        repository.updateUserNote(puzzleId, "")
+        val retrieved3 = repository.getPuzzle(puzzleId)
+        retrieved3.shouldNotBeNull()
+        retrieved3.userNote shouldBe ""
+    }
 }

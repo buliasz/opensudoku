@@ -37,10 +37,12 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,14 +51,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.io.ParsedPuzzle
+import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -89,11 +97,15 @@ fun PuzzleListScreen(
     onImportPuzzles: () -> Unit = {},
     onCopyPuzzle: (SudokuGame) -> Unit = {},
     onUpdatePuzzleRating: ((puzzleId: Long, level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null,
+    onUpdateUserNote: ((puzzleId: Long, note: String) -> Unit)? = null,
+    onResetFolder: (() -> Unit)? = null,
+    onImportParsedPuzzles: ((List<ParsedPuzzle>) -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
+    val clipboardManager = LocalClipboardManager.current
 
     var statusFilter by remember { mutableStateOf(PuzzleStatusFilter.ALL) }
     var filterWithMistakes by remember { mutableStateOf(false) }
@@ -103,10 +115,21 @@ fun PuzzleListScreen(
     var showSortMenu by remember { mutableStateOf(false) }
     var showTopOptionsMenu by remember { mutableStateOf(false) }
 
-    // Dialog states
+    // Dialog & Feedback states
     var resettingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var deletingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var ratingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
+    var editingNotePuzzle by remember { mutableStateOf<SudokuGame?>(null) }
+    var showResetFolderDialog by remember { mutableStateOf(false) }
+    var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
+    var bannerMessage by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(bannerMessage) {
+        if (bannerMessage != null) {
+            delay(2000L)
+            bannerMessage = null
+        }
+    }
 
     // Counts for filter chips
     val notStartedCount = remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_NOT_STARTED } }
@@ -241,17 +264,43 @@ fun PuzzleListScreen(
                             onDismissRequest = { showTopOptionsMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Import Puzzles") },
+                                text = { Text("📋  Paste Puzzle (81 chars)") },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    val clipText = clipboardManager.getText()?.text.orEmpty().trim()
+                                    if (clipText.isEmpty()) {
+                                        pasteAlertDialogMessage = "Clipboard is empty. Copy an 81-character puzzle string (e.g. 003020...) or OpenSudoku puzzle to paste here."
+                                    } else {
+                                        val parsed = SudokuImportExport.parse(clipText)
+                                        if (parsed.isEmpty()) {
+                                            pasteAlertDialogMessage = "The clipboard does not contain a recognized 81-character puzzle string or OpenSudoku format."
+                                        } else {
+                                            onImportParsedPuzzles?.invoke(parsed)
+                                            bannerMessage = "✓ Pasted ${parsed.size} puzzle${if (parsed.size > 1) "s" else ""} from clipboard"
+                                        }
+                                    }
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📥  Import Puzzles") },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onImportPuzzles()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Export Pack Puzzles") },
+                                text = { Text("📤  Export Pack Puzzles") },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onExportFolder()
+                                }
+                            )
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                            DropdownMenuItem(
+                                text = { Text("🔄  Reset All Puzzles", color = Color(0xFFD32F2F)) },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    showResetFolderDialog = true
                                 }
                             )
                         }
@@ -265,6 +314,30 @@ fun PuzzleListScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
+            // Temporary feedback banner chip
+            bannerMessage?.let { msg ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp, bottom = 2.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                            .padding(horizontal = 14.dp, vertical = 5.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = msg,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.cellSelectedBorder
+                        )
+                    }
+                }
+            }
             // Horizontal Filter Chips Row
             Row(
                 modifier = Modifier
@@ -330,6 +403,7 @@ fun PuzzleListScreen(
                             game = game,
                             onClick = { onPuzzleClicked(game.id) },
                             onEdit = { onEditPuzzle(game.id) },
+                            onEditNote = { editingNotePuzzle = game },
                             onCopy = { onCopyPuzzle(game) },
                             onRate = { ratingPuzzle = game },
                             onReset = { resettingPuzzle = game },
@@ -342,6 +416,62 @@ fun PuzzleListScreen(
     }
 
     // --- DIALOGS ---
+
+    // Edit User Note Dialog
+    editingNotePuzzle?.let { game ->
+        EditUserNoteDialog(
+            initialNote = game.userNote,
+            puzzleTitle = "Puzzle #${game.id}",
+            onDismiss = { editingNotePuzzle = null },
+            onSave = { newNote ->
+                game.userNote = newNote
+                onUpdateUserNote?.invoke(game.id, newNote)
+                editingNotePuzzle = null
+                bannerMessage = "✓ Note updated"
+            }
+        )
+    }
+
+    // Reset All Puzzles in Folder Confirmation Dialog
+    if (showResetFolderDialog) {
+        AlertDialog(
+            onDismissRequest = { showResetFolderDialog = false },
+            title = { Text("Reset Pack Progress") },
+            text = {
+                Text("Are you sure you want to reset all puzzles in '$folderName'? All completion records, pencil notes, and ongoing timers will be cleared.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onResetFolder?.invoke()
+                        showResetFolderDialog = false
+                        bannerMessage = "✓ All puzzles in folder reset"
+                    }
+                ) {
+                    Text("Reset All", color = Color(0xFFD32F2F))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetFolderDialog = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
+    // Paste Alert Dialog
+    pasteAlertDialogMessage?.let { msg ->
+        AlertDialog(
+            onDismissRequest = { pasteAlertDialogMessage = null },
+            title = { Text("Paste Puzzle") },
+            text = { Text(msg) },
+            confirmButton = {
+                TextButton(onClick = { pasteAlertDialogMessage = null }) {
+                    Text("OK")
+                }
+            }
+        )
+    }
 
     // Reset Puzzle Confirmation Dialog
     resettingPuzzle?.let { game ->
@@ -441,6 +571,7 @@ private fun PuzzleRow(
     game: SudokuGame,
     onClick: () -> Unit,
     onEdit: () -> Unit = {},
+    onEditNote: () -> Unit = {},
     onCopy: () -> Unit = {},
     onRate: () -> Unit = {},
     onReset: () -> Unit,
@@ -505,6 +636,17 @@ private fun PuzzleRow(
                     )
                 }
 
+                if (game.userNote.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "📝 ${game.userNote}",
+                        fontSize = 11.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.85f),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
                 if ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
@@ -564,14 +706,21 @@ private fun PuzzleRow(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Edit Clues") },
+                            text = { Text("📝  Edit Note") },
+                            onClick = {
+                                showMenu = false
+                                onEditNote()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("✏️  Edit Clues") },
                             onClick = {
                                 showMenu = false
                                 onEdit()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Copy (81 chars)") },
+                            text = { Text("📋  Copy (81 chars)") },
                             onClick = {
                                 showMenu = false
                                 onCopy()
@@ -579,7 +728,7 @@ private fun PuzzleRow(
                         )
                         if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
                             DropdownMenuItem(
-                                text = { Text("Reset Puzzle") },
+                                text = { Text("🔄  Reset Puzzle") },
                                 onClick = {
                                     showMenu = false
                                     onReset()
@@ -587,7 +736,7 @@ private fun PuzzleRow(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text("Delete Puzzle", color = Color(0xFFD32F2F)) },
+                            text = { Text("🗑️  Delete Puzzle", color = Color(0xFFD32F2F)) },
                             onClick = {
                                 showMenu = false
                                 onDelete()

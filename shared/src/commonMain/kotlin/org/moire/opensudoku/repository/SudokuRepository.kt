@@ -42,6 +42,7 @@ interface SudokuRepository {
     )
     fun updatePuzzleSuid(puzzleId: Long, suid: String)
     fun updatePuzzleSolution(puzzleId: Long, solution: String?)
+    fun updateUserNote(puzzleId: Long, userNote: String)
     fun resetAllPuzzles(folderId: Long)
     fun resetPuzzle(puzzleId: Long)
     fun deletePuzzle(puzzleId: Long)

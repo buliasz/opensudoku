@@ -50,11 +50,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
@@ -63,6 +66,7 @@ import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
 import org.moire.opensudoku.ui.control.SudokuHeader
 import org.moire.opensudoku.ui.control.SudokuKeypad
+import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -77,6 +81,7 @@ fun OpenSudokuPlayScreen(
     onSettingsClicked: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
+    val clipboardManager = LocalClipboardManager.current
 
     // Active timer loop
     LaunchedEffect(gameState.isPaused, gameState.isCompleted) {
@@ -95,6 +100,7 @@ fun OpenSudokuPlayScreen(
     var showOptionsMenu by remember { mutableStateOf(false) }
     var showInfoDialog by remember { mutableStateOf(false) }
     var showRatingDialog by remember { mutableStateOf(false) }
+    var showEditNoteDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearNotesDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
@@ -166,6 +172,22 @@ fun OpenSudokuPlayScreen(
                                 onClick = {
                                     showOptionsMenu = false
                                     showRatingDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📝  Edit User Note") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showEditNoteDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📋  Copy (81 chars)") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    val sdm = SudokuImportExport.exportSinglePuzzle(gameState.game)
+                                    clipboardManager.setText(AnnotatedString(sdm))
+                                    bannerMessage = "✓ Copied puzzle (81 chars)"
                                 }
                             )
 
@@ -616,9 +638,28 @@ fun OpenSudokuPlayScreen(
                                 value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${gameState.game.ratingValue}m)"
                             )
                         }
-                        if (gameState.game.userNote.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Text("Note:", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                            Text(
+                                text = if (gameState.game.userNote.isNotBlank()) "✏️ Edit" else "+ Add Note",
+                                fontSize = 12.sp,
+                                color = colors.cellSelectedBorder,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .clickable {
+                                        showInfoDialog = false
+                                        showEditNoteDialog = true
+                                    }
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                        if (gameState.game.userNote.isNotBlank()) {
                             Text(
                                 gameState.game.userNote,
                                 fontSize = 13.sp,
@@ -649,6 +690,21 @@ fun OpenSudokuPlayScreen(
                     showRatingDialog = false
                     val levelName = StrategyLevelIds.getStrategyLevel(level).getStrategyLevelName(DefaultStringResolver)
                     bannerMessage = "Rating saved: $levelName ($value min)"
+                }
+            )
+        }
+
+        // Edit User Note Dialog
+        if (showEditNoteDialog) {
+            EditUserNoteDialog(
+                initialNote = gameState.game.userNote,
+                puzzleTitle = gameState.title,
+                onDismiss = { showEditNoteDialog = false },
+                onSave = { newNote ->
+                    gameState.game.userNote = newNote
+                    gameState.onStateChanged?.invoke()
+                    showEditNoteDialog = false
+                    bannerMessage = "✓ Note updated"
                 }
             )
         }
