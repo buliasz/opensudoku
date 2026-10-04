@@ -41,7 +41,8 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 fun OpenSudokuPlayScreen(
     gameState: SudokuGameState,
     modifier: Modifier = Modifier,
-    onNavigateBack: () -> Unit = {}
+    onNavigateBack: () -> Unit = {},
+    onSettingsClicked: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
 
@@ -63,6 +64,8 @@ fun OpenSudokuPlayScreen(
                 elapsedSeconds = gameState.elapsedSeconds,
                 mistakesCount = gameState.mistakesCount,
                 isPaused = gameState.isPaused,
+                onNavigateBack = onNavigateBack,
+                onSettingsClicked = onSettingsClicked,
                 onPauseToggleClicked = { gameState.isPaused = !gameState.isPaused }
             )
 
