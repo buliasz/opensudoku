@@ -26,11 +26,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -84,10 +90,19 @@ fun OpenSudokuPlayScreen(
 
     // Dialog states
     var showOptionsMenu by remember { mutableStateOf(false) }
+    var showInfoDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearNotesDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
+    var bannerMessage by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(bannerMessage) {
+        if (bannerMessage != null) {
+            delay(2000L)
+            bannerMessage = null
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -136,37 +151,126 @@ fun OpenSudokuPlayScreen(
                             onDismissRequest = { showOptionsMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Clear All Notes") },
+                                text = { Text("ℹ️  Puzzle Info") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showInfoDialog = true
+                                }
+                            )
+
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                            DropdownMenuItem(
+                                text = { Text("🔖  Set Checkpoint") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    gameState.setCheckpoint()
+                                    bannerMessage = "Checkpoint saved"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("↩️  Undo to Checkpoint") },
+                                enabled = gameState.hasCheckpoint,
+                                onClick = {
+                                    showOptionsMenu = false
+                                    gameState.undoToCheckpoint()
+                                    bannerMessage = "Restored to checkpoint"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("⏪  Undo to Before Mistake") },
+                                enabled = gameState.canUndo,
+                                onClick = {
+                                    showOptionsMenu = false
+                                    gameState.undoToBeforeMistake()
+                                    bannerMessage = "Undone to before mistake"
+                                }
+                            )
+
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                            DropdownMenuItem(
+                                text = { Text("✏️  Fill Valid Notes") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    gameState.fillInValidMarks()
+                                    bannerMessage = "Filled valid notes"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📝  Fill All Notes (1–9)") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    gameState.fillInAllMarks()
+                                    bannerMessage = "Filled all notes"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("🧹  Clear All Notes") },
                                 onClick = {
                                     showOptionsMenu = false
                                     showClearNotesDialog = true
                                 }
                             )
+
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                            val canSolveCell = gameState.selectedCell?.let { it.isEditable && it.value == 0 } == true
                             DropdownMenuItem(
-                                text = { Text("Fill In Valid Notes") },
+                                text = { Text("🎯  Solve Selected Cell") },
+                                enabled = canSolveCell,
                                 onClick = {
                                     showOptionsMenu = false
-                                    gameState.fillInValidMarks()
+                                    gameState.solveSelectedCell()
+                                    bannerMessage = "Solved selected cell"
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Reset Puzzle") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showResetDialog = true
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Solve Puzzle (Give Up)", color = Color(0xFFD32F2F)) },
+                                text = { Text("⚡  Solve Entire Puzzle", color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showSolvePuzzleDialog = true
+                                }
+                            )
+
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                            DropdownMenuItem(
+                                text = { Text("🔄  Restart Puzzle") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showResetDialog = true
                                 }
                             )
                         }
                     }
                 }
             )
+
+            // Temporary Notification Banner (e.g. Checkpoint saved)
+            AnimatedVisibility(
+                visible = bannerMessage != null,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                bannerMessage?.let { msg ->
+                    Box(
+                        modifier = Modifier
+                            .padding(vertical = 2.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                            .padding(horizontal = 14.dp, vertical = 5.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = msg,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.cellSelectedBorder
+                        )
+                    }
+                }
+            }
 
             // Interactive Sudoku Board with Pause Mask Overlay
             Box(
@@ -450,5 +554,88 @@ fun OpenSudokuPlayScreen(
                 }
             )
         }
+
+        // Puzzle Info Dialog
+        if (showInfoDialog) {
+            val totalSeconds = gameState.elapsedSeconds
+            val minutes = totalSeconds / 60
+            val seconds = totalSeconds % 60
+            val formattedTime = "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
+            val givens = gameState.givensCount
+            val filled = gameState.filledCellsCount
+            val progressPercent = if (81 - givens > 0) {
+                (((filled - givens).coerceAtLeast(0) * 100) / (81 - givens)).coerceIn(0, 100)
+            } else 0
+
+            AlertDialog(
+                onDismissRequest = { showInfoDialog = false },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(text = "ℹ️ ", fontSize = 20.sp)
+                        Text(text = gameState.title, fontWeight = FontWeight.Bold)
+                    }
+                },
+                text = {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        InfoRow(label = "Folder", value = gameState.folderName.ifBlank { "Unfiled" })
+                        InfoRow(
+                            label = "Status",
+                            value = when {
+                                gameState.isCompleted -> "Solved 🎉"
+                                gameState.isPaused -> "Paused ⏸"
+                                filled > givens -> "In Progress"
+                                else -> "Not Started"
+                            }
+                        )
+                        InfoRow(label = "Playing Time", value = formattedTime)
+                        InfoRow(label = "Givens / Clues", value = "$givens / 81")
+                        InfoRow(label = "Cells Completed", value = "$filled / 81 ($progressPercent% done)")
+                        InfoRow(label = "Mistakes", value = "${gameState.mistakesCount ?: 0}")
+                        InfoRow(label = "Hints Used", value = "${gameState.game.hintUsage ?: 0}")
+                        if (gameState.hasCheckpoint) {
+                            InfoRow(label = "Checkpoint", value = "Active 🔖")
+                        }
+                        if (gameState.game.userNote.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text("Note:", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                            Text(
+                                gameState.game.userNote,
+                                fontSize = 13.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.8f)
+                            )
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { showInfoDialog = false }) {
+                        Text("Close", fontWeight = FontWeight.Bold)
+                    }
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun InfoRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            fontSize = 13.sp,
+            color = LocalSudokuColors.current.keypadButtonContent.copy(alpha = 0.7f)
+        )
+        Text(
+            text = value,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            color = LocalSudokuColors.current.textGivenValue
+        )
     }
 }

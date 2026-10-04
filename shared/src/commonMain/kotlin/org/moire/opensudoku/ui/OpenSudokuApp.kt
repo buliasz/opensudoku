@@ -322,7 +322,13 @@ private fun PlayScreenContainer(
             val (board, _) = SudokuBoard.deserialize(DEFAULT_PUZZLE, false)
             SudokuGame(board)
         }
-        SudokuGameState(game = game, title = "Puzzle #$puzzleId").apply {
+        val folder = repository?.getFolderInfo(game.folderId)
+        val folderName = folder?.name ?: ""
+        SudokuGameState(
+            game = game,
+            title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
+            folderName = folderName
+        ).apply {
             onStateChanged = {
                 repository?.updatePuzzle(game)
             }

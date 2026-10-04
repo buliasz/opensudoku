@@ -157,4 +157,67 @@ class SudokuGameStateTest {
 
         gameState.digitsPlacedCount[5] shouldBe (countBefore + 1)
     }
+
+    @Test
+    fun testCheckpointSystem() {
+        gameState.hasCheckpoint shouldBe false
+
+        // Place a move and set checkpoint
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(3)
+        gameState.setCheckpoint()
+        gameState.hasCheckpoint shouldBe true
+
+        // Place two more moves
+        gameState.selectCell(0, 3)
+        gameState.inputDigit(1)
+        gameState.selectCell(0, 4)
+        gameState.inputDigit(2)
+
+        // Undo to checkpoint should rewind the two moves made after checkpoint
+        gameState.undoToCheckpoint()
+        game.board.getCell(0, 4).value shouldBe 0
+        game.board.getCell(0, 3).value shouldBe 0
+        game.board.getCell(0, 0).value shouldBe 3
+    }
+
+    @Test
+    fun testAutoFillMarksAndClear() {
+        val emptyCell = game.board.getCell(0, 0)
+        emptyCell.primaryMarks.isEmpty shouldBe true
+
+        gameState.fillInValidMarks()
+        emptyCell.primaryMarks.isEmpty shouldBe false
+
+        gameState.clearAllMarks()
+        emptyCell.primaryMarks.isEmpty shouldBe true
+
+        gameState.fillInAllMarks()
+        (1..9).forEach { digit ->
+            emptyCell.primaryMarks.hasNumber(digit) shouldBe true
+        }
+
+        gameState.clearPrimaryMarks()
+        emptyCell.primaryMarks.isEmpty shouldBe true
+    }
+
+    @Test
+    fun testGivensAndFilledCellsCounts() {
+        val expectedGivens = puzzleString.count { it != '0' }
+        gameState.givensCount shouldBe expectedGivens
+        gameState.filledCellsCount shouldBe expectedGivens
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(3)
+        gameState.filledCellsCount shouldBe (expectedGivens + 1)
+        gameState.givensCount shouldBe expectedGivens
+    }
+
+    @Test
+    fun testSolveEntirePuzzle() {
+        gameState.isCompleted shouldBe false
+        gameState.solvePuzzle()
+        gameState.isCompleted shouldBe true
+        game.board.isSolved shouldBe true
+    }
 }
