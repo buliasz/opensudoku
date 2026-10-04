@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
+import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
@@ -84,6 +85,7 @@ fun OpenSudokuPlayScreen(
     bellEnabled: Boolean = false,
     isHapticFeedbackEnabled: Boolean = true,
     screenBorderSize: Int = 0,
+    defaultHintLevel: HintLevels = HintLevels.LEVEL1,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null
 ) {
@@ -125,6 +127,7 @@ fun OpenSudokuPlayScreen(
     var showClearNotesDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
+    var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(defaultHintLevel) }
     var bannerMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(bannerMessage) {
@@ -450,7 +453,8 @@ fun OpenSudokuPlayScreen(
                             if (isHapticFeedbackEnabled) {
                                 platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                             }
-                            activeHint = gameState.findNextStepHint()
+                            currentHintLevel = defaultHintLevel
+                            activeHint = gameState.findNextStepHint(currentHintLevel)
                         }
                     }
                 )
@@ -493,40 +497,99 @@ fun OpenSudokuPlayScreen(
             }
 
             AlertDialog(
-                onDismissRequest = { activeHint = null },
-                title = { Text(titleText, fontWeight = FontWeight.Bold) },
-                text = {
+                onDismissRequest = {
+                    activeHint = null
+                    gameState.clearHintHighlights()
+                },
+                title = {
                     Column {
+                        Text(titleText, fontWeight = FontWeight.Bold)
+                        if (isStepFound) {
+                            val levelLabel = when (currentHintLevel) {
+                                HintLevels.LEVEL1 -> "Detail Level 1 of 4: Strategy Nudge"
+                                HintLevels.LEVEL2 -> "Detail Level 2 of 4: Target Values"
+                                HintLevels.LEVEL3 -> "Detail Level 3 of 4: Cell Coordinates"
+                                HintLevels.LEVEL4 -> "Detail Level 4 of 4: Full Deduction"
+                            }
+                            Text(
+                                text = levelLabel,
+                                fontSize = 12.sp,
+                                color = colors.cellSelectedBorder,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(top = 2.dp)
+                            )
+                        }
+                    }
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(explanation, fontSize = 14.sp)
+                        if (isStepFound && currentHintLevel != HintLevels.LEVEL4) {
+                            Text(
+                                text = "Tip: Need more help? Tap 'Reveal More Detail' to show the next clue step.",
+                                fontSize = 12.sp,
+                                color = Color.Gray
+                            )
+                        }
                     }
                 },
                 confirmButton = {
-                    if (isStepFound) {
-                        TextButton(
-                            onClick = {
-                                gameState.applyNextStep(hint)
-                                activeHint = null
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (isStepFound && currentHintLevel != HintLevels.LEVEL4) {
+                            TextButton(
+                                onClick = {
+                                    val nextLevel = when (currentHintLevel) {
+                                        HintLevels.LEVEL1 -> HintLevels.LEVEL2
+                                        HintLevels.LEVEL2 -> HintLevels.LEVEL3
+                                        HintLevels.LEVEL3 -> HintLevels.LEVEL4
+                                        HintLevels.LEVEL4 -> HintLevels.LEVEL4
+                                    }
+                                    currentHintLevel = nextLevel
+                                    activeHint = gameState.findNextStepHint(nextLevel)
+                                }
+                            ) {
+                                Text("🔍 Reveal More Detail")
                             }
-                        ) {
-                            Text("Apply Step", fontWeight = FontWeight.Bold)
                         }
-                    } else if (!isProblemFound) {
-                        TextButton(
-                            onClick = {
-                                gameState.solveSelectedCell()
-                                activeHint = null
+
+                        if (isStepFound) {
+                            TextButton(
+                                onClick = {
+                                    gameState.applyNextStep(hint)
+                                    activeHint = null
+                                }
+                            ) {
+                                Text("Apply Step", fontWeight = FontWeight.Bold)
                             }
-                        ) {
-                            Text("Solve Cell", fontWeight = FontWeight.Bold)
-                        }
-                    } else {
-                        TextButton(onClick = { activeHint = null }) {
-                            Text("OK")
+                        } else if (!isProblemFound) {
+                            TextButton(
+                                onClick = {
+                                    gameState.solveSelectedCell()
+                                    activeHint = null
+                                    gameState.clearHintHighlights()
+                                }
+                            ) {
+                                Text("Solve Cell", fontWeight = FontWeight.Bold)
+                            }
+                        } else {
+                            TextButton(
+                                onClick = {
+                                    activeHint = null
+                                    gameState.clearHintHighlights()
+                                }
+                            ) {
+                                Text("OK")
+                            }
                         }
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { activeHint = null }) {
+                    TextButton(
+                        onClick = {
+                            activeHint = null
+                            gameState.clearHintHighlights()
+                        }
+                    ) {
                         Text("Close")
                     }
                 }
