@@ -104,6 +104,19 @@ fun SettingsScreen(
         mutableStateOf(settingsRepository?.isRemoveMarksOnInput ?: true)
     }
 
+    var skipTitleScreen by remember {
+        mutableStateOf(settingsRepository?.isShowPuzzleListOnStartup ?: false)
+    }
+    var screenBorderSize by remember {
+        mutableStateOf(settingsRepository?.screenBorderSize ?: 0)
+    }
+    var bellEnabled by remember {
+        mutableStateOf(settingsRepository?.bellEnabled ?: false)
+    }
+    var hapticFeedbackEnabled by remember {
+        mutableStateOf(settingsRepository?.isHapticFeedbackEnabled ?: true)
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = colors.background,
@@ -311,6 +324,64 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         showNumberTotals = checked
                         settingsRepository?.isShowNumberTotals = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Skip Title Screen",
+                    subtitle = "Open puzzle packs directly on application launch",
+                    checked = skipTitleScreen,
+                    onCheckedChange = { checked ->
+                        skipTitleScreen = checked
+                        settingsRepository?.isShowPuzzleListOnStartup = checked
+                    }
+                )
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Screen Border Inset",
+                    options = listOf(
+                        0 to "None (0 dp)",
+                        8 to "Standard (8 dp)",
+                        16 to "Wide (16 dp)"
+                    ),
+                    selected = screenBorderSize,
+                    onSelectedChange = { newInset ->
+                        screenBorderSize = newInset
+                        settingsRepository?.screenBorderSize = newInset
+                        onSettingsChanged()
+                    }
+                )
+            }
+
+            // --- SOUND & HAPTICS ---
+            item {
+                SectionHeader("Sound & Haptics")
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Haptic Feedback",
+                    subtitle = "Tactile feedback on button presses and puzzle completion",
+                    checked = hapticFeedbackEnabled,
+                    onCheckedChange = { checked ->
+                        hapticFeedbackEnabled = checked
+                        settingsRepository?.isHapticFeedbackEnabled = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Completion Sound",
+                    subtitle = "Play celebratory chime sound when puzzle is solved",
+                    checked = bellEnabled,
+                    onCheckedChange = { checked ->
+                        bellEnabled = checked
+                        settingsRepository?.bellEnabled = checked
                     }
                 )
             }

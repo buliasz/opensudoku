@@ -62,6 +62,8 @@ import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
+import org.moire.opensudoku.platform.HapticFeedbackType
+import org.moire.opensudoku.platform.getPlatformFeedback
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -79,11 +81,27 @@ fun OpenSudokuPlayScreen(
     showTime: Boolean = true,
     showMistakes: Boolean = true,
     showNumberTotals: Boolean = false,
+    bellEnabled: Boolean = false,
+    isHapticFeedbackEnabled: Boolean = true,
+    screenBorderSize: Int = 0,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
+    val platformFeedback = remember { getPlatformFeedback() }
+
+    // Completion celebrations (chime and haptic)
+    LaunchedEffect(gameState.isCompleted) {
+        if (gameState.isCompleted) {
+            if (isHapticFeedbackEnabled) {
+                platformFeedback.playHaptic(HapticFeedbackType.SUCCESS)
+            }
+            if (bellEnabled) {
+                platformFeedback.playCompletionSound()
+            }
+        }
+    }
 
     // Active timer loop
     LaunchedEffect(gameState.isPaused, gameState.isCompleted) {
@@ -124,7 +142,7 @@ fun OpenSudokuPlayScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = (8 + screenBorderSize).dp),
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -336,6 +354,9 @@ fun OpenSudokuPlayScreen(
                     highlightedValue = gameState.highlightedValue,
                     onCellClicked = { row, col ->
                         if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
                             gameState.onCellClicked(row, col)
                         }
                     }
@@ -401,16 +422,34 @@ fun OpenSudokuPlayScreen(
                     editMode = gameState.editMode,
                     canUndo = gameState.canUndo && !gameState.isPaused,
                     onEditModeChanged = { newMode ->
-                        if (!gameState.isPaused) gameState.editMode = newMode
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.editMode = newMode
+                        }
                     },
                     onUndoClicked = {
-                        if (!gameState.isPaused) gameState.undo()
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.undo()
+                        }
                     },
                     onEraseClicked = {
-                        if (!gameState.isPaused) gameState.eraseSelectedCell()
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.eraseSelectedCell()
+                        }
                     },
                     onHintClicked = {
                         if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
                             activeHint = gameState.findNextStepHint()
                         }
                     }
@@ -423,7 +462,12 @@ fun OpenSudokuPlayScreen(
                     showDigitCount = showNumberTotals,
                     highlightedDigit = gameState.highlightedValue,
                     onDigitClicked = { digit ->
-                        if (!gameState.isPaused) gameState.onKeypadDigitClicked(digit)
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.onKeypadDigitClicked(digit)
+                        }
                     }
                 )
             }
