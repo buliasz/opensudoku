@@ -77,8 +77,13 @@ fun PuzzleListScreen(
     folderName: String,
     puzzles: List<SudokuGame>,
     onPuzzleClicked: (Long) -> Unit,
+    onCreatePuzzle: () -> Unit = {},
+    onEditPuzzle: (Long) -> Unit = {},
     onResetPuzzle: (Long) -> Unit = {},
     onDeletePuzzle: (Long) -> Unit = {},
+    onExportFolder: () -> Unit = {},
+    onImportPuzzles: () -> Unit = {},
+    onCopyPuzzle: (SudokuGame) -> Unit = {},
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
@@ -91,6 +96,7 @@ fun PuzzleListScreen(
 
     var sortOption by remember { mutableStateOf(PuzzleSortOption.NUMBER_ASC) }
     var showSortMenu by remember { mutableStateOf(false) }
+    var showTopOptionsMenu by remember { mutableStateOf(false) }
 
     // Dialog states
     var resettingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
@@ -200,6 +206,50 @@ fun PuzzleListScreen(
                             )
                         }
                     }
+
+                    // New Puzzle Button
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onCreatePuzzle() }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.cellSelectedBorder)
+                    }
+
+                    // Overflow Menu (Import / Export)
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { showTopOptionsMenu = true }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(text = "⋮", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.keypadButtonContent)
+                        }
+
+                        DropdownMenu(
+                            expanded = showTopOptionsMenu,
+                            onDismissRequest = { showTopOptionsMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Import Puzzles") },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    onImportPuzzles()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Export Pack Puzzles") },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    onExportFolder()
+                                }
+                            )
+                        }
+                    }
                 }
             )
         }
@@ -273,6 +323,8 @@ fun PuzzleListScreen(
                         PuzzleRow(
                             game = game,
                             onClick = { onPuzzleClicked(game.id) },
+                            onEdit = { onEditPuzzle(game.id) },
+                            onCopy = { onCopyPuzzle(game) },
                             onReset = { resettingPuzzle = game },
                             onDelete = { deletingPuzzle = game }
                         )
@@ -369,6 +421,8 @@ private fun StatusChip(
 private fun PuzzleRow(
     game: SudokuGame,
     onClick: () -> Unit,
+    onEdit: () -> Unit = {},
+    onCopy: () -> Unit = {},
     onReset: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -464,6 +518,20 @@ private fun PuzzleRow(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false }
                     ) {
+                        DropdownMenuItem(
+                            text = { Text("Edit Clues") },
+                            onClick = {
+                                showMenu = false
+                                onEdit()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Copy (81 chars)") },
+                            onClick = {
+                                showMenu = false
+                                onCopy()
+                            }
+                        )
                         if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
                             DropdownMenuItem(
                                 text = { Text("Reset Puzzle") },
