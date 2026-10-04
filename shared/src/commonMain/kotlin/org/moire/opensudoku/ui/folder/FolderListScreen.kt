@@ -70,6 +70,8 @@ fun FolderListScreen(
     onRenameFolder: (Long, String) -> Unit = { _, _ -> },
     onDeleteFolder: (Long) -> Unit = {},
     onResetFolder: (Long) -> Unit = {},
+    onExportFolder: (Long, String) -> Unit = { _, _ -> },
+    onImportPuzzles: (Long?) -> Unit = {},
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
@@ -169,6 +171,17 @@ fun FolderListScreen(
                     ) {
                         Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.cellSelectedBorder)
                     }
+
+                    // Import Button
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onImportPuzzles(null) }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = "📥", fontSize = 16.sp)
+                    }
                 }
             )
         }
@@ -217,7 +230,9 @@ fun FolderListScreen(
                         onClick = { onFolderClicked(folder.id, folder.name) },
                         onRename = { renamingFolder = folder },
                         onReset = { resettingFolder = folder },
-                        onDelete = { deletingFolder = folder }
+                        onDelete = { deletingFolder = folder },
+                        onExport = { onExportFolder(folder.id, folder.name) },
+                        onImport = { onImportPuzzles(folder.id) }
                     )
                 }
             }
@@ -366,7 +381,9 @@ private fun FolderCard(
     onClick: () -> Unit,
     onRename: () -> Unit,
     onReset: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onExport: () -> Unit = {},
+    onImport: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
     var showMenu by remember { mutableStateOf(false) }
@@ -447,6 +464,20 @@ private fun FolderCard(
                             onClick = {
                                 showMenu = false
                                 onRename()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Export Pack") },
+                            onClick = {
+                                showMenu = false
+                                onExport()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Import into Pack") },
+                            onClick = {
+                                showMenu = false
+                                onImport()
                             }
                         )
                         DropdownMenuItem(
