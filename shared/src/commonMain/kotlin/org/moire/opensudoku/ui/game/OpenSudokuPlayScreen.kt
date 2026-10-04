@@ -64,10 +64,12 @@ import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
+import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.control.SudokuHeader
 import org.moire.opensudoku.ui.control.SudokuKeypad
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
+import org.moire.opensudoku.ui.dialog.SudokuPopupDial
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
@@ -134,6 +136,12 @@ fun OpenSudokuPlayScreen(
                 isPaused = gameState.isPaused,
                 showTime = showTime,
                 showMistakes = showMistakes,
+                inputMethod = gameState.inputMethod,
+                selectedKeypadDigit = gameState.selectedKeypadDigit,
+                onCycleInputMethod = {
+                    val newMode = gameState.cycleInputMethod()
+                    bannerMessage = "Input: ${newMode.shortName}"
+                },
                 onNavigateBack = onNavigateBack,
                 onSettingsClicked = onSettingsClicked,
                 onPauseToggleClicked = {
@@ -188,6 +196,14 @@ fun OpenSudokuPlayScreen(
                                     val sdm = SudokuImportExport.exportSinglePuzzle(gameState.game)
                                     clipboardManager.setText(AnnotatedString(sdm))
                                     bannerMessage = "✓ Copied puzzle (81 chars)"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("🎮  Input: ${gameState.inputMethod.shortName}") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    val newMode = gameState.cycleInputMethod()
+                                    bannerMessage = "Input: ${newMode.shortName}"
                                 }
                             )
 
@@ -320,7 +336,7 @@ fun OpenSudokuPlayScreen(
                     highlightedValue = gameState.highlightedValue,
                     onCellClicked = { row, col ->
                         if (!gameState.isPaused) {
-                            gameState.selectCell(row, col)
+                            gameState.onCellClicked(row, col)
                         }
                     }
                 )
@@ -407,7 +423,7 @@ fun OpenSudokuPlayScreen(
                     showDigitCount = showNumberTotals,
                     highlightedDigit = gameState.highlightedValue,
                     onDigitClicked = { digit ->
-                        if (!gameState.isPaused) gameState.inputDigit(digit)
+                        if (!gameState.isPaused) gameState.onKeypadDigitClicked(digit)
                     }
                 )
             }
@@ -705,6 +721,31 @@ fun OpenSudokuPlayScreen(
                     gameState.onStateChanged?.invoke()
                     showEditNoteDialog = false
                     bannerMessage = "✓ Note updated"
+                }
+            )
+        }
+
+        // Cell Popup Dial Dialog
+        if (gameState.showPopupDial && gameState.selectedCell != null) {
+            val cell = gameState.selectedCell!!
+            SudokuPopupDial(
+                cell = cell,
+                editMode = gameState.editMode,
+                digitsPlacedCount = gameState.digitsPlacedCount,
+                showDigitCount = showNumberTotals,
+                onDismiss = { gameState.showPopupDial = false },
+                onDigitSelected = { digit ->
+                    gameState.inputDigit(digit)
+                    if (gameState.editMode == SudokuEditMode.VALUE) {
+                        gameState.showPopupDial = false
+                    }
+                },
+                onEditModeChanged = { newMode ->
+                    gameState.editMode = newMode
+                },
+                onEraseClicked = {
+                    gameState.eraseSelectedCell()
+                    gameState.showPopupDial = false
                 }
             )
         }

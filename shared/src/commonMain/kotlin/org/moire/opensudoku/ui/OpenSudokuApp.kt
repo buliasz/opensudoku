@@ -15,6 +15,7 @@ package org.moire.opensudoku.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.AnnotatedString
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
@@ -343,15 +345,22 @@ private fun PlayScreenContainer(
         }
         val folder = repository?.getFolderInfo(game.folderId)
         val folderName = folder?.name ?: ""
+        val initialInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
         SudokuGameState(
             game = game,
             title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
-            folderName = folderName
+            folderName = folderName,
+            initialInputMethod = initialInputMethod
         ).apply {
             onStateChanged = {
                 repository?.updatePuzzle(game)
             }
         }
+    }
+
+    // Persist input method changes
+    LaunchedEffect(gameState.inputMethod) {
+        settingsRepository?.activeInputMethod = gameState.inputMethod
     }
 
     // Persist as last played
