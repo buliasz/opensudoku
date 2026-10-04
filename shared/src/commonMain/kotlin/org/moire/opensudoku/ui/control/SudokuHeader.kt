@@ -39,6 +39,8 @@ fun SudokuHeader(
     elapsedSeconds: Long = 0L,
     mistakesCount: Int? = null,
     isPaused: Boolean = false,
+    showTime: Boolean = true,
+    showMistakes: Boolean = true,
     modifier: Modifier = Modifier,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
@@ -82,7 +84,7 @@ fun SudokuHeader(
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue
                 )
-                if (mistakesCount != null && mistakesCount > 0) {
+                if (showMistakes && mistakesCount != null && mistakesCount > 0) {
                     Text(
                         text = "Mistakes: $mistakesCount",
                         fontSize = 11.sp,
@@ -97,30 +99,47 @@ fun SudokuHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(colors.keypadButtonBackground)
-                    .clickable { onPauseToggleClicked() }
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                val minutes = elapsedSeconds / 60
-                val seconds = elapsedSeconds % 60
-                val timeText = if (minutes >= 60) {
-                    val hours = minutes / 60
-                    val remMinutes = minutes % 60
-                    "${hours}:${remMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-                } else {
-                    "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-                }
+            if (showTime) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.keypadButtonBackground)
+                        .clickable { onPauseToggleClicked() }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    val minutes = elapsedSeconds / 60
+                    val seconds = elapsedSeconds % 60
+                    val timeText = if (minutes >= 60) {
+                        val hours = minutes / 60
+                        val remMinutes = minutes % 60
+                        "${hours}:${remMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
+                    } else {
+                        "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
+                    }
 
-                Text(
-                    text = if (isPaused) "⏸ Paused" else "⏱ $timeText",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.keypadButtonContent
-                )
+                    Text(
+                        text = if (isPaused) "⏸ Paused" else "⏱ $timeText",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.keypadButtonContent
+                    )
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.keypadButtonBackground)
+                        .clickable { onPauseToggleClicked() }
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (isPaused) "▶" else "⏸",
+                        fontSize = 13.sp,
+                        color = colors.keypadButtonContent
+                    )
+                }
             }
 
             if (onSettingsClicked != null) {
