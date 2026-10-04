@@ -7,8 +7,6 @@
  *
  * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.ui.game
@@ -18,7 +16,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.DefaultStringResolver
+import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.NextStep
+import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.ui.control.SudokuEditMode
 
 class SudokuGameState(
@@ -32,6 +35,16 @@ class SudokuGameState(
     var boardVersion by mutableStateOf(0)
     var isCompleted by mutableStateOf(game.board.isSolved)
 
+    var onStateChanged: (() -> Unit)? = null
+
+    init {
+        if (game.state == SudokuGame.GAME_STATE_NOT_STARTED) {
+            game.start()
+        } else if (game.state == SudokuGame.GAME_STATE_PLAYING) {
+            game.resume()
+        }
+    }
+
     val selectedCell: Cell?
         get() = if (selectedRow in 0..8 && selectedCol in 0..8) game.board.getCell(selectedRow, selectedCol) else null
 
@@ -40,7 +53,7 @@ class SudokuGameState(
 
     val digitsPlacedCount: Map<Int, Int>
         get() {
-            boardVersion // read state to ensure recomposition on change
+            boardVersion
             return (1..9).associateWith { game.board.valuesUseCount[it] }
         }
 
@@ -61,6 +74,21 @@ class SudokuGameState(
             boardVersion
             return game.playingDuration / 1000L
         }
+
+    fun tick() {
+        boardVersion++
+    }
+
+    fun pause() {
+        game.pause()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun resume() {
+        game.resume()
+        boardVersion++
+    }
 
     fun selectCell(row: Int, col: Int) {
         selectedRow = row
@@ -87,6 +115,7 @@ class SudokuGameState(
         }
         boardVersion++
         isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
     }
 
     fun eraseSelectedCell() {
@@ -101,33 +130,92 @@ class SudokuGameState(
         }
         boardVersion++
         isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
     }
 
     fun undo() {
-        game.undo()
+        val undone = game.undo()
+        if (undone != null) {
+            selectedRow = undone.rowIndex
+            selectedCol = undone.columnIndex
+        }
         boardVersion++
         isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
+    }
+
+    fun findNextStepHint(): NextStep {
+        return NextStepHint(DefaultStringResolver, game.board, HintLevels.LEVEL4).getNextStepHint()
+    }
+
+    fun applyNextStep(nextStep: NextStep) {
+        for ((value, cells) in nextStep.nextStepActionSetValues) {
+            for (cell in cells) {
+                game.setCellValue(cell, value, isManual = true)
+                selectedRow = cell.rowIndex
+                selectedCol = cell.columnIndex
+            }
+        }
+        for ((candidate, cells) in nextStep.nextStepActionRemoveCandidates) {
+            for (cell in cells) {
+                game.removeNumberFromCellPrimaryMarks(cell, candidate, isManual = true)
+            }
+        }
+        if (nextStep.nextStepActionSetValues.isEmpty() && nextStep.nextStepActionRemoveCandidates.isEmpty()) {
+            solveSelectedCell()
+        }
+        boardVersion++
+        isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
     }
 
     fun requestHint() {
-        for (r in 0..8) {
-            for (c in 0..8) {
-                val cell = game.board.getCell(r, c)
-                if (cell.isEditable && cell.value == 0) {
-                    game.solveCell(cell)
-                    selectedRow = r
-                    selectedCol = c
-                    boardVersion++
-                    isCompleted = game.board.isSolved
-                    return
-                }
-            }
+        solveSelectedCell()
+    }
+
+    fun solveSelectedCell() {
+        val targetCell = selectedCell?.takeIf { it.isEditable && it.value == 0 } ?: run {
+            (0..8).flatMap { r -> (0..8).map { c -> game.board.getCell(r, c) } }
+                .firstOrNull { it.isEditable && it.value == 0 }
+        }
+        if (targetCell != null) {
+            game.solveCell(targetCell)
+            selectedRow = targetCell.rowIndex
+            selectedCol = targetCell.columnIndex
+            boardVersion++
+            isCompleted = game.board.isSolved
+            onStateChanged?.invoke()
         }
     }
 
-    fun restart() {
+    fun clearAllMarks() {
+        game.clearAllMarksManual()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun fillInValidMarks() {
+        game.fillInMarksManual()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun solvePuzzle() {
+        game.solve()
+        boardVersion++
+        isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
+    }
+
+    fun reset() {
         game.reset()
+        game.start()
         boardVersion++
         isCompleted = false
+        onStateChanged?.invoke()
+    }
+
+    fun restart() {
+        reset()
     }
 }

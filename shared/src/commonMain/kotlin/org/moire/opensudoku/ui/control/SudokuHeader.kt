@@ -44,6 +44,7 @@ fun SudokuHeader(
     modifier: Modifier = Modifier,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
+    actions: @Composable (() -> Unit)? = null,
     onPauseToggleClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
@@ -141,6 +142,8 @@ fun SudokuHeader(
                     )
                 }
             }
+
+            actions?.invoke()
 
             if (onSettingsClicked != null) {
                 Box(

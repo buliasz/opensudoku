@@ -232,7 +232,11 @@ private fun PlayScreenContainer(
             val (board, _) = SudokuBoard.deserialize(DEFAULT_PUZZLE, false)
             SudokuGame(board)
         }
-        SudokuGameState(game = game, title = "Puzzle #$puzzleId")
+        SudokuGameState(game = game, title = "Puzzle #$puzzleId").apply {
+            onStateChanged = {
+                repository?.updatePuzzle(game)
+            }
+        }
     }
 
     // Persist as last played
