@@ -21,9 +21,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.THEME_AMOLED
@@ -31,6 +34,8 @@ import org.moire.opensudoku.settings.THEME_OPENSUDOKU
 import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
 import org.moire.opensudoku.settings.UI_MODE_SYSTEM
+import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
+import org.moire.opensudoku.ui.edit.PuzzleEditScreen
 import org.moire.opensudoku.ui.folder.FolderListScreen
 import org.moire.opensudoku.ui.game.OpenSudokuPlayScreen
 import org.moire.opensudoku.ui.game.SudokuGameState
@@ -58,8 +63,11 @@ fun OpenSudokuApp(
     darkTheme: Boolean = false
 ) {
     val navController = rememberNavigationController(initialScreen)
+    val clipboardManager = LocalClipboardManager.current
     var refreshTrigger by remember { mutableStateOf(0) }
     var settingsVersion by remember { mutableStateOf(0) }
+    var showImportDialog by remember { mutableStateOf(false) }
+    var importTargetFolderId by remember { mutableStateOf<Long?>(null) }
 
     // Reactively resolve theme mode and active palette
     settingsVersion // read to trigger recomposition when settings change
@@ -137,6 +145,15 @@ fun OpenSudokuApp(
                         repository?.resetAllPuzzles(folderId)
                         refreshTrigger++
                     },
+                    onExportFolder = { folderId, folderName ->
+                        val folderPuzzles = repository?.getPuzzlesForFolder(folderId) ?: emptyList()
+                        val xml = SudokuImportExport.exportToXml(folderName, folderPuzzles)
+                        clipboardManager.setText(AnnotatedString(xml))
+                    },
+                    onImportPuzzles = { folderId ->
+                        importTargetFolderId = folderId
+                        showImportDialog = true
+                    },
                     onNavigateBack = {
                         navController.popBackStack()
                     },
@@ -158,6 +175,12 @@ fun OpenSudokuApp(
                     onPuzzleClicked = { puzzleId ->
                         navController.navigateTo(Screen.Play(puzzleId))
                     },
+                    onCreatePuzzle = {
+                        navController.navigateTo(Screen.Edit(puzzleId = null, folderId = screen.folderId))
+                    },
+                    onEditPuzzle = { puzzleId ->
+                        navController.navigateTo(Screen.Edit(puzzleId = puzzleId, folderId = screen.folderId))
+                    },
                     onResetPuzzle = { puzzleId ->
                         repository?.resetPuzzle(puzzleId)
                         refreshTrigger++
@@ -165,6 +188,18 @@ fun OpenSudokuApp(
                     onDeletePuzzle = { puzzleId ->
                         repository?.deletePuzzle(puzzleId)
                         refreshTrigger++
+                    },
+                    onExportFolder = {
+                        val xml = SudokuImportExport.exportToXml(screen.folderName, puzzles)
+                        clipboardManager.setText(AnnotatedString(xml))
+                    },
+                    onImportPuzzles = {
+                        importTargetFolderId = screen.folderId
+                        showImportDialog = true
+                    },
+                    onCopyPuzzle = { game ->
+                        val sdm = SudokuImportExport.exportSinglePuzzle(game)
+                        clipboardManager.setText(AnnotatedString(sdm))
                     },
                     onNavigateBack = {
                         navController.popBackStack()
@@ -193,6 +228,41 @@ fun OpenSudokuApp(
                 )
             }
 
+            is Screen.Edit -> {
+                val availableFolders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
+                    value = repository?.getFolderList() ?: emptyList()
+                }
+
+                val initialGame = remember(screen.puzzleId, repository) {
+                    if (screen.puzzleId != null) {
+                        repository?.getPuzzle(screen.puzzleId, isEditMode = true)
+                    } else {
+                        null
+                    }
+                }
+
+                PuzzleEditScreen(
+                    puzzleId = screen.puzzleId,
+                    initialFolderId = screen.folderId,
+                    availableFolders = availableFolders,
+                    initialGame = initialGame,
+                    onSavePuzzle = { game, folderId ->
+                        game.folderId = folderId
+                        if (screen.puzzleId == null) {
+                            repository?.insertPuzzle(game)
+                        } else {
+                            repository?.updatePuzzle(game)
+                        }
+                        refreshTrigger++
+                    },
+                    onNavigateBack = {
+                        navController.popBackStack()
+                        refreshTrigger++
+                    },
+                    modifier = modifier
+                )
+            }
+
             is Screen.Settings -> {
                 SettingsScreen(
                     settingsRepository = settingsRepository,
@@ -214,6 +284,26 @@ fun OpenSudokuApp(
                     modifier = modifier
                 )
             }
+        }
+
+        if (showImportDialog) {
+            val allFolders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
+                value = repository?.getFolderList() ?: emptyList()
+            }
+
+            ImportPuzzlesDialog(
+                folders = allFolders,
+                initialFolderId = importTargetFolderId,
+                onDismiss = { showImportDialog = false },
+                onImport = { targetFolderId, parsedPuzzles ->
+                    for (parsed in parsedPuzzles) {
+                        val game = parsed.toSudokuGame(targetFolderId)
+                        repository?.insertPuzzle(game)
+                    }
+                    refreshTrigger++
+                    showImportDialog = false
+                }
+            )
         }
     }
 }
