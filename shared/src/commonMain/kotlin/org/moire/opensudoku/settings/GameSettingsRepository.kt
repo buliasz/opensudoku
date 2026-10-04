@@ -16,6 +16,7 @@ package org.moire.opensudoku.settings
 import com.russhwolf.settings.Settings
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 
@@ -281,6 +282,10 @@ class GameSettingsRepository(val settings: Settings) {
                 SameValueHighlightMode.NONE
             }
         }
+
+    var activeInputMethod: InputMethodMode
+        get() = InputMethodMode.fromId(settings.getInt(ACTIVE_INPUT_METHOD_INDEX, 0))
+        set(value) = settings.putInt(ACTIVE_INPUT_METHOD_INDEX, value.id)
 
     fun hasKey(key: String): Boolean = settings.hasKey(key)
 

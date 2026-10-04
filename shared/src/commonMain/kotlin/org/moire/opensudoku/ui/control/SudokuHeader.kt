@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
@@ -41,6 +42,9 @@ fun SudokuHeader(
     isPaused: Boolean = false,
     showTime: Boolean = true,
     showMistakes: Boolean = true,
+    inputMethod: InputMethodMode? = null,
+    selectedKeypadDigit: Int = 0,
+    onCycleInputMethod: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
@@ -100,6 +104,29 @@ fun SudokuHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
+            if (inputMethod != null) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.keypadButtonBackground)
+                        .clickable(enabled = onCycleInputMethod != null) { onCycleInputMethod?.invoke() }
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    val modeLabel = when (inputMethod) {
+                        InputMethodMode.CONTROL_PANEL -> "👆 Cell"
+                        InputMethodMode.INSERT_ON_TAP -> if (selectedKeypadDigit > 0) "🔢 [$selectedKeypadDigit]" else "🔢 Digit"
+                        InputMethodMode.POPUP_DIAL -> "🎯 Dial"
+                    }
+                    Text(
+                        text = modeLabel,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (inputMethod == InputMethodMode.INSERT_ON_TAP && selectedKeypadDigit > 0) colors.cellSelectedBorder else colors.keypadButtonContent
+                    )
+                }
+            }
+
             if (showTime) {
                 Box(
                     modifier = Modifier

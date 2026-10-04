@@ -22,16 +22,21 @@ import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.control.SudokuEditMode
 
 class SudokuGameState(
     val game: SudokuGame,
     val title: String = "Sudoku",
-    val folderName: String = ""
+    val folderName: String = "",
+    initialInputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL
 ) {
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
     var editMode by mutableStateOf(SudokuEditMode.VALUE)
+    var inputMethod by mutableStateOf(initialInputMethod)
+    var selectedKeypadDigit by mutableStateOf(0)
+    var showPopupDial by mutableStateOf(false)
     var isPaused by mutableStateOf(false)
     var boardVersion by mutableStateOf(0)
     var isCompleted by mutableStateOf(game.board.isSolved)
@@ -50,7 +55,13 @@ class SudokuGameState(
         get() = if (selectedRow in 0..8 && selectedCol in 0..8) game.board.getCell(selectedRow, selectedCol) else null
 
     val highlightedValue: Int
-        get() = selectedCell?.value ?: 0
+        get() {
+            return if (inputMethod == InputMethodMode.INSERT_ON_TAP && selectedKeypadDigit > 0) {
+                selectedKeypadDigit
+            } else {
+                selectedCell?.value ?: 0
+            }
+        }
 
     val digitsPlacedCount: Map<Int, Int>
         get() {
@@ -106,6 +117,76 @@ class SudokuGameState(
     fun selectCell(row: Int, col: Int) {
         selectedRow = row
         selectedCol = col
+    }
+
+    fun onCellClicked(row: Int, col: Int) {
+        if (isPaused) return
+        val cell = game.board.getCell(row, col)
+
+        when (inputMethod) {
+            InputMethodMode.CONTROL_PANEL -> {
+                selectCell(row, col)
+            }
+            InputMethodMode.INSERT_ON_TAP -> {
+                if (!cell.isEditable && !game.board.isEditMode) {
+                    // Bidirectional selection: tapping a given selects that number for stamping
+                    selectCell(row, col)
+                    selectedKeypadDigit = cell.value
+                } else {
+                    selectCell(row, col)
+                    if (selectedKeypadDigit in 1..9) {
+                        when (editMode) {
+                            SudokuEditMode.VALUE -> {
+                                val newVal = if (cell.value == selectedKeypadDigit) 0 else selectedKeypadDigit
+                                game.setCellValue(cell, newVal, isManual = true)
+                            }
+                            SudokuEditMode.CORNER_NOTE -> {
+                                val newMarks = cell.primaryMarks.toggleNumber(selectedKeypadDigit)
+                                game.setCellPrimaryMarks(cell, newMarks, isManual = true)
+                            }
+                            SudokuEditMode.CENTER_NOTE -> {
+                                val newMarks = cell.secondaryMarks.toggleNumber(selectedKeypadDigit)
+                                game.setCellSecondaryMarks(cell, newMarks, isManual = true)
+                            }
+                        }
+                        boardVersion++
+                        isCompleted = game.board.isSolved
+                        onStateChanged?.invoke()
+                    } else if (selectedKeypadDigit == 0) {
+                        eraseSelectedCell()
+                    }
+                }
+            }
+            InputMethodMode.POPUP_DIAL -> {
+                selectCell(row, col)
+                if (cell.isEditable || game.board.isEditMode) {
+                    showPopupDial = true
+                }
+            }
+        }
+    }
+
+    fun onKeypadDigitClicked(digit: Int) {
+        if (isPaused) return
+        when (inputMethod) {
+            InputMethodMode.CONTROL_PANEL -> {
+                inputDigit(digit)
+            }
+            InputMethodMode.INSERT_ON_TAP -> {
+                selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
+            }
+            InputMethodMode.POPUP_DIAL -> {
+                inputDigit(digit)
+            }
+        }
+    }
+
+    fun cycleInputMethod(): InputMethodMode {
+        inputMethod = inputMethod.next()
+        if (inputMethod != InputMethodMode.INSERT_ON_TAP) {
+            selectedKeypadDigit = 0
+        }
+        return inputMethod
     }
 
     fun inputDigit(digit: Int) {

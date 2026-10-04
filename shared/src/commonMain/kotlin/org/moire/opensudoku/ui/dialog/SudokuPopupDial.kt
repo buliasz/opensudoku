@@ -1,0 +1,280 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ */
+
+package org.moire.opensudoku.ui.dialog
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.ui.control.SudokuEditMode
+import org.moire.opensudoku.ui.theme.LocalSudokuColors
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SudokuPopupDial(
+    cell: Cell,
+    editMode: SudokuEditMode,
+    digitsPlacedCount: Map<Int, Int> = emptyMap(),
+    showDigitCount: Boolean = false,
+    onDismiss: () -> Unit,
+    onDigitSelected: (Int) -> Unit,
+    onEditModeChanged: (SudokuEditMode) -> Unit,
+    onEraseClicked: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    BasicAlertDialog(
+        onDismissRequest = onDismiss
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = colors.background,
+            tonalElevation = 6.dp,
+            modifier = Modifier.width(300.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                // Header: Cell coordinates & active value
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Cell [${cell.rowIndex + 1}, ${cell.columnIndex + 1}]",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textGivenValue
+                    )
+
+                    Text(
+                        text = if (cell.value != 0) "Current: ${cell.value}" else "Empty",
+                        fontSize = 12.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Mode Selector Bar (Value, Corner Notes, Center Notes)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.keypadButtonBackground)
+                        .padding(2.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    DialModeTab(
+                        title = "123 Value",
+                        selected = editMode == SudokuEditMode.VALUE,
+                        onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
+                    )
+                    DialModeTab(
+                        title = "✎ Notes",
+                        selected = editMode == SudokuEditMode.CORNER_NOTE,
+                        onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
+                    )
+                    DialModeTab(
+                        title = "• Center",
+                        selected = editMode == SudokuEditMode.CENTER_NOTE,
+                        onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // 3x3 Dial Grid
+                for (row in 0..2) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        for (col in 0..2) {
+                            val digit = row * 3 + col + 1
+                            val isSelected = when (editMode) {
+                                SudokuEditMode.VALUE -> cell.value == digit
+                                SudokuEditMode.CORNER_NOTE -> cell.primaryMarks.hasNumber(digit)
+                                SudokuEditMode.CENTER_NOTE -> cell.secondaryMarks.hasNumber(digit)
+                            }
+                            val placed = digitsPlacedCount[digit] ?: 0
+                            val isCompleted = placed >= 9
+
+                            DialButton(
+                                digit = digit,
+                                isSelected = isSelected,
+                                isCompleted = isCompleted,
+                                remainingCount = if (showDigitCount) 9 - placed else null,
+                                onClick = { onDigitSelected(digit) }
+                            )
+                        }
+                    }
+                    if (row < 2) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+                HorizontalDivider(color = colors.keypadButtonContent.copy(alpha = 0.15f))
+                Spacer(modifier = Modifier.height(6.dp))
+
+                // Bottom actions: Erase & Done
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(
+                        onClick = onEraseClicked
+                    ) {
+                        Text(
+                            text = "⌫ Erase",
+                            color = Color(0xFFD32F2F),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    TextButton(
+                        onClick = onDismiss
+                    ) {
+                        Text(
+                            text = "✓ Done",
+                            fontWeight = FontWeight.Bold,
+                            color = colors.cellSelectedBorder
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DialModeTab(
+    title: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(if (selected) colors.activeModeBackground else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = title,
+            fontSize = 11.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) {
+                if (colors.isDark) Color.White else colors.cellSelectedBorder
+            } else {
+                colors.keypadButtonContent.copy(alpha = 0.7f)
+            }
+        )
+    }
+}
+
+@Composable
+private fun DialButton(
+    digit: Int,
+    isSelected: Boolean,
+    isCompleted: Boolean,
+    remainingCount: Int?,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    val bg = when {
+        isSelected -> colors.activeModeBackground
+        isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
+        else -> colors.keypadButtonBackground
+    }
+
+    val textColor = when {
+        isSelected -> if (colors.isDark) Color.White else colors.cellSelectedBorder
+        isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
+        else -> colors.keypadButtonContent
+    }
+
+    val borderModifier = if (isSelected) {
+        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(10.dp))
+    } else Modifier
+
+    Box(
+        modifier = Modifier
+            .size(62.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .then(borderModifier)
+            .background(bg)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = "$digit",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = textColor
+            )
+            if (remainingCount != null && remainingCount in 1..8) {
+                Text(
+                    text = "$remainingCount",
+                    fontSize = 9.sp,
+                    color = textColor.copy(alpha = 0.6f)
+                )
+            } else if (isCompleted) {
+                Text(
+                    text = "✓",
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = textColor.copy(alpha = 0.6f)
+                )
+            }
+        }
+    }
+}

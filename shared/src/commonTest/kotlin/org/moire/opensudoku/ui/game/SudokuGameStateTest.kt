@@ -220,4 +220,69 @@ class SudokuGameStateTest {
         gameState.isCompleted shouldBe true
         game.board.isSolved shouldBe true
     }
+
+    @Test
+    fun testCycleInputMethod() {
+        gameState.inputMethod shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+        gameState.cycleInputMethod() shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        gameState.cycleInputMethod() shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        gameState.cycleInputMethod() shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+    }
+
+    @Test
+    fun testInsertOnTapStampingAndBidirectionalSelection() {
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        gameState.selectedKeypadDigit shouldBe 0
+
+        // Select digit 7 on keypad
+        gameState.onKeypadDigitClicked(7)
+        gameState.selectedKeypadDigit shouldBe 7
+        gameState.highlightedValue shouldBe 7
+
+        // Tapping editable cell stamps the selected digit
+        gameState.onCellClicked(0, 0)
+        game.board.getCell(0, 0).value shouldBe 7
+
+        // Tapping the same cell again toggles/clears it
+        gameState.onCellClicked(0, 0)
+        game.board.getCell(0, 0).value shouldBe 0
+
+        // Bidirectional selection: tapping a given cell (0, 1 has value 5) selects 5
+        gameState.onCellClicked(0, 1)
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.highlightedValue shouldBe 5
+
+        // Toggle keypad digit selection off
+        gameState.onKeypadDigitClicked(5)
+        gameState.selectedKeypadDigit shouldBe 0
+    }
+
+    @Test
+    fun testInsertOnTapCornerNotes() {
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.onKeypadDigitClicked(4)
+
+        // Stamp corner note
+        gameState.onCellClicked(0, 0)
+        game.board.getCell(0, 0).primaryMarks.hasNumber(4) shouldBe true
+
+        // Toggle corner note off
+        gameState.onCellClicked(0, 0)
+        game.board.getCell(0, 0).primaryMarks.hasNumber(4) shouldBe false
+    }
+
+    @Test
+    fun testPopupDialTrigger() {
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        gameState.showPopupDial shouldBe false
+
+        // Given cell does not trigger popup
+        gameState.onCellClicked(0, 1)
+        gameState.showPopupDial shouldBe false
+
+        // Editable cell triggers popup
+        gameState.onCellClicked(0, 0)
+        gameState.showPopupDial shouldBe true
+    }
 }
