@@ -199,6 +199,12 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         puzzleQueries.resetPuzzlesInFolder(folderId)
     }
 
+    override fun resetPuzzle(puzzleId: Long) {
+        val game = getPuzzle(puzzleId) ?: return
+        game.reset()
+        updatePuzzle(game)
+    }
+
     override fun deletePuzzle(puzzleId: Long) {
         puzzleQueries.deletePuzzle(puzzleId)
     }
