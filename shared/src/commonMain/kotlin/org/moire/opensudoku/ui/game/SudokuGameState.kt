@@ -26,7 +26,8 @@ import org.moire.opensudoku.ui.control.SudokuEditMode
 
 class SudokuGameState(
     val game: SudokuGame,
-    val title: String = "Sudoku"
+    val title: String = "Sudoku",
+    val folderName: String = ""
 ) {
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
@@ -62,6 +63,18 @@ class SudokuGameState(
             boardVersion
             return game.hasSomethingToUndo()
         }
+
+    val hasCheckpoint: Boolean
+        get() {
+            boardVersion
+            return game.hasUndoCheckpoint()
+        }
+
+    val givensCount: Int
+        get() = (0..8).sumOf { r -> (0..8).count { c -> !game.board.getCell(r, c).isEditable } }
+
+    val filledCellsCount: Int
+        get() = (0..8).sumOf { r -> (0..8).count { c -> game.board.getCell(r, c).value != 0 } }
 
     val mistakesCount: Int?
         get() {
@@ -194,9 +207,47 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
+    fun clearPrimaryMarks() {
+        game.clearAllPrimaryMarksManual()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun clearSecondaryMarks() {
+        game.clearAllSecondaryMarksManual()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
     fun fillInValidMarks() {
         game.fillInMarksManual()
         boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun fillInAllMarks() {
+        game.fillInMarksWithAllValuesManual()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun setCheckpoint() {
+        game.setUndoCheckpoint()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun undoToCheckpoint() {
+        game.undoToCheckpoint()
+        boardVersion++
+        isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
+    }
+
+    fun undoToBeforeMistake() {
+        game.undoToBeforeMistake()
+        boardVersion++
+        isCompleted = game.board.isSolved
         onStateChanged?.invoke()
     }
 
