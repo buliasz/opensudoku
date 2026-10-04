@@ -285,4 +285,51 @@ class SudokuGameStateTest {
         gameState.onCellClicked(0, 0)
         gameState.showPopupDial shouldBe true
     }
+
+    @Test
+    fun testProgressiveHintLevelsAndUsage() {
+        // Initially hint usage is 0
+        (game.hintUsage ?: 0) shouldBe 0
+
+        // Level 1: Nudge
+        val hint1 = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1)
+        if (hint1.nextStepState == org.moire.opensudoku.game.nextstep.NextStepStates.STEP_FOUND) {
+            game.hintUsage shouldBe 1
+            // Stepping to Level 2 for the same deduction increases by delta (2 - 1 = 1) -> 2
+            val hint2 = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL2)
+            game.hintUsage shouldBe 2
+
+            // Stepping to Level 4 (delta 8 - 2 = 6) -> 8
+            val hint4 = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL4)
+            game.hintUsage shouldBe 8
+
+            // Applying next step clears highlights
+            gameState.applyNextStep(hint4)
+            var hasHighlight = false
+            for (r in 0..8) {
+                for (c in 0..8) {
+                    if (game.board.getCell(r, c).hintHighlight != org.moire.opensudoku.game.HintHighlight.NONE) {
+                        hasHighlight = true
+                    }
+                }
+            }
+            hasHighlight shouldBe false
+        }
+    }
+
+    @Test
+    fun testCellColoring() {
+        gameState.selectCell(0, 0)
+        gameState.setCellColor(3)
+        gameState.selectedCell?.color shouldBe 3
+
+        // Tapping same color toggles it back to 0
+        gameState.setCellColor(3)
+        gameState.selectedCell?.color shouldBe 0
+
+        // Cannot color given cell
+        gameState.selectCell(0, 1) // given cell (value 5)
+        gameState.setCellColor(2)
+        gameState.selectedCell?.color shouldBe 0
+    }
 }

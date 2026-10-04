@@ -16,12 +16,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.CellMarks
+import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.control.SudokuEditMode
 
@@ -238,8 +240,71 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
-    fun findNextStepHint(): NextStep {
-        return NextStepHint(DefaultStringResolver, game.board, HintLevels.LEVEL4).getNextStepHint()
+    private var lastHintSignature: String = ""
+    private var lastHintLevel: HintLevels = HintLevels.LEVEL1
+
+    fun findNextStepHint(hintLevel: HintLevels = HintLevels.LEVEL1): NextStep {
+        val nextStep = NextStepHint(DefaultStringResolver, game.board, hintLevel).getNextStepHint()
+        if (nextStep.nextStepState == NextStepStates.STEP_FOUND) {
+            val signature = nextStep.getNextStepSignature()
+            var currentUsage = game.hintUsage ?: 0
+            if (signature == lastHintSignature) {
+                if (hintLevel.getHintUsageValue() > lastHintLevel.getHintUsageValue()) {
+                    currentUsage += (hintLevel.getHintUsageValue() - lastHintLevel.getHintUsageValue())
+                    lastHintLevel = hintLevel
+                }
+            } else {
+                currentUsage += hintLevel.getHintUsageValue()
+                lastHintLevel = hintLevel
+                lastHintSignature = signature
+            }
+            game.hintUsage = currentUsage
+            applyHintHighlights(nextStep.cellsToHighlight)
+            onStateChanged?.invoke()
+        } else {
+            lastHintLevel = HintLevels.LEVEL1
+            lastHintSignature = ""
+            clearHintHighlights()
+        }
+        return nextStep
+    }
+
+    fun applyHintHighlights(cellsToHighlight: Map<HintHighlight, List<Pair<Int, Int>>>) {
+        clearHintHighlights()
+        cellsToHighlight.forEach { (highlight, cellList) ->
+            cellList.forEach { (r, c) ->
+                game.board.getCell(r, c).hintHighlight = highlight
+            }
+        }
+        cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { (r, c) ->
+            selectedRow = r
+            selectedCol = c
+        }
+        boardVersion++
+    }
+
+    fun clearHintHighlights() {
+        var changed = false
+        for (r in 0..8) {
+            for (c in 0..8) {
+                val cell = game.board.getCell(r, c)
+                if (cell.hintHighlight != HintHighlight.NONE) {
+                    cell.hintHighlight = HintHighlight.NONE
+                    changed = true
+                }
+            }
+        }
+        if (changed) boardVersion++
+    }
+
+    fun setCellColor(colorIndex: Int) {
+        val cell = selectedCell ?: return
+        if (cell.isEditable) {
+            val newColor = if (cell.color == colorIndex) 0 else colorIndex
+            cell.color = newColor
+            boardVersion++
+            onStateChanged?.invoke()
+        }
     }
 
     fun applyNextStep(nextStep: NextStep) {
@@ -258,6 +323,7 @@ class SudokuGameState(
         if (nextStep.nextStepActionSetValues.isEmpty() && nextStep.nextStepActionRemoveCandidates.isEmpty()) {
             solveSelectedCell()
         }
+        clearHintHighlights()
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()

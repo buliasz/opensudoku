@@ -15,11 +15,13 @@ package org.moire.opensudoku.settings
 
 import com.russhwolf.settings.Settings
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 
+const val DEFAULT_HINT_LEVEL = "default_hint_level"
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 const val DOUBLE_MARKS_MODE_KEY = "double_marks_mode"
 const val EVEN_BOX_COLORING_ENABLED_LIGHT = "pref_enable_even_box_coloring_light"
@@ -291,6 +293,17 @@ class GameSettingsRepository(val settings: Settings) {
     var isHapticFeedbackEnabled: Boolean
         get() = settings.getBoolean(HAPTIC_FEEDBACK_ENABLED, true)
         set(value) = settings.putBoolean(HAPTIC_FEEDBACK_ENABLED, value)
+
+    var defaultHintLevel: HintLevels
+        get() {
+            val name = settings.getString(DEFAULT_HINT_LEVEL, HintLevels.LEVEL1.name)
+            return try {
+                HintLevels.valueOf(name)
+            } catch (_: Exception) {
+                HintLevels.LEVEL1
+            }
+        }
+        set(value) = settings.putString(DEFAULT_HINT_LEVEL, value.name)
 
     fun hasKey(key: String): Boolean = settings.hasKey(key)
 

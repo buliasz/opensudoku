@@ -32,11 +32,44 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+
+fun getCellTintColor(colorIndex: Int, isDark: Boolean): Color? {
+    if (colorIndex !in 1..9) return null
+    return if (isDark) {
+        when (colorIndex) {
+            1 -> Color(0xFF4A1C1C)
+            2 -> Color(0xFF4A2F1C)
+            3 -> Color(0xFF423D15)
+            4 -> Color(0xFF1D3D20)
+            5 -> Color(0xFF193B3E)
+            6 -> Color(0xFF1A314A)
+            7 -> Color(0xFF1F2648)
+            8 -> Color(0xFF381B46)
+            9 -> Color(0xFF451932)
+            else -> null
+        }
+    } else {
+        when (colorIndex) {
+            1 -> Color(0xFFFFCDD2)
+            2 -> Color(0xFFFFE0B2)
+            3 -> Color(0xFFFFF9C4)
+            4 -> Color(0xFFC8E6C9)
+            5 -> Color(0xFFB2EBF2)
+            6 -> Color(0xFFBBDEFB)
+            7 -> Color(0xFFC5CAE9)
+            8 -> Color(0xFFE1BEE7)
+            9 -> Color(0xFFF8BBD0)
+            else -> null
+        }
+    }
+}
+
 
 @Composable
 fun SudokuBoardCanvas(
@@ -94,10 +127,15 @@ fun SudokuBoardCanvas(
                 val isSameValue = shouldHighlightSameValue(cell, highlightedValue, sameValueHighlightMode)
                 val isSameMark = shouldHighlightSameMark(cell, highlightedValue, sameValueHighlightMode, doubleMarksMode)
 
+                val cellTint = getCellTintColor(cell.color, colors.isDark)
                 val backgroundColor = when {
                     isInvalid -> colors.cellInvalidBackground
+                    cell.hintHighlight == HintHighlight.TARGET -> colors.cellSelectedBorder.copy(alpha = 0.35f)
+                    cell.hintHighlight == HintHighlight.CAUSE -> colors.cellTouchedBackground
+                    cell.hintHighlight == HintHighlight.REGION -> colors.cellHighlightedBackground
                     isSameValue -> colors.cellHighlightedBackground
                     isSameMark -> colors.cellHighlightedBackground
+                    cellTint != null -> cellTint
                     isTouched -> colors.cellTouchedBackground
                     isEvenBoxColoringEnabled && (boxNumber % 2 == 0) -> {
                         if (cell.isEditable) colors.cellEvenBoxBackground else colors.cellGivenBackground
