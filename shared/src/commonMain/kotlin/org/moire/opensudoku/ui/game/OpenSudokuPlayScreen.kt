@@ -88,6 +88,7 @@ fun OpenSudokuPlayScreen(
     screenBorderSize: Int = 0,
     defaultHintLevel: HintLevels = HintLevels.LEVEL1,
     isCellColoringEnabled: Boolean = true,
+    highlightCompletedValues: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null
 ) {
@@ -469,6 +470,7 @@ fun OpenSudokuPlayScreen(
                 SudokuKeypad(
                     digitsPlacedCount = gameState.digitsPlacedCount,
                     showDigitCount = showNumberTotals,
+                    highlightCompletedValues = highlightCompletedValues,
                     highlightedDigit = gameState.highlightedValue,
                     editMode = gameState.editMode,
                     selectedCellColor = gameState.selectedCell?.color ?: 0,
@@ -881,6 +883,7 @@ fun OpenSudokuPlayScreen(
                 editMode = gameState.editMode,
                 digitsPlacedCount = gameState.digitsPlacedCount,
                 showDigitCount = showNumberTotals,
+                highlightCompletedValues = highlightCompletedValues,
                 isColoringEnabled = isCellColoringEnabled,
                 onDismiss = { gameState.showPopupDial = false },
                 onDigitSelected = { digit ->
