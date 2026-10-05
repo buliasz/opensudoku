@@ -1,9 +1,17 @@
+**5.0.0**
+- iOS platform support with Compose Multiplatform \[Bart Uliasz\]
+- Architectural refactor to Kotlin Multiplatform (KMP) shared core \[Bart Uliasz\]
+- Unified UI, solver, rating, and hint engine across Android and iOS \[Bart Uliasz\]
+- Redesigned unified virtual keyboard layout \[Bart Uliasz\]
+- Background puzzle pack import with progress indicator \[Bart Uliasz\]
+
 **4.11.3**
 - Fix crash on 16 KB page size compatible devices \[Bart Uliasz\]
 
 **4.11.2**
 - Improvements to puzzle rating and strategy storage \[Rainer Popella\]
 - Translations updates \[RainSlide\]
+
 
 **4.11.1**
 - Edge-to-edge layout updates for Play Console requirements \[Bart Uliasz\]
