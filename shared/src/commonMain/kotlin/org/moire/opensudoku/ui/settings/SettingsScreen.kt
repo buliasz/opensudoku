@@ -55,7 +55,12 @@ import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
 import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.dialog.ThemePickerDialog
+import org.moire.opensudoku.ui.dialog.ThemeSwatchChip
+import org.moire.opensudoku.ui.theme.BuiltInDarkThemes
+import org.moire.opensudoku.ui.theme.BuiltInLightThemes
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.SudokuColorScheme
 
 @Composable
 fun SettingsScreen(
@@ -75,6 +80,22 @@ fun SettingsScreen(
     var darkTheme by remember {
         mutableStateOf(settingsRepository?.darkTheme ?: THEME_AMOLED)
     }
+
+    var showLightThemePicker by remember { mutableStateOf(false) }
+    var showDarkThemePicker by remember { mutableStateOf(false) }
+
+    val currentLightThemeDef = BuiltInLightThemes.firstOrNull {
+        it.code.equals(lightTheme, ignoreCase = true) ||
+            (it.code == "paper_light" && lightTheme.equals("paper", ignoreCase = true)) ||
+            (it.code == "high_contrast_light" && lightTheme.equals("high_contrast", ignoreCase = true)) ||
+            (it.code == "opensudoku" && lightTheme.equals("classic", ignoreCase = true))
+    } ?: BuiltInLightThemes.first()
+
+    val currentDarkThemeDef = BuiltInDarkThemes.firstOrNull {
+        it.code.equals(darkTheme, ignoreCase = true) ||
+            (it.code == "paper_dark" && darkTheme.equals("paper", ignoreCase = true)) ||
+            (it.code == "high_contrast_dark" && darkTheme.equals("high_contrast", ignoreCase = true))
+    } ?: BuiltInDarkThemes.first()
 
     var activeInputMethod by remember {
         mutableStateOf(settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL)
@@ -176,19 +197,11 @@ fun SettingsScreen(
             // Light Theme Variant
             if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_LIGHT) {
                 item {
-                    SegmentedPickerRow(
+                    SettingThemePickerRow(
                         title = "Light Theme Palette",
-                        options = listOf(
-                            THEME_OPENSUDOKU to "Classic",
-                            THEME_PAPER to "Paper (Sepia)",
-                            THEME_HIGH_CONTRAST to "High Contrast"
-                        ),
-                        selected = lightTheme,
-                        onSelectedChange = { newTheme ->
-                            lightTheme = newTheme
-                            settingsRepository?.theme = newTheme
-                            onSettingsChanged()
-                        }
+                        selectedThemeName = currentLightThemeDef.name,
+                        colorsForTheme = currentLightThemeDef.colors,
+                        onClick = { showLightThemePicker = true }
                     )
                 }
             }
@@ -196,18 +209,11 @@ fun SettingsScreen(
             // Dark Theme Variant
             if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_DARK) {
                 item {
-                    SegmentedPickerRow(
+                    SettingThemePickerRow(
                         title = "Dark Theme Palette",
-                        options = listOf(
-                            THEME_OPENSUDOKU to "Dark Gray",
-                            THEME_AMOLED to "AMOLED (Pure Black)"
-                        ),
-                        selected = darkTheme,
-                        onSelectedChange = { newDarkTheme ->
-                            darkTheme = newDarkTheme
-                            settingsRepository?.darkTheme = newDarkTheme
-                            onSettingsChanged()
-                        }
+                        selectedThemeName = currentDarkThemeDef.name,
+                        colorsForTheme = currentDarkThemeDef.colors,
+                        onClick = { showDarkThemePicker = true }
                     )
                 }
             }
@@ -479,6 +485,32 @@ fun SettingsScreen(
             }
         }
     }
+
+    if (showLightThemePicker) {
+        ThemePickerDialog(
+            isDark = false,
+            currentThemeCode = lightTheme,
+            onThemeSelected = { newTheme ->
+                lightTheme = newTheme
+                settingsRepository?.theme = newTheme
+                onSettingsChanged()
+            },
+            onDismiss = { showLightThemePicker = false }
+        )
+    }
+
+    if (showDarkThemePicker) {
+        ThemePickerDialog(
+            isDark = true,
+            currentThemeCode = darkTheme,
+            onThemeSelected = { newDarkTheme ->
+                darkTheme = newDarkTheme
+                settingsRepository?.darkTheme = newDarkTheme
+                onSettingsChanged()
+            },
+            onDismiss = { showDarkThemePicker = false }
+        )
+    }
 }
 
 @Composable
@@ -591,6 +623,49 @@ private fun SettingSwitchRow(
                 checked = checked,
                 onCheckedChange = onCheckedChange
             )
+        }
+    }
+}
+
+@Composable
+private fun SettingThemePickerRow(
+    title: String,
+    selectedThemeName: String,
+    colorsForTheme: SudokuColorScheme,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.keypadButtonBackground)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(
+                    text = title,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.textGivenValue
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = selectedThemeName,
+                    fontSize = 13.sp,
+                    color = colors.cellSelectedBorder,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            ThemeSwatchChip(colors = colorsForTheme)
         }
     }
 }
