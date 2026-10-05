@@ -277,13 +277,52 @@ class SudokuGameStateTest {
         gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
         gameState.showPopupDial shouldBe false
 
-        // Given cell does not trigger popup
+        // Given cell does not trigger popup, but highlights its digit
         gameState.onCellClicked(0, 1)
         gameState.showPopupDial shouldBe false
+        gameState.highlightedValue shouldBe 5
+        gameState.selectedKeypadDigit shouldBe 5
 
         // Editable cell triggers popup
         gameState.onCellClicked(0, 0)
         gameState.showPopupDial shouldBe true
+    }
+
+    @Test
+    fun testPopupModeKeypadHighlightsDigitWithoutInserting() {
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        // Select an editable cell (0, 0)
+        gameState.selectCell(0, 0)
+        game.board.getCell(0, 0).value shouldBe 0
+
+        // Tap digit 6 on visual keyboard
+        gameState.onKeypadDigitClicked(6)
+
+        // Digit 6 should NOT be inserted into cell (0, 0)
+        game.board.getCell(0, 0).value shouldBe 0
+
+        // But digit 6 should be highlighted
+        gameState.selectedKeypadDigit shouldBe 6
+        gameState.highlightedValue shouldBe 6
+
+        // Tapping digit 6 again on visual keyboard toggles highlight off
+        gameState.onKeypadDigitClicked(6)
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
+        game.board.getCell(0, 0).value shouldBe 0
+
+        // Tapping digit 8 highlights 8
+        gameState.onKeypadDigitClicked(8)
+        gameState.selectedKeypadDigit shouldBe 8
+        gameState.highlightedValue shouldBe 8
+        game.board.getCell(0, 0).value shouldBe 0
+
+        // Now verify Select on Tap mode (CONTROL_PANEL / Cell-First):
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+        gameState.selectCell(0, 0)
+        // In Cell-First mode, tapping digit 3 on visual keyboard DOES insert the digit
+        gameState.onKeypadDigitClicked(3)
+        game.board.getCell(0, 0).value shouldBe 3
     }
 
     @Test

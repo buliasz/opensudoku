@@ -116,13 +116,13 @@ fun SudokuHeader(
                     val modeLabel = when (inputMethod) {
                         InputMethodMode.CONTROL_PANEL -> "👆 Cell"
                         InputMethodMode.INSERT_ON_TAP -> if (selectedKeypadDigit > 0) "🔢 [$selectedKeypadDigit]" else "🔢 Digit"
-                        InputMethodMode.POPUP_DIAL -> "🎯 Dial"
+                        InputMethodMode.POPUP_DIAL -> if (selectedKeypadDigit > 0) "🎯 [$selectedKeypadDigit]" else "🎯 Popup"
                     }
                     Text(
                         text = modeLabel,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = if (inputMethod == InputMethodMode.INSERT_ON_TAP && selectedKeypadDigit > 0) colors.cellSelectedBorder else colors.keypadButtonContent
+                        color = if ((inputMethod == InputMethodMode.INSERT_ON_TAP || inputMethod == InputMethodMode.POPUP_DIAL) && selectedKeypadDigit > 0) colors.cellSelectedBorder else colors.keypadButtonContent
                     )
                 }
             }
