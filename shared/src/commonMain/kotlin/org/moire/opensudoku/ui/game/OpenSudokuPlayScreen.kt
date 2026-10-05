@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.io.SudokuImportExport
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
@@ -436,31 +437,13 @@ fun OpenSudokuPlayScreen(
                     .padding(bottom = 8.dp)
             ) {
                 SudokuControls(
-                    editMode = gameState.editMode,
                     canUndo = gameState.canUndo && !gameState.isPaused,
-                    isColoringEnabled = isCellColoringEnabled,
-                    onEditModeChanged = { newMode ->
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            gameState.editMode = newMode
-                        }
-                    },
                     onUndoClicked = {
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
                                 platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                             }
                             gameState.undo()
-                        }
-                    },
-                    onEraseClicked = {
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            gameState.eraseSelectedCell()
                         }
                     },
                     onHintClicked = {
@@ -474,7 +457,7 @@ fun OpenSudokuPlayScreen(
                     }
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
                 SudokuKeypad(
                     digitsPlacedCount = gameState.digitsPlacedCount,
@@ -482,12 +465,36 @@ fun OpenSudokuPlayScreen(
                     highlightedDigit = gameState.highlightedValue,
                     editMode = gameState.editMode,
                     selectedCellColor = gameState.selectedCell?.color ?: 0,
+                    isPopupMode = gameState.inputMethod == InputMethodMode.POPUP_DIAL,
+                    isColoringEnabled = isCellColoringEnabled,
+                    isDoubleMarksEnabled = true,
+                    isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
                     onDigitClicked = { digit ->
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
                                 platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                             }
                             gameState.onKeypadDigitClicked(digit)
+                        }
+                    },
+                    onEditModeChanged = { newMode ->
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.editMode = newMode
+                        }
+                    },
+                    onEraseClicked = {
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            if (gameState.inputMethod == InputMethodMode.INSERT_ON_TAP) {
+                                gameState.selectedKeypadDigit = 0
+                            } else {
+                                gameState.eraseSelectedCell()
+                            }
                         }
                     }
                 )
