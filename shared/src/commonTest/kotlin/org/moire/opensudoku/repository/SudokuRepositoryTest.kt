@@ -386,4 +386,28 @@ class SudokuRepositoryTest {
         cancelResult.isCancelled shouldBe true
         cancelResult.importedCount shouldBe 0
     }
+
+    @Test
+    fun testInsertFolderAndBatchImportTargetResolution() {
+        val newFolder = repository.insertFolder("Diabolical", 12345L)
+        (newFolder.id > 0L) shouldBe true
+        newFolder.name shouldBe "Diabolical"
+
+        val puzStr = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
+        val batchRes = repository.batchInsertPuzzles(
+            targetFolderId = newFolder.id,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzStr, userNote = "Diabolical 1")
+            )
+        )
+        batchRes.importedCount shouldBe 1
+        batchRes.duplicatesCount shouldBe 0
+
+        val inFolder = repository.getPuzzlesForFolder(newFolder.id)
+        inFolder shouldHaveSize 1
+        inFolder[0].folderId shouldBe newFolder.id
+        inFolder[0].userNote shouldBe "Diabolical 1"
+        // Verify board is accessible lazily
+        inFolder[0].board.originalValues shouldBe puzStr
+    }
 }

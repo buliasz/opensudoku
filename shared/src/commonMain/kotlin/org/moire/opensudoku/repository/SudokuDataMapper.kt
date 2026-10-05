@@ -26,8 +26,11 @@ fun Folders.toFolderInfo(): FolderInfo {
 
 fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
     val serializedData = if (!cells_data.isNullOrEmpty()) cells_data else original_values
-    val (board, dataVersion) = SudokuBoard.deserialize(serializedData, isEditMode)
-    return SudokuGame(board).apply {
+    val cmdStack = command_stack
+    return SudokuGame(
+        boardProvider = { SudokuBoard.deserialize(serializedData, isEditMode) },
+        serializedCommandStack = cmdStack
+    ).apply {
         id = this@toSudokuGame._id
         created = this@toSudokuGame.created
         lastPlayed = this@toSudokuGame.last_played
@@ -37,7 +40,6 @@ fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
         playingDuration = this@toSudokuGame.time
         userNote = this@toSudokuGame.user_note ?: ""
         folderId = this@toSudokuGame.folder_id ?: 0L
-        commandStack.deserialize(this@toSudokuGame.command_stack ?: "", dataVersion)
         ratingVersion = this@toSudokuGame.rating_version.toInt()
         ratingLevel = this@toSudokuGame.rating_level.toInt()
         ratingValue = this@toSudokuGame.rating_value.toInt()

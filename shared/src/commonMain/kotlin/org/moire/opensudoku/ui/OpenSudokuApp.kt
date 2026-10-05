@@ -42,6 +42,7 @@ import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.moire.opensudoku.ui.dialog.ImportProgressDialog
 import org.moire.opensudoku.ui.dialog.ImportProgressState
 import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
@@ -207,13 +208,19 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
+                var isLoadingPuzzles by remember(screen.folderId, refreshTrigger) { mutableStateOf(true) }
                 val puzzles by produceState<List<SudokuGame>>(initialValue = emptyList(), screen.folderId, repository, refreshTrigger) {
-                    value = repository?.getPuzzlesForFolder(screen.folderId) ?: emptyList()
+                    isLoadingPuzzles = true
+                    value = withContext(Dispatchers.Default) {
+                        repository?.getPuzzlesForFolder(screen.folderId) ?: emptyList()
+                    }
+                    isLoadingPuzzles = false
                 }
 
                 PuzzleListScreen(
                     folderName = screen.folderName,
                     puzzles = puzzles,
+                    isLoading = isLoadingPuzzles,
                     onPuzzleClicked = { puzzleId ->
                         navController.navigateTo(Screen.Play(puzzleId))
                     },
@@ -362,14 +369,6 @@ fun OpenSudokuApp(
                     showImportDialog = false
                     isImportCancelled = false
 
-                    val resolvedFolderId = if (targetFolderId != null) {
-                        targetFolderId
-                    } else if (!newFolderName.isNullOrBlank() && repository != null) {
-                        repository.insertFolder(newFolderName).id
-                    } else {
-                        1L
-                    }
-
                     importProgressState = ImportProgressState(
                         targetFolderName = folderDisplayName,
                         total = parsedPuzzles.size,
@@ -381,6 +380,15 @@ fun OpenSudokuApp(
                     )
 
                     coroutineScope.launch(Dispatchers.Default) {
+                        val resolvedFolderId = if (targetFolderId != null && targetFolderId > 0L) {
+                            targetFolderId
+                        } else if (!newFolderName.isNullOrBlank() && repository != null) {
+                            val createdFolder = repository.insertFolder(newFolderName)
+                            if (createdFolder.id > 0L) createdFolder.id else (repository.getFolderInfoByName(newFolderName)?.id ?: 1L)
+                        } else {
+                            1L
+                        }
+
                         val result = repository?.batchInsertPuzzles(
                             targetFolderId = resolvedFolderId,
                             puzzles = parsedPuzzles,

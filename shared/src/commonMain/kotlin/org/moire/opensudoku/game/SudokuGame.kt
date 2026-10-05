@@ -29,14 +29,16 @@ import org.moire.opensudoku.game.nextstep.StrategyIds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
-class SudokuGame(board: SudokuBoard) {
-	init {
-		board.game = this
-	}
+class SudokuGame {
+	private var _board: SudokuBoard? = null
+	private var boardProvider: (() -> Pair<SudokuBoard, Int>)? = null
+	private var serializedCommandStack: String? = null
+	private var _commandStack: CommandStack? = null
+
 	var id: Long = -1
 	var folderId: Long = -1
 	var created: Long = 0
-	var state: Int
+	var state: Int = GAME_STATE_NOT_STARTED
 	var mistakeCounter: Int? = 0
 
 	/** hintUsage
@@ -65,13 +67,49 @@ class SudokuGame(board: SudokuBoard) {
 	var onPuzzleSolvedListener: (() -> Unit)? = null
 	var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
 	var onInvalidDigitEnteredListener: (() -> Unit)? = null
-	var board: SudokuBoard = board
+
+	var board: SudokuBoard
+		get() {
+			var b = _board
+			if (b == null) {
+				val provider = boardProvider
+				val dataVersion: Int
+				if (provider != null) {
+					val pair = provider()
+					b = pair.first
+					dataVersion = pair.second
+				} else {
+					b = SudokuBoard.createEmpty(false)
+					dataVersion = 0
+				}
+				b.game = this
+				b.ensureOnChangeListener {
+					if (b.isEditMode) {
+						suid = null
+						solution = null
+					}
+				}
+				_board = b
+				if (_commandStack == null) {
+					val cs = CommandStack(b)
+					cs.onEmptyChangeListener = onHasUndoChangedListener
+					if (!serializedCommandStack.isNullOrEmpty()) {
+						cs.deserialize(serializedCommandStack!!, dataVersion)
+					}
+					_commandStack = cs
+				}
+			}
+			return b
+		}
 		set(newCells) {
-			field = newCells
+			_board = newCells
+			newCells.game = this
 			newCells.validateAllCells()
-			commandStack = CommandStack(newCells)
-			field.ensureOnChangeListener {
-				if (field.isEditMode) {
+			val cs = CommandStack(newCells)
+			cs.onEmptyChangeListener = onHasUndoChangedListener
+			_commandStack = cs
+			newCells.ensureOnChangeListener {
+				if (newCells.isEditMode) {
 					suid = null
 					solution = null
 				}
@@ -81,13 +119,20 @@ class SudokuGame(board: SudokuBoard) {
 	var onHasUndoChangedListener: (() -> Unit)? = null
 		set(newValue) {
 			field = newValue
-			commandStack.onEmptyChangeListener = newValue
+			_commandStack?.onEmptyChangeListener = newValue
 		}
 
-	var commandStack: CommandStack = CommandStack(this.board)
+	var commandStack: CommandStack
+		get() {
+			if (_commandStack == null) {
+				// Trigger lazy board creation which initializes _commandStack
+				board
+			}
+			return _commandStack!!
+		}
 		set(value) {
-			field = value
-			field.onEmptyChangeListener = onHasUndoChangedListener
+			_commandStack = value
+			value.onEmptyChangeListener = onHasUndoChangedListener
 		}
 
 	private var activeTimeMark: TimeMark? = null
@@ -110,14 +155,26 @@ class SudokuGame(board: SudokuBoard) {
 			}
 		}
 
-	init {
-		state = GAME_STATE_NOT_STARTED
-		this.board.ensureOnChangeListener {
-			if (this.board.isEditMode) {
+	constructor(board: SudokuBoard) {
+		this._board = board
+		board.game = this
+		val cs = CommandStack(board)
+		cs.onEmptyChangeListener = onHasUndoChangedListener
+		this._commandStack = cs
+		board.ensureOnChangeListener {
+			if (board.isEditMode) {
 				suid = null
 				solution = null
 			}
 		}
+	}
+
+	constructor(
+		boardProvider: () -> Pair<SudokuBoard, Int>,
+		serializedCommandStack: String? = null
+	) {
+		this.boardProvider = boardProvider
+		this.serializedCommandStack = serializedCommandStack
 	}
 
 	/**
