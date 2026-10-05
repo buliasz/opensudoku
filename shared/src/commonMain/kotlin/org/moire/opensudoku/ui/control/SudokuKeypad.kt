@@ -7,8 +7,6 @@
  *
  * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.ui.control
@@ -23,19 +21,31 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
+/**
+ * 5x3 Virtual Keypad matching the Android OpenSudoku layout:
+ * - Columns 0..2: 3x3 numpad for digits 1–9
+ * - Column 3: Mode selectors (Value, Corner Notes, Center Notes)
+ * - Column 4: Clear/Erase, Cell Color Mode, and Reserved slot for cell coloring
+ */
 @Composable
 fun SudokuKeypad(
     digitsPlacedCount: Map<Int, Int> = emptyMap(),
@@ -43,82 +53,431 @@ fun SudokuKeypad(
     highlightedDigit: Int = 0,
     editMode: SudokuEditMode = SudokuEditMode.VALUE,
     selectedCellColor: Int = 0,
+    isPopupMode: Boolean = false,
+    isColoringEnabled: Boolean = true,
+    isDoubleMarksEnabled: Boolean = true,
+    isEraseActive: Boolean = false,
     modifier: Modifier = Modifier,
-    onDigitClicked: (Int) -> Unit = {}
+    onDigitClicked: (Int) -> Unit = {},
+    onEditModeChanged: (SudokuEditMode) -> Unit = {},
+    onEraseClicked: () -> Unit = {}
+) {
+    val colors = LocalSudokuColors.current
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 6.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            DigitKeypadButton(
+                digit = 1,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(1) }
+            )
+            DigitKeypadButton(
+                digit = 2,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(2) }
+            )
+            DigitKeypadButton(
+                digit = 3,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(3) }
+            )
+            ModeKeypadButton(
+                icon = SudokuIcons.EnterNumber,
+                contentDescription = "Value Mode",
+                isSelected = editMode == SudokuEditMode.VALUE,
+                isVisible = !isPopupMode,
+                modifier = Modifier.weight(1f),
+                onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
+            )
+            ActionKeypadButton(
+                icon = SudokuIcons.Eraser,
+                contentDescription = "Erase",
+                isSelected = isEraseActive,
+                isVisible = !isPopupMode,
+                modifier = Modifier.weight(1f),
+                onClick = onEraseClicked
+            )
+        }
+
+        // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Notes ] [ Background Color ]
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            DigitKeypadButton(
+                digit = 4,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(4) }
+            )
+            DigitKeypadButton(
+                digit = 5,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(5) }
+            )
+            DigitKeypadButton(
+                digit = 6,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(6) }
+            )
+            ModeKeypadButton(
+                icon = SudokuIcons.PrimaryMark,
+                contentDescription = "Corner Notes",
+                isSelected = editMode == SudokuEditMode.CORNER_NOTE,
+                isVisible = !isPopupMode,
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    onEditModeChanged(
+                        if (editMode == SudokuEditMode.CORNER_NOTE) SudokuEditMode.VALUE
+                        else SudokuEditMode.CORNER_NOTE
+                    )
+                }
+            )
+            ColorModeKeypadButton(
+                isSelected = editMode == SudokuEditMode.COLOR,
+                isVisible = !isPopupMode && isColoringEnabled,
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    onEditModeChanged(
+                        if (editMode == SudokuEditMode.COLOR) SudokuEditMode.VALUE
+                        else SudokuEditMode.COLOR
+                    )
+                }
+            )
+        }
+
+        // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Center Notes ] [ Reserved for Cell Coloring ]
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            DigitKeypadButton(
+                digit = 7,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(7) }
+            )
+            DigitKeypadButton(
+                digit = 8,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(8) }
+            )
+            DigitKeypadButton(
+                digit = 9,
+                digitsPlacedCount = digitsPlacedCount,
+                showDigitCount = showDigitCount,
+                highlightedDigit = highlightedDigit,
+                editMode = editMode,
+                selectedCellColor = selectedCellColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onDigitClicked(9) }
+            )
+            ModeKeypadButton(
+                icon = SudokuIcons.SecondaryMark,
+                contentDescription = "Center Notes",
+                isSelected = editMode == SudokuEditMode.CENTER_NOTE,
+                isVisible = !isPopupMode && isDoubleMarksEnabled,
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    onEditModeChanged(
+                        if (editMode == SudokuEditMode.CENTER_NOTE) SudokuEditMode.VALUE
+                        else SudokuEditMode.CENTER_NOTE
+                    )
+                }
+            )
+            ReservedCellColoringSlot(
+                isVisible = !isPopupMode,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun DigitKeypadButton(
+    digit: Int,
+    digitsPlacedCount: Map<Int, Int>,
+    showDigitCount: Boolean,
+    highlightedDigit: Int,
+    editMode: SudokuEditMode,
+    selectedCellColor: Int,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
     val isColorMode = editMode == SudokuEditMode.COLOR
+    val placed = digitsPlacedCount[digit] ?: 0
+    val isCompleted = placed >= 9 && !isColorMode
+    val isHighlighted = digit == highlightedDigit
+    val isColorSelected = isColorMode && selectedCellColor == digit
+    val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark) else null
 
-    Row(
+    val buttonBackground = when {
+        colorTint != null -> colorTint
+        isHighlighted -> colors.activeModeBackground
+        isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
+        else -> colors.keypadButtonBackground
+    }
+
+    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+
+    val contentColor = when {
+        colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
+        isHighlighted -> activeContentColor
+        isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
+        else -> colors.keypadButtonContent
+    }
+
+    val borderModifier = when {
+        isColorSelected || (isHighlighted && !isColorMode) ->
+            Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
+        else -> Modifier
+    }
+
+    Box(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+            .height(50.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .then(borderModifier)
+            .background(buttonBackground)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
     ) {
-        for (digit in 1..9) {
-            val placed = digitsPlacedCount[digit] ?: 0
-            val isCompleted = placed >= 9 && !isColorMode
-            val isHighlighted = digit == highlightedDigit
-            val isColorSelected = isColorMode && selectedCellColor == digit
-            val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark) else null
-
-            val buttonBackground = when {
-                colorTint != null -> colorTint
-                isHighlighted -> colors.activeModeBackground
-                isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
-                else -> colors.keypadButtonBackground
-            }
-
-            val contentColor = when {
-                colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
-                isHighlighted -> if (colors.isDark) Color.White else colors.cellSelectedBorder
-                isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
-                else -> colors.keypadButtonContent
-            }
-
-            val borderModifier = if (isColorSelected) {
-                Modifier.border(2.5.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
-            } else Modifier
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(52.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .then(borderModifier)
-                    .background(buttonBackground)
-                    .clickable { onDigitClicked(digit) },
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = "$digit",
+                fontSize = 20.sp,
+                fontWeight = if (isHighlighted || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
+                color = contentColor
+            )
+            if (isColorMode) {
+                if (isColorSelected) {
                     Text(
-                        text = "$digit",
-                        fontSize = 20.sp,
-                        fontWeight = if (isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
-                        color = contentColor
+                        text = "●",
+                        fontSize = 8.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (colors.isDark) Color.White else colors.cellSelectedBorder
                     )
-                    if (isColorMode) {
-                        if (isColorSelected) {
-                            Text(
-                                text = "●",
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (colors.isDark) Color.White else colors.cellSelectedBorder
-                            )
-                        }
-                    } else if (showDigitCount && placed > 0) {
-                        Text(
-                            text = if (isCompleted) "✓" else "${9 - placed}",
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = contentColor.copy(alpha = 0.7f)
-                        )
-                    }
                 }
+            } else if (showDigitCount && placed > 0) {
+                Text(
+                    text = if (isCompleted) "✓" else "${9 - placed}",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = contentColor.copy(alpha = 0.7f)
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun ModeKeypadButton(
+    icon: ImageVector,
+    contentDescription: String,
+    isSelected: Boolean,
+    isVisible: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    if (!isVisible) {
+        Box(modifier = modifier.height(50.dp).alpha(0f))
+        return
+    }
+
+    val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
+    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val iconTint = if (isSelected) activeContentColor else colors.keypadButtonContent
+
+    val borderModifier = if (isSelected) {
+        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
+    } else Modifier
+
+    Box(
+        modifier = modifier
+            .height(50.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .then(borderModifier)
+            .background(backgroundColor)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = iconTint,
+            modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+@Composable
+private fun ColorModeKeypadButton(
+    isSelected: Boolean,
+    isVisible: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    if (!isVisible) {
+        Box(modifier = modifier.height(50.dp).alpha(0f))
+        return
+    }
+
+    val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
+    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val frameColor = if (isSelected) activeContentColor else colors.keypadButtonContent
+
+    val borderModifier = if (isSelected) {
+        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
+    } else Modifier
+
+    Box(
+        modifier = modifier
+            .height(50.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .then(borderModifier)
+            .background(backgroundColor)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
+            contentDescription = "Cell Color Mode",
+            tint = Color.Unspecified,
+            modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+@Composable
+private fun ActionKeypadButton(
+    icon: ImageVector,
+    contentDescription: String,
+    isSelected: Boolean,
+    isVisible: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    if (!isVisible) {
+        Box(modifier = modifier.height(50.dp).alpha(0f))
+        return
+    }
+
+    val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
+    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val iconTint = if (isSelected) activeContentColor else colors.keypadButtonContent
+
+    val borderModifier = if (isSelected) {
+        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
+    } else Modifier
+
+    Box(
+        modifier = modifier
+            .height(50.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .then(borderModifier)
+            .background(backgroundColor)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = iconTint,
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+/**
+ * Reserved space for upcoming cell coloring features from Android version.
+ */
+@Composable
+private fun ReservedCellColoringSlot(
+    isVisible: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+
+    if (!isVisible) {
+        Box(modifier = modifier.height(50.dp).alpha(0f))
+        return
+    }
+
+    Box(
+        modifier = modifier
+            .height(50.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .border(
+                1.dp,
+                colors.keypadButtonContent.copy(alpha = 0.15f),
+                RoundedCornerShape(8.dp)
+            )
+            .background(colors.keypadButtonBackground.copy(alpha = 0.2f)),
+        contentAlignment = Alignment.Center
+    ) {
+        // Subtle indicator that this slot is reserved for cell coloring
+        Text(
+            text = "🎨",
+            fontSize = 12.sp,
+            color = colors.keypadButtonContent.copy(alpha = 0.3f),
+            modifier = Modifier.alpha(0.35f)
+        )
     }
 }

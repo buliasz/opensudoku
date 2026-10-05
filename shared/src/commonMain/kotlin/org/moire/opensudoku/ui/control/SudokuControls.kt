@@ -7,8 +7,6 @@
  *
  * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package org.moire.opensudoku.ui.control
@@ -18,16 +16,19 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,13 +43,9 @@ enum class SudokuEditMode {
 
 @Composable
 fun SudokuControls(
-    editMode: SudokuEditMode = SudokuEditMode.VALUE,
     canUndo: Boolean = false,
-    isColoringEnabled: Boolean = true,
     modifier: Modifier = Modifier,
-    onEditModeChanged: (SudokuEditMode) -> Unit = {},
     onUndoClicked: () -> Unit = {},
-    onEraseClicked: () -> Unit = {},
     onHintClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
@@ -56,120 +53,66 @@ fun SudokuControls(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Undo button
-        ControlButton(
-            text = "↶ Undo",
-            enabled = canUndo,
-            modifier = Modifier.weight(1f),
-            onClick = onUndoClicked
-        )
-
-        // Erase button
-        ControlButton(
-            text = "⌫ Erase",
-            modifier = Modifier.weight(1f),
-            onClick = onEraseClicked
-        )
-
-        // Mode: Normal Value
-        val isNormal = editMode == SudokuEditMode.VALUE
-        ControlButton(
-            text = "123",
-            isSelected = isNormal,
-            modifier = Modifier.weight(0.9f),
-            onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
-        )
-
-        // Mode: Corner Note
-        val isCorner = editMode == SudokuEditMode.CORNER_NOTE
-        ControlButton(
-            text = "✎ Note",
-            isSelected = isCorner,
-            modifier = Modifier.weight(1.05f),
-            onClick = {
-                onEditModeChanged(
-                    if (isCorner) SudokuEditMode.VALUE else SudokuEditMode.CORNER_NOTE
+        // Undo button with authentic Android ic_undo icon
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(40.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(
+                    if (canUndo) colors.keypadButtonBackground
+                    else colors.keypadButtonBackground.copy(alpha = 0.35f)
+                )
+                .clickable(enabled = canUndo, onClick = onUndoClicked),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = SudokuIcons.Undo,
+                    contentDescription = "Undo",
+                    tint = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.35f),
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Undo",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.35f)
                 )
             }
-        )
-
-        // Mode: Center Note
-        val isCenter = editMode == SudokuEditMode.CENTER_NOTE
-        ControlButton(
-            text = "• Cent",
-            isSelected = isCenter,
-            modifier = Modifier.weight(1.05f),
-            onClick = {
-                onEditModeChanged(
-                    if (isCenter) SudokuEditMode.VALUE else SudokuEditMode.CENTER_NOTE
-                )
-            }
-        )
-
-        // Mode: Color
-        if (isColoringEnabled) {
-            val isColor = editMode == SudokuEditMode.COLOR
-            ControlButton(
-                text = "🎨 Color",
-                isSelected = isColor,
-                modifier = Modifier.weight(1.1f),
-                onClick = {
-                    onEditModeChanged(
-                        if (isColor) SudokuEditMode.VALUE else SudokuEditMode.COLOR
-                    )
-                }
-            )
         }
 
-        // Hint button
-        ControlButton(
-            text = "💡 Hint",
-            modifier = Modifier.weight(1f),
-            onClick = onHintClicked
-        )
-    }
-}
-
-@Composable
-private fun ControlButton(
-    text: String,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    isSelected: Boolean = false,
-    onClick: () -> Unit = {}
-) {
-    val colors = LocalSudokuColors.current
-
-    val backgroundColor = when {
-        !enabled -> colors.keypadButtonBackground.copy(alpha = 0.3f)
-        isSelected -> colors.activeModeBackground
-        else -> colors.keypadButtonBackground
-    }
-
-    val textColor = when {
-        !enabled -> colors.keypadButtonContent.copy(alpha = 0.35f)
-        isSelected -> if (colors.isDark) Color.White else colors.cellSelectedBorder
-        else -> colors.keypadButtonContent
-    }
-
-    Box(
-        modifier = modifier
-            .height(42.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(backgroundColor)
-            .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            fontSize = 11.sp,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = textColor,
-            maxLines = 1
-        )
+        // Hint button (kept where it already is)
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(40.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(colors.keypadButtonBackground)
+                .clickable(onClick = onHintClicked),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(text = "💡", fontSize = 15.sp)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Hint",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = colors.keypadButtonContent
+                )
+            }
+        }
     }
 }
