@@ -159,11 +159,14 @@ fun OpenSudokuPlayScreen(
                 isPaused = gameState.isPaused,
                 showTime = showTime,
                 showMistakes = showMistakes,
-                inputMethod = gameState.inputMethod,
-                selectedKeypadDigit = gameState.selectedKeypadDigit,
-                onCycleInputMethod = {
-                    val newMode = gameState.cycleInputMethod()
-                    bannerMessage = "Input: ${newMode.shortName}"
+                canUndo = gameState.canUndo && !gameState.isPaused,
+                onUndoClicked = {
+                    if (!gameState.isPaused) {
+                        if (isHapticFeedbackEnabled) {
+                            platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                        }
+                        gameState.undo()
+                    }
                 },
                 onNavigateBack = onNavigateBack,
                 onSettingsClicked = null,
@@ -227,6 +230,19 @@ fun OpenSudokuPlayScreen(
                                     showOptionsMenu = false
                                     val newMode = gameState.cycleInputMethod()
                                     bannerMessage = "Input: ${newMode.shortName}"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("💡  Hint / Next Step") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    if (!gameState.isPaused) {
+                                        if (isHapticFeedbackEnabled) {
+                                            platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                        }
+                                        currentHintLevel = defaultHintLevel
+                                        activeHint = gameState.findNextStepHint(currentHintLevel)
+                                    }
                                 }
                             )
 
@@ -437,15 +453,6 @@ fun OpenSudokuPlayScreen(
                     .padding(bottom = 8.dp)
             ) {
                 SudokuControls(
-                    canUndo = gameState.canUndo && !gameState.isPaused,
-                    onUndoClicked = {
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            gameState.undo()
-                        }
-                    },
                     onHintClicked = {
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
@@ -469,6 +476,7 @@ fun OpenSudokuPlayScreen(
                     isColoringEnabled = isCellColoringEnabled,
                     isDoubleMarksEnabled = true,
                     isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
+                    inputMethod = gameState.inputMethod,
                     onDigitClicked = { digit ->
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
@@ -495,6 +503,15 @@ fun OpenSudokuPlayScreen(
                             } else {
                                 gameState.eraseSelectedCell()
                             }
+                        }
+                    },
+                    onCycleInputMethod = {
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            val newMode = gameState.cycleInputMethod()
+                            bannerMessage = "Input: ${newMode.shortName}"
                         }
                     }
                 )
