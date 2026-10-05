@@ -11,6 +11,7 @@
 
 package org.moire.opensudoku.game.io
 
+import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.currentTimeMillis
@@ -212,6 +213,36 @@ object SudokuImportExport {
                 appendLine()
             }
             appendLine("""  </folder>""")
+            appendLine("""</opensudoku>""")
+        }
+    }
+
+    /**
+     * Exports all folders and puzzles into a single OpenSudoku v3 XML backup document.
+     */
+    fun exportAllToXml(foldersWithGames: List<Pair<FolderInfo, List<SudokuGame>>>): String {
+        return buildString {
+            appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
+            appendLine("""<opensudoku version="3">""")
+            for ((folder, games) in foldersWithGames) {
+                appendLine("""  <folder name="${escapeXml(folder.name)}" created="${folder.created}">""")
+                for (game in games) {
+                    val cellsData = escapeXml(game.board.serialize())
+                    val note = escapeXml(game.userNote)
+                    append("""    <game created="${game.created}" """)
+                    append("""state="${game.state}" """)
+                    append("""time="${game.playingDuration}" """)
+                    append("""mistake_counter="${game.mistakeCounter ?: 0}" """)
+                    append("""hint_usage="${game.hintUsage ?: 0}" """)
+                    append("""last_played="${game.lastPlayed}" """)
+                    append("""cells_data="$cellsData" """)
+                    append("""user_note="$note" """)
+                    append("""rating_level="${game.ratingLevel}" """)
+                    append("""rating_value="${game.ratingValue}" />""")
+                    appendLine()
+                }
+                appendLine("""  </folder>""")
+            }
             appendLine("""</opensudoku>""")
         }
     }

@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,6 +72,7 @@ fun FolderListScreen(
     onDeleteFolder: (Long) -> Unit = {},
     onResetFolder: (Long) -> Unit = {},
     onExportFolder: (Long, String) -> Unit = { _, _ -> },
+    onExportAllFolders: (() -> Unit)? = null,
     onImportPuzzles: (Long?) -> Unit = {},
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
@@ -182,6 +184,19 @@ fun FolderListScreen(
                     ) {
                         Text(text = "📥", fontSize = 16.sp)
                     }
+
+                    // Export All Button
+                    if (onExportAllFolders != null) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { onExportAllFolders() }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(text = "📤", fontSize = 16.sp)
+                        }
+                    }
                 }
             )
         }
@@ -234,6 +249,55 @@ fun FolderListScreen(
                         onExport = { onExportFolder(folder.id, folder.name) },
                         onImport = { onImportPuzzles(folder.id) }
                     )
+                }
+
+                item {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "🌐  Community Puzzle Sources",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        color = colors.cellSelectedBorder,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+                    )
+                }
+
+                item {
+                    val uriHandler = LocalUriHandler.current
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CommunitySourceCard(
+                            icon = "🌐",
+                            title = "OpenSudoku Official Website",
+                            subtitle = "Download puzzle packs or generate custom boards",
+                            onClick = {
+                                try {
+                                    uriHandler.openUri("https://opensudoku.moire.org/")
+                                } catch (_: Exception) {}
+                            }
+                        )
+
+                        CommunitySourceCard(
+                            icon = "📦",
+                            title = "Sudoku Exchange Puzzle Bank",
+                            subtitle = "Thousands of rated puzzles (Easy to Evil)",
+                            onClick = {
+                                try {
+                                    uriHandler.openUri("https://github.com/grantm/sudoku-exchange-puzzle-bank")
+                                } catch (_: Exception) {}
+                            }
+                        )
+
+                        CommunitySourceCard(
+                            icon = "🧩",
+                            title = "SudoCue Daily & Practice Packs",
+                            subtitle = "Classic archives and advanced solving techniques",
+                            onClick = {
+                                try {
+                                    uriHandler.openUri("https://www.sudocue.net/download.php")
+                                } catch (_: Exception) {}
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -508,6 +572,58 @@ private fun FolderCard(
                     .clip(RoundedCornerShape(3.dp)),
                 color = colors.cellSelectedBorder,
                 trackColor = colors.background
+            )
+        }
+    }
+}
+
+@Composable
+private fun CommunitySourceCard(
+    icon: String,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.keypadButtonBackground)
+            .clickable(onClick = onClick)
+            .padding(14.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(text = icon, fontSize = 24.sp)
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(
+                        text = title,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        color = colors.textGivenValue
+                    )
+                    Text(
+                        text = subtitle,
+                        fontSize = 12.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+                }
+            }
+            Text(
+                text = "↗",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.cellSelectedBorder,
+                modifier = Modifier.padding(start = 8.dp)
             )
         }
     }

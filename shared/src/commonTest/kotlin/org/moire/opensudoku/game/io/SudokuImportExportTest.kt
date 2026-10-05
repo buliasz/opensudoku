@@ -91,4 +91,34 @@ class SudokuImportExportTest {
         SudokuImportExport.parse("   ") shouldHaveSize 0
         SudokuImportExport.parse("short string") shouldHaveSize 0
     }
+
+    @Test
+    fun exportAllToXmlTest() {
+        val (board1, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val (board2, _) = SudokuBoard.deserialize(sampleSdm2, false)
+
+        val folder1 = org.moire.opensudoku.game.FolderInfo(id = 1L, name = "Folder A", created = 1000L)
+        val folder2 = org.moire.opensudoku.game.FolderInfo(id = 2L, name = "Folder B", created = 2000L)
+
+        val game1 = SudokuGame(board1).apply { userNote = "Note 1" }
+        val game2 = SudokuGame(board2).apply { userNote = "Note 2" }
+
+        val backupXml = SudokuImportExport.exportAllToXml(
+            listOf(
+                folder1 to listOf(game1),
+                folder2 to listOf(game2)
+            )
+        )
+
+        backupXml.contains("""<folder name="Folder A"""") shouldBe true
+        backupXml.contains("""<folder name="Folder B"""") shouldBe true
+
+        // Verify roundtrip parsing
+        val parsed = SudokuImportExport.parse(backupXml)
+        parsed shouldHaveSize 2
+        parsed[0].folderName shouldBe "Folder A"
+        parsed[0].userNote shouldBe "Note 1"
+        parsed[1].folderName shouldBe "Folder B"
+        parsed[1].userNote shouldBe "Note 2"
+    }
 }
