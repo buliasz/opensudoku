@@ -20,19 +20,45 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
+fun resolveSudokuColors(darkTheme: Boolean, themeVariant: String = ""): SudokuColorScheme {
+    val normalized = themeVariant.trim().lowercase()
+    return if (darkTheme) {
+        when (normalized) {
+            "amoled" -> AmoledSudokuColors
+            "espresso" -> EspressoSudokuColors
+            "honey_bee", "honeybee" -> HoneyBeeSudokuColors
+            "midnight_blue", "midnightblue" -> MidnightBlueSudokuColors
+            "forest" -> ForestSudokuColors
+            "ruby" -> RubySudokuColors
+            "paper_dark", "paper" -> PaperDarkSudokuColors
+            "graph_paper_dark", "graph_paper", "graphpaper" -> GraphPaperDarkSudokuColors
+            "high_contrast_dark", "high_contrast", "highcontrast" -> HighContrastDarkSudokuColors
+            "dark", "dark_gray" -> DarkSudokuColors
+            else -> AmoledSudokuColors
+        }
+    } else {
+        when (normalized) {
+            "opensudoku", "classic", "default", "light" -> LightSudokuColors
+            "latte" -> LatteSudokuColors
+            "sunrise" -> SunriseSudokuColors
+            "crystal" -> CrystalSudokuColors
+            "emerald" -> EmeraldSudokuColors
+            "amethyst" -> AmethystSudokuColors
+            "paper_light", "paper" -> PaperSudokuColors
+            "graph_paper_light", "graph_paper", "graphpaper" -> GraphPaperLightSudokuColors
+            "high_contrast_light", "high_contrast", "highcontrast" -> HighContrastSudokuColors
+            else -> LightSudokuColors
+        }
+    }
+}
+
 @Composable
 fun OpenSudokuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     themeVariant: String = "opensudoku",
     content: @Composable () -> Unit
 ) {
-    val sudokuColors = when {
-        darkTheme && themeVariant == "amoled" -> AmoledSudokuColors
-        darkTheme -> DarkSudokuColors
-        themeVariant == "paper" -> PaperSudokuColors
-        themeVariant == "high_contrast" -> HighContrastSudokuColors
-        else -> LightSudokuColors
-    }
+    val sudokuColors = resolveSudokuColors(darkTheme = darkTheme, themeVariant = themeVariant)
     val materialColors = if (darkTheme) {
         darkColorScheme(
             primary = sudokuColors.cellSelectedBorder,
