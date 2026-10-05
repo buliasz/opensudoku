@@ -331,5 +331,19 @@ class SudokuGameStateTest {
         gameState.selectCell(0, 1) // given cell (value 5)
         gameState.setCellColor(2)
         gameState.selectedCell?.color shouldBe 0
+
+        // Color input mode via inputDigit
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.COLOR
+        gameState.inputDigit(5)
+        gameState.selectedCell?.color shouldBe 5
+
+        // Erase in COLOR mode clears color
+        gameState.eraseSelectedCell()
+        gameState.selectedCell?.color shouldBe 0
+
+        // Undo restores previous color
+        gameState.undo()
+        gameState.selectedCell?.color shouldBe 5
     }
 }

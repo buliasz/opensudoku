@@ -36,13 +36,15 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 enum class SudokuEditMode {
     VALUE,
     CORNER_NOTE,
-    CENTER_NOTE
+    CENTER_NOTE,
+    COLOR
 }
 
 @Composable
 fun SudokuControls(
     editMode: SudokuEditMode = SudokuEditMode.VALUE,
     canUndo: Boolean = false,
+    isColoringEnabled: Boolean = true,
     modifier: Modifier = Modifier,
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
     onUndoClicked: () -> Unit = {},
@@ -54,8 +56,8 @@ fun SudokuControls(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = 4.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Undo button
@@ -78,16 +80,16 @@ fun SudokuControls(
         ControlButton(
             text = "123",
             isSelected = isNormal,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(0.9f),
             onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
         )
 
         // Mode: Corner Note
         val isCorner = editMode == SudokuEditMode.CORNER_NOTE
         ControlButton(
-            text = "✎ Corner",
+            text = "✎ Note",
             isSelected = isCorner,
-            modifier = Modifier.weight(1.1f),
+            modifier = Modifier.weight(1.05f),
             onClick = {
                 onEditModeChanged(
                     if (isCorner) SudokuEditMode.VALUE else SudokuEditMode.CORNER_NOTE
@@ -98,15 +100,30 @@ fun SudokuControls(
         // Mode: Center Note
         val isCenter = editMode == SudokuEditMode.CENTER_NOTE
         ControlButton(
-            text = "• Center",
+            text = "• Cent",
             isSelected = isCenter,
-            modifier = Modifier.weight(1.1f),
+            modifier = Modifier.weight(1.05f),
             onClick = {
                 onEditModeChanged(
                     if (isCenter) SudokuEditMode.VALUE else SudokuEditMode.CENTER_NOTE
                 )
             }
         )
+
+        // Mode: Color
+        if (isColoringEnabled) {
+            val isColor = editMode == SudokuEditMode.COLOR
+            ControlButton(
+                text = "🎨 Color",
+                isSelected = isColor,
+                modifier = Modifier.weight(1.1f),
+                onClick = {
+                    onEditModeChanged(
+                        if (isColor) SudokuEditMode.VALUE else SudokuEditMode.COLOR
+                    )
+                }
+            )
+        }
 
         // Hint button
         ControlButton(
@@ -149,9 +166,10 @@ private fun ControlButton(
     ) {
         Text(
             text = text,
-            fontSize = 13.sp,
+            fontSize = 11.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = textColor
+            color = textColor,
+            maxLines = 1
         )
     }
 }

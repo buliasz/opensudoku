@@ -129,6 +129,9 @@ fun SettingsScreen(
     var randomOnlyWithHints by remember {
         mutableStateOf(settingsRepository?.randomOnlyWithHints ?: false)
     }
+    var isCellColoringEnabled by remember {
+        mutableStateOf(settingsRepository?.isBackgroundColorEnabled ?: true)
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -274,6 +277,18 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         removeMarksOnInput = checked
                         settingsRepository?.isRemoveMarksOnInput = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Cell Background Coloring",
+                    subtitle = "Enable 9-color pastel palette for cell marking and advanced solving techniques",
+                    checked = isCellColoringEnabled,
+                    onCheckedChange = { checked ->
+                        isCellColoringEnabled = checked
+                        settingsRepository?.isBackgroundColorEnabled = checked
                     }
                 )
             }

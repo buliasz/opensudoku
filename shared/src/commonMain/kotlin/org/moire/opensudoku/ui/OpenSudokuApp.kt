@@ -458,6 +458,7 @@ private fun PlayScreenContainer(
     val isHapticEnabled = settingsRepository?.isHapticFeedbackEnabled ?: true
     val screenBorderSize = settingsRepository?.screenBorderSize ?: 0
     val defaultHintLevel = settingsRepository?.defaultHintLevel ?: org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1
+    val isCellColoringEnabled = settingsRepository?.isBackgroundColorEnabled ?: true
 
     OpenSudokuPlayScreen(
         gameState = gameState,
@@ -468,6 +469,7 @@ private fun PlayScreenContainer(
         isHapticFeedbackEnabled = isHapticEnabled,
         screenBorderSize = screenBorderSize,
         defaultHintLevel = defaultHintLevel,
+        isCellColoringEnabled = isCellColoringEnabled,
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)
