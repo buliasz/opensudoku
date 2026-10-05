@@ -175,6 +175,15 @@ fun OpenSudokuApp(
                         val xml = SudokuImportExport.exportToXml(folderName, folderPuzzles)
                         clipboardManager.setText(AnnotatedString(xml))
                     },
+                    onExportAllFolders = {
+                        val allFolders = repository?.getFolderList() ?: emptyList()
+                        val foldersWithGames = allFolders.map { folder ->
+                            val games = repository?.getPuzzlesForFolder(folder.id) ?: emptyList()
+                            folder to games
+                        }
+                        val xml = SudokuImportExport.exportAllToXml(foldersWithGames)
+                        clipboardManager.setText(AnnotatedString(xml))
+                    },
                     onImportPuzzles = { folderId ->
                         importTargetFolderId = folderId
                         showImportDialog = true
