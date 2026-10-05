@@ -30,7 +30,7 @@ import platform.UniformTypeIdentifiers.UTType
 import platform.darwin.NSObject
 
 private class DocumentPickerDelegate(
-    private val onFileRead: (String) -> Unit
+    private val onFileRead: (String?, String) -> Unit
 ) : NSObject(), UIDocumentPickerDelegateProtocol {
 
     override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) {
@@ -46,11 +46,12 @@ private class DocumentPickerDelegate(
     private fun readFileFromUrl(url: NSURL) {
         val hasAccess = url.startAccessingSecurityScopedResource()
         try {
+            val fileName = url.lastPathComponent
             val data = NSData.dataWithContentsOfURL(url)
             if (data != null) {
                 val nsString = NSString.create(data = data, encoding = NSUTF8StringEncoding)
                 if (nsString != null) {
-                    onFileRead(nsString.toString())
+                    onFileRead(fileName, nsString.toString())
                 }
             }
         } finally {
@@ -64,7 +65,7 @@ private class DocumentPickerDelegate(
 class IosPlatformDocumentPicker : PlatformDocumentPicker {
     private var activeDelegate: DocumentPickerDelegate? = null
 
-    override fun pickDocument(onFileRead: (content: String) -> Unit) {
+    override fun pickDocument(onFileRead: (fileName: String?, content: String) -> Unit) {
         val delegate = DocumentPickerDelegate(onFileRead)
         activeDelegate = delegate
 

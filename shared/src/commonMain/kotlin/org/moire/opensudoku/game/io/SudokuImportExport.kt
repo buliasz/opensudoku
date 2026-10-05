@@ -19,17 +19,81 @@ import org.moire.opensudoku.game.suid.SuidGenerator3F
 
 data class ParsedPuzzle(
     val folderName: String? = null,
-    val board: SudokuBoard,
+    val originalValues: String,
+    private var _board: SudokuBoard? = null,
     val created: Long = currentTimeMillis(),
     val state: Int = SudokuGame.GAME_STATE_NOT_STARTED,
     val time: Long = 0L,
     val mistakeCounter: Int? = null,
     val hintUsage: Int? = null,
     val lastPlayed: Long = 0L,
+    val cellsData: String? = null,
+    val commandStack: String? = null,
     val userNote: String = "",
     val ratingLevel: Int = 0,
-    val ratingValue: Int = 0
+    val ratingValue: Int = 0,
+    val suid: String? = null,
+    val solution: String? = null,
+    val ratingStrategies: String? = null,
+    val ratingVersion: Int = 0
 ) {
+    val board: SudokuBoard
+        get() {
+            var b = _board
+            if (b == null) {
+                b = if (!cellsData.isNullOrEmpty()) {
+                    try {
+                        SudokuBoard.deserialize(cellsData, false).first
+                    } catch (_: Exception) {
+                        SudokuBoard.fromString(originalValues, false)
+                    }
+                } else {
+                    SudokuBoard.fromString(originalValues, false)
+                }
+                _board = b
+            }
+            return b
+        }
+
+    constructor(
+        board: SudokuBoard,
+        folderName: String? = null,
+        created: Long = currentTimeMillis(),
+        state: Int = SudokuGame.GAME_STATE_NOT_STARTED,
+        time: Long = 0L,
+        mistakeCounter: Int? = null,
+        hintUsage: Int? = null,
+        lastPlayed: Long = 0L,
+        cellsData: String? = null,
+        commandStack: String? = null,
+        userNote: String = "",
+        ratingLevel: Int = 0,
+        ratingValue: Int = 0,
+        suid: String? = null,
+        solution: String? = null,
+        ratingStrategies: String? = null,
+        ratingVersion: Int = 0
+    ) : this(
+        folderName = folderName,
+        originalValues = board.originalValues,
+        _board = board,
+        created = created,
+        state = state,
+        time = time,
+        mistakeCounter = mistakeCounter,
+        hintUsage = hintUsage,
+        lastPlayed = lastPlayed,
+        cellsData = cellsData ?: board.serialize(),
+        commandStack = commandStack,
+        userNote = userNote,
+        ratingLevel = ratingLevel,
+        ratingValue = ratingValue,
+        suid = suid,
+        solution = solution,
+        ratingStrategies = ratingStrategies,
+        ratingVersion = ratingVersion
+    )
+
     fun toSudokuGame(targetFolderId: Long): SudokuGame {
         return SudokuGame(board).apply {
             this.folderId = targetFolderId
@@ -42,6 +106,8 @@ data class ParsedPuzzle(
             this.userNote = this@ParsedPuzzle.userNote
             this.ratingLevel = this@ParsedPuzzle.ratingLevel
             this.ratingValue = this@ParsedPuzzle.ratingValue
+            this.suid = this@ParsedPuzzle.suid
+            this.solution = this@ParsedPuzzle.solution
         }
     }
 }
@@ -128,29 +194,40 @@ object SudokuImportExport {
 
     private fun createParsedPuzzleFromAttributes(attrs: Map<String, String>, folderName: String?): ParsedPuzzle? {
         val cellsData = attrs["cells_data"] ?: attrs["data"] ?: return null
-        val board = try {
-            val (deserializedBoard, _) = SudokuBoard.deserialize(cellsData, false)
-            deserializedBoard
-        } catch (_: Exception) {
+        val originalValues = attrs["original_values"]
+        val orig = if (!originalValues.isNullOrBlank() && originalValues.length >= 81) {
+            originalValues
+        } else {
             try {
-                SudokuBoard.fromString(cellsData, false)
+                SudokuBoard.fromString(cellsData, false).originalValues
             } catch (_: Exception) {
-                return null
+                try {
+                    val (deserializedBoard, _) = SudokuBoard.deserialize(cellsData, false)
+                    deserializedBoard.originalValues
+                } catch (_: Exception) {
+                    return null
+                }
             }
         }
 
         return ParsedPuzzle(
             folderName = folderName,
-            board = board,
+            originalValues = orig,
             created = attrs["created"]?.toLongOrNull() ?: currentTimeMillis(),
             state = attrs["state"]?.toIntOrNull() ?: SudokuGame.GAME_STATE_NOT_STARTED,
             time = attrs["time"]?.toLongOrNull() ?: 0L,
             mistakeCounter = attrs["mistake_counter"]?.toIntOrNull(),
             hintUsage = attrs["hint_usage"]?.toIntOrNull(),
             lastPlayed = attrs["last_played"]?.toLongOrNull() ?: 0L,
+            cellsData = cellsData,
+            commandStack = attrs["command_stack"],
             userNote = attrs["user_note"] ?: "",
             ratingLevel = attrs["rating_level"]?.toIntOrNull() ?: 0,
-            ratingValue = attrs["rating_value"]?.toIntOrNull() ?: 0
+            ratingValue = attrs["rating_value"]?.toIntOrNull() ?: 0,
+            suid = attrs["suid"],
+            solution = attrs["solution"],
+            ratingStrategies = attrs["rating_strategies"],
+            ratingVersion = attrs["rating_version"]?.toIntOrNull() ?: 0
         )
     }
 
@@ -164,26 +241,100 @@ object SudokuImportExport {
         }
     }
 
+    private val whitespaceRegex = Regex("""\s+""")
+
+    private fun isValid81(str: String): Boolean {
+        if (str.length != 81) return false
+        for (i in 0 until 81) {
+            val c = str[i]
+            if (c !in '0'..'9' && c != '.') return false
+        }
+        return true
+    }
+
+    private fun findContiguous81(str: String): String? {
+        var count = 0
+        var start = -1
+        for (i in str.indices) {
+            val c = str[i]
+            if (c in '0'..'9' || c == '.') {
+                if (count == 0) start = i
+                count++
+                if (count == 81) {
+                    return str.substring(start, start + 81)
+                }
+            } else {
+                count = 0
+                start = -1
+            }
+        }
+        return null
+    }
+
     private fun parsePlainTextOrSdm(text: String): List<ParsedPuzzle> {
         val results = mutableListOf<ParsedPuzzle>()
-        for (line in text.lines()) {
-            val clean = line.trim()
-            if (clean.length < 81) continue
+        var lineIndex = 0
 
-            // Find 81 characters of digits and/or dots
-            var candidate = ""
-            for (ch in clean) {
-                if (ch.isDigit() || ch == '.') {
-                    candidate += ch
-                    if (candidate.length == 81) break
+        text.lineSequence().forEach { line ->
+            val clean = line.trim()
+            if (clean.length < 81) return@forEach
+
+            // 1. Direct 81-char SDM check (fast path)
+            if (clean.length == 81 && isValid81(clean)) {
+                lineIndex++
+                results.add(
+                    ParsedPuzzle(
+                        originalValues = clean.replace('.', '0'),
+                        userNote = "#$lineIndex"
+                    )
+                )
+                return@forEach
+            }
+
+            // 2. Whitespace-separated tokens (SEPB: "<hash> <81-digits> <rating>", or SDM with index)
+            val tokens = clean.split(whitespaceRegex)
+            var puzzleStr: String? = null
+            var note: String? = null
+            var ratingVal = 0
+
+            for (i in tokens.indices) {
+                val token = tokens[i]
+                if (token.length == 81 && isValid81(token)) {
+                    puzzleStr = token.replace('.', '0')
+                    if (i > 0) {
+                        note = "#${tokens[0]}"
+                    }
+                    if (i + 1 < tokens.size) {
+                        val ratingFloat = tokens[i + 1].toFloatOrNull()
+                        if (ratingFloat != null) {
+                            ratingVal = (ratingFloat * 10).toInt()
+                        }
+                    }
+                    break
                 }
             }
 
-            if (candidate.length == 81) {
-                try {
-                    val board = SudokuBoard.fromString(candidate, false)
-                    results.add(ParsedPuzzle(board = board))
-                } catch (_: Exception) {}
+            if (puzzleStr != null) {
+                lineIndex++
+                results.add(
+                    ParsedPuzzle(
+                        originalValues = puzzleStr,
+                        userNote = note ?: "#$lineIndex",
+                        ratingValue = ratingVal
+                    )
+                )
+            } else {
+                // 3. Fallback: search for 81 contiguous puzzle characters
+                val extracted = findContiguous81(clean)
+                if (extracted != null) {
+                    lineIndex++
+                    results.add(
+                        ParsedPuzzle(
+                            originalValues = extracted.replace('.', '0'),
+                            userNote = "#$lineIndex"
+                        )
+                    )
+                }
             }
         }
         return results

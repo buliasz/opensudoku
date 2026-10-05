@@ -227,4 +227,99 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         }
         return filtered.shuffled().firstOrNull()?._id
     }
+
+    override fun batchInsertPuzzles(
+        targetFolderId: Long,
+        puzzles: List<org.moire.opensudoku.game.io.ParsedPuzzle>,
+        onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)?,
+        isCancelled: () -> Boolean
+    ): ImportResult {
+        if (puzzles.isEmpty()) {
+            return ImportResult(
+                totalProcessed = 0,
+                importedCount = 0,
+                duplicatesCount = 0,
+                isCancelled = false,
+                affectedFolderIds = emptySet()
+            )
+        }
+
+        val folderCache = mutableMapOf<String, Long>()
+        val existingValues = HashSet<String>()
+        val existingList = puzzleQueries.selectOriginalValuesForFolder(targetFolderId).executeAsList()
+        existingValues.addAll(existingList)
+
+        var processed = 0
+        var imported = 0
+        var duplicates = 0
+        var cancelled = false
+        val affectedFolders = mutableSetOf<Long>()
+        val total = puzzles.size
+        val chunkSize = 500
+
+        for (chunk in puzzles.chunked(chunkSize)) {
+            if (isCancelled()) {
+                cancelled = true
+                break
+            }
+            database.transaction {
+                for (puzzle in chunk) {
+                    if (isCancelled()) {
+                        cancelled = true
+                        break
+                    }
+                    val orig = puzzle.originalValues
+                    val folderId = if (!puzzle.folderName.isNullOrBlank()) {
+                        folderCache.getOrPut(puzzle.folderName) {
+                            val f = insertFolder(puzzle.folderName)
+                            val folderExisting = puzzleQueries.selectOriginalValuesForFolder(f.id).executeAsList()
+                            existingValues.addAll(folderExisting)
+                            f.id
+                        }
+                    } else {
+                        targetFolderId
+                    }
+
+                    if (existingValues.contains(orig)) {
+                        duplicates++
+                    } else {
+                        existingValues.add(orig)
+                        affectedFolders.add(folderId)
+
+                        puzzleQueries.insertPuzzle(
+                            folder_id = folderId,
+                            created = puzzle.created,
+                            state = puzzle.state.toLong(),
+                            time = puzzle.time,
+                            mistake_counter = puzzle.mistakeCounter?.toLong(),
+                            hint_usage = puzzle.hintUsage?.toLong(),
+                            last_played = puzzle.lastPlayed,
+                            original_values = orig,
+                            cells_data = puzzle.cellsData,
+                            command_stack = puzzle.commandStack,
+                            user_note = puzzle.userNote,
+                            rating_level = puzzle.ratingLevel.toLong(),
+                            rating_value = puzzle.ratingValue.toLong(),
+                            suid = puzzle.suid,
+                            solution = puzzle.solution,
+                            rating_strategies = puzzle.ratingStrategies,
+                            rating_version = puzzle.ratingVersion.toLong()
+                        )
+                        imported++
+                    }
+                    processed++
+                }
+            }
+            onProgress?.invoke(processed, total, imported, duplicates)
+            if (cancelled) break
+        }
+
+        return ImportResult(
+            totalProcessed = processed,
+            importedCount = imported,
+            duplicatesCount = duplicates,
+            isCancelled = cancelled,
+            affectedFolderIds = affectedFolders
+        )
+    }
 }

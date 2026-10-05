@@ -34,6 +34,12 @@ SELECT * FROM puzzles WHERE original_values = :originalValues LIMIT 1;
 selectByFolderId:
 SELECT * FROM puzzles WHERE folder_id = :folderId ORDER BY _id ASC;
 
+selectOriginalValuesForFolder:
+SELECT original_values FROM puzzles WHERE folder_id = :folderId;
+
+selectAllOriginalValues:
+SELECT original_values FROM puzzles;
+
 countPuzzlesByStateForFolder:
 SELECT state, COUNT(*) AS count FROM puzzles WHERE folder_id = :folderId GROUP BY state;
 

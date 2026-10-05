@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 
 class AndroidPlatformDocumentPicker : PlatformDocumentPicker {
-    override fun pickDocument(onFileRead: (content: String) -> Unit) {
+    override fun pickDocument(onFileRead: (fileName: String?, content: String) -> Unit) {
         // Android users use native activities or clipboard pasting
     }
 }
