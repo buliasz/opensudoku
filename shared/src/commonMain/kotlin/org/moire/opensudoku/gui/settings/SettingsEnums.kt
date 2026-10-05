@@ -76,9 +76,9 @@ enum class DoubleMarksMode {
 }
 
 enum class InputMethodMode(val id: Int, val title: String, val shortName: String) {
-    CONTROL_PANEL(0, "Cell-First (Control Panel)", "Cell-First"),
+    CONTROL_PANEL(0, "Cell-First (Select on Tap)", "Cell-First"),
     INSERT_ON_TAP(1, "Digit-First (Insert on Tap)", "Digit-First"),
-    POPUP_DIAL(2, "Popup Dial (Cell Popup)", "Popup Dial");
+    POPUP_DIAL(2, "Popup (Pop-up on Tap)", "Popup");
 
     fun next(): InputMethodMode = when (this) {
         CONTROL_PANEL -> INSERT_ON_TAP
