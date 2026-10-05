@@ -150,6 +150,10 @@ class SudokuGameState(
                                 val newMarks = cell.secondaryMarks.toggleNumber(selectedKeypadDigit)
                                 game.setCellSecondaryMarks(cell, newMarks, isManual = true)
                             }
+                            SudokuEditMode.COLOR -> {
+                                setCellColor(selectedKeypadDigit)
+                                return
+                            }
                         }
                         boardVersion++
                         isCompleted = game.board.isSolved
@@ -208,6 +212,10 @@ class SudokuGameState(
                 val newMarks = cell.secondaryMarks.toggleNumber(digit)
                 game.setCellSecondaryMarks(cell, newMarks, isManual = true)
             }
+            SudokuEditMode.COLOR -> {
+                setCellColor(digit)
+                return
+            }
         }
         boardVersion++
         isCompleted = game.board.isSolved
@@ -217,6 +225,15 @@ class SudokuGameState(
     fun eraseSelectedCell() {
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
+
+        if (editMode == SudokuEditMode.COLOR) {
+            if (cell.color != 0) {
+                game.setCellColor(cell, 0, isManual = true)
+                boardVersion++
+                onStateChanged?.invoke()
+            }
+            return
+        }
 
         if (cell.value != 0) {
             game.setCellValue(cell, 0, isManual = true)
@@ -299,9 +316,9 @@ class SudokuGameState(
 
     fun setCellColor(colorIndex: Int) {
         val cell = selectedCell ?: return
-        if (cell.isEditable) {
+        if (cell.isEditable || game.board.isEditMode) {
             val newColor = if (cell.color == colorIndex) 0 else colorIndex
-            cell.color = newColor
+            game.setCellColor(cell, newColor, isManual = true)
             boardVersion++
             onStateChanged?.invoke()
         }

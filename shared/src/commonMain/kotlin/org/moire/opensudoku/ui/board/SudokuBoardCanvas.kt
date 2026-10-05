@@ -84,6 +84,7 @@ fun SudokuBoardCanvas(
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     doubleMarksMode: DoubleMarksMode = DoubleMarksMode.WITH_CORNER,
     isEvenBoxColoringEnabled: Boolean = true,
+    isBackgroundColorEnabled: Boolean = true,
     modifier: Modifier = Modifier,
     onCellClicked: (row: Int, col: Int) -> Unit = { _, _ -> }
 ) {
@@ -127,7 +128,7 @@ fun SudokuBoardCanvas(
                 val isSameValue = shouldHighlightSameValue(cell, highlightedValue, sameValueHighlightMode)
                 val isSameMark = shouldHighlightSameMark(cell, highlightedValue, sameValueHighlightMode, doubleMarksMode)
 
-                val cellTint = getCellTintColor(cell.color, colors.isDark)
+                val cellTint = if (isBackgroundColorEnabled) getCellTintColor(cell.color, colors.isDark) else null
                 val backgroundColor = when {
                     isInvalid -> colors.cellInvalidBackground
                     cell.hintHighlight == HintHighlight.TARGET -> colors.cellSelectedBorder.copy(alpha = 0.35f)
