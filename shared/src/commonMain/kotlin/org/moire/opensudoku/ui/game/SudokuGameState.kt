@@ -58,7 +58,7 @@ class SudokuGameState(
 
     val highlightedValue: Int
         get() {
-            return if (inputMethod == InputMethodMode.INSERT_ON_TAP && selectedKeypadDigit > 0) {
+            return if ((inputMethod == InputMethodMode.INSERT_ON_TAP || inputMethod == InputMethodMode.POPUP_DIAL) && selectedKeypadDigit > 0) {
                 selectedKeypadDigit
             } else {
                 selectedCell?.value ?: 0
@@ -167,6 +167,8 @@ class SudokuGameState(
                 selectCell(row, col)
                 if (cell.isEditable || game.board.isEditMode) {
                     showPopupDial = true
+                } else if (cell.value != 0) {
+                    selectedKeypadDigit = cell.value
                 }
             }
         }
@@ -182,16 +184,14 @@ class SudokuGameState(
                 selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
             }
             InputMethodMode.POPUP_DIAL -> {
-                inputDigit(digit)
+                selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
             }
         }
     }
 
     fun cycleInputMethod(): InputMethodMode {
         inputMethod = inputMethod.next()
-        if (inputMethod != InputMethodMode.INSERT_ON_TAP) {
-            selectedKeypadDigit = 0
-        }
+        selectedKeypadDigit = 0
         return inputMethod
     }
 

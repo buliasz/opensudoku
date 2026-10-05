@@ -310,7 +310,7 @@ fun SettingsScreen(
                     options = listOf(
                         InputMethodMode.CONTROL_PANEL to "Cell-First",
                         InputMethodMode.INSERT_ON_TAP to "Digit-First",
-                        InputMethodMode.POPUP_DIAL to "Popup Dial"
+                        InputMethodMode.POPUP_DIAL to "Popup"
                     ),
                     selected = activeInputMethod,
                     onSelectedChange = { newMode ->
