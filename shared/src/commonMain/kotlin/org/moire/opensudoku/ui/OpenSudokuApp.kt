@@ -127,7 +127,8 @@ fun OpenSudokuApp(
         when (val screen = navController.currentScreen) {
             is Screen.Title -> {
                 val lastPuzzleId = settingsRepository?.lastGamePuzzleId ?: 0L
-                val hasResumePuzzle = lastPuzzleId > 0L && repository?.getPuzzle(lastPuzzleId) != null
+                val lastPuzzle = if (lastPuzzleId > 0L) repository?.getPuzzle(lastPuzzleId) else null
+                val hasResumePuzzle = lastPuzzle != null && lastPuzzle.state != SudokuGame.GAME_STATE_COMPLETED
 
                 TitleScreen(
                     hasResumePuzzle = hasResumePuzzle,
