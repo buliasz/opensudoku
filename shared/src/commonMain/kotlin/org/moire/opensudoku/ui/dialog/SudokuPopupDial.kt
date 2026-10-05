@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -51,6 +52,7 @@ fun SudokuPopupDial(
     editMode: SudokuEditMode,
     digitsPlacedCount: Map<Int, Int> = emptyMap(),
     showDigitCount: Boolean = false,
+    isColoringEnabled: Boolean = true,
     onDismiss: () -> Unit,
     onDigitSelected: (Int) -> Unit,
     onEditModeChanged: (SudokuEditMode) -> Unit,
@@ -95,7 +97,7 @@ fun SudokuPopupDial(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Mode Selector Bar (Value, Corner Notes, Center Notes)
+                // Mode Selector Bar (Value, Corner Notes, Center Notes, Color)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -105,7 +107,7 @@ fun SudokuPopupDial(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     DialModeTab(
-                        title = "123 Value",
+                        title = "123",
                         selected = editMode == SudokuEditMode.VALUE,
                         onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
                     )
@@ -115,10 +117,17 @@ fun SudokuPopupDial(
                         onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
                     )
                     DialModeTab(
-                        title = "• Center",
+                        title = "• Cent",
                         selected = editMode == SudokuEditMode.CENTER_NOTE,
                         onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
                     )
+                    if (isColoringEnabled) {
+                        DialModeTab(
+                            title = "🎨 Color",
+                            selected = editMode == SudokuEditMode.COLOR,
+                            onClick = { onEditModeChanged(SudokuEditMode.COLOR) }
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -135,15 +144,18 @@ fun SudokuPopupDial(
                                 SudokuEditMode.VALUE -> cell.value == digit
                                 SudokuEditMode.CORNER_NOTE -> cell.primaryMarks.hasNumber(digit)
                                 SudokuEditMode.CENTER_NOTE -> cell.secondaryMarks.hasNumber(digit)
+                                SudokuEditMode.COLOR -> cell.color == digit
                             }
                             val placed = digitsPlacedCount[digit] ?: 0
-                            val isCompleted = placed >= 9
+                            val isCompleted = placed >= 9 && editMode != SudokuEditMode.COLOR
+                            val colorTint = if (editMode == SudokuEditMode.COLOR) getCellTintColor(digit, colors.isDark) else null
 
                             DialButton(
                                 digit = digit,
                                 isSelected = isSelected,
                                 isCompleted = isCompleted,
-                                remainingCount = if (showDigitCount) 9 - placed else null,
+                                remainingCount = if (showDigitCount && editMode != SudokuEditMode.COLOR) 9 - placed else null,
+                                colorTint = colorTint,
                                 onClick = { onDigitSelected(digit) }
                             )
                         }
@@ -222,24 +234,27 @@ private fun DialButton(
     isSelected: Boolean,
     isCompleted: Boolean,
     remainingCount: Int?,
+    colorTint: Color? = null,
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
 
     val bg = when {
+        colorTint != null -> colorTint
         isSelected -> colors.activeModeBackground
         isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
         else -> colors.keypadButtonBackground
     }
 
     val textColor = when {
+        colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
         isSelected -> if (colors.isDark) Color.White else colors.cellSelectedBorder
         isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
 
     val borderModifier = if (isSelected) {
-        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(10.dp))
+        Modifier.border(2.5.dp, colors.cellSelectedBorder, RoundedCornerShape(10.dp))
     } else Modifier
 
     Box(

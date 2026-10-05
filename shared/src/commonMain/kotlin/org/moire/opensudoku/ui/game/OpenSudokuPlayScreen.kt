@@ -86,6 +86,7 @@ fun OpenSudokuPlayScreen(
     isHapticFeedbackEnabled: Boolean = true,
     screenBorderSize: Int = 0,
     defaultHintLevel: HintLevels = HintLevels.LEVEL1,
+    isCellColoringEnabled: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null
 ) {
@@ -355,6 +356,7 @@ fun OpenSudokuPlayScreen(
                     selectedRow = gameState.selectedRow,
                     selectedCol = gameState.selectedCol,
                     highlightedValue = gameState.highlightedValue,
+                    isBackgroundColorEnabled = isCellColoringEnabled,
                     onCellClicked = { row, col ->
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
@@ -424,6 +426,7 @@ fun OpenSudokuPlayScreen(
                 SudokuControls(
                     editMode = gameState.editMode,
                     canUndo = gameState.canUndo && !gameState.isPaused,
+                    isColoringEnabled = isCellColoringEnabled,
                     onEditModeChanged = { newMode ->
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
@@ -465,6 +468,8 @@ fun OpenSudokuPlayScreen(
                     digitsPlacedCount = gameState.digitsPlacedCount,
                     showDigitCount = showNumberTotals,
                     highlightedDigit = gameState.highlightedValue,
+                    editMode = gameState.editMode,
+                    selectedCellColor = gameState.selectedCell?.color ?: 0,
                     onDigitClicked = { digit ->
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
@@ -840,6 +845,7 @@ fun OpenSudokuPlayScreen(
                 editMode = gameState.editMode,
                 digitsPlacedCount = gameState.digitsPlacedCount,
                 showDigitCount = showNumberTotals,
+                isColoringEnabled = isCellColoringEnabled,
                 onDismiss = { gameState.showPopupDial = false },
                 onDigitSelected = { digit ->
                     gameState.inputDigit(digit)
