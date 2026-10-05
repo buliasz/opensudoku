@@ -43,9 +43,7 @@ enum class SudokuEditMode {
 
 @Composable
 fun SudokuControls(
-    canUndo: Boolean = false,
     modifier: Modifier = Modifier,
-    onUndoClicked: () -> Unit = {},
     onHintClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
@@ -54,47 +52,14 @@ fun SudokuControls(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 6.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Undo button with authentic Android ic_undo icon
+        // Hint button
         Box(
             modifier = Modifier
-                .weight(1f)
-                .height(40.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(
-                    if (canUndo) colors.keypadButtonBackground
-                    else colors.keypadButtonBackground.copy(alpha = 0.35f)
-                )
-                .clickable(enabled = canUndo, onClick = onUndoClicked),
-            contentAlignment = Alignment.Center
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Icon(
-                    imageVector = SudokuIcons.Undo,
-                    contentDescription = "Undo",
-                    tint = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.35f),
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = "Undo",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.35f)
-                )
-            }
-        }
-
-        // Hint button (kept where it already is)
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(40.dp)
+                .fillMaxWidth()
+                .height(38.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(colors.keypadButtonBackground)
                 .clickable(onClick = onHintClicked),
