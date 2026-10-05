@@ -27,11 +27,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +45,8 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
@@ -54,7 +58,7 @@ fun ImportPuzzlesDialog(
     folders: List<FolderInfo>,
     initialFolderId: Long? = null,
     onDismiss: () -> Unit,
-    onImport: (targetFolderId: Long, puzzles: List<ParsedPuzzle>) -> Unit
+    onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: List<ParsedPuzzle>) -> Unit
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
@@ -65,15 +69,40 @@ fun ImportPuzzlesDialog(
         mutableStateOf(defaultId)
     }
 
+    var isCreatingNewFolder by remember { mutableStateOf(false) }
+    var newFolderName by remember { mutableStateOf("") }
     var showFolderDropdown by remember { mutableStateOf(false) }
-    var inputText by remember { mutableStateOf("") }
 
-    val parsedPuzzles = remember(inputText) {
-        SudokuImportExport.parse(inputText)
+    var inputText by remember { mutableStateOf("") }
+    var selectedFileName by remember { mutableStateOf<String?>(null) }
+    var selectedFileContent by remember { mutableStateOf<String?>(null) }
+
+    val activeContent = selectedFileContent ?: inputText
+
+    var isParsing by remember { mutableStateOf(false) }
+    var parsedPuzzles by remember { mutableStateOf<List<ParsedPuzzle>>(emptyList()) }
+
+    LaunchedEffect(activeContent) {
+        val content = activeContent.trim()
+        if (content.isEmpty()) {
+            parsedPuzzles = emptyList()
+            isParsing = false
+            return@LaunchedEffect
+        }
+        isParsing = true
+        val result = withContext(Dispatchers.Default) {
+            SudokuImportExport.parse(content)
+        }
+        parsedPuzzles = result
+        isParsing = false
     }
 
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
-    val folderDisplayName = selectedFolder?.name ?: "Folder #$selectedFolderId"
+    val effectiveDisplayName = if (isCreatingNewFolder) {
+        if (newFolderName.isNotBlank()) "New: $newFolderName" else "New Pack"
+    } else {
+        selectedFolder?.name ?: "Folder #$selectedFolderId"
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -83,15 +112,39 @@ fun ImportPuzzlesDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Paste .opensudoku XML, SDM, or 81-character puzzle strings below:",
+                    text = "Select a file or paste .opensudoku XML, SDM, or 81-character puzzle strings:",
                     fontSize = 13.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.8f)
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-                // Target Folder Dropdown
-                if (folders.isNotEmpty()) {
+                // Target Folder Selection
+                if (isCreatingNewFolder) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = newFolderName,
+                            onValueChange = { newFolderName = it },
+                            label = { Text("New Pack Name") },
+                            placeholder = { Text("e.g. Diabolical") },
+                            modifier = Modifier.weight(1f),
+                            singleLine = true
+                        )
+                        TextButton(
+                            onClick = {
+                                isCreatingNewFolder = false
+                                newFolderName = ""
+                            }
+                        ) {
+                            Text("Use Existing", fontSize = 12.sp)
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                } else if (folders.isNotEmpty()) {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Row(
                             modifier = Modifier
@@ -110,7 +163,7 @@ fun ImportPuzzlesDialog(
                                     color = colors.keypadButtonContent.copy(alpha = 0.6f)
                                 )
                                 Text(
-                                    text = folderDisplayName,
+                                    text = effectiveDisplayName,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = colors.keypadButtonContent
@@ -129,35 +182,86 @@ fun ImportPuzzlesDialog(
                                     text = {
                                         Text(
                                             text = folder.name,
-                                            fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
+                                            fontWeight = if (folder.id == selectedFolderId && !isCreatingNewFolder) FontWeight.Bold else FontWeight.Normal
                                         )
                                     },
                                     onClick = {
                                         selectedFolderId = folder.id
+                                        isCreatingNewFolder = false
                                         showFolderDropdown = false
                                     }
                                 )
                             }
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = "➕ Create New Pack...",
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.cellSelectedBorder
+                                    )
+                                },
+                                onClick = {
+                                    isCreatingNewFolder = true
+                                    showFolderDropdown = false
+                                }
+                            )
                         }
                     }
-
                     Spacer(modifier = Modifier.height(8.dp))
                 }
 
-                // Text Input Area
-                OutlinedTextField(
-                    value = inputText,
-                    onValueChange = { inputText = it },
-                    placeholder = { Text("Paste puzzle data here...", fontSize = 13.sp) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(130.dp),
-                    maxLines = 6
-                )
+                // File card or text input area
+                if (selectedFileContent != null) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.keypadButtonBackground)
+                            .padding(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "📄 ${selectedFileName ?: "Selected file"}",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.keypadButtonContent
+                                )
+                                val sizeKb = (selectedFileContent?.length ?: 0) / 1024
+                                val sizeStr = if (sizeKb > 1024) "${sizeKb / 1024} MB" else "$sizeKb KB"
+                                Text(
+                                    text = "Size: $sizeStr",
+                                    fontSize = 12.sp,
+                                    color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                                )
+                            }
+                            TextButton(onClick = {
+                                selectedFileContent = null
+                                selectedFileName = null
+                            }) {
+                                Text("Clear", color = colors.textInvalid, fontSize = 12.sp)
+                            }
+                        }
+                    }
+                } else {
+                    OutlinedTextField(
+                        value = inputText,
+                        onValueChange = { inputText = it },
+                        placeholder = { Text("Paste puzzle data here...", fontSize = 13.sp) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(120.dp),
+                        maxLines = 6
+                    )
+                }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // Paste Clipboard & Browse File Buttons
+                // Paste & Browse buttons
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -165,8 +269,10 @@ fun ImportPuzzlesDialog(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            val clipText = clipboardManager.getText()?.text
-                            if (!clipText.isNullOrBlank()) {
+                            val clipText = clipboardManager.getText()?.text.orEmpty().trim()
+                            if (clipText.isNotBlank()) {
+                                selectedFileContent = null
+                                selectedFileName = null
                                 inputText = clipText
                             }
                         },
@@ -177,9 +283,18 @@ fun ImportPuzzlesDialog(
 
                     OutlinedButton(
                         onClick = {
-                            documentPicker.pickDocument { content ->
+                            documentPicker.pickDocument { fileName, content ->
                                 if (content.isNotBlank()) {
-                                    inputText = content
+                                    selectedFileName = fileName
+                                    selectedFileContent = content
+                                    inputText = ""
+
+                                    // If filename is available and no pack with that name exists, offer to use it as new pack name
+                                    val baseName = fileName?.substringBeforeLast('.').orEmpty()
+                                    if (baseName.isNotBlank() && folders.none { it.name.equals(baseName, ignoreCase = true) }) {
+                                        isCreatingNewFolder = true
+                                        newFolderName = baseName.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+                                    }
                                 }
                             }
                         },
@@ -189,8 +304,24 @@ fun ImportPuzzlesDialog(
                     }
                 }
 
-                if (parsedPuzzles.isNotEmpty()) {
+                // Status indication
+                if (isParsing) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    LinearProgressIndicator(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(4.dp),
+                        color = colors.cellSelectedBorder,
+                        trackColor = colors.keypadButtonBackground
+                    )
                     Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Analyzing puzzles...",
+                        fontSize = 12.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+                } else if (parsedPuzzles.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Found: ${parsedPuzzles.size} puzzle${if (parsedPuzzles.size == 1) "" else "s"}",
                         fontWeight = FontWeight.Bold,
@@ -203,14 +334,19 @@ fun ImportPuzzlesDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (parsedPuzzles.isNotEmpty()) {
-                        onImport(selectedFolderId, parsedPuzzles)
+                    if (parsedPuzzles.isNotEmpty() && !isParsing) {
+                        if (isCreatingNewFolder) {
+                            val targetName = newFolderName.trim().ifEmpty { "Imported Pack" }
+                            onImport(null, targetName, targetName, parsedPuzzles)
+                        } else {
+                            onImport(selectedFolderId, null, effectiveDisplayName, parsedPuzzles)
+                        }
                     }
                 },
-                enabled = parsedPuzzles.isNotEmpty(),
+                enabled = parsedPuzzles.isNotEmpty() && !isParsing && (!isCreatingNewFolder || newFolderName.isNotBlank()),
                 colors = ButtonDefaults.buttonColors(containerColor = colors.cellSelectedBorder)
             ) {
-                Text("Import (${parsedPuzzles.size})")
+                Text(if (isParsing) "Analyzing..." else "Import (${parsedPuzzles.size})")
             }
         },
         dismissButton = {

@@ -121,4 +121,18 @@ class SudokuImportExportTest {
         parsed[1].folderName shouldBe "Folder B"
         parsed[1].userNote shouldBe "Note 2"
     }
+
+    @Test
+    fun parseSepbFormat() {
+        val sepbLine = "00015097c6c3 083020090000800100029300008000098700070000060006740000300006980002005000010030540  7.2\n" +
+                "0001d2888928 200050006010000090600801003007090600000703000900080002100000005060902010003060200  7.1"
+        val puzzles = SudokuImportExport.parse(sepbLine)
+        puzzles shouldHaveSize 2
+        puzzles[0].originalValues shouldBe "083020090000800100029300008000098700070000060006740000300006980002005000010030540"
+        puzzles[0].userNote shouldBe "#00015097c6c3"
+        puzzles[0].ratingValue shouldBe 72
+        puzzles[1].originalValues shouldBe "200050006010000090600801003007090600000703000900080002100000005060902010003060200"
+        puzzles[1].userNote shouldBe "#0001d2888928"
+        puzzles[1].ratingValue shouldBe 71
+    }
 }

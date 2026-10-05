@@ -14,7 +14,7 @@ package org.moire.opensudoku.platform
 import androidx.compose.runtime.Composable
 
 interface PlatformDocumentPicker {
-    fun pickDocument(onFileRead: (content: String) -> Unit)
+    fun pickDocument(onFileRead: (fileName: String?, content: String) -> Unit)
 }
 
 @Composable
