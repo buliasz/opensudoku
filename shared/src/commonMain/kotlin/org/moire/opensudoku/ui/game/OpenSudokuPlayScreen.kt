@@ -165,7 +165,7 @@ fun OpenSudokuPlayScreen(
                     bannerMessage = "Input: ${newMode.shortName}"
                 },
                 onNavigateBack = onNavigateBack,
-                onSettingsClicked = onSettingsClicked,
+                onSettingsClicked = null,
                 onPauseToggleClicked = {
                     gameState.isPaused = !gameState.isPaused
                 },
@@ -313,6 +313,18 @@ fun OpenSudokuPlayScreen(
                                     showResetDialog = true
                                 }
                             )
+
+                            if (onSettingsClicked != null) {
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                                DropdownMenuItem(
+                                    text = { Text("⚙️  Settings") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onSettingsClicked()
+                                    }
+                                )
+                            }
                         }
                     }
                 }

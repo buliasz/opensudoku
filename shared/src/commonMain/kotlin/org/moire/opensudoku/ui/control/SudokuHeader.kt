@@ -172,7 +172,7 @@ fun SudokuHeader(
 
             actions?.invoke()
 
-            if (onSettingsClicked != null) {
+            if (actions == null && onSettingsClicked != null) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
