@@ -334,4 +334,56 @@ class SudokuRepositoryTest {
         val randomHintsUnsolved = repository.getRandomPuzzleId(unsolved = true, withMistakes = false, withHints = true)
         randomHintsUnsolved shouldBe id3
     }
+
+    @Test
+    fun testBatchInsertPuzzlesWithDuplicatesAndCancellation() {
+        val folder = repository.insertFolder("BatchPack", 1000L)
+        val puzzle1 = "003020600900305001001806400008102900700000008006708200002609500800203009005010300"
+        val puzzle2 = "200080300060070084030500209000105408000000000402706000301007040720040060004010003"
+        val puzzle3 = "590000007040010083008034900001402000069000820000109300004670200980040030700000016"
+
+        // Pre-insert puzzle 1 into folder
+        val (board1, _) = SudokuBoard.deserialize(puzzle1, false)
+        repository.insertPuzzle(SudokuGame(board1).apply { folderId = folder.id })
+
+        val batchPuzzles = listOf(
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle1, userNote = "Duplicate of 1"),
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "New 2"),
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "Duplicate within batch"),
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "New 3")
+        )
+
+        var progressCount = 0
+        val result = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = batchPuzzles,
+            onProgress = { current, total, imported, duplicates ->
+                progressCount++
+                total shouldBe 4
+            }
+        )
+
+        result.totalProcessed shouldBe 4
+        result.importedCount shouldBe 2 // puzzle2 and puzzle3
+        result.duplicatesCount shouldBe 2 // puzzle1 (pre-existing) and duplicate puzzle2
+        result.isCancelled shouldBe false
+        progressCount shouldBe 1
+
+        val inFolder = repository.getPuzzlesForFolder(folder.id)
+        inFolder shouldHaveSize 3 // puzzle1 + puzzle2 + puzzle3
+
+        // Test cancellation
+        var cancelAfter = 1
+        var processedSoFar = 0
+        val cancelResult = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = "100000000000000000000000000000000000000000000000000000000000000000000000000000000"),
+                org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = "200000000000000000000000000000000000000000000000000000000000000000000000000000000")
+            ),
+            isCancelled = { true }
+        )
+        cancelResult.isCancelled shouldBe true
+        cancelResult.importedCount shouldBe 0
+    }
 }

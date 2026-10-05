@@ -51,4 +51,19 @@ interface SudokuRepository {
         withMistakes: Boolean = false,
         withHints: Boolean = false
     ): Long?
+
+    fun batchInsertPuzzles(
+        targetFolderId: Long,
+        puzzles: List<org.moire.opensudoku.game.io.ParsedPuzzle>,
+        onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)? = null,
+        isCancelled: () -> Boolean = { false }
+    ): ImportResult
 }
+
+data class ImportResult(
+    val totalProcessed: Int,
+    val importedCount: Int,
+    val duplicatesCount: Int,
+    val isCancelled: Boolean,
+    val affectedFolderIds: Set<Long>
+)

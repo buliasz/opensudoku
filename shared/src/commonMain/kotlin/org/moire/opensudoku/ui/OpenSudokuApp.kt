@@ -39,6 +39,11 @@ import org.moire.opensudoku.settings.THEME_OPENSUDOKU
 import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
 import org.moire.opensudoku.settings.UI_MODE_SYSTEM
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import org.moire.opensudoku.ui.dialog.ImportProgressDialog
+import org.moire.opensudoku.ui.dialog.ImportProgressState
 import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
 import org.moire.opensudoku.ui.dialog.RandomPuzzleDialog
 import org.moire.opensudoku.ui.edit.PuzzleEditScreen
@@ -76,11 +81,14 @@ fun OpenSudokuApp(
         }
     }
     val navController = rememberNavigationController(resolvedInitialScreen)
+    val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboardManager.current
     var refreshTrigger by remember { mutableStateOf(0) }
     var settingsVersion by remember { mutableStateOf(0) }
     var showImportDialog by remember { mutableStateOf(false) }
     var importTargetFolderId by remember { mutableStateOf<Long?>(null) }
+    var importProgressState by remember { mutableStateOf<ImportProgressState?>(null) }
+    var isImportCancelled by remember { mutableStateOf(false) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
 
@@ -248,11 +256,13 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onImportParsedPuzzles = { list ->
-                        for (p in list) {
-                            val game = p.toSudokuGame(screen.folderId)
-                            repository?.insertPuzzle(game)
+                        coroutineScope.launch(Dispatchers.Default) {
+                            repository?.batchInsertPuzzles(
+                                targetFolderId = screen.folderId,
+                                puzzles = list
+                            )
+                            refreshTrigger++
                         }
-                        refreshTrigger++
                     },
                     onNavigateBack = {
                         navController.popBackStack()
@@ -348,13 +358,70 @@ fun OpenSudokuApp(
                 folders = allFolders,
                 initialFolderId = importTargetFolderId,
                 onDismiss = { showImportDialog = false },
-                onImport = { targetFolderId, parsedPuzzles ->
-                    for (parsed in parsedPuzzles) {
-                        val game = parsed.toSudokuGame(targetFolderId)
-                        repository?.insertPuzzle(game)
-                    }
-                    refreshTrigger++
+                onImport = { targetFolderId, newFolderName, folderDisplayName, parsedPuzzles ->
                     showImportDialog = false
+                    isImportCancelled = false
+
+                    val resolvedFolderId = if (targetFolderId != null) {
+                        targetFolderId
+                    } else if (!newFolderName.isNullOrBlank() && repository != null) {
+                        repository.insertFolder(newFolderName).id
+                    } else {
+                        1L
+                    }
+
+                    importProgressState = ImportProgressState(
+                        targetFolderName = folderDisplayName,
+                        total = parsedPuzzles.size,
+                        current = 0,
+                        importedCount = 0,
+                        duplicatesCount = 0,
+                        isComplete = false,
+                        isCancelled = false
+                    )
+
+                    coroutineScope.launch(Dispatchers.Default) {
+                        val result = repository?.batchInsertPuzzles(
+                            targetFolderId = resolvedFolderId,
+                            puzzles = parsedPuzzles,
+                            onProgress = { current, total, imported, duplicates ->
+                                importProgressState = importProgressState?.copy(
+                                    current = current,
+                                    importedCount = imported,
+                                    duplicatesCount = duplicates
+                                )
+                            },
+                            isCancelled = { isImportCancelled }
+                        )
+
+                        if (result != null) {
+                            importProgressState = importProgressState?.copy(
+                                current = result.totalProcessed,
+                                importedCount = result.importedCount,
+                                duplicatesCount = result.duplicatesCount,
+                                isComplete = true,
+                                isCancelled = result.isCancelled
+                            )
+                        } else {
+                            importProgressState = importProgressState?.copy(
+                                isComplete = true,
+                                isCancelled = isImportCancelled
+                            )
+                        }
+                        refreshTrigger++
+                    }
+                }
+            )
+        }
+
+        importProgressState?.let { state ->
+            ImportProgressDialog(
+                state = state,
+                onCancel = {
+                    isImportCancelled = true
+                },
+                onDone = {
+                    importProgressState = null
                 }
             )
         }
