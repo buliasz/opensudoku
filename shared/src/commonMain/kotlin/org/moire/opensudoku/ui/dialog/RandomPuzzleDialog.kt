@@ -1,0 +1,160 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ */
+
+package org.moire.opensudoku.ui.dialog
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.ui.theme.LocalSudokuColors
+
+@Composable
+fun RandomPuzzleDialog(
+    initialUnsolved: Boolean = true,
+    initialWithMistakes: Boolean = false,
+    initialWithHints: Boolean = false,
+    onDismiss: () -> Unit,
+    onConfirm: (unsolved: Boolean, withMistakes: Boolean, withHints: Boolean) -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    var unsolved by remember { mutableStateOf(initialUnsolved) }
+    var withMistakes by remember { mutableStateOf(initialWithMistakes) }
+    var withHints by remember { mutableStateOf(initialWithHints) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(text = "🎲 ", fontSize = 20.sp)
+                Text(text = "Play Random Puzzle", fontWeight = FontWeight.Bold)
+            }
+        },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "Select puzzle selection criteria:",
+                    fontSize = 13.sp,
+                    color = colors.keypadButtonContent.copy(alpha = 0.8f)
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Option 1: Unsolved only
+                FilterCheckboxRow(
+                    label = "Only unsolved puzzles",
+                    description = "Exclude already solved puzzles",
+                    checked = unsolved,
+                    onCheckedChange = { unsolved = it }
+                )
+
+                // Option 2: With mistakes
+                FilterCheckboxRow(
+                    label = "With recorded mistakes",
+                    description = "Puzzles where mistakes were made",
+                    checked = withMistakes,
+                    onCheckedChange = { withMistakes = it }
+                )
+
+                // Option 3: With hints
+                FilterCheckboxRow(
+                    label = "With used hints",
+                    description = "Puzzles where hints were used",
+                    checked = withHints,
+                    onCheckedChange = { withHints = it }
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { onConfirm(unsolved, withMistakes, withHints) },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.cellSelectedBorder,
+                    contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Text("Play", fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
+@Composable
+private fun FilterCheckboxRow(
+    label: String,
+    description: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) }
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Checkbox(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = CheckboxDefaults.colors(
+                checkedColor = colors.cellSelectedBorder
+            )
+        )
+        Column(modifier = Modifier.padding(start = 8.dp)) {
+            Text(
+                text = label,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium,
+                color = colors.textGivenValue
+            )
+            Text(
+                text = description,
+                fontSize = 12.sp,
+                color = colors.keypadButtonContent.copy(alpha = 0.6f)
+            )
+        }
+    }
+}

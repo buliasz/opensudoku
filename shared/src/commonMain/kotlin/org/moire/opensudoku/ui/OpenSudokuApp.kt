@@ -14,6 +14,9 @@
 package org.moire.opensudoku.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +40,7 @@ import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
 import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
+import org.moire.opensudoku.ui.dialog.RandomPuzzleDialog
 import org.moire.opensudoku.ui.edit.PuzzleEditScreen
 import org.moire.opensudoku.ui.folder.FolderListScreen
 import org.moire.opensudoku.ui.game.OpenSudokuPlayScreen
@@ -77,6 +81,8 @@ fun OpenSudokuApp(
     var settingsVersion by remember { mutableStateOf(0) }
     var showImportDialog by remember { mutableStateOf(false) }
     var importTargetFolderId by remember { mutableStateOf<Long?>(null) }
+    var showRandomFilterDialog by remember { mutableStateOf(false) }
+    var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
 
     // Reactively resolve theme mode and active palette
     settingsVersion // read to trigger recomposition when settings change
@@ -108,12 +114,22 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Play(puzzleId))
                     },
                     onRandomClicked = {
+                        val unsolved = settingsRepository?.randomOnlyUnsolved ?: true
+                        val withMistakes = settingsRepository?.randomOnlyWithMistakes ?: false
+                        val withHints = settingsRepository?.randomOnlyWithHints ?: false
                         val randomId = repository?.getRandomPuzzleId(
-                            unsolved = true,
-                            withMistakes = false,
-                            withHints = false
-                        ) ?: 1L
-                        navController.navigateTo(Screen.Play(randomId))
+                            unsolved = unsolved,
+                            withMistakes = withMistakes,
+                            withHints = withHints
+                        )
+                        if (randomId != null) {
+                            navController.navigateTo(Screen.Play(randomId))
+                        } else {
+                            showNoRandomPuzzleDialog = true
+                        }
+                    },
+                    onRandomFilterClicked = {
+                        showRandomFilterDialog = true
                     },
                     onFoldersClicked = {
                         navController.navigateTo(Screen.FolderList)
@@ -330,6 +346,57 @@ fun OpenSudokuApp(
                     }
                     refreshTrigger++
                     showImportDialog = false
+                }
+            )
+        }
+
+        if (showRandomFilterDialog) {
+            RandomPuzzleDialog(
+                initialUnsolved = settingsRepository?.randomOnlyUnsolved ?: true,
+                initialWithMistakes = settingsRepository?.randomOnlyWithMistakes ?: false,
+                initialWithHints = settingsRepository?.randomOnlyWithHints ?: false,
+                onDismiss = { showRandomFilterDialog = false },
+                onConfirm = { unsolved, withMistakes, withHints ->
+                    settingsRepository?.randomOnlyUnsolved = unsolved
+                    settingsRepository?.randomOnlyWithMistakes = withMistakes
+                    settingsRepository?.randomOnlyWithHints = withHints
+                    showRandomFilterDialog = false
+
+                    val randomId = repository?.getRandomPuzzleId(
+                        unsolved = unsolved,
+                        withMistakes = withMistakes,
+                        withHints = withHints
+                    )
+                    if (randomId != null) {
+                        navController.navigateTo(Screen.Play(randomId))
+                    } else {
+                        showNoRandomPuzzleDialog = true
+                    }
+                }
+            )
+        }
+
+        if (showNoRandomPuzzleDialog) {
+            AlertDialog(
+                onDismissRequest = { showNoRandomPuzzleDialog = false },
+                title = { Text("No Matching Puzzle") },
+                text = {
+                    Text("Could not find any puzzle matching your random criteria. Would you like to adjust your filters?")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            showNoRandomPuzzleDialog = false
+                            showRandomFilterDialog = true
+                        }
+                    ) {
+                        Text("Change Filters")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showNoRandomPuzzleDialog = false }) {
+                        Text("Dismiss")
+                    }
                 }
             )
         }

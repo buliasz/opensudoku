@@ -44,6 +44,7 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 fun TitleScreen(
     onContinueClicked: () -> Unit,
     onRandomClicked: () -> Unit,
+    onRandomFilterClicked: (() -> Unit)? = null,
     onFoldersClicked: () -> Unit,
     onSettingsClicked: () -> Unit,
     onAboutClicked: () -> Unit,
@@ -131,10 +132,22 @@ fun TitleScreen(
                 }
 
                 TitleActionButton(
-                    title = "🎲  Play Random Unsolved",
-                    subtitle = "Jump into a fresh challenge",
+                    title = "🎲  Play Random Puzzle",
+                    subtitle = "Jump into a puzzle matching your filters",
                     isPrimary = !hasResumePuzzle,
-                    onClick = onRandomClicked
+                    onClick = onRandomClicked,
+                    trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
+                        {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable { onClickFilter() }
+                                    .padding(8.dp)
+                            ) {
+                                Text(text = "⚙️", fontSize = 18.sp)
+                            }
+                        }
+                    }
                 )
 
                 TitleActionButton(
@@ -153,7 +166,8 @@ private fun TitleActionButton(
     title: String,
     subtitle: String,
     isPrimary: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    trailingIcon: (@Composable () -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
 
@@ -183,19 +197,28 @@ private fun TitleActionButton(
             .clickable(onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Column {
-            Text(
-                text = title,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = textCol
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = subTextCol
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = textCol
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = subtitle,
+                    fontSize = 12.sp,
+                    color = subTextCol
+                )
+            }
+            if (trailingIcon != null) {
+                trailingIcon()
+            }
         }
     }
 }
