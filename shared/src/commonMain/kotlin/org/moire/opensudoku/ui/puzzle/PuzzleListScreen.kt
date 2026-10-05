@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -88,6 +89,7 @@ enum class PuzzleSortOption {
 fun PuzzleListScreen(
     folderName: String,
     puzzles: List<SudokuGame>,
+    isLoading: Boolean = false,
     onPuzzleClicked: (Long) -> Unit,
     onCreatePuzzle: () -> Unit = {},
     onEditPuzzle: (Long) -> Unit = {},
@@ -381,7 +383,26 @@ fun PuzzleListScreen(
                 )
             }
 
-            if (filteredAndSortedPuzzles.isEmpty()) {
+            if (isLoading) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            color = colors.cellSelectedBorder
+                        )
+                        Text(
+                            text = "Loading puzzles...",
+                            fontSize = 14.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        )
+                    }
+                }
+            } else if (filteredAndSortedPuzzles.isEmpty()) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center

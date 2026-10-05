@@ -67,9 +67,13 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         if (existing != null) return existing
 
         val creationTime = if (created > 0L) created else currentTimeMillis()
-        folderQueries.insertFolder(creationTime, name)
-        val rowId = folderQueries.lastInsertRowId().executeAsOne()
-        return FolderInfo(rowId, name, creationTime)
+        val rowId = database.transactionWithResult {
+            folderQueries.insertFolder(creationTime, name)
+            val id = folderQueries.lastInsertRowId().executeAsOne()
+            if (id > 0L) id else (folderQueries.selectByName(name).executeAsOneOrNull()?._id ?: id)
+        }
+        val finalId = if (rowId > 0L) rowId else (getFolderInfoByName(name)?.id ?: rowId)
+        return FolderInfo(finalId, name, creationTime)
     }
 
     override fun renameFolder(folderId: Long, name: String) {
@@ -100,26 +104,30 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
     }
 
     override fun insertPuzzle(game: SudokuGame): Long {
-        puzzleQueries.insertPuzzle(
-            folder_id = game.folderId,
-            created = game.created,
-            state = game.state.toLong(),
-            time = game.playingDuration,
-            mistake_counter = game.mistakeCounter?.toLong(),
-            hint_usage = game.hintUsage?.toLong(),
-            last_played = game.lastPlayed,
-            original_values = game.board.originalValues,
-            cells_data = game.board.serialize(),
-            command_stack = game.commandStack.serialize(),
-            user_note = game.userNote,
-            rating_level = game.ratingLevel.toLong(),
-            rating_value = game.ratingValue.toLong(),
-            suid = game.suid,
-            solution = game.solution,
-            rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
-            rating_version = game.ratingVersion.toLong()
-        )
-        val rowId = puzzleQueries.lastInsertRowId().executeAsOne()
+        val targetFolder = if (game.folderId > 0L) game.folderId else 1L
+        val rowId = database.transactionWithResult {
+            puzzleQueries.insertPuzzle(
+                folder_id = targetFolder,
+                created = game.created,
+                state = game.state.toLong(),
+                time = game.playingDuration,
+                mistake_counter = game.mistakeCounter?.toLong(),
+                hint_usage = game.hintUsage?.toLong(),
+                last_played = game.lastPlayed,
+                original_values = game.board.originalValues,
+                cells_data = game.board.serialize(),
+                command_stack = game.commandStack.serialize(),
+                user_note = game.userNote,
+                rating_level = game.ratingLevel.toLong(),
+                rating_value = game.ratingValue.toLong(),
+                suid = game.suid,
+                solution = game.solution,
+                rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
+                rating_version = game.ratingVersion.toLong()
+            )
+            val id = puzzleQueries.lastInsertRowId().executeAsOne()
+            if (id > 0L) id else (puzzleQueries.selectByOriginalValues(game.board.originalValues).executeAsOneOrNull()?._id ?: id)
+        }
         game.id = rowId
         return rowId
     }
@@ -244,9 +252,10 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             )
         }
 
+        val effectiveTargetFolderId = if (targetFolderId > 0L) targetFolderId else 1L
         val folderCache = mutableMapOf<String, Long>()
         val existingValues = HashSet<String>()
-        val existingList = puzzleQueries.selectOriginalValuesForFolder(targetFolderId).executeAsList()
+        val existingList = puzzleQueries.selectOriginalValuesForFolder(effectiveTargetFolderId).executeAsList()
         existingValues.addAll(existingList)
 
         var processed = 0
@@ -277,7 +286,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                             f.id
                         }
                     } else {
-                        targetFolderId
+                        effectiveTargetFolderId
                     }
 
                     if (existingValues.contains(orig)) {
