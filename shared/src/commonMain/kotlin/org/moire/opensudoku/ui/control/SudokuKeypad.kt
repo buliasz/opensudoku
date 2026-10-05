@@ -35,8 +35,10 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -57,10 +59,12 @@ fun SudokuKeypad(
     isColoringEnabled: Boolean = true,
     isDoubleMarksEnabled: Boolean = true,
     isEraseActive: Boolean = false,
+    inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
     modifier: Modifier = Modifier,
     onDigitClicked: (Int) -> Unit = {},
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
-    onEraseClicked: () -> Unit = {}
+    onEraseClicked: () -> Unit = {},
+    onCycleInputMethod: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
 
@@ -232,9 +236,10 @@ fun SudokuKeypad(
                     )
                 }
             )
-            ReservedCellColoringSlot(
-                isVisible = !isPopupMode,
-                modifier = Modifier.weight(1f)
+            SwitchInputModeKeypadButton(
+                inputMethod = inputMethod,
+                modifier = Modifier.weight(1f),
+                onClick = onCycleInputMethod
             )
         }
     }
@@ -446,38 +451,49 @@ private fun ActionKeypadButton(
 }
 
 /**
- * Reserved space for upcoming cell coloring features from Android version.
+ * Bottom-right button for cycling input modes, matching Android OpenSudoku (im_keypad.xml).
+ * Always visible across all input methods (including Popup mode) to allow switching back.
  */
 @Composable
-private fun ReservedCellColoringSlot(
-    isVisible: Boolean,
-    modifier: Modifier = Modifier
+private fun SwitchInputModeKeypadButton(
+    inputMethod: InputMethodMode,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
 
-    if (!isVisible) {
-        Box(modifier = modifier.height(50.dp).alpha(0f))
-        return
+    val (line1, line2) = when (inputMethod) {
+        InputMethodMode.CONTROL_PANEL -> "Select on" to "cell tap"
+        InputMethodMode.INSERT_ON_TAP -> "Insert on" to "cell tap"
+        InputMethodMode.POPUP_DIAL -> "Pop-up on" to "cell tap"
     }
 
     Box(
         modifier = modifier
             .height(50.dp)
             .clip(RoundedCornerShape(8.dp))
-            .border(
-                1.dp,
-                colors.keypadButtonContent.copy(alpha = 0.15f),
-                RoundedCornerShape(8.dp)
-            )
-            .background(colors.keypadButtonBackground.copy(alpha = 0.2f)),
+            .background(colors.keypadButtonBackground)
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        // Subtle indicator that this slot is reserved for cell coloring
-        Text(
-            text = "🎨",
-            fontSize = 12.sp,
-            color = colors.keypadButtonContent.copy(alpha = 0.3f),
-            modifier = Modifier.alpha(0.35f)
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = line1,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.keypadButtonContent,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = line2,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.keypadButtonContent,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }

@@ -21,8 +21,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
@@ -42,9 +43,8 @@ fun SudokuHeader(
     isPaused: Boolean = false,
     showTime: Boolean = true,
     showMistakes: Boolean = true,
-    inputMethod: InputMethodMode? = null,
-    selectedKeypadDigit: Int = 0,
-    onCycleInputMethod: (() -> Unit)? = null,
+    canUndo: Boolean = false,
+    onUndoClicked: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
@@ -104,29 +104,6 @@ fun SudokuHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            if (inputMethod != null) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.keypadButtonBackground)
-                        .clickable(enabled = onCycleInputMethod != null) { onCycleInputMethod?.invoke() }
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val modeLabel = when (inputMethod) {
-                        InputMethodMode.CONTROL_PANEL -> "👆 Cell"
-                        InputMethodMode.INSERT_ON_TAP -> if (selectedKeypadDigit > 0) "🔢 [$selectedKeypadDigit]" else "🔢 Digit"
-                        InputMethodMode.POPUP_DIAL -> if (selectedKeypadDigit > 0) "🎯 [$selectedKeypadDigit]" else "🎯 Popup"
-                    }
-                    Text(
-                        text = modeLabel,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = if ((inputMethod == InputMethodMode.INSERT_ON_TAP || inputMethod == InputMethodMode.POPUP_DIAL) && selectedKeypadDigit > 0) colors.cellSelectedBorder else colors.keypadButtonContent
-                    )
-                }
-            }
-
             if (showTime) {
                 Box(
                     modifier = Modifier
@@ -166,6 +143,25 @@ fun SudokuHeader(
                         text = if (isPaused) "▶" else "⏸",
                         fontSize = 13.sp,
                         color = colors.keypadButtonContent
+                    )
+                }
+            }
+
+            // Undo action button matching Android toolbar
+            if (onUndoClicked != null) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (canUndo) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
+                        .clickable(enabled = canUndo) { onUndoClicked() }
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = SudokuIcons.Undo,
+                        contentDescription = "Undo",
+                        tint = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.3f),
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
