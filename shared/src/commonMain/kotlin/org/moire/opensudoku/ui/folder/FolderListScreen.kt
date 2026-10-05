@@ -76,11 +76,14 @@ fun FolderListScreen(
     onImportPuzzles: (Long?) -> Unit = {},
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
+    onWhatsNewClicked: (() -> Unit)? = null,
+    onAboutClicked: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
     var sortOption by remember { mutableStateOf(FolderSortOption.NAME_ASC) }
     var showSortMenu by remember { mutableStateOf(false) }
+    var showOptionsMenu by remember { mutableStateOf(false) }
 
     // Dialog states
     var showAddDialog by remember { mutableStateOf(false) }
@@ -107,7 +110,6 @@ fun FolderListScreen(
             OpenSudokuTopBar(
                 title = "Puzzle Packs",
                 onNavigateBack = onNavigateBack,
-                onSettingsClicked = onSettingsClicked,
                 actions = {
                     // Sort Button with dropdown
                     Box {
@@ -185,16 +187,61 @@ fun FolderListScreen(
                         Text(text = "📥", fontSize = 16.sp)
                     }
 
-                    // Export All Button
-                    if (onExportAllFolders != null) {
+                    // 3-dots Options Menu (matching Android FolderListActivity)
+                    Box {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .clickable { onExportAllFolders() }
+                                .clickable { showOptionsMenu = true }
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(text = "📤", fontSize = 16.sp)
+                            Text(
+                                text = "⋮",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.keypadButtonContent
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = showOptionsMenu,
+                            onDismissRequest = { showOptionsMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("⚙️  Settings") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onSettingsClicked()
+                                }
+                            )
+                            if (onWhatsNewClicked != null) {
+                                DropdownMenuItem(
+                                    text = { Text("📰  What's New") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onWhatsNewClicked()
+                                    }
+                                )
+                            }
+                            if (onAboutClicked != null) {
+                                DropdownMenuItem(
+                                    text = { Text("ℹ️  About") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onAboutClicked()
+                                    }
+                                )
+                            }
+                            if (onExportAllFolders != null) {
+                                DropdownMenuItem(
+                                    text = { Text("📤  Export All Packs") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onExportAllFolders()
+                                    }
+                                )
+                            }
                         }
                     }
                 }

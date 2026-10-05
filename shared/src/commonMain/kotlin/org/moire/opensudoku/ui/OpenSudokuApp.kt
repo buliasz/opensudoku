@@ -54,6 +54,9 @@ import org.moire.opensudoku.ui.game.SudokuGameState
 import org.moire.opensudoku.ui.navigation.NavigationController
 import org.moire.opensudoku.ui.navigation.Screen
 import org.moire.opensudoku.ui.navigation.rememberNavigationController
+import org.moire.opensudoku.OpenSudokuVersion
+import org.moire.opensudoku.ui.dialog.AboutDialog
+import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
 import org.moire.opensudoku.ui.settings.AboutScreen
 import org.moire.opensudoku.ui.settings.SettingsScreen
@@ -92,6 +95,17 @@ fun OpenSudokuApp(
     var isImportCancelled by remember { mutableStateOf(false) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
+    var showWhatsNewDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
+
+    // Automatically show What's New on first run of a new app version
+    LaunchedEffect(Unit) {
+        val currentVersion = OpenSudokuVersion.VERSION_NAME
+        if (settingsRepository?.shouldShowChangelog(currentVersion) == true) {
+            settingsRepository.markChangelogSeen(currentVersion)
+            showWhatsNewDialog = true
+        }
+    }
 
     // Reactively resolve theme mode and active palette
     settingsVersion // read to trigger recomposition when settings change
@@ -147,7 +161,10 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Settings)
                     },
                     onAboutClicked = {
-                        navController.navigateTo(Screen.About)
+                        showAboutDialog = true
+                    },
+                    onWhatsNewClicked = {
+                        showWhatsNewDialog = true
                     },
                     modifier = modifier
                 )
@@ -202,6 +219,12 @@ fun OpenSudokuApp(
                     },
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
+                    },
+                    onWhatsNewClicked = {
+                        showWhatsNewDialog = true
+                    },
+                    onAboutClicked = {
+                        showAboutDialog = true
                     },
                     modifier = modifier
                 )
@@ -483,6 +506,14 @@ fun OpenSudokuApp(
                     }
                 }
             )
+        }
+
+        if (showWhatsNewDialog) {
+            WhatsNewDialog(onDismiss = { showWhatsNewDialog = false })
+        }
+
+        if (showAboutDialog) {
+            AboutDialog(onDismiss = { showAboutDialog = false })
         }
     }
 }

@@ -14,24 +14,33 @@
 package org.moire.opensudoku.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.OpenSudokuVersion
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -52,58 +61,233 @@ fun AboutScreen(
             )
         }
     ) { paddingValues ->
-        Column(
+        AboutContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 16.dp)
+        )
+    }
+}
+
+@Composable
+fun AboutContent(
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+    val uriHandler = LocalUriHandler.current
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // App Header
+        Box(
+            modifier = Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.keypadButtonBackground),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.keypadButtonBackground)
-                    .padding(24.dp)
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.fillMaxWidth()
+            Text(
+                text = "9",
+                fontSize = 36.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.cellSelectedBorder
+            )
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(
+            text = "Open Sudoku",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.textGivenValue
+        )
+
+        Text(
+            text = "v.${OpenSudokuVersion.VERSION_NAME}",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.cellSelectedBorder
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(
+            text = "Open Sudoku is an Open Source Sudoku game.",
+            fontSize = 13.sp,
+            color = colors.textGivenValue,
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Features Section
+        AboutSectionCard(title = "Features") {
+            val features = listOf(
+                "Without ads",
+                "Puzzles can be downloaded from web, entered by hand or generated on the project's homepage",
+                "Game stats (time spent, mistakes)",
+                "Next step hints with multiple strategies suggestions",
+                "Import to and export from a file",
+                "Visual themes including custom theme editor",
+                "Several input modes (finger-friendly numpad, popup, keyboard etc.)",
+                "Double pencil marks",
+                "…and much more."
+            )
+            features.forEach { feature ->
+                Row(
+                    modifier = Modifier.padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.Top
                 ) {
                     Text(
-                        text = "OpenSudoku",
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.textGivenValue
-                    )
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    Text(
-                        text = "Version 1.0 (Compose Multiplatform)",
+                        text = "•",
                         fontSize = 13.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        color = colors.keypadButtonContent.copy(alpha = 0.6f),
+                        modifier = Modifier.width(14.dp)
                     )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
                     Text(
-                        text = "OpenSudoku is a clean, extensible, open-source Sudoku puzzle game originally created for Android and now available on Android and iOS.",
-                        fontSize = 14.sp,
-                        color = colors.textGivenValue,
-                        lineHeight = 20.sp
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    Text(
-                        text = "Licensed under GNU General Public License v3.0 (GPL-3.0).",
+                        text = feature,
                         fontSize = 12.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.6f)
+                        color = colors.keypadButtonContent,
+                        lineHeight = 17.sp
                     )
                 }
             }
         }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Web Links Section
+        AboutSectionCard(title = "Home page") {
+            Text(
+                text = "More information (including how to report ideas and issues) can be found on the project's home page:",
+                fontSize = 12.sp,
+                color = colors.keypadButtonContent,
+                lineHeight = 16.sp
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            ClickableLinkButton(
+                title = "🌐  https://opensudoku.moire.org/",
+                onClick = { uriHandler.openUri("https://opensudoku.moire.org/") }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        AboutSectionCard(title = "Privacy Policy") {
+            ClickableLinkButton(
+                title = "🔒  https://opensudoku.moire.org/privacy/",
+                onClick = { uriHandler.openUri("https://opensudoku.moire.org/privacy/") }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Credits Section
+        AboutSectionCard(title = "Open Sudoku Author (since v.4)") {
+            Text(
+                text = "Bart Uliasz",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.textGivenValue
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        AboutSectionCard(title = "Previous Authors") {
+            Text(
+                text = "Óscar García Amor\nRoman Mašek",
+                fontSize = 12.sp,
+                color = colors.keypadButtonContent,
+                lineHeight = 18.sp
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        AboutSectionCard(title = "Contributors") {
+            Text(
+                text = "Rainer Popella\nNik Clayton\nSergey Pimanov\nTacoTheDank\nsteve3424\nChris Lane\nJustin Nordin\nJesus Fuentes\nDaniel\nРоман",
+                fontSize = 12.sp,
+                color = colors.keypadButtonContent,
+                lineHeight = 18.sp
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        AboutSectionCard(title = "Localization Contributors") {
+            Text(
+                text = "anenasa\nதமிழ்நேரம் (anishprabu.t)\nBart Uliasz\nceskyDJ\nDiego Pierotto\nEttore Atalan\nfabpolli\ngallegonovato\nGokay Can Kayki\nJens Persson\nJoaquim Pedroto Costa\nJoonas Reinholm\nkaajjo\nmadcrow\nMartin Helff\nMartin Sobola\nOğuz Ersen\nONE (LonelyChinaDay)\nÓscar García Amor\nPaulo Schopf\nPoesty Li\nRainer Popella\ntetify\nTubix\nVit Hnilica\nXavier FORESTIER",
+                fontSize = 12.sp,
+                color = colors.keypadButtonContent,
+                lineHeight = 18.sp
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = "Licensed under the GNU General Public License v3.0 (GPL-3.0).",
+            fontSize = 11.sp,
+            color = colors.keypadButtonContent.copy(alpha = 0.6f),
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun AboutSectionCard(
+    title: String,
+    content: @Composable () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.keypadButtonBackground.copy(alpha = 0.6f))
+            .padding(14.dp)
+    ) {
+        Text(
+            text = title,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.textGivenValue
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        content()
+    }
+}
+
+@Composable
+private fun ClickableLinkButton(
+    title: String,
+    onClick: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(colors.keypadButtonBackground)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 8.dp)
+    ) {
+        Text(
+            text = title,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.cellSelectedBorder
+        )
     }
 }

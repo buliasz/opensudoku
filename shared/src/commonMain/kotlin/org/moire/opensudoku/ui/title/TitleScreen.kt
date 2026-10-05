@@ -37,6 +37,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -48,11 +54,13 @@ fun TitleScreen(
     onFoldersClicked: () -> Unit,
     onSettingsClicked: () -> Unit,
     onAboutClicked: () -> Unit,
+    onWhatsNewClicked: () -> Unit = {},
     hasResumePuzzle: Boolean = false,
     resumePuzzleTitle: String? = null,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
+    var showOptionsMenu by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -60,16 +68,50 @@ fun TitleScreen(
         topBar = {
             OpenSudokuTopBar(
                 title = "OpenSudoku",
-                onSettingsClicked = onSettingsClicked,
                 actions = {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable { onAboutClicked() }
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(text = "ℹ️", fontSize = 18.sp)
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(colors.keypadButtonBackground)
+                                .clickable { showOptionsMenu = true }
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "⋮",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.keypadButtonContent
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = showOptionsMenu,
+                            onDismissRequest = { showOptionsMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("⚙️  Settings") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onSettingsClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📰  What's New") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onWhatsNewClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("ℹ️  About") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onAboutClicked()
+                                }
+                            )
+                        }
                     }
                 }
             )
@@ -156,6 +198,57 @@ fun TitleScreen(
                     isPrimary = false,
                     onClick = onFoldersClicked
                 )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.keypadButtonBackground)
+                            .clickable { onWhatsNewClicked() }
+                            .padding(vertical = 12.dp, horizontal = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(text = "📰", fontSize = 15.sp)
+                            Text(
+                                text = "What's New",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.keypadButtonContent
+                            )
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(colors.keypadButtonBackground)
+                            .clickable { onAboutClicked() }
+                            .padding(vertical = 12.dp, horizontal = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(text = "ℹ️", fontSize = 15.sp)
+                            Text(
+                                text = "About",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.keypadButtonContent
+                            )
+                        }
+                    }
+                }
             }
         }
     }
