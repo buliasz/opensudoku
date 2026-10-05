@@ -120,6 +120,15 @@ fun SettingsScreen(
     var defaultHintLevel by remember {
         mutableStateOf(settingsRepository?.defaultHintLevel ?: HintLevels.LEVEL1)
     }
+    var randomOnlyUnsolved by remember {
+        mutableStateOf(settingsRepository?.randomOnlyUnsolved ?: true)
+    }
+    var randomOnlyWithMistakes by remember {
+        mutableStateOf(settingsRepository?.randomOnlyWithMistakes ?: false)
+    }
+    var randomOnlyWithHints by remember {
+        mutableStateOf(settingsRepository?.randomOnlyWithHints ?: false)
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -409,6 +418,47 @@ fun SettingsScreen(
                         defaultHintLevel = newLevel
                         settingsRepository?.defaultHintLevel = newLevel
                         onSettingsChanged()
+                    }
+                )
+            }
+
+            // --- RANDOM PUZZLE FILTERS ---
+            item {
+                SectionHeader("Random Puzzle Filters")
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Only Unsolved Puzzles",
+                    subtitle = "Filter out completed puzzles when selecting random",
+                    checked = randomOnlyUnsolved,
+                    onCheckedChange = { checked ->
+                        randomOnlyUnsolved = checked
+                        settingsRepository?.randomOnlyUnsolved = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "With Recorded Mistakes",
+                    subtitle = "Include only puzzles where mistakes were recorded",
+                    checked = randomOnlyWithMistakes,
+                    onCheckedChange = { checked ->
+                        randomOnlyWithMistakes = checked
+                        settingsRepository?.randomOnlyWithMistakes = checked
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "With Used Hints",
+                    subtitle = "Include only puzzles where hints were used",
+                    checked = randomOnlyWithHints,
+                    onCheckedChange = { checked ->
+                        randomOnlyWithHints = checked
+                        settingsRepository?.randomOnlyWithHints = checked
                     }
                 )
             }

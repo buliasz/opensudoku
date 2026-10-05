@@ -290,4 +290,48 @@ class SudokuRepositoryTest {
         retrieved3.shouldNotBeNull()
         retrieved3.userNote shouldBe ""
     }
+
+    @Test
+    fun testRandomPuzzleIdFilters() {
+        val folder = repository.insertFolder("RandomTestFolder", 1000L)
+        val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+
+        // Puzzle 1: Not started
+        val game1 = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_NOT_STARTED
+        }
+        val id1 = repository.insertPuzzle(game1)
+
+        // Puzzle 2: Completed
+        val game2 = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_COMPLETED
+            mistakeCounter = 2
+            hintUsage = 4
+        }
+        val id2 = repository.insertPuzzle(game2)
+
+        // Puzzle 3: Playing with mistakes and hints
+        val game3 = SudokuGame(board).apply {
+            folderId = folder.id
+            state = SudokuGame.GAME_STATE_PLAYING
+            mistakeCounter = 3
+            hintUsage = 1
+        }
+        val id3 = repository.insertPuzzle(game3)
+
+        // Filter only unsolved: id1 and id3 match, id2 is excluded
+        val randomUnsolved = repository.getRandomPuzzleId(unsolved = true, withMistakes = false, withHints = false)
+        (randomUnsolved == id1 || randomUnsolved == id3) shouldBe true
+
+        // Filter with mistakes & unsolved: only id3
+        val randomMistakesUnsolved = repository.getRandomPuzzleId(unsolved = true, withMistakes = true, withHints = false)
+        randomMistakesUnsolved shouldBe id3
+
+        // Filter with hints & unsolved: only id3
+        val randomHintsUnsolved = repository.getRandomPuzzleId(unsolved = true, withMistakes = false, withHints = true)
+        randomHintsUnsolved shouldBe id3
+    }
 }
