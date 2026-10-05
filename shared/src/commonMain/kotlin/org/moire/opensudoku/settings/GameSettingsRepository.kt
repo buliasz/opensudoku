@@ -322,6 +322,14 @@ class GameSettingsRepository(val settings: Settings) {
         }
         set(value) = settings.putString(DEFAULT_HINT_LEVEL, value.name)
 
+    fun shouldShowChangelog(versionKey: String): Boolean {
+        return !settings.getBoolean("changelog_$versionKey", false)
+    }
+
+    fun markChangelogSeen(versionKey: String) {
+        settings.putBoolean("changelog_$versionKey", true)
+    }
+
     fun hasKey(key: String): Boolean = settings.hasKey(key)
 
     fun remove(key: String) = settings.remove(key)
