@@ -565,6 +565,7 @@ private fun PlayScreenContainer(
     val screenBorderSize = settingsRepository?.screenBorderSize ?: 0
     val defaultHintLevel = settingsRepository?.defaultHintLevel ?: org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1
     val isCellColoringEnabled = settingsRepository?.isBackgroundColorEnabled ?: true
+    val highlightCompletedValues = settingsRepository?.isHighlightCompletedValues ?: true
 
     OpenSudokuPlayScreen(
         gameState = gameState,
@@ -576,6 +577,7 @@ private fun PlayScreenContainer(
         screenBorderSize = screenBorderSize,
         defaultHintLevel = defaultHintLevel,
         isCellColoringEnabled = isCellColoringEnabled,
+        highlightCompletedValues = highlightCompletedValues,
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)

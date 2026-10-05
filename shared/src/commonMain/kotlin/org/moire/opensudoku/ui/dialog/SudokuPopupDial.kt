@@ -52,6 +52,7 @@ fun SudokuPopupDial(
     editMode: SudokuEditMode,
     digitsPlacedCount: Map<Int, Int> = emptyMap(),
     showDigitCount: Boolean = false,
+    highlightCompletedValues: Boolean = true,
     isColoringEnabled: Boolean = true,
     onDismiss: () -> Unit,
     onDigitSelected: (Int) -> Unit,
@@ -147,7 +148,7 @@ fun SudokuPopupDial(
                                 SudokuEditMode.COLOR -> cell.color == digit
                             }
                             val placed = digitsPlacedCount[digit] ?: 0
-                            val isCompleted = placed >= 9 && editMode != SudokuEditMode.COLOR
+                            val isCompleted = highlightCompletedValues && placed >= 9 && editMode != SudokuEditMode.COLOR
                             val colorTint = if (editMode == SudokuEditMode.COLOR) getCellTintColor(digit, colors.isDark) else null
 
                             DialButton(
@@ -241,6 +242,7 @@ private fun DialButton(
 
     val bg = when {
         colorTint != null -> colorTint
+        isSelected && isCompleted -> colors.activeModeBackground.copy(alpha = 0.35f)
         isSelected -> colors.activeModeBackground
         isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
         else -> colors.keypadButtonBackground
@@ -248,13 +250,15 @@ private fun DialButton(
 
     val textColor = when {
         colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
+        isSelected && isCompleted -> (if (colors.isDark) Color.White else colors.cellSelectedBorder).copy(alpha = 0.45f)
         isSelected -> if (colors.isDark) Color.White else colors.cellSelectedBorder
         isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
 
     val borderModifier = if (isSelected) {
-        Modifier.border(2.5.dp, colors.cellSelectedBorder, RoundedCornerShape(10.dp))
+        val borderColor = if (isCompleted) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
+        Modifier.border(2.5.dp, borderColor, RoundedCornerShape(10.dp))
     } else Modifier
 
     Box(

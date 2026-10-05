@@ -52,6 +52,7 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 fun SudokuKeypad(
     digitsPlacedCount: Map<Int, Int> = emptyMap(),
     showDigitCount: Boolean = true,
+    highlightCompletedValues: Boolean = true,
     highlightedDigit: Int = 0,
     editMode: SudokuEditMode = SudokuEditMode.VALUE,
     selectedCellColor: Int = 0,
@@ -83,6 +84,7 @@ fun SudokuKeypad(
                 digit = 1,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -93,6 +95,7 @@ fun SudokuKeypad(
                 digit = 2,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -103,6 +106,7 @@ fun SudokuKeypad(
                 digit = 3,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -136,6 +140,7 @@ fun SudokuKeypad(
                 digit = 4,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -146,6 +151,7 @@ fun SudokuKeypad(
                 digit = 5,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -156,6 +162,7 @@ fun SudokuKeypad(
                 digit = 6,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -197,6 +204,7 @@ fun SudokuKeypad(
                 digit = 7,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -207,6 +215,7 @@ fun SudokuKeypad(
                 digit = 8,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -217,6 +226,7 @@ fun SudokuKeypad(
                 digit = 9,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
+                highlightCompletedValues = highlightCompletedValues,
                 highlightedDigit = highlightedDigit,
                 editMode = editMode,
                 selectedCellColor = selectedCellColor,
@@ -250,6 +260,7 @@ private fun DigitKeypadButton(
     digit: Int,
     digitsPlacedCount: Map<Int, Int>,
     showDigitCount: Boolean,
+    highlightCompletedValues: Boolean = true,
     highlightedDigit: Int,
     editMode: SudokuEditMode,
     selectedCellColor: Int,
@@ -259,13 +270,14 @@ private fun DigitKeypadButton(
     val colors = LocalSudokuColors.current
     val isColorMode = editMode == SudokuEditMode.COLOR
     val placed = digitsPlacedCount[digit] ?: 0
-    val isCompleted = placed >= 9 && !isColorMode
+    val isCompleted = highlightCompletedValues && placed >= 9 && !isColorMode
     val isHighlighted = digit == highlightedDigit
     val isColorSelected = isColorMode && selectedCellColor == digit
     val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark) else null
 
     val buttonBackground = when {
         colorTint != null -> colorTint
+        isHighlighted && isCompleted -> colors.activeModeBackground.copy(alpha = 0.35f)
         isHighlighted -> colors.activeModeBackground
         isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
         else -> colors.keypadButtonBackground
@@ -275,14 +287,17 @@ private fun DigitKeypadButton(
 
     val contentColor = when {
         colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
+        isHighlighted && isCompleted -> activeContentColor.copy(alpha = 0.45f)
         isHighlighted -> activeContentColor
         isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
 
     val borderModifier = when {
-        isColorSelected || (isHighlighted && !isColorMode) ->
-            Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
+        isColorSelected || (isHighlighted && !isColorMode) -> {
+            val borderColor = if (isCompleted) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
+            Modifier.border(2.dp, borderColor, RoundedCornerShape(8.dp))
+        }
         else -> Modifier
     }
 
