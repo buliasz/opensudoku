@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
+import org.moire.opensudoku.platform.rememberDocumentPicker
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
@@ -57,6 +58,7 @@ fun ImportPuzzlesDialog(
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
+    val documentPicker = rememberDocumentPicker()
 
     var selectedFolderId by remember(folders, initialFolderId) {
         val defaultId = initialFolderId ?: folders.firstOrNull()?.id ?: 1L
@@ -155,10 +157,10 @@ fun ImportPuzzlesDialog(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Paste Clipboard Button & Detected Counter
+                // Paste Clipboard & Browse File Buttons
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     OutlinedButton(
@@ -167,17 +169,30 @@ fun ImportPuzzlesDialog(
                             if (!clipText.isNullOrBlank()) {
                                 inputText = clipText
                             }
-                        }
+                        },
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Text("📋 Paste Clipboard", fontSize = 12.sp)
+                        Text("📋 Paste", fontSize = 12.sp)
                     }
 
-                    Text(
-                        text = if (parsedPuzzles.isNotEmpty()) {
-                            "Found: ${parsedPuzzles.size} puzzle${if (parsedPuzzles.size == 1) "" else "s"}"
-                        } else {
-                            ""
+                    OutlinedButton(
+                        onClick = {
+                            documentPicker.pickDocument { content ->
+                                if (content.isNotBlank()) {
+                                    inputText = content
+                                }
+                            }
                         },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("📁 Browse File", fontSize = 12.sp)
+                    }
+                }
+
+                if (parsedPuzzles.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Found: ${parsedPuzzles.size} puzzle${if (parsedPuzzles.size == 1) "" else "s"}",
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = colors.cellSelectedBorder
