@@ -1,3 +1,7 @@
+**4.11.2**
+- Improvements to puzzle rating and strategy storage \[Rainer Popella\]
+- Translations updates \[RainSlide\]
+
 **4.11.1**
 - Edge-to-edge layout updates for Play Console requirements \[Bart Uliasz\]
 - Translations updates \[Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide\]

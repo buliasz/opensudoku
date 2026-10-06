@@ -173,15 +173,13 @@ class GameSettings(val context: Context) {
     val doubleMarksMode
         get() = DoubleMarksMode.fromString(preferences.getString(DOUBLE_MARKS_MODE_KEY, ""))
     val isBackgroundColorEnabled
-        get() = isCellColoringExperimentalEnabled && preferences.getBoolean(BACKGROUND_COLOR_ENABLED, true)
+        get() = preferences.getBoolean(BACKGROUND_COLOR_ENABLED, false)
     val isShowHints
         get() = preferences.getBoolean(SHOW_HINTS, true)
     val experimentalFeatures
         get() = preferences.getStringSet(EXPERIMENTAL_FEATURES_ENABLED, emptySet())
     val isScanPuzzleEnabled
         get() = experimentalFeatures?.contains("scan_puzzle") == true
-    val isCellColoringExperimentalEnabled
-        get() = experimentalFeatures?.contains("cell_coloring") == true
 
     // puzzle filter saved checkboxes states
     var isShowNotStarted
