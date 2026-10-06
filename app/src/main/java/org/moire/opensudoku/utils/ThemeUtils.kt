@@ -289,7 +289,7 @@ object ThemeUtils {
 				false
 			).first
 
-			if (GameSettings(context).isCellColoringExperimentalEnabled) {
+			if (GameSettings(context).isBackgroundColorEnabled) {
 				var colorIndex = 1
 				for (r in 3..5) {
 					for (c in 6..8) {

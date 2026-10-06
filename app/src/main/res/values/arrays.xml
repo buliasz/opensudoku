@@ -182,10 +182,8 @@
 
 	<string-array name="experimental_features_entries">
 		<item>@string/scan_puzzle_with_camera</item>
-		<item>@string/cell_coloring</item>
 	</string-array>
 	<string-array name="experimental_features_values" translatable="false">
 		<item>scan_puzzle</item>
-		<item>cell_coloring</item>
 	</string-array>
 </resources>

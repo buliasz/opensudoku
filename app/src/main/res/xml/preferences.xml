@@ -116,7 +116,7 @@
 			android:key="background_color_enabled"
 			android:title="@string/enable_background_colors"
 			android:summary="@string/enable_background_colors_summary"
-			android:defaultValue="true"
+			android:defaultValue="false"
 			app:iconSpaceReserved="false"
 			/>
 		<SeekBarPreference
