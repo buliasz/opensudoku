@@ -385,4 +385,24 @@ class SudokuGameStateTest {
         gameState.undo()
         gameState.selectedCell?.color shouldBe 5
     }
+
+    @Test
+    fun testHintHighlightsPersistUntilAction() {
+        val hint = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL2)
+        if (hint.nextStepState == org.moire.opensudoku.game.nextstep.NextStepStates.STEP_FOUND) {
+            var hasHighlight = (0..8).any { r -> (0..8).any { c -> game.board.getCell(r, c).hintHighlight != org.moire.opensudoku.game.HintHighlight.NONE } }
+            hasHighlight shouldBe true
+
+            // Highlights should persist when no action is taken
+            hasHighlight = (0..8).any { r -> (0..8).any { c -> game.board.getCell(r, c).hintHighlight != org.moire.opensudoku.game.HintHighlight.NONE } }
+            hasHighlight shouldBe true
+
+            // Performing an action (e.g. inputting a digit) clears the hint highlights
+            gameState.selectCell(0, 0)
+            gameState.inputDigit(3)
+
+            hasHighlight = (0..8).any { r -> (0..8).any { c -> game.board.getCell(r, c).hintHighlight != org.moire.opensudoku.game.HintHighlight.NONE } }
+            hasHighlight shouldBe false
+        }
+    }
 }

@@ -542,8 +542,8 @@ fun OpenSudokuPlayScreen(
             AlertDialog(
                 onDismissRequest = {
                     activeHint = null
-                    gameState.clearHintHighlights()
                 },
+                containerColor = colors.background.copy(alpha = 0.9f),
                 title = {
                     Column {
                         Text(titleText, fontWeight = FontWeight.Bold)
@@ -609,7 +609,6 @@ fun OpenSudokuPlayScreen(
                                 onClick = {
                                     gameState.solveSelectedCell()
                                     activeHint = null
-                                    gameState.clearHintHighlights()
                                 }
                             ) {
                                 Text("Solve Cell", fontWeight = FontWeight.Bold)
@@ -618,7 +617,6 @@ fun OpenSudokuPlayScreen(
                             TextButton(
                                 onClick = {
                                     activeHint = null
-                                    gameState.clearHintHighlights()
                                 }
                             ) {
                                 Text("OK")
@@ -630,7 +628,6 @@ fun OpenSudokuPlayScreen(
                     TextButton(
                         onClick = {
                             activeHint = null
-                            gameState.clearHintHighlights()
                         }
                     ) {
                         Text("Close")
