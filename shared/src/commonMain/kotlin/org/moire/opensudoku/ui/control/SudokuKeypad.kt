@@ -26,6 +26,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -36,11 +38,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+
+private val LocalKeypadButtonHeight = compositionLocalOf { 50.dp }
 
 /**
  * 5x3 Virtual Keypad matching the Android OpenSudoku layout:
@@ -62,6 +67,7 @@ fun SudokuKeypad(
     isEraseActive: Boolean = false,
     inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
     modifier: Modifier = Modifier,
+    buttonHeight: Dp = 50.dp,
     onDigitClicked: (Int) -> Unit = {},
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
     onEraseClicked: () -> Unit = {},
@@ -69,12 +75,13 @@ fun SudokuKeypad(
 ) {
     val colors = LocalSudokuColors.current
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
+    CompositionLocalProvider(LocalKeypadButtonHeight provides buttonHeight) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
         // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -254,6 +261,9 @@ fun SudokuKeypad(
         }
     }
 }
+}
+
+
 
 @Composable
 private fun DigitKeypadButton(
@@ -268,6 +278,7 @@ private fun DigitKeypadButton(
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val buttonHeight = LocalKeypadButtonHeight.current
     val isColorMode = editMode == SudokuEditMode.COLOR
     val placed = digitsPlacedCount[digit] ?: 0
     val isCompleted = highlightCompletedValues && placed >= 9 && !isColorMode
@@ -303,7 +314,7 @@ private fun DigitKeypadButton(
 
     Box(
         modifier = modifier
-            .height(50.dp)
+            .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
             .background(buttonBackground)
@@ -316,7 +327,7 @@ private fun DigitKeypadButton(
         ) {
             Text(
                 text = "$digit",
-                fontSize = 20.sp,
+                fontSize = if (buttonHeight < 45.dp) 17.sp else 20.sp,
                 fontWeight = if (isHighlighted || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor
             )
@@ -324,7 +335,7 @@ private fun DigitKeypadButton(
                 if (isColorSelected) {
                     Text(
                         text = "●",
-                        fontSize = 8.sp,
+                        fontSize = if (buttonHeight < 45.dp) 7.sp else 8.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (colors.isDark) Color.White else colors.cellSelectedBorder
                     )
@@ -332,7 +343,7 @@ private fun DigitKeypadButton(
             } else if (showDigitCount && placed > 0) {
                 Text(
                     text = if (isCompleted) "✓" else "${9 - placed}",
-                    fontSize = 10.sp,
+                    fontSize = if (buttonHeight < 45.dp) 8.sp else 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = contentColor.copy(alpha = 0.7f)
                 )
@@ -351,9 +362,10 @@ private fun ModeKeypadButton(
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val buttonHeight = LocalKeypadButtonHeight.current
 
     if (!isVisible) {
-        Box(modifier = modifier.height(50.dp).alpha(0f))
+        Box(modifier = modifier.height(buttonHeight).alpha(0f))
         return
     }
 
@@ -367,7 +379,7 @@ private fun ModeKeypadButton(
 
     Box(
         modifier = modifier
-            .height(50.dp)
+            .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
             .background(backgroundColor)
@@ -378,7 +390,7 @@ private fun ModeKeypadButton(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = iconTint,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else 24.dp)
         )
     }
 }
@@ -391,9 +403,10 @@ private fun ColorModeKeypadButton(
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val buttonHeight = LocalKeypadButtonHeight.current
 
     if (!isVisible) {
-        Box(modifier = modifier.height(50.dp).alpha(0f))
+        Box(modifier = modifier.height(buttonHeight).alpha(0f))
         return
     }
 
@@ -407,7 +420,7 @@ private fun ColorModeKeypadButton(
 
     Box(
         modifier = modifier
-            .height(50.dp)
+            .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
             .background(backgroundColor)
@@ -418,7 +431,7 @@ private fun ColorModeKeypadButton(
             painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
             contentDescription = "Cell Color Mode",
             tint = Color.Unspecified,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else 24.dp)
         )
     }
 }
@@ -433,9 +446,10 @@ private fun ActionKeypadButton(
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val buttonHeight = LocalKeypadButtonHeight.current
 
     if (!isVisible) {
-        Box(modifier = modifier.height(50.dp).alpha(0f))
+        Box(modifier = modifier.height(buttonHeight).alpha(0f))
         return
     }
 
@@ -449,7 +463,7 @@ private fun ActionKeypadButton(
 
     Box(
         modifier = modifier
-            .height(50.dp)
+            .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
             .background(backgroundColor)
@@ -460,7 +474,7 @@ private fun ActionKeypadButton(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = iconTint,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 19.dp else 22.dp)
         )
     }
 }
@@ -476,6 +490,7 @@ private fun SwitchInputModeKeypadButton(
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val buttonHeight = LocalKeypadButtonHeight.current
 
     val (line1, line2) = when (inputMethod) {
         InputMethodMode.CONTROL_PANEL -> "Select on" to "cell tap"
@@ -485,7 +500,7 @@ private fun SwitchInputModeKeypadButton(
 
     Box(
         modifier = modifier
-            .height(50.dp)
+            .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .background(colors.keypadButtonBackground)
             .clickable(onClick = onClick),
@@ -497,14 +512,14 @@ private fun SwitchInputModeKeypadButton(
         ) {
             Text(
                 text = line1,
-                fontSize = 10.sp,
+                fontSize = if (buttonHeight < 45.dp) 9.sp else 10.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
                 textAlign = TextAlign.Center
             )
             Text(
                 text = line2,
-                fontSize = 10.sp,
+                fontSize = if (buttonHeight < 45.dp) 9.sp else 10.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
                 textAlign = TextAlign.Center

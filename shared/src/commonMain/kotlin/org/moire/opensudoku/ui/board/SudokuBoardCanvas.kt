@@ -15,9 +15,12 @@ package org.moire.opensudoku.ui.board
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -29,6 +32,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.Cell
@@ -96,20 +100,31 @@ fun SudokuBoardCanvas(
     val sectorLineWidth = with(density) { 2.5.dp.toPx() }
     val selectionBorderWidth = with(density) { 3.dp.toPx() }
 
-    Canvas(
-        modifier = modifier
-            .fillMaxWidth()
-            .aspectRatio(1f)
-            .pointerInput(board) {
-                detectTapGestures { offset ->
-                    val cellWidth = size.width / 9f
-                    val cellHeight = size.height / 9f
-                    val col = (offset.x / cellWidth).toInt().coerceIn(0, 8)
-                    val row = (offset.y / cellHeight).toInt().coerceIn(0, 8)
-                    onCellClicked(row, col)
-                }
-            }
+    BoxWithConstraints(
+        modifier = modifier,
+        contentAlignment = Alignment.Center
     ) {
+        val boardSize = if (maxHeight == Dp.Infinity || maxHeight.value <= 0f) {
+            maxWidth
+        } else if (maxWidth == Dp.Infinity || maxWidth.value <= 0f) {
+            maxHeight
+        } else {
+            minOf(maxWidth, maxHeight)
+        }
+
+        Canvas(
+            modifier = Modifier
+                .size(boardSize)
+                .pointerInput(board) {
+                    detectTapGestures { offset ->
+                        val cellWidth = size.width / 9f
+                        val cellHeight = size.height / 9f
+                        val col = (offset.x / cellWidth).toInt().coerceIn(0, 8)
+                        val row = (offset.y / cellHeight).toInt().coerceIn(0, 8)
+                        onCellClicked(row, col)
+                    }
+                }
+        ) {
         val cellWidth = size.width / 9f
         val cellHeight = size.height / 9f
         val mainTextSizeSp = (cellHeight * 0.65f / density.density).sp
@@ -247,6 +262,9 @@ fun SudokuBoardCanvas(
         }
     }
 }
+}
+
+
 
 private fun shouldHighlightAsInvalid(
     cell: Cell,
