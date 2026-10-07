@@ -881,6 +881,7 @@ fun OpenSudokuPlayScreen(
             SudokuPopupDial(
                 cell = cell,
                 editMode = gameState.editMode,
+                boardVersion = gameState.boardVersion,
                 digitsPlacedCount = gameState.digitsPlacedCount,
                 showDigitCount = showNumberTotals,
                 highlightCompletedValues = highlightCompletedValues,
@@ -897,7 +898,9 @@ fun OpenSudokuPlayScreen(
                 },
                 onEraseClicked = {
                     gameState.eraseSelectedCell()
-                    gameState.showPopupDial = false
+                    if (gameState.editMode == SudokuEditMode.VALUE) {
+                        gameState.showPopupDial = false
+                    }
                 }
             )
         }
