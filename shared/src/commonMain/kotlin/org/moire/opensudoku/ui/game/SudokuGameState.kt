@@ -133,10 +133,14 @@ class SudokuGameState(
                 if (!cell.isEditable && !game.board.isEditMode) {
                     // Bidirectional selection: tapping a given selects that number for stamping
                     selectCell(row, col)
-                    selectedKeypadDigit = cell.value
+                    if (selectedKeypadDigit != cell.value) {
+                        clearHintHighlights()
+                        selectedKeypadDigit = cell.value
+                    }
                 } else {
                     selectCell(row, col)
                     if (selectedKeypadDigit in 1..9) {
+                        clearHintHighlights()
                         when (editMode) {
                             SudokuEditMode.VALUE -> {
                                 val newVal = if (cell.value == selectedKeypadDigit) 0 else selectedKeypadDigit
@@ -168,7 +172,10 @@ class SudokuGameState(
                 if (cell.isEditable || game.board.isEditMode) {
                     showPopupDial = true
                 } else if (cell.value != 0) {
-                    selectedKeypadDigit = cell.value
+                    if (selectedKeypadDigit != cell.value) {
+                        clearHintHighlights()
+                        selectedKeypadDigit = cell.value
+                    }
                 }
             }
         }
@@ -176,6 +183,7 @@ class SudokuGameState(
 
     fun onKeypadDigitClicked(digit: Int) {
         if (isPaused) return
+        clearHintHighlights()
         when (inputMethod) {
             InputMethodMode.CONTROL_PANEL -> {
                 inputDigit(digit)
@@ -196,6 +204,7 @@ class SudokuGameState(
     }
 
     fun inputDigit(digit: Int) {
+        clearHintHighlights()
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
 
@@ -223,6 +232,7 @@ class SudokuGameState(
     }
 
     fun eraseSelectedCell() {
+        clearHintHighlights()
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
 
@@ -247,6 +257,7 @@ class SudokuGameState(
     }
 
     fun undo() {
+        clearHintHighlights()
         val undone = game.undo()
         if (undone != null) {
             selectedRow = undone.rowIndex
@@ -315,6 +326,7 @@ class SudokuGameState(
     }
 
     fun setCellColor(colorIndex: Int) {
+        clearHintHighlights()
         val cell = selectedCell ?: return
         if (cell.isEditable || game.board.isEditMode) {
             val newColor = if (cell.color == colorIndex) 0 else colorIndex
@@ -351,6 +363,7 @@ class SudokuGameState(
     }
 
     fun solveSelectedCell() {
+        clearHintHighlights()
         val targetCell = selectedCell?.takeIf { it.isEditable && it.value == 0 } ?: run {
             (0..8).flatMap { r -> (0..8).map { c -> game.board.getCell(r, c) } }
                 .firstOrNull { it.isEditable && it.value == 0 }
@@ -366,30 +379,35 @@ class SudokuGameState(
     }
 
     fun clearAllMarks() {
+        clearHintHighlights()
         game.clearAllMarksManual()
         boardVersion++
         onStateChanged?.invoke()
     }
 
     fun clearPrimaryMarks() {
+        clearHintHighlights()
         game.clearAllPrimaryMarksManual()
         boardVersion++
         onStateChanged?.invoke()
     }
 
     fun clearSecondaryMarks() {
+        clearHintHighlights()
         game.clearAllSecondaryMarksManual()
         boardVersion++
         onStateChanged?.invoke()
     }
 
     fun fillInValidMarks() {
+        clearHintHighlights()
         game.fillInMarksManual()
         boardVersion++
         onStateChanged?.invoke()
     }
 
     fun fillInAllMarks() {
+        clearHintHighlights()
         game.fillInMarksWithAllValuesManual()
         boardVersion++
         onStateChanged?.invoke()
@@ -402,6 +420,7 @@ class SudokuGameState(
     }
 
     fun undoToCheckpoint() {
+        clearHintHighlights()
         game.undoToCheckpoint()
         boardVersion++
         isCompleted = game.board.isSolved
@@ -409,6 +428,7 @@ class SudokuGameState(
     }
 
     fun undoToBeforeMistake() {
+        clearHintHighlights()
         game.undoToBeforeMistake()
         boardVersion++
         isCompleted = game.board.isSolved
@@ -416,6 +436,7 @@ class SudokuGameState(
     }
 
     fun solvePuzzle() {
+        clearHintHighlights()
         game.solve()
         boardVersion++
         isCompleted = game.board.isSolved
@@ -423,6 +444,7 @@ class SudokuGameState(
     }
 
     fun reset() {
+        clearHintHighlights()
         game.reset()
         game.start()
         boardVersion++
