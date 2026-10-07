@@ -17,14 +17,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -54,6 +57,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -144,379 +148,389 @@ fun OpenSudokuPlayScreen(
         modifier = modifier.fillMaxSize(),
         containerColor = colors.background
     ) { paddingValues ->
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = (8 + screenBorderSize).dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(horizontal = (8 + screenBorderSize).dp)
         ) {
-            // Header with timer & mistake counter
-            SudokuHeader(
-                title = gameState.title,
-                elapsedSeconds = gameState.elapsedSeconds,
-                mistakesCount = gameState.mistakesCount,
-                isPaused = gameState.isPaused,
-                showTime = showTime,
-                showMistakes = showMistakes,
-                canUndo = gameState.canUndo && !gameState.isPaused,
-                onUndoClicked = {
-                    if (!gameState.isPaused) {
-                        if (isHapticFeedbackEnabled) {
-                            platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                        }
-                        gameState.undo()
-                    }
-                },
-                onNavigateBack = onNavigateBack,
-                onSettingsClicked = null,
-                onPauseToggleClicked = {
-                    gameState.isPaused = !gameState.isPaused
-                },
-                actions = {
-                    Box {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { showOptionsMenu = true }
-                                .padding(horizontal = 6.dp, vertical = 6.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "⋮",
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.keypadButtonContent
-                            )
-                        }
+            val screenMaxWidth = maxWidth
+            val screenMaxHeight = maxHeight
+            val isLandscape = screenMaxWidth > screenMaxHeight
+            val isCompactLandscapeHeight = screenMaxHeight < 360.dp
 
-                        DropdownMenu(
-                            expanded = showOptionsMenu,
-                            onDismissRequest = { showOptionsMenu = false }
-                        ) {
-                            DropdownMenuItem(
-                                text = { Text("ℹ️  Puzzle Info") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showInfoDialog = true
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("⭐  Rate Difficulty") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showRatingDialog = true
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("📝  Edit User Note") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showEditNoteDialog = true
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("📋  Copy (81 chars)") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    val sdm = SudokuImportExport.exportSinglePuzzle(gameState.game)
-                                    clipboardManager.setText(AnnotatedString(sdm))
-                                    bannerMessage = "✓ Copied puzzle (81 chars)"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("🎮  Input: ${gameState.inputMethod.shortName}") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    val newMode = gameState.cycleInputMethod()
-                                    bannerMessage = "Input: ${newMode.shortName}"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("💡  Hint / Next Step") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    if (!gameState.isPaused) {
-                                        if (isHapticFeedbackEnabled) {
-                                            platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                                        }
-                                        currentHintLevel = defaultHintLevel
-                                        activeHint = gameState.findNextStepHint(currentHintLevel)
+            val headerContent = @Composable {
+                SudokuHeader(
+                    title = gameState.title,
+                    elapsedSeconds = gameState.elapsedSeconds,
+                    mistakesCount = gameState.mistakesCount,
+                    isPaused = gameState.isPaused,
+                    showTime = showTime,
+                    showMistakes = showMistakes,
+                    canUndo = gameState.canUndo && !gameState.isPaused,
+                    onUndoClicked = {
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.undo()
+                        }
+                    },
+                    onNavigateBack = onNavigateBack,
+                    onSettingsClicked = null,
+                    onPauseToggleClicked = {
+                        gameState.isPaused = !gameState.isPaused
+                    },
+                    actions = {
+                        Box {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable { showOptionsMenu = true }
+                                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "⋮",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.keypadButtonContent
+                                )
+                            }
+
+                            DropdownMenu(
+                                expanded = showOptionsMenu,
+                                onDismissRequest = { showOptionsMenu = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("ℹ️  Puzzle Info") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showInfoDialog = true
                                     }
-                                }
-                            )
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("⭐  Rate Difficulty") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showRatingDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📝  Edit User Note") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showEditNoteDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📋  Copy (81 chars)") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        val sdm = SudokuImportExport.exportSinglePuzzle(gameState.game)
+                                        clipboardManager.setText(AnnotatedString(sdm))
+                                        bannerMessage = "✓ Copied puzzle (81 chars)"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("🎮  Input: ${gameState.inputMethod.shortName}") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        val newMode = gameState.cycleInputMethod()
+                                        bannerMessage = "Input: ${newMode.shortName}"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("💡  Hint / Next Step") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        if (!gameState.isPaused) {
+                                            if (isHapticFeedbackEnabled) {
+                                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                            }
+                                            currentHintLevel = defaultHintLevel
+                                            activeHint = gameState.findNextStepHint(currentHintLevel)
+                                        }
+                                    }
+                                )
 
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-
-                            DropdownMenuItem(
-                                text = { Text("🔖  Set Checkpoint") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    gameState.setCheckpoint()
-                                    bannerMessage = "Checkpoint saved"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("↩️  Undo to Checkpoint") },
-                                enabled = gameState.hasCheckpoint,
-                                onClick = {
-                                    showOptionsMenu = false
-                                    gameState.undoToCheckpoint()
-                                    bannerMessage = "Restored to checkpoint"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("⏪  Undo to Before Mistake") },
-                                enabled = gameState.canUndo,
-                                onClick = {
-                                    showOptionsMenu = false
-                                    gameState.undoToBeforeMistake()
-                                    bannerMessage = "Undone to before mistake"
-                                }
-                            )
-
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-
-                            DropdownMenuItem(
-                                text = { Text("✏️  Fill Valid Notes") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    gameState.fillInValidMarks()
-                                    bannerMessage = "Filled valid notes"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("📝  Fill All Notes (1–9)") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    gameState.fillInAllMarks()
-                                    bannerMessage = "Filled all notes"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("🧹  Clear All Notes") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showClearNotesDialog = true
-                                }
-                            )
-
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-
-                            val canSolveCell = gameState.selectedCell?.let { it.isEditable && it.value == 0 } == true
-                            DropdownMenuItem(
-                                text = { Text("🎯  Solve Selected Cell") },
-                                enabled = canSolveCell,
-                                onClick = {
-                                    showOptionsMenu = false
-                                    gameState.solveSelectedCell()
-                                    bannerMessage = "Solved selected cell"
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("⚡  Solve Entire Puzzle", color = Color(0xFFD32F2F)) },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showSolvePuzzleDialog = true
-                                }
-                            )
-
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-
-                            DropdownMenuItem(
-                                text = { Text("🔄  Restart Puzzle") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    showResetDialog = true
-                                }
-                            )
-
-                            if (onSettingsClicked != null) {
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                                 DropdownMenuItem(
-                                    text = { Text("⚙️  Settings") },
+                                    text = { Text("🔖  Set Checkpoint") },
                                     onClick = {
                                         showOptionsMenu = false
-                                        onSettingsClicked()
+                                        gameState.setCheckpoint()
+                                        bannerMessage = "Checkpoint saved"
                                     }
                                 )
-                            }
-                        }
-                    }
-                }
-            )
+                                DropdownMenuItem(
+                                    text = { Text("↩️  Undo to Checkpoint") },
+                                    enabled = gameState.hasCheckpoint,
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.undoToCheckpoint()
+                                        bannerMessage = "Restored to checkpoint"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("⏪  Undo to Before Mistake") },
+                                    enabled = gameState.canUndo,
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.undoToBeforeMistake()
+                                        bannerMessage = "Undone to before mistake"
+                                    }
+                                )
 
-            // Temporary Notification Banner (e.g. Checkpoint saved)
-            AnimatedVisibility(
-                visible = bannerMessage != null,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                bannerMessage?.let { msg ->
-                    Box(
-                        modifier = Modifier
-                            .padding(vertical = 2.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
-                            .padding(horizontal = 14.dp, vertical = 5.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = msg,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.cellSelectedBorder
-                        )
-                    }
-                }
-            }
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
-            // Interactive Sudoku Board with Pause Mask Overlay
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f, fill = false)
-                    .padding(vertical = 4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                SudokuBoardCanvas(
-                    board = gameState.game.board,
-                    selectedRow = gameState.selectedRow,
-                    selectedCol = gameState.selectedCol,
-                    highlightedValue = gameState.highlightedValue,
-                    isBackgroundColorEnabled = isCellColoringEnabled,
-                    onCellClicked = { row, col ->
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                DropdownMenuItem(
+                                    text = { Text("✏️  Fill Valid Notes") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.fillInValidMarks()
+                                        bannerMessage = "Filled valid notes"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📝  Fill All Notes (1–9)") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.fillInAllMarks()
+                                        bannerMessage = "Filled all notes"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("🧹  Clear All Notes") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showClearNotesDialog = true
+                                    }
+                                )
+
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                                val canSolveCell = gameState.selectedCell?.let { it.isEditable && it.value == 0 } == true
+                                DropdownMenuItem(
+                                    text = { Text("🎯  Solve Selected Cell") },
+                                    enabled = canSolveCell,
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.solveSelectedCell()
+                                        bannerMessage = "Solved selected cell"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("⚡  Solve Entire Puzzle", color = Color(0xFFD32F2F)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showSolvePuzzleDialog = true
+                                    }
+                                )
+
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                                DropdownMenuItem(
+                                    text = { Text("🔄  Restart Puzzle") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showResetDialog = true
+                                    }
+                                )
+
+                                if (onSettingsClicked != null) {
+                                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                                    DropdownMenuItem(
+                                        text = { Text("⚙️  Settings") },
+                                        onClick = {
+                                            showOptionsMenu = false
+                                            onSettingsClicked()
+                                        }
+                                    )
+                                }
                             }
-                            gameState.onCellClicked(row, col)
                         }
                     }
                 )
+            }
 
-                // Frosted Pause Overlay when game is paused
-                if (gameState.isPaused) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(colors.background.copy(alpha = 0.94f))
-                            .clickable { gameState.isPaused = false },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
-                            modifier = Modifier.padding(24.dp)
+            val bannerContent = @Composable {
+                AnimatedVisibility(
+                    visible = bannerMessage != null,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically()
+                ) {
+                    bannerMessage?.let { msg ->
+                        Box(
+                            modifier = Modifier
+                                .padding(vertical = 2.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                                .padding(horizontal = 14.dp, vertical = 5.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text(text = "⏸", fontSize = 44.sp)
-                            Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Game Paused",
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textGivenValue
+                                text = msg,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.cellSelectedBorder
                             )
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = "Board hidden while clock is stopped.",
-                                fontSize = 13.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.7f),
-                                textAlign = TextAlign.Center
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            Button(
-                                onClick = { gameState.isPaused = false },
-                                shape = RoundedCornerShape(8.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = colors.cellSelectedBorder
-                                )
-                            ) {
-                                Text(
-                                    text = "Resume",
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp,
-                                    color = Color.White
-                                )
-                            }
                         }
                     }
                 }
             }
 
-            // Controls & Keypad section
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp)
-            ) {
-                SudokuControls(
-                    onHintClicked = {
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+            val keypadSection = @Composable { buttonHeight: Dp ->
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    SudokuControls(
+                        buttonHeight = if (buttonHeight < 45.dp) 32.dp else 38.dp,
+                        onHintClicked = {
+                            if (!gameState.isPaused) {
+                                if (isHapticFeedbackEnabled) {
+                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                }
+                                currentHintLevel = defaultHintLevel
+                                activeHint = gameState.findNextStepHint(currentHintLevel)
                             }
-                            currentHintLevel = defaultHintLevel
-                            activeHint = gameState.findNextStepHint(currentHintLevel)
+                        }
+                    )
+
+                    Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 3.dp))
+
+                    SudokuKeypad(
+                        digitsPlacedCount = gameState.digitsPlacedCount,
+                        showDigitCount = showNumberTotals,
+                        highlightCompletedValues = highlightCompletedValues,
+                        highlightedDigit = gameState.highlightedValue,
+                        editMode = gameState.editMode,
+                        selectedCellColor = gameState.selectedCell?.color ?: 0,
+                        isPopupMode = gameState.inputMethod == InputMethodMode.POPUP_DIAL,
+                        isColoringEnabled = isCellColoringEnabled,
+                        isDoubleMarksEnabled = true,
+                        isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
+                        inputMethod = gameState.inputMethod,
+                        buttonHeight = buttonHeight,
+                        onDigitClicked = { digit ->
+                            if (!gameState.isPaused) {
+                                if (isHapticFeedbackEnabled) {
+                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                }
+                                gameState.onKeypadDigitClicked(digit)
+                            }
+                        },
+                        onEditModeChanged = { newMode ->
+                            if (!gameState.isPaused) {
+                                if (isHapticFeedbackEnabled) {
+                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                }
+                                gameState.editMode = newMode
+                            }
+                        },
+                        onEraseClicked = {
+                            if (!gameState.isPaused) {
+                                if (isHapticFeedbackEnabled) {
+                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                }
+                                if (gameState.inputMethod == InputMethodMode.INSERT_ON_TAP) {
+                                    gameState.selectedKeypadDigit = 0
+                                } else {
+                                    gameState.eraseSelectedCell()
+                                }
+                            }
+                        },
+                        onCycleInputMethod = {
+                            if (!gameState.isPaused) {
+                                if (isHapticFeedbackEnabled) {
+                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                }
+                                val newMode = gameState.cycleInputMethod()
+                                bannerMessage = "Input: ${newMode.shortName}"
+                            }
+                        }
+                    )
+                }
+            }
+
+            if (isLandscape) {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.Top,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    headerContent()
+                    bannerContent()
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        PlayBoardView(
+                            gameState = gameState,
+                            isCellColoringEnabled = isCellColoringEnabled,
+                            isHapticFeedbackEnabled = isHapticFeedbackEnabled,
+                            platformFeedback = platformFeedback,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .padding(end = 6.dp)
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .padding(start = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val buttonHeight = if (isCompactLandscapeHeight) 40.dp else 48.dp
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .widthIn(max = 440.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                keypadSection(buttonHeight)
+                            }
                         }
                     }
-                )
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    headerContent()
+                    bannerContent()
 
-                Spacer(modifier = Modifier.height(2.dp))
+                    PlayBoardView(
+                        gameState = gameState,
+                        isCellColoringEnabled = isCellColoringEnabled,
+                        isHapticFeedbackEnabled = isHapticFeedbackEnabled,
+                        platformFeedback = platformFeedback,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .padding(vertical = 4.dp)
+                    )
 
-                SudokuKeypad(
-                    digitsPlacedCount = gameState.digitsPlacedCount,
-                    showDigitCount = showNumberTotals,
-                    highlightCompletedValues = highlightCompletedValues,
-                    highlightedDigit = gameState.highlightedValue,
-                    editMode = gameState.editMode,
-                    selectedCellColor = gameState.selectedCell?.color ?: 0,
-                    isPopupMode = gameState.inputMethod == InputMethodMode.POPUP_DIAL,
-                    isColoringEnabled = isCellColoringEnabled,
-                    isDoubleMarksEnabled = true,
-                    isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
-                    inputMethod = gameState.inputMethod,
-                    onDigitClicked = { digit ->
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            gameState.onKeypadDigitClicked(digit)
-                        }
-                    },
-                    onEditModeChanged = { newMode ->
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            gameState.editMode = newMode
-                        }
-                    },
-                    onEraseClicked = {
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            if (gameState.inputMethod == InputMethodMode.INSERT_ON_TAP) {
-                                gameState.selectedKeypadDigit = 0
-                            } else {
-                                gameState.eraseSelectedCell()
-                            }
-                        }
-                    },
-                    onCycleInputMethod = {
-                        if (!gameState.isPaused) {
-                            if (isHapticFeedbackEnabled) {
-                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                            }
-                            val newMode = gameState.cycleInputMethod()
-                            bannerMessage = "Input: ${newMode.shortName}"
-                        }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp)
+                    ) {
+                        keypadSection(50.dp)
                     }
-                )
+                }
             }
         }
 
@@ -924,3 +938,99 @@ private fun InfoRow(label: String, value: String) {
         )
     }
 }
+
+@Composable
+private fun PlayBoardView(
+    gameState: SudokuGameState,
+    isCellColoringEnabled: Boolean,
+    isHapticFeedbackEnabled: Boolean,
+    platformFeedback: org.moire.opensudoku.platform.PlatformFeedback,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+
+    BoxWithConstraints(
+        modifier = modifier,
+        contentAlignment = Alignment.Center
+    ) {
+        val boardSize = if (maxHeight == Dp.Infinity || maxHeight.value <= 0f) {
+            maxWidth
+        } else if (maxWidth == Dp.Infinity || maxWidth.value <= 0f) {
+            maxHeight
+        } else {
+            minOf(maxWidth, maxHeight)
+        }
+
+        Box(
+            modifier = Modifier.size(boardSize),
+            contentAlignment = Alignment.Center
+        ) {
+            SudokuBoardCanvas(
+                board = gameState.game.board,
+                selectedRow = gameState.selectedRow,
+                selectedCol = gameState.selectedCol,
+                highlightedValue = gameState.highlightedValue,
+                isBackgroundColorEnabled = isCellColoringEnabled,
+                modifier = Modifier.size(boardSize),
+                onCellClicked = { row, col ->
+                    if (!gameState.isPaused) {
+                        if (isHapticFeedbackEnabled) {
+                            platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                        }
+                        gameState.onCellClicked(row, col)
+                    }
+                }
+            )
+
+            // Frosted Pause Overlay when game is paused
+            if (gameState.isPaused) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.background.copy(alpha = 0.94f))
+                        .clickable { gameState.isPaused = false },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(text = "⏸", fontSize = if (boardSize < 260.dp) 32.sp else 44.sp)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "Game Paused",
+                            fontSize = if (boardSize < 260.dp) 18.sp else 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textGivenValue
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Board hidden while clock is stopped.",
+                            fontSize = 12.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.7f),
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Button(
+                            onClick = { gameState.isPaused = false },
+                            shape = RoundedCornerShape(8.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.cellSelectedBorder
+                            )
+                        ) {
+                            Text(
+                                text = "Resume",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                                color = Color.White
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
