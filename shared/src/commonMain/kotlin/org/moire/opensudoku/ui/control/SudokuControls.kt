@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -44,6 +45,7 @@ enum class SudokuEditMode {
 @Composable
 fun SudokuControls(
     modifier: Modifier = Modifier,
+    buttonHeight: Dp = 38.dp,
     onHintClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
@@ -59,7 +61,7 @@ fun SudokuControls(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(38.dp)
+                .height(buttonHeight)
                 .clip(RoundedCornerShape(8.dp))
                 .background(colors.keypadButtonBackground)
                 .clickable(onClick = onHintClicked),
