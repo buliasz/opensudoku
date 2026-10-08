@@ -78,63 +78,75 @@ fun TitleScreen(
             OpenSudokuTopBar(
                 title = "OpenSudoku",
                 actions = {
-                    Box {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(colors.keypadButtonBackground)
-                                .clickable { showOptionsMenu = true }
+                                .clickable { onSettingsClicked() }
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "⋮",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.keypadButtonContent
+                                text = "⚙️",
+                                fontSize = 18.sp
                             )
                         }
 
-                        DropdownMenu(
-                            expanded = showOptionsMenu,
-                            onDismissRequest = { showOptionsMenu = false },
-                            modifier = Modifier.heightIn(max = 280.dp)
-                        ) {
-                            DropdownMenuItem(
-                                text = { Text("⚙️  Settings") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onSettingsClicked()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("💾  Save Logs") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onSaveLogsClicked()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("💡  Hint Strategies") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onHintStrategiesClicked()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("📰  What's New") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onWhatsNewClicked()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("ℹ️  About") },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onAboutClicked()
-                                }
-                            )
+                        Box {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(colors.keypadButtonBackground)
+                                    .clickable { showOptionsMenu = true }
+                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "⋮",
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.keypadButtonContent
+                                )
+                            }
+
+                            DropdownMenu(
+                                expanded = showOptionsMenu,
+                                onDismissRequest = { showOptionsMenu = false },
+                                modifier = Modifier.heightIn(max = 280.dp)
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text("💾  Save Logs") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onSaveLogsClicked()
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("💡  Hint Strategies") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onHintStrategiesClicked()
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📰  What's New") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onWhatsNewClicked()
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("ℹ️  About") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onAboutClicked()
+                                    }
+                                )
+                            }
                         }
                     }
                 }
