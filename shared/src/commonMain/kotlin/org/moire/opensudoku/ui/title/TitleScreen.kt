@@ -61,6 +61,8 @@ fun TitleScreen(
     onSettingsClicked: () -> Unit,
     onAboutClicked: () -> Unit,
     onWhatsNewClicked: () -> Unit = {},
+    onSaveLogsClicked: () -> Unit = {},
+    onHintStrategiesClicked: () -> Unit = {},
     hasResumePuzzle: Boolean = false,
     resumePuzzleTitle: String? = null,
     modifier: Modifier = Modifier
@@ -101,6 +103,20 @@ fun TitleScreen(
                                 onClick = {
                                     showOptionsMenu = false
                                     onSettingsClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("💾  Save Logs") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onSaveLogsClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("💡  Hint Strategies") },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onHintStrategiesClicked()
                                 }
                             )
                             DropdownMenuItem(
