@@ -223,7 +223,7 @@ fun AboutContent(
 
         AboutSectionCard(title = "Localization Contributors") {
             Text(
-                text = "anenasa\nதமிழ்நேரம் (anishprabu.t)\nBart Uliasz\nceskyDJ\nDiego Pierotto\nEttore Atalan\nfabpolli\ngallegonovato\nGokay Can Kayki\nJens Persson\nJoaquim Pedroto Costa\nJoonas Reinholm\nkaajjo\nmadcrow\nMartin Helff\nMartin Sobola\nOğuz Ersen\nONE (LonelyChinaDay)\nÓscar García Amor\nPaulo Schopf\nPoesty Li\nRainer Popella\ntetify\nTubix\nVit Hnilica\nXavier FORESTIER",
+                text = "Andreas Pettersson\nAndyRn.t.me\nanenasa\nBart Uliasz\nbebehei\nbittin\nceskyDJ\nChristian Weiske (cweiske)\nClaudio Strizzolo\ncyclingcat\nDiego Pierotto\nDragos Miron\nDream X\nE2EEAES256\nErik Dorner\nEttore Atalan\nfabpolli\ngallegonovato\nGokay Can Kayki\nguy-teube\nhamburger2048\nJens Persson\nJoan Montané\nJoaquim Pedroto Costa\nJoonas Reinholm\nJosé M.\nkaajjo\nkevinshq\nLaur\nLibor Rejč\nLuan M. D. Lima\nLula Bye\nmadcrow\nMaksim_220 Кабанов\nManuel Tassi\nMartin Helff\nMartin Sobola\nMichalis\nmichte\nMuha Aliss\nNico\nONE (LonelyChinaDay)\nOğuz Ersen\nPaulo Schopf\nPoesty Li\nPorrumentzio\nRainer Popella\nRainSlide\nssantos\nStankendesokies\nStunkymonkey\ntetify\nTubix\nVit Hnilica\nXavier FORESTIER\nYurt Page\nzatrit\nÓscar García Amor\nȘtefan Zaharia\nதமிழ்நேரம் (anishprabu.t)\n大王叫我来巡山",
                 fontSize = 12.sp,
                 color = colors.keypadButtonContent,
                 lineHeight = 18.sp
