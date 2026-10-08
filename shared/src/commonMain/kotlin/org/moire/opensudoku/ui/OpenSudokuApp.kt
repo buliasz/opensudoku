@@ -226,7 +226,9 @@ fun OpenSudokuApp(
                         showImportDialog = true
                     },
                     onNavigateBack = {
-                        navController.popBackStack()
+                        if (!navController.popBackStack()) {
+                            navController.navigateTo(Screen.Title)
+                        }
                     },
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
