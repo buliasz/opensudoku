@@ -106,7 +106,7 @@ fun SudokuPopupDial(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Mode Selector Bar (Value, Corner Notes, Center Notes, Color)
+                // Mode Selector Bar (Value, Corner Pencil Marks, Center Pencil Marks, Color)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -124,13 +124,13 @@ fun SudokuPopupDial(
                     )
                     DialModeTab(
                         icon = SudokuIcons.PrimaryMark,
-                        contentDescription = "Corner Notes",
+                        contentDescription = "Corner Pencil Marks",
                         selected = editMode == SudokuEditMode.CORNER_NOTE,
                         onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
                     )
                     DialModeTab(
                         icon = SudokuIcons.SecondaryMark,
-                        contentDescription = "Center Notes",
+                        contentDescription = "Center Pencil Marks",
                         selected = editMode == SudokuEditMode.CENTER_NOTE,
                         onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
                     )

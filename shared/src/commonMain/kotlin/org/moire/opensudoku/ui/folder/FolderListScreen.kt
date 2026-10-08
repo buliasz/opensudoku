@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -108,7 +109,7 @@ fun FolderListScreen(
         containerColor = colors.background,
         topBar = {
             OpenSudokuTopBar(
-                title = "Puzzle Packs",
+                title = "Browse Puzzles",
                 onNavigateBack = onNavigateBack,
                 actions = {
                     // Sort Button with dropdown
@@ -125,7 +126,8 @@ fun FolderListScreen(
 
                         DropdownMenu(
                             expanded = showSortMenu,
-                            onDismissRequest = { showSortMenu = false }
+                            onDismissRequest = { showSortMenu = false },
+                            modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
                                 text = { Text("Name (A to Z)") },
@@ -206,7 +208,8 @@ fun FolderListScreen(
 
                         DropdownMenu(
                             expanded = showOptionsMenu,
-                            onDismissRequest = { showOptionsMenu = false }
+                            onDismissRequest = { showOptionsMenu = false },
+                            modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
                                 text = { Text("⚙️  Settings") },
@@ -568,7 +571,8 @@ private fun FolderCard(
 
                     DropdownMenu(
                         expanded = showMenu,
-                        onDismissRequest = { showMenu = false }
+                        onDismissRequest = { showMenu = false },
+                        modifier = Modifier.heightIn(max = 280.dp)
                     ) {
                         DropdownMenuItem(
                             text = { Text("Rename Pack") },

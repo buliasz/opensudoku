@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -131,7 +132,7 @@ fun OpenSudokuPlayScreen(
     var showRatingDialog by remember { mutableStateOf(false) }
     var showEditNoteDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
-    var showClearNotesDialog by remember { mutableStateOf(false) }
+    var showClearPencilMarksDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
     var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(defaultHintLevel) }
@@ -158,6 +159,10 @@ fun OpenSudokuPlayScreen(
             val screenMaxHeight = maxHeight
             val isLandscape = screenMaxWidth > screenMaxHeight
             val isCompactLandscapeHeight = screenMaxHeight < 360.dp
+
+            LaunchedEffect(isLandscape) {
+                showOptionsMenu = false
+            }
 
             val headerContent = @Composable {
                 SudokuHeader(
@@ -200,7 +205,10 @@ fun OpenSudokuPlayScreen(
 
                             DropdownMenu(
                                 expanded = showOptionsMenu,
-                                onDismissRequest = { showOptionsMenu = false }
+                                onDismissRequest = { showOptionsMenu = false },
+                                modifier = Modifier.heightIn(
+                                    max = (screenMaxHeight - 24.dp).coerceAtLeast(200.dp)
+                                )
                             ) {
                                 DropdownMenuItem(
                                     text = { Text("ℹ️  Puzzle Info") },
@@ -286,26 +294,26 @@ fun OpenSudokuPlayScreen(
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                                 DropdownMenuItem(
-                                    text = { Text("✏️  Fill Valid Notes") },
+                                    text = { Text("✏️  Fill Valid Pencil Marks") },
                                     onClick = {
                                         showOptionsMenu = false
                                         gameState.fillInValidMarks()
-                                        bannerMessage = "Filled valid notes"
+                                        bannerMessage = "Filled valid pencil marks"
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("📝  Fill All Notes (1–9)") },
+                                    text = { Text("📝  Fill All Pencil Marks (1–9)") },
                                     onClick = {
                                         showOptionsMenu = false
                                         gameState.fillInAllMarks()
-                                        bannerMessage = "Filled all notes"
+                                        bannerMessage = "Filled all pencil marks"
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("🧹  Clear All Notes") },
+                                    text = { Text("🧹  Clear All Pencil Marks") },
                                     onClick = {
                                         showOptionsMenu = false
-                                        showClearNotesDialog = true
+                                        showClearPencilMarksDialog = true
                                     }
                                 )
 
@@ -550,7 +558,7 @@ fun OpenSudokuPlayScreen(
             val explanation = when {
                 hint.nextStepText.isNotBlank() -> hint.nextStepText
                 isStepFound -> "A logical deduction is available using ${hint.nextStepStrategyName}."
-                else -> "No logical next step was found with current notes. Would you like to solve a cell?"
+                else -> "No logical next step was found with current pencil marks. Would you like to solve a cell?"
             }
 
             AlertDialog(
@@ -656,7 +664,7 @@ fun OpenSudokuPlayScreen(
                 onDismissRequest = { showResetDialog = false },
                 title = { Text("Reset Puzzle") },
                 text = {
-                    Text("Are you sure you want to reset this puzzle? All entered values, pencil notes, and elapsed time will be cleared.")
+                    Text("Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed time will be cleared.")
                 },
                 confirmButton = {
                     TextButton(
@@ -676,26 +684,26 @@ fun OpenSudokuPlayScreen(
             )
         }
 
-        // Clear All Notes Dialog
-        if (showClearNotesDialog) {
+        // Clear All Pencil Marks Dialog
+        if (showClearPencilMarksDialog) {
             AlertDialog(
-                onDismissRequest = { showClearNotesDialog = false },
-                title = { Text("Clear All Notes") },
+                onDismissRequest = { showClearPencilMarksDialog = false },
+                title = { Text("Clear All Pencil Marks") },
                 text = {
-                    Text("Are you sure you want to clear all pencil notes across the entire board?")
+                    Text("Are you sure you want to clear all pencil marks across the entire board?")
                 },
                 confirmButton = {
                     TextButton(
                         onClick = {
                             gameState.clearAllMarks()
-                            showClearNotesDialog = false
+                            showClearPencilMarksDialog = false
                         }
                     ) {
-                        Text("Clear Notes")
+                        Text("Clear Pencil Marks")
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showClearNotesDialog = false }) {
+                    TextButton(onClick = { showClearPencilMarksDialog = false }) {
                         Text("Cancel")
                     }
                 }
