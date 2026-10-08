@@ -56,6 +56,8 @@ import org.moire.opensudoku.ui.navigation.Screen
 import org.moire.opensudoku.ui.navigation.rememberNavigationController
 import org.moire.opensudoku.OpenSudokuVersion
 import org.moire.opensudoku.ui.dialog.AboutDialog
+import org.moire.opensudoku.ui.dialog.HintStrategiesDialog
+import org.moire.opensudoku.ui.dialog.SaveLogsDialog
 import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
 import org.moire.opensudoku.ui.settings.AboutScreen
@@ -97,6 +99,8 @@ fun OpenSudokuApp(
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
     var showWhatsNewDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
+    var showHintStrategiesDialog by remember { mutableStateOf(false) }
+    var showSaveLogsDialog by remember { mutableStateOf(false) }
 
     // Automatically show What's New on first run of a new app version
     LaunchedEffect(Unit) {
@@ -166,6 +170,12 @@ fun OpenSudokuApp(
                     },
                     onWhatsNewClicked = {
                         showWhatsNewDialog = true
+                    },
+                    onSaveLogsClicked = {
+                        showSaveLogsDialog = true
+                    },
+                    onHintStrategiesClicked = {
+                        showHintStrategiesDialog = true
                     },
                     modifier = modifier
                 )
@@ -515,6 +525,18 @@ fun OpenSudokuApp(
 
         if (showAboutDialog) {
             AboutDialog(onDismiss = { showAboutDialog = false })
+        }
+
+        if (showHintStrategiesDialog) {
+            HintStrategiesDialog(onDismiss = { showHintStrategiesDialog = false })
+        }
+
+        if (showSaveLogsDialog) {
+            SaveLogsDialog(
+                repository = repository,
+                settingsRepository = settingsRepository,
+                onDismiss = { showSaveLogsDialog = false }
+            )
         }
     }
 }
