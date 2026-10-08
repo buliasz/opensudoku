@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -459,7 +460,7 @@ fun PuzzleListScreen(
             onDismissRequest = { showResetFolderDialog = false },
             title = { Text("Reset Pack Progress") },
             text = {
-                Text("Are you sure you want to reset all puzzles in '$folderName'? All completion records, pencil notes, and ongoing timers will be cleared.")
+                Text("Are you sure you want to reset all puzzles in '$folderName'? All completion records, pencil marks, and ongoing timers will be cleared.")
             },
             confirmButton = {
                 TextButton(
@@ -500,7 +501,7 @@ fun PuzzleListScreen(
             onDismissRequest = { resettingPuzzle = null },
             title = { Text("Reset Puzzle #${game.id}") },
             text = {
-                Text("Are you sure you want to reset this puzzle? All entered values, pencil notes, and elapsed play time will be cleared.")
+                Text("Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed play time will be cleared.")
             },
             confirmButton = {
                 TextButton(
@@ -717,7 +718,8 @@ private fun PuzzleRow(
 
                     DropdownMenu(
                         expanded = showMenu,
-                        onDismissRequest = { showMenu = false }
+                        onDismissRequest = { showMenu = false },
+                        modifier = Modifier.heightIn(max = 280.dp)
                     ) {
                         DropdownMenuItem(
                             text = { Text("⭐  Rate Difficulty") },

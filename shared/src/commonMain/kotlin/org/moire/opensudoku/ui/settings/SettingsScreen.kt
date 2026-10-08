@@ -278,7 +278,7 @@ fun SettingsScreen(
             item {
                 SettingSwitchRow(
                     title = "Auto-remove Pencil Marks",
-                    subtitle = "Erase notes in row, column, and block when digit is placed",
+                    subtitle = "Erase pencil marks in row, column, and block when digit is placed",
                     checked = removeMarksOnInput,
                     onCheckedChange = { checked ->
                         removeMarksOnInput = checked
