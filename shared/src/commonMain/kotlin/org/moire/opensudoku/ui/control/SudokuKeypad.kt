@@ -50,7 +50,7 @@ private val LocalKeypadButtonHeight = compositionLocalOf { 50.dp }
 /**
  * 5x3 Virtual Keypad matching the Android OpenSudoku layout:
  * - Columns 0..2: 3x3 numpad for digits 1–9
- * - Column 3: Mode selectors (Value, Corner Notes, Center Notes)
+ * - Column 3: Mode selectors (Value, Corner Pencil Marks, Center Pencil Marks)
  * - Column 4: Clear/Erase, Cell Color Mode, and Reserved slot for cell coloring
  */
 @Composable
@@ -138,7 +138,7 @@ fun SudokuKeypad(
             )
         }
 
-        // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Notes ] [ Background Color ]
+        // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Pencil Marks ] [ Background Color ]
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -178,7 +178,7 @@ fun SudokuKeypad(
             )
             ModeKeypadButton(
                 icon = SudokuIcons.PrimaryMark,
-                contentDescription = "Corner Notes",
+                contentDescription = "Corner Pencil Marks",
                 isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                 isVisible = !isPopupMode,
                 modifier = Modifier.weight(1f),
@@ -202,7 +202,7 @@ fun SudokuKeypad(
             )
         }
 
-        // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Center Notes ] [ Reserved for Cell Coloring ]
+        // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Center Pencil Marks ] [ Reserved for Cell Coloring ]
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -242,7 +242,7 @@ fun SudokuKeypad(
             )
             ModeKeypadButton(
                 icon = SudokuIcons.SecondaryMark,
-                contentDescription = "Center Notes",
+                contentDescription = "Center Pencil Marks",
                 isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                 isVisible = !isPopupMode && isDoubleMarksEnabled,
                 modifier = Modifier.weight(1f),
