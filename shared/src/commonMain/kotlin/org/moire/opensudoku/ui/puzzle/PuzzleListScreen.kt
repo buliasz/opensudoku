@@ -651,7 +651,7 @@ private fun PuzzleRow(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "⭐ ${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${game.ratingValue}m)",
+                        text = "⭐ ${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${game.ratingValue})",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = levelColor
@@ -722,7 +722,7 @@ private fun PuzzleRow(
                         modifier = Modifier.heightIn(max = 280.dp)
                     ) {
                         DropdownMenuItem(
-                            text = { Text("⭐  Rate Difficulty") },
+                            text = { Text("⭐  Difficulty Rating Details") },
                             onClick = {
                                 showMenu = false
                                 onRate()

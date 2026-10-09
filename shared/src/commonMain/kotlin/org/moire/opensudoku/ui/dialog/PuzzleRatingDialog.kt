@@ -68,7 +68,7 @@ fun PuzzleRatingDialog(
     var isCalculating by remember { mutableStateOf(true) }
     var ratingResultState by remember { mutableStateOf(RatingResultState.NONE) }
     var ratingLevel by remember { mutableStateOf(StrategyLevelIds.BASIC) }
-    var ratingMinutes by remember { mutableStateOf(0) }
+    var ratingValue by remember { mutableStateOf(0) }
     var strategyMap by remember { mutableStateOf<Map<StrategyIds, Int>>(emptyMap()) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -82,7 +82,7 @@ fun PuzzleRatingDialog(
             ratingResultState = state
             if (state == RatingResultState.RATING_FINISHED || state == RatingResultState.RATING_INCOMPLETE) {
                 ratingLevel = rating.getRatingLevelEnum()
-                ratingMinutes = rating.getRatingValue()
+                ratingValue = rating.getRatingValue()
                 strategyMap = rating.getStrategyUsedMap()
             } else if (state == RatingResultState.PROBLEM_FOUND) {
                 errorMessage = rating.getProblemText()
@@ -173,12 +173,12 @@ fun PuzzleRatingDialog(
 
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = "Estimated Time",
+                                text = "Rating Score",
                                 fontSize = 11.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
                             Text(
-                                text = "$ratingMinutes min",
+                                text = "$ratingValue",
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textGivenValue
@@ -246,22 +246,15 @@ fun PuzzleRatingDialog(
             if (!isCalculating && onApplyRating != null && ratingResultState == RatingResultState.RATING_FINISHED) {
                 Button(
                     onClick = {
-                        onApplyRating(ratingLevel.getStrategyLevelId(), ratingMinutes, strategyMap)
+                        onApplyRating(ratingLevel.getStrategyLevelId(), ratingValue, strategyMap)
                         onDismiss()
                     }
                 ) {
-                    Text("Save Rating", fontWeight = FontWeight.Bold)
+                    Text("OK", fontWeight = FontWeight.Bold)
                 }
             } else {
                 TextButton(onClick = onDismiss) {
                     Text("Close", fontWeight = FontWeight.Bold)
-                }
-            }
-        },
-        dismissButton = {
-            if (!isCalculating && onApplyRating != null && ratingResultState == RatingResultState.RATING_FINISHED) {
-                TextButton(onClick = onDismiss) {
-                    Text("Cancel")
                 }
             }
         }
