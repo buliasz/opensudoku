@@ -51,6 +51,7 @@ import kotlinx.coroutines.withContext
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.platform.rememberDocumentPicker
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -58,6 +59,7 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 fun ImportPuzzlesDialog(
     folders: List<FolderInfo>,
     initialFolderId: Long? = null,
+    currentStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     onDismiss: () -> Unit,
     onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: List<ParsedPuzzle>) -> Unit
 ) {
@@ -328,6 +330,12 @@ fun ImportPuzzlesDialog(
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = colors.cellSelectedBorder
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "Strategy: ${currentStrategy.title}",
+                        fontSize = 12.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
                 }
             }

@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import kotlin.math.max
 
@@ -35,6 +36,8 @@ data class ImportProgressState(
     val current: Int = 0,
     val importedCount: Int = 0,
     val duplicatesCount: Int = 0,
+    val updatedCount: Int = 0,
+    val strategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     val isComplete: Boolean = false,
     val isCancelled: Boolean = false
 )
@@ -91,8 +94,14 @@ fun ImportProgressDialog(
 
                     Spacer(modifier = Modifier.height(4.dp))
 
+                    val progressDetails = buildList {
+                        add("Imported: ${state.importedCount}")
+                        if (state.duplicatesCount > 0) add("Duplicates: ${state.duplicatesCount}")
+                        if (state.updatedCount > 0) add("Updated: ${state.updatedCount}")
+                    }.joinToString("  •  ")
+
                     Text(
-                        text = "Imported: ${state.importedCount}  •  Duplicates skipped: ${state.duplicatesCount}",
+                        text = progressDetails,
                         fontSize = 12.sp,
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
@@ -116,14 +125,22 @@ fun ImportProgressDialog(
             },
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    val summary = if (state.isCancelled) {
-                        "Import was cancelled.\n\n" +
-                                "• ${state.importedCount} puzzle${if (state.importedCount == 1) "" else "s"} successfully imported.\n" +
-                                "• ${state.duplicatesCount} duplicate${if (state.duplicatesCount == 1) "" else "s"} skipped."
-                    } else {
-                        "Puzzles imported into \"${state.targetFolderName}\":\n\n" +
-                                "• ${state.importedCount} new puzzle${if (state.importedCount == 1) "" else "s"} imported.\n" +
-                                "• ${state.duplicatesCount} duplicate${if (state.duplicatesCount == 1) "" else "s"} skipped."
+                    val summary = buildString {
+                        if (state.isCancelled) {
+                            appendLine("Import was cancelled.")
+                        } else {
+                            appendLine("Puzzles processed for \"${state.targetFolderName}\":")
+                        }
+                        appendLine()
+                        appendLine("• ${state.importedCount} new puzzle${if (state.importedCount == 1) "" else "s"} imported.")
+                        if (state.duplicatesCount > 0) {
+                            appendLine("• ${state.duplicatesCount} duplicate${if (state.duplicatesCount == 1) "" else "s"} skipped.")
+                        }
+                        if (state.updatedCount > 0) {
+                            appendLine("• ${state.updatedCount} puzzle${if (state.updatedCount == 1) "" else "s"} updated.")
+                        }
+                        appendLine()
+                        append("Import strategy: ${state.strategy.title}")
                     }
                     Text(
                         text = summary,

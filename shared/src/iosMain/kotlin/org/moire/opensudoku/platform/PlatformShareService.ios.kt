@@ -25,6 +25,7 @@ import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
 import platform.UIKit.UIViewController
 import platform.UIKit.UIWindow
+import platform.UIKit.popoverPresentationController
 
 class IosPlatformShareService : PlatformShareService {
     override fun shareText(text: String, title: String) {
@@ -36,15 +37,20 @@ class IosPlatformShareService : PlatformShareService {
     override fun shareFile(fileName: String, content: String) {
         val tempDir = NSTemporaryDirectory()
         val filePath = "$tempDir/$fileName"
-        val data = (content as NSString).dataUsingEncoding(NSUTF8StringEncoding)
+        val data = (content as Any as NSString).dataUsingEncoding(NSUTF8StringEncoding)
         data?.writeToFile(filePath, atomically = true)
         val fileUrl = NSURL.fileURLWithPath(filePath)
         presentShareSheet(listOf(fileUrl))
     }
 
+    @OptIn(ExperimentalForeignApi::class)
     private fun presentShareSheet(items: List<*>) {
         val controller = UIActivityViewController(activityItems = items, applicationActivities = null)
         val topController = getTopViewController() ?: return
+        controller.popoverPresentationController?.let { popover ->
+            popover.sourceView = topController.view
+            popover.sourceRect = topController.view.bounds
+        }
         topController.presentViewController(controller, animated = true, completion = null)
     }
 

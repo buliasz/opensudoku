@@ -341,6 +341,13 @@ object SudokuImportExport {
     }
 
     /**
+     * Exports a single puzzle into OpenSudoku v3 XML format.
+     */
+    fun exportToXml(folderName: String, game: SudokuGame): String {
+        return exportToXml(folderName, listOf(game))
+    }
+
+    /**
      * Exports a list of puzzles into OpenSudoku v3 XML format.
      */
     fun exportToXml(folderName: String, games: List<SudokuGame>): String {
