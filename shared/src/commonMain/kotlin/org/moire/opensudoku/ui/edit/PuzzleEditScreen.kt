@@ -144,6 +144,11 @@ fun PuzzleEditScreen(
 
     fun executeSave() {
         game.folderId = selectedFolderId
+        game.board.cells.forEach { row ->
+            row.forEach { cell ->
+                cell.isEditable = cell.value == 0
+            }
+        }
         game.reset()
         game.created = currentTimeMillis()
         game.ratingLevel = 0
@@ -320,6 +325,7 @@ fun PuzzleEditScreen(
             ) {
                 SudokuBoardCanvas(
                     board = game.board,
+                    boardVersion = boardVersion,
                     selectedRow = selectedRow,
                     selectedCol = selectedCol,
                     highlightWrongValues = WrongValueHighlightMode.DIRECT,
@@ -383,7 +389,16 @@ fun PuzzleEditScreen(
                 onDigitClicked = { digit ->
                     if (selectedRow in 0..8 && selectedCol in 0..8) {
                         val cell = game.board.getCell(selectedRow, selectedCol)
-                        game.setCellValue(cell, digit, isManual = true)
+                        val newDigit = if (cell.value == digit) 0 else digit
+                        game.setCellValue(cell, newDigit, isManual = true)
+                        boardVersion++
+                        isModified = true
+                    }
+                },
+                onEraseClicked = {
+                    if (selectedRow in 0..8 && selectedCol in 0..8) {
+                        val cell = game.board.getCell(selectedRow, selectedCol)
+                        game.setCellValue(cell, 0, isManual = true)
                         boardVersion++
                         isModified = true
                     }
