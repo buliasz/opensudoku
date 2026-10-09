@@ -465,6 +465,13 @@ fun OpenSudokuPlayScreen(
                         },
                         onEditModeChanged = { newMode ->
                             if (!gameState.isPaused) {
+                                if (gameState.inputMethod == InputMethodMode.CONTROL_PANEL &&
+                                    (newMode == SudokuEditMode.CORNER_NOTE || newMode == SudokuEditMode.CENTER_NOTE) &&
+                                    gameState.selectedCell?.value != 0 &&
+                                    gameState.selectedCell != null
+                                ) {
+                                    return@SudokuKeypad
+                                }
                                 if (isHapticFeedbackEnabled) {
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                 }
@@ -965,18 +972,17 @@ fun OpenSudokuPlayScreen(
                 onDismiss = { gameState.showPopupDial = false },
                 onDigitSelected = { digit ->
                     gameState.inputDigit(digit)
-                    if (gameState.editMode == SudokuEditMode.VALUE) {
+                    if (gameState.editMode == SudokuEditMode.VALUE && cell.value != 0) {
                         gameState.showPopupDial = false
                     }
                 },
                 onEditModeChanged = { newMode ->
-                    gameState.editMode = newMode
+                    if (cell.value == 0 || (newMode != SudokuEditMode.CORNER_NOTE && newMode != SudokuEditMode.CENTER_NOTE)) {
+                        gameState.editMode = newMode
+                    }
                 },
                 onEraseClicked = {
                     gameState.eraseSelectedCell()
-                    if (gameState.editMode == SudokuEditMode.VALUE) {
-                        gameState.showPopupDial = false
-                    }
                 }
             )
         }
