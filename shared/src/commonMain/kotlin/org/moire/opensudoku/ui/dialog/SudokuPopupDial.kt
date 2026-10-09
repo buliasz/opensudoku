@@ -51,6 +51,7 @@ import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.control.SudokuIcons
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -140,9 +141,7 @@ fun SudokuPopupDial(
                     }
                     if (isColoringEnabled) {
                         val frameColor = if (editMode == SudokuEditMode.COLOR) {
-                            if (colors.activeModeBackground.luminance() > 0.5f) {
-                                if (colors.isDark) Color.White else colors.cellSelectedBorder
-                            } else Color.White
+                            getContrastingContentColor(colors.activeModeBackground)
                         } else {
                             colors.keypadButtonContent.copy(alpha = 0.7f)
                         }
@@ -237,9 +236,7 @@ private fun DialModeTab(
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
-    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) {
-        if (colors.isDark) Color.White else colors.cellSelectedBorder
-    } else Color.White
+    val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
 
     val tint = if (selected) {
         activeContentColor
@@ -298,10 +295,16 @@ private fun DialButton(
         else -> colors.keypadButtonBackground
     }
 
+    val activeTextColor = if (colorTint != null) {
+        getContrastingContentColor(colorTint)
+    } else {
+        getContrastingContentColor(colors.activeModeBackground)
+    }
+
     val textColor = when {
-        colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
-        isSelected && isCompleted -> (if (colors.isDark) Color.White else colors.cellSelectedBorder).copy(alpha = 0.45f)
-        isSelected -> if (colors.isDark) Color.White else colors.cellSelectedBorder
+        isSelected && isCompleted -> activeTextColor.copy(alpha = 0.5f)
+        isSelected -> activeTextColor
+        colorTint != null -> activeTextColor
         isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
@@ -334,14 +337,14 @@ private fun DialButton(
                 Text(
                     text = "$remainingCount",
                     fontSize = 9.sp,
-                    color = textColor.copy(alpha = 0.6f)
+                    color = textColor.copy(alpha = 0.7f)
                 )
             } else if (isCompleted) {
                 Text(
                     text = "✓",
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
-                    color = textColor.copy(alpha = 0.6f)
+                    color = textColor.copy(alpha = 0.7f)
                 )
             }
         }

@@ -16,6 +16,7 @@ package org.moire.opensudoku.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 
 @Immutable
 data class SudokuColorScheme(
@@ -551,3 +552,14 @@ val BuiltInDarkThemes: List<ThemeDefinition> = listOf(
 )
 
 val LocalSudokuColors = staticCompositionLocalOf { LightSudokuColors }
+ 
+/**
+ * Computes a high-contrast text color (dark charcoal/black or white) against any background color
+ * using WCAG contrast ratios to ensure maximum readability for highlighted/active elements.
+ */
+fun getContrastingContentColor(backgroundColor: Color): Color {
+    val lum = backgroundColor.luminance()
+    val contrastWithWhite = 1.05f / (lum + 0.05f)
+    val contrastWithBlack = (lum + 0.05f) / 0.05f
+    return if (contrastWithBlack >= contrastWithWhite) Color(0xFF111111) else Color.White
+}
