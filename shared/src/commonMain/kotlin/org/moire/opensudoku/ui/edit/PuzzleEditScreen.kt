@@ -271,7 +271,7 @@ fun PuzzleEditScreen(
                     ) {
                         Column {
                             Text(
-                                text = "Save to Pack",
+                                text = "Save to Folder",
                                 fontSize = 11.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.6f)
                             )

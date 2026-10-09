@@ -365,7 +365,7 @@ fun SettingsScreen(
             item {
                 SettingSwitchRow(
                     title = "Skip Title Screen",
-                    subtitle = "Open puzzle packs directly on application launch",
+                    subtitle = "Open puzzle folders directly on application launch",
                     checked = skipTitleScreen,
                     onCheckedChange = { checked ->
                         skipTitleScreen = checked
