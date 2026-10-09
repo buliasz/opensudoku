@@ -16,6 +16,7 @@ package org.moire.opensudoku.repository
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.gui.settings.ImportStrategy
 
 interface SudokuRepository {
     fun getFolderList(withCounts: Boolean = false): List<FolderInfo>
@@ -53,8 +54,10 @@ interface SudokuRepository {
     ): Long?
 
     fun batchInsertPuzzles(
-        targetFolderId: Long,
+        targetFolderId: Long = 0L,
         puzzles: List<org.moire.opensudoku.game.io.ParsedPuzzle>,
+        targetFolderName: String? = null,
+        importStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
         onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)? = null,
         isCancelled: () -> Boolean = { false }
     ): ImportResult
@@ -65,5 +68,6 @@ data class ImportResult(
     val importedCount: Int,
     val duplicatesCount: Int,
     val isCancelled: Boolean,
-    val affectedFolderIds: Set<Long>
+    val affectedFolderIds: Set<Long>,
+    val updatedCount: Int = 0
 )

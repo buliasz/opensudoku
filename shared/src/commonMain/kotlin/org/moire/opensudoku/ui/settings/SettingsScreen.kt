@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.settings.GameSettingsRepository
@@ -152,6 +153,9 @@ fun SettingsScreen(
     }
     var isCellColoringEnabled by remember {
         mutableStateOf(settingsRepository?.isBackgroundColorEnabled ?: true)
+    }
+    var importStrategy by remember {
+        mutableStateOf(settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES)
     }
 
     Scaffold(
@@ -483,6 +487,29 @@ fun SettingsScreen(
                     }
                 )
             }
+
+            // --- IMPORT & EXPORT ---
+            item {
+                SectionHeader("Import & Export")
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Import Strategy",
+                    subtitle = importStrategy.summary,
+                    options = listOf(
+                        ImportStrategy.NO_DUPLICATES to "No Duplicates",
+                        ImportStrategy.CLEAN to "Clean",
+                        ImportStrategy.SYNCHRONIZE to "Sync"
+                    ),
+                    selected = importStrategy,
+                    onSelectedChange = { newStrategy ->
+                        importStrategy = newStrategy
+                        settingsRepository?.importStrategy = newStrategy
+                        onSettingsChanged()
+                    }
+                )
+            }
         }
     }
 
@@ -528,6 +555,7 @@ private fun SectionHeader(title: String) {
 @Composable
 private fun <T> SegmentedPickerRow(
     title: String,
+    subtitle: String? = null,
     options: List<Pair<T, String>>,
     selected: T,
     onSelectedChange: (T) -> Unit
@@ -547,6 +575,15 @@ private fun <T> SegmentedPickerRow(
             fontWeight = FontWeight.SemiBold,
             color = colors.textGivenValue
         )
+
+        if (subtitle != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+            )
+        }
 
         Spacer(modifier = Modifier.height(10.dp))
 

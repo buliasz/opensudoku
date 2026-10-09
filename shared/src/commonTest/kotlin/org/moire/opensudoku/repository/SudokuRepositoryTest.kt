@@ -24,6 +24,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -420,5 +421,152 @@ class SudokuRepositoryTest {
         inFolder[0].userNote shouldBe "Diabolical 1"
         // Verify board is accessible lazily
         inFolder[0].board.originalValues shouldBe puzStr
+    }
+
+    @Test
+    fun testBatchImportDuplicateDetectionAcrossFoldersWithNoDuplicates() {
+        val folder1 = repository.insertFolder("Source Folder", 100L)
+        val folder2 = repository.insertFolder("Empty Target Folder", 200L)
+
+        val puzzleStr = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
+        // Pre-insert puzzle into folder1
+        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        repository.insertPuzzle(SudokuGame(board).apply {
+            folderId = folder1.id
+        })
+
+        repository.getPuzzlesForFolder(folder1.id) shouldHaveSize 1
+        repository.getPuzzlesForFolder(folder2.id) shouldHaveSize 0
+
+        // Import identical puzzle into empty folder2 using NO_DUPLICATES strategy
+        val result = repository.batchInsertPuzzles(
+            targetFolderId = folder2.id,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzleStr, userNote = "Should be skipped")
+            ),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+
+        result.totalProcessed shouldBe 1
+        result.importedCount shouldBe 0
+        result.duplicatesCount shouldBe 1
+        result.updatedCount shouldBe 0
+
+        // Folder 2 should still be completely empty
+        repository.getPuzzlesForFolder(folder2.id) shouldHaveSize 0
+    }
+
+    @Test
+    fun testBatchImportCleanStrategyAllowsImportIntoEmptyFolder() {
+        val folder1 = repository.insertFolder("Source Folder 2", 300L)
+        val folder2 = repository.insertFolder("Target Folder 2", 400L)
+
+        val puzzleStr = "234567891567891234891234567345678912678912345912345678123456789456789123789123456"
+        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        repository.insertPuzzle(SudokuGame(board).apply {
+            folderId = folder1.id
+        })
+
+        // Import into folder2 using CLEAN strategy
+        val result = repository.batchInsertPuzzles(
+            targetFolderId = folder2.id,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(
+                    originalValues = puzzleStr,
+                    userNote = "Clean Import",
+                    time = 5000L,
+                    state = SudokuGame.GAME_STATE_PLAYING
+                )
+            ),
+            importStrategy = ImportStrategy.CLEAN
+        )
+
+        result.totalProcessed shouldBe 1
+        result.importedCount shouldBe 1
+        result.duplicatesCount shouldBe 0
+        result.updatedCount shouldBe 0
+
+        val inFolder2 = repository.getPuzzlesForFolder(folder2.id)
+        inFolder2 shouldHaveSize 1
+        // Verify it was cleaned: state is NOT_STARTED and time is 0
+        inFolder2[0].state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        inFolder2[0].playingDuration shouldBe 0L
+    }
+
+    @Test
+    fun testBatchImportSynchronizeStrategyUpdatesExistingInFolder() {
+        val folder = repository.insertFolder("Sync Folder", 500L)
+        val puzzleStr = "345678912678912345912345678123456789456789123789123456234567891567891234891234567"
+
+        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        repository.insertPuzzle(SudokuGame(board).apply {
+            folderId = folder.id
+            userNote = "Original Note"
+        })
+
+        val result = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(
+                    originalValues = puzzleStr,
+                    userNote = "Synchronized Note",
+                    state = SudokuGame.GAME_STATE_PLAYING,
+                    time = 42000L
+                )
+            ),
+            importStrategy = ImportStrategy.SYNCHRONIZE
+        )
+
+        result.importedCount shouldBe 0
+        result.updatedCount shouldBe 1
+        result.duplicatesCount shouldBe 0
+
+        val inFolder = repository.getPuzzlesForFolder(folder.id)
+        inFolder shouldHaveSize 1
+        inFolder[0].userNote shouldBe "Synchronized Note"
+        inFolder[0].state shouldBe SudokuGame.GAME_STATE_PLAYING
+        inFolder[0].playingDuration shouldBe 42000L
+    }
+
+    @Test
+    fun testBatchImportAllDuplicatesDoesNotCreateFolder() {
+        val folder = repository.insertFolder("Existing Folder", 600L)
+        val puzzleStr = "456789123789123456123456789567891234891234567234567891678912345912345678345678912"
+        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        repository.insertPuzzle(SudokuGame(board).apply {
+            folderId = folder.id
+        })
+
+        // 1. Importing with explicit targetFolderName when all are duplicates
+        val resultTargetName = repository.batchInsertPuzzles(
+            targetFolderId = 0L,
+            targetFolderName = "Never Created Folder",
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzleStr)
+            ),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+
+        resultTargetName.importedCount shouldBe 0
+        resultTargetName.duplicatesCount shouldBe 1
+        repository.folderExists("Never Created Folder") shouldBe false
+        repository.getFolderInfoByName("Never Created Folder").shouldBeNull()
+
+        // 2. Importing with file-specified folderName when all are duplicates
+        val resultFileFolder = repository.batchInsertPuzzles(
+            targetFolderId = 0L,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(
+                    originalValues = puzzleStr,
+                    folderName = "File Level Folder Never Created"
+                )
+            ),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+
+        resultFileFolder.importedCount shouldBe 0
+        resultFileFolder.duplicatesCount shouldBe 1
+        repository.folderExists("File Level Folder Never Created") shouldBe false
+        repository.getFolderInfoByName("File Level Folder Never Created").shouldBeNull()
     }
 }

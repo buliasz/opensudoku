@@ -18,6 +18,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.gui.settings.ImportStrategy
 
 class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : SudokuRepository {
 
@@ -236,9 +237,17 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         return filtered.shuffled().firstOrNull()?._id
     }
 
+    private data class ExistingPuzzleSummary(
+        val id: Long,
+        val folderId: Long,
+        val state: Int
+    )
+
     override fun batchInsertPuzzles(
         targetFolderId: Long,
         puzzles: List<org.moire.opensudoku.game.io.ParsedPuzzle>,
+        targetFolderName: String?,
+        importStrategy: ImportStrategy,
         onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)?,
         isCancelled: () -> Boolean
     ): ImportResult {
@@ -248,19 +257,89 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                 importedCount = 0,
                 duplicatesCount = 0,
                 isCancelled = false,
-                affectedFolderIds = emptySet()
+                affectedFolderIds = emptySet(),
+                updatedCount = 0
             )
         }
 
-        val effectiveTargetFolderId = if (targetFolderId > 0L) targetFolderId else 1L
         val folderCache = mutableMapOf<String, Long>()
-        val existingValues = HashSet<String>()
-        val existingList = puzzleQueries.selectOriginalValuesForFolder(effectiveTargetFolderId).executeAsList()
-        existingValues.addAll(existingList)
+        val hasMultipleFoldersInBatch = puzzles.mapNotNull { it.folderName }.distinct().size > 1
+
+        fun getTargetFolderNameForPuzzle(puzzle: org.moire.opensudoku.game.io.ParsedPuzzle): String? {
+            return if (targetFolderId > 0L && !hasMultipleFoldersInBatch) {
+                null
+            } else if (!hasMultipleFoldersInBatch && !targetFolderName.isNullOrBlank()) {
+                targetFolderName
+            } else if (!puzzle.folderName.isNullOrBlank()) {
+                puzzle.folderName
+            } else if (!targetFolderName.isNullOrBlank()) {
+                targetFolderName
+            } else {
+                null
+            }
+        }
+
+        fun findExistingFolderId(puzzle: org.moire.opensudoku.game.io.ParsedPuzzle): Long? {
+            if (targetFolderId > 0L && !hasMultipleFoldersInBatch) {
+                return targetFolderId
+            }
+            val name = getTargetFolderNameForPuzzle(puzzle)
+            if (!name.isNullOrBlank()) {
+                return folderCache[name] ?: getFolderInfoByName(name)?.id
+            }
+            return if (targetFolderId > 0L) targetFolderId else null
+        }
+
+        fun resolveFolderIdOnDemand(puzzle: org.moire.opensudoku.game.io.ParsedPuzzle): Long {
+            if (targetFolderId > 0L && !hasMultipleFoldersInBatch) {
+                return targetFolderId
+            }
+            val name = getTargetFolderNameForPuzzle(puzzle)
+            if (!name.isNullOrBlank()) {
+                return folderCache.getOrPut(name) {
+                    val f = insertFolder(name)
+                    f.id
+                }
+            }
+            if (targetFolderId > 0L) {
+                return targetFolderId
+            }
+            val fallbackName = "Imported"
+            return folderCache.getOrPut(fallbackName) {
+                val f = insertFolder(fallbackName)
+                f.id
+            }
+        }
+
+        val existingAll = if (importStrategy == ImportStrategy.NO_DUPLICATES) {
+            val map = mutableMapOf<String, ExistingPuzzleSummary>()
+            val all = puzzleQueries.selectAllSummariesForImport().executeAsList()
+            for (row in all) {
+                if (!map.containsKey(row.original_values)) {
+                    map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt())
+                }
+            }
+            map
+        } else null
+
+        val existingByFolder = mutableMapOf<Long, MutableMap<String, ExistingPuzzleSummary>>()
+        fun getFolderEntries(fId: Long): MutableMap<String, ExistingPuzzleSummary> {
+            return existingByFolder.getOrPut(fId) {
+                val map = mutableMapOf<String, ExistingPuzzleSummary>()
+                val summaries = puzzleQueries.selectFolderSummariesForImport(fId).executeAsList()
+                for (row in summaries) {
+                    if (!map.containsKey(row.original_values)) {
+                        map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt())
+                    }
+                }
+                map
+            }
+        }
 
         var processed = 0
         var imported = 0
         var duplicates = 0
+        var updated = 0
         var cancelled = false
         val affectedFolders = mutableSetOf<Long>()
         val total = puzzles.size
@@ -278,43 +357,186 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                         break
                     }
                     val orig = puzzle.originalValues
-                    val folderId = if (!puzzle.folderName.isNullOrBlank()) {
-                        folderCache.getOrPut(puzzle.folderName) {
-                            val f = insertFolder(puzzle.folderName)
-                            val folderExisting = puzzleQueries.selectOriginalValuesForFolder(f.id).executeAsList()
-                            existingValues.addAll(folderExisting)
-                            f.id
+
+                    when (importStrategy) {
+                        ImportStrategy.NO_DUPLICATES -> {
+                            val existing = existingAll!![orig]
+                            if (existing == null) {
+                                val destFolderId = resolveFolderIdOnDemand(puzzle)
+                                affectedFolders.add(destFolderId)
+                                puzzleQueries.insertPuzzle(
+                                    folder_id = destFolderId,
+                                    created = puzzle.created,
+                                    state = puzzle.state.toLong(),
+                                    time = puzzle.time,
+                                    mistake_counter = puzzle.mistakeCounter?.toLong(),
+                                    hint_usage = puzzle.hintUsage?.toLong(),
+                                    last_played = puzzle.lastPlayed,
+                                    original_values = orig,
+                                    cells_data = puzzle.cellsData,
+                                    command_stack = puzzle.commandStack,
+                                    user_note = puzzle.userNote,
+                                    rating_level = puzzle.ratingLevel.toLong(),
+                                    rating_value = puzzle.ratingValue.toLong(),
+                                    suid = puzzle.suid,
+                                    solution = puzzle.solution,
+                                    rating_strategies = puzzle.ratingStrategies,
+                                    rating_version = puzzle.ratingVersion.toLong()
+                                )
+                                val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
+                                existingAll[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state)
+                                imported++
+                            } else {
+                                if (puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                                    puzzleQueries.updatePuzzle(
+                                        folder_id = existing.folderId,
+                                        created = puzzle.created,
+                                        state = puzzle.state.toLong(),
+                                        time = puzzle.time,
+                                        mistake_counter = puzzle.mistakeCounter?.toLong(),
+                                        hint_usage = puzzle.hintUsage?.toLong(),
+                                        last_played = puzzle.lastPlayed,
+                                        original_values = orig,
+                                        cells_data = puzzle.cellsData,
+                                        command_stack = puzzle.commandStack,
+                                        user_note = puzzle.userNote,
+                                        rating_level = puzzle.ratingLevel.toLong(),
+                                        rating_value = puzzle.ratingValue.toLong(),
+                                        suid = puzzle.suid,
+                                        solution = puzzle.solution,
+                                        rating_strategies = puzzle.ratingStrategies,
+                                        rating_version = puzzle.ratingVersion.toLong(),
+                                        id = existing.id
+                                    )
+                                    existingAll[orig] = ExistingPuzzleSummary(existing.id, existing.folderId, puzzle.state)
+                                    affectedFolders.add(existing.folderId)
+                                    updated++
+                                } else {
+                                    duplicates++
+                                }
+                            }
                         }
-                    } else {
-                        effectiveTargetFolderId
-                    }
 
-                    if (existingValues.contains(orig)) {
-                        duplicates++
-                    } else {
-                        existingValues.add(orig)
-                        affectedFolders.add(folderId)
+                        ImportStrategy.CLEAN -> {
+                            val existingFId = findExistingFolderId(puzzle)
+                            val existing = if (existingFId != null) {
+                                getFolderEntries(existingFId)[orig]
+                            } else {
+                                null
+                            }
+                            if (existing == null) {
+                                val destFolderId = resolveFolderIdOnDemand(puzzle)
+                                affectedFolders.add(destFolderId)
+                                puzzleQueries.insertPuzzle(
+                                    folder_id = destFolderId,
+                                    created = puzzle.created,
+                                    state = SudokuGame.GAME_STATE_NOT_STARTED.toLong(),
+                                    time = 0L,
+                                    mistake_counter = null,
+                                    hint_usage = null,
+                                    last_played = 0L,
+                                    original_values = orig,
+                                    cells_data = null,
+                                    command_stack = null,
+                                    user_note = puzzle.userNote,
+                                    rating_level = puzzle.ratingLevel.toLong(),
+                                    rating_value = puzzle.ratingValue.toLong(),
+                                    suid = puzzle.suid,
+                                    solution = puzzle.solution,
+                                    rating_strategies = puzzle.ratingStrategies,
+                                    rating_version = puzzle.ratingVersion.toLong()
+                                )
+                                val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
+                                getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, SudokuGame.GAME_STATE_NOT_STARTED)
+                                imported++
+                            } else {
+                                if (existing.state == SudokuGame.GAME_STATE_NOT_STARTED) {
+                                    puzzleQueries.updatePuzzle(
+                                        folder_id = existingFId!!,
+                                        created = puzzle.created,
+                                        state = SudokuGame.GAME_STATE_NOT_STARTED.toLong(),
+                                        time = 0L,
+                                        mistake_counter = null,
+                                        hint_usage = null,
+                                        last_played = 0L,
+                                        original_values = orig,
+                                        cells_data = null,
+                                        command_stack = null,
+                                        user_note = puzzle.userNote,
+                                        rating_level = puzzle.ratingLevel.toLong(),
+                                        rating_value = puzzle.ratingValue.toLong(),
+                                        suid = puzzle.suid,
+                                        solution = puzzle.solution,
+                                        rating_strategies = puzzle.ratingStrategies,
+                                        rating_version = puzzle.ratingVersion.toLong(),
+                                        id = existing.id
+                                    )
+                                    affectedFolders.add(existingFId)
+                                    updated++
+                                } else {
+                                    duplicates++
+                                }
+                            }
+                        }
 
-                        puzzleQueries.insertPuzzle(
-                            folder_id = folderId,
-                            created = puzzle.created,
-                            state = puzzle.state.toLong(),
-                            time = puzzle.time,
-                            mistake_counter = puzzle.mistakeCounter?.toLong(),
-                            hint_usage = puzzle.hintUsage?.toLong(),
-                            last_played = puzzle.lastPlayed,
-                            original_values = orig,
-                            cells_data = puzzle.cellsData,
-                            command_stack = puzzle.commandStack,
-                            user_note = puzzle.userNote,
-                            rating_level = puzzle.ratingLevel.toLong(),
-                            rating_value = puzzle.ratingValue.toLong(),
-                            suid = puzzle.suid,
-                            solution = puzzle.solution,
-                            rating_strategies = puzzle.ratingStrategies,
-                            rating_version = puzzle.ratingVersion.toLong()
-                        )
-                        imported++
+                        ImportStrategy.SYNCHRONIZE -> {
+                            val existingFId = findExistingFolderId(puzzle)
+                            val existing = if (existingFId != null) {
+                                getFolderEntries(existingFId)[orig]
+                            } else {
+                                null
+                            }
+                            if (existing == null) {
+                                val destFolderId = resolveFolderIdOnDemand(puzzle)
+                                affectedFolders.add(destFolderId)
+                                puzzleQueries.insertPuzzle(
+                                    folder_id = destFolderId,
+                                    created = puzzle.created,
+                                    state = puzzle.state.toLong(),
+                                    time = puzzle.time,
+                                    mistake_counter = puzzle.mistakeCounter?.toLong(),
+                                    hint_usage = puzzle.hintUsage?.toLong(),
+                                    last_played = puzzle.lastPlayed,
+                                    original_values = orig,
+                                    cells_data = puzzle.cellsData,
+                                    command_stack = puzzle.commandStack,
+                                    user_note = puzzle.userNote,
+                                    rating_level = puzzle.ratingLevel.toLong(),
+                                    rating_value = puzzle.ratingValue.toLong(),
+                                    suid = puzzle.suid,
+                                    solution = puzzle.solution,
+                                    rating_strategies = puzzle.ratingStrategies,
+                                    rating_version = puzzle.ratingVersion.toLong()
+                                )
+                                val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
+                                getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state)
+                                imported++
+                            } else {
+                                puzzleQueries.updatePuzzle(
+                                    folder_id = existingFId!!,
+                                    created = puzzle.created,
+                                    state = puzzle.state.toLong(),
+                                    time = puzzle.time,
+                                    mistake_counter = puzzle.mistakeCounter?.toLong(),
+                                    hint_usage = puzzle.hintUsage?.toLong(),
+                                    last_played = puzzle.lastPlayed,
+                                    original_values = orig,
+                                    cells_data = puzzle.cellsData,
+                                    command_stack = puzzle.commandStack,
+                                    user_note = puzzle.userNote,
+                                    rating_level = puzzle.ratingLevel.toLong(),
+                                    rating_value = puzzle.ratingValue.toLong(),
+                                    suid = puzzle.suid,
+                                    solution = puzzle.solution,
+                                    rating_strategies = puzzle.ratingStrategies,
+                                    rating_version = puzzle.ratingVersion.toLong(),
+                                    id = existing.id
+                                )
+                                getFolderEntries(existingFId)[orig] = ExistingPuzzleSummary(existing.id, existingFId, puzzle.state)
+                                affectedFolders.add(existingFId)
+                                updated++
+                            }
+                        }
                     }
                     processed++
                 }
@@ -328,7 +550,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             importedCount = imported,
             duplicatesCount = duplicates,
             isCancelled = cancelled,
-            affectedFolderIds = affectedFolders
+            affectedFolderIds = affectedFolders,
+            updatedCount = updated
         )
     }
 }

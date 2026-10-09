@@ -97,6 +97,7 @@ fun PuzzleListScreen(
     onResetPuzzle: (Long) -> Unit = {},
     onDeletePuzzle: (Long) -> Unit = {},
     onExportFolder: () -> Unit = {},
+    onExportPuzzle: (SudokuGame) -> Unit = {},
     onImportPuzzles: () -> Unit = {},
     onCopyPuzzle: (SudokuGame) -> Unit = {},
     onUpdatePuzzleRating: ((puzzleId: Long, level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null,
@@ -426,6 +427,7 @@ fun PuzzleListScreen(
                             onClick = { onPuzzleClicked(game.id) },
                             onEdit = { onEditPuzzle(game.id) },
                             onEditNote = { editingNotePuzzle = game },
+                            onExport = { onExportPuzzle(game) },
                             onCopy = { onCopyPuzzle(game) },
                             onRate = { ratingPuzzle = game },
                             onReset = { resettingPuzzle = game },
@@ -594,6 +596,7 @@ private fun PuzzleRow(
     onClick: () -> Unit,
     onEdit: () -> Unit = {},
     onEditNote: () -> Unit = {},
+    onExport: () -> Unit = {},
     onCopy: () -> Unit = {},
     onRate: () -> Unit = {},
     onReset: () -> Unit,
@@ -740,6 +743,13 @@ private fun PuzzleRow(
                             onClick = {
                                 showMenu = false
                                 onEdit()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("📤  Export to File") },
+                            onClick = {
+                                showMenu = false
+                                onExport()
                             }
                         )
                         DropdownMenuItem(
