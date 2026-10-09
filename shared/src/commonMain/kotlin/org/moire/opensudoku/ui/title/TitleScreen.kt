@@ -221,8 +221,8 @@ fun TitleScreen(
                 )
 
                 TitleActionButton(
-                    title = "📂  Puzzle Packs",
-                    subtitle = "Browse Easy, Medium, Hard folders",
+                    title = "📂  Browse Puzzles",
+                    subtitle = "Browse and manage your puzzle folders",
                     isPrimary = false,
                     onClick = onFoldersClicked
                 )

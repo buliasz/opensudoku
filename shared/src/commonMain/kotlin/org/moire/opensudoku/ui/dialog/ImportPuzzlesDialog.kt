@@ -100,7 +100,7 @@ fun ImportPuzzlesDialog(
 
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
     val effectiveDisplayName = if (isCreatingNewFolder) {
-        if (newFolderName.isNotBlank()) "New: $newFolderName" else "New Pack"
+        if (newFolderName.isNotBlank()) "New: $newFolderName" else "New Folder"
     } else {
         selectedFolder?.name ?: "Folder #$selectedFolderId"
     }
@@ -130,7 +130,7 @@ fun ImportPuzzlesDialog(
                         OutlinedTextField(
                             value = newFolderName,
                             onValueChange = { newFolderName = it },
-                            label = { Text("New Pack Name") },
+                            label = { Text("New Folder Name") },
                             placeholder = { Text("e.g. Diabolical") },
                             modifier = Modifier.weight(1f),
                             singleLine = true
@@ -159,7 +159,7 @@ fun ImportPuzzlesDialog(
                         ) {
                             Column {
                                 Text(
-                                    text = "Target Pack",
+                                    text = "Target Folder",
                                     fontSize = 10.sp,
                                     color = colors.keypadButtonContent.copy(alpha = 0.6f)
                                 )
@@ -196,7 +196,7 @@ fun ImportPuzzlesDialog(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = "➕ Create New Pack...",
+                                        text = "➕ Create New Folder...",
                                         fontWeight = FontWeight.SemiBold,
                                         color = colors.cellSelectedBorder
                                     )
@@ -337,7 +337,7 @@ fun ImportPuzzlesDialog(
                 onClick = {
                     if (parsedPuzzles.isNotEmpty() && !isParsing) {
                         if (isCreatingNewFolder) {
-                            val targetName = newFolderName.trim().ifEmpty { "Imported Pack" }
+                            val targetName = newFolderName.trim().ifEmpty { "Imported Folder" }
                             onImport(null, targetName, targetName, parsedPuzzles)
                         } else {
                             onImport(selectedFolderId, null, effectiveDisplayName, parsedPuzzles)

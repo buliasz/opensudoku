@@ -238,7 +238,7 @@ fun FolderListScreen(
                             }
                             if (onExportAllFolders != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📤  Export All Packs") },
+                                    text = { Text("📤  Export All Folders") },
                                     onClick = {
                                         showOptionsMenu = false
                                         onExportAllFolders()
@@ -260,7 +260,7 @@ fun FolderListScreen(
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "No puzzle packs available.",
+                        text = "No puzzle folders available.",
                         color = colors.keypadButtonContent.copy(alpha = 0.6f),
                         fontSize = 16.sp
                     )
@@ -273,7 +273,7 @@ fun FolderListScreen(
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         Text(
-                            text = "Add Puzzle Pack",
+                            text = "Add Folder",
                             color = Color.White,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp
@@ -318,7 +318,7 @@ fun FolderListScreen(
                         CommunitySourceCard(
                             icon = "🌐",
                             title = "OpenSudoku Official Website",
-                            subtitle = "Download puzzle packs or generate custom boards",
+                            subtitle = "Download puzzles or generate custom boards",
                             onClick = {
                                 try {
                                     uriHandler.openUri("https://opensudoku.moire.org/")
@@ -360,7 +360,7 @@ fun FolderListScreen(
         var folderNameInput by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showAddDialog = false },
-            title = { Text("New Puzzle Pack") },
+            title = { Text("New Folder") },
             text = {
                 Column {
                     Text("Enter a name for this puzzle collection:")
@@ -369,7 +369,7 @@ fun FolderListScreen(
                         value = folderNameInput,
                         onValueChange = { folderNameInput = it },
                         singleLine = true,
-                        placeholder = { Text("e.g. Expert Pack") },
+                        placeholder = { Text("e.g. Expert") },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -401,7 +401,7 @@ fun FolderListScreen(
         var renameInput by remember(folder) { mutableStateOf(folder.name) }
         AlertDialog(
             onDismissRequest = { renamingFolder = null },
-            title = { Text("Rename Puzzle Pack") },
+            title = { Text("Rename Folder") },
             text = {
                 Column {
                     Text("Enter a new name for '${folder.name}':")
@@ -440,7 +440,7 @@ fun FolderListScreen(
     resettingFolder?.let { folder ->
         AlertDialog(
             onDismissRequest = { resettingFolder = null },
-            title = { Text("Reset Pack Progress") },
+            title = { Text("Reset Folder Progress") },
             text = {
                 Text("Are you sure you want to reset all puzzles in '${folder.name}'? All completion records and ongoing timers will be cleared.")
             },
@@ -466,7 +466,7 @@ fun FolderListScreen(
     deletingFolder?.let { folder ->
         AlertDialog(
             onDismissRequest = { deletingFolder = null },
-            title = { Text("Delete Puzzle Pack") },
+            title = { Text("Delete Folder") },
             text = {
                 Text("Are you sure you want to delete '${folder.name}' and all ${folder.puzzleCount} puzzles inside it? This cannot be undone.")
             },
@@ -575,21 +575,21 @@ private fun FolderCard(
                         modifier = Modifier.heightIn(max = 280.dp)
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Rename Pack") },
+                            text = { Text("Rename Folder") },
                             onClick = {
                                 showMenu = false
                                 onRename()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Export Pack") },
+                            text = { Text("Export Folder") },
                             onClick = {
                                 showMenu = false
                                 onExport()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Import into Pack") },
+                            text = { Text("Import into Folder") },
                             onClick = {
                                 showMenu = false
                                 onImport()
@@ -603,7 +603,7 @@ private fun FolderCard(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Delete Pack", color = Color(0xFFD32F2F)) },
+                            text = { Text("Delete Folder", color = Color(0xFFD32F2F)) },
                             onClick = {
                                 showMenu = false
                                 onDelete()
