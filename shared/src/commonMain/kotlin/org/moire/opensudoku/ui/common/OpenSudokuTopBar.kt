@@ -31,7 +31,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.text.style.TextOverflow
 
 @Composable
 fun OpenSudokuTopBar(
@@ -47,12 +49,15 @@ fun OpenSudokuTopBar(
         modifier = modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .height(56.dp)
-            .padding(horizontal = 8.dp),
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -75,9 +80,13 @@ fun OpenSudokuTopBar(
 
             Text(
                 text = title,
+                modifier = Modifier.weight(1f, fill = false),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.textGivenValue
+                color = colors.textGivenValue,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                lineHeight = 22.sp
             )
         }
 
@@ -85,8 +94,6 @@ fun OpenSudokuTopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            actions?.invoke()
-
             if (onSettingsClicked != null) {
                 Box(
                     modifier = Modifier
@@ -101,6 +108,8 @@ fun OpenSudokuTopBar(
                     )
                 }
             }
+
+            actions?.invoke()
         }
     }
 }
