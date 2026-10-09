@@ -119,6 +119,14 @@ class SudokuGameState(
     fun selectCell(row: Int, col: Int) {
         selectedRow = row
         selectedCol = col
+        if (row in 0..8 && col in 0..8) {
+            val cell = game.board.getCell(row, col)
+            if (cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
+                if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
+                    editMode = SudokuEditMode.VALUE
+                }
+            }
+        }
     }
 
     fun onCellClicked(row: Int, col: Int) {
@@ -130,6 +138,10 @@ class SudokuGameState(
                 selectCell(row, col)
             }
             InputMethodMode.INSERT_ON_TAP -> {
+                val isPencilMarksEnabled = editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE
+                if (isPencilMarksEnabled && cell.value != 0) {
+                    return
+                }
                 if (!cell.isEditable && !game.board.isEditMode) {
                     // Bidirectional selection: tapping a given selects that number for stamping (or deselects if already selected)
                     selectCell(row, col)
@@ -168,6 +180,9 @@ class SudokuGameState(
             InputMethodMode.POPUP_DIAL -> {
                 selectCell(row, col)
                 if (cell.isEditable || game.board.isEditMode) {
+                    if (cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
+                        editMode = SudokuEditMode.VALUE
+                    }
                     showPopupDial = true
                 } else if (cell.value != 0) {
                     clearHintHighlights()
@@ -196,6 +211,12 @@ class SudokuGameState(
     fun cycleInputMethod(): InputMethodMode {
         inputMethod = inputMethod.next()
         selectedKeypadDigit = 0
+        if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
+            val cell = selectedCell
+            if (cell != null && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
+                editMode = SudokuEditMode.VALUE
+            }
+        }
         return inputMethod
     }
 
