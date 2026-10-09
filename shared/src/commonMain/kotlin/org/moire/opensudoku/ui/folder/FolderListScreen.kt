@@ -53,20 +53,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
-
-enum class FolderSortOption {
-    NAME_ASC,
-    NAME_DESC,
-    PROGRESS_DESC,
-    PUZZLES_COUNT_DESC,
-    DATE_CREATED_DESC
-}
 
 @Composable
 fun FolderListScreen(
     folders: List<FolderInfo>,
+    initialSortOption: FolderSortOption = FolderSortOption.NAME_ASC,
+    onSortOptionChanged: (FolderSortOption) -> Unit = {},
     onFolderClicked: (Long, String) -> Unit,
     onAddFolder: (String) -> Unit = {},
     onRenameFolder: (Long, String) -> Unit = { _, _ -> },
@@ -82,7 +77,7 @@ fun FolderListScreen(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
-    var sortOption by remember { mutableStateOf(FolderSortOption.NAME_ASC) }
+    var sortOption by remember(initialSortOption) { mutableStateOf(initialSortOption) }
     var showSortMenu by remember { mutableStateOf(false) }
     var showOptionsMenu by remember { mutableStateOf(false) }
 
@@ -133,6 +128,7 @@ fun FolderListScreen(
                                 text = { Text("Name (A to Z)") },
                                 onClick = {
                                     sortOption = FolderSortOption.NAME_ASC
+                                    onSortOptionChanged(FolderSortOption.NAME_ASC)
                                     showSortMenu = false
                                 }
                             )
@@ -140,6 +136,7 @@ fun FolderListScreen(
                                 text = { Text("Name (Z to A)") },
                                 onClick = {
                                     sortOption = FolderSortOption.NAME_DESC
+                                    onSortOptionChanged(FolderSortOption.NAME_DESC)
                                     showSortMenu = false
                                 }
                             )
@@ -147,6 +144,7 @@ fun FolderListScreen(
                                 text = { Text("Progress (% Solved)") },
                                 onClick = {
                                     sortOption = FolderSortOption.PROGRESS_DESC
+                                    onSortOptionChanged(FolderSortOption.PROGRESS_DESC)
                                     showSortMenu = false
                                 }
                             )
@@ -154,6 +152,7 @@ fun FolderListScreen(
                                 text = { Text("Total Puzzles") },
                                 onClick = {
                                     sortOption = FolderSortOption.PUZZLES_COUNT_DESC
+                                    onSortOptionChanged(FolderSortOption.PUZZLES_COUNT_DESC)
                                     showSortMenu = false
                                 }
                             )
@@ -161,6 +160,7 @@ fun FolderListScreen(
                                 text = { Text("Date Created") },
                                 onClick = {
                                     sortOption = FolderSortOption.DATE_CREATED_DESC
+                                    onSortOptionChanged(FolderSortOption.DATE_CREATED_DESC)
                                     showSortMenu = false
                                 }
                             )
@@ -339,7 +339,7 @@ fun FolderListScreen(
 
                         CommunitySourceCard(
                             icon = "🧩",
-                            title = "SudoCue Daily & Practice Packs",
+                            title = "SudoCue Daily & Practice Collections",
                             subtitle = "Classic archives and advanced solving techniques",
                             onClick = {
                                 try {

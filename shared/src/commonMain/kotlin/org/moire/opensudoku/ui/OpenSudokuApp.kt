@@ -33,6 +33,9 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.game.io.SudokuImportExport
+import org.moire.opensudoku.gui.settings.FolderSortOption
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.THEME_AMOLED
@@ -191,6 +194,10 @@ fun OpenSudokuApp(
 
                 FolderListScreen(
                     folders = folders,
+                    initialSortOption = settingsRepository?.folderSortOption ?: FolderSortOption.NAME_ASC,
+                    onSortOptionChanged = { option ->
+                        settingsRepository?.folderSortOption = option
+                    },
                     onFolderClicked = { folderId, folderName ->
                         navController.navigateTo(Screen.PuzzleList(folderId, folderName))
                     },
@@ -263,6 +270,24 @@ fun OpenSudokuApp(
                     folderName = screen.folderName,
                     puzzles = puzzles,
                     isLoading = isLoadingPuzzles,
+                    initialSortOption = settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC,
+                    onSortOptionChanged = { option ->
+                        settingsRepository?.puzzleSortOption = option
+                    },
+                    initialStatusFilter = settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL,
+                    onStatusFilterChanged = { filter ->
+                        settingsRepository?.puzzleStatusFilter = filter
+                    },
+                    initialFilterWithMistakes = settingsRepository?.isShowWithMistakes ?: false,
+                    onFilterWithMistakesChanged = { withMistakes ->
+                        settingsRepository?.isShowWithMistakes = withMistakes
+                    },
+                    initialFilterWithHints = settingsRepository?.isShowWithHints ?: false,
+                    onFilterWithHintsChanged = { withHints ->
+                        settingsRepository?.isShowWithHints = withHints
+                    },
+                    showTime = settingsRepository?.isShowTime ?: true,
+                    showMistakes = settingsRepository?.isShowMistakeCounter ?: true,
                     onPuzzleClicked = { puzzleId ->
                         navController.navigateTo(Screen.Play(puzzleId))
                     },
@@ -607,6 +632,11 @@ private fun PlayScreenContainer(
     val defaultHintLevel = settingsRepository?.defaultHintLevel ?: org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1
     val isCellColoringEnabled = settingsRepository?.isBackgroundColorEnabled ?: true
     val highlightCompletedValues = settingsRepository?.isHighlightCompletedValues ?: true
+    val selectedFont = settingsRepository?.selectedFont ?: "123456789"
+    val doubleMarksMode = settingsRepository?.doubleMarksMode ?: org.moire.opensudoku.gui.settings.DoubleMarksMode.SINGLE
+    val sameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+    val highlightInvalidPencilMarks = settingsRepository?.isValidatePencilMarks ?: false
+    val showHints = settingsRepository?.isShowHints ?: true
     val shareService = rememberShareService()
 
     OpenSudokuPlayScreen(
@@ -620,6 +650,11 @@ private fun PlayScreenContainer(
         defaultHintLevel = defaultHintLevel,
         isCellColoringEnabled = isCellColoringEnabled,
         highlightCompletedValues = highlightCompletedValues,
+        selectedFont = selectedFont,
+        doubleMarksMode = doubleMarksMode,
+        sameValueHighlightMode = sameValueHighlightMode,
+        highlightInvalidPencilMarks = highlightInvalidPencilMarks,
+        showHints = showHints,
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)
