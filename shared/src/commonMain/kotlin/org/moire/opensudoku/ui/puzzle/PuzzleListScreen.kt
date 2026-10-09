@@ -181,7 +181,6 @@ fun PuzzleListScreen(
             OpenSudokuTopBar(
                 title = folderName,
                 onNavigateBack = onNavigateBack,
-                onSettingsClicked = onSettingsClicked,
                 actions = {
                     Box {
                         Box(
@@ -252,6 +251,20 @@ fun PuzzleListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.cellSelectedBorder)
+                    }
+
+                    // Settings Button
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onSettingsClicked() }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "⚙️",
+                            fontSize = 18.sp
+                        )
                     }
 
                     // Overflow Menu (Import / Export)
