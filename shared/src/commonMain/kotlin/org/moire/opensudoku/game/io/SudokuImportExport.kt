@@ -133,9 +133,14 @@ object SudokuImportExport {
             return parseXml(trimmed)
         }
 
-        if (trimmed.startsWith("SUID:")) {
+        if (!trimmed.contains('\n') && trimmed.startsWith("SUID:", ignoreCase = true)) {
             val decoded = parseSuid(trimmed.substring(5).trim())
             return if (decoded != null) listOf(decoded) else emptyList()
+        }
+
+        if (trimmed.length in 20..40 && !trimmed.contains('\n') && trimmed.all { it.isLetterOrDigit() }) {
+            val decoded = parseSuid(trimmed)
+            if (decoded != null) return listOf(decoded)
         }
 
         return parsePlainTextOrSdm(trimmed)
@@ -231,11 +236,12 @@ object SudokuImportExport {
         )
     }
 
-    private fun parseSuid(encoded: String): ParsedPuzzle? {
+    internal fun parseSuid(encoded: String): ParsedPuzzle? {
         return try {
             val plainData = SuidGenerator3F().decode(encoded)
+            if (plainData.length != 81) return null
             val (board, _) = SudokuBoard.deserialize(plainData, false)
-            ParsedPuzzle(board = board)
+            ParsedPuzzle(board = board, suid = encoded)
         } catch (_: Exception) {
             null
         }
@@ -277,6 +283,27 @@ object SudokuImportExport {
 
         text.lineSequence().forEach { line ->
             val clean = line.trim()
+            if (clean.isEmpty()) return@forEach
+
+            if (clean.startsWith("SUID:", ignoreCase = true)) {
+                val encoded = clean.substring(5).trim()
+                val decoded = parseSuid(encoded)
+                if (decoded != null) {
+                    lineIndex++
+                    results.add(decoded)
+                    return@forEach
+                }
+            }
+
+            if (clean.length in 20..40 && clean.all { it.isLetterOrDigit() }) {
+                val decoded = parseSuid(clean)
+                if (decoded != null) {
+                    lineIndex++
+                    results.add(decoded)
+                    return@forEach
+                }
+            }
+
             if (clean.length < 81) return@forEach
 
             // 1. Direct 81-char SDM check (fast path)
