@@ -78,6 +78,7 @@ fun getCellTintColor(colorIndex: Int, isDark: Boolean): Color? {
 @Composable
 fun SudokuBoardCanvas(
     board: SudokuBoard,
+    boardVersion: Int = 0,
     selectedRow: Int = -1,
     selectedCol: Int = -1,
     touchedRow: Int = -1,
@@ -92,6 +93,9 @@ fun SudokuBoardCanvas(
     modifier: Modifier = Modifier,
     onCellClicked: (row: Int, col: Int) -> Unit = { _, _ -> }
 ) {
+    @Suppress("UNUSED_EXPRESSION")
+    boardVersion // Read to trigger recomposition when board changes
+
     val colors = LocalSudokuColors.current
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
@@ -125,10 +129,13 @@ fun SudokuBoardCanvas(
                     }
                 }
         ) {
-        val cellWidth = size.width / 9f
-        val cellHeight = size.height / 9f
-        val mainTextSizeSp = (cellHeight * 0.65f / density.density).sp
-        val markTextSizeSp = (cellHeight * 0.22f / density.density).sp
+            @Suppress("UNUSED_EXPRESSION")
+            boardVersion // Read inside Canvas DrawScope to invalidate cached draw
+
+            val cellWidth = size.width / 9f
+            val cellHeight = size.height / 9f
+            val mainTextSizeSp = (cellHeight * 0.65f / density.density).sp
+            val markTextSizeSp = (cellHeight * 0.22f / density.density).sp
 
         // 1. Draw cell backgrounds
         for (row in 0..8) {

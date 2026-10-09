@@ -736,7 +736,7 @@ private fun PuzzleRow(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("✏️  Edit Clues") },
+                            text = { Text("✏️  Edit Puzzle") },
                             onClick = {
                                 showMenu = false
                                 onEdit()

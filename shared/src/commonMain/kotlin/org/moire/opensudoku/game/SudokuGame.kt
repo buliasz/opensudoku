@@ -261,7 +261,13 @@ class SudokuGame {
 	/**
 	 * Undo last command.
 	 */
-	fun undo(): Cell? = commandStack.undo()
+	fun undo(): Cell? {
+		val cell = commandStack.undo()
+		if (board.isEditMode && cell != null) {
+			cell.isEditable = cell.value == 0
+		}
+		return cell
+	}
 
 	fun hasSomethingToUndo(): Boolean = !commandStack.isEmpty
 
