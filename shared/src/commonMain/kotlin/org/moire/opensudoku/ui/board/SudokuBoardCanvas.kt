@@ -74,6 +74,13 @@ fun getCellTintColor(colorIndex: Int, isDark: Boolean): Color? {
     }
 }
 
+fun formatSudokuDigit(digit: Int, font: String): String {
+    return if (font.length == 9 && digit in 1..9) {
+        font[digit - 1].toString()
+    } else {
+        "$digit"
+    }
+}
 
 @Composable
 fun SudokuBoardCanvas(
@@ -87,7 +94,9 @@ fun SudokuBoardCanvas(
     highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
     highlightTouchedCell: Boolean = true,
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
-    doubleMarksMode: DoubleMarksMode = DoubleMarksMode.WITH_CORNER,
+    doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
+    selectedFont: String = "123456789",
+    highlightInvalidPencilMarks: Boolean = false,
     isEvenBoxColoringEnabled: Boolean = true,
     isBackgroundColorEnabled: Boolean = true,
     modifier: Modifier = Modifier,
@@ -184,7 +193,7 @@ fun SudokuBoardCanvas(
                     val fontWeight = if (!cell.isEditable) FontWeight.Bold else FontWeight.Medium
 
                     val textLayout = textMeasurer.measure(
-                        text = "${cell.value}",
+                        text = formatSudokuDigit(cell.value, selectedFont),
                         style = TextStyle(
                             fontSize = mainTextSizeSp,
                             color = textColor,
@@ -210,6 +219,8 @@ fun SudokuBoardCanvas(
                         highlightedValue = highlightedValue,
                         sameValueHighlightMode = sameValueHighlightMode,
                         doubleMarksMode = doubleMarksMode,
+                        selectedFont = selectedFont,
+                        highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                         markTextSizeSp = markTextSizeSp,
                         colors = colors,
                         textMeasurer = textMeasurer
@@ -318,6 +329,74 @@ private fun shouldHighlightSameMark(
             (doubleMarksMode != DoubleMarksMode.SINGLE && cell.secondaryMarks.hasNumber(highlightedValue))
 }
 
+internal fun getSecondaryMarkPosition(values: List<Int>, index: Int, doubleMarksMode: DoubleMarksMode): Int {
+    if (doubleMarksMode == DoubleMarksMode.WITH_POSITIONAL) {
+        return values[index] - 1
+    }
+
+    var atCornerIndex = index
+    var remainingSize = values.size
+
+    // top-left corner
+    val corner1Count = (remainingSize + 3) / 4
+    if (atCornerIndex < corner1Count) {
+        return atCornerIndex
+    }
+    atCornerIndex -= corner1Count
+    remainingSize -= corner1Count
+
+    // top-right corner
+    val corner2Count = (remainingSize + 2) / 3
+    if (atCornerIndex < corner2Count) {
+        return 5 - corner2Count + atCornerIndex
+    }
+    atCornerIndex -= corner2Count
+    remainingSize -= corner2Count
+
+    // bottom-left corner
+    val corner3Count = (remainingSize + 1) / 2
+    if (atCornerIndex < corner3Count) {
+        return 5 + atCornerIndex
+    }
+    atCornerIndex -= corner3Count
+    remainingSize -= corner3Count
+
+    // bottom-right corner
+    val corner4Count = remainingSize
+    return 9 - corner4Count + atCornerIndex
+}
+
+internal fun getCellMarkXY(
+    row0Cols: Int,
+    row1Cols: Int,
+    position: Int,
+    cellLeft: Float,
+    cellTop: Float,
+    cellWidth: Float,
+    cellHeight: Float
+): Offset {
+    var markCol = position
+    var markRow = 0
+    var numberOfCols = row0Cols
+    if (markCol >= numberOfCols) {
+        markCol -= row0Cols
+        markRow = 1
+        numberOfCols = row1Cols
+    }
+    if (markCol >= numberOfCols) {
+        markCol -= row1Cols
+        markRow = 2
+        numberOfCols = 9 - row0Cols - row1Cols
+    }
+
+    val safeNumberOfCols = maxOf(1, numberOfCols)
+    val markSpaceWidth = cellWidth / safeNumberOfCols.toFloat()
+    val markSpaceHeight = cellHeight / 3f
+    val posX = cellLeft + (markCol + 0.5f) * markSpaceWidth
+    val posY = cellTop + (markRow + 0.5f) * markSpaceHeight
+    return Offset(posX, posY)
+}
+
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     cell: Cell,
     cellLeft: Float,
@@ -327,115 +406,179 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     highlightedValue: Int,
     sameValueHighlightMode: SameValueHighlightMode,
     doubleMarksMode: DoubleMarksMode,
+    selectedFont: String,
+    highlightInvalidPencilMarks: Boolean,
     markTextSizeSp: androidx.compose.ui.unit.TextUnit,
     colors: org.moire.opensudoku.ui.theme.SudokuColorScheme,
     textMeasurer: androidx.compose.ui.text.TextMeasurer
 ) {
     if (doubleMarksMode == DoubleMarksMode.SINGLE) {
-        // Standard positional 3x3 marks
-        for (digit in 1..9) {
-            if (cell.primaryMarks.hasNumber(digit)) {
-                val markCol = (digit - 1) % 3
-                val markRow = (digit - 1) / 3
-                val markX = cellLeft + (markCol + 0.5f) * (cellWidth / 3f)
-                val markY = cellTop + (markRow + 0.5f) * (cellHeight / 3f)
+        // Single marks mode: positional 3x3 across all 3 rows
+        val primaryValues = cell.primaryMarks.marksValues
+        if (primaryValues.isEmpty()) return
 
-                val isHighlighted = digit == highlightedValue &&
-                        sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+        for (value in primaryValues) {
+            val position = value - 1
+            val offset = getCellMarkXY(3, 3, position, cellLeft, cellTop, cellWidth, cellHeight)
 
-                if (isHighlighted) {
-                    drawCircle(
-                        color = colors.textMarkHighlighted.copy(alpha = 0.25f),
-                        radius = cellWidth / 7f,
-                        center = Offset(markX, markY)
-                    )
-                }
+            val isHighlighted = value == highlightedValue &&
+                    sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+            val isInvalid = highlightInvalidPencilMarks && (
+                    cell.row?.contains(value) == true ||
+                    cell.column?.contains(value) == true ||
+                    cell.sector?.contains(value) == true
+            )
 
-                val layout = textMeasurer.measure(
-                    text = "$digit",
-                    style = TextStyle(
-                        fontSize = markTextSizeSp,
-                        color = if (isHighlighted) colors.textMarkHighlighted else colors.textMark,
-                        fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal
-                    )
-                )
-
-                drawText(
-                    textLayoutResult = layout,
-                    topLeft = Offset(markX - layout.size.width / 2f, markY - layout.size.height / 2f)
+            val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f)
+            if (isHighlighted) {
+                drawCircle(
+                    color = colors.textMarkHighlighted.copy(alpha = 0.25f),
+                    radius = circleRadius,
+                    center = offset
                 )
             }
+            if (isInvalid) {
+                drawCircle(
+                    color = colors.textInvalid.copy(alpha = 0.2f),
+                    radius = circleRadius,
+                    center = offset
+                )
+            }
+
+            val textColor = when {
+                isInvalid -> colors.textInvalid
+                isHighlighted -> colors.textMarkHighlighted
+                else -> colors.textMark
+            }
+
+            val layout = textMeasurer.measure(
+                text = formatSudokuDigit(value, selectedFont),
+                style = TextStyle(
+                    fontSize = markTextSizeSp,
+                    color = textColor,
+                    fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal
+                )
+            )
+
+            drawText(
+                textLayoutResult = layout,
+                topLeft = Offset(offset.x - layout.size.width / 2f, offset.y - layout.size.height / 2f)
+            )
         }
     } else {
-        // Double marks: primary marks in horizontal center row, secondary marks in corners
+        // Double marks (Secondary Pencil Marks enabled):
+        // 1) Primary marks: drawn in middle row (row 1), centered
         val primaryValues = cell.primaryMarks.marksValues
         if (primaryValues.isNotEmpty()) {
-            val colCount = primaryValues.size
-            primaryValues.forEachIndexed { index, digit ->
-                val markX = cellLeft + (index + 0.5f) * (cellWidth / colCount.toFloat())
-                val markY = cellTop + cellHeight * 0.5f
+            val numberOfCols = primaryValues.size
+            val positionShift = if (numberOfCols < 4) 1 else 0
+            val totalCols = numberOfCols + 2 * positionShift
 
-                val isHighlighted = digit == highlightedValue &&
+            // Dynamic scaling if many primary marks in middle row
+            val scale = if (numberOfCols > 4) (4f / numberOfCols.toFloat()) else 1f
+            val primaryTextSize = (markTextSizeSp.value * scale).sp
+
+            primaryValues.forEachIndexed { index, value ->
+                val position = index + positionShift
+                val offset = getCellMarkXY(0, totalCols, position, cellLeft, cellTop, cellWidth, cellHeight)
+
+                val isHighlighted = value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                val isInvalid = highlightInvalidPencilMarks && (
+                        cell.row?.contains(value) == true ||
+                        cell.column?.contains(value) == true ||
+                        cell.sector?.contains(value) == true
+                )
 
+                val circleRadius = minOf(cellWidth / (totalCols * 2f), cellHeight / 7f)
                 if (isHighlighted) {
                     drawCircle(
                         color = colors.textMarkHighlighted.copy(alpha = 0.25f),
-                        radius = cellWidth / 7f,
-                        center = Offset(markX, markY)
+                        radius = circleRadius,
+                        center = offset
+                    )
+                }
+                if (isInvalid) {
+                    drawCircle(
+                        color = colors.textInvalid.copy(alpha = 0.2f),
+                        radius = circleRadius,
+                        center = offset
                     )
                 }
 
+                val textColor = when {
+                    isInvalid -> colors.textInvalid
+                    isHighlighted -> colors.textMarkHighlighted
+                    else -> colors.textMark
+                }
+
                 val layout = textMeasurer.measure(
-                    text = "$digit",
+                    text = formatSudokuDigit(value, selectedFont),
                     style = TextStyle(
-                        fontSize = markTextSizeSp,
-                        color = if (isHighlighted) colors.textMarkHighlighted else colors.textMark,
+                        fontSize = primaryTextSize,
+                        color = textColor,
                         fontWeight = FontWeight.Bold
                     )
                 )
 
                 drawText(
                     textLayoutResult = layout,
-                    topLeft = Offset(markX - layout.size.width / 2f, markY - layout.size.height / 2f)
+                    topLeft = Offset(offset.x - layout.size.width / 2f, offset.y - layout.size.height / 2f)
                 )
             }
         }
 
-        // Secondary marks: corners (top-left, top-right, bottom-left, bottom-right)
+        // 2) Secondary marks: drawn in 1st row (5 cols) and 3rd row (4 cols)
         val secondaryValues = cell.secondaryMarks.marksValues
         if (secondaryValues.isNotEmpty()) {
-            secondaryValues.forEachIndexed { index, digit ->
-                val (cornerX, cornerY) = when (index % 4) {
-                    0 -> (cellLeft + cellWidth * 0.2f) to (cellTop + cellHeight * 0.2f)
-                    1 -> (cellLeft + cellWidth * 0.8f) to (cellTop + cellHeight * 0.2f)
-                    2 -> (cellLeft + cellWidth * 0.2f) to (cellTop + cellHeight * 0.8f)
-                    else -> (cellLeft + cellWidth * 0.8f) to (cellTop + cellHeight * 0.8f)
-                }
+            val secondaryTextSize = (markTextSizeSp.value * 0.85f).sp
+            val circleRadius = minOf(cellWidth / 11f, cellHeight / 7f)
 
-                val isHighlighted = digit == highlightedValue &&
+            secondaryValues.forEachIndexed { index, value ->
+                val position = getSecondaryMarkPosition(secondaryValues, index, doubleMarksMode)
+                val offset = getCellMarkXY(5, 0, position, cellLeft, cellTop, cellWidth, cellHeight)
+
+                val isHighlighted = value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                val isInvalid = highlightInvalidPencilMarks && (
+                        cell.row?.contains(value) == true ||
+                        cell.column?.contains(value) == true ||
+                        cell.sector?.contains(value) == true
+                )
 
                 if (isHighlighted) {
                     drawCircle(
                         color = colors.textMarkHighlighted.copy(alpha = 0.25f),
-                        radius = cellWidth / 7f,
-                        center = Offset(cornerX, cornerY)
+                        radius = circleRadius,
+                        center = offset
+                    )
+                }
+                if (isInvalid) {
+                    drawCircle(
+                        color = colors.textInvalid.copy(alpha = 0.2f),
+                        radius = circleRadius,
+                        center = offset
                     )
                 }
 
+                val textColor = when {
+                    isInvalid -> colors.textInvalid
+                    isHighlighted -> colors.textMarkHighlighted
+                    else -> colors.textMark
+                }
+
                 val layout = textMeasurer.measure(
-                    text = "$digit",
+                    text = formatSudokuDigit(value, selectedFont),
                     style = TextStyle(
-                        fontSize = (markTextSizeSp.value * 0.85f).sp,
-                        color = if (isHighlighted) colors.textMarkHighlighted else colors.textMark,
+                        fontSize = secondaryTextSize,
+                        color = textColor,
                         fontWeight = FontWeight.Normal
                     )
                 )
 
                 drawText(
                     textLayoutResult = layout,
-                    topLeft = Offset(cornerX - layout.size.width / 2f, cornerY - layout.size.height / 2f)
+                    topLeft = Offset(offset.x - layout.size.width / 2f, offset.y - layout.size.height / 2f)
                 )
             }
         }

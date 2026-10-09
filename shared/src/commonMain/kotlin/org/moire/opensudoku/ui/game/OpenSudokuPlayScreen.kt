@@ -64,7 +64,9 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.SudokuImportExport
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
@@ -97,6 +99,11 @@ fun OpenSudokuPlayScreen(
     defaultHintLevel: HintLevels = HintLevels.LEVEL1,
     isCellColoringEnabled: Boolean = true,
     highlightCompletedValues: Boolean = true,
+    selectedFont: String = "123456789",
+    doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
+    sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
+    highlightInvalidPencilMarks: Boolean = false,
+    showHints: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
     onExportPuzzle: ((SudokuGame) -> Unit)? = null
@@ -414,20 +421,22 @@ fun OpenSudokuPlayScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    SudokuControls(
-                        buttonHeight = if (buttonHeight < 45.dp) 32.dp else 38.dp,
-                        onHintClicked = {
-                            if (!gameState.isPaused) {
-                                if (isHapticFeedbackEnabled) {
-                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                    if (showHints) {
+                        SudokuControls(
+                            buttonHeight = if (buttonHeight < 45.dp) 32.dp else 38.dp,
+                            onHintClicked = {
+                                if (!gameState.isPaused) {
+                                    if (isHapticFeedbackEnabled) {
+                                        platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                    }
+                                    currentHintLevel = defaultHintLevel
+                                    activeHint = gameState.findNextStepHint(currentHintLevel)
                                 }
-                                currentHintLevel = defaultHintLevel
-                                activeHint = gameState.findNextStepHint(currentHintLevel)
                             }
-                        }
-                    )
+                        )
 
-                    Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 3.dp))
+                        Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 3.dp))
+                    }
 
                     SudokuKeypad(
                         digitsPlacedCount = gameState.digitsPlacedCount,
@@ -438,9 +447,10 @@ fun OpenSudokuPlayScreen(
                         selectedCellColor = gameState.selectedCell?.color ?: 0,
                         isPopupMode = gameState.inputMethod == InputMethodMode.POPUP_DIAL,
                         isColoringEnabled = isCellColoringEnabled,
-                        isDoubleMarksEnabled = true,
+                        isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
                         isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
                         inputMethod = gameState.inputMethod,
+                        selectedFont = selectedFont,
                         buttonHeight = buttonHeight,
                         onDigitClicked = { digit ->
                             if (!gameState.isPaused) {
@@ -505,6 +515,10 @@ fun OpenSudokuPlayScreen(
                             isCellColoringEnabled = isCellColoringEnabled,
                             isHapticFeedbackEnabled = isHapticFeedbackEnabled,
                             platformFeedback = platformFeedback,
+                            selectedFont = selectedFont,
+                            doubleMarksMode = doubleMarksMode,
+                            sameValueHighlightMode = sameValueHighlightMode,
+                            highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
@@ -544,6 +558,10 @@ fun OpenSudokuPlayScreen(
                         isCellColoringEnabled = isCellColoringEnabled,
                         isHapticFeedbackEnabled = isHapticFeedbackEnabled,
                         platformFeedback = platformFeedback,
+                        selectedFont = selectedFont,
+                        doubleMarksMode = doubleMarksMode,
+                        sameValueHighlightMode = sameValueHighlightMode,
+                        highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
@@ -939,6 +957,8 @@ fun OpenSudokuPlayScreen(
                 showDigitCount = showNumberTotals,
                 highlightCompletedValues = highlightCompletedValues,
                 isColoringEnabled = isCellColoringEnabled,
+                isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
+                selectedFont = selectedFont,
                 onDismiss = { gameState.showPopupDial = false },
                 onDigitSelected = { digit ->
                     gameState.inputDigit(digit)
@@ -987,6 +1007,10 @@ private fun PlayBoardView(
     isCellColoringEnabled: Boolean,
     isHapticFeedbackEnabled: Boolean,
     platformFeedback: org.moire.opensudoku.platform.PlatformFeedback,
+    selectedFont: String = "123456789",
+    doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
+    sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
+    highlightInvalidPencilMarks: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -1014,6 +1038,10 @@ private fun PlayBoardView(
                 selectedCol = gameState.selectedCol,
                 highlightedValue = gameState.highlightedValue,
                 isBackgroundColorEnabled = isCellColoringEnabled,
+                doubleMarksMode = doubleMarksMode,
+                sameValueHighlightMode = sameValueHighlightMode,
+                selectedFont = selectedFont,
+                highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                 modifier = Modifier.size(boardSize),
                 onCellClicked = { row, col ->
                     if (!gameState.isPaused) {

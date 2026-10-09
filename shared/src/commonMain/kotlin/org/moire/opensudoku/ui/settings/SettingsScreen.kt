@@ -44,8 +44,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.THEME_AMOLED
@@ -116,6 +118,21 @@ fun SettingsScreen(
     }
     var highlightSimilar by remember {
         mutableStateOf(settingsRepository?.isHighlightSimilar ?: true)
+    }
+    var similarMarksMode by remember {
+        mutableStateOf(settingsRepository?.sameValueHighlightMode ?: SameValueHighlightMode.NUMBERS_AND_MARK_VALUES)
+    }
+    var doubleMarksMode by remember {
+        mutableStateOf(settingsRepository?.doubleMarksMode ?: DoubleMarksMode.SINGLE)
+    }
+    var selectedFont by remember {
+        mutableStateOf(settingsRepository?.selectedFont ?: "123456789")
+    }
+    var validatePencilMarks by remember {
+        mutableStateOf(settingsRepository?.isValidatePencilMarks ?: false)
+    }
+    var showHints by remember {
+        mutableStateOf(settingsRepository?.isShowHints ?: true)
     }
     var highlightCompleted by remember {
         mutableStateOf(settingsRepository?.isHighlightCompletedValues ?: true)
@@ -263,6 +280,83 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         highlightSimilar = checked
                         settingsRepository?.isHighlightSimilar = checked
+                        if (!checked) {
+                            similarMarksMode = SameValueHighlightMode.NONE
+                        } else if (similarMarksMode == SameValueHighlightMode.NONE) {
+                            similarMarksMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                            settingsRepository?.sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                        }
+                    }
+                )
+            }
+
+            if (highlightSimilar) {
+                item {
+                    SegmentedPickerRow(
+                        title = "Similar Pencil Marks Mode",
+                        subtitle = "Choose how matching pencil marks are highlighted",
+                        options = listOf(
+                            SameValueHighlightMode.NUMBERS_AND_MARK_VALUES to "Values Only",
+                            SameValueHighlightMode.NUMBERS_AND_MARK_CELLS to "Whole Cells",
+                            SameValueHighlightMode.NONE to "Off"
+                        ),
+                        selected = similarMarksMode,
+                        onSelectedChange = { newMode ->
+                            similarMarksMode = newMode
+                            settingsRepository?.sameValueHighlightMode = newMode
+                        }
+                    )
+                }
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Secondary Pencil Marks",
+                    subtitle = when (doubleMarksMode) {
+                        DoubleMarksMode.SINGLE -> "Secondary pencil marks disabled (single marks only)"
+                        DoubleMarksMode.WITH_POSITIONAL -> "Predefined positions along top and bottom edges"
+                        DoubleMarksMode.WITH_CORNER -> "Fill corners first, then towards the center"
+                    },
+                    options = listOf(
+                        DoubleMarksMode.SINGLE to "Off",
+                        DoubleMarksMode.WITH_POSITIONAL to "Positional",
+                        DoubleMarksMode.WITH_CORNER to "Corners First"
+                    ),
+                    selected = doubleMarksMode,
+                    onSelectedChange = { newMode ->
+                        doubleMarksMode = newMode
+                        settingsRepository?.doubleMarksMode = newMode
+                    }
+                )
+            }
+
+            item {
+                SegmentedPickerRow(
+                    title = "Board Symbols",
+                    subtitle = "Select symbol set used to represent digits 1 through 9",
+                    options = listOf(
+                        "123456789" to "123",
+                        "ABCDEFGHI" to "ABC",
+                        "١٢٣٤٥٦٧٨٩" to "١٢٣",
+                        "一二三四五六七八九" to "一二三",
+                        "αβγδεζηθι" to "αβγ"
+                    ),
+                    selected = selectedFont,
+                    onSelectedChange = { newFont ->
+                        selectedFont = newFont
+                        settingsRepository?.selectedFont = newFont
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Validate Pencil Marks",
+                    subtitle = "Highlight conflicting pencil marks in row, column, or block",
+                    checked = validatePencilMarks,
+                    onCheckedChange = { checked ->
+                        validatePencilMarks = checked
+                        settingsRepository?.isValidatePencilMarks = checked
                     }
                 )
             }
@@ -430,21 +524,35 @@ fun SettingsScreen(
             }
 
             item {
-                SegmentedPickerRow(
-                    title = "Default Hint Detail",
-                    options = listOf(
-                        HintLevels.LEVEL1 to "1: Nudge",
-                        HintLevels.LEVEL2 to "2: Values",
-                        HintLevels.LEVEL3 to "3: Cells",
-                        HintLevels.LEVEL4 to "4: Full"
-                    ),
-                    selected = defaultHintLevel,
-                    onSelectedChange = { newLevel ->
-                        defaultHintLevel = newLevel
-                        settingsRepository?.defaultHintLevel = newLevel
-                        onSettingsChanged()
+                SettingSwitchRow(
+                    title = "Enable Hints",
+                    subtitle = "Show hint recommendations and solving guidance during gameplay",
+                    checked = showHints,
+                    onCheckedChange = { checked ->
+                        showHints = checked
+                        settingsRepository?.isShowHints = checked
                     }
                 )
+            }
+
+            if (showHints) {
+                item {
+                    SegmentedPickerRow(
+                        title = "Default Hint Detail",
+                        options = listOf(
+                            HintLevels.LEVEL1 to "1: Nudge",
+                            HintLevels.LEVEL2 to "2: Values",
+                            HintLevels.LEVEL3 to "3: Cells",
+                            HintLevels.LEVEL4 to "4: Full"
+                        ),
+                        selected = defaultHintLevel,
+                        onSelectedChange = { newLevel ->
+                            defaultHintLevel = newLevel
+                            settingsRepository?.defaultHintLevel = newLevel
+                            onSettingsChanged()
+                        }
+                    )
+                }
             }
 
             // --- RANDOM PUZZLE FILTERS ---

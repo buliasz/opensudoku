@@ -17,11 +17,17 @@ import com.russhwolf.settings.Settings
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 
+const val FOLDER_SORT_OPTION = "folder_sort_option"
+const val PUZZLE_SORT_OPTION = "puzzle_sort_option"
+const val PUZZLE_STATUS_FILTER = "puzzle_status_filter"
 const val IMPORT_STRATEGY = "import_strategy"
 const val DEFAULT_HINT_LEVEL = "default_hint_level"
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
@@ -296,7 +302,7 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getString(FONT_SELECTOR, "123456789")
         set(value) = settings.putString(FONT_SELECTOR, value)
 
-    val sameValueHighlightMode: SameValueHighlightMode
+    var sameValueHighlightMode: SameValueHighlightMode
         get() {
             return if (settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)) {
                 SameValueHighlightMode.fromString(settings.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values"))
@@ -304,6 +310,38 @@ class GameSettingsRepository(val settings: Settings) {
                 SameValueHighlightMode.NONE
             }
         }
+        set(value) {
+            when (value) {
+                SameValueHighlightMode.NONE -> {
+                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, false)
+                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "off")
+                }
+                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES -> {
+                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")
+                }
+                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
+                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "cells")
+                }
+                else -> {
+                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")
+                }
+            }
+        }
+
+    var folderSortOption: FolderSortOption
+        get() = FolderSortOption.fromName(settings.getString(FOLDER_SORT_OPTION, FolderSortOption.NAME_ASC.name))
+        set(value) = settings.putString(FOLDER_SORT_OPTION, value.name)
+
+    var puzzleSortOption: PuzzleSortOption
+        get() = PuzzleSortOption.fromName(settings.getString(PUZZLE_SORT_OPTION, PuzzleSortOption.NUMBER_ASC.name))
+        set(value) = settings.putString(PUZZLE_SORT_OPTION, value.name)
+
+    var puzzleStatusFilter: PuzzleStatusFilter
+        get() = PuzzleStatusFilter.fromName(settings.getString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.ALL.name))
+        set(value) = settings.putString(PUZZLE_STATUS_FILTER, value.name)
 
     var activeInputMethod: InputMethodMode
         get() = InputMethodMode.fromId(settings.getInt(ACTIVE_INPUT_METHOD_INDEX, 0))

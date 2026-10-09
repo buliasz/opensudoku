@@ -67,9 +67,9 @@ enum class DoubleMarksMode {
     companion object {
         fun fromString(string: String?): DoubleMarksMode {
             return when (string) {
-                "single" -> SINGLE
+                "corner" -> WITH_CORNER
                 "positional" -> WITH_POSITIONAL
-                else -> WITH_CORNER
+                else -> SINGLE
             }
         }
     }
@@ -109,6 +109,51 @@ enum class ImportStrategy(val value: Int, val key: String, val title: String, va
             1 -> CLEAN
             2 -> SYNCHRONIZE
             else -> NO_DUPLICATES
+        }
+    }
+}
+
+enum class FolderSortOption {
+    NAME_ASC,
+    NAME_DESC,
+    PROGRESS_DESC,
+    PUZZLES_COUNT_DESC,
+    DATE_CREATED_DESC;
+
+    companion object {
+        fun fromName(name: String?): FolderSortOption {
+            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: NAME_ASC
+        }
+    }
+}
+
+enum class PuzzleStatusFilter {
+    ALL,
+    NOT_STARTED,
+    PLAYING,
+    SOLVED;
+
+    companion object {
+        fun fromName(name: String?): PuzzleStatusFilter {
+            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: ALL
+        }
+    }
+}
+
+enum class PuzzleSortOption {
+    NUMBER_ASC,
+    NUMBER_DESC,
+    TIME_ASC,
+    TIME_DESC,
+    STATUS_SOLVED_FIRST,
+    STATUS_UNSOLVED_FIRST,
+    LAST_PLAYED_DESC,
+    RATING_DESC,
+    RATING_ASC;
+
+    companion object {
+        fun fromName(name: String?): PuzzleSortOption {
+            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: NUMBER_ASC
         }
     }
 }

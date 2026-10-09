@@ -16,7 +16,10 @@ package org.moire.opensudoku.settings
 import com.russhwolf.settings.MapSettings
 import io.kotest.matchers.shouldBe
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.ImportStrategy
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import kotlin.test.BeforeTest
@@ -59,7 +62,7 @@ class GameSettingsRepositoryTest {
         repository.isBidirectionalSelection shouldBe true
         repository.isHighlightSimilar shouldBe true
         repository.isShowNumberTotals shouldBe false
-        repository.doubleMarksMode shouldBe DoubleMarksMode.WITH_CORNER
+        repository.doubleMarksMode shouldBe DoubleMarksMode.SINGLE
         repository.isBackgroundColorEnabled shouldBe true
         repository.isShowHints shouldBe true
         repository.isShowPuzzleListOnStartup shouldBe false
@@ -125,6 +128,27 @@ class GameSettingsRepositoryTest {
     @Test
     fun testSameValueHighlightModeWhenDisabled() {
         mapSettings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, false)
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NONE
+    }
+
+    @Test
+    fun testListSettingsAndHighlightModeMutations() {
+        repository.folderSortOption shouldBe FolderSortOption.NAME_ASC
+        repository.folderSortOption = FolderSortOption.PUZZLES_COUNT_DESC
+        repository.folderSortOption shouldBe FolderSortOption.PUZZLES_COUNT_DESC
+
+        repository.puzzleSortOption shouldBe PuzzleSortOption.NUMBER_ASC
+        repository.puzzleSortOption = PuzzleSortOption.RATING_DESC
+        repository.puzzleSortOption shouldBe PuzzleSortOption.RATING_DESC
+
+        repository.puzzleStatusFilter shouldBe PuzzleStatusFilter.ALL
+        repository.puzzleStatusFilter = PuzzleStatusFilter.PLAYING
+        repository.puzzleStatusFilter shouldBe PuzzleStatusFilter.PLAYING
+
+        repository.sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
+
+        repository.sameValueHighlightMode = SameValueHighlightMode.NONE
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NONE
     }
 
