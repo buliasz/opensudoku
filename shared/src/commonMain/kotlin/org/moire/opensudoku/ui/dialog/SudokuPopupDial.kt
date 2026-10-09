@@ -62,6 +62,8 @@ fun SudokuPopupDial(
     showDigitCount: Boolean = false,
     highlightCompletedValues: Boolean = true,
     isColoringEnabled: Boolean = true,
+    isDoubleMarksEnabled: Boolean = true,
+    selectedFont: String = "123456789",
     onDismiss: () -> Unit,
     onDigitSelected: (Int) -> Unit,
     onEditModeChanged: (SudokuEditMode) -> Unit,
@@ -106,7 +108,7 @@ fun SudokuPopupDial(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Mode Selector Bar (Value, Corner Pencil Marks, Center Pencil Marks, Color)
+                // Mode Selector Bar (Value, Primary Pencil Marks, Secondary Pencil Marks, Color)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -124,16 +126,18 @@ fun SudokuPopupDial(
                     )
                     DialModeTab(
                         icon = SudokuIcons.PrimaryMark,
-                        contentDescription = "Corner Pencil Marks",
+                        contentDescription = "Primary Pencil Marks",
                         selected = editMode == SudokuEditMode.CORNER_NOTE,
                         onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
                     )
-                    DialModeTab(
-                        icon = SudokuIcons.SecondaryMark,
-                        contentDescription = "Center Pencil Marks",
-                        selected = editMode == SudokuEditMode.CENTER_NOTE,
-                        onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
-                    )
+                    if (isDoubleMarksEnabled) {
+                        DialModeTab(
+                            icon = SudokuIcons.SecondaryMark,
+                            contentDescription = "Secondary Pencil Marks",
+                            selected = editMode == SudokuEditMode.CENTER_NOTE,
+                            onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
+                        )
+                    }
                     if (isColoringEnabled) {
                         val frameColor = if (editMode == SudokuEditMode.COLOR) {
                             if (colors.activeModeBackground.luminance() > 0.5f) {
@@ -174,6 +178,7 @@ fun SudokuPopupDial(
 
                                 DialButton(
                                     digit = digit,
+                                    selectedFont = selectedFont,
                                     isSelected = isSelected,
                                     isCompleted = isCompleted,
                                     remainingCount = if (showDigitCount && editMode != SudokuEditMode.COLOR) 9 - placed else null,
@@ -276,6 +281,7 @@ private fun DialModeTab(
 @Composable
 private fun DialButton(
     digit: Int,
+    selectedFont: String = "123456789",
     isSelected: Boolean,
     isCompleted: Boolean,
     remainingCount: Int?,
@@ -319,7 +325,7 @@ private fun DialButton(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "$digit",
+                text = org.moire.opensudoku.ui.board.formatSudokuDigit(digit, selectedFont),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = textColor

@@ -65,33 +65,29 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
-enum class PuzzleStatusFilter {
-    ALL,
-    NOT_STARTED,
-    PLAYING,
-    SOLVED
-}
-
-enum class PuzzleSortOption {
-    NUMBER_ASC,
-    NUMBER_DESC,
-    TIME_ASC,
-    TIME_DESC,
-    STATUS_SOLVED_FIRST,
-    STATUS_UNSOLVED_FIRST
-}
-
 @Composable
 fun PuzzleListScreen(
     folderName: String,
     puzzles: List<SudokuGame>,
     isLoading: Boolean = false,
+    initialSortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
+    onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
+    initialStatusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
+    onStatusFilterChanged: (PuzzleStatusFilter) -> Unit = {},
+    initialFilterWithMistakes: Boolean = false,
+    onFilterWithMistakesChanged: (Boolean) -> Unit = {},
+    initialFilterWithHints: Boolean = false,
+    onFilterWithHintsChanged: (Boolean) -> Unit = {},
+    showTime: Boolean = true,
+    showMistakes: Boolean = true,
     onPuzzleClicked: (Long) -> Unit,
     onCreatePuzzle: () -> Unit = {},
     onEditPuzzle: (Long) -> Unit = {},
@@ -113,11 +109,11 @@ fun PuzzleListScreen(
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
 
-    var statusFilter by remember { mutableStateOf(PuzzleStatusFilter.ALL) }
-    var filterWithMistakes by remember { mutableStateOf(false) }
-    var filterWithHints by remember { mutableStateOf(false) }
+    var statusFilter by remember(initialStatusFilter) { mutableStateOf(initialStatusFilter) }
+    var filterWithMistakes by remember(initialFilterWithMistakes) { mutableStateOf(initialFilterWithMistakes) }
+    var filterWithHints by remember(initialFilterWithHints) { mutableStateOf(initialFilterWithHints) }
 
-    var sortOption by remember { mutableStateOf(PuzzleSortOption.NUMBER_ASC) }
+    var sortOption by remember(initialSortOption) { mutableStateOf(initialSortOption) }
     var showSortMenu by remember { mutableStateOf(false) }
     var showTopOptionsMenu by remember { mutableStateOf(false) }
 
@@ -171,6 +167,17 @@ fun PuzzleListScreen(
                     .thenByDescending { it.state == SudokuGame.GAME_STATE_PLAYING }
                     .thenBy { it.id }
             )
+            PuzzleSortOption.LAST_PLAYED_DESC -> filtered.sortedByDescending { it.lastPlayed }
+            PuzzleSortOption.RATING_DESC -> filtered.sortedWith(
+                compareByDescending<SudokuGame> { it.ratingLevel }
+                    .thenByDescending { it.ratingValue }
+                    .thenBy { it.id }
+            )
+            PuzzleSortOption.RATING_ASC -> filtered.sortedWith(
+                compareBy<SudokuGame> { it.ratingLevel }
+                    .thenBy { it.ratingValue }
+                    .thenBy { it.id }
+            )
         }
     }
 
@@ -201,6 +208,7 @@ fun PuzzleListScreen(
                                 text = { Text("Puzzle # (Ascending)") },
                                 onClick = {
                                     sortOption = PuzzleSortOption.NUMBER_ASC
+                                    onSortOptionChanged(PuzzleSortOption.NUMBER_ASC)
                                     showSortMenu = false
                                 }
                             )
@@ -208,6 +216,7 @@ fun PuzzleListScreen(
                                 text = { Text("Puzzle # (Descending)") },
                                 onClick = {
                                     sortOption = PuzzleSortOption.NUMBER_DESC
+                                    onSortOptionChanged(PuzzleSortOption.NUMBER_DESC)
                                     showSortMenu = false
                                 }
                             )
@@ -215,6 +224,7 @@ fun PuzzleListScreen(
                                 text = { Text("Playing Time (Fastest)") },
                                 onClick = {
                                     sortOption = PuzzleSortOption.TIME_ASC
+                                    onSortOptionChanged(PuzzleSortOption.TIME_ASC)
                                     showSortMenu = false
                                 }
                             )
@@ -222,6 +232,31 @@ fun PuzzleListScreen(
                                 text = { Text("Playing Time (Longest)") },
                                 onClick = {
                                     sortOption = PuzzleSortOption.TIME_DESC
+                                    onSortOptionChanged(PuzzleSortOption.TIME_DESC)
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Recently Played") },
+                                onClick = {
+                                    sortOption = PuzzleSortOption.LAST_PLAYED_DESC
+                                    onSortOptionChanged(PuzzleSortOption.LAST_PLAYED_DESC)
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Difficulty Rating (Highest First)") },
+                                onClick = {
+                                    sortOption = PuzzleSortOption.RATING_DESC
+                                    onSortOptionChanged(PuzzleSortOption.RATING_DESC)
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Difficulty Rating (Lowest First)") },
+                                onClick = {
+                                    sortOption = PuzzleSortOption.RATING_ASC
+                                    onSortOptionChanged(PuzzleSortOption.RATING_ASC)
                                     showSortMenu = false
                                 }
                             )
@@ -229,6 +264,7 @@ fun PuzzleListScreen(
                                 text = { Text("Solved Puzzles First") },
                                 onClick = {
                                     sortOption = PuzzleSortOption.STATUS_SOLVED_FIRST
+                                    onSortOptionChanged(PuzzleSortOption.STATUS_SOLVED_FIRST)
                                     showSortMenu = false
                                 }
                             )
@@ -236,6 +272,7 @@ fun PuzzleListScreen(
                                 text = { Text("Unsolved Puzzles First") },
                                 onClick = {
                                     sortOption = PuzzleSortOption.STATUS_UNSOLVED_FIRST
+                                    onSortOptionChanged(PuzzleSortOption.STATUS_UNSOLVED_FIRST)
                                     showSortMenu = false
                                 }
                             )
@@ -370,34 +407,54 @@ fun PuzzleListScreen(
                 StatusChip(
                     label = "All (${puzzles.size})",
                     selected = statusFilter == PuzzleStatusFilter.ALL,
-                    onClick = { statusFilter = PuzzleStatusFilter.ALL }
+                    onClick = {
+                        statusFilter = PuzzleStatusFilter.ALL
+                        onStatusFilterChanged(PuzzleStatusFilter.ALL)
+                    }
                 )
                 StatusChip(
                     label = "Not Started ($notStartedCount)",
                     selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
-                    onClick = { statusFilter = PuzzleStatusFilter.NOT_STARTED }
+                    onClick = {
+                        statusFilter = PuzzleStatusFilter.NOT_STARTED
+                        onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
+                    }
                 )
                 StatusChip(
                     label = "Playing ($playingCount)",
                     selected = statusFilter == PuzzleStatusFilter.PLAYING,
-                    onClick = { statusFilter = PuzzleStatusFilter.PLAYING }
+                    onClick = {
+                        statusFilter = PuzzleStatusFilter.PLAYING
+                        onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
+                    }
                 )
                 StatusChip(
                     label = "Solved ($solvedCount)",
                     selected = statusFilter == PuzzleStatusFilter.SOLVED,
-                    onClick = { statusFilter = PuzzleStatusFilter.SOLVED }
+                    onClick = {
+                        statusFilter = PuzzleStatusFilter.SOLVED
+                        onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
+                    }
                 )
 
                 // Optional refine toggles
                 StatusChip(
                     label = "With Mistakes",
                     selected = filterWithMistakes,
-                    onClick = { filterWithMistakes = !filterWithMistakes }
+                    onClick = {
+                        val next = !filterWithMistakes
+                        filterWithMistakes = next
+                        onFilterWithMistakesChanged(next)
+                    }
                 )
                 StatusChip(
                     label = "With Hints",
                     selected = filterWithHints,
-                    onClick = { filterWithHints = !filterWithHints }
+                    onClick = {
+                        val next = !filterWithHints
+                        filterWithHints = next
+                        onFilterWithHintsChanged(next)
+                    }
                 )
             }
 
@@ -440,6 +497,8 @@ fun PuzzleListScreen(
                     items(filteredAndSortedPuzzles, key = { it.id }) { game ->
                         PuzzleRow(
                             game = game,
+                            showTime = showTime,
+                            showMistakes = showMistakes,
                             onClick = { onPuzzleClicked(game.id) },
                             onEdit = { onEditPuzzle(game.id) },
                             onEditNote = { editingNotePuzzle = game },
@@ -622,6 +681,8 @@ private fun StatusChip(
 @Composable
 private fun PuzzleRow(
     game: SudokuGame,
+    showTime: Boolean = true,
+    showMistakes: Boolean = true,
     onClick: () -> Unit,
     onEdit: () -> Unit = {},
     onEditNote: () -> Unit = {},
@@ -641,10 +702,12 @@ private fun PuzzleRow(
 
     val (badgeText, badgeBg, badgeTextColor) = when (game.state) {
         SudokuGame.GAME_STATE_COMPLETED -> {
-            Triple("✓ Solved ($timeFormatted)", Color(0xFF2E7D32), Color.White)
+            val text = if (showTime) "✓ Solved ($timeFormatted)" else "✓ Solved"
+            Triple(text, Color(0xFF2E7D32), Color.White)
         }
         SudokuGame.GAME_STATE_PLAYING -> {
-            Triple("⏱ $timeFormatted", colors.cellSelectedBorder, Color.White)
+            val text = if (showTime) "⏱ $timeFormatted" else "Playing"
+            Triple(text, colors.cellSelectedBorder, Color.White)
         }
         else -> {
             Triple("Not Started", colors.background, colors.keypadButtonContent.copy(alpha = 0.7f))
@@ -701,7 +764,7 @@ private fun PuzzleRow(
                     )
                 }
 
-                if ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0) {
+                if (showMistakes && ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0)) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = "Mistakes: ${game.mistakeCounter ?: 0}  •  Hints: ${game.hintUsage ?: 0}",

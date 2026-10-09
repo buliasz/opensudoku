@@ -66,6 +66,7 @@ fun SudokuKeypad(
     isDoubleMarksEnabled: Boolean = true,
     isEraseActive: Boolean = false,
     inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
+    selectedFont: String = "123456789",
     modifier: Modifier = Modifier,
     buttonHeight: Dp = 50.dp,
     onDigitClicked: (Int) -> Unit = {},
@@ -89,6 +90,7 @@ fun SudokuKeypad(
         ) {
             DigitKeypadButton(
                 digit = 1,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -100,6 +102,7 @@ fun SudokuKeypad(
             )
             DigitKeypadButton(
                 digit = 2,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -111,6 +114,7 @@ fun SudokuKeypad(
             )
             DigitKeypadButton(
                 digit = 3,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -145,6 +149,7 @@ fun SudokuKeypad(
         ) {
             DigitKeypadButton(
                 digit = 4,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -156,6 +161,7 @@ fun SudokuKeypad(
             )
             DigitKeypadButton(
                 digit = 5,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -167,6 +173,7 @@ fun SudokuKeypad(
             )
             DigitKeypadButton(
                 digit = 6,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -178,7 +185,7 @@ fun SudokuKeypad(
             )
             ModeKeypadButton(
                 icon = SudokuIcons.PrimaryMark,
-                contentDescription = "Corner Pencil Marks",
+                contentDescription = "Primary Pencil Marks",
                 isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                 isVisible = !isPopupMode,
                 modifier = Modifier.weight(1f),
@@ -202,13 +209,14 @@ fun SudokuKeypad(
             )
         }
 
-        // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Center Pencil Marks ] [ Reserved for Cell Coloring ]
+        // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Secondary Pencil Marks ] [ Reserved for Cell Coloring ]
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             DigitKeypadButton(
                 digit = 7,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -220,6 +228,7 @@ fun SudokuKeypad(
             )
             DigitKeypadButton(
                 digit = 8,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -231,6 +240,7 @@ fun SudokuKeypad(
             )
             DigitKeypadButton(
                 digit = 9,
+                selectedFont = selectedFont,
                 digitsPlacedCount = digitsPlacedCount,
                 showDigitCount = showDigitCount,
                 highlightCompletedValues = highlightCompletedValues,
@@ -242,7 +252,7 @@ fun SudokuKeypad(
             )
             ModeKeypadButton(
                 icon = SudokuIcons.SecondaryMark,
-                contentDescription = "Center Pencil Marks",
+                contentDescription = "Secondary Pencil Marks",
                 isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                 isVisible = !isPopupMode && isDoubleMarksEnabled,
                 modifier = Modifier.weight(1f),
@@ -268,6 +278,7 @@ fun SudokuKeypad(
 @Composable
 private fun DigitKeypadButton(
     digit: Int,
+    selectedFont: String = "123456789",
     digitsPlacedCount: Map<Int, Int>,
     showDigitCount: Boolean,
     highlightCompletedValues: Boolean = true,
@@ -326,7 +337,7 @@ private fun DigitKeypadButton(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "$digit",
+                text = org.moire.opensudoku.ui.board.formatSudokuDigit(digit, selectedFont),
                 fontSize = if (buttonHeight < 45.dp) 17.sp else 20.sp,
                 fontWeight = if (isHighlighted || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor
