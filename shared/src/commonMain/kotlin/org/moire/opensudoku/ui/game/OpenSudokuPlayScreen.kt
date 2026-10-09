@@ -975,6 +975,7 @@ private fun PlayBoardView(
         ) {
             SudokuBoardCanvas(
                 board = gameState.game.board,
+                boardVersion = gameState.boardVersion,
                 selectedRow = gameState.selectedRow,
                 selectedCol = gameState.selectedCol,
                 highlightedValue = gameState.highlightedValue,

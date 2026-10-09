@@ -151,6 +151,17 @@ class SudokuRepositoryTest {
         folderWithCounts.shouldNotBeNull()
         folderWithCounts.solvedCount shouldBe 1
         folderWithCounts.playingCount shouldBe 0
+
+        // In edit mode (for solved puzzle), user-inputted values should not be shown
+        val editModeGame = repository.getPuzzle(puzzleId, isEditMode = true)
+        editModeGame.shouldNotBeNull()
+        editModeGame.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        editModeGame.board.isEditMode shouldBe true
+        editModeGame.board.getCell(0, 0).value shouldBe 0
+        editModeGame.playingDuration shouldBe 0L
+        editModeGame.mistakeCounter shouldBe 0
+        editModeGame.hintUsage shouldBe 0
+        editModeGame.hasSomethingToUndo() shouldBe false
     }
 
     @Test

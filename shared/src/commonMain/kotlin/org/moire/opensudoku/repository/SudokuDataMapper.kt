@@ -25,19 +25,19 @@ fun Folders.toFolderInfo(): FolderInfo {
 }
 
 fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
-    val serializedData = if (!cells_data.isNullOrEmpty()) cells_data else original_values
-    val cmdStack = command_stack
+    val serializedData = if (isEditMode) original_values else if (!cells_data.isNullOrEmpty()) cells_data else original_values
+    val cmdStack = if (isEditMode) null else command_stack
     return SudokuGame(
         boardProvider = { SudokuBoard.deserialize(serializedData, isEditMode) },
         serializedCommandStack = cmdStack
     ).apply {
         id = this@toSudokuGame._id
         created = this@toSudokuGame.created
-        lastPlayed = this@toSudokuGame.last_played
-        state = this@toSudokuGame.state.toInt()
-        mistakeCounter = this@toSudokuGame.mistake_counter?.toInt()
-        hintUsage = this@toSudokuGame.hint_usage?.toInt()
-        playingDuration = this@toSudokuGame.time
+        lastPlayed = if (isEditMode) 0L else this@toSudokuGame.last_played
+        state = if (isEditMode) SudokuGame.GAME_STATE_NOT_STARTED else this@toSudokuGame.state.toInt()
+        mistakeCounter = if (isEditMode) 0 else this@toSudokuGame.mistake_counter?.toInt()
+        hintUsage = if (isEditMode) 0 else this@toSudokuGame.hint_usage?.toInt()
+        playingDuration = if (isEditMode) 0L else this@toSudokuGame.time
         userNote = this@toSudokuGame.user_note ?: ""
         folderId = this@toSudokuGame.folder_id ?: 0L
         ratingVersion = this@toSudokuGame.rating_version.toInt()
