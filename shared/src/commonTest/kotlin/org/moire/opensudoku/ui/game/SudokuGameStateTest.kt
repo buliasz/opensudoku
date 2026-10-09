@@ -452,4 +452,107 @@ class SudokuGameStateTest {
             hasHighlight shouldBe false
         }
     }
+
+    @Test
+    fun testSelectCellWithValueRevertsPencilMarksModeInControlPanel() {
+        // (0, 0) is empty cell
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.editMode shouldBe SudokuEditMode.CORNER_NOTE
+
+        // (0, 1) has value 5 (given)
+        gameState.selectCell(0, 1)
+        // Edit mode should automatically revert to VALUE because (0, 1) has a value
+        gameState.editMode shouldBe SudokuEditMode.VALUE
+
+        // Select empty cell again, set to CENTER_NOTE
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+        gameState.editMode shouldBe SudokuEditMode.CENTER_NOTE
+
+        // Enter a value in (0, 0)
+        gameState.editMode = SudokuEditMode.VALUE
+        gameState.inputDigit(3)
+        gameState.selectedCell?.value shouldBe 3
+
+        // Re-select (0, 0) while in pencil marks mode
+        gameState.selectCell(0, 3) // another empty cell
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.selectCell(0, 0) // cell with user-entered value 3
+        gameState.editMode shouldBe SudokuEditMode.VALUE
+    }
+
+    @Test
+    fun testInsertOnTapWithPencilMarksDoesNotSelectOrModifyValueCell() {
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        gameState.selectedKeypadDigit = 7
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+
+        // (0, 1) has value 5 (given)
+        val givenCell = game.board.getCell(0, 1)
+        givenCell.value shouldBe 5
+        givenCell.primaryMarks.hasNumber(7) shouldBe false
+
+        gameState.selectCell(0, 0) // initial selection on empty cell
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 0
+
+        // Tap on given cell (0, 1) with pencil marks enabled
+        gameState.onCellClicked(0, 1)
+
+        // Cell should NOT be selected
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 0
+        // Pencil marks should NOT be modified
+        givenCell.primaryMarks.hasNumber(7) shouldBe false
+
+        // Now test on a user-entered cell with a value:
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.VALUE
+        gameState.inputDigit(4)
+        val userCell = game.board.getCell(0, 0)
+        userCell.value shouldBe 4
+        userCell.primaryMarks.hasNumber(7) shouldBe false
+
+        // Switch back to INSERT_ON_TAP with secondary marks enabled
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+        gameState.selectedKeypadDigit = 7
+
+        // Deselect
+        gameState.selectCell(-1, -1)
+
+        // Click user cell (0, 0) which has value 4
+        gameState.onCellClicked(0, 0)
+        // Selection must not be changed to (0, 0)
+        gameState.selectedRow shouldBe -1
+        gameState.selectedCol shouldBe -1
+        // Secondary marks must not be modified
+        userCell.secondaryMarks.hasNumber(7) shouldBe false
+
+        // Empty cell (0, 3) SHOULD be selected and marked
+        val emptyCell = game.board.getCell(0, 3)
+        emptyCell.value shouldBe 0
+        gameState.onCellClicked(0, 3)
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 3
+        emptyCell.secondaryMarks.hasNumber(7) shouldBe true
+    }
+
+    @Test
+    fun testPopupDialOnCellWithValueRevertsPencilMarksMode() {
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+
+        // (0, 0) is empty, enter a value first
+        val cell = game.board.getCell(0, 0)
+        cell.value = 8
+
+        // Click cell (0, 0) which has value 8
+        gameState.onCellClicked(0, 0)
+        gameState.showPopupDial shouldBe true
+        // Edit mode should revert to VALUE
+        gameState.editMode shouldBe SudokuEditMode.VALUE
+    }
 }

@@ -127,6 +127,19 @@ fun SudokuKeypad(
 ) {
     val colors = LocalSudokuColors.current
 
+    val arePencilMarksEnabled = when (inputMethod) {
+        InputMethodMode.CONTROL_PANEL -> selectedCell == null || selectedCell.value == 0
+        InputMethodMode.INSERT_ON_TAP,
+        InputMethodMode.POPUP_DIAL -> true
+    }
+
+    val isNonModifiableCell = inputMethod == InputMethodMode.CONTROL_PANEL &&
+        selectedCell != null &&
+        !selectedCell.isEditable
+
+    val isValueKeysDimmed = isNonModifiableCell && editMode != SudokuEditMode.COLOR
+    val isEraseEnabled = !isNonModifiableCell || editMode == SudokuEditMode.COLOR
+
     CompositionLocalProvider(LocalKeypadButtonHeight provides buttonHeight) {
         Column(
             modifier = modifier
@@ -134,7 +147,7 @@ fun SudokuKeypad(
                 .padding(horizontal = 6.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            key(boardVersion, editMode, selectedCell?.rowIndex, selectedCell?.columnIndex, selectedKeypadDigit, highlightedDigit, inputMethod) {
+            key(boardVersion, editMode, selectedCell?.rowIndex, selectedCell?.columnIndex, selectedCell?.value, selectedCell?.isEditable, selectedKeypadDigit, highlightedDigit, inputMethod) {
                 // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -147,6 +160,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(1, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -159,6 +173,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(2, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -171,6 +186,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(3, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -189,6 +205,7 @@ fun SudokuKeypad(
                         contentDescription = "Erase",
                         isSelected = isEraseActive,
                         isVisible = !isPopupMode,
+                        isEnabled = isEraseEnabled,
                         modifier = Modifier.weight(1f),
                         onClick = onEraseClicked
                     )
@@ -206,6 +223,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(4, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -218,6 +236,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(5, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -230,6 +249,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(6, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -240,6 +260,7 @@ fun SudokuKeypad(
                         contentDescription = "Primary Pencil Marks",
                         isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                         isVisible = !isPopupMode,
+                        isEnabled = arePencilMarksEnabled,
                         modifier = Modifier.weight(1f),
                         onClick = {
                             onEditModeChanged(
@@ -273,6 +294,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(7, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -285,6 +307,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(8, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -297,6 +320,7 @@ fun SudokuKeypad(
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
                         isHighlighted = isKeypadDigitHighlighted(9, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
@@ -307,6 +331,7 @@ fun SudokuKeypad(
                         contentDescription = "Secondary Pencil Marks",
                         isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                         isVisible = !isPopupMode && isDoubleMarksEnabled,
+                        isEnabled = arePencilMarksEnabled,
                         modifier = Modifier.weight(1f),
                         onClick = {
                             onEditModeChanged(
@@ -336,6 +361,7 @@ private fun DigitKeypadButton(
     showDigitCount: Boolean,
     highlightCompletedValues: Boolean = true,
     isHighlighted: Boolean,
+    isDimmed: Boolean = false,
     editMode: SudokuEditMode,
     selectedCellColor: Int,
     modifier: Modifier = Modifier,
@@ -348,12 +374,13 @@ private fun DigitKeypadButton(
     val isCompleted = highlightCompletedValues && placed >= 9 && !isColorMode
     val isColorSelected = isColorMode && selectedCellColor == digit
     val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark) else null
+    val isEffectivelyDimmed = isDimmed || isCompleted
 
     val buttonBackground = when {
         colorTint != null -> colorTint
-        isHighlighted && isCompleted -> colors.activeModeBackground.copy(alpha = 0.35f)
+        isHighlighted && isEffectivelyDimmed -> colors.activeModeBackground.copy(alpha = 0.35f)
         isHighlighted -> colors.activeModeBackground
-        isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
+        isEffectivelyDimmed -> colors.keypadButtonBackground.copy(alpha = 0.4f)
         else -> colors.keypadButtonBackground
     }
 
@@ -364,20 +391,22 @@ private fun DigitKeypadButton(
     }
 
     val contentColor = when {
-        isHighlighted && isCompleted -> activeTextColor.copy(alpha = 0.5f)
+        isHighlighted && isEffectivelyDimmed -> activeTextColor.copy(alpha = 0.5f)
         isHighlighted -> activeTextColor
         colorTint != null -> activeTextColor
-        isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
+        isEffectivelyDimmed -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
 
     val borderModifier = when {
         isColorSelected || (isHighlighted && !isColorMode) -> {
-            val borderColor = if (isCompleted) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
+            val borderColor = if (isEffectivelyDimmed) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
             Modifier.border(2.dp, borderColor, RoundedCornerShape(8.dp))
         }
         else -> Modifier
     }
+
+    val clickModifier = if (isDimmed) Modifier else Modifier.clickable(onClick = onClick)
 
     Box(
         modifier = modifier
@@ -385,7 +414,7 @@ private fun DigitKeypadButton(
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
             .background(buttonBackground)
-            .clickable(onClick = onClick),
+            .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -425,6 +454,7 @@ private fun ModeKeypadButton(
     contentDescription: String,
     isSelected: Boolean,
     isVisible: Boolean,
+    isEnabled: Boolean = true,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -436,21 +466,24 @@ private fun ModeKeypadButton(
         return
     }
 
-    val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
+    val backgroundColor = if (isSelected && isEnabled) colors.activeModeBackground else colors.keypadButtonBackground
     val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
-    val iconTint = if (isSelected) activeContentColor else colors.keypadButtonContent
+    val baseContentColor = if (isSelected && isEnabled) activeContentColor else colors.keypadButtonContent
+    val iconTint = if (isEnabled) baseContentColor else colors.keypadButtonContent.copy(alpha = 0.35f)
 
-    val borderModifier = if (isSelected) {
+    val borderModifier = if (isSelected && isEnabled) {
         Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
     } else Modifier
+
+    val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
 
     Box(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
-            .background(backgroundColor)
-            .clickable(onClick = onClick),
+            .background(if (isEnabled) backgroundColor else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -509,6 +542,7 @@ private fun ActionKeypadButton(
     contentDescription: String,
     isSelected: Boolean,
     isVisible: Boolean,
+    isEnabled: Boolean = true,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -520,21 +554,24 @@ private fun ActionKeypadButton(
         return
     }
 
-    val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
+    val backgroundColor = if (isSelected && isEnabled) colors.activeModeBackground else colors.keypadButtonBackground
     val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
-    val iconTint = if (isSelected) activeContentColor else colors.keypadButtonContent
+    val baseContentColor = if (isSelected && isEnabled) activeContentColor else colors.keypadButtonContent
+    val iconTint = if (isEnabled) baseContentColor else colors.keypadButtonContent.copy(alpha = 0.35f)
 
-    val borderModifier = if (isSelected) {
+    val borderModifier = if (isSelected && isEnabled) {
         Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
     } else Modifier
+
+    val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
 
     Box(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
-            .background(backgroundColor)
-            .clickable(onClick = onClick),
+            .background(if (isEnabled) backgroundColor else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
         Icon(

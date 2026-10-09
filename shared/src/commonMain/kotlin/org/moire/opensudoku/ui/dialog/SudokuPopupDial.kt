@@ -37,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -109,6 +110,8 @@ fun SudokuPopupDial(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
+                val arePencilMarksAllowed = cell.value == 0
+
                 // Mode Selector Bar (Value, Primary Pencil Marks, Secondary Pencil Marks, Color)
                 Row(
                     modifier = Modifier
@@ -128,14 +131,16 @@ fun SudokuPopupDial(
                     DialModeTab(
                         icon = SudokuIcons.PrimaryMark,
                         contentDescription = "Primary Pencil Marks",
-                        selected = editMode == SudokuEditMode.CORNER_NOTE,
+                        selected = editMode == SudokuEditMode.CORNER_NOTE && arePencilMarksAllowed,
+                        enabled = arePencilMarksAllowed,
                         onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
                     )
                     if (isDoubleMarksEnabled) {
                         DialModeTab(
                             icon = SudokuIcons.SecondaryMark,
                             contentDescription = "Secondary Pencil Marks",
-                            selected = editMode == SudokuEditMode.CENTER_NOTE,
+                            selected = editMode == SudokuEditMode.CENTER_NOTE && arePencilMarksAllowed,
+                            enabled = arePencilMarksAllowed,
                             onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
                         )
                     }
@@ -233,28 +238,33 @@ private fun DialModeTab(
     painter: Painter? = null,
     contentDescription: String,
     selected: Boolean,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
     val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
 
-    val tint = if (selected) {
+    val baseContentColor = if (selected && enabled) {
         activeContentColor
     } else {
         colors.keypadButtonContent.copy(alpha = 0.7f)
     }
+    val tint = if (enabled) baseContentColor else colors.keypadButtonContent.copy(alpha = 0.25f)
 
-    val borderModifier = if (selected) {
+    val borderModifier = if (selected && enabled) {
         Modifier.border(1.5.dp, colors.cellSelectedBorder, RoundedCornerShape(6.dp))
     } else Modifier
+
+    val clickModifier = if (enabled) Modifier.clickable(onClick = onClick) else Modifier
 
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (selected) colors.activeModeBackground else Color.Transparent)
+            .background(if (selected && enabled) colors.activeModeBackground else Color.Transparent)
             .then(borderModifier)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .then(clickModifier)
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .alpha(if (enabled) 1f else 0.35f),
         contentAlignment = Alignment.Center
     ) {
         if (icon != null) {
@@ -281,17 +291,19 @@ private fun DialButton(
     selectedFont: String = "123456789",
     isSelected: Boolean,
     isCompleted: Boolean,
+    isDimmed: Boolean = false,
     remainingCount: Int?,
     colorTint: Color? = null,
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val isEffectivelyDimmed = isDimmed || isCompleted
 
     val bg = when {
         colorTint != null -> colorTint
-        isSelected && isCompleted -> colors.activeModeBackground.copy(alpha = 0.35f)
+        isSelected && isEffectivelyDimmed -> colors.activeModeBackground.copy(alpha = 0.35f)
         isSelected -> colors.activeModeBackground
-        isCompleted -> colors.keypadButtonBackground.copy(alpha = 0.4f)
+        isEffectivelyDimmed -> colors.keypadButtonBackground.copy(alpha = 0.4f)
         else -> colors.keypadButtonBackground
     }
 
@@ -302,17 +314,19 @@ private fun DialButton(
     }
 
     val textColor = when {
-        isSelected && isCompleted -> activeTextColor.copy(alpha = 0.5f)
+        isSelected && isEffectivelyDimmed -> activeTextColor.copy(alpha = 0.5f)
         isSelected -> activeTextColor
         colorTint != null -> activeTextColor
-        isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
+        isEffectivelyDimmed -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
 
     val borderModifier = if (isSelected) {
-        val borderColor = if (isCompleted) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
+        val borderColor = if (isEffectivelyDimmed) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
         Modifier.border(2.5.dp, borderColor, RoundedCornerShape(10.dp))
     } else Modifier
+
+    val clickModifier = if (isDimmed) Modifier else Modifier.clickable(onClick = onClick)
 
     Box(
         modifier = Modifier
@@ -320,7 +334,7 @@ private fun DialButton(
             .clip(RoundedCornerShape(10.dp))
             .background(bg)
             .then(borderModifier)
-            .clickable(onClick = onClick),
+            .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
         Column(
