@@ -78,6 +78,7 @@ import org.moire.opensudoku.ui.control.SudokuControls
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.control.SudokuHeader
 import org.moire.opensudoku.ui.control.SudokuKeypad
+import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.dialog.SudokuPopupDial
@@ -135,6 +136,7 @@ fun OpenSudokuPlayScreen(
     var showInfoDialog by remember { mutableStateOf(false) }
     var showRatingDialog by remember { mutableStateOf(false) }
     var showEditNoteDialog by remember { mutableStateOf(false) }
+    var showCopyDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearPencilMarksDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
@@ -236,12 +238,10 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("📋  Copy (81 chars)") },
+                                    text = { Text("📋  Copy to Clipboard") },
                                     onClick = {
                                         showOptionsMenu = false
-                                        val sdm = SudokuImportExport.exportSinglePuzzle(gameState.game)
-                                        clipboardManager.setText(AnnotatedString(sdm))
-                                        bannerMessage = "✓ Copied puzzle (81 chars)"
+                                        showCopyDialog = true
                                     }
                                 )
                                 DropdownMenuItem(
@@ -751,6 +751,21 @@ fun OpenSudokuPlayScreen(
                     TextButton(onClick = { showSolvePuzzleDialog = false }) {
                         Text("Cancel")
                     }
+                }
+            )
+        }
+
+        // Copy to Clipboard Dialog
+        if (showCopyDialog) {
+            CopyToClipboardDialog(
+                game = gameState.game,
+                onDismiss = { showCopyDialog = false },
+                onCopied = { msg ->
+                    showCopyDialog = false
+                    bannerMessage = msg
+                },
+                onUpdatePuzzleSuid = { _, suid ->
+                    gameState.game.suid = suid
                 }
             )
         }

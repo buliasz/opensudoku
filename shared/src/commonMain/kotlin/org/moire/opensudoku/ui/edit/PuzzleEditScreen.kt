@@ -60,10 +60,12 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuSolver
 import org.moire.opensudoku.game.currentTimeMillis
+import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.control.SudokuKeypad
+import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 sealed interface SolvabilityStatus {
@@ -110,6 +112,7 @@ fun PuzzleEditScreen(
     var showClearConfirmDialog by remember { mutableStateOf(false) }
     var showSolvabilityDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
     var showSaveWarningDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
+    var showCopyDialog by remember { mutableStateOf(false) }
     var showPasteDialog by remember { mutableStateOf(false) }
     var pasteInputText by remember { mutableStateOf("") }
 
@@ -219,16 +222,10 @@ fun PuzzleEditScreen(
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Copy Puzzle (81 chars)") },
+                                text = { Text("Copy to Clipboard") },
                                 onClick = {
                                     showOptionsMenu = false
-                                    val serialized = game.board.originalValues.ifEmpty {
-                                        game.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
-                                    }
-                                    clipboardManager.setText(AnnotatedString(serialized))
-                                    scope.launch {
-                                        snackbarHostState.showSnackbar("Copied puzzle to clipboard!")
-                                    }
+                                    showCopyDialog = true
                                 }
                             )
                             DropdownMenuItem(
@@ -526,6 +523,20 @@ fun PuzzleEditScreen(
         )
     }
 
+    // Copy to Clipboard Dialog
+    if (showCopyDialog) {
+        CopyToClipboardDialog(
+            game = game,
+            onDismiss = { showCopyDialog = false },
+            onCopied = { msg ->
+                showCopyDialog = false
+                scope.launch {
+                    snackbarHostState.showSnackbar(msg)
+                }
+            }
+        )
+    }
+
     // Paste Puzzle Dialog
     if (showPasteDialog) {
         AlertDialog(
@@ -533,7 +544,7 @@ fun PuzzleEditScreen(
             title = { Text("Paste Puzzle String") },
             text = {
                 Column {
-                    Text("Paste an 81-character puzzle string (0 or . for empty cells):", fontSize = 13.sp)
+                    Text("Paste puzzle string (81 digits, dots, or SUID):", fontSize = 13.sp)
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = pasteInputText,
@@ -546,25 +557,62 @@ fun PuzzleEditScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        val clean = pasteInputText.filter { it.isDigit() || it == '.' }
-                        if (clean.length >= 81) {
+                        val trimmed = pasteInputText.trim()
+                        val parsedBoard: SudokuBoard? = if (trimmed.startsWith("SUID:", ignoreCase = true)) {
                             try {
-                                val parsedBoard = SudokuBoard.fromString(clean.substring(0, 81), isEditMode = true)
-                                game.board.setCells(parsedBoard.cells)
-                                boardVersion++
-                                isModified = true
-                                showPasteDialog = false
-                                scope.launch {
-                                    snackbarHostState.showSnackbar("Puzzle loaded from input!")
-                                }
+                                val plainData = SuidGenerator3F().decode(trimmed.substring(5).trim())
+                                val (b, _) = SudokuBoard.deserialize(plainData, isEditMode = true)
+                                b
                             } catch (_: Exception) {
-                                scope.launch {
-                                    snackbarHostState.showSnackbar("Failed to parse puzzle string.")
+                                null
+                            }
+                        } else if (trimmed.length in 20..40 && !trimmed.contains('\n') && trimmed.all { it.isLetterOrDigit() }) {
+                            try {
+                                val plainData = SuidGenerator3F().decode(trimmed)
+                                val (b, _) = SudokuBoard.deserialize(plainData, isEditMode = true)
+                                b
+                            } catch (_: Exception) {
+                                val clean = trimmed.filter { it.isDigit() || it == '.' }
+                                if (clean.length >= 81) {
+                                    try {
+                                        SudokuBoard.fromString(clean.substring(0, 81), isEditMode = true)
+                                    } catch (_: Exception) {
+                                        null
+                                    }
+                                } else null
+                            }
+                        } else {
+                            val clean = trimmed.filter { it.isDigit() || it == '.' }
+                            if (clean.length >= 81) {
+                                try {
+                                    SudokuBoard.fromString(clean.substring(0, 81), isEditMode = true)
+                                } catch (_: Exception) {
+                                    null
                                 }
+                            } else {
+                                val clipVersion = SudokuBoard.getDataVersion(trimmed)
+                                if (clipVersion >= SudokuBoard.DATA_VERSION_PLAIN) {
+                                    try {
+                                        val (b, _) = SudokuBoard.deserialize(trimmed, isEditMode = true)
+                                        b
+                                    } catch (_: Exception) {
+                                        null
+                                    }
+                                } else null
+                            }
+                        }
+
+                        if (parsedBoard != null) {
+                            game.board.setCells(parsedBoard.cells)
+                            boardVersion++
+                            isModified = true
+                            showPasteDialog = false
+                            scope.launch {
+                                snackbarHostState.showSnackbar("Pasted puzzle from clipboard!")
                             }
                         } else {
                             scope.launch {
-                                snackbarHostState.showSnackbar("Need at least 81 digits or dots.")
+                                snackbarHostState.showSnackbar("Invalid puzzle format. Provide an 81-character puzzle string or SUID.")
                             }
                         }
                     }
