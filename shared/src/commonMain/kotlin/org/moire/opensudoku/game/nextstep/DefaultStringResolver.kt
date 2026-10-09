@@ -196,7 +196,7 @@ object DefaultStringResolver : StringResolver {
         "rating_stop_after_n_steps" to "Rating stopped after %s steps",
         "rating_puzzle_used_strategies" to "Strategies Used:",
         "rating_puzzle_level" to "Level: %s",
-        "rating_puzzle_rating_value" to "Rating: %s min"
+        "rating_puzzle_rating_value" to "Rating: %s"
     )
 
     override fun getString(stringRes: String, vararg formatArgs: Any): String {

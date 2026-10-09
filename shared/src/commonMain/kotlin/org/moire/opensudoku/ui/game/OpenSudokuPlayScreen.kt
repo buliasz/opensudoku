@@ -218,7 +218,7 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("⭐  Rate Difficulty") },
+                                    text = { Text("⭐  Difficulty Rating Details") },
                                     onClick = {
                                         showOptionsMenu = false
                                         showRatingDialog = true
@@ -820,7 +820,7 @@ fun OpenSudokuPlayScreen(
                             val levelEnum = StrategyLevelIds.getStrategyLevel(gameState.game.ratingLevel)
                             InfoRow(
                                 label = "Difficulty Rating",
-                                value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${gameState.game.ratingValue}m)"
+                                value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${gameState.game.ratingValue})"
                             )
                         }
                         Spacer(modifier = Modifier.height(4.dp))
