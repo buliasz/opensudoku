@@ -66,6 +66,7 @@ import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -101,6 +102,7 @@ fun PuzzleListScreen(
     onImportPuzzles: () -> Unit = {},
     onCopyPuzzle: (SudokuGame) -> Unit = {},
     onUpdatePuzzleRating: ((puzzleId: Long, level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null,
+    onUpdatePuzzleSuid: ((puzzleId: Long, suid: String) -> Unit)? = null,
     onUpdateUserNote: ((puzzleId: Long, note: String) -> Unit)? = null,
     onResetFolder: (() -> Unit)? = null,
     onImportParsedPuzzles: ((List<ParsedPuzzle>) -> Unit)? = null,
@@ -124,6 +126,7 @@ fun PuzzleListScreen(
     var deletingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var ratingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var editingNotePuzzle by remember { mutableStateOf<SudokuGame?>(null) }
+    var copyingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var showResetFolderDialog by remember { mutableStateOf(false) }
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
     var bannerMessage by remember { mutableStateOf<String?>(null) }
@@ -268,16 +271,16 @@ fun PuzzleListScreen(
                             onDismissRequest = { showTopOptionsMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("📋  Paste Puzzle (81 chars)") },
+                                text = { Text("📋  Paste Puzzle") },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     val clipText = clipboardManager.getText()?.text.orEmpty().trim()
                                     if (clipText.isEmpty()) {
-                                        pasteAlertDialogMessage = "Clipboard is empty. Copy an 81-character puzzle string (e.g. 003020...) or OpenSudoku puzzle to paste here."
+                                        pasteAlertDialogMessage = "Clipboard is empty. Copy an 81-character puzzle string, SUID, or OpenSudoku puzzle to paste here."
                                     } else {
                                         val parsed = SudokuImportExport.parse(clipText)
                                         if (parsed.isEmpty()) {
-                                            pasteAlertDialogMessage = "The clipboard does not contain a recognized 81-character puzzle string or OpenSudoku format."
+                                            pasteAlertDialogMessage = "The clipboard does not contain a recognized puzzle string, SUID, or OpenSudoku format."
                                         } else {
                                             onImportParsedPuzzles?.invoke(parsed)
                                             bannerMessage = "✓ Pasted ${parsed.size} puzzle${if (parsed.size > 1) "s" else ""} from clipboard"
@@ -428,7 +431,7 @@ fun PuzzleListScreen(
                             onEdit = { onEditPuzzle(game.id) },
                             onEditNote = { editingNotePuzzle = game },
                             onExport = { onExportPuzzle(game) },
-                            onCopy = { onCopyPuzzle(game) },
+                            onCopy = { copyingPuzzle = game },
                             onRate = { ratingPuzzle = game },
                             onReset = { resettingPuzzle = game },
                             onDelete = { deletingPuzzle = game }
@@ -558,6 +561,19 @@ fun PuzzleListScreen(
                 onUpdatePuzzleRating?.invoke(game.id, level, value, strategies)
                 ratingPuzzle = null
             }
+        )
+    }
+
+    // Copy to Clipboard Dialog
+    copyingPuzzle?.let { game ->
+        CopyToClipboardDialog(
+            game = game,
+            onDismiss = { copyingPuzzle = null },
+            onCopied = { msg ->
+                copyingPuzzle = null
+                bannerMessage = msg
+            },
+            onUpdatePuzzleSuid = onUpdatePuzzleSuid
         )
     }
 }
@@ -753,7 +769,7 @@ private fun PuzzleRow(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("📋  Copy (81 chars)") },
+                            text = { Text("📋  Copy to Clipboard") },
                             onClick = {
                                 showMenu = false
                                 onCopy()

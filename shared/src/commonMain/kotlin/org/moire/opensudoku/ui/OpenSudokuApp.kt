@@ -304,6 +304,9 @@ fun OpenSudokuApp(
                         repository?.updatePuzzleRating(puzzleId, 1, level, value, strategies)
                         refreshTrigger++
                     },
+                    onUpdatePuzzleSuid = { puzzleId, suid ->
+                        repository?.updatePuzzleSuid(puzzleId, suid)
+                    },
                     onUpdateUserNote = { puzzleId, note ->
                         repository?.updateUserNote(puzzleId, note)
                         refreshTrigger++

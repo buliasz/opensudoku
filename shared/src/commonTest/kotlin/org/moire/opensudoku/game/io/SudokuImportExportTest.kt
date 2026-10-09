@@ -16,6 +16,7 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.suid.SuidGenerator3F
 import kotlin.test.Test
 
 class SudokuImportExportTest {
@@ -155,5 +156,43 @@ class SudokuImportExportTest {
         puzzles[1].originalValues shouldBe "200050006010000090600801003007090600000703000900080002100000005060902010003060200"
         puzzles[1].userNote shouldBe "#0001d2888928"
         puzzles[1].ratingValue shouldBe 71
+    }
+
+    @Test
+    fun parseSuidFormat() {
+        val uniquePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val board = SudokuBoard.fromString(uniquePuzzle, false)
+        val suid = SuidGenerator3F().encode(board)
+
+        // Standard SUID: prefix
+        val parsed1 = SudokuImportExport.parse("SUID:$suid")
+        parsed1 shouldHaveSize 1
+        parsed1[0].board.originalValues shouldBe uniquePuzzle
+        parsed1[0].suid shouldBe suid
+
+        // Case-insensitive prefix and spaces
+        val parsed2 = SudokuImportExport.parse("suid:  $suid  ")
+        parsed2 shouldHaveSize 1
+        parsed2[0].board.originalValues shouldBe uniquePuzzle
+        parsed2[0].suid shouldBe suid
+
+        // Raw base62 SUID without prefix
+        val parsed3 = SudokuImportExport.parse(suid)
+        parsed3 shouldHaveSize 1
+        parsed3[0].board.originalValues shouldBe uniquePuzzle
+        parsed3[0].suid shouldBe suid
+    }
+
+    @Test
+    fun parseMultiLineWithSuid() {
+        val uniquePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val board = SudokuBoard.fromString(uniquePuzzle, false)
+        val suid = SuidGenerator3F().encode(board)
+        val multiLine = "SUID:$suid\n$sampleSdm2\n"
+        val puzzles = SudokuImportExport.parse(multiLine)
+        puzzles shouldHaveSize 2
+        puzzles[0].board.originalValues shouldBe uniquePuzzle
+        puzzles[0].suid shouldBe suid
+        puzzles[1].board.originalValues shouldBe sampleSdm2
     }
 }
