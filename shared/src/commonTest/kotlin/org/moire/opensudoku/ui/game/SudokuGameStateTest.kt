@@ -255,6 +255,15 @@ class SudokuGameStateTest {
         // Toggle keypad digit selection off
         gameState.onKeypadDigitClicked(5)
         gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
+
+        // Tapping given cell (0, 1) again toggles selection off
+        gameState.onCellClicked(0, 1)
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.highlightedValue shouldBe 5
+        gameState.onCellClicked(0, 1)
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
     }
 
     @Test
@@ -283,9 +292,47 @@ class SudokuGameStateTest {
         gameState.highlightedValue shouldBe 5
         gameState.selectedKeypadDigit shouldBe 5
 
+        // Tapping same given cell again toggles highlight off
+        gameState.onCellClicked(0, 1)
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
+
         // Editable cell triggers popup
         gameState.onCellClicked(0, 0)
         gameState.showPopupDial shouldBe true
+    }
+
+    @Test
+    fun testTogglingKeypadDigitOffDisablesHighlightedValueEvenWhenCellHasValue() {
+        // Set cell (0, 0) value to 1 and select it
+        game.board.getCell(0, 0).value = 1
+        gameState.selectCell(0, 0)
+
+        // In INSERT_ON_TAP:
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0 // Should NOT fall back to 1
+
+        gameState.onKeypadDigitClicked(5)
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.highlightedValue shouldBe 5
+
+        gameState.onKeypadDigitClicked(5)
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0 // Unselecting 5 should disable highlighting, NOT highlight 1!
+
+        // In POPUP_DIAL:
+        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0 // Should NOT fall back to 1
+
+        gameState.onKeypadDigitClicked(4)
+        gameState.selectedKeypadDigit shouldBe 4
+        gameState.highlightedValue shouldBe 4
+
+        gameState.onKeypadDigitClicked(4)
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0 // Unselecting 4 should disable highlighting, NOT highlight 1!
     }
 
     @Test

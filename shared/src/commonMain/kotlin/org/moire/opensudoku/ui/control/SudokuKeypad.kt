@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -41,11 +42,58 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 private val LocalKeypadButtonHeight = compositionLocalOf { 50.dp }
+
+/**
+ * Determines whether a digit on the keypad should be highlighted.
+ * - In [InputMethodMode.CONTROL_PANEL] ("Select on cell tap"):
+ *   - When editing pencil marks (primary or secondary), highlights keys that match the pencil marks
+ *     set on the active cell (matching SudokuPopupDial behavior).
+ *   - In value mode, highlights the digit matching the selected cell's value.
+ *   - When no cell is selected, falls back to highlightedDigit / selectedKeypadDigit.
+ * - In [InputMethodMode.INSERT_ON_TAP] ("Insert on tap"):
+ *   - Only highlights the key that is armed to be inserted when a cell is tapped (selectedKeypadDigit > 0).
+ * - In [InputMethodMode.POPUP_DIAL] ("Pop-up on cell tap"):
+ *   - Only highlights the currently highlighted value on the board (highlightedDigit > 0 or selectedKeypadDigit > 0),
+ *     never cell pencil marks.
+ */
+fun isKeypadDigitHighlighted(
+    digit: Int,
+    inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
+    selectedKeypadDigit: Int = 0,
+    selectedCell: Cell? = null,
+    editMode: SudokuEditMode = SudokuEditMode.VALUE,
+    highlightedDigit: Int = 0
+): Boolean {
+    return when (inputMethod) {
+        InputMethodMode.CONTROL_PANEL -> {
+            if (selectedCell != null) {
+                when (editMode) {
+                    SudokuEditMode.VALUE -> selectedCell.value == digit
+                    SudokuEditMode.CORNER_NOTE -> selectedCell.primaryMarks.hasNumber(digit)
+                    SudokuEditMode.CENTER_NOTE -> selectedCell.secondaryMarks.hasNumber(digit)
+                    SudokuEditMode.COLOR -> false
+                }
+            } else {
+                (selectedKeypadDigit > 0 && digit == selectedKeypadDigit) ||
+                    (highlightedDigit > 0 && digit == highlightedDigit)
+            }
+        }
+        InputMethodMode.INSERT_ON_TAP -> {
+            selectedKeypadDigit > 0 && digit == selectedKeypadDigit
+        }
+        InputMethodMode.POPUP_DIAL -> {
+            (selectedKeypadDigit > 0 && digit == selectedKeypadDigit) ||
+                (highlightedDigit > 0 && digit == highlightedDigit)
+        }
+    }
+}
 
 /**
  * 5x3 Virtual Keypad matching the Android OpenSudoku layout:
@@ -59,6 +107,9 @@ fun SudokuKeypad(
     showDigitCount: Boolean = true,
     highlightCompletedValues: Boolean = true,
     highlightedDigit: Int = 0,
+    selectedCell: Cell? = null,
+    selectedKeypadDigit: Int = 0,
+    boardVersion: Int = 0,
     editMode: SudokuEditMode = SudokuEditMode.VALUE,
     selectedCellColor: Int = 0,
     isPopupMode: Boolean = false,
@@ -83,194 +134,196 @@ fun SudokuKeypad(
                 .padding(horizontal = 6.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-        // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            DigitKeypadButton(
-                digit = 1,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(1) }
-            )
-            DigitKeypadButton(
-                digit = 2,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(2) }
-            )
-            DigitKeypadButton(
-                digit = 3,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(3) }
-            )
-            ModeKeypadButton(
-                icon = SudokuIcons.EnterNumber,
-                contentDescription = "Value Mode",
-                isSelected = editMode == SudokuEditMode.VALUE,
-                isVisible = !isPopupMode,
-                modifier = Modifier.weight(1f),
-                onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
-            )
-            ActionKeypadButton(
-                icon = SudokuIcons.Eraser,
-                contentDescription = "Erase",
-                isSelected = isEraseActive,
-                isVisible = !isPopupMode,
-                modifier = Modifier.weight(1f),
-                onClick = onEraseClicked
-            )
-        }
+            key(boardVersion, editMode, selectedCell?.rowIndex, selectedCell?.columnIndex, selectedKeypadDigit, highlightedDigit, inputMethod) {
+                // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    DigitKeypadButton(
+                        digit = 1,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(1, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(1) }
+                    )
+                    DigitKeypadButton(
+                        digit = 2,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(2, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(2) }
+                    )
+                    DigitKeypadButton(
+                        digit = 3,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(3, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(3) }
+                    )
+                    ModeKeypadButton(
+                        icon = SudokuIcons.EnterNumber,
+                        contentDescription = "Value Mode",
+                        isSelected = editMode == SudokuEditMode.VALUE,
+                        isVisible = !isPopupMode,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
+                    )
+                    ActionKeypadButton(
+                        icon = SudokuIcons.Eraser,
+                        contentDescription = "Erase",
+                        isSelected = isEraseActive,
+                        isVisible = !isPopupMode,
+                        modifier = Modifier.weight(1f),
+                        onClick = onEraseClicked
+                    )
+                }
 
-        // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Pencil Marks ] [ Background Color ]
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            DigitKeypadButton(
-                digit = 4,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(4) }
-            )
-            DigitKeypadButton(
-                digit = 5,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(5) }
-            )
-            DigitKeypadButton(
-                digit = 6,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(6) }
-            )
-            ModeKeypadButton(
-                icon = SudokuIcons.PrimaryMark,
-                contentDescription = "Primary Pencil Marks",
-                isSelected = editMode == SudokuEditMode.CORNER_NOTE,
-                isVisible = !isPopupMode,
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    onEditModeChanged(
-                        if (editMode == SudokuEditMode.CORNER_NOTE) SudokuEditMode.VALUE
-                        else SudokuEditMode.CORNER_NOTE
+                // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Pencil Marks ] [ Background Color ]
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    DigitKeypadButton(
+                        digit = 4,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(4, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(4) }
+                    )
+                    DigitKeypadButton(
+                        digit = 5,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(5, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(5) }
+                    )
+                    DigitKeypadButton(
+                        digit = 6,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(6, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(6) }
+                    )
+                    ModeKeypadButton(
+                        icon = SudokuIcons.PrimaryMark,
+                        contentDescription = "Primary Pencil Marks",
+                        isSelected = editMode == SudokuEditMode.CORNER_NOTE,
+                        isVisible = !isPopupMode,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            onEditModeChanged(
+                                if (editMode == SudokuEditMode.CORNER_NOTE) SudokuEditMode.VALUE
+                                else SudokuEditMode.CORNER_NOTE
+                            )
+                        }
+                    )
+                    ColorModeKeypadButton(
+                        isSelected = editMode == SudokuEditMode.COLOR,
+                        isVisible = !isPopupMode && isColoringEnabled,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            onEditModeChanged(
+                                if (editMode == SudokuEditMode.COLOR) SudokuEditMode.VALUE
+                                else SudokuEditMode.COLOR
+                            )
+                        }
                     )
                 }
-            )
-            ColorModeKeypadButton(
-                isSelected = editMode == SudokuEditMode.COLOR,
-                isVisible = !isPopupMode && isColoringEnabled,
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    onEditModeChanged(
-                        if (editMode == SudokuEditMode.COLOR) SudokuEditMode.VALUE
-                        else SudokuEditMode.COLOR
-                    )
-                }
-            )
-        }
 
-        // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Secondary Pencil Marks ] [ Reserved for Cell Coloring ]
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            DigitKeypadButton(
-                digit = 7,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(7) }
-            )
-            DigitKeypadButton(
-                digit = 8,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(8) }
-            )
-            DigitKeypadButton(
-                digit = 9,
-                selectedFont = selectedFont,
-                digitsPlacedCount = digitsPlacedCount,
-                showDigitCount = showDigitCount,
-                highlightCompletedValues = highlightCompletedValues,
-                highlightedDigit = highlightedDigit,
-                editMode = editMode,
-                selectedCellColor = selectedCellColor,
-                modifier = Modifier.weight(1f),
-                onClick = { onDigitClicked(9) }
-            )
-            ModeKeypadButton(
-                icon = SudokuIcons.SecondaryMark,
-                contentDescription = "Secondary Pencil Marks",
-                isSelected = editMode == SudokuEditMode.CENTER_NOTE,
-                isVisible = !isPopupMode && isDoubleMarksEnabled,
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    onEditModeChanged(
-                        if (editMode == SudokuEditMode.CENTER_NOTE) SudokuEditMode.VALUE
-                        else SudokuEditMode.CENTER_NOTE
+                // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Secondary Pencil Marks ] [ Reserved for Cell Coloring ]
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    DigitKeypadButton(
+                        digit = 7,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(7, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(7) }
+                    )
+                    DigitKeypadButton(
+                        digit = 8,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(8, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(8) }
+                    )
+                    DigitKeypadButton(
+                        digit = 9,
+                        selectedFont = selectedFont,
+                        digitsPlacedCount = digitsPlacedCount,
+                        showDigitCount = showDigitCount,
+                        highlightCompletedValues = highlightCompletedValues,
+                        isHighlighted = isKeypadDigitHighlighted(9, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        editMode = editMode,
+                        selectedCellColor = selectedCellColor,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onDigitClicked(9) }
+                    )
+                    ModeKeypadButton(
+                        icon = SudokuIcons.SecondaryMark,
+                        contentDescription = "Secondary Pencil Marks",
+                        isSelected = editMode == SudokuEditMode.CENTER_NOTE,
+                        isVisible = !isPopupMode && isDoubleMarksEnabled,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            onEditModeChanged(
+                                if (editMode == SudokuEditMode.CENTER_NOTE) SudokuEditMode.VALUE
+                                else SudokuEditMode.CENTER_NOTE
+                            )
+                        }
+                    )
+                    SwitchInputModeKeypadButton(
+                        inputMethod = inputMethod,
+                        modifier = Modifier.weight(1f),
+                        onClick = onCycleInputMethod
                     )
                 }
-            )
-            SwitchInputModeKeypadButton(
-                inputMethod = inputMethod,
-                modifier = Modifier.weight(1f),
-                onClick = onCycleInputMethod
-            )
+            }
         }
     }
-}
 }
 
 
@@ -282,7 +335,7 @@ private fun DigitKeypadButton(
     digitsPlacedCount: Map<Int, Int>,
     showDigitCount: Boolean,
     highlightCompletedValues: Boolean = true,
-    highlightedDigit: Int,
+    isHighlighted: Boolean,
     editMode: SudokuEditMode,
     selectedCellColor: Int,
     modifier: Modifier = Modifier,
@@ -293,7 +346,6 @@ private fun DigitKeypadButton(
     val isColorMode = editMode == SudokuEditMode.COLOR
     val placed = digitsPlacedCount[digit] ?: 0
     val isCompleted = highlightCompletedValues && placed >= 9 && !isColorMode
-    val isHighlighted = digit == highlightedDigit
     val isColorSelected = isColorMode && selectedCellColor == digit
     val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark) else null
 
@@ -305,12 +357,16 @@ private fun DigitKeypadButton(
         else -> colors.keypadButtonBackground
     }
 
-    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val activeTextColor = if (colorTint != null) {
+        getContrastingContentColor(colorTint)
+    } else {
+        getContrastingContentColor(colors.activeModeBackground)
+    }
 
     val contentColor = when {
-        colorTint != null -> if (colors.isDark) Color.White else Color(0xFF1E1E1E)
-        isHighlighted && isCompleted -> activeContentColor.copy(alpha = 0.45f)
-        isHighlighted -> activeContentColor
+        isHighlighted && isCompleted -> activeTextColor.copy(alpha = 0.5f)
+        isHighlighted -> activeTextColor
+        colorTint != null -> activeTextColor
         isCompleted -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
@@ -348,7 +404,7 @@ private fun DigitKeypadButton(
                         text = "●",
                         fontSize = if (buttonHeight < 45.dp) 7.sp else 8.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (colors.isDark) Color.White else colors.cellSelectedBorder
+                        color = contentColor
                     )
                 }
             } else if (showDigitCount && placed > 0) {
@@ -381,7 +437,7 @@ private fun ModeKeypadButton(
     }
 
     val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
-    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
     val iconTint = if (isSelected) activeContentColor else colors.keypadButtonContent
 
     val borderModifier = if (isSelected) {
@@ -422,7 +478,7 @@ private fun ColorModeKeypadButton(
     }
 
     val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
-    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
     val frameColor = if (isSelected) activeContentColor else colors.keypadButtonContent
 
     val borderModifier = if (isSelected) {
@@ -465,7 +521,7 @@ private fun ActionKeypadButton(
     }
 
     val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
-    val activeContentColor = if (colors.activeModeBackground.luminance() > 0.5f) colors.keypadButtonContent else Color.White
+    val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
     val iconTint = if (isSelected) activeContentColor else colors.keypadButtonContent
 
     val borderModifier = if (isSelected) {
