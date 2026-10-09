@@ -380,9 +380,12 @@ fun PuzzleEditScreen(
             }
 
             // Keypad: 1 to 9
+            val currentSelectedCell = if (selectedRow in 0..8 && selectedCol in 0..8) game.board.getCell(selectedRow, selectedCol) else null
             SudokuKeypad(
                 digitsPlacedCount = digitsCount,
                 showDigitCount = true,
+                selectedCell = currentSelectedCell,
+                boardVersion = boardVersion,
                 onDigitClicked = { digit ->
                     if (selectedRow in 0..8 && selectedCol in 0..8) {
                         val cell = game.board.getCell(selectedRow, selectedCol)

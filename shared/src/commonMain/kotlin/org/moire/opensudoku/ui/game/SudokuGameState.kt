@@ -58,10 +58,10 @@ class SudokuGameState(
 
     val highlightedValue: Int
         get() {
-            return if ((inputMethod == InputMethodMode.INSERT_ON_TAP || inputMethod == InputMethodMode.POPUP_DIAL) && selectedKeypadDigit > 0) {
-                selectedKeypadDigit
-            } else {
-                selectedCell?.value ?: 0
+            return when (inputMethod) {
+                InputMethodMode.INSERT_ON_TAP -> selectedKeypadDigit
+                InputMethodMode.POPUP_DIAL -> selectedKeypadDigit
+                InputMethodMode.CONTROL_PANEL -> selectedCell?.value ?: 0
             }
         }
 
@@ -131,12 +131,10 @@ class SudokuGameState(
             }
             InputMethodMode.INSERT_ON_TAP -> {
                 if (!cell.isEditable && !game.board.isEditMode) {
-                    // Bidirectional selection: tapping a given selects that number for stamping
+                    // Bidirectional selection: tapping a given selects that number for stamping (or deselects if already selected)
                     selectCell(row, col)
-                    if (selectedKeypadDigit != cell.value) {
-                        clearHintHighlights()
-                        selectedKeypadDigit = cell.value
-                    }
+                    clearHintHighlights()
+                    selectedKeypadDigit = if (selectedKeypadDigit == cell.value) 0 else cell.value
                 } else {
                     selectCell(row, col)
                     if (selectedKeypadDigit in 1..9) {
@@ -172,10 +170,8 @@ class SudokuGameState(
                 if (cell.isEditable || game.board.isEditMode) {
                     showPopupDial = true
                 } else if (cell.value != 0) {
-                    if (selectedKeypadDigit != cell.value) {
-                        clearHintHighlights()
-                        selectedKeypadDigit = cell.value
-                    }
+                    clearHintHighlights()
+                    selectedKeypadDigit = if (selectedKeypadDigit == cell.value) 0 else cell.value
                 }
             }
         }
