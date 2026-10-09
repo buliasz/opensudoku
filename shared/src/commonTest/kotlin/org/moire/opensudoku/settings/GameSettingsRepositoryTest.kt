@@ -16,6 +16,7 @@ package org.moire.opensudoku.settings
 import com.russhwolf.settings.MapSettings
 import io.kotest.matchers.shouldBe
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import kotlin.test.BeforeTest
@@ -78,6 +79,7 @@ class GameSettingsRepositoryTest {
         repository.darkTheme shouldBe "amoled"
         repository.selectedFont shouldBe "123456789"
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+        repository.importStrategy shouldBe ImportStrategy.NO_DUPLICATES
     }
 
     @Test
@@ -147,5 +149,16 @@ class GameSettingsRepositoryTest {
         repository.bellEnabled shouldBe true
         repository.clear()
         repository.bellEnabled shouldBe false
+    }
+
+    @Test
+    fun testImportStrategy() {
+        repository.importStrategy shouldBe ImportStrategy.NO_DUPLICATES
+        repository.importStrategy = ImportStrategy.CLEAN
+        repository.importStrategy shouldBe ImportStrategy.CLEAN
+        repository.importStrategy = ImportStrategy.SYNCHRONIZE
+        repository.importStrategy shouldBe ImportStrategy.SYNCHRONIZE
+        repository.importStrategy = ImportStrategy.NO_DUPLICATES
+        repository.importStrategy shouldBe ImportStrategy.NO_DUPLICATES
     }
 }

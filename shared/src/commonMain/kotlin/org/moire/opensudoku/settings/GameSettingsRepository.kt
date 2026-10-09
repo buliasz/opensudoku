@@ -17,10 +17,12 @@ import com.russhwolf.settings.Settings
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 
+const val IMPORT_STRATEGY = "import_strategy"
 const val DEFAULT_HINT_LEVEL = "default_hint_level"
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 const val DOUBLE_MARKS_MODE_KEY = "double_marks_mode"
@@ -321,6 +323,10 @@ class GameSettingsRepository(val settings: Settings) {
             }
         }
         set(value) = settings.putString(DEFAULT_HINT_LEVEL, value.name)
+
+    var importStrategy: ImportStrategy
+        get() = ImportStrategy.fromKey(settings.getString(IMPORT_STRATEGY, "nodup"))
+        set(value) = settings.putString(IMPORT_STRATEGY, value.key)
 
     fun shouldShowChangelog(versionKey: String): Boolean {
         return !settings.getBoolean("changelog_$versionKey", false)

@@ -92,3 +92,24 @@ enum class InputMethodMode(val id: Int, val title: String, val shortName: String
         }
     }
 }
+
+enum class ImportStrategy(val value: Int, val key: String, val title: String, val summary: String) {
+    NO_DUPLICATES(0, "nodup", "No Duplicates", "If the puzzle already exists in any folder it won't be imported"),
+    CLEAN(1, "clean", "Clean", "Import puzzle without progress state and history"),
+    SYNCHRONIZE(2, "sync", "Synchronize", "Mirror puzzles, progress state, and history");
+
+    companion object {
+        fun fromKey(key: String?): ImportStrategy = when (key?.lowercase()) {
+            "clean" -> CLEAN
+            "sync" -> SYNCHRONIZE
+            else -> NO_DUPLICATES
+        }
+
+        fun fromValue(value: Int): ImportStrategy = when (value) {
+            1 -> CLEAN
+            2 -> SYNCHRONIZE
+            else -> NO_DUPLICATES
+        }
+    }
+}
+

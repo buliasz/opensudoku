@@ -86,6 +86,27 @@ class SudokuImportExportTest {
     }
 
     @Test
+    fun exportSinglePuzzleToXmlTest() {
+        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val game = SudokuGame(board).apply {
+            id = 7L
+            userNote = "Single puzzle export note"
+            ratingLevel = 1
+            ratingValue = 15
+        }
+        val xml = SudokuImportExport.exportToXml("Medium Puzzles", game)
+        xml shouldContain "<opensudoku version=\"3\">"
+        xml shouldContain "name=\"Medium Puzzles\""
+        xml shouldContain "user_note=\"Single puzzle export note\""
+
+        val parsed = SudokuImportExport.parse(xml)
+        parsed shouldHaveSize 1
+        parsed[0].folderName shouldBe "Medium Puzzles"
+        parsed[0].userNote shouldBe "Single puzzle export note"
+        parsed[0].board.originalValues shouldBe sampleSdm1
+    }
+
+    @Test
     fun parseEmptyOrInvalidText() {
         SudokuImportExport.parse("") shouldHaveSize 0
         SudokuImportExport.parse("   ") shouldHaveSize 0

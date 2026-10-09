@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
@@ -71,6 +72,7 @@ import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.platform.HapticFeedbackType
 import org.moire.opensudoku.platform.getPlatformFeedback
+import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -95,11 +97,13 @@ fun OpenSudokuPlayScreen(
     isCellColoringEnabled: Boolean = true,
     highlightCompletedValues: Boolean = true,
     onNavigateBack: () -> Unit = {},
-    onSettingsClicked: (() -> Unit)? = null
+    onSettingsClicked: (() -> Unit)? = null,
+    onExportPuzzle: ((SudokuGame) -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
     val platformFeedback = remember { getPlatformFeedback() }
+    val shareService = rememberShareService()
 
     // Completion celebrations (chime and haptic)
     LaunchedEffect(gameState.isCompleted) {
@@ -238,6 +242,21 @@ fun OpenSudokuPlayScreen(
                                         val sdm = SudokuImportExport.exportSinglePuzzle(gameState.game)
                                         clipboardManager.setText(AnnotatedString(sdm))
                                         bannerMessage = "✓ Copied puzzle (81 chars)"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📤  Export to File") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        if (onExportPuzzle != null) {
+                                            onExportPuzzle(gameState.game)
+                                        } else {
+                                            val folderName = gameState.folderName.ifEmpty { "Sudoku" }
+                                            val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                                            val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
+                                            shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}.opensudoku", xml)
+                                        }
+                                        bannerMessage = "✓ Exported puzzle"
                                     }
                                 )
                                 DropdownMenuItem(

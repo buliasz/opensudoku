@@ -30,6 +30,7 @@ import androidx.compose.ui.text.AnnotatedString
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.repository.SudokuRepository
@@ -58,6 +59,7 @@ import org.moire.opensudoku.OpenSudokuVersion
 import org.moire.opensudoku.ui.dialog.AboutDialog
 import org.moire.opensudoku.ui.dialog.HintStrategiesDialog
 import org.moire.opensudoku.ui.dialog.SaveLogsDialog
+import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
 import org.moire.opensudoku.ui.settings.AboutScreen
@@ -89,6 +91,7 @@ fun OpenSudokuApp(
     val navController = rememberNavigationController(resolvedInitialScreen)
     val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboardManager.current
+    val shareService = rememberShareService()
     var refreshTrigger by remember { mutableStateOf(0) }
     var settingsVersion by remember { mutableStateOf(0) }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -211,6 +214,8 @@ fun OpenSudokuApp(
                         val folderPuzzles = repository?.getPuzzlesForFolder(folderId) ?: emptyList()
                         val xml = SudokuImportExport.exportToXml(folderName, folderPuzzles)
                         clipboardManager.setText(AnnotatedString(xml))
+                        val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
+                        shareService.shareFile("$cleanFolderName.opensudoku", xml)
                     },
                     onExportAllFolders = {
                         val allFolders = repository?.getFolderList() ?: emptyList()
@@ -220,6 +225,7 @@ fun OpenSudokuApp(
                         }
                         val xml = SudokuImportExport.exportAllToXml(foldersWithGames)
                         clipboardManager.setText(AnnotatedString(xml))
+                        shareService.shareFile("opensudoku-backup.opensudoku", xml)
                     },
                     onImportPuzzles = { folderId ->
                         importTargetFolderId = folderId
@@ -277,6 +283,14 @@ fun OpenSudokuApp(
                     onExportFolder = {
                         val xml = SudokuImportExport.exportToXml(screen.folderName, puzzles)
                         clipboardManager.setText(AnnotatedString(xml))
+                        val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
+                        shareService.shareFile("$cleanFolderName.opensudoku", xml)
+                    },
+                    onExportPuzzle = { game ->
+                        val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                        val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
+                        val xml = SudokuImportExport.exportToXml(screen.folderName, game)
+                        shareService.shareFile(fileName, xml)
                     },
                     onImportPuzzles = {
                         importTargetFolderId = screen.folderId
@@ -302,7 +316,8 @@ fun OpenSudokuApp(
                         coroutineScope.launch(Dispatchers.Default) {
                             repository?.batchInsertPuzzles(
                                 targetFolderId = screen.folderId,
-                                puzzles = list
+                                puzzles = list,
+                                importStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
                             )
                             refreshTrigger++
                         }
@@ -400,34 +415,31 @@ fun OpenSudokuApp(
             ImportPuzzlesDialog(
                 folders = allFolders,
                 initialFolderId = importTargetFolderId,
+                currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
                 onDismiss = { showImportDialog = false },
                 onImport = { targetFolderId, newFolderName, folderDisplayName, parsedPuzzles ->
                     showImportDialog = false
                     isImportCancelled = false
 
+                    val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
                     importProgressState = ImportProgressState(
                         targetFolderName = folderDisplayName,
                         total = parsedPuzzles.size,
                         current = 0,
                         importedCount = 0,
                         duplicatesCount = 0,
+                        updatedCount = 0,
+                        strategy = currentStrategy,
                         isComplete = false,
                         isCancelled = false
                     )
 
                     coroutineScope.launch(Dispatchers.Default) {
-                        val resolvedFolderId = if (targetFolderId != null && targetFolderId > 0L) {
-                            targetFolderId
-                        } else if (!newFolderName.isNullOrBlank() && repository != null) {
-                            val createdFolder = repository.insertFolder(newFolderName)
-                            if (createdFolder.id > 0L) createdFolder.id else (repository.getFolderInfoByName(newFolderName)?.id ?: 1L)
-                        } else {
-                            1L
-                        }
-
                         val result = repository?.batchInsertPuzzles(
-                            targetFolderId = resolvedFolderId,
+                            targetFolderId = targetFolderId ?: 0L,
                             puzzles = parsedPuzzles,
+                            targetFolderName = newFolderName,
+                            importStrategy = currentStrategy,
                             onProgress = { current, total, imported, duplicates ->
                                 importProgressState = importProgressState?.copy(
                                     current = current,
@@ -443,6 +455,7 @@ fun OpenSudokuApp(
                                 current = result.totalProcessed,
                                 importedCount = result.importedCount,
                                 duplicatesCount = result.duplicatesCount,
+                                updatedCount = result.updatedCount,
                                 isComplete = true,
                                 isCancelled = result.isCancelled
                             )
@@ -591,6 +604,7 @@ private fun PlayScreenContainer(
     val defaultHintLevel = settingsRepository?.defaultHintLevel ?: org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1
     val isCellColoringEnabled = settingsRepository?.isBackgroundColorEnabled ?: true
     val highlightCompletedValues = settingsRepository?.isHighlightCompletedValues ?: true
+    val shareService = rememberShareService()
 
     OpenSudokuPlayScreen(
         gameState = gameState,
@@ -609,6 +623,13 @@ private fun PlayScreenContainer(
             onNavigateBack()
         },
         onSettingsClicked = onSettingsClicked,
+        onExportPuzzle = { game ->
+            val folderName = gameState.folderName.ifEmpty { "Sudoku" }
+            val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+            val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
+            val xml = SudokuImportExport.exportToXml(folderName, game)
+            shareService.shareFile(fileName, xml)
+        },
         modifier = modifier
     )
 }
