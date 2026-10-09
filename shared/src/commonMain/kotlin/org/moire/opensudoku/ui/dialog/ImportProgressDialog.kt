@@ -63,7 +63,7 @@ fun ImportProgressDialog(
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Pack: ${state.targetFolderName}",
+                        text = "Folder: ${state.targetFolderName}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = colors.keypadButtonContent

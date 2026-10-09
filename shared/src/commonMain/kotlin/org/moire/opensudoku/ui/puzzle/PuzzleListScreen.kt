@@ -292,7 +292,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📤  Export Pack Puzzles") },
+                                text = { Text("📤  Export Folder Puzzles") },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onExportFolder()
@@ -458,7 +458,7 @@ fun PuzzleListScreen(
     if (showResetFolderDialog) {
         AlertDialog(
             onDismissRequest = { showResetFolderDialog = false },
-            title = { Text("Reset Pack Progress") },
+            title = { Text("Reset Folder Progress") },
             text = {
                 Text("Are you sure you want to reset all puzzles in '$folderName'? All completion records, pencil marks, and ongoing timers will be cleared.")
             },
