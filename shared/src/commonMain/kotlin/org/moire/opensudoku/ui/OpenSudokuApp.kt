@@ -367,6 +367,7 @@ fun OpenSudokuApp(
                     puzzleId = screen.puzzleId,
                     repository = repository,
                     settingsRepository = settingsRepository,
+                    settingsVersion = settingsVersion,
                     onNavigateBack = {
                         navController.popBackStack()
                         refreshTrigger++
@@ -590,10 +591,13 @@ private fun PlayScreenContainer(
     puzzleId: Long,
     repository: SudokuRepository?,
     settingsRepository: GameSettingsRepository?,
+    settingsVersion: Int = 0,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    @Suppress("UNUSED_EXPRESSION")
+    settingsVersion // read to trigger recomposition when settings change
     val gameState = remember(puzzleId, repository) {
         val game = repository?.getPuzzle(puzzleId, isEditMode = false) ?: run {
             val (board, _) = SudokuBoard.deserialize(DEFAULT_PUZZLE, false)
