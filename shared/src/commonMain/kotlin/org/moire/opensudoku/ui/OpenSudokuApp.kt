@@ -68,6 +68,7 @@ import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
 import org.moire.opensudoku.ui.settings.AboutScreen
 import org.moire.opensudoku.ui.settings.SettingsScreen
+import org.moire.opensudoku.ui.theme.CustomThemeScreen
 import org.moire.opensudoku.ui.theme.OpenSudokuTheme
 import org.moire.opensudoku.ui.title.TitleScreen
 
@@ -134,7 +135,11 @@ fun OpenSudokuApp(
         settingsRepository?.theme ?: THEME_OPENSUDOKU
     }
 
-    OpenSudokuTheme(darkTheme = isDark, themeVariant = themeVariant) {
+    OpenSudokuTheme(
+        darkTheme = isDark,
+        themeVariant = themeVariant,
+        settingsRepository = settingsRepository
+    ) {
         when (val screen = navController.currentScreen) {
             is Screen.Title -> {
                 val lastPuzzleId = settingsRepository?.lastGamePuzzleId ?: 0L
@@ -416,6 +421,23 @@ fun OpenSudokuApp(
 
             is Screen.Settings -> {
                 SettingsScreen(
+                    settingsRepository = settingsRepository,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    onSettingsChanged = {
+                        settingsVersion++
+                    },
+                    onNavigateToCustomTheme = { isDarkTheme ->
+                        navController.navigateTo(Screen.CustomTheme(isDarkTheme))
+                    },
+                    modifier = modifier
+                )
+            }
+
+            is Screen.CustomTheme -> {
+                CustomThemeScreen(
+                    isDark = screen.isDark,
                     settingsRepository = settingsRepository,
                     onNavigateBack = {
                         navController.popBackStack()
