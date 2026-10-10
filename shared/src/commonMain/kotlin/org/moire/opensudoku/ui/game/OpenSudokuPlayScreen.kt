@@ -71,6 +71,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.SudokuImportExport
+import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
@@ -243,6 +244,7 @@ fun OpenSudokuPlayScreen(
                     title = gameState.title,
                     elapsedSeconds = gameState.elapsedSeconds,
                     mistakesCount = gameState.mistakesCount,
+                    hintsCount = gameState.hintUsageCount,
                     isPaused = gameState.isPaused,
                     showTime = showTime,
                     showMistakes = showMistakes,
@@ -1049,10 +1051,28 @@ fun OpenSudokuPlayScreen(
             val seconds = totalSeconds % 60
             val formattedTime = "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
             val givens = gameState.givensCount
-            val filled = gameState.filledCellsCount
-            val progressPercent = if (81 - givens > 0) {
-                (((filled - givens).coerceAtLeast(0) * 100) / (81 - givens)).coerceIn(0, 100)
+            val completed = gameState.inputtedCellsCount
+            val totalToFill = 81 - givens
+            val progressPercent = if (totalToFill > 0) {
+                ((completed * 100) / totalToFill).coerceIn(0, 100)
             } else 0
+            val suid = remember(gameState.game.id, gameState.game.suid) {
+                gameState.game.suid?.takeIf { it.isNotBlank() } ?: run {
+                    val encoded = SuidGenerator3F().encode(gameState.game.board)
+                    if (encoded.isNotEmpty()) {
+                        gameState.game.suid = encoded
+                        encoded
+                    } else null
+                }
+            }
+            var suidCopied by remember { mutableStateOf(false) }
+
+            LaunchedEffect(suidCopied) {
+                if (suidCopied) {
+                    delay(1500L)
+                    suidCopied = false
+                }
+            }
 
             AlertDialog(
                 onDismissRequest = { showInfoDialog = false },
@@ -1073,13 +1093,13 @@ fun OpenSudokuPlayScreen(
                             value = when {
                                 gameState.isCompleted -> "Solved 🎉"
                                 gameState.isPaused -> "Paused ⏸"
-                                filled > givens -> "In Progress"
+                                completed > 0 -> "In Progress"
                                 else -> "Not Started"
                             }
                         )
                         InfoRow(label = "Playing Time", value = formattedTime)
-                        InfoRow(label = "Givens / Clues", value = "$givens / 81")
-                        InfoRow(label = "Cells Completed", value = "$filled / 81 ($progressPercent% done)")
+                        InfoRow(label = "Givens / Clues", value = "$givens")
+                        InfoRow(label = "Cells Completed", value = "$completed ($progressPercent% done)")
                         InfoRow(label = "Mistakes", value = "${gameState.mistakesCount ?: 0}")
                         InfoRow(label = "Hints Used", value = "${gameState.game.hintUsage ?: 0}")
                         if (gameState.hasCheckpoint) {
@@ -1092,6 +1112,16 @@ fun OpenSudokuPlayScreen(
                                 value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${gameState.game.ratingValue})"
                             )
                         }
+                        InfoRow(
+                            label = "SUID",
+                            value = if (suidCopied) "✓ Copied" else (suid ?: "N/A"),
+                            onClick = if (!suid.isNullOrBlank()) {
+                                {
+                                    clipboardManager.setText(AnnotatedString("SUID:$suid"))
+                                    suidCopied = true
+                                }
+                            } else null
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -1228,9 +1258,24 @@ fun OpenSudokuPlayScreen(
 }
 
 @Composable
-private fun InfoRow(label: String, value: String) {
+private fun InfoRow(
+    label: String,
+    value: String,
+    onClick: (() -> Unit)? = null
+) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (onClick != null) {
+                    Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .clickable(onClick = onClick)
+                        .padding(vertical = 2.dp)
+                } else {
+                    Modifier
+                }
+            ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -1243,7 +1288,9 @@ private fun InfoRow(label: String, value: String) {
             text = value,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
-            color = LocalSudokuColors.current.textGivenValue
+            color = LocalSudokuColors.current.textGivenValue,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f, fill = false).padding(start = 8.dp)
         )
     }
 }

@@ -40,6 +40,7 @@ fun SudokuHeader(
     title: String = "Sudoku",
     elapsedSeconds: Long = 0L,
     mistakesCount: Int? = null,
+    hintsCount: Int? = null,
     isPaused: Boolean = false,
     showTime: Boolean = true,
     showMistakes: Boolean = true,
@@ -91,12 +92,29 @@ fun SudokuHeader(
                 )
                 if (showMistakes) {
                     val count = mistakesCount ?: 0
-                    Text(
-                        text = "Mistakes: $count",
-                        fontSize = 11.sp,
-                        color = if (count > 0) colors.textInvalid else colors.textGivenValue.copy(alpha = 0.7f),
-                        fontWeight = FontWeight.Medium
-                    )
+                    val hints = hintsCount ?: 0
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Mistakes: $count",
+                            fontSize = 11.sp,
+                            color = if (count > 0) colors.textInvalid else colors.textGivenValue.copy(alpha = 0.7f),
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            text = "•",
+                            fontSize = 11.sp,
+                            color = colors.textGivenValue.copy(alpha = 0.5f)
+                        )
+                        Text(
+                            text = "Hints usage: $hints",
+                            fontSize = 11.sp,
+                            color = colors.textGivenValue.copy(alpha = 0.7f),
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
             }
         }
