@@ -32,6 +32,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
@@ -601,11 +602,15 @@ private fun PlayScreenContainer(
         val folder = repository?.getFolderInfo(game.folderId)
         val folderName = folder?.name ?: ""
         val initialInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
+        val initialHighlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
+        game.isCheckDirectErrors = initialHighlightWrongValues != WrongValueHighlightMode.OFF
+        game.isCheckIndirectErrors = initialHighlightWrongValues == WrongValueHighlightMode.INDIRECT
         SudokuGameState(
             game = game,
             title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
             folderName = folderName,
-            initialInputMethod = initialInputMethod
+            initialInputMethod = initialInputMethod,
+            initialHighlightWrongValues = initialHighlightWrongValues
         ).apply {
             onStateChanged = {
                 repository?.updatePuzzle(game)
@@ -636,8 +641,14 @@ private fun PlayScreenContainer(
     val doubleMarksMode = settingsRepository?.doubleMarksMode ?: org.moire.opensudoku.gui.settings.DoubleMarksMode.SINGLE
     val sameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
     val highlightInvalidPencilMarks = settingsRepository?.isValidatePencilMarks ?: false
+    val highlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
     val showHints = settingsRepository?.isShowHints ?: true
     val shareService = rememberShareService()
+
+    LaunchedEffect(highlightWrongValues) {
+        gameState.game.isCheckDirectErrors = highlightWrongValues != WrongValueHighlightMode.OFF
+        gameState.game.isCheckIndirectErrors = highlightWrongValues == WrongValueHighlightMode.INDIRECT
+    }
 
     OpenSudokuPlayScreen(
         gameState = gameState,
@@ -654,6 +665,7 @@ private fun PlayScreenContainer(
         doubleMarksMode = doubleMarksMode,
         sameValueHighlightMode = sameValueHighlightMode,
         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
+        highlightWrongValues = highlightWrongValues,
         showHints = showHints,
         onNavigateBack = {
             // Save state on exit

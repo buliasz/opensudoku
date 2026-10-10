@@ -67,6 +67,7 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
@@ -103,6 +104,7 @@ fun OpenSudokuPlayScreen(
     doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     highlightInvalidPencilMarks: Boolean = false,
+    highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
     showHints: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
@@ -156,6 +158,10 @@ fun OpenSudokuPlayScreen(
             delay(2000L)
             bannerMessage = null
         }
+    }
+
+    LaunchedEffect(highlightWrongValues) {
+        gameState.highlightWrongValues = highlightWrongValues
     }
 
     Scaffold(
@@ -529,6 +535,7 @@ fun OpenSudokuPlayScreen(
                             doubleMarksMode = doubleMarksMode,
                             sameValueHighlightMode = sameValueHighlightMode,
                             highlightInvalidPencilMarks = highlightInvalidPencilMarks,
+                            highlightWrongValues = highlightWrongValues,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
@@ -545,8 +552,8 @@ fun OpenSudokuPlayScreen(
                             val buttonHeight = if (isCompactLandscapeHeight) 40.dp else 48.dp
                             Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .widthIn(max = 440.dp),
+                                .fillMaxWidth()
+                                .widthIn(max = 440.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 keypadSection(buttonHeight)
@@ -572,6 +579,7 @@ fun OpenSudokuPlayScreen(
                         doubleMarksMode = doubleMarksMode,
                         sameValueHighlightMode = sameValueHighlightMode,
                         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
+                        highlightWrongValues = highlightWrongValues,
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
@@ -972,7 +980,7 @@ fun OpenSudokuPlayScreen(
                 onDismiss = { gameState.showPopupDial = false },
                 onDigitSelected = { digit ->
                     gameState.inputDigit(digit)
-                    if (gameState.editMode == SudokuEditMode.VALUE && cell.value != 0) {
+                    if (gameState.editMode == SudokuEditMode.VALUE && cell.value != 0 && gameState.pendingOverwrite == null) {
                         gameState.showPopupDial = false
                     }
                 },
@@ -983,6 +991,39 @@ fun OpenSudokuPlayScreen(
                 },
                 onEraseClicked = {
                     gameState.eraseSelectedCell()
+                }
+            )
+        }
+
+        // Overwrite Confirmation Dialog
+        if (gameState.pendingOverwrite != null) {
+            AlertDialog(
+                onDismissRequest = {
+                    gameState.cancelOverwrite()
+                },
+                text = {
+                    Text("This cell already has a value. Do you want to overwrite it?")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.confirmOverwrite()
+                        }
+                    ) {
+                        Text("OK")
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            gameState.cancelOverwrite()
+                        }
+                    ) {
+                        Text("Cancel")
+                    }
                 }
             )
         }
@@ -1020,6 +1061,7 @@ private fun PlayBoardView(
     doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     highlightInvalidPencilMarks: Boolean = false,
+    highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -1051,6 +1093,7 @@ private fun PlayBoardView(
                 sameValueHighlightMode = sameValueHighlightMode,
                 selectedFont = selectedFont,
                 highlightInvalidPencilMarks = highlightInvalidPencilMarks,
+                highlightWrongValues = highlightWrongValues,
                 modifier = Modifier.size(boardSize),
                 onCellClicked = { row, col ->
                     if (!gameState.isPaused) {
