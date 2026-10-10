@@ -52,6 +52,25 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.about
+import opensudoku.shared.generated.resources.add_folder
+import opensudoku.shared.generated.resources.browse_puzzles
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.delete_folder
+import opensudoku.shared.generated.resources.delete_folder_confirm_detailed
+import opensudoku.shared.generated.resources.export_all_folders
+import opensudoku.shared.generated.resources.export_folder
+import opensudoku.shared.generated.resources.import_title
+import opensudoku.shared.generated.resources.rename_folder
+import opensudoku.shared.generated.resources.reset_all_puzzles
+import opensudoku.shared.generated.resources.reset_folder_confirm_detailed
+import opensudoku.shared.generated.resources.settings
+import opensudoku.shared.generated.resources.solved
+import opensudoku.shared.generated.resources.sort_folders_by_folder_date
+import opensudoku.shared.generated.resources.sort_folders_by_name
+import opensudoku.shared.generated.resources.whats_new
+import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
@@ -104,7 +123,7 @@ fun FolderListScreen(
         containerColor = colors.background,
         topBar = {
             OpenSudokuTopBar(
-                title = "Browse Puzzles",
+                title = stringResource(Res.string.browse_puzzles),
                 onNavigateBack = onNavigateBack,
                 actions = {
                     // Sort Button with dropdown
@@ -125,7 +144,7 @@ fun FolderListScreen(
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Name (A to Z)") },
+                                text = { Text("${stringResource(Res.string.sort_folders_by_name)} (A-Z)") },
                                 onClick = {
                                     sortOption = FolderSortOption.NAME_ASC
                                     onSortOptionChanged(FolderSortOption.NAME_ASC)
@@ -133,7 +152,7 @@ fun FolderListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Name (Z to A)") },
+                                text = { Text("${stringResource(Res.string.sort_folders_by_name)} (Z-A)") },
                                 onClick = {
                                     sortOption = FolderSortOption.NAME_DESC
                                     onSortOptionChanged(FolderSortOption.NAME_DESC)
@@ -141,7 +160,7 @@ fun FolderListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Progress (% Solved)") },
+                                text = { Text(stringResource(Res.string.solved)) },
                                 onClick = {
                                     sortOption = FolderSortOption.PROGRESS_DESC
                                     onSortOptionChanged(FolderSortOption.PROGRESS_DESC)
@@ -157,7 +176,7 @@ fun FolderListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Date Created") },
+                                text = { Text(stringResource(Res.string.sort_folders_by_folder_date)) },
                                 onClick = {
                                     sortOption = FolderSortOption.DATE_CREATED_DESC
                                     onSortOptionChanged(FolderSortOption.DATE_CREATED_DESC)
@@ -212,7 +231,7 @@ fun FolderListScreen(
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
-                                text = { Text("⚙️  Settings") },
+                                text = { Text("⚙️  " + stringResource(Res.string.settings)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onSettingsClicked()
@@ -220,7 +239,7 @@ fun FolderListScreen(
                             )
                             if (onWhatsNewClicked != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📰  What's New") },
+                                    text = { Text("📰  " + stringResource(Res.string.whats_new)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onWhatsNewClicked()
@@ -229,7 +248,7 @@ fun FolderListScreen(
                             }
                             if (onAboutClicked != null) {
                                 DropdownMenuItem(
-                                    text = { Text("ℹ️  About") },
+                                    text = { Text("ℹ️  " + stringResource(Res.string.about)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onAboutClicked()
@@ -238,7 +257,7 @@ fun FolderListScreen(
                             }
                             if (onExportAllFolders != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📤  Export All Folders") },
+                                    text = { Text("📤  " + stringResource(Res.string.export_all_folders)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onExportAllFolders()
@@ -273,7 +292,7 @@ fun FolderListScreen(
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         Text(
-                            text = "Add Folder",
+                            text = stringResource(Res.string.add_folder),
                             color = Color.White,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp
@@ -360,7 +379,7 @@ fun FolderListScreen(
         var folderNameInput by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showAddDialog = false },
-            title = { Text("New Folder") },
+            title = { Text(stringResource(Res.string.add_folder)) },
             text = {
                 Column {
                     Text("Enter a name for this puzzle collection:")
@@ -385,12 +404,12 @@ fun FolderListScreen(
                     },
                     enabled = folderNameInput.isNotBlank()
                 ) {
-                    Text("Create")
+                    Text(stringResource(Res.string.add_folder))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showAddDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -401,7 +420,7 @@ fun FolderListScreen(
         var renameInput by remember(folder) { mutableStateOf(folder.name) }
         AlertDialog(
             onDismissRequest = { renamingFolder = null },
-            title = { Text("Rename Folder") },
+            title = { Text(stringResource(Res.string.rename_folder)) },
             text = {
                 Column {
                     Text("Enter a new name for '${folder.name}':")
@@ -425,12 +444,12 @@ fun FolderListScreen(
                     },
                     enabled = renameInput.isNotBlank() && renameInput.trim() != folder.name
                 ) {
-                    Text("Rename")
+                    Text(stringResource(Res.string.rename_folder))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { renamingFolder = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -440,7 +459,7 @@ fun FolderListScreen(
     resettingFolder?.let { folder ->
         AlertDialog(
             onDismissRequest = { resettingFolder = null },
-            title = { Text("Reset Folder Progress") },
+            title = { Text(stringResource(Res.string.reset_all_puzzles)) },
             text = {
                 Text("Are you sure you want to reset all puzzles in '${folder.name}'? All completion records and ongoing timers will be cleared.")
             },
@@ -451,12 +470,12 @@ fun FolderListScreen(
                         resettingFolder = null
                     }
                 ) {
-                    Text("Reset All", color = Color(0xFFD32F2F))
+                    Text(stringResource(Res.string.reset_all_puzzles), color = Color(0xFFD32F2F))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { resettingFolder = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -466,9 +485,9 @@ fun FolderListScreen(
     deletingFolder?.let { folder ->
         AlertDialog(
             onDismissRequest = { deletingFolder = null },
-            title = { Text("Delete Folder") },
+            title = { Text(stringResource(Res.string.delete_folder)) },
             text = {
-                Text("Are you sure you want to delete '${folder.name}' and all ${folder.puzzleCount} puzzles inside it? This cannot be undone.")
+                Text(stringResource(Res.string.delete_folder_confirm_detailed, folder.name, folder.puzzleCount))
             },
             confirmButton = {
                 TextButton(
@@ -477,12 +496,12 @@ fun FolderListScreen(
                         deletingFolder = null
                     }
                 ) {
-                    Text("Delete", color = Color(0xFFD32F2F))
+                    Text(stringResource(Res.string.delete_folder), color = Color(0xFFD32F2F))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { deletingFolder = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -575,35 +594,35 @@ private fun FolderCard(
                         modifier = Modifier.heightIn(max = 280.dp)
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Rename Folder") },
+                            text = { Text(stringResource(Res.string.rename_folder)) },
                             onClick = {
                                 showMenu = false
                                 onRename()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Export Folder") },
+                            text = { Text(stringResource(Res.string.export_folder)) },
                             onClick = {
                                 showMenu = false
                                 onExport()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Import into Folder") },
+                            text = { Text(stringResource(Res.string.import_title)) },
                             onClick = {
                                 showMenu = false
                                 onImport()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Reset Progress") },
+                            text = { Text(stringResource(Res.string.reset_all_puzzles)) },
                             onClick = {
                                 showMenu = false
                                 onReset()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Delete Folder", color = Color(0xFFD32F2F)) },
+                            text = { Text(stringResource(Res.string.delete_folder), color = Color(0xFFD32F2F)) },
                             onClick = {
                                 showMenu = false
                                 onDelete()
