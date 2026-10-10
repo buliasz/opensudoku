@@ -89,11 +89,12 @@ fun SudokuHeader(
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue
                 )
-                if (showMistakes && mistakesCount != null && mistakesCount > 0) {
+                if (showMistakes) {
+                    val count = mistakesCount ?: 0
                     Text(
-                        text = "Mistakes: $mistakesCount",
+                        text = "Mistakes: $count",
                         fontSize = 11.sp,
-                        color = colors.textInvalid,
+                        color = if (count > 0) colors.textInvalid else colors.textGivenValue.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Medium
                     )
                 }
