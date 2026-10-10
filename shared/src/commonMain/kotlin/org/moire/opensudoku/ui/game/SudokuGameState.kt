@@ -324,20 +324,27 @@ class SudokuGameState(
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
 
-        if (editMode == SudokuEditMode.COLOR) {
-            if (cell.color != 0) {
-                game.setCellColor(cell, 0, isManual = true)
-                boardVersion++
-                onStateChanged?.invoke()
+        when (editMode) {
+            SudokuEditMode.VALUE -> {
+                if (cell.value != 0) {
+                    game.setCellValue(cell, 0, isManual = true)
+                }
             }
-            return
-        }
-
-        if (cell.value != 0) {
-            game.setCellValue(cell, 0, isManual = true)
-        } else {
-            game.setCellPrimaryMarks(cell, CellMarks.EMPTY, isManual = true)
-            game.setCellSecondaryMarks(cell, CellMarks.EMPTY, isManual = true)
+            SudokuEditMode.CORNER_NOTE -> {
+                if (!cell.primaryMarks.isEmpty) {
+                    game.setCellPrimaryMarks(cell, CellMarks.EMPTY, isManual = true)
+                }
+            }
+            SudokuEditMode.CENTER_NOTE -> {
+                if (!cell.secondaryMarks.isEmpty) {
+                    game.setCellSecondaryMarks(cell, CellMarks.EMPTY, isManual = true)
+                }
+            }
+            SudokuEditMode.COLOR -> {
+                if (cell.color != 0) {
+                    game.setCellColor(cell, 0, isManual = true)
+                }
+            }
         }
         boardVersion++
         isCompleted = game.board.isSolved
