@@ -218,7 +218,7 @@ private fun CopyFormatOption(
     ) {
         RadioButton(
             selected = selected,
-            onClick = onClick,
+            onClick = null,
             colors = RadioButtonDefaults.colors(
                 selectedColor = colors.cellSelectedBorder,
                 unselectedColor = colors.keypadButtonContent.copy(alpha = 0.6f)

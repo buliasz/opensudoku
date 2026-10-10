@@ -278,6 +278,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         highlightTouched = checked
                         settingsRepository?.highlightTouchedCell = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -296,6 +297,7 @@ fun SettingsScreen(
                             similarMarksMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
                             settingsRepository?.sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
                         }
+                        onSettingsChanged()
                     }
                 )
             }
@@ -367,6 +369,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         validatePencilMarks = checked
                         settingsRepository?.isValidatePencilMarks = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -379,6 +382,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         highlightCompleted = checked
                         settingsRepository?.isHighlightCompletedValues = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -391,6 +395,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         removeMarksOnInput = checked
                         settingsRepository?.isRemoveMarksOnInput = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -403,6 +408,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         isCellColoringEnabled = checked
                         settingsRepository?.isBackgroundColorEnabled = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -512,6 +518,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         showTime = checked
                         settingsRepository?.isShowTime = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -524,6 +531,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         showMistakes = checked
                         settingsRepository?.isShowMistakeCounter = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -536,6 +544,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         showNumberTotals = checked
                         settingsRepository?.isShowNumberTotals = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -548,6 +557,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         skipTitleScreen = checked
                         settingsRepository?.isShowPuzzleListOnStartup = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -582,6 +592,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         hapticFeedbackEnabled = checked
                         settingsRepository?.isHapticFeedbackEnabled = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -594,6 +605,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         bellEnabled = checked
                         settingsRepository?.bellEnabled = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -611,6 +623,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         showHints = checked
                         settingsRepository?.isShowHints = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -648,6 +661,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         randomOnlyUnsolved = checked
                         settingsRepository?.randomOnlyUnsolved = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -660,6 +674,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         randomOnlyWithMistakes = checked
                         settingsRepository?.randomOnlyWithMistakes = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -672,6 +687,7 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         randomOnlyWithHints = checked
                         settingsRepository?.randomOnlyWithHints = checked
+                        onSettingsChanged()
                     }
                 )
             }
@@ -854,7 +870,7 @@ private fun SettingSwitchRow(
             Switch(
                 checked = checked,
                 enabled = enabled,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = null
             )
         }
     }

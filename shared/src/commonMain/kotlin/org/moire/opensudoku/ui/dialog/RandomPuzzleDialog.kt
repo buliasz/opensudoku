@@ -138,7 +138,7 @@ private fun FilterCheckboxRow(
     ) {
         Checkbox(
             checked = checked,
-            onCheckedChange = onCheckedChange,
+            onCheckedChange = null,
             colors = CheckboxDefaults.colors(
                 checkedColor = colors.cellSelectedBorder
             )
