@@ -284,7 +284,7 @@ fun SudokuBoardCanvas(
 
 
 
-private fun shouldHighlightAsInvalid(
+fun shouldHighlightAsInvalid(
     cell: Cell,
     board: SudokuBoard,
     highlightWrongValues: WrongValueHighlightMode
