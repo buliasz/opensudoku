@@ -779,6 +779,22 @@ class SudokuGameStateTest {
     }
 
     @Test
+    fun testMistakesCounterIncrementsEvenIfInitiallyNull() {
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+        val wrongDigit = if (solution == 1) 2 else 1
+
+        game.mistakeCounter = null
+        gameState.mistakesCount shouldBe null
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(wrongDigit)
+
+        gameState.mistakesCount shouldBe 1
+        game.mistakeCounter shouldBe 1
+    }
+
+    @Test
     fun testSolvabilityAlertMessage() {
         // Solvable puzzle has no alert
         gameState.solvabilityAlertMessage.shouldBeNull()

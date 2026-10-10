@@ -201,7 +201,7 @@ class SudokuGame {
 			val isErrorVisibleForCell = (isCheckIndirectErrors && !cell.isCorrect) || (isCheckDirectErrors && !cell.isValid)
 			if (isErrorVisibleForCell) {
 				onInvalidDigitEnteredListener?.invoke()
-				mistakeCounter = mistakeCounter?.plus(1)
+				mistakeCounter = (mistakeCounter ?: 0) + 1
 			} else if (board.valuesUseCount[value] == 9) {
 				onDigitFinishedManuallyListener?.invoke(value)
 			}
