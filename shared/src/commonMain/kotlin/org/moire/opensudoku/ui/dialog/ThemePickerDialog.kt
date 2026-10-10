@@ -44,11 +44,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.ui.theme.BuiltInDarkThemes
 import org.moire.opensudoku.ui.theme.BuiltInLightThemes
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
 import org.moire.opensudoku.ui.theme.ThemeDefinition
+import org.moire.opensudoku.ui.theme.getAvailableThemes
 
 @Composable
 fun ThemeSwatchChip(
@@ -121,10 +123,12 @@ fun ThemePickerDialog(
     isDark: Boolean,
     currentThemeCode: String,
     onThemeSelected: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    settingsRepository: GameSettingsRepository? = null,
+    onEditCustomTheme: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
-    val themes: List<ThemeDefinition> = if (isDark) BuiltInDarkThemes else BuiltInLightThemes
+    val themes: List<ThemeDefinition> = getAvailableThemes(isDark, settingsRepository)
     val title = if (isDark) "Select Dark Theme" else "Select Light Theme"
 
     BasicAlertDialog(
@@ -153,7 +157,14 @@ fun ThemePickerDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 items(themes, key = { it.code }) { theme ->
-                    val isSelected = currentThemeCode.equals(theme.code, ignoreCase = true) ||
+                    val isCustom = theme.code == "custom_light" || theme.code == "custom_dark"
+                    val isCustomSelected = isCustom && (
+                        currentThemeCode.equals("custom_light", ignoreCase = true) ||
+                        currentThemeCode.equals("custom_dark", ignoreCase = true) ||
+                        currentThemeCode.equals("custom", ignoreCase = true)
+                    )
+                    val isSelected = isCustomSelected ||
+                        currentThemeCode.equals(theme.code, ignoreCase = true) ||
                         (theme.code == "paper_light" && currentThemeCode.equals("paper", ignoreCase = true)) ||
                         (theme.code == "paper_dark" && currentThemeCode.equals("paper", ignoreCase = true)) ||
                         (theme.code == "high_contrast_light" && currentThemeCode.equals("high_contrast", ignoreCase = true)) ||
@@ -194,7 +205,34 @@ fun ThemePickerDialog(
                             )
                         }
 
-                        ThemeSwatchChip(colors = theme.colors)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            if (isCustom && onEditCustomTheme != null) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(colors.surface)
+                                        .border(1.dp, colors.cellSelectedBorder, RoundedCornerShape(6.dp))
+                                        .clickable {
+                                            onThemeSelected(theme.code)
+                                            onDismiss()
+                                            onEditCustomTheme()
+                                        }
+                                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "✎ Edit",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.cellSelectedBorder
+                                    )
+                                }
+                            }
+                            ThemeSwatchChip(colors = theme.colors)
+                        }
                     }
                 }
             }

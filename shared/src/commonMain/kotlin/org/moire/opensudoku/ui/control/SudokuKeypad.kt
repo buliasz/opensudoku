@@ -381,7 +381,8 @@ private fun DigitKeypadButton(
     val placed = digitsPlacedCount[digit] ?: 0
     val isCompleted = highlightCompletedValues && placed >= 9 && !isColorMode
     val isColorSelected = isColorMode && selectedCellColor == digit
-    val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark) else null
+    val settingsRepo = org.moire.opensudoku.settings.LocalGameSettingsRepository.current
+    val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark, settingsRepo) else null
     val isEffectivelyDimmed = isDimmed || isCompleted
 
     val buttonBackground = when {

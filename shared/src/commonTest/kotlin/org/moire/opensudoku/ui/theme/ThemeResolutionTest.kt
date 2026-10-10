@@ -107,4 +107,65 @@ class ThemeResolutionTest {
             (contrastRatio >= 3.5f) shouldBe true
         }
     }
+
+    @Test
+    fun testGetAvailableThemesIncludesCustom() {
+        val mapSettings = com.russhwolf.settings.MapSettings()
+        val repo = org.moire.opensudoku.settings.GameSettingsRepository(mapSettings)
+
+        val lightThemes = getAvailableThemes(isDark = false, repo)
+        lightThemes.size shouldBe 10
+        lightThemes.last().code shouldBe "custom_light"
+        lightThemes.last().name shouldBe "Custom"
+
+        val darkThemes = getAvailableThemes(isDark = true, repo)
+        darkThemes.size shouldBe 10
+        darkThemes.last().code shouldBe "custom_dark"
+        darkThemes.last().name shouldBe "Custom"
+    }
+
+    @Test
+    fun testResolveCustomThemes() {
+        val mapSettings = com.russhwolf.settings.MapSettings()
+        val repo = org.moire.opensudoku.settings.GameSettingsRepository(mapSettings)
+
+        // Custom Light
+        val customLight = resolveSudokuColors(darkTheme = false, themeVariant = "custom_light", settingsRepository = repo)
+        customLight.isDark shouldBe false
+        customLight.cellSelectedBorder shouldBe LightSudokuColors.cellSelectedBorder
+
+        // Custom Dark
+        val customDark = resolveSudokuColors(darkTheme = true, themeVariant = "custom_dark", settingsRepository = repo)
+        customDark.isDark shouldBe true
+        customDark.cellSelectedBorder shouldBe AmoledSudokuColors.cellSelectedBorder
+
+        // Overriding a custom color reflects in resolved scheme
+        val newInvalidColor = Color(0xFFFF5722)
+        repo.setCustomColor(isDark = false, "TextError", newInvalidColor)
+        val updatedLight = resolveSudokuColors(darkTheme = false, themeVariant = "custom_light", settingsRepository = repo)
+        updatedLight.textInvalid shouldBe newInvalidColor
+
+        // Reset restores base theme colors
+        repo.resetCustomTheme(isDark = false)
+        val resetLight = resolveSudokuColors(darkTheme = false, themeVariant = "custom_light", settingsRepository = repo)
+        resetLight.textInvalid shouldBe LightSudokuColors.textInvalid
+    }
+
+    @Test
+    fun testCopyAndGenerateCustomTheme() {
+        val mapSettings = com.russhwolf.settings.MapSettings()
+        val repo = org.moire.opensudoku.settings.GameSettingsRepository(mapSettings)
+
+        // Copy from latte
+        repo.copyCustomThemeFrom(isDark = false, sourceThemeCode = "latte")
+        val copiedLight = repo.getCustomColorScheme(isDark = false)
+        copiedLight.cellBackground shouldBe LatteSudokuColors.cellBackground
+
+        // Generate from brand purple
+        val brandPurple = Color(0xFF6200EE)
+        repo.generateCustomThemeFromColor(isDark = false, primaryColor = brandPurple)
+        val generated = repo.getCustomColorScheme(isDark = false)
+        generated.cellHighlightedBackground shouldBe brandPurple
+    }
 }
+

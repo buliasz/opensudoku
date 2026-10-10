@@ -551,6 +551,26 @@ val BuiltInDarkThemes: List<ThemeDefinition> = listOf(
     ThemeDefinition("high_contrast_dark", "High Contrast Dark", true, HighContrastDarkSudokuColors)
 )
 
+fun getAvailableThemes(
+    isDark: Boolean,
+    settingsRepository: org.moire.opensudoku.settings.GameSettingsRepository? = null
+): List<ThemeDefinition> {
+    val builtIn = if (isDark) BuiltInDarkThemes else BuiltInLightThemes
+    val customCode = if (isDark) "custom_dark" else "custom_light"
+    val customColors = if (settingsRepository != null) {
+        settingsRepository.getCustomColorScheme(isDark)
+    } else {
+        if (isDark) AmoledSudokuColors else LightSudokuColors
+    }
+    val customTheme = ThemeDefinition(
+        code = customCode,
+        name = "Custom",
+        isDark = isDark,
+        colors = customColors
+    )
+    return builtIn + customTheme
+}
+
 val LocalSudokuColors = staticCompositionLocalOf { LightSudokuColors }
  
 /**
