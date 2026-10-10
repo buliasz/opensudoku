@@ -30,7 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -153,8 +152,10 @@ fun SudokuKeypad(
                 .padding(horizontal = 6.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            key(boardVersion, editMode, selectedCell?.rowIndex, selectedCell?.columnIndex, selectedCell?.value, selectedCell?.isEditable, selectedKeypadDigit, highlightedDigit, inputMethod) {
-                // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
+            @Suppress("UNUSED_EXPRESSION")
+            boardVersion // Read to trigger recomposition when board contents change
+
+            // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -354,7 +355,6 @@ fun SudokuKeypad(
                         onClick = onCycleInputMethod
                     )
                 }
-            }
         }
     }
 }
