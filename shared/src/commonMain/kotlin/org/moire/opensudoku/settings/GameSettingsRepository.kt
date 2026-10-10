@@ -59,6 +59,9 @@ const val VALIDATE_PENCIL_MARKS = "validate_pencil_marks"
 const val BELL_ENABLED = "bell_enabled"
 const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
+const val IM_POPUP_ENABLED = "im_popup"
+const val IM_INSERT_ON_TAP_ENABLED = "insert_on_tap"
+const val IM_SELECT_ON_TAP_ENABLED = "select_on_tap"
 const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
 const val HIGHLIGHT_SIMILAR = "highlight_similar"
 const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
@@ -225,6 +228,29 @@ class GameSettingsRepository(val settings: Settings) {
     var isMoveCellSelectionOnPress: Boolean
         get() = settings.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
         set(value) = settings.putBoolean(IM_MOVE_RIGHT_ON_INSERT, value)
+
+    var isPopupEnabled: Boolean
+        get() = settings.getBoolean(IM_POPUP_ENABLED, true)
+        set(value) = settings.putBoolean(IM_POPUP_ENABLED, value)
+
+    var isInsertOnTapEnabled: Boolean
+        get() = settings.getBoolean(IM_INSERT_ON_TAP_ENABLED, true)
+        set(value) = settings.putBoolean(IM_INSERT_ON_TAP_ENABLED, value)
+
+    var isControlPanelEnabled: Boolean
+        get() = settings.getBoolean(IM_SELECT_ON_TAP_ENABLED, true)
+        set(value) = settings.putBoolean(IM_SELECT_ON_TAP_ENABLED, value)
+
+    fun getEnabledInputMethods(): List<InputMethodMode> {
+        val list = mutableListOf<InputMethodMode>()
+        if (isControlPanelEnabled) list.add(InputMethodMode.CONTROL_PANEL)
+        if (isInsertOnTapEnabled) list.add(InputMethodMode.INSERT_ON_TAP)
+        if (isPopupEnabled) list.add(InputMethodMode.POPUP_DIAL)
+        if (list.isEmpty()) {
+            list.add(InputMethodMode.CONTROL_PANEL)
+        }
+        return list
+    }
 
     var isBidirectionalSelection: Boolean
         get() = settings.getBoolean(BIDIRECTIONAL_SELECTION, true)

@@ -17,6 +17,7 @@ import org.moire.opensudoku.game.command.ClearAllColorsCommand
 import org.moire.opensudoku.game.command.ClearAllMarksCommand
 import org.moire.opensudoku.game.command.ClearAllPrimaryMarksCommand
 import org.moire.opensudoku.game.command.ClearAllSecondaryMarksCommand
+import org.moire.opensudoku.game.command.ClearAllValuesCommand
 import org.moire.opensudoku.game.command.CommandStack
 import org.moire.opensudoku.game.command.EditCellPrimaryMarksCommand
 import org.moire.opensudoku.game.command.EditCellSecondaryMarksCommand
@@ -396,6 +397,8 @@ class SudokuGame {
 	fun clearAllSecondaryMarksManual() = executeCommand(ClearAllSecondaryMarksCommand(), true)
 
 	fun clearAllColorsManual() = executeCommand(ClearAllColorsCommand(), true)
+
+	fun clearAllValuesManual() = executeCommand(ClearAllValuesCommand(), true)
 
 	/**
 	 * Fills in possible values which can be entered in each cell.
