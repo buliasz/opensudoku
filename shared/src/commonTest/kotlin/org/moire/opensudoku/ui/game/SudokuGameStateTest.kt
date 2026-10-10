@@ -126,6 +126,48 @@ class SudokuGameStateTest {
     }
 
     @Test
+    fun testEraseOnlyAffectsCurrentlySelectedMode() {
+        gameState.selectCell(0, 0)
+        val cell = gameState.selectedCell!!
+
+        // Set primary marks
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.inputDigit(1)
+        gameState.inputDigit(2)
+
+        // Set secondary marks
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+        gameState.inputDigit(3)
+        gameState.inputDigit(4)
+
+        cell.primaryMarks.hasNumber(1) shouldBe true
+        cell.primaryMarks.hasNumber(2) shouldBe true
+        cell.secondaryMarks.hasNumber(3) shouldBe true
+        cell.secondaryMarks.hasNumber(4) shouldBe true
+
+        // Erasing in VALUE mode should NOT erase marks
+        gameState.editMode = SudokuEditMode.VALUE
+        gameState.eraseSelectedCell()
+        cell.primaryMarks.hasNumber(1) shouldBe true
+        cell.primaryMarks.hasNumber(2) shouldBe true
+        cell.secondaryMarks.hasNumber(3) shouldBe true
+        cell.secondaryMarks.hasNumber(4) shouldBe true
+
+        // Erasing in CORNER_NOTE (primary marks) mode only erases primary marks
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.eraseSelectedCell()
+        cell.primaryMarks.isEmpty shouldBe true
+        cell.secondaryMarks.hasNumber(3) shouldBe true
+        cell.secondaryMarks.hasNumber(4) shouldBe true
+
+        // Erasing in CENTER_NOTE (secondary marks) mode only erases secondary marks
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+        gameState.eraseSelectedCell()
+        cell.primaryMarks.isEmpty shouldBe true
+        cell.secondaryMarks.isEmpty shouldBe true
+    }
+
+    @Test
     fun testUndoAction() {
         gameState.selectCell(0, 0)
         gameState.inputDigit(8)
