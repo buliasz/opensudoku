@@ -13,10 +13,13 @@
 
 package org.moire.opensudoku.ui.game
 
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -542,7 +545,7 @@ class SudokuGameStateTest {
 
     @Test
     fun testPopupDialOnCellWithValueRevertsPencilMarksMode() {
-        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        gameState.inputMethod = InputMethodMode.POPUP_DIAL
         gameState.editMode = SudokuEditMode.CORNER_NOTE
 
         // (0, 0) is empty, enter a value first
@@ -554,5 +557,161 @@ class SudokuGameStateTest {
         gameState.showPopupDial shouldBe true
         // Edit mode should revert to VALUE
         gameState.editMode shouldBe SudokuEditMode.VALUE
+    }
+
+    @Test
+    fun testOverwriteConfirmationInControlPanelWhenValueIsCorrect() {
+        game.board.solutionCount // Ensure solutions computed
+        val solution = game.board.getCell(0, 0).solution
+        val otherDigit = if (solution == 1) 2 else 1
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(solution)
+        gameState.pendingOverwrite.shouldBeNull()
+        game.board.getCell(0, 0).value shouldBe solution
+
+        // Overwrite with different digit when cell value is correct
+        gameState.inputDigit(otherDigit)
+        gameState.pendingOverwrite.shouldNotBeNull()
+        gameState.pendingOverwrite?.cell shouldBe game.board.getCell(0, 0)
+        gameState.pendingOverwrite?.value shouldBe otherDigit
+        game.board.getCell(0, 0).value shouldBe solution // Value unchanged before confirmation
+
+        // Confirm overwrite
+        gameState.confirmOverwrite()
+        game.board.getCell(0, 0).value shouldBe otherDigit
+        gameState.pendingOverwrite.shouldBeNull()
+    }
+
+    @Test
+    fun testOverwriteCancellationInControlPanel() {
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+        val otherDigit = if (solution == 1) 2 else 1
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(solution)
+        gameState.inputDigit(otherDigit)
+        gameState.pendingOverwrite.shouldNotBeNull()
+
+        // Cancel overwrite
+        gameState.cancelOverwrite()
+        game.board.getCell(0, 0).value shouldBe solution
+        gameState.pendingOverwrite.shouldBeNull()
+    }
+
+    @Test
+    fun testOverwriteWithoutConfirmationWhenValueIsInvalidInIndirectMode() {
+        gameState.highlightWrongValues = WrongValueHighlightMode.INDIRECT
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+        val wrongDigit = if (solution == 1) 2 else 1
+        val thirdDigit = if (solution == 3) 4 else 3
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(wrongDigit)
+        game.board.getCell(0, 0).value shouldBe wrongDigit
+        gameState.pendingOverwrite.shouldBeNull()
+
+        // Overwrite an erroneous value -> should NOT require confirmation
+        gameState.inputDigit(thirdDigit)
+        gameState.pendingOverwrite.shouldBeNull()
+        game.board.getCell(0, 0).value shouldBe thirdDigit
+    }
+
+    @Test
+    fun testOverwriteWithConfirmationWhenHighlightingIsOff() {
+        gameState.highlightWrongValues = WrongValueHighlightMode.OFF
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+        val wrongDigit = if (solution == 1) 2 else 1
+        val thirdDigit = if (solution == 3) 4 else 3
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(wrongDigit)
+        game.board.getCell(0, 0).value shouldBe wrongDigit
+        gameState.pendingOverwrite.shouldBeNull()
+
+        // When highlight mode is OFF, wrong values are not highlighted, so confirmation IS required
+        gameState.inputDigit(thirdDigit)
+        gameState.pendingOverwrite.shouldNotBeNull()
+        game.board.getCell(0, 0).value shouldBe wrongDigit
+
+        gameState.confirmOverwrite()
+        game.board.getCell(0, 0).value shouldBe thirdDigit
+    }
+
+    @Test
+    fun testOverwriteInDirectMode() {
+        gameState.highlightWrongValues = WrongValueHighlightMode.DIRECT
+        // (0, 0) is empty. In puzzleString, row 0 has: 0, 5, 2, 0, 0, 6, 0, 0, 0
+        // Value 3 has no conflicts in row 0, col 0, or sector 0.
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(3)
+        game.board.getCell(0, 0).value shouldBe 3
+        gameState.pendingOverwrite.shouldBeNull()
+
+        // Overwrite 3 with 7 (neither conflicts directly): confirmation required because 3 is not highlighted as invalid
+        gameState.inputDigit(7)
+        gameState.pendingOverwrite.shouldNotBeNull()
+        gameState.confirmOverwrite()
+        game.board.getCell(0, 0).value shouldBe 7
+
+        // Now place 7 at (2, 0) which causes a direct conflict in col 0 (both (0, 0) and (2, 0) have 7)
+        gameState.selectCell(2, 0)
+        gameState.inputDigit(7)
+        game.board.getCell(2, 0).value shouldBe 7
+        gameState.pendingOverwrite.shouldBeNull()
+
+        // Cell (2, 0) is directly conflicting and highlighted as invalid. Overwriting it should NOT require confirmation!
+        gameState.inputDigit(8)
+        gameState.pendingOverwrite.shouldBeNull()
+        game.board.getCell(2, 0).value shouldBe 8
+    }
+
+    @Test
+    fun testOverwriteInInsertOnTapMode() {
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+        val otherDigit = if (solution == 1) 2 else 1
+
+        // Stamp solution into (0, 0)
+        gameState.onKeypadDigitClicked(solution)
+        gameState.onCellClicked(0, 0)
+        game.board.getCell(0, 0).value shouldBe solution
+        gameState.pendingOverwrite.shouldBeNull()
+
+        // Arm other digit and tap (0, 0)
+        gameState.onKeypadDigitClicked(otherDigit)
+        gameState.onCellClicked(0, 0)
+        gameState.pendingOverwrite.shouldNotBeNull()
+        game.board.getCell(0, 0).value shouldBe solution
+
+        gameState.confirmOverwrite()
+        game.board.getCell(0, 0).value shouldBe otherDigit
+        gameState.pendingOverwrite.shouldBeNull()
+    }
+
+    @Test
+    fun testTogglingSameValueOrErasingDoesNotTriggerOverwriteConfirmation() {
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(solution)
+        game.board.getCell(0, 0).value shouldBe solution
+
+        // Tapping the same digit clears the cell (toggle to 0), no overwrite confirmation
+        gameState.inputDigit(solution)
+        gameState.pendingOverwrite.shouldBeNull()
+        game.board.getCell(0, 0).value shouldBe 0
+
+        // Place again and erase
+        gameState.inputDigit(solution)
+        game.board.getCell(0, 0).value shouldBe solution
+        gameState.eraseSelectedCell()
+        gameState.pendingOverwrite.shouldBeNull()
+        game.board.getCell(0, 0).value shouldBe 0
     }
 }

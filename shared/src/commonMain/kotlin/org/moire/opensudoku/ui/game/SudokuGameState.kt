@@ -25,13 +25,21 @@ import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
+import org.moire.opensudoku.ui.board.shouldHighlightAsInvalid
 import org.moire.opensudoku.ui.control.SudokuEditMode
+
+data class PendingOverwrite(
+    val cell: Cell,
+    val value: Int
+)
 
 class SudokuGameState(
     val game: SudokuGame,
     val title: String = "Sudoku",
     val folderName: String = "",
-    initialInputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL
+    initialInputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
+    initialHighlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT
 ) {
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
@@ -42,8 +50,31 @@ class SudokuGameState(
     var isPaused by mutableStateOf(false)
     var boardVersion by mutableStateOf(0)
     var isCompleted by mutableStateOf(game.board.isSolved)
+    var highlightWrongValues by mutableStateOf(initialHighlightWrongValues)
+    var pendingOverwrite by mutableStateOf<PendingOverwrite?>(null)
 
     var onStateChanged: (() -> Unit)? = null
+
+    fun shouldConfirmOverwrite(cell: Cell, value: Int): Boolean {
+        if (value == 0 || cell.value == 0 || cell.value == value || game.board.isEditMode || !cell.isEditable) {
+            return false
+        }
+        val isInvalid = shouldHighlightAsInvalid(cell, game.board, highlightWrongValues)
+        return !isInvalid
+    }
+
+    fun confirmOverwrite() {
+        val overwrite = pendingOverwrite ?: return
+        pendingOverwrite = null
+        game.setCellValue(overwrite.cell, overwrite.value, isManual = true)
+        boardVersion++
+        isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
+    }
+
+    fun cancelOverwrite() {
+        pendingOverwrite = null
+    }
 
     init {
         if (game.state == SudokuGame.GAME_STATE_NOT_STARTED) {
@@ -106,6 +137,7 @@ class SudokuGameState(
     }
 
     fun pause() {
+        pendingOverwrite = null
         game.pause()
         boardVersion++
         onStateChanged?.invoke()
@@ -117,6 +149,7 @@ class SudokuGameState(
     }
 
     fun selectCell(row: Int, col: Int) {
+        pendingOverwrite = null
         selectedRow = row
         selectedCol = col
         if (row in 0..8 && col in 0..8) {
@@ -154,6 +187,10 @@ class SudokuGameState(
                         when (editMode) {
                             SudokuEditMode.VALUE -> {
                                 val newVal = if (cell.value == selectedKeypadDigit) 0 else selectedKeypadDigit
+                                if (shouldConfirmOverwrite(cell, newVal)) {
+                                    pendingOverwrite = PendingOverwrite(cell, newVal)
+                                    return
+                                }
                                 game.setCellValue(cell, newVal, isManual = true)
                             }
                             SudokuEditMode.CORNER_NOTE -> {
@@ -209,6 +246,7 @@ class SudokuGameState(
     }
 
     fun cycleInputMethod(): InputMethodMode {
+        pendingOverwrite = null
         inputMethod = inputMethod.next()
         selectedKeypadDigit = 0
         if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
@@ -228,6 +266,11 @@ class SudokuGameState(
         when (editMode) {
             SudokuEditMode.VALUE -> {
                 val newVal = if (cell.value == digit) 0 else digit
+                if (shouldConfirmOverwrite(cell, newVal)) {
+                    pendingOverwrite = PendingOverwrite(cell, newVal)
+                    showPopupDial = false
+                    return
+                }
                 game.setCellValue(cell, newVal, isManual = true)
             }
             SudokuEditMode.CORNER_NOTE -> {
@@ -249,6 +292,7 @@ class SudokuGameState(
     }
 
     fun eraseSelectedCell() {
+        pendingOverwrite = null
         clearHintHighlights()
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
@@ -274,6 +318,7 @@ class SudokuGameState(
     }
 
     fun undo() {
+        pendingOverwrite = null
         clearHintHighlights()
         val undone = game.undo()
         if (undone != null) {
@@ -461,6 +506,7 @@ class SudokuGameState(
     }
 
     fun reset() {
+        pendingOverwrite = null
         clearHintHighlights()
         game.reset()
         game.start()
