@@ -179,10 +179,7 @@ fun ThemePickerDialog(
                         ) {
                             RadioButton(
                                 selected = isSelected,
-                                onClick = {
-                                    onThemeSelected(theme.code)
-                                    onDismiss()
-                                },
+                                onClick = null,
                                 colors = RadioButtonDefaults.colors(
                                     selectedColor = colors.cellSelectedBorder,
                                     unselectedColor = colors.gridLine
