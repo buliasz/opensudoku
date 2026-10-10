@@ -34,7 +34,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -162,39 +161,39 @@ fun SudokuPopupDial(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // 3x3 Dial Grid
-                key(boardVersion, editMode) {
-                    for (row in 0..2) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly
-                        ) {
-                            for (col in 0..2) {
-                                val digit = row * 3 + col + 1
-                                val isSelected = when (editMode) {
-                                    SudokuEditMode.VALUE -> cell.value == digit
-                                    SudokuEditMode.CORNER_NOTE -> cell.primaryMarks.hasNumber(digit)
-                                    SudokuEditMode.CENTER_NOTE -> cell.secondaryMarks.hasNumber(digit)
-                                    SudokuEditMode.COLOR -> cell.color == digit
-                                }
-                                val placed = digitsPlacedCount[digit] ?: 0
-                                val isCompleted = highlightCompletedValues && placed >= 9 && editMode != SudokuEditMode.COLOR
-                                val settingsRepo = org.moire.opensudoku.settings.LocalGameSettingsRepository.current
-                                val colorTint = if (editMode == SudokuEditMode.COLOR) getCellTintColor(digit, colors.isDark, settingsRepo) else null
-
-                                DialButton(
-                                    digit = digit,
-                                    selectedFont = selectedFont,
-                                    isSelected = isSelected,
-                                    isCompleted = isCompleted,
-                                    remainingCount = if (showDigitCount && editMode != SudokuEditMode.COLOR) 9 - placed else null,
-                                    colorTint = colorTint,
-                                    onClick = { onDigitSelected(digit) }
-                                )
+                @Suppress("UNUSED_EXPRESSION")
+                boardVersion
+                for (row in 0..2) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        for (col in 0..2) {
+                            val digit = row * 3 + col + 1
+                            val isSelected = when (editMode) {
+                                SudokuEditMode.VALUE -> cell.value == digit
+                                SudokuEditMode.CORNER_NOTE -> cell.primaryMarks.hasNumber(digit)
+                                SudokuEditMode.CENTER_NOTE -> cell.secondaryMarks.hasNumber(digit)
+                                SudokuEditMode.COLOR -> cell.color == digit
                             }
+                            val placed = digitsPlacedCount[digit] ?: 0
+                            val isCompleted = highlightCompletedValues && placed >= 9 && editMode != SudokuEditMode.COLOR
+                            val settingsRepo = org.moire.opensudoku.settings.LocalGameSettingsRepository.current
+                            val colorTint = if (editMode == SudokuEditMode.COLOR) getCellTintColor(digit, colors.isDark, settingsRepo) else null
+
+                            DialButton(
+                                digit = digit,
+                                selectedFont = selectedFont,
+                                isSelected = isSelected,
+                                isCompleted = isCompleted,
+                                remainingCount = if (showDigitCount && editMode != SudokuEditMode.COLOR) 9 - placed else null,
+                                colorTint = colorTint,
+                                onClick = { onDigitSelected(digit) }
+                            )
                         }
-                        if (row < 2) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                        }
+                    }
+                    if (row < 2) {
+                        Spacer(modifier = Modifier.height(8.dp))
                     }
                 }
 
