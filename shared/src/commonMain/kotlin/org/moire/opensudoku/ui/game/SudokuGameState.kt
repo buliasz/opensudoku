@@ -144,10 +144,19 @@ class SudokuGameState(
     val filledCellsCount: Int
         get() = (0..8).sumOf { r -> (0..8).count { c -> game.board.getCell(r, c).value != 0 } }
 
+    val inputtedCellsCount: Int
+        get() = (0..8).sumOf { r -> (0..8).count { c -> game.board.getCell(r, c).isEditable && game.board.getCell(r, c).value != 0 } }
+
     val mistakesCount: Int?
         get() {
             boardVersion
             return game.mistakeCounter
+        }
+
+    val hintUsageCount: Int?
+        get() {
+            boardVersion
+            return game.hintUsage
         }
 
     val elapsedSeconds: Long
@@ -383,6 +392,7 @@ class SudokuGameState(
                 lastHintSignature = signature
             }
             game.hintUsage = currentUsage
+            boardVersion++
             applyHintHighlights(nextStep.cellsToHighlight)
             onStateChanged?.invoke()
         } else {
