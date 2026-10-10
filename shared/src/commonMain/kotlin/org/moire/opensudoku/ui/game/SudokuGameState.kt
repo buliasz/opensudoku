@@ -147,6 +147,8 @@ class SudokuGameState(
     val inputtedCellsCount: Int
         get() = (0..8).sumOf { r -> (0..8).count { c -> game.board.getCell(r, c).isEditable && game.board.getCell(r, c).value != 0 } }
 
+    var elapsedSeconds by mutableStateOf(game.playingDuration / 1000L)
+
     val mistakesCount: Int?
         get() {
             boardVersion
@@ -159,26 +161,20 @@ class SudokuGameState(
             return game.hintUsage
         }
 
-    val elapsedSeconds: Long
-        get() {
-            boardVersion
-            return game.playingDuration / 1000L
-        }
-
     fun tick() {
-        boardVersion++
+        elapsedSeconds = game.playingDuration / 1000L
     }
 
     fun pause() {
         pendingOverwrite = null
         game.pause()
-        boardVersion++
+        elapsedSeconds = game.playingDuration / 1000L
         onStateChanged?.invoke()
     }
 
     fun resume() {
         game.resume()
-        boardVersion++
+        elapsedSeconds = game.playingDuration / 1000L
     }
 
     fun selectCell(row: Int, col: Int) {
@@ -578,6 +574,7 @@ class SudokuGameState(
         clearHintHighlights()
         game.reset()
         game.start()
+        elapsedSeconds = 0L
         boardVersion++
         isCompleted = false
         onStateChanged?.invoke()

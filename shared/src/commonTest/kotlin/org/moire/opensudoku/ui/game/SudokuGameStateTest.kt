@@ -919,4 +919,34 @@ class SudokuGameStateTest {
         state.undo()
         board.getCell(0, 1).value shouldBe 9
     }
+
+    @Test
+    fun testTickUpdatesElapsedSecondsWithoutIncrementingBoardVersion() {
+        val initialBoardVersion = gameState.boardVersion
+        gameState.elapsedSeconds shouldBe 0L
+
+        // Advance playing duration by 1000ms
+        game.playingDuration = 1000L
+        gameState.tick()
+
+        gameState.elapsedSeconds shouldBe 1L
+        gameState.boardVersion shouldBe initialBoardVersion // Crucial: must NOT increment boardVersion!
+
+        // Advance by another 2000ms
+        game.playingDuration = 3000L
+        gameState.tick()
+
+        gameState.elapsedSeconds shouldBe 3L
+        gameState.boardVersion shouldBe initialBoardVersion
+    }
+
+    @Test
+    fun testResetRestoresElapsedSecondsToZero() {
+        game.playingDuration = 5000L
+        gameState.tick()
+        gameState.elapsedSeconds shouldBe 5L
+
+        gameState.reset()
+        gameState.elapsedSeconds shouldBe 0L
+    }
 }
