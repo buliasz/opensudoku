@@ -105,6 +105,10 @@ abstract class AbstractCommand {
 			CommandDef(ClearAllColorsCommand::class.simpleName ?: "ClearAllColorsCommand", "c12",
 				object : CommandCreatorFunction {
 					override fun create(): AbstractCommand = ClearAllColorsCommand()
+				}),
+			CommandDef(ClearAllValuesCommand::class.simpleName ?: "ClearAllValuesCommand", "c13",
+				object : CommandCreatorFunction {
+					override fun create(): AbstractCommand = ClearAllValuesCommand()
 				})
 		)
 

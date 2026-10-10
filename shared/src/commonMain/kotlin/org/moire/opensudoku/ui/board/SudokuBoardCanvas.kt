@@ -14,18 +14,25 @@
 package org.moire.opensudoku.ui.board
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
@@ -99,6 +106,7 @@ fun SudokuBoardCanvas(
     highlightInvalidPencilMarks: Boolean = false,
     isEvenBoxColoringEnabled: Boolean = true,
     isBackgroundColorEnabled: Boolean = true,
+    blinkingDigit: Int = 0,
     modifier: Modifier = Modifier,
     onCellClicked: (row: Int, col: Int) -> Unit = { _, _ -> }
 ) {
@@ -112,6 +120,11 @@ fun SudokuBoardCanvas(
     val thinLineWidth = with(density) { 1.dp.toPx() }
     val sectorLineWidth = with(density) { 2.5.dp.toPx() }
     val selectionBorderWidth = with(density) { 3.dp.toPx() }
+
+    var activeTouchedRow by remember { mutableStateOf(-1) }
+    var activeTouchedCol by remember { mutableStateOf(-1) }
+    val effectiveTouchedRow = if (touchedRow >= 0) touchedRow else activeTouchedRow
+    val effectiveTouchedCol = if (touchedCol >= 0) touchedCol else activeTouchedCol
 
     BoxWithConstraints(
         modifier = modifier,
@@ -129,12 +142,34 @@ fun SudokuBoardCanvas(
             modifier = Modifier
                 .size(boardSize)
                 .pointerInput(board) {
-                    detectTapGestures { offset ->
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
                         val cellWidth = size.width / 9f
                         val cellHeight = size.height / 9f
-                        val col = (offset.x / cellWidth).toInt().coerceIn(0, 8)
-                        val row = (offset.y / cellHeight).toInt().coerceIn(0, 8)
-                        onCellClicked(row, col)
+                        activeTouchedRow = (down.position.y / cellHeight).toInt().coerceIn(0, 8)
+                        activeTouchedCol = (down.position.x / cellWidth).toInt().coerceIn(0, 8)
+
+                        var isClick = true
+                        while (true) {
+                            val event = awaitPointerEvent()
+                            val change = event.changes.firstOrNull() ?: break
+                            if (change.changedToUp()) {
+                                break
+                            }
+                            if (change.isConsumed) {
+                                isClick = false
+                                break
+                            }
+                            activeTouchedRow = (change.position.y / cellHeight).toInt().coerceIn(0, 8)
+                            activeTouchedCol = (change.position.x / cellWidth).toInt().coerceIn(0, 8)
+                        }
+                        val finalRow = activeTouchedRow
+                        val finalCol = activeTouchedCol
+                        activeTouchedRow = -1
+                        activeTouchedCol = -1
+                        if (isClick && finalRow in 0..8 && finalCol in 0..8) {
+                            onCellClicked(finalRow, finalCol)
+                        }
                     }
                 }
         ) {
@@ -155,7 +190,7 @@ fun SudokuBoardCanvas(
                 val boxNumber = (row / 3) + (col / 3) + 1
 
                 val isInvalid = shouldHighlightAsInvalid(cell, board, highlightWrongValues)
-                val isTouched = highlightTouchedCell && (row == touchedRow || col == touchedCol)
+                val isTouched = highlightTouchedCell && (row == effectiveTouchedRow || col == effectiveTouchedCol)
                 val isSameValue = shouldHighlightSameValue(cell, highlightedValue, sameValueHighlightMode)
                 val isSameMark = shouldHighlightSameMark(cell, highlightedValue, sameValueHighlightMode, doubleMarksMode)
 
@@ -183,7 +218,7 @@ fun SudokuBoardCanvas(
                 )
 
                 // Draw cell value
-                if (cell.value != 0) {
+                if (cell.value != 0 && (blinkingDigit == 0 || cell.value != blinkingDigit)) {
                     val textColor = when {
                         isInvalid -> colors.textInvalid
                         isSameValue -> colors.textHighlighted

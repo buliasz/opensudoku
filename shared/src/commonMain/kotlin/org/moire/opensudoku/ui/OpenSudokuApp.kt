@@ -599,6 +599,17 @@ private fun PlayScreenContainer(
             val (board, _) = SudokuBoard.deserialize(DEFAULT_PUZZLE, false)
             SudokuGame(board)
         }
+        if (game.id > 0 && game.solution == null) {
+            val count = game.board.solutionCount
+            if (count == 1) {
+                val sol = game.board.serializeSolution()
+                game.solution = sol
+                repository?.updatePuzzleSolution(game.id, sol)
+            } else if (count == 0) {
+                game.solution = "none"
+                repository?.updatePuzzleSolution(game.id, "none")
+            }
+        }
         val folder = repository?.getFolderInfo(game.folderId)
         val folderName = folder?.name ?: ""
         val initialInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
@@ -642,6 +653,8 @@ private fun PlayScreenContainer(
     val sameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
     val highlightInvalidPencilMarks = settingsRepository?.isValidatePencilMarks ?: false
     val highlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
+    val highlightTouchedCell = settingsRepository?.highlightTouchedCell ?: true
+    val enabledInputMethods = settingsRepository?.getEnabledInputMethods() ?: org.moire.opensudoku.gui.settings.InputMethodMode.entries
     val showHints = settingsRepository?.isShowHints ?: true
     val shareService = rememberShareService()
 
@@ -667,12 +680,17 @@ private fun PlayScreenContainer(
         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
         highlightWrongValues = highlightWrongValues,
         showHints = showHints,
+        enabledInputMethods = enabledInputMethods,
+        highlightTouchedCell = highlightTouchedCell,
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)
             onNavigateBack()
         },
         onSettingsClicked = onSettingsClicked,
+        onToggleBell = { newBell ->
+            settingsRepository?.bellEnabled = newBell
+        },
         onExportPuzzle = { game ->
             val folderName = gameState.folderName.ifEmpty { "Sudoku" }
             val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }

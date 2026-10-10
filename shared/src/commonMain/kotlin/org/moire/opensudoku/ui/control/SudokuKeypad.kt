@@ -11,9 +11,11 @@
 
 package org.moire.opensudoku.ui.control
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -119,10 +121,13 @@ fun SudokuKeypad(
     inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
     selectedFont: String = "123456789",
     modifier: Modifier = Modifier,
+    canCycleInputMode: Boolean = true,
     buttonHeight: Dp = 50.dp,
+    isEditMode: Boolean = false,
     onDigitClicked: (Int) -> Unit = {},
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
     onEraseClicked: () -> Unit = {},
+    onEraseLongClicked: (() -> Unit)? = null,
     onCycleInputMethod: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
@@ -133,7 +138,8 @@ fun SudokuKeypad(
         InputMethodMode.POPUP_DIAL -> true
     }
 
-    val isNonModifiableCell = inputMethod == InputMethodMode.CONTROL_PANEL &&
+    val isNonModifiableCell = !isEditMode &&
+        inputMethod == InputMethodMode.CONTROL_PANEL &&
         selectedCell != null &&
         !selectedCell.isEditable
 
@@ -207,7 +213,8 @@ fun SudokuKeypad(
                         isVisible = !isPopupMode,
                         isEnabled = isEraseEnabled,
                         modifier = Modifier.weight(1f),
-                        onClick = onEraseClicked
+                        onClick = onEraseClicked,
+                        onLongClick = onEraseLongClicked
                     )
                 }
 
@@ -342,6 +349,7 @@ fun SudokuKeypad(
                     )
                     SwitchInputModeKeypadButton(
                         inputMethod = inputMethod,
+                        isEnabled = canCycleInputMode,
                         modifier = Modifier.weight(1f),
                         onClick = onCycleInputMethod
                     )
@@ -536,6 +544,7 @@ private fun ColorModeKeypadButton(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ActionKeypadButton(
     icon: ImageVector,
@@ -544,7 +553,8 @@ private fun ActionKeypadButton(
     isVisible: Boolean,
     isEnabled: Boolean = true,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val buttonHeight = LocalKeypadButtonHeight.current
@@ -563,7 +573,16 @@ private fun ActionKeypadButton(
         Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
     } else Modifier
 
-    val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
+    val clickModifier = if (isEnabled) {
+        if (onLongClick != null) {
+            Modifier.combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick
+            )
+        } else {
+            Modifier.clickable(onClick = onClick)
+        }
+    } else Modifier
 
     Box(
         modifier = modifier
@@ -590,6 +609,7 @@ private fun ActionKeypadButton(
 @Composable
 private fun SwitchInputModeKeypadButton(
     inputMethod: InputMethodMode,
+    isEnabled: Boolean = true,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -602,17 +622,20 @@ private fun SwitchInputModeKeypadButton(
         InputMethodMode.POPUP_DIAL -> "Pop-up on" to "cell tap"
     }
 
+    val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
+
     Box(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
-            .background(colors.keypadButtonBackground)
-            .clickable(onClick = onClick),
+            .background(if (isEnabled) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.alpha(if (isEnabled) 1f else 0.4f)
         ) {
             Text(
                 text = line1,

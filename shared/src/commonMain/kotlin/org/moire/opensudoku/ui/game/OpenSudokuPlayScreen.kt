@@ -15,6 +15,7 @@ package org.moire.opensudoku.ui.game
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -45,15 +46,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -62,6 +68,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
@@ -87,6 +94,13 @@ import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.dialog.SudokuPopupDial
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
+enum class ClearBoardDialogType {
+    VALUES,
+    PRIMARY_MARKS,
+    SECONDARY_MARKS,
+    COLORS
+}
+
 @Composable
 fun OpenSudokuPlayScreen(
     gameState: SudokuGameState,
@@ -106,22 +120,59 @@ fun OpenSudokuPlayScreen(
     highlightInvalidPencilMarks: Boolean = false,
     highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
     showHints: Boolean = true,
+    enabledInputMethods: List<InputMethodMode> = InputMethodMode.entries,
+    highlightTouchedCell: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
-    onExportPuzzle: ((SudokuGame) -> Unit)? = null
+    onExportPuzzle: ((SudokuGame) -> Unit)? = null,
+    onToggleBell: ((Boolean) -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
     val platformFeedback = remember { getPlatformFeedback() }
     val shareService = rememberShareService()
+    val coroutineScope = rememberCoroutineScope()
+    val focusRequester = remember { FocusRequester() }
+    var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
+    var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
+
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
+    }
+
+    // Audio & blink listeners for completed digits and invalid entries
+    DisposableEffect(gameState.game, currentBellEnabled, isHapticFeedbackEnabled, highlightCompletedValues) {
+        gameState.game.onDigitFinishedManuallyListener = { digit ->
+            if (highlightCompletedValues) {
+                coroutineScope.launch {
+                    gameState.blinkDigit(digit)
+                }
+            }
+            if (currentBellEnabled) {
+                platformFeedback.playDigitFinishedSound()
+            }
+        }
+        gameState.game.onInvalidDigitEnteredListener = {
+            if (isHapticFeedbackEnabled) {
+                platformFeedback.playHaptic(HapticFeedbackType.ERROR)
+            }
+            if (currentBellEnabled) {
+                platformFeedback.playErrorSound()
+            }
+        }
+        onDispose {
+            gameState.game.onDigitFinishedManuallyListener = null
+            gameState.game.onInvalidDigitEnteredListener = null
+        }
+    }
 
     // Completion celebrations (chime and haptic)
-    LaunchedEffect(gameState.isCompleted) {
-        if (gameState.isCompleted) {
+    LaunchedEffect(gameState.isCompleted, currentBellEnabled) {
+        if (gameState.isCompleted && !gameState.game.usedSolver()) {
             if (isHapticFeedbackEnabled) {
                 platformFeedback.playHaptic(HapticFeedbackType.SUCCESS)
             }
-            if (bellEnabled) {
+            if (currentBellEnabled) {
                 platformFeedback.playCompletionSound()
             }
         }
@@ -149,6 +200,7 @@ fun OpenSudokuPlayScreen(
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearPencilMarksDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
+    var showUndoToBeforeMistakeDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
     var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(defaultHintLevel) }
     var bannerMessage by remember { mutableStateOf<String?>(null) }
@@ -173,6 +225,9 @@ fun OpenSudokuPlayScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .padding(horizontal = (8 + screenBorderSize).dp)
+                .focusRequester(focusRequester)
+                .focusable()
+                .onKeyEvent { gameState.handleKeyEvent(it) }
         ) {
             val screenMaxWidth = maxWidth
             val screenMaxHeight = maxHeight
@@ -274,10 +329,21 @@ fun OpenSudokuPlayScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("🎮  Input: ${gameState.inputMethod.shortName}") },
+                                    enabled = enabledInputMethods.size > 1,
                                     onClick = {
                                         showOptionsMenu = false
-                                        val newMode = gameState.cycleInputMethod()
+                                        val newMode = gameState.cycleInputMethod(enabledInputMethods)
                                         bannerMessage = "Input: ${newMode.shortName}"
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(if (currentBellEnabled) "🔊  Sound: On" else "🔇  Sound: Off") },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        val newState = !currentBellEnabled
+                                        currentBellEnabled = newState
+                                        onToggleBell?.invoke(newState)
+                                        bannerMessage = if (newState) "Sound: On" else "Sound: Off"
                                     }
                                 )
                                 DropdownMenuItem(
@@ -313,13 +379,22 @@ fun OpenSudokuPlayScreen(
                                         bannerMessage = "Restored to checkpoint"
                                     }
                                 )
+                                val isIndirectHighlight = highlightWrongValues == WrongValueHighlightMode.INDIRECT
+                                val canUndoToMistake = if (isIndirectHighlight) {
+                                    gameState.canUndo && gameState.hasMistakes
+                                } else {
+                                    gameState.canUndo
+                                }
                                 DropdownMenuItem(
                                     text = { Text("⏪  Undo to Before Mistake") },
-                                    enabled = gameState.canUndo,
+                                    enabled = canUndoToMistake,
                                     onClick = {
                                         showOptionsMenu = false
-                                        gameState.undoToBeforeMistake()
-                                        bannerMessage = "Undone to before mistake"
+                                        if (!gameState.hasMistakes) {
+                                            bannerMessage = "No mistakes found"
+                                        } else {
+                                            showUndoToBeforeMistakeDialog = true
+                                        }
                                     }
                                 )
 
@@ -460,6 +535,7 @@ fun OpenSudokuPlayScreen(
                         isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
                         inputMethod = gameState.inputMethod,
                         selectedFont = selectedFont,
+                        canCycleInputMode = enabledInputMethods.size > 1,
                         buttonHeight = buttonHeight,
                         onDigitClicked = { digit ->
                             if (!gameState.isPaused) {
@@ -496,12 +572,22 @@ fun OpenSudokuPlayScreen(
                                 }
                             }
                         },
+                        onEraseLongClicked = {
+                            if (!gameState.isPaused) {
+                                when (gameState.editMode) {
+                                    SudokuEditMode.VALUE -> clearBoardDialogType = ClearBoardDialogType.VALUES
+                                    SudokuEditMode.CORNER_NOTE -> clearBoardDialogType = ClearBoardDialogType.PRIMARY_MARKS
+                                    SudokuEditMode.CENTER_NOTE -> clearBoardDialogType = ClearBoardDialogType.SECONDARY_MARKS
+                                    SudokuEditMode.COLOR -> clearBoardDialogType = ClearBoardDialogType.COLORS
+                                }
+                            }
+                        },
                         onCycleInputMethod = {
                             if (!gameState.isPaused) {
                                 if (isHapticFeedbackEnabled) {
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                 }
-                                val newMode = gameState.cycleInputMethod()
+                                val newMode = gameState.cycleInputMethod(enabledInputMethods)
                                 bannerMessage = "Input: ${newMode.shortName}"
                             }
                         }
@@ -536,6 +622,7 @@ fun OpenSudokuPlayScreen(
                             sameValueHighlightMode = sameValueHighlightMode,
                             highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                             highlightWrongValues = highlightWrongValues,
+                            highlightTouchedCell = highlightTouchedCell,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
@@ -580,6 +667,7 @@ fun OpenSudokuPlayScreen(
                         sameValueHighlightMode = sameValueHighlightMode,
                         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                         highlightWrongValues = highlightWrongValues,
+                        highlightTouchedCell = highlightTouchedCell,
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
@@ -598,6 +686,20 @@ fun OpenSudokuPlayScreen(
         }
 
         // --- DIALOGS ---
+
+        // Puzzle Solvability Alert Dialog
+        gameState.solvabilityAlertMessage?.let { alertMsg ->
+            AlertDialog(
+                onDismissRequest = { gameState.solvabilityAlertMessage = null },
+                title = { Text("⚠️ Puzzle Notice") },
+                text = { Text(alertMsg) },
+                confirmButton = {
+                    TextButton(onClick = { gameState.solvabilityAlertMessage = null }) {
+                        Text("OK")
+                    }
+                }
+            )
+        }
 
         // Solver-Guided Hint Dialog
         activeHint?.let { hint ->
@@ -765,6 +867,52 @@ fun OpenSudokuPlayScreen(
             )
         }
 
+        // Clear Board Confirmation Dialog (from Erase button long-press)
+        clearBoardDialogType?.let { type ->
+            val (title, message, onConfirm) = when (type) {
+                ClearBoardDialogType.VALUES -> Triple(
+                    "Clear Inputted Values",
+                    "Clear all inputted values on the board?",
+                    { gameState.clearAllValues() }
+                )
+                ClearBoardDialogType.PRIMARY_MARKS -> Triple(
+                    "Clear Primary Pencil Marks",
+                    "Clear all primary pencil marks on the board?",
+                    { gameState.clearPrimaryMarks() }
+                )
+                ClearBoardDialogType.SECONDARY_MARKS -> Triple(
+                    "Clear Secondary Pencil Marks",
+                    "Clear all secondary pencil marks on the board?",
+                    { gameState.clearSecondaryMarks() }
+                )
+                ClearBoardDialogType.COLORS -> Triple(
+                    "Clear Cell Colors",
+                    "Clear all cell colors on the board?",
+                    { gameState.clearAllColors() }
+                )
+            }
+            AlertDialog(
+                onDismissRequest = { clearBoardDialogType = null },
+                title = { Text(title) },
+                text = { Text(message) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            onConfirm()
+                            clearBoardDialogType = null
+                        }
+                    ) {
+                        Text("Clear", color = Color(0xFFD32F2F))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { clearBoardDialogType = null }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
         // Solve Puzzle (Give Up) Dialog
         if (showSolvePuzzleDialog) {
             AlertDialog(
@@ -791,6 +939,33 @@ fun OpenSudokuPlayScreen(
             )
         }
 
+        // Undo to Before Mistake Confirmation Dialog
+        if (showUndoToBeforeMistakeDialog) {
+            AlertDialog(
+                onDismissRequest = { showUndoToBeforeMistakeDialog = false },
+                title = { Text("Undo to Before Mistake") },
+                text = {
+                    Text("Are you sure you want to undo all moves made after the first mistake?")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            gameState.undoToBeforeMistake()
+                            showUndoToBeforeMistakeDialog = false
+                            bannerMessage = "Undone to before mistake"
+                        }
+                    ) {
+                        Text("Undo", color = Color(0xFFD32F2F))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showUndoToBeforeMistakeDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
         // Copy to Clipboard Dialog
         if (showCopyDialog) {
             CopyToClipboardDialog(
@@ -806,41 +981,65 @@ fun OpenSudokuPlayScreen(
             )
         }
 
-        // Victory Dialog
+        // Completion Dialogs
         if (gameState.isCompleted) {
-            val minutes = gameState.elapsedSeconds / 60
-            val seconds = gameState.elapsedSeconds % 60
-            val mistakes = gameState.mistakesCount ?: 0
-
-            AlertDialog(
-                onDismissRequest = { },
-                title = { Text("🎉 Puzzle Solved!") },
-                text = {
-                    Column {
-                        Text(
-                            "Congratulations! You solved the puzzle in ${minutes}m ${seconds}s."
-                        )
-                        if (mistakes > 0) {
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                "Total mistakes: $mistakes",
-                                fontSize = 13.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.8f)
-                            )
+            val usedSolver = gameState.game.usedSolver()
+            if (usedSolver) {
+                LaunchedEffect(Unit) {
+                    gameState.game.playingDuration = 0L
+                }
+                AlertDialog(
+                    onDismissRequest = { },
+                    title = { Text("⚡ Solver Used") },
+                    text = {
+                        Text("You used the solver to complete this puzzle.")
+                    },
+                    confirmButton = {
+                        Button(onClick = onNavigateBack) {
+                            Text("Continue")
+                        }
+                    },
+                    dismissButton = {
+                        Button(onClick = { gameState.restart() }) {
+                            Text("Play Again")
                         }
                     }
-                },
-                confirmButton = {
-                    Button(onClick = onNavigateBack) {
-                        Text("Continue")
+                )
+            } else {
+                val minutes = gameState.elapsedSeconds / 60
+                val seconds = gameState.elapsedSeconds % 60
+                val mistakes = gameState.mistakesCount ?: 0
+
+                AlertDialog(
+                    onDismissRequest = { },
+                    title = { Text("🎉 Puzzle Solved!") },
+                    text = {
+                        Column {
+                            Text(
+                                "Congratulations! You solved the puzzle in ${minutes}m ${seconds}s."
+                            )
+                            if (mistakes > 0) {
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    "Total mistakes: $mistakes",
+                                    fontSize = 13.sp,
+                                    color = colors.keypadButtonContent.copy(alpha = 0.8f)
+                                )
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        Button(onClick = onNavigateBack) {
+                            Text("Continue")
+                        }
+                    },
+                    dismissButton = {
+                        Button(onClick = { gameState.restart() }) {
+                            Text("Play Again")
+                        }
                     }
-                },
-                dismissButton = {
-                    Button(onClick = { gameState.restart() }) {
-                        Text("Play Again")
-                    }
-                }
-            )
+                )
+            }
         }
 
         // Puzzle Info Dialog
@@ -943,8 +1142,6 @@ fun OpenSudokuPlayScreen(
                     gameState.game.ratingVersion = 1
                     gameState.onStateChanged?.invoke()
                     showRatingDialog = false
-                    val levelName = StrategyLevelIds.getStrategyLevel(level).getStrategyLevelName(DefaultStringResolver)
-                    bannerMessage = "Rating saved: $levelName ($value min)"
                 }
             )
         }
@@ -1062,6 +1259,7 @@ private fun PlayBoardView(
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     highlightInvalidPencilMarks: Boolean = false,
     highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
+    highlightTouchedCell: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -1094,6 +1292,8 @@ private fun PlayBoardView(
                 selectedFont = selectedFont,
                 highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                 highlightWrongValues = highlightWrongValues,
+                highlightTouchedCell = highlightTouchedCell,
+                blinkingDigit = gameState.blinkingDigit,
                 modifier = Modifier.size(boardSize),
                 onCellClicked = { row, col ->
                     if (!gameState.isPaused) {
