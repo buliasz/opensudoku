@@ -251,11 +251,33 @@ class SudokuGameStateTest {
         val expectedGivens = puzzleString.count { it != '0' }
         gameState.givensCount shouldBe expectedGivens
         gameState.filledCellsCount shouldBe expectedGivens
+        gameState.inputtedCellsCount shouldBe 0
 
         gameState.selectCell(0, 0)
         gameState.inputDigit(3)
         gameState.filledCellsCount shouldBe (expectedGivens + 1)
+        gameState.inputtedCellsCount shouldBe 1
         gameState.givensCount shouldBe expectedGivens
+    }
+
+    @Test
+    fun testProgressPercentAndSuidGeneration() {
+        val givens = gameState.givensCount
+        val totalToFill = 81 - givens
+        val initialInputted = gameState.inputtedCellsCount
+        val initialPercent = if (totalToFill > 0) ((initialInputted * 100) / totalToFill).coerceIn(0, 100) else 0
+        initialPercent shouldBe 0
+
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(3)
+        val afterInputted = gameState.inputtedCellsCount
+        val afterPercent = if (totalToFill > 0) ((afterInputted * 100) / totalToFill).coerceIn(0, 100) else 0
+        afterPercent shouldBe ((1 * 100) / totalToFill)
+
+        // SUID generation test
+        val suid = org.moire.opensudoku.game.suid.SuidGenerator3F().encode(gameState.game.board)
+        suid.isNotEmpty() shouldBe true
+        (suid.length in 20..40) shouldBe true
     }
 
     @Test
@@ -421,18 +443,22 @@ class SudokuGameStateTest {
     fun testProgressiveHintLevelsAndUsage() {
         // Initially hint usage is 0
         (game.hintUsage ?: 0) shouldBe 0
+        gameState.hintUsageCount shouldBe 0
 
         // Level 1: Nudge
         val hint1 = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1)
         if (hint1.nextStepState == org.moire.opensudoku.game.nextstep.NextStepStates.STEP_FOUND) {
             game.hintUsage shouldBe 1
+            gameState.hintUsageCount shouldBe 1
             // Stepping to Level 2 for the same deduction increases by delta (2 - 1 = 1) -> 2
             val hint2 = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL2)
             game.hintUsage shouldBe 2
+            gameState.hintUsageCount shouldBe 2
 
             // Stepping to Level 4 (delta 8 - 2 = 6) -> 8
             val hint4 = gameState.findNextStepHint(org.moire.opensudoku.game.nextstep.HintLevels.LEVEL4)
             game.hintUsage shouldBe 8
+            gameState.hintUsageCount shouldBe 8
 
             // Applying next step clears highlights
             gameState.applyNextStep(hint4)
