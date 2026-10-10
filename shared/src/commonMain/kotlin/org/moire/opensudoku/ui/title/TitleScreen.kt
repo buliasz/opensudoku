@@ -48,8 +48,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.about
+import opensudoku.shared.generated.resources.browse_puzzles
+import opensudoku.shared.generated.resources.browse_puzzles_subtitle
+import opensudoku.shared.generated.resources.clean_open_source_sudoku
+import opensudoku.shared.generated.resources.hint_strategies_menue_item
 import opensudoku.shared.generated.resources.main_banner
+import opensudoku.shared.generated.resources.play_random_puzzle
+import opensudoku.shared.generated.resources.play_random_puzzle_subtitle
+import opensudoku.shared.generated.resources.resume_puzzle
+import opensudoku.shared.generated.resources.resume_puzzle_subtitle
+import opensudoku.shared.generated.resources.save_logs
+import opensudoku.shared.generated.resources.whats_new
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
@@ -99,54 +111,54 @@ fun TitleScreen(
                         Box {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(colors.keypadButtonBackground)
-                                    .clickable { showOptionsMenu = true }
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "⋮",
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.keypadButtonContent
-                                )
-                            }
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(colors.keypadButtonBackground)
+                                .clickable { showOptionsMenu = true }
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "⋮",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.keypadButtonContent
+                            )
+                        }
 
-                            DropdownMenu(
-                                expanded = showOptionsMenu,
-                                onDismissRequest = { showOptionsMenu = false },
-                                modifier = Modifier.heightIn(max = 280.dp)
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text("💾  Save Logs") },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        onSaveLogsClicked()
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("💡  Hint Strategies") },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        onHintStrategiesClicked()
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("📰  What's New") },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        onWhatsNewClicked()
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("ℹ️  About") },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        onAboutClicked()
-                                    }
-                                )
-                            }
+                        DropdownMenu(
+                            expanded = showOptionsMenu,
+                            onDismissRequest = { showOptionsMenu = false },
+                            modifier = Modifier.heightIn(max = 280.dp)
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("💾  " + stringResource(Res.string.save_logs)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onSaveLogsClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("💡  " + stringResource(Res.string.hint_strategies_menue_item)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onHintStrategiesClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📰  " + stringResource(Res.string.whats_new)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onWhatsNewClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("ℹ️  " + stringResource(Res.string.about)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onAboutClicked()
+                                }
+                            )
+                        }
                         }
                     }
                 }
@@ -180,7 +192,7 @@ fun TitleScreen(
             )
 
             Text(
-                text = "Clean, open-source Sudoku",
+                text = stringResource(Res.string.clean_open_source_sudoku),
                 fontSize = 14.sp,
                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
             )
@@ -194,16 +206,16 @@ fun TitleScreen(
             ) {
                 if (hasResumePuzzle) {
                     TitleActionButton(
-                        title = "▶  Continue Game",
-                        subtitle = resumePuzzleTitle ?: "Resume your last puzzle",
+                        title = "▶  " + stringResource(Res.string.resume_puzzle),
+                        subtitle = resumePuzzleTitle ?: stringResource(Res.string.resume_puzzle_subtitle),
                         isPrimary = true,
                         onClick = onContinueClicked
                     )
                 }
 
                 TitleActionButton(
-                    title = "🎲  Play Random Puzzle",
-                    subtitle = "Jump into a puzzle matching your filters",
+                    title = "🎲  " + stringResource(Res.string.play_random_puzzle),
+                    subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
                     isPrimary = !hasResumePuzzle,
                     onClick = onRandomClicked,
                     trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
@@ -221,8 +233,8 @@ fun TitleScreen(
                 )
 
                 TitleActionButton(
-                    title = "📂  Browse Puzzles",
-                    subtitle = "Browse and manage your puzzle folders",
+                    title = "📂  " + stringResource(Res.string.browse_puzzles),
+                    subtitle = stringResource(Res.string.browse_puzzles_subtitle),
                     isPrimary = false,
                     onClick = onFoldersClicked
                 )
@@ -246,7 +258,7 @@ fun TitleScreen(
                         ) {
                             Text(text = "📰", fontSize = 15.sp)
                             Text(
-                                text = "What's New",
+                                text = stringResource(Res.string.whats_new),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.keypadButtonContent
@@ -269,7 +281,7 @@ fun TitleScreen(
                         ) {
                             Text(text = "ℹ️", fontSize = 15.sp)
                             Text(
-                                text = "About",
+                                text = stringResource(Res.string.about),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.keypadButtonContent
