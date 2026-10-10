@@ -65,12 +65,14 @@ import org.moire.opensudoku.ui.theme.BuiltInDarkThemes
 import org.moire.opensudoku.ui.theme.BuiltInLightThemes
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
+import org.moire.opensudoku.ui.theme.getAvailableThemes
 
 @Composable
 fun SettingsScreen(
     settingsRepository: GameSettingsRepository?,
     onNavigateBack: () -> Unit,
     onSettingsChanged: () -> Unit = {},
+    onNavigateToCustomTheme: ((isDark: Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -88,17 +90,19 @@ fun SettingsScreen(
     var showLightThemePicker by remember { mutableStateOf(false) }
     var showDarkThemePicker by remember { mutableStateOf(false) }
 
-    val currentLightThemeDef = BuiltInLightThemes.firstOrNull {
+    val currentLightThemeDef = getAvailableThemes(false, settingsRepository).firstOrNull {
         it.code.equals(lightTheme, ignoreCase = true) ||
             (it.code == "paper_light" && lightTheme.equals("paper", ignoreCase = true)) ||
             (it.code == "high_contrast_light" && lightTheme.equals("high_contrast", ignoreCase = true)) ||
-            (it.code == "opensudoku" && lightTheme.equals("classic", ignoreCase = true))
+            (it.code == "opensudoku" && lightTheme.equals("classic", ignoreCase = true)) ||
+            (it.code == "custom_light" && lightTheme.equals("custom", ignoreCase = true))
     } ?: BuiltInLightThemes.first()
 
-    val currentDarkThemeDef = BuiltInDarkThemes.firstOrNull {
+    val currentDarkThemeDef = getAvailableThemes(true, settingsRepository).firstOrNull {
         it.code.equals(darkTheme, ignoreCase = true) ||
             (it.code == "paper_dark" && darkTheme.equals("paper", ignoreCase = true)) ||
-            (it.code == "high_contrast_dark" && darkTheme.equals("high_contrast", ignoreCase = true))
+            (it.code == "high_contrast_dark" && darkTheme.equals("high_contrast", ignoreCase = true)) ||
+            (it.code == "custom_dark" && darkTheme.equals("custom", ignoreCase = true))
     } ?: BuiltInDarkThemes.first()
 
     var activeInputMethod by remember {
@@ -227,24 +231,32 @@ fun SettingsScreen(
 
             // Light Theme Variant
             if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_LIGHT) {
+                val isCustomLight = currentLightThemeDef.code == "custom_light"
                 item {
                     SettingThemePickerRow(
                         title = "Light Theme Palette",
                         selectedThemeName = currentLightThemeDef.name,
                         colorsForTheme = currentLightThemeDef.colors,
-                        onClick = { showLightThemePicker = true }
+                        onClick = { showLightThemePicker = true },
+                        onEditClick = if (isCustomLight && onNavigateToCustomTheme != null) {
+                            { onNavigateToCustomTheme(false) }
+                        } else null
                     )
                 }
             }
 
             // Dark Theme Variant
             if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_DARK) {
+                val isCustomDark = currentDarkThemeDef.code == "custom_dark"
                 item {
                     SettingThemePickerRow(
                         title = "Dark Theme Palette",
                         selectedThemeName = currentDarkThemeDef.name,
                         colorsForTheme = currentDarkThemeDef.colors,
-                        onClick = { showDarkThemePicker = true }
+                        onClick = { showDarkThemePicker = true },
+                        onEditClick = if (isCustomDark && onNavigateToCustomTheme != null) {
+                            { onNavigateToCustomTheme(true) }
+                        } else null
                     )
                 }
             }
@@ -721,10 +733,14 @@ fun SettingsScreen(
         ThemePickerDialog(
             isDark = false,
             currentThemeCode = lightTheme,
+            settingsRepository = settingsRepository,
             onThemeSelected = { newTheme ->
                 lightTheme = newTheme
                 settingsRepository?.theme = newTheme
                 onSettingsChanged()
+            },
+            onEditCustomTheme = {
+                onNavigateToCustomTheme?.invoke(false)
             },
             onDismiss = { showLightThemePicker = false }
         )
@@ -734,10 +750,14 @@ fun SettingsScreen(
         ThemePickerDialog(
             isDark = true,
             currentThemeCode = darkTheme,
+            settingsRepository = settingsRepository,
             onThemeSelected = { newDarkTheme ->
                 darkTheme = newDarkTheme
                 settingsRepository?.darkTheme = newDarkTheme
                 onSettingsChanged()
+            },
+            onEditCustomTheme = {
+                onNavigateToCustomTheme?.invoke(true)
             },
             onDismiss = { showDarkThemePicker = false }
         )
@@ -881,7 +901,8 @@ private fun SettingThemePickerRow(
     title: String,
     selectedThemeName: String,
     colorsForTheme: SudokuColorScheme,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onEditClick: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
 
@@ -914,7 +935,30 @@ private fun SettingThemePickerRow(
                 )
             }
 
-            ThemeSwatchChip(colors = colorsForTheme)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (onEditClick != null) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(colors.surface)
+                            .border(1.dp, colors.cellSelectedBorder, RoundedCornerShape(6.dp))
+                            .clickable(onClick = onEditClick)
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "✎ Edit",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.cellSelectedBorder
+                        )
+                    }
+                }
+                ThemeSwatchChip(colors = colorsForTheme)
+            }
         }
     }
 }

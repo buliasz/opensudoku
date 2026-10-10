@@ -178,7 +178,8 @@ fun SudokuPopupDial(
                                 }
                                 val placed = digitsPlacedCount[digit] ?: 0
                                 val isCompleted = highlightCompletedValues && placed >= 9 && editMode != SudokuEditMode.COLOR
-                                val colorTint = if (editMode == SudokuEditMode.COLOR) getCellTintColor(digit, colors.isDark) else null
+                                val settingsRepo = org.moire.opensudoku.settings.LocalGameSettingsRepository.current
+                                val colorTint = if (editMode == SudokuEditMode.COLOR) getCellTintColor(digit, colors.isDark, settingsRepo) else null
 
                                 DialButton(
                                     digit = digit,

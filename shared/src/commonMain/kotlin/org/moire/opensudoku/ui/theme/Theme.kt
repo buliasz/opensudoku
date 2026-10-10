@@ -20,8 +20,23 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
-fun resolveSudokuColors(darkTheme: Boolean, themeVariant: String = ""): SudokuColorScheme {
+import org.moire.opensudoku.settings.GameSettingsRepository
+import org.moire.opensudoku.settings.LocalGameSettingsRepository
+import org.moire.opensudoku.settings.THEME_CUSTOM_DARK
+import org.moire.opensudoku.settings.THEME_CUSTOM_LIGHT
+
+fun resolveSudokuColors(
+    darkTheme: Boolean,
+    themeVariant: String = "",
+    settingsRepository: GameSettingsRepository? = null
+): SudokuColorScheme {
     val normalized = themeVariant.trim().lowercase()
+    if (normalized == THEME_CUSTOM_LIGHT || normalized == THEME_CUSTOM_DARK || normalized == "custom") {
+        if (settingsRepository != null) {
+            return settingsRepository.getCustomColorScheme(darkTheme)
+        }
+        return if (darkTheme) AmoledSudokuColors else LightSudokuColors
+    }
     return if (darkTheme) {
         when (normalized) {
             "amoled" -> AmoledSudokuColors
@@ -56,9 +71,14 @@ fun resolveSudokuColors(darkTheme: Boolean, themeVariant: String = ""): SudokuCo
 fun OpenSudokuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     themeVariant: String = "opensudoku",
+    settingsRepository: GameSettingsRepository? = null,
     content: @Composable () -> Unit
 ) {
-    val sudokuColors = resolveSudokuColors(darkTheme = darkTheme, themeVariant = themeVariant)
+    val sudokuColors = resolveSudokuColors(
+        darkTheme = darkTheme,
+        themeVariant = themeVariant,
+        settingsRepository = settingsRepository
+    )
     val materialColors = if (darkTheme) {
         darkColorScheme(
             primary = sudokuColors.cellSelectedBorder,
@@ -75,7 +95,10 @@ fun OpenSudokuTheme(
         )
     }
 
-    CompositionLocalProvider(LocalSudokuColors provides sudokuColors) {
+    CompositionLocalProvider(
+        LocalSudokuColors provides sudokuColors,
+        LocalGameSettingsRepository provides settingsRepository
+    ) {
         MaterialTheme(
             colorScheme = materialColors,
             content = content
