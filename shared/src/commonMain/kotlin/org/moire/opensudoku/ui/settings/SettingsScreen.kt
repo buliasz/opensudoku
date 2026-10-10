@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -102,6 +103,15 @@ fun SettingsScreen(
 
     var activeInputMethod by remember {
         mutableStateOf(settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL)
+    }
+    var isControlPanelEnabled by remember {
+        mutableStateOf(settingsRepository?.isControlPanelEnabled ?: true)
+    }
+    var isInsertOnTapEnabled by remember {
+        mutableStateOf(settingsRepository?.isInsertOnTapEnabled ?: true)
+    }
+    var isPopupEnabled by remember {
+        mutableStateOf(settingsRepository?.isPopupEnabled ?: true)
     }
 
     var showTime by remember {
@@ -411,10 +421,80 @@ fun SettingsScreen(
                         InputMethodMode.POPUP_DIAL to "Popup"
                     ),
                     selected = activeInputMethod,
+                    isOptionEnabled = { mode ->
+                        when (mode) {
+                            InputMethodMode.CONTROL_PANEL -> isControlPanelEnabled
+                            InputMethodMode.INSERT_ON_TAP -> isInsertOnTapEnabled
+                            InputMethodMode.POPUP_DIAL -> isPopupEnabled
+                        }
+                    },
                     onSelectedChange = { newMode ->
                         activeInputMethod = newMode
                         settingsRepository?.activeInputMethod = newMode
                         onSettingsChanged()
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Cell-First (Select on cell tap)",
+                    subtitle = "Select cell first, then choose digit from keypad",
+                    checked = isControlPanelEnabled,
+                    enabled = !isControlPanelEnabled || isInsertOnTapEnabled || isPopupEnabled,
+                    onCheckedChange = { checked ->
+                        if (checked || isInsertOnTapEnabled || isPopupEnabled) {
+                            isControlPanelEnabled = checked
+                            settingsRepository?.isControlPanelEnabled = checked
+                            if (!checked && activeInputMethod == InputMethodMode.CONTROL_PANEL) {
+                                val fallback = if (isInsertOnTapEnabled) InputMethodMode.INSERT_ON_TAP else InputMethodMode.POPUP_DIAL
+                                activeInputMethod = fallback
+                                settingsRepository?.activeInputMethod = fallback
+                            }
+                            onSettingsChanged()
+                        }
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Digit-First (Insert on tap)",
+                    subtitle = "Select digit first, then tap cells to fill",
+                    checked = isInsertOnTapEnabled,
+                    enabled = !isInsertOnTapEnabled || isControlPanelEnabled || isPopupEnabled,
+                    onCheckedChange = { checked ->
+                        if (checked || isControlPanelEnabled || isPopupEnabled) {
+                            isInsertOnTapEnabled = checked
+                            settingsRepository?.isInsertOnTapEnabled = checked
+                            if (!checked && activeInputMethod == InputMethodMode.INSERT_ON_TAP) {
+                                val fallback = if (isControlPanelEnabled) InputMethodMode.CONTROL_PANEL else InputMethodMode.POPUP_DIAL
+                                activeInputMethod = fallback
+                                settingsRepository?.activeInputMethod = fallback
+                            }
+                            onSettingsChanged()
+                        }
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Popup (Pop-up on cell tap)",
+                    subtitle = "Tap a cell to open radial/pop-up dial",
+                    checked = isPopupEnabled,
+                    enabled = !isPopupEnabled || isControlPanelEnabled || isInsertOnTapEnabled,
+                    onCheckedChange = { checked ->
+                        if (checked || isControlPanelEnabled || isInsertOnTapEnabled) {
+                            isPopupEnabled = checked
+                            settingsRepository?.isPopupEnabled = checked
+                            if (!checked && activeInputMethod == InputMethodMode.POPUP_DIAL) {
+                                val fallback = if (isControlPanelEnabled) InputMethodMode.CONTROL_PANEL else InputMethodMode.INSERT_ON_TAP
+                                activeInputMethod = fallback
+                                settingsRepository?.activeInputMethod = fallback
+                            }
+                            onSettingsChanged()
+                        }
                     }
                 )
             }
@@ -508,8 +588,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Completion Sound",
-                    subtitle = "Play celebratory chime sound when puzzle is solved",
+                    title = "Sound Effects",
+                    subtitle = "Play audio feedback for mistakes, completed digits, and puzzle completion",
                     checked = bellEnabled,
                     onCheckedChange = { checked ->
                         bellEnabled = checked
@@ -666,6 +746,7 @@ private fun <T> SegmentedPickerRow(
     subtitle: String? = null,
     options: List<Pair<T, String>>,
     selected: T,
+    isOptionEnabled: (T) -> Boolean = { true },
     onSelectedChange: (T) -> Unit
 ) {
     val colors = LocalSudokuColors.current
@@ -701,17 +782,20 @@ private fun <T> SegmentedPickerRow(
         ) {
             for ((value, label) in options) {
                 val isSelected = selected == value
+                val isEnabled = isOptionEnabled(value)
+                val clickModifier = if (isEnabled) Modifier.clickable { onSelectedChange(value) } else Modifier
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(8.dp))
+                        .alpha(if (isEnabled) 1f else 0.4f)
                         .background(if (isSelected) colors.cellSelectedBorder else colors.background)
                         .border(
                             1.dp,
                             if (isSelected) colors.cellSelectedBorder else colors.gridLine,
                             RoundedCornerShape(8.dp)
                         )
-                        .clickable { onSelectedChange(value) }
+                        .then(clickModifier)
                         .padding(vertical = 10.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -732,17 +816,20 @@ private fun SettingSwitchRow(
     title: String,
     subtitle: String,
     checked: Boolean,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val clickModifier = if (enabled) Modifier.clickable { onCheckedChange(!checked) } else Modifier
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(colors.keypadButtonBackground)
-            .clickable { onCheckedChange(!checked) }
+            .then(clickModifier)
             .padding(horizontal = 16.dp, vertical = 12.dp)
+            .alpha(if (enabled) 1f else 0.5f)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -766,6 +853,7 @@ private fun SettingSwitchRow(
 
             Switch(
                 checked = checked,
+                enabled = enabled,
                 onCheckedChange = onCheckedChange
             )
         }

@@ -22,6 +22,14 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
+import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.InputMethodMode
@@ -76,7 +84,16 @@ class SudokuGameState(
         pendingOverwrite = null
     }
 
+    var solvabilityAlertMessage by mutableStateOf<String?>(null)
+
     init {
+        val count = game.board.solutionCount
+        if (count == 0) {
+            solvabilityAlertMessage = "This puzzle has no solution."
+        } else if (count > 1) {
+            solvabilityAlertMessage = "This puzzle has multiple solutions."
+        }
+
         if (game.state == SudokuGame.GAME_STATE_NOT_STARTED) {
             game.start()
         } else if (game.state == SudokuGame.GAME_STATE_PLAYING) {
@@ -112,6 +129,13 @@ class SudokuGameState(
         get() {
             boardVersion
             return game.hasUndoCheckpoint()
+        }
+
+    val hasMistakes: Boolean
+        get() {
+            boardVersion
+            game.board.solutionCount // Ensure cell solutions are loaded
+            return game.board.hasMistakes
         }
 
     val givensCount: Int
@@ -245,9 +269,12 @@ class SudokuGameState(
         }
     }
 
-    fun cycleInputMethod(): InputMethodMode {
+    fun cycleInputMethod(allowed: List<InputMethodMode> = InputMethodMode.entries): InputMethodMode {
         pendingOverwrite = null
-        inputMethod = inputMethod.next()
+        val list = if (allowed.isNotEmpty()) allowed else InputMethodMode.entries
+        val currentIndex = list.indexOf(inputMethod)
+        val nextIndex = if (currentIndex >= 0) (currentIndex + 1) % list.size else 0
+        inputMethod = list[nextIndex]
         selectedKeypadDigit = 0
         if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
             val cell = selectedCell
@@ -461,6 +488,22 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
+    fun clearAllColors() {
+        clearHintHighlights()
+        game.clearAllColorsManual()
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    fun clearAllValues() {
+        pendingOverwrite = null
+        clearHintHighlights()
+        game.clearAllValuesManual()
+        boardVersion++
+        isCompleted = game.board.isSolved
+        onStateChanged?.invoke()
+    }
+
     fun fillInValidMarks() {
         clearHintHighlights()
         game.fillInMarksManual()
@@ -484,6 +527,10 @@ class SudokuGameState(
     fun undoToCheckpoint() {
         clearHintHighlights()
         game.undoToCheckpoint()
+        game.lastCommandCell?.let {
+            selectedRow = it.rowIndex
+            selectedCol = it.columnIndex
+        }
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()
@@ -492,6 +539,10 @@ class SudokuGameState(
     fun undoToBeforeMistake() {
         clearHintHighlights()
         game.undoToBeforeMistake()
+        game.lastCommandCell?.let {
+            selectedRow = it.rowIndex
+            selectedCol = it.columnIndex
+        }
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()
@@ -517,5 +568,90 @@ class SudokuGameState(
 
     fun restart() {
         reset()
+    }
+
+    var blinkingDigit by mutableStateOf(0)
+        private set
+
+    suspend fun blinkDigit(digit: Int) {
+        repeat(2) {
+            blinkingDigit = digit
+            delay(200)
+            blinkingDigit = 0
+            delay(200)
+        }
+    }
+
+    fun moveCellSelection(dx: Int, dy: Int): Boolean {
+        val currentRow = if (selectedRow in 0..8) selectedRow else 0
+        val currentCol = if (selectedCol in 0..8) selectedCol else 0
+        val newRow = (currentRow + dy).coerceIn(0, 8)
+        val newCol = (currentCol + dx).coerceIn(0, 8)
+        if (newRow != selectedRow || newCol != selectedCol) {
+            selectedRow = newRow
+            selectedCol = newCol
+            return true
+        }
+        return false
+    }
+
+    fun handleKeyEvent(keyEvent: KeyEvent): Boolean {
+        if (keyEvent.type != KeyEventType.KeyDown) return false
+        when (keyEvent.key) {
+            Key.DirectionUp -> return moveCellSelection(0, -1)
+            Key.DirectionDown -> return moveCellSelection(0, 1)
+            Key.DirectionLeft -> return moveCellSelection(-1, 0)
+            Key.DirectionRight -> return moveCellSelection(1, 0)
+            Key.Zero,
+            Key.NumPad0,
+            Key.Spacebar,
+            Key.Backspace,
+            Key.Delete -> {
+                val cell = selectedCell ?: return false
+                if (!cell.isEditable && !game.board.isEditMode) return false
+                if (keyEvent.isAltPressed) {
+                    clearPrimaryMarks()
+                } else if (keyEvent.isShiftPressed) {
+                    clearSecondaryMarks()
+                } else {
+                    eraseSelectedCell()
+                }
+                return true
+            }
+            else -> {}
+        }
+        val digit = when (keyEvent.key) {
+            Key.One, Key.NumPad1 -> 1
+            Key.Two, Key.NumPad2 -> 2
+            Key.Three, Key.NumPad3 -> 3
+            Key.Four, Key.NumPad4 -> 4
+            Key.Five, Key.NumPad5 -> 5
+            Key.Six, Key.NumPad6 -> 6
+            Key.Seven, Key.NumPad7 -> 7
+            Key.Eight, Key.NumPad8 -> 8
+            Key.Nine, Key.NumPad9 -> 9
+            else -> null
+        }
+        if (digit != null) {
+            val cell = selectedCell ?: return false
+            if (!cell.isEditable && !game.board.isEditMode) return false
+            if (keyEvent.isAltPressed) {
+                val newMarks = cell.primaryMarks.toggleNumber(digit)
+                game.setCellPrimaryMarks(cell, newMarks, true)
+                boardVersion++
+                onStateChanged?.invoke()
+                return true
+            } else if (keyEvent.isShiftPressed) {
+                val newMarks = cell.secondaryMarks.toggleNumber(digit)
+                game.setCellSecondaryMarks(cell, newMarks, true)
+                boardVersion++
+                onStateChanged?.invoke()
+                return true
+            } else {
+                inputDigit(digit)
+                return true
+            }
+        }
+        return false
     }
 }

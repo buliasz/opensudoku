@@ -56,6 +56,14 @@ class IosPlatformFeedback : PlatformFeedback {
     override fun playCompletionSound() {
         AudioServicesPlaySystemSound(1025u)
     }
+
+    override fun playDigitFinishedSound() {
+        AudioServicesPlaySystemSound(1057u)
+    }
+
+    override fun playErrorSound() {
+        AudioServicesPlaySystemSound(1053u)
+    }
 }
 
 private val iosFeedbackInstance = IosPlatformFeedback()

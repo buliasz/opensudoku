@@ -19,6 +19,14 @@ class AndroidPlatformFeedback : PlatformFeedback {
     override fun playCompletionSound() {
         // Android fallback / no-op
     }
+
+    override fun playDigitFinishedSound() {
+        // Android fallback / no-op
+    }
+
+    override fun playErrorSound() {
+        // Android fallback / no-op
+    }
 }
 
 private val androidFeedbackInstance = AndroidPlatformFeedback()

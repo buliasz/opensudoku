@@ -714,4 +714,125 @@ class SudokuGameStateTest {
         gameState.pendingOverwrite.shouldBeNull()
         game.board.getCell(0, 0).value shouldBe 0
     }
+
+    @Test
+    fun testCycleInputMethodWithEnabledList() {
+        val enabledList = listOf(
+            org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL,
+            org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        )
+        gameState.inputMethod shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+        gameState.cycleInputMethod(enabledList) shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        gameState.cycleInputMethod(enabledList) shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+    }
+
+    @Test
+    fun testClearAllColors() {
+        gameState.selectCell(0, 0)
+        gameState.setCellColor(1)
+        gameState.selectCell(0, 3)
+        gameState.setCellColor(2)
+        game.board.getCell(0, 0).color shouldBe 1
+        game.board.getCell(0, 3).color shouldBe 2
+
+        gameState.clearAllColors()
+        game.board.getCell(0, 0).color shouldBe 0
+        game.board.getCell(0, 3).color shouldBe 0
+    }
+
+    @Test
+    fun testMoveCellSelection() {
+        gameState.selectCell(4, 4)
+        gameState.moveCellSelection(0, -1) shouldBe true
+        gameState.selectedRow shouldBe 3
+        gameState.selectedCol shouldBe 4
+
+        gameState.moveCellSelection(1, 0) shouldBe true
+        gameState.selectedRow shouldBe 3
+        gameState.selectedCol shouldBe 5
+
+        // Clamp to top-left
+        gameState.selectCell(0, 0)
+        gameState.moveCellSelection(-1, 0) shouldBe false
+        gameState.selectedCol shouldBe 0
+        gameState.moveCellSelection(0, -1) shouldBe false
+        gameState.selectedRow shouldBe 0
+    }
+
+    @Test
+    fun testHasMistakesAndUndoFocus() {
+        game.board.solutionCount
+        val solution = game.board.getCell(0, 0).solution
+        val wrongDigit = if (solution == 1) 2 else 1
+
+        gameState.hasMistakes shouldBe false
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(wrongDigit)
+
+        gameState.hasMistakes shouldBe true
+
+        gameState.undoToBeforeMistake()
+        gameState.hasMistakes shouldBe false
+        game.board.getCell(0, 0).value shouldBe 0
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 0
+    }
+
+    @Test
+    fun testSolvabilityAlertMessage() {
+        // Solvable puzzle has no alert
+        gameState.solvabilityAlertMessage.shouldBeNull()
+
+        // Multiple solutions board (e.g. empty board)
+        val multipleSolBoard = SudokuBoard.createEmpty(false)
+        val multipleSolGame = SudokuGame(multipleSolBoard)
+        val multipleSolState = SudokuGameState(multipleSolGame)
+        multipleSolState.solvabilityAlertMessage shouldBe "This puzzle has multiple solutions."
+
+        // Unsolvable board has 0 solutions (contradicting clues)
+        val unsolvableBoard = SudokuBoard.createEmpty(false)
+        unsolvableBoard.getCell(0, 0).apply {
+            value = 1
+            isEditable = false
+        }
+        unsolvableBoard.getCell(0, 1).apply {
+            value = 1
+            isEditable = false
+        }
+        val unsolvableGame = SudokuGame(unsolvableBoard)
+        val unsolvableState = SudokuGameState(unsolvableGame)
+        unsolvableState.solvabilityAlertMessage shouldBe "This puzzle has no solution."
+    }
+
+    @Test
+    fun testClearAllValuesAndUndo() {
+        val board = SudokuBoard.createEmpty(false)
+        // Set a clue cell (non-editable)
+        board.getCell(0, 0).apply {
+            value = 5
+            isEditable = false
+        }
+        // Set an editable cell
+        board.getCell(0, 1).apply {
+            value = 0
+            isEditable = true
+        }
+        val game = SudokuGame(board)
+        val state = SudokuGameState(game)
+
+        state.selectCell(0, 1)
+        state.inputDigit(9)
+        board.getCell(0, 1).value shouldBe 9
+
+        // Clear all values
+        state.clearAllValues()
+        // Non-editable clue remains intact
+        board.getCell(0, 0).value shouldBe 5
+        // Editable cell is cleared
+        board.getCell(0, 1).value shouldBe 0
+
+        // Undo restores the value
+        state.undo()
+        board.getCell(0, 1).value shouldBe 9
+    }
 }

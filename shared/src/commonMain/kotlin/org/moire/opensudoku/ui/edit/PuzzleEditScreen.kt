@@ -386,6 +386,7 @@ fun PuzzleEditScreen(
                 showDigitCount = true,
                 selectedCell = currentSelectedCell,
                 boardVersion = boardVersion,
+                isEditMode = true,
                 onDigitClicked = { digit ->
                     if (selectedRow in 0..8 && selectedCol in 0..8) {
                         val cell = game.board.getCell(selectedRow, selectedCol)

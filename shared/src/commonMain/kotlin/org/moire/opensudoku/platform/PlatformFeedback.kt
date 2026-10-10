@@ -23,6 +23,8 @@ enum class HapticFeedbackType {
 interface PlatformFeedback {
     fun playHaptic(type: HapticFeedbackType)
     fun playCompletionSound()
+    fun playDigitFinishedSound()
+    fun playErrorSound()
 }
 
 expect fun getPlatformFeedback(): PlatformFeedback
