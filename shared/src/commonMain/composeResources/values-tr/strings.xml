@@ -12,9 +12,9 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="edit_puzzle">Sudoku\'yu düzenle</string>
+    <string name="edit_puzzle">Sudoku'yu düzenle</string>
     <string name="version">Open Sudoku v.%s</string>
-    <string name="current_developers_label">Open Sudoku Yazarı (v.4\'ten beri)</string>
+    <string name="current_developers_label">Open Sudoku Yazarı (v.4'ten beri)</string>
     <string name="old_developers_label">Önceki Yazarlar</string>
     <string name="localization_contributors_label">Yerelleştirmeye Katkıda Bulunanlar</string>
     <string name="close">Kapat</string>
@@ -86,8 +86,8 @@
     <string name="im_popup_hint">Şu anda <i>Açılır Pencere</i> giriş kipindesiniz. İçeriğini düzenlemek için dokunarak herhangi bir hücreyi seçin. Sağ alt köşedeki düğmeye dikkat edin. Bu düğmeyi kullanarak başka bir giriş kipine geçebilirsiniz.</string>
     <string name="im_insert_on_tap_hint">Şu anda <i>Hücreye dokunarak ekle</i> kipindesiniz. Öncelikle, üzerine basarak herhangi bir tuşu seçin. Ardından, seçili tuşu uygulamak istediğiniz hücrelere dokunmanız yeterlidir. Hücredeki not işaretlerini düzenlemek için not düğmesine basın.</string>
     <string name="im_select_on_tap_hint">Şu anda <i>Hücreye dokunarak seç</i> giriş kipindesiniz. Düğmeler standart bir klavye işlevi görür. Önce bir hücreye dokunarak onu seçmeli, ardından seçili hücreyi düzenlemek için ilgili düğmeye basmalısınız. Hücredeki not işaretlerini düzenlemek için not düğmesine basın.</string>
-    <string name="im_disable_modes_hint">Lütfen tüm giriş kiplerini kullanmak zorunda olmadığınızı unutmayın. Oyun ayarlarından herhangi birini devre dışı bırakabilirsiniz. Oyunu kontrol etmek için klavyeyi ve iztopu\'nu(trackball) da kullanabilirsiniz. Klavyeyi kullanarak not girmek istiyorsanız, Alt (birincil) veya Shift (ikincil, etkinse) ile birlikte bir rakama basın.</string>
-    <string name="help_text"><b>Klavye Kontrolleri</b> İstediğiniz hücreye gitmek için iztopu\'nu(trackball) kullanın ve ardından değeri girmek için klavyede bir rakama basın. Hücrenin notunu düzenlemek istiyorsanız, Alt (birincil işaretler) veya Shift (ikincil, etkinse) ile birlikte sayıya basın.\n<b>Giriş Kipleri</b> Ekranın sağ alt köşesindeki düğmeyi kullanarak çeşitli giriş kipleri arasında geçiş yapabilirsiniz. Ayrıca oyun ayarlarında herhangi bir giriş kipini devre dışı bırakabilirsiniz, bu durumda oyun sırasında gizlenecektir.\n<b>Açılır Pencere Giriş Kipi</b> Hücreye dokunduğunuzda bir açılır pencere iletişim kutusu gösterilir. Hücrenin içeriğini iletişim kutusunu kullanarak düzenleyebilirsiniz.\n<b>Hücreye Dokunarak Ekleme Kipi</b> Herhangi bir tuşa basarak seçin, ardından seçilen sayının eklenmesini istediğiniz hücreye dokunun.\n<b>Hücreye Dokunarak Seçme Kipi</b> Düğmeler standart bir sayısal klavye gibi davranır.\nHerhangi bir kipte, hücrenin kalem işareti düzenlemesini açıp kapatmak için kalem işaretleri düğmesine basın.</string>
+    <string name="im_disable_modes_hint">Lütfen tüm giriş kiplerini kullanmak zorunda olmadığınızı unutmayın. Oyun ayarlarından herhangi birini devre dışı bırakabilirsiniz. Oyunu kontrol etmek için klavyeyi ve iztopu'nu(trackball) da kullanabilirsiniz. Klavyeyi kullanarak not girmek istiyorsanız, Alt (birincil) veya Shift (ikincil, etkinse) ile birlikte bir rakama basın.</string>
+    <string name="help_text"><b>Klavye Kontrolleri</b> İstediğiniz hücreye gitmek için iztopu'nu(trackball) kullanın ve ardından değeri girmek için klavyede bir rakama basın. Hücrenin notunu düzenlemek istiyorsanız, Alt (birincil işaretler) veya Shift (ikincil, etkinse) ile birlikte sayıya basın.\n<b>Giriş Kipleri</b> Ekranın sağ alt köşesindeki düğmeyi kullanarak çeşitli giriş kipleri arasında geçiş yapabilirsiniz. Ayrıca oyun ayarlarında herhangi bir giriş kipini devre dışı bırakabilirsiniz, bu durumda oyun sırasında gizlenecektir.\n<b>Açılır Pencere Giriş Kipi</b> Hücreye dokunduğunuzda bir açılır pencere iletişim kutusu gösterilir. Hücrenin içeriğini iletişim kutusunu kullanarak düzenleyebilirsiniz.\n<b>Hücreye Dokunarak Ekleme Kipi</b> Herhangi bir tuşa basarak seçin, ardından seçilen sayının eklenmesini istediğiniz hücreye dokunun.\n<b>Hücreye Dokunarak Seçme Kipi</b> Düğmeler standart bir sayısal klavye gibi davranır.\nHerhangi bir kipte, hücrenin kalem işareti düzenlemesini açıp kapatmak için kalem işaretleri düğmesine basın.</string>
     <string name="game">Diğer Oyun Seçenekleri</string>
     <string name="show_hints">Başlangıç ipuçları</string>
     <string name="show_hints_summary">Öğretici ipuçlarını gösterir.</string>
@@ -127,7 +127,7 @@
     <string name="what_is_new">Son değişiklikler</string>
     <string name="enable_double_marks">Çift Notlar</string>
     <string name="enable_double_marks_summary">İki tür not oluşturmanıza olanak tanır: Merkezî (birincil) ve ikincil (Köşe veya Konumsal).</string>
-    <string name="fill_in_valid_marks_summary">\"Geçerli birincil işaretleri doldur\" menü öğesi, birincil notlara yalnızca geçerli değerleri dolduracaktır.</string>
+    <string name="fill_in_valid_marks_summary">"Geçerli birincil işaretleri doldur" menü öğesi, birincil notlara yalnızca geçerli değerleri dolduracaktır.</string>
     <string name="set_checkpoint">Kontrol noktası belirle</string>
     <string name="undo_to_checkpoint">Kontrol noktasına geri dön</string>
     <string name="undo_to_checkpoint_confirm">Son kontrol noktasından bu yana yapılan tüm işlemleri geri almak istediğinizden emin misiniz?</string>
@@ -135,7 +135,7 @@
     <string name="highlight_similar_cells_summary">Seçilen hücreyle aynı değere sahip hücreleri vurgula.</string>
     <string name="contributors_label">Diğer Kod Katkıcıları</string>
     <string name="bidirectional_selection">Çift yönlü seçim</string>
-    <string name="bidirectional_selection_summary">\'Hücreye dokunarak ekle\' giriş kipinde, düzenlenemeyen bir hücreye dokunulduğunda hücrenin değer düğmesi otomatik olarak seçilir.</string>
+    <string name="bidirectional_selection_summary">'Hücreye dokunarak ekle' giriş kipinde, düzenlenemeyen bir hücreye dokunulduğunda hücrenin değer düğmesi otomatik olarak seçilir.</string>
     <string name="theme_paper">Kâğıt</string>
     <string name="theme_graph_paper">Grafik Kâğıdı</string>
     <string name="theme_light">Aydınlık</string>
@@ -145,7 +145,7 @@
     <string name="theme_inverted_high_contrast">Ters Çevrilmiş Yüksek Kontrast</string>
     <string name="theme_custom_dark">Özel Koyu</string>
     <string name="light_theme_colors_title">Aydınlık Tema Renkleri</string>
-    <string name="custom_theme_disabled_summary">Bu bölümü etkinleştirmek için yukarıdaki \"Tema\" ayarlarında \"Özel Tema\"yı seçin.</string>
+    <string name="custom_theme_disabled_summary">Bu bölümü etkinleştirmek için yukarıdaki "Tema" ayarlarında "Özel Tema"yı seçin.</string>
     <string name="cell_border">Hücre kenarı</string>
     <string name="box_border">Kutu kenarı</string>
     <string name="cell_value_title">Hücre değeri</string>
@@ -199,7 +199,7 @@
     <string name="invalid_mime_type">Geçersiz MIME türü, lütfen pano içeriğinizi kontrol edin</string>
     <string name="reset_all_puzzles">Tümünü sıfırla</string>
     <string name="reset_all_puzzles_confirm">Bu klasördeki tüm bulmacaları sıfırlamak istediğinizden emin misiniz?</string>
-    <string name="fill_all_marks">1\'den 9\'a kadar olan aralıktaki ilk notları doldur.</string>
+    <string name="fill_all_marks">1'den 9'a kadar olan aralıktaki ilk notları doldur.</string>
     <string name="ui_mode_title">Arayüz Kipi</string>
     <string name="dark_mode_light">Aydınlık kip</string>
     <string name="dark_mode_dark">Koyu kip</string>
@@ -209,7 +209,7 @@
     <string name="pref_border_title">Hücre kenarları</string>
     <string name="pref_border_summary">Hücrelerin ve 3x3 kutuların etrafındaki kenar renkleri.</string>
     <string name="pref_touched_title">Dokunulan hücreler</string>
-    <string name="pref_touched_summary">\"Seçim çapraz\" hücreleri.</string>
+    <string name="pref_touched_summary">"Seçim çapraz" hücreleri.</string>
     <string name="pref_selected_title">Seçilen hücre</string>
     <string name="pref_selected_summary">Seçilen hücrenin odak göstergesi</string>
     <string name="pref_highlighted_title">Vurgulanmış</string>
@@ -276,7 +276,7 @@
     <string name="experimental_features_summary">Henüz tam olarak test edilmemiş veya geliştirilme aşamasında olan deneysel özellikleri etkinleştirir</string>
     <string name="scan_puzzle_with_camera">Bulmacayı kamerayla tara</string>
     <string name="puzzle_info">Bulmaca bilgisi</string>
-    <string name="playing_random_puzzle_toast">%s klasöründeki bulmaca oynatılıyor. Ayrıntılar için \'Bulmaca bilgisi\' seçeneğini kontrol edin.</string>
+    <string name="playing_random_puzzle_toast">%s klasöründeki bulmaca oynatılıyor. Ayrıntılar için 'Bulmaca bilgisi' seçeneğini kontrol edin.</string>
     <plurals name="puzzle_processed_status">
         <item quantity="one">İşlenen bulmaca sayısı %s.</item>
         <item quantity="other">İşlenen bulmaca sayısı %s.</item>
@@ -291,7 +291,7 @@
     <string name="primary_color_title">Ana renk</string>
     <string name="select_primary_color">Ana rengi seçin</string>
     <string name="primary_color_summary">Menüler, düğmeler vb. için ana rengi seçin.</string>
-    <string name="primary_color_explanation">Android\'in sınırlamaları nedeniyle bu renk yalnızca uygulama tarafından önceden tanımlanmış renk temalarından seçilebilir.</string>
+    <string name="primary_color_explanation">Android'in sınırlamaları nedeniyle bu renk yalnızca uygulama tarafından önceden tanımlanmış renk temalarından seçilebilir.</string>
     <string name="overwrite_confirmation">Bu hücrede zaten bir değer var. Mevcut değeri değiştirmek ister misiniz?</string>
     <string name="no_mistakes_found">Bulmaca hâlâ çözülebilir, hiçbir hata bulunmadı.</string>
     <string name="show_mistake_counter_summary">Bulmacayı çözerken yapılan yanlış girişlerin ve gösterilen ipuçlarının sayısını gösterir.</string>
@@ -303,9 +303,9 @@
     <string name="custom">Özel</string>
     <string name="pencil_marks_background">Not arka planı</string>
     <string name="app_features">Özellikler:\n- Reklamsız\n- Bulmacalar internetten indirilebilir, elle girilebilir veya projenin ana sayfasında oluşturulabilir\n- Oyun istatistikleri (harcanan süre, hatalar)\n- Çoklu strateji önerileriyle sonraki adım ipuçları\n- Dosyaya içe ve dışa aktarma\n- Özel tema düzenleyici dahil görsel temalar\n- Çeşitli giriş kipleri (parmak dostu sayısal tuş takımı, açılır pencere, klavye vb.)\n- Çift kalem işaretleri\n…ve çok daha fazlası.</string>
-    <string name="changes_in_v4_5">- Bulmaca zorluk derecelendirme fonksiyonu eklendi [Rainer Popella]\n- Temalar işlevi yeniden uygulandı [Bart Uliasz]\n- Kalem izlerinin görünümü ve davranışı yeniden düzenlendi [Bart Uliasz]\n- Yeni \"İpucu\" stratejileri (Basit Boyama Türü 1 ve 2, X-Zinciri, XY-Zinciri) [Rainer Popella]\n- Mevcut \"İpucu\" stratejilerinde iyileştirmeler yapıldı [Rainer Popella]\n- Bulmaca istatistiklerine ipucu kullanımı eklendi [Bart Uliasz, Rainer Popella]\n- Rastgele bulmaca düğmesine tıklandığında filtre seçme seçeneği eklendi [Bart Uliasz]\n- Görsel klavye iyileştirmeleri ve düzeltmeleri [Bart Uliasz]\n- Birçok hata düzeltmesi ve iyileştirme [Bart Uliasz, Rainer Popella]\n- Arapçaya yeni çeviri! [E2EEAES256]\n- Galiçyaca diline yeni çeviri! [José M.]\n- Çeviri güncellemeleri [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
+    <string name="changes_in_v4_5">- Bulmaca zorluk derecelendirme fonksiyonu eklendi [Rainer Popella]\n- Temalar işlevi yeniden uygulandı [Bart Uliasz]\n- Kalem izlerinin görünümü ve davranışı yeniden düzenlendi [Bart Uliasz]\n- Yeni "İpucu" stratejileri (Basit Boyama Türü 1 ve 2, X-Zinciri, XY-Zinciri) [Rainer Popella]\n- Mevcut "İpucu" stratejilerinde iyileştirmeler yapıldı [Rainer Popella]\n- Bulmaca istatistiklerine ipucu kullanımı eklendi [Bart Uliasz, Rainer Popella]\n- Rastgele bulmaca düğmesine tıklandığında filtre seçme seçeneği eklendi [Bart Uliasz]\n- Görsel klavye iyileştirmeleri ve düzeltmeleri [Bart Uliasz]\n- Birçok hata düzeltmesi ve iyileştirme [Bart Uliasz, Rainer Popella]\n- Arapçaya yeni çeviri! [E2EEAES256]\n- Galiçyaca diline yeni çeviri! [José M.]\n- Çeviri güncellemeleri [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
     <string name="changes_in_v4_11_1">- Play Console gereksinimleri için uçtan uca düzen güncellemeleri [Bart Uliasz]\n- Çeviri güncellemeleri [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_10_0">- Geçersiz işaretleri net bir şekilde vurgulamak için yeni \'Kalem işaretlerini doğrula\' özelliği eklendi [Bart Uliasz]\n- Çoklu yatay görünürlük sorunları düzeltildi (klavye ve tuş takımı) [Bart Uliasz]\n- Kenardan kenara uyumluluk iyileştirildi ve kullanıcı arayüzü çakışmaları giderildi [Bart Uliasz]\n- Özel temalarda tema seçimi arayüzü ve birincil renk önizlemesi iyileştirildi [Bart Uliasz]\n- Toplu geri alma işlemleri sırasında Uygulama Yanıt Vermiyor sorunları düzeltildi [Bart Uliasz]\n- Performans optimizasyonları [Bart Uliasz]\n- Çeviri güncellemeleri [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v4_10_0">- Geçersiz işaretleri net bir şekilde vurgulamak için yeni 'Kalem işaretlerini doğrula' özelliği eklendi [Bart Uliasz]\n- Çoklu yatay görünürlük sorunları düzeltildi (klavye ve tuş takımı) [Bart Uliasz]\n- Kenardan kenara uyumluluk iyileştirildi ve kullanıcı arayüzü çakışmaları giderildi [Bart Uliasz]\n- Özel temalarda tema seçimi arayüzü ve birincil renk önizlemesi iyileştirildi [Bart Uliasz]\n- Toplu geri alma işlemleri sırasında Uygulama Yanıt Vermiyor sorunları düzeltildi [Bart Uliasz]\n- Performans optimizasyonları [Bart Uliasz]\n- Çeviri güncellemeleri [Bart Uliasz, Michalis, hamburger2048]</string>
     <string name="single_pencil_marks">Tek not</string>
     <string name="double_pencil_marks_with_corner">Köşelerde çift işaretler, ikincil işaretler</string>
     <string name="double_pencil_marks_with_positional">Çift işaretler, ikincil konumlu</string>
