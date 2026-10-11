@@ -61,4 +61,40 @@ class NavigationControllerTest {
         nav.currentScreen shouldBe Screen.Title
         nav.backStack.size shouldBe 1
     }
+
+    @Test
+    fun testPlayToSettingsAndBackStackPreservation() {
+        val nav = NavigationController(Screen.Title)
+        nav.navigateTo(Screen.PuzzleList(1L, "Easy"))
+        nav.navigateTo(Screen.Play(10L))
+
+        // On play screen
+        nav.currentScreen shouldBe Screen.Play(10L)
+        nav.backStack.any { it is Screen.Play } shouldBe true
+
+        // Navigate to Settings from Play
+        nav.navigateTo(Screen.Settings)
+        nav.currentScreen shouldBe Screen.Settings
+        nav.backStack.any { it is Screen.Play } shouldBe true
+
+        // Navigate to CustomTheme from Settings
+        nav.navigateTo(Screen.CustomTheme(isDark = false))
+        nav.currentScreen shouldBe Screen.CustomTheme(isDark = false)
+        nav.backStack.any { it is Screen.Play } shouldBe true
+
+        // Back to Settings
+        nav.popBackStack() shouldBe true
+        nav.currentScreen shouldBe Screen.Settings
+        nav.backStack.any { it is Screen.Play } shouldBe true
+
+        // Back to Play
+        nav.popBackStack() shouldBe true
+        nav.currentScreen shouldBe Screen.Play(10L)
+        nav.backStack.any { it is Screen.Play } shouldBe true
+
+        // Exit Play screen back to PuzzleList
+        nav.popBackStack() shouldBe true
+        nav.currentScreen shouldBe Screen.PuzzleList(1L, "Easy")
+        nav.backStack.none { it is Screen.Play } shouldBe true
+    }
 }
