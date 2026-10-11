@@ -19,6 +19,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.LocalGameSettingsRepository
@@ -72,27 +73,32 @@ fun OpenSudokuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     themeVariant: String = "opensudoku",
     settingsRepository: GameSettingsRepository? = null,
+    settingsVersion: Int = 0,
     content: @Composable () -> Unit
 ) {
-    val sudokuColors = resolveSudokuColors(
-        darkTheme = darkTheme,
-        themeVariant = themeVariant,
-        settingsRepository = settingsRepository
-    )
-    val materialColors = if (darkTheme) {
-        darkColorScheme(
-            primary = sudokuColors.cellSelectedBorder,
-            background = sudokuColors.background,
-            surface = sudokuColors.surface,
-            error = sudokuColors.textInvalid
+    val sudokuColors = remember(darkTheme, themeVariant, settingsRepository, settingsVersion) {
+        resolveSudokuColors(
+            darkTheme = darkTheme,
+            themeVariant = themeVariant,
+            settingsRepository = settingsRepository
         )
-    } else {
-        lightColorScheme(
-            primary = sudokuColors.cellSelectedBorder,
-            background = sudokuColors.background,
-            surface = sudokuColors.surface,
-            error = sudokuColors.textInvalid
-        )
+    }
+    val materialColors = remember(darkTheme, sudokuColors) {
+        if (darkTheme) {
+            darkColorScheme(
+                primary = sudokuColors.cellSelectedBorder,
+                background = sudokuColors.background,
+                surface = sudokuColors.surface,
+                error = sudokuColors.textInvalid
+            )
+        } else {
+            lightColorScheme(
+                primary = sudokuColors.cellSelectedBorder,
+                background = sudokuColors.background,
+                surface = sudokuColors.surface,
+                error = sudokuColors.textInvalid
+            )
+        }
     }
 
     CompositionLocalProvider(

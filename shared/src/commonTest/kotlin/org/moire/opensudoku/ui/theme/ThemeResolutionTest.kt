@@ -141,14 +141,19 @@ class ThemeResolutionTest {
 
         // Overriding a custom color reflects in resolved scheme
         val newInvalidColor = Color(0xFFFF5722)
+        val customMarksBg = Color(0xFF9C27B0)
         repo.setCustomColor(isDark = false, "TextError", newInvalidColor)
+        repo.setCustomColor(isDark = false, "HighlightedMarksBackground", customMarksBg)
         val updatedLight = resolveSudokuColors(darkTheme = false, themeVariant = "custom_light", settingsRepository = repo)
         updatedLight.textInvalid shouldBe newInvalidColor
+        updatedLight.pencilMarksBackground shouldBe customMarksBg
+        updatedLight.activeModeBackground shouldBe LightSudokuColors.activeModeBackground
 
         // Reset restores base theme colors
         repo.resetCustomTheme(isDark = false)
         val resetLight = resolveSudokuColors(darkTheme = false, themeVariant = "custom_light", settingsRepository = repo)
         resetLight.textInvalid shouldBe LightSudokuColors.textInvalid
+        resetLight.pencilMarksBackground shouldBe LightSudokuColors.pencilMarksBackground
     }
 
     @Test

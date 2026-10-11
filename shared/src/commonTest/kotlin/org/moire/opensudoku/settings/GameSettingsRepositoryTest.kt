@@ -165,6 +165,18 @@ class GameSettingsRepositoryTest {
         val repoPaper = GameSettingsRepository(paperSettings)
         repoPaper.theme shouldBe "paper"
         repoPaper.uiMode shouldBe "light"
+
+        val customLightSettings = MapSettings()
+        customLightSettings.putString("theme", "custom_light")
+        val repoCustomLight = GameSettingsRepository(customLightSettings)
+        repoCustomLight.theme shouldBe "custom_light"
+        repoCustomLight.uiMode shouldBe "light"
+
+        val customDarkSettings = MapSettings()
+        customDarkSettings.putString("theme", "custom_dark")
+        val repoCustomDark = GameSettingsRepository(customDarkSettings)
+        repoCustomDark.darkTheme shouldBe "custom_dark"
+        repoCustomDark.uiMode shouldBe "dark"
     }
 
     @Test

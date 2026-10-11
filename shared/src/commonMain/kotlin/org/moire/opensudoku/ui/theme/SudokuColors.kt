@@ -41,6 +41,7 @@ data class SudokuColorScheme(
     val keypadButtonBackground: Color,
     val keypadButtonContent: Color,
     val activeModeBackground: Color,
+    val pencilMarksBackground: Color = activeModeBackground,
     val isDark: Boolean
 )
 

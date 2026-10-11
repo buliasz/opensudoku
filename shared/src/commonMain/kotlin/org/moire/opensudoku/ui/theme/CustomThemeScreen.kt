@@ -596,9 +596,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                 onClick = { onColorItemClicked(ColorPreferenceItem("Highlighted Pencil Marks Text", "HighlightedMarksText")) }
             )
             ColorSettingRow(
-                title = "Keypad Active Mode Background",
-                color = settingsRepository?.getCustomColor(isDark, "HighlightedMarksBackground", currentScheme.activeModeBackground) ?: currentScheme.activeModeBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Active Mode Background", "HighlightedMarksBackground")) }
+                title = "Pencil Marks Background",
+                color = settingsRepository?.getCustomColor(isDark, "HighlightedMarksBackground", currentScheme.pencilMarksBackground) ?: currentScheme.pencilMarksBackground,
+                onClick = { onColorItemClicked(ColorPreferenceItem("Pencil Marks Background", "HighlightedMarksBackground", allowAlpha = true)) }
             )
         }
     }
@@ -792,7 +792,7 @@ private fun getFallbackColorForSuffix(suffix: String, fallback: SudokuColorSchem
         "HighlightedText" -> fallback.textHighlighted
         "HighlightedBackground" -> fallback.cellHighlightedBackground
         "HighlightedMarksText" -> fallback.textMarkHighlighted
-        "HighlightedMarksBackground" -> fallback.activeModeBackground
+        "HighlightedMarksBackground" -> fallback.pencilMarksBackground
         "TextError" -> fallback.textInvalid
         "BackgroundError" -> fallback.cellInvalidBackground
         "EvenText" -> fallback.textValue

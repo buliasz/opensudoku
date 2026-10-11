@@ -213,7 +213,8 @@ fun OpenSudokuApp(
     OpenSudokuTheme(
         darkTheme = isDark,
         themeVariant = themeVariant,
-        settingsRepository = settingsRepository
+        settingsRepository = settingsRepository,
+        settingsVersion = settingsVersion
     ) {
         when (val screen = navController.currentScreen) {
             is Screen.Title -> {

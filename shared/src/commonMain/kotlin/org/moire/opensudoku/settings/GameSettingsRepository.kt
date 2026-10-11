@@ -129,6 +129,14 @@ class GameSettingsRepository(val settings: Settings) {
             val legacyTheme = settings.getString(LEGACY_THEME_KEY, "")
             if (legacyTheme.isNotEmpty()) {
                 when (legacyTheme) {
+                    THEME_CUSTOM_LIGHT -> {
+                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_CUSTOM_LIGHT
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
+                    }
+                    THEME_CUSTOM_DARK -> {
+                        if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_CUSTOM_DARK
+                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
+                    }
                     THEME_AMOLED -> {
                         if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_AMOLED
                         if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
@@ -148,6 +156,16 @@ class GameSettingsRepository(val settings: Settings) {
                     THEME_HIGH_CONTRAST -> {
                         if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_HIGH_CONTRAST
                         if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
+                    }
+                    else -> {
+                        val darkThemes = setOf(THEME_AMOLED, THEME_ESPRESSO, THEME_HONEY_BEE, THEME_MIDNIGHT_BLUE, THEME_FOREST, THEME_RUBY, THEME_PAPER_DARK, THEME_GRAPH_PAPER_DARK, THEME_HIGH_CONTRAST_DARK)
+                        if (darkThemes.contains(legacyTheme)) {
+                            if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = legacyTheme
+                            if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
+                        } else {
+                            if (!settings.hasKey(LIGHT_THEME_KEY)) theme = legacyTheme
+                            if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
+                        }
                     }
                 }
             }
@@ -512,7 +530,7 @@ class GameSettingsRepository(val settings: Settings) {
         setCustomColor(isDark, "HighlightedText", baseScheme.textHighlighted)
         setCustomColor(isDark, "HighlightedBackground", baseScheme.cellHighlightedBackground)
         setCustomColor(isDark, "HighlightedMarksText", baseScheme.textMarkHighlighted)
-        setCustomColor(isDark, "HighlightedMarksBackground", baseScheme.activeModeBackground)
+        setCustomColor(isDark, "HighlightedMarksBackground", baseScheme.pencilMarksBackground)
         setCustomColor(isDark, "TextError", baseScheme.textInvalid)
         setCustomColor(isDark, "BackgroundError", baseScheme.cellInvalidBackground)
         setCustomColor(isDark, "EvenText", baseScheme.textValue)
@@ -533,7 +551,7 @@ class GameSettingsRepository(val settings: Settings) {
         val baseThemeCode = getCustomBaseTheme(isDark)
         val fallback = resolveSudokuColors(darkTheme = isDark, themeVariant = baseThemeCode)
         val cellBg = getCustomColor(isDark, "Background", fallback.cellBackground)
-        val activeModeBg = getCustomColor(isDark, "HighlightedMarksBackground", fallback.activeModeBackground)
+        val pencilMarksBg = getCustomColor(isDark, "HighlightedMarksBackground", fallback.pencilMarksBackground)
         val selectedBorder = getCustomColor(isDark, "SelectedBackground", fallback.cellSelectedBorder)
 
         return SudokuColorScheme(
@@ -557,7 +575,8 @@ class GameSettingsRepository(val settings: Settings) {
             textMarkHighlighted = getCustomColor(isDark, "HighlightedMarksText", fallback.textMarkHighlighted),
             keypadButtonBackground = fallback.keypadButtonBackground,
             keypadButtonContent = fallback.keypadButtonContent,
-            activeModeBackground = activeModeBg,
+            activeModeBackground = fallback.activeModeBackground,
+            pencilMarksBackground = pencilMarksBg,
             isDark = isDark
         )
     }
