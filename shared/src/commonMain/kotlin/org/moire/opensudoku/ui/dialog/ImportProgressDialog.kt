@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import kotlin.math.max
 
 data class ImportProgressState(
@@ -79,7 +80,7 @@ fun ImportProgressDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(8.dp),
-                        color = colors.cellSelectedBorder,
+                        color = colors.activeModeBackground,
                         trackColor = colors.keypadButtonBackground
                     )
 
@@ -152,7 +153,10 @@ fun ImportProgressDialog(
             confirmButton = {
                 Button(
                     onClick = onDone,
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.cellSelectedBorder)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.activeModeBackground,
+                        contentColor = getContrastingContentColor(colors.activeModeBackground)
+                    )
                 ) {
                     Text("OK")
                 }

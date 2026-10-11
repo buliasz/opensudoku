@@ -54,6 +54,7 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.platform.rememberDocumentPicker
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun ImportPuzzlesDialog(
@@ -200,7 +201,7 @@ fun ImportPuzzlesDialog(
                                     Text(
                                         text = "➕ Create New Folder...",
                                         fontWeight = FontWeight.SemiBold,
-                                        color = colors.cellSelectedBorder
+                                        color = colors.activeModeBackground
                                     )
                                 },
                                 onClick = {
@@ -314,7 +315,7 @@ fun ImportPuzzlesDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(4.dp),
-                        color = colors.cellSelectedBorder,
+                        color = colors.activeModeBackground,
                         trackColor = colors.keypadButtonBackground
                     )
                     Spacer(modifier = Modifier.height(4.dp))
@@ -329,7 +330,7 @@ fun ImportPuzzlesDialog(
                         text = "Found: ${parsedPuzzles.size} puzzle${if (parsedPuzzles.size == 1) "" else "s"}",
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
@@ -353,7 +354,10 @@ fun ImportPuzzlesDialog(
                     }
                 },
                 enabled = parsedPuzzles.isNotEmpty() && !isParsing && (!isCreatingNewFolder || newFolderName.isNotBlank()),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.cellSelectedBorder)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.activeModeBackground,
+                    contentColor = getContrastingContentColor(colors.activeModeBackground)
+                )
             ) {
                 Text(if (isParsing) "Analyzing..." else "Import (${parsedPuzzles.size})")
             }

@@ -68,6 +68,7 @@ import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.control.SudokuKeypad
 import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 sealed interface SolvabilityStatus {
     data object Solvable : SolvabilityStatus
@@ -206,8 +207,8 @@ fun PuzzleEditScreen(
                     Button(
                         onClick = ::onSaveClicked,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.cellSelectedBorder,
-                            contentColor = Color.White
+                            containerColor = colors.activeModeBackground,
+                            contentColor = getContrastingContentColor(colors.activeModeBackground)
                         ),
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.padding(horizontal = 4.dp)
@@ -460,7 +461,10 @@ fun PuzzleEditScreen(
                         showSaveWarningDialog = null
                         executeSave()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.cellSelectedBorder)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.activeModeBackground,
+                        contentColor = getContrastingContentColor(colors.activeModeBackground)
+                    )
                 ) {
                     Text("Save Anyway")
                 }

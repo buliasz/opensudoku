@@ -236,8 +236,8 @@ fun SudokuBoardCanvas(
                     val textColor = when {
                         isInvalid -> colors.textInvalid
                         isSameValue -> colors.textHighlighted
-                        !cell.isEditable -> colors.textGivenValue
                         isTouched -> colors.textTouched
+                        !cell.isEditable -> colors.textGivenValue
                         else -> colors.textValue
                     }
                     val fontWeight = if (!cell.isEditable) FontWeight.Bold else FontWeight.Medium

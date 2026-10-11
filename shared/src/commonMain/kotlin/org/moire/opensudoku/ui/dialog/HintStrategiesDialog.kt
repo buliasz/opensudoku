@@ -129,14 +129,14 @@ fun HintStrategiesDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(colors.cellSelectedBorder.copy(alpha = 0.12f))
+                                    .background(colors.activeModeBackground.copy(alpha = 0.12f))
                                     .padding(horizontal = 8.dp, vertical = 5.dp)
                             ) {
                                 Text(
                                     text = trimmed,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.cellSelectedBorder
+                                    color = colors.activeModeBackground
                                 )
                             }
                         }
@@ -155,7 +155,7 @@ fun HintStrategiesDialog(
                     Text(
                         text = if (isCopied) "Copied!" else "Copy",
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                 }
 
@@ -163,7 +163,7 @@ fun HintStrategiesDialog(
                     Text(
                         text = "OK",
                         fontWeight = FontWeight.Bold,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                 }
             }

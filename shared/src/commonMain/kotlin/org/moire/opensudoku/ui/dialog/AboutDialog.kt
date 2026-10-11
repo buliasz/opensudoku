@@ -49,7 +49,7 @@ fun AboutDialog(
                 Text(
                     text = "OK",
                     fontWeight = FontWeight.Bold,
-                    color = colors.cellSelectedBorder
+                    color = colors.activeModeBackground
                 )
             }
         }

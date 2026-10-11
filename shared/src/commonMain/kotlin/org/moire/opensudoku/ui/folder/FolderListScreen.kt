@@ -75,6 +75,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun FolderListScreen(
@@ -194,7 +195,7 @@ fun FolderListScreen(
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.cellSelectedBorder)
+                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.activeModeBackground)
                     }
 
                     // Import Button
@@ -287,13 +288,13 @@ fun FolderListScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(colors.cellSelectedBorder)
+                            .background(colors.activeModeBackground)
                             .clickable { showAddDialog = true }
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         Text(
                             text = stringResource(Res.string.add_folder),
-                            color = Color.White,
+                            color = getContrastingContentColor(colors.activeModeBackground),
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp
                         )
@@ -326,7 +327,7 @@ fun FolderListScreen(
                         text = "🌐  Community Puzzle Sources",
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
-                        color = colors.cellSelectedBorder,
+                        color = colors.activeModeBackground,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
                     )
                 }
@@ -558,7 +559,7 @@ private fun FolderCard(
                             text = "$solved / $total solved ($percentText)",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.cellSelectedBorder
+                            color = colors.activeModeBackground
                         )
 
                         if (playing > 0) {
@@ -640,7 +641,7 @@ private fun FolderCard(
                     .fillMaxWidth()
                     .height(6.dp)
                     .clip(RoundedCornerShape(3.dp)),
-                color = colors.cellSelectedBorder,
+                color = colors.activeModeBackground,
                 trackColor = colors.background
             )
         }
@@ -692,7 +693,7 @@ private fun CommunitySourceCard(
                 text = "↗",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.cellSelectedBorder,
+                color = colors.activeModeBackground,
                 modifier = Modifier.padding(start = 8.dp)
             )
         }

@@ -47,6 +47,7 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 enum class PuzzleCopyFormat {
     CURRENT_VALUES,
@@ -88,7 +89,7 @@ fun CopyToClipboardDialog(
                     Text(
                         text = "OK",
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                 }
             },
@@ -181,7 +182,10 @@ fun CopyToClipboardDialog(
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = colors.cellSelectedBorder)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.activeModeBackground,
+                    contentColor = getContrastingContentColor(colors.activeModeBackground)
+                )
             ) {
                 Text("Copy")
             }
@@ -190,7 +194,7 @@ fun CopyToClipboardDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     text = "Cancel",
-                    color = colors.cellSelectedBorder,
+                    color = colors.activeModeBackground,
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -220,7 +224,7 @@ private fun CopyFormatOption(
             selected = selected,
             onClick = null,
             colors = RadioButtonDefaults.colors(
-                selectedColor = colors.cellSelectedBorder,
+                selectedColor = colors.activeModeBackground,
                 unselectedColor = colors.keypadButtonContent.copy(alpha = 0.6f)
             )
         )

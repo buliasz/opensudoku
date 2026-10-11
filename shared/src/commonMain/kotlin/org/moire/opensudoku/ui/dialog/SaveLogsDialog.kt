@@ -54,6 +54,7 @@ import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun SaveLogsDialog(
@@ -144,7 +145,7 @@ fun SaveLogsDialog(
                     Text(
                         text = if (isCopied) "Copied!" else "Copy",
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                 }
 
@@ -153,12 +154,14 @@ fun SaveLogsDialog(
                         val fileName = "opensudoku-log-${currentTimeMillis()}.txt"
                         shareService.shareFile(fileName, logText)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.cellSelectedBorder)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.activeModeBackground,
+                        contentColor = getContrastingContentColor(colors.activeModeBackground)
+                    )
                 ) {
                     Text(
                         text = "Save / Share",
-                        fontWeight = FontWeight.Bold,
-                        color = colors.background
+                        fontWeight = FontWeight.Bold
                     )
                 }
 

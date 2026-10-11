@@ -94,7 +94,7 @@ fun AboutContent(
                 text = "9",
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.cellSelectedBorder
+                color = colors.activeModeBackground
             )
         }
 
@@ -111,7 +111,7 @@ fun AboutContent(
             text = "v.${OpenSudokuVersion.VERSION_NAME}",
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            color = colors.cellSelectedBorder
+            color = colors.activeModeBackground
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -287,7 +287,7 @@ private fun ClickableLinkButton(
             text = title,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = colors.cellSelectedBorder
+            color = colors.activeModeBackground
         )
     }
 }

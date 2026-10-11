@@ -82,7 +82,8 @@ class ThemeResolutionTest {
     @Test
     fun testContrastingContentColorWCAGContrast() {
         // High-contrast dark text on light active background
-        getContrastingContentColor(Color(0xFFBBDEFB)) shouldBe Color(0xFF111111) // Default light
+        getContrastingContentColor(Color(0xFF44A89D)) shouldBe Color(0xFF111111) // Classic OpenSudoku teal
+        getContrastingContentColor(Color(0xFFBBDEFB)) shouldBe Color(0xFF111111) // Soft blue
         getContrastingContentColor(Color(0xFF2AD32A)) shouldBe Color(0xFF111111) // High contrast neon green
         getContrastingContentColor(Color(0xFFD55431)) shouldBe Color(0xFF111111) // Sunrise coral red
         getContrastingContentColor(Color(0xFFD7CCC8)) shouldBe Color(0xFF111111) // Paper light

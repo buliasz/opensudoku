@@ -223,7 +223,7 @@ fun SudokuPopupDial(
                         Text(
                             text = "✓ Done",
                             fontWeight = FontWeight.Bold,
-                            color = colors.cellSelectedBorder
+                            color = colors.activeModeBackground
                         )
                     }
                 }

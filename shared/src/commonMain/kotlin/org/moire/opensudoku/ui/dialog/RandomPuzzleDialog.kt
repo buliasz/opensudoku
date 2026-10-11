@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun RandomPuzzleDialog(
@@ -104,8 +105,8 @@ fun RandomPuzzleDialog(
             Button(
                 onClick = { onConfirm(unsolved, withMistakes, withHints) },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.cellSelectedBorder,
-                    contentColor = Color.White
+                    containerColor = colors.activeModeBackground,
+                    contentColor = getContrastingContentColor(colors.activeModeBackground)
                 ),
                 shape = RoundedCornerShape(8.dp)
             ) {
@@ -140,7 +141,7 @@ private fun FilterCheckboxRow(
             checked = checked,
             onCheckedChange = null,
             colors = CheckboxDefaults.colors(
-                checkedColor = colors.cellSelectedBorder
+                checkedColor = colors.activeModeBackground
             )
         )
         Column(modifier = Modifier.padding(start = 8.dp)) {
