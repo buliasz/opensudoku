@@ -89,7 +89,7 @@ val DarkSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFD54F),
     textInvalid = Color(0xFFEF5350),
     textMark = Color(0xFF90A4AE),
-    textMarkHighlighted = Color(0xFFFFB74D),
+    textMarkHighlighted = Color(0xFFFFFFFF),
     keypadButtonBackground = Color(0xFF2A2A2A),
     keypadButtonContent = Color(0xFFEEEEEE),
     activeModeBackground = Color(0xFF1565C0),
@@ -114,7 +114,7 @@ val AmoledSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFB0BEC5),
-    textMarkHighlighted = Color(0xFF00FFF5),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFF161616),
     keypadButtonContent = Color(0xFFFFFFFF),
     activeModeBackground = Color(0xFF21A5A9),
@@ -139,7 +139,7 @@ val LatteSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF75553E),
-    textMarkHighlighted = Color(0xFFD77834),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFF3ECE4),
     keypadButtonContent = Color(0xFF432D24),
     activeModeBackground = Color(0xFFD77834),
@@ -164,7 +164,7 @@ val SunriseSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF8D5545),
-    textMarkHighlighted = Color(0xFFD55431),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFFFECE6),
     keypadButtonContent = Color(0xFF5C2010),
     activeModeBackground = Color(0xFFD55431),
@@ -189,7 +189,7 @@ val CrystalSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFF000000),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF4D9DC1),
-    textMarkHighlighted = Color(0xFF0066B4),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFE1F5FE),
     keypadButtonContent = Color(0xFF01579B),
     activeModeBackground = Color(0xFF4D9DC1),
@@ -214,7 +214,7 @@ val EmeraldSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF2D972C),
-    textMarkHighlighted = Color(0xFF1B5E20),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFE8F5E9),
     keypadButtonContent = Color(0xFF154D3E),
     activeModeBackground = Color(0xFF2D972C),
@@ -239,7 +239,7 @@ val AmethystSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF975BA0),
-    textMarkHighlighted = Color(0xFFAA00FF),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFF3E5F5),
     keypadButtonContent = Color(0xFF4A148C),
     activeModeBackground = Color(0xFF975BA0),
@@ -264,7 +264,7 @@ val PaperSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFE65100),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF6D4C41),
-    textMarkHighlighted = Color(0xFFBF360C),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFEFE0C2),
     keypadButtonContent = Color(0xFF3E2723),
     activeModeBackground = Color(0xFFD7CCC8),
@@ -289,7 +289,7 @@ val GraphPaperLightSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFF000000),
     textInvalid = Color(0xFF410002),
     textMark = Color(0xFF546E7A),
-    textMarkHighlighted = Color(0xFF37A69C),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFECEFF1),
     keypadButtonContent = Color(0xFF263238),
     activeModeBackground = Color(0xFF37A69C),
@@ -314,7 +314,7 @@ val HighContrastSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFF000000),
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF424242),
-    textMarkHighlighted = Color(0xFF2AD32A),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFFE0E0E0),
     keypadButtonContent = Color(0xFF000000),
     activeModeBackground = Color(0xFF2AD32A),
@@ -339,7 +339,7 @@ val EspressoSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFA08875),
-    textMarkHighlighted = Color(0xFFFFFC85),
+    textMarkHighlighted = Color(0xFFFFFFFF),
     keypadButtonBackground = Color(0xFF2B1D12),
     keypadButtonContent = Color(0xFFE0D0C0),
     activeModeBackground = Color(0xFF8C5316),
@@ -364,7 +364,7 @@ val HoneyBeeSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFB38954),
-    textMarkHighlighted = Color(0xFFFFE47C),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFF2C1C0A),
     keypadButtonContent = Color(0xFFFFE082),
     activeModeBackground = Color(0xFFE48411),
@@ -389,7 +389,7 @@ val MidnightBlueSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFF8C9EFF),
-    textMarkHighlighted = Color(0xFF97DCFF),
+    textMarkHighlighted = Color(0xFFFFFFFF),
     keypadButtonBackground = Color(0xFF121B38),
     keypadButtonContent = Color(0xFFBBDEFB),
     activeModeBackground = Color(0xFF0356E5),
@@ -414,7 +414,7 @@ val ForestSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFF81C784),
-    textMarkHighlighted = Color(0xFF65FF65),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFF0F2B0F),
     keypadButtonContent = Color(0xFFC8E6C9),
     activeModeBackground = Color(0xFF38A638),
@@ -439,7 +439,7 @@ val RubySudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFE57373),
-    textMarkHighlighted = Color(0xFFFD75A0),
+    textMarkHighlighted = Color(0xFFFFFFFF),
     keypadButtonBackground = Color(0xFF2B0C10),
     keypadButtonContent = Color(0xFFFFCDD2),
     activeModeBackground = Color(0xFFD3160D),
@@ -464,7 +464,7 @@ val PaperDarkSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFA1887F),
-    textMarkHighlighted = Color(0xFF63FAE7),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFF424242),
     keypadButtonContent = Color(0xFFD7CCC8),
     activeModeBackground = Color(0xFF709792),
@@ -489,7 +489,7 @@ val GraphPaperDarkSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFB0BEC5),
-    textMarkHighlighted = Color(0xFF00FFDF),
+    textMarkHighlighted = Color(0xFF000000),
     keypadButtonBackground = Color(0xFF383838),
     keypadButtonContent = Color(0xFFFDFDFD),
     activeModeBackground = Color(0xFF87BDB8),
@@ -514,7 +514,7 @@ val HighContrastDarkSudokuColors = SudokuColorScheme(
     textHighlighted = Color(0xFFFFFFFF),
     textInvalid = Color(0xFFFFB4AB),
     textMark = Color(0xFFCCCCCC),
-    textMarkHighlighted = Color(0xFFFFE93A),
+    textMarkHighlighted = Color(0xFFFFFFFF),
     keypadButtonBackground = Color(0xFF222222),
     keypadButtonContent = Color(0xFFFFFFFF),
     activeModeBackground = Color(0xFF248C24),
@@ -584,4 +584,31 @@ fun getContrastingContentColor(backgroundColor: Color): Color {
     val contrastWithWhite = 1.05f / (lum + 0.05f)
     val contrastWithBlack = (lum + 0.05f) / 0.05f
     return if (contrastWithBlack >= contrastWithWhite) Color(0xFF111111) else Color.White
+}
+
+/**
+ * Calculates WCAG contrast ratio between two colors (ranging from 1.0 to 21.0).
+ */
+fun calculateContrastRatio(color1: Color, color2: Color): Float {
+    val lum1 = color1.luminance()
+    val lum2 = color2.luminance()
+    val lighter = maxOf(lum1, lum2)
+    val darker = minOf(lum1, lum2)
+    return (lighter + 0.05f) / (darker + 0.05f)
+}
+
+/**
+ * Returns a guaranteed contrasting color for pencil marks rendered on a background.
+ * If textColor already has sufficient contrast (>= 3.0:1), textColor is returned;
+ * otherwise dynamically falls back to high-contrast black or white.
+ */
+fun getContrastingMarkColor(textColor: Color, backgroundColor: Color): Color {
+    return if (calculateContrastRatio(textColor, backgroundColor) < 3.0f) {
+        val lum = backgroundColor.luminance()
+        val contrastWithWhite = 1.05f / (lum + 0.05f)
+        val contrastWithBlack = (lum + 0.05f) / 0.05f
+        if (contrastWithBlack >= contrastWithWhite) Color(0xFF000000) else Color(0xFFFFFFFF)
+    } else {
+        textColor
+    }
 }

@@ -49,6 +49,7 @@ import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingMarkColor
 
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.LocalGameSettingsRepository
@@ -462,6 +463,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     colors: org.moire.opensudoku.ui.theme.SudokuColorScheme,
     textMeasurer: androidx.compose.ui.text.TextMeasurer
 ) {
+    val highlightedMarkTextColor = getContrastingMarkColor(colors.textMarkHighlighted, colors.pencilMarksBackground)
+
     if (doubleMarksMode == DoubleMarksMode.SINGLE) {
         // Single marks mode: positional 3x3 across all 3 rows
         val primaryValues = cell.primaryMarks.marksValues
@@ -497,7 +500,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
             val textColor = when {
                 isInvalid -> colors.textInvalid
-                isHighlighted -> colors.textMarkHighlighted
+                isHighlighted -> highlightedMarkTextColor
                 else -> colors.textMark
             }
 
@@ -558,7 +561,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 val textColor = when {
                     isInvalid -> colors.textInvalid
-                    isHighlighted -> colors.textMarkHighlighted
+                    isHighlighted -> highlightedMarkTextColor
                     else -> colors.textMark
                 }
 
@@ -613,7 +616,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 val textColor = when {
                     isInvalid -> colors.textInvalid
-                    isHighlighted -> colors.textMarkHighlighted
+                    isHighlighted -> highlightedMarkTextColor
                     else -> colors.textMark
                 }
 
