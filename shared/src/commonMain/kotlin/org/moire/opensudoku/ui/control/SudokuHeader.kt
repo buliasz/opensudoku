@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -63,6 +64,9 @@ fun SudokuHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .padding(end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -83,12 +87,16 @@ fun SudokuHeader(
                 }
             }
 
-            Column {
+            Column(
+                modifier = Modifier.weight(1f, fill = false)
+            ) {
                 Text(
                     text = title,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue
+                    color = colors.textGivenValue,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 if (showMistakes) {
                     val count = mistakesCount ?: 0
@@ -101,7 +109,8 @@ fun SudokuHeader(
                             text = "Mistakes: $count",
                             fontSize = 11.sp,
                             color = if (count > 0) colors.textInvalid else colors.textGivenValue.copy(alpha = 0.7f),
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1
                         )
                         Text(
                             text = "•",
@@ -109,10 +118,11 @@ fun SudokuHeader(
                             color = colors.textGivenValue.copy(alpha = 0.5f)
                         )
                         Text(
-                            text = "Hints usage: $hints",
+                            text = "Hints: $hints",
                             fontSize = 11.sp,
                             color = colors.textGivenValue.copy(alpha = 0.7f),
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1
                         )
                     }
                 }
