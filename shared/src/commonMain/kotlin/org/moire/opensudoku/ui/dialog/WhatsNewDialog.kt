@@ -94,11 +94,23 @@ fun WhatsNewDialog(
                     version = "5.0.0",
                     isLatest = true,
                     changes = listOf(
-                        "iOS platform support with Compose Multiplatform [Bart Uliasz]",
-                        "Architectural refactor to Kotlin Multiplatform (KMP) shared core [Bart Uliasz]",
-                        "Unified UI, solver, rating, and hint engine across Android and iOS [Bart Uliasz]",
-                        "Redesigned unified virtual keyboard layout [Bart Uliasz]",
-                        "Background puzzle folder import with progress indicator [Bart Uliasz]"
+                        "Full native iOS platform support with Compose Multiplatform [Bart Uliasz]",
+                        "Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]",
+                        "Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]",
+                        "Redesigned virtual keypad matching Android 5×3 numpad layout with vector icons [Bart Uliasz]",
+                        "Alternative input methods: Insert-on-tap (digit-first) and Pop-up dial [Bart Uliasz]",
+                        "Primary and secondary pencil marks support with positional and corners-first modes [Bart Uliasz]",
+                        "Native tactile haptics, completion sound chime, and non-modifiable clue dimming [Bart Uliasz]",
+                        "Full suite of authentic light and dark color themes, including classic OpenSudoku teal palette [Bart Uliasz]",
+                        "Interactive custom theme editor and cell background color tinting palette [Bart Uliasz]",
+                        "Progressive hint stepping with multi-level strategy explanations [Rainer Popella, Bart Uliasz]",
+                        "Difficulty rating details calculation with numeric rating score [Bart Uliasz, Rainer Popella]",
+                        "SUID (Sudoku Unique ID) generator, validator, and clipboard copy/paste [Bart Uliasz]",
+                        "Mistake counter, pause overlay mask, and checkpoint system [Bart Uliasz]",
+                        "Background bulk puzzle folder importing with progress dialog and global duplicate prevention [Bart Uliasz]",
+                        "Custom puzzle creation screen, solvability validation, and folder filtering/sorting [Bart Uliasz]",
+                        "Native document picker, file association (.opensudoku, .sdm), and multi-format puzzle export [Bart Uliasz]",
+                        "Comprehensive localization support across 25 languages [Bart Uliasz, Weblate contributors]"
                     )
                 )
 
