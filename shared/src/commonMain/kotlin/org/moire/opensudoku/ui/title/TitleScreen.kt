@@ -64,6 +64,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun TitleScreen(
@@ -303,21 +304,22 @@ private fun TitleActionButton(
     trailingIcon: (@Composable () -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
+    val primaryContentColor = getContrastingContentColor(colors.activeModeBackground)
 
     val bg = if (isPrimary) {
-        colors.cellSelectedBorder
+        colors.activeModeBackground
     } else {
         colors.keypadButtonBackground
     }
 
     val textCol = if (isPrimary) {
-        Color.White
+        primaryContentColor
     } else {
         colors.keypadButtonContent
     }
 
     val subTextCol = if (isPrimary) {
-        Color.White.copy(alpha = 0.8f)
+        primaryContentColor.copy(alpha = 0.8f)
     } else {
         colors.keypadButtonContent.copy(alpha = 0.65f)
     }

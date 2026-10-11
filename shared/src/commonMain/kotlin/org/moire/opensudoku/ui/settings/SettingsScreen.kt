@@ -66,6 +66,7 @@ import org.moire.opensudoku.ui.theme.BuiltInLightThemes
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
 import org.moire.opensudoku.ui.theme.getAvailableThemes
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun SettingsScreen(
@@ -771,7 +772,7 @@ private fun SectionHeader(title: String) {
         text = title,
         fontSize = 14.sp,
         fontWeight = FontWeight.Bold,
-        color = colors.cellSelectedBorder,
+        color = colors.activeModeBackground,
         modifier = Modifier.padding(top = 10.dp, bottom = 4.dp)
     )
 }
@@ -820,15 +821,17 @@ private fun <T> SegmentedPickerRow(
                 val isSelected = selected == value
                 val isEnabled = isOptionEnabled(value)
                 val clickModifier = if (isEnabled) Modifier.clickable { onSelectedChange(value) } else Modifier
+                val selectedBg = colors.activeModeBackground
+                val selectedText = getContrastingContentColor(selectedBg)
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(8.dp))
                         .alpha(if (isEnabled) 1f else 0.4f)
-                        .background(if (isSelected) colors.cellSelectedBorder else colors.background)
+                        .background(if (isSelected) selectedBg else colors.background)
                         .border(
                             1.dp,
-                            if (isSelected) colors.cellSelectedBorder else colors.gridLine,
+                            if (isSelected) selectedBg else colors.gridLine,
                             RoundedCornerShape(8.dp)
                         )
                         .then(clickModifier)
@@ -839,7 +842,7 @@ private fun <T> SegmentedPickerRow(
                         text = label,
                         fontSize = 12.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color.White else colors.keypadButtonContent
+                        color = if (isSelected) selectedText else colors.keypadButtonContent
                     )
                 }
             }
@@ -930,7 +933,7 @@ private fun SettingThemePickerRow(
                 Text(
                     text = selectedThemeName,
                     fontSize = 13.sp,
-                    color = colors.cellSelectedBorder,
+                    color = colors.activeModeBackground,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -944,7 +947,7 @@ private fun SettingThemePickerRow(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
                             .background(colors.surface)
-                            .border(1.dp, colors.cellSelectedBorder, RoundedCornerShape(6.dp))
+                            .border(1.dp, colors.activeModeBackground, RoundedCornerShape(6.dp))
                             .clickable(onClick = onEditClick)
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         contentAlignment = Alignment.Center
@@ -953,7 +956,7 @@ private fun SettingThemePickerRow(
                             text = "✎ Edit",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.cellSelectedBorder
+                            color = colors.activeModeBackground
                         )
                     }
                 }

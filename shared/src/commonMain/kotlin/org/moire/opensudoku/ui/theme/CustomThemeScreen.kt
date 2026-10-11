@@ -647,7 +647,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                 Switch(
                     checked = isEvenBoxEnabled,
                     onCheckedChange = null,
-                    colors = SwitchDefaults.colors(checkedThumbColor = currentScheme.cellSelectedBorder)
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = currentScheme.activeModeBackground,
+                        checkedTrackColor = currentScheme.activeModeBackground.copy(alpha = 0.5f)
+                    )
                 )
             }
 
@@ -735,7 +738,7 @@ private fun CategoryCard(
             text = title,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
-            color = colors.cellSelectedBorder,
+            color = colors.activeModeBackground,
             modifier = Modifier.padding(bottom = 6.dp)
         )
         content()

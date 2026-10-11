@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.OpenSudokuVersion
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun WhatsNewDialog(
@@ -70,14 +71,14 @@ fun WhatsNewDialog(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                        .background(colors.activeModeBackground.copy(alpha = 0.15f))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = "v${OpenSudokuVersion.VERSION_NAME}",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                 }
             }
@@ -97,7 +98,7 @@ fun WhatsNewDialog(
                         "Architectural refactor to Kotlin Multiplatform (KMP) shared core [Bart Uliasz]",
                         "Unified UI, solver, rating, and hint engine across Android and iOS [Bart Uliasz]",
                         "Redesigned unified virtual keyboard layout [Bart Uliasz]",
-                        "Background puzzle pack import with progress indicator [Bart Uliasz]"
+                        "Background puzzle folder import with progress indicator [Bart Uliasz]"
                     )
                 )
 
@@ -179,7 +180,7 @@ fun WhatsNewDialog(
                         text = "🌐  View Full Changelog Online",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.cellSelectedBorder
+                        color = colors.activeModeBackground
                     )
                 }
             }
@@ -189,7 +190,7 @@ fun WhatsNewDialog(
                 Text(
                     text = "OK",
                     fontWeight = FontWeight.Bold,
-                    color = colors.cellSelectedBorder
+                    color = colors.activeModeBackground
                 )
             }
         }
@@ -213,20 +214,20 @@ private fun ReleaseNotesSection(
                 text = version,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (isLatest) colors.cellSelectedBorder else colors.textGivenValue
+                color = if (isLatest) colors.activeModeBackground else colors.textGivenValue
             )
             if (isLatest) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
-                        .background(colors.cellSelectedBorder)
+                        .background(colors.activeModeBackground)
                         .padding(horizontal = 5.dp, vertical = 1.dp)
                 ) {
                     Text(
                         text = "NEW",
                         fontSize = 9.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = colors.background
+                        color = getContrastingContentColor(colors.activeModeBackground)
                     )
                 }
             }

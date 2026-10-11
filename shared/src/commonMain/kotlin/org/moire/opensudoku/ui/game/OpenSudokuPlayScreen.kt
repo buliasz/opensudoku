@@ -95,6 +95,7 @@ import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.dialog.SudokuPopupDial
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 enum class ClearBoardDialogType {
     VALUES,
@@ -489,7 +490,7 @@ fun OpenSudokuPlayScreen(
                             modifier = Modifier
                                 .padding(vertical = 2.dp)
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                                .background(colors.activeModeBackground.copy(alpha = 0.15f))
                                 .padding(horizontal = 14.dp, vertical = 5.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -497,7 +498,7 @@ fun OpenSudokuPlayScreen(
                                 text = msg,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = colors.cellSelectedBorder
+                                color = colors.activeModeBackground
                             )
                         }
                     }
@@ -743,7 +744,7 @@ fun OpenSudokuPlayScreen(
                             Text(
                                 text = levelLabel,
                                 fontSize = 12.sp,
-                                color = colors.cellSelectedBorder,
+                                color = colors.activeModeBackground,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.padding(top = 2.dp)
                             )
@@ -1137,7 +1138,7 @@ fun OpenSudokuPlayScreen(
                             Text(
                                 text = if (gameState.game.userNote.isNotBlank()) "✏️ Edit" else "+ Add Note",
                                 fontSize = 12.sp,
-                                color = colors.cellSelectedBorder,
+                                color = colors.activeModeBackground,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
@@ -1392,14 +1393,14 @@ private fun PlayBoardView(
                             onClick = { gameState.isPaused = false },
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = colors.cellSelectedBorder
+                                containerColor = colors.activeModeBackground,
+                                contentColor = getContrastingContentColor(colors.activeModeBackground)
                             )
                         ) {
                             Text(
                                 text = "Resume",
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp,
-                                color = Color.White
+                                fontSize = 14.sp
                             )
                         }
                     }

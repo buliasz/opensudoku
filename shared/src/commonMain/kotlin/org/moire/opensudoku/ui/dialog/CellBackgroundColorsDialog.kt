@@ -154,7 +154,7 @@ fun CellBackgroundColorsDialog(
                 TextButton(onClick = onDismiss) {
                     Text(
                         text = "Close",
-                        color = sudokuColors.cellSelectedBorder,
+                        color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.Bold
                     )
                 }

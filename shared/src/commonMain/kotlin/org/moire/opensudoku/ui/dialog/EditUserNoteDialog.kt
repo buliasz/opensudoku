@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun EditUserNoteDialog(
@@ -90,7 +91,7 @@ fun EditUserNoteDialog(
                         .height(130.dp),
                     shape = RoundedCornerShape(8.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = colors.cellSelectedBorder,
+                        focusedBorderColor = colors.activeModeBackground,
                         unfocusedBorderColor = colors.keypadButtonContent.copy(alpha = 0.3f),
                         focusedTextColor = colors.textGivenValue,
                         unfocusedTextColor = colors.textGivenValue
@@ -103,8 +104,8 @@ fun EditUserNoteDialog(
             Button(
                 onClick = { onSave(noteText.trim()) },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.cellSelectedBorder,
-                    contentColor = Color.White
+                    containerColor = colors.activeModeBackground,
+                    contentColor = getContrastingContentColor(colors.activeModeBackground)
                 ),
                 shape = RoundedCornerShape(8.dp)
             ) {
