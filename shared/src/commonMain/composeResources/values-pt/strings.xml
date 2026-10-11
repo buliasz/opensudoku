@@ -113,7 +113,7 @@
     <string name="export">Exportação</string>
     <string name="export_folder">Exportar pasta</string>
     <string name="export_all_folders">Exportar todas as pastas</string>
-    <string name="exporting">Da pasta \'%s\'…</string>
+    <string name="exporting">Da pasta '%s'…</string>
     <string name="exported_num">Quebra-cabeças %1$d/%2$d exportados…</string>
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
     <string name="highlight_completed_values">Destacar números finalizados</string>
@@ -130,7 +130,7 @@
     <string name="what_is_new">Novidades</string>
     <string name="enable_double_marks">Marcas duplas de lápis</string>
     <string name="enable_double_marks_summary">Permite dois tipos de marcas de lápis: Central (como primária) e secundária (de canto ou posicional).</string>
-    <string name="fill_in_valid_marks_summary">Ativa o item de menu \"Preencher nas observações\".</string>
+    <string name="fill_in_valid_marks_summary">Ativa o item de menu "Preencher nas observações".</string>
     <string name="set_checkpoint">Definir checkpoint</string>
     <string name="undo_to_checkpoint">Desfaz até o checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Quer realmente desfazer tudo até o último checkpoint?</string>
@@ -150,7 +150,7 @@
     <string name="theme_inverted_high_contrast">Inverted High Contrast</string>
     <string name="theme_custom_dark">Custom Theme</string>
     <string name="light_theme_colors_title">Custom Theme colors</string>
-    <string name="custom_theme_disabled_summary">Choose \"Custom Theme\" in \"Theme\" setting above to enable this section.</string>
+    <string name="custom_theme_disabled_summary">Choose "Custom Theme" in "Theme" setting above to enable this section.</string>
     <string name="cell_border">Line</string>
     <string name="box_border">Sector line</string>
     <string name="cell_value_title">Text</string>
@@ -244,7 +244,7 @@
     <string name="with_mistakes">Com erros</string>
     <string name="with_hints">Com dicas</string>
     <string name="unsolved">Não-resolvido</string>
-    <string name="fill_in_valid_marks_option">Opção de menu \"Preencher notas primárias válidas\"</string>
+    <string name="fill_in_valid_marks_option">Opção de menu "Preencher notas primárias válidas"</string>
     <string name="congrats_hints">\nDica de uso: %d pontos</string>
     <string name="dark_theme">Tema escuro</string>
     <string name="puzzles_have_been_exported_with_corrupted">A tarefa de exportação foi concluída, mas infelizmente %d puzzles foram corrompidos e ignorados</string>

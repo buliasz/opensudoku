@@ -82,9 +82,9 @@
     <string name="help">Aiuto</string>
     <string name="that_is_all">Questo è tutto</string>
     <string name="first_run_hint">Esistono diverse modalità di inserimento che puoi usare per riempire il rompicapo. Per aiutarti a rendere familiare queste modalità saranno mostrati diversi suggerimenti man mano che vai avanti. Puoi disabilitare questi suggerimenti nelle impostazioni di gioco.</string>
-    <string name="im_popup_hint">Ora sei nella modalità di inserimento<i>Popup</i>. Tocca qualsiasi cella con il dito per modificare il suo contenuto. Da notare il tasto nella parte inferiore destra. Puoi usare questo tasto per passare ad un\'altra modalità di inserimento.</string>
+    <string name="im_popup_hint">Ora sei nella modalità di inserimento<i>Popup</i>. Tocca qualsiasi cella con il dito per modificare il suo contenuto. Da notare il tasto nella parte inferiore destra. Puoi usare questo tasto per passare ad un'altra modalità di inserimento.</string>
     <string name="im_insert_on_tap_hint">Ora sei nella modalità <i>inserimento al tocco</i>. Seleziona prima qualsiasi tasto numerico premendolo. Poi premi sulle celle che vuoi riempire con i numeri selezionati. Usa il tasto matita per passare dal valore della cella alla modifica delle note.</string>
-    <string name="im_select_on_tap_hint">Ora sei nella modalità di inserimento <i>Seleziona cella al tocco</i>. I tasti funzionano come una normale tastiera numerica. Prima seleziona la cella toccandola, quindi premi il pulsante per modificare la cella selezionata. Premi il tasto matita per abilitare l\'inserimento a matita dei numeri.</string>
+    <string name="im_select_on_tap_hint">Ora sei nella modalità di inserimento <i>Seleziona cella al tocco</i>. I tasti funzionano come una normale tastiera numerica. Prima seleziona la cella toccandola, quindi premi il pulsante per modificare la cella selezionata. Premi il tasto matita per abilitare l'inserimento a matita dei numeri.</string>
     <string name="im_disable_modes_hint">Ricorda che non devi usare tutte le modalità di inserimento. Puoi disabilitare alcune di esse nelle impostazioni di gioco. Puoi usare anche la tastiera e la trackball per controllare il gioco. Se vuoi inserire note usando la tastiera premi il numero insieme a Shift (primario) o Alt (secondario, se abilitato).</string>
     <string name="help_text"><b>Controlli tastiera</b> Usa la trackball per navigare nella cella desiderata e poi premi il numero sulla tastiera per riempire il valore. Se vuoi modificare la nota della cella premi il numero insieme a Shift o Alt.\n<b>Modalità inserimento</b> Puoi selezionare diverse modalità di inserimento usando il tasto presente nella parte inferiore destra dello schermo. Puoi anche disabilitare qualsiasi modalità di inserimento nelle impostazioni di gioco - esse saranno completamente nascoste.\n<b>Modalità inserimento Popup</b> La finestra di Popup viene mostrata quando premi una cella. Puoi modificare il contenuto della cella usando questa finestra.\n<b>Modalità inserimento Numero Singolo</b> Prima seleziona qualsiasi tasto numerico premendolo. Poi premi sulle celle che vuoi riempire con i numeri selezionati.\n<b>Modalità inserimento Tastierino Numerico</b> I tasti funzionano come una normale tastiera numerica.\nUsa il tasto pennello per passare dal valore della cella alla modifica delle note.</string>
     <string name="game">Altre impostazioni del gioco</string>
@@ -113,9 +113,9 @@
     <string name="export">Esporta</string>
     <string name="export_folder">Esporta cartella</string>
     <string name="export_all_folders">Esporta tutte le cartelle</string>
-    <string name="exporting">Dalla cartella \'%s\'…</string>
+    <string name="exporting">Dalla cartella '%s'…</string>
     <string name="exported_num">Puzzle %1$d/%2$d esportati…</string>
-    <string name="unknown_export_error">Errore sconosciuto durante l\'esportazione dei rompicapi</string>
+    <string name="unknown_export_error">Errore sconosciuto durante l'esportazione dei rompicapi</string>
     <string name="highlight_completed_values">Evidenzia numeri completati</string>
     <string name="highlight_completed_values_summary">Evidenzia i tasti per i numeri che sono stati inseriti 9 volte. Lampeggiano anche i numeri sulla griglia.</string>
     <string name="light_theme">Tema</string>
@@ -128,7 +128,7 @@
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
     <string name="enable_double_marks">Doppi segni</string>
     <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e secondarie (angolo o posizionale).</string>
-    <string name="fill_in_valid_marks_summary">Abilita la voce di menu \"Inserisci i valori primari validi\", che inserirà solo i valori validi nei segni primari delle note.</string>
+    <string name="fill_in_valid_marks_summary">Abilita la voce di menu "Inserisci i valori primari validi", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
     <string name="old_developers_label">Sviluppatori precedenti</string>
@@ -136,7 +136,7 @@
     <string name="show_number_totals">Mostra totalizzatori dei numeri</string>
     <string name="show_number_totals_summary">Visualizza il numero di occorrenze impostate per ciascun numero sulla tastiera.</string>
     <string name="undo_to_checkpoint">Annulla in punto di controllo</string>
-    <string name="undo_to_checkpoint_confirm">Sei sicuro di voler annullare tutte le azioni effettuate dall\'ultimo punto di controllo?</string>
+    <string name="undo_to_checkpoint_confirm">Sei sicuro di voler annullare tutte le azioni effettuate dall'ultimo punto di controllo?</string>
     <string name="what_is_new">Novità</string>
     <string name="highlight_similar_cells">Evidenzia le celle con lo stesso valore</string>
     <string name="highlight_similar_cells_summary">Evidenzia le celle con valori identici.</string>
@@ -154,7 +154,7 @@
     <string name="theme_inverted_high_contrast">Alto contrasto rovesciato</string>
     <string name="theme_custom_dark">Tema personalizzato</string>
     <string name="light_theme_colors_title">Colori del tema personalizzato</string>
-    <string name="custom_theme_disabled_summary">Seleziona \"Tema personalizzato\" nelle impostazioni \"Tema\" per abilitare questa sezione.</string>
+    <string name="custom_theme_disabled_summary">Seleziona "Tema personalizzato" nelle impostazioni "Tema" per abilitare questa sezione.</string>
     <string name="cell_border">Linea</string>
     <string name="box_border">Linea di selezione</string>
     <string name="cell_value_title">Colore testo</string>
@@ -196,8 +196,8 @@
     <string name="remove_marks_title">Rimuovi le note su inserimento di un numero</string>
     <string name="remove_marks_summary">Rimuove automaticamente le note dalla stessa colonna, riga, riquadro quando viene inserito un numero.</string>
     <string name="create_from_single_color">Crea da colore singolo</string>
-    <string name="show_puzzle_lists_on_startup_title">Mosta la lista dei Sudoku all\'avvio</string>
-    <string name="show_puzzle_lists_on_startup_summary">Mosta la lista dei Sudoku all\'avvio e salta la schermata principale.</string>
+    <string name="show_puzzle_lists_on_startup_title">Mosta la lista dei Sudoku all'avvio</string>
+    <string name="show_puzzle_lists_on_startup_summary">Mosta la lista dei Sudoku all'avvio e salta la schermata principale.</string>
     <string name="sort">Ordina</string>
     <string name="sort_puzzles_by">Ordina i rompicapo per</string>
     <string name="sort_creation_date">Data creazione</string>
@@ -220,7 +220,7 @@
     <string name="pref_touched_title">Cellule toccate</string>
     <string name="pref_touched_summary">Celle nella croce di selezione.</string>
     <string name="pref_selected_title">Cella selezionata</string>
-    <string name="pref_selected_summary">L\'indicatore di messa a fuoco della cella selezionata.</string>
+    <string name="pref_selected_summary">L'indicatore di messa a fuoco della cella selezionata.</string>
     <string name="pref_highlighted_title">Evidenziato</string>
     <string name="pref_highlighted_summary">Celle/segni con il valore evidenziato.</string>
     <string name="pref_error_title">Valori non validi</string>
@@ -233,7 +233,7 @@
     <string name="folder_already_exists">La cartella con questo nome esiste già. Si prega di utilizzare un nome di cartella univoco.</string>
     <string name="sudoku_board_widget">Widget per la bacheca del Sudoku</string>
     <string name="folder_name">Nome della cartella</string>
-    <string name="secondary_mark">Nota nell\'angolo</string>
+    <string name="secondary_mark">Nota nell'angolo</string>
     <string name="puzzle_selection_position">Posizione di selezione del puzzle %d</string>
     <string name="primary_marks">Nota al centro</string>
     <string name="cell_value">valore della cella</string>
@@ -260,12 +260,12 @@
     <string name="error_could_not_find_puzzle_in_database">Errore: puzzle non trovato nel database.</string>
     <string name="home_page_label">Pagina iniziale</string>
     <string name="short_app_description">Open Sudoku è un gioco open source.</string>
-    <string name="changes_in_v4_3">- Nuova strategia di aiuto \"Rettangolo vuoto\"! [Rainer Popella]\n- Nuova traduzione in finlandese! [Joonas Reinholm]\n- Nuova traduzione in tamil! [தமிழ்நேரம் (anishprabu.t)]\n- Aggiunto avviso quando il giocatore inizia a giocare ad un puzzle irrisolvibile [Bart Uliasz]\n- Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n- Correzioni dell\'editor di puzzle [Bart Uliasz]:\n\t- Corretti più puzzle creati su un nuovo puzzle Utilizzo dell\'opzione di salvataggio\n\t- Corretto il tema personalizzato non utilizzato nell\'editor (problema n. 107)\n\t- Corretta l\'incoerenza nelle finestre di dialogo di salvataggio (problema n. 127)\n- Corretto il comportamento quando l\'utente immette il valore della cella corrente (problema n. 125) [Bart Uliasz]\n- Corretto il valore immesso dalla tastiera fisica che non abilitava l\'evidenziazione di valori simili [Bart Uliasz]\n- Corretto l\'errore su alcuni dispositivi che non supportano correttamente ToneGenerator [Bart Uliasz]\n- Risoluzione dei problemi di avvio [Bart Uliasz]\n- Velocizzazione dell\'elenco delle cartelle con grandi set di puzzle [Bart Uliasz]\n- Aggiornate le finestre di dialogo \"Informazioni\" e \"Novità\" [Bart Uliasz]\n- Miglioramenti dell\'interfaccia utente delle impostazioni [Bart Uliasz]\n- Rifattorizzatori del codice [Bart Uliasz, Rainer Popella]\n- Aggiornamenti delle traduzioni [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
+    <string name="changes_in_v4_3">- Nuova strategia di aiuto "Rettangolo vuoto"! [Rainer Popella]\n- Nuova traduzione in finlandese! [Joonas Reinholm]\n- Nuova traduzione in tamil! [தமிழ்நேரம் (anishprabu.t)]\n- Aggiunto avviso quando il giocatore inizia a giocare ad un puzzle irrisolvibile [Bart Uliasz]\n- Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n- Correzioni dell'editor di puzzle [Bart Uliasz]:\n\t- Corretti più puzzle creati su un nuovo puzzle Utilizzo dell'opzione di salvataggio\n\t- Corretto il tema personalizzato non utilizzato nell'editor (problema n. 107)\n\t- Corretta l'incoerenza nelle finestre di dialogo di salvataggio (problema n. 127)\n- Corretto il comportamento quando l'utente immette il valore della cella corrente (problema n. 125) [Bart Uliasz]\n- Corretto il valore immesso dalla tastiera fisica che non abilitava l'evidenziazione di valori simili [Bart Uliasz]\n- Corretto l'errore su alcuni dispositivi che non supportano correttamente ToneGenerator [Bart Uliasz]\n- Risoluzione dei problemi di avvio [Bart Uliasz]\n- Velocizzazione dell'elenco delle cartelle con grandi set di puzzle [Bart Uliasz]\n- Aggiornate le finestre di dialogo "Informazioni" e "Novità" [Bart Uliasz]\n- Miglioramenti dell'interfaccia utente delle impostazioni [Bart Uliasz]\n- Rifattorizzatori del codice [Bart Uliasz, Rainer Popella]\n- Aggiornamenti delle traduzioni [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="solve_cell">Risolvi la cella corrente</string>
     <string name="hint_level_3_title">Strategia, valori e celle</string>
     <string name="show_mistake_counter">Mostra il contatore errori e aiuti</string>
     <string name="permission_denied">Permesso NEGATO</string>
-    <string name="audio_service_is_not_available">L\'audio non è disponibile</string>
+    <string name="audio_service_is_not_available">L'audio non è disponibile</string>
     <plurals name="puzzle_processed_status">
         <item quantity="one">%s puzzle sviluppato.</item>
         <item quantity="many">%s puzzle sviluppati.</item>
@@ -307,7 +307,7 @@
     <string name="highlight_wrong_values">Evidenzia le celle con valori errati</string>
     <string name="hint_strategy_empty_rectangle">Rettangolo vuoto</string>
     <string name="logs_saved">Registri di debug salvati</string>
-    <string name="puzzles_have_been_exported_with_corrupted">L\'attività di esportazione è terminata, ma sfortunatamente %d puzzle si sono danneggiati e sono stati saltati</string>
+    <string name="puzzles_have_been_exported_with_corrupted">L'attività di esportazione è terminata, ma sfortunatamente %d puzzle si sono danneggiati e sono stati saltati</string>
     <string name="corrupted_count">Saltati %d giochi corrotti</string>
     <string name="import_strategy_clean">Pulisci: importa il puzzle senza stato di avanzamento e cronologia</string>
     <plurals name="hint_strategy_naked_group_house">
@@ -316,7 +316,7 @@
         <item quantity="other">⊞ Case ➠ %1$s</item>
     </plurals>
     <string name="whole_cells">Evidenzia le caselle intere</string>
-    <string name="fill_in_valid_marks_option">Opzione di menu \"Inserisci valori validi\"</string>
+    <string name="fill_in_valid_marks_option">Opzione di menu "Inserisci valori validi"</string>
     <string name="hint_level_dialog_title">Scegli il livello di suggerimento</string>
     <string name="hint_no_step_found">Nessun passaggio successivo trovato con le strategie implementate 😞</string>
     <string name="hint_strategy_last_digit_value">⊞ Valore ➠ %1$s</string>
@@ -350,7 +350,7 @@
     <string name="hint_strategy_bug1">ERRORE</string>
     <string name="hint_strategy_bug1_candidate">⊞ Candidato ➠ %1$s</string>
     <string name="hint_strategy_chute_remote_pair_candidates">⊞ Candidati ➠ %1$s</string>
-    <string name="cannot_start_web_activity_please_open_the_webpage_manually">Impossibile avviare l\'attività Web. Apri la pagina Web manualmente: %1$s</string>
+    <string name="cannot_start_web_activity_please_open_the_webpage_manually">Impossibile avviare l'attività Web. Apri la pagina Web manualmente: %1$s</string>
     <string name="sudoku_puzzle">Sudoku</string>
     <string name="import_strategy_title">Importa strategia</string>
     <string name="import_strategy_sync">Sincronizza: usalo per salvare i puzzle, lo stato di avanzamento e la cronologia</string>
@@ -389,7 +389,7 @@
     <string name="hint_strategy_empty_rectangle_cell">⊞ Cella ➠ %1$s ➠ %2$s</string>
     <string name="sort_folders_by_id">ID interno</string>
     <string name="sort_folders_by_folder_date">Data</string>
-    <string name="changes_in_v4_4">- Nuove strategie \"Aiuto\" (Rettangolo unico 1-, Cascata coppie remote) [Rainer Popella]\n- Migliorate strategie \"Aiuto\" esistenti [Rainer Popella]\n- Rimossa deselezione casella non necessaria sul tocco nella modalità \"Inerisci al tocco\" [Bart Uliasz]\n- Aggiornamento traduzioni [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
+    <string name="changes_in_v4_4">- Nuove strategie "Aiuto" (Rettangolo unico 1-, Cascata coppie remote) [Rainer Popella]\n- Migliorate strategie "Aiuto" esistenti [Rainer Popella]\n- Rimossa deselezione casella non necessaria sul tocco nella modalità "Inerisci al tocco" [Bart Uliasz]\n- Aggiornamento traduzioni [AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
     <string name="sort_folders_by">Ordina cartelle per</string>
     <string name="sort_folders_by_name">Nome</string>
     <string name="rating_puzzle_level">Livello ➠ %1$s</string>

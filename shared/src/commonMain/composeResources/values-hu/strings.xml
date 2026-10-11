@@ -31,8 +31,8 @@
     <string name="error">Hiba</string>
     <string name="rename_folder">Mappa átnevezése</string>
     <string name="delete_folder">Mappa törlése</string>
-    <string name="rename_folder_title">\"%s\" átnevezése</string>
-    <string name="delete_folder_title">\"%s\" törlése</string>
+    <string name="rename_folder_title">"%s" átnevezése</string>
+    <string name="delete_folder_title">"%s" törlése</string>
     <string name="delete_folder_confirm">Biztosan törölni akarod a kiválaszott mappát?</string>
     <string name="all_solved">mind megoldott</string>
     <string name="n_unsolved">%d megoldatlan</string>
@@ -117,14 +117,14 @@
     <string name="export">Exportálás</string>
     <string name="export_folder">Mappa exportálása</string>
     <string name="export_all_folders">Minden mappa exportálása</string>
-    <string name="exporting">A mappából \'%s\'…</string>
+    <string name="exporting">A mappából '%s'…</string>
     <string name="exported_num">Exportált %1$d/%2$d rejtvények…</string>
     <string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>
     <string name="highlight_completed_values">Elfogyott számok jelzése</string>
     <string name="highlight_completed_values_summary">Megjelöli azon számok gombjait, melyek már 9-szer fel lettek használva.</string>
     <string name="light_theme">Téma</string>
     <string name="select_theme">Téma kiválasztása</string>
-    <string name="puzzles_have_been_exported">Feladványok exportálva a(z) \"%s\" mappába</string>
+    <string name="puzzles_have_been_exported">Feladványok exportálva a(z) "%s" mappába</string>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Nehéz</string>
     <string name="difficulty_medium">Közepes</string>
@@ -134,7 +134,7 @@
     <string name="what_is_new">Újdonságok</string>
     <string name="enable_double_marks">A középső jegyzetek engedélyezése</string>
     <string name="enable_double_marks_summary">A Jegyzetek középső beállítása második típusú jegyzetként. Ha engedélyezve van, az összes sarokjegyzet megjelenik a cella tetején és alján, a középső jegyzetek pedig középen.</string>
-    <string name="fill_in_valid_marks_summary">\"Megjegyzések generálása\" menüpont engedélyezése.</string>
+    <string name="fill_in_valid_marks_summary">"Megjegyzések generálása" menüpont engedélyezése.</string>
     <string name="set_checkpoint">Állapot mentése</string>
     <string name="undo_to_checkpoint">Mentett állapot visszaállítása</string>
     <string name="undo_to_checkpoint_confirm">Biztosan vissza akarsz vonni minden módosítást, ami a mentés után történt?</string>
@@ -155,7 +155,7 @@
     <string name="theme_custom_dark">Egyéni</string>
     <string name="light_theme_colors_title">Egyéni téma színei</string>
     <string name="custom_theme_disabled_summary">
-		Válaszd az \"Egyéni\" opciót a fenti \"Téma\" menüpontban, hogy aktiválódjon!
+		Válaszd az "Egyéni" opciót a fenti "Téma" menüpontban, hogy aktiválódjon!
 	</string>
     <string name="cell_border">Cella keret</string>
     <string name="box_border">Szektor keret</string>
@@ -243,7 +243,7 @@
     <string name="scan_puzzle">Rejtvény beolvasása</string>
     <string name="hint_remove_candidates_from">✎ távolítsd el a %2$s cellából a következő jelölteket: %1$s</string>
     <string name="import_strategy_used">Felhasznált importálási stratégia: %1$s</string>
-    <string name="fill_in_valid_marks_option">\"Megjegyzések generálása\" menüpont</string>
+    <string name="fill_in_valid_marks_option">"Megjegyzések generálása" menüpont</string>
     <string name="short_app_description">Az Open Sudoku egy nyílt forráskódú Sudoku játék.</string>
     <string name="import_strategy_no_duplicates">Duplukátumok kihagyása: ha már létezik a feladvány bármely mappában, akkor nem importáljuk</string>
     <string name="hint_level_2_title">stratégia és értékek</string>

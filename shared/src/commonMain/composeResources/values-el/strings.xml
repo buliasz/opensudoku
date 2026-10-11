@@ -41,7 +41,7 @@
     <string name="undo">Αναίρεση</string>
     <string name="clear_all_marks">Διαγραφή όλων των σημαδιών μολυβιού</string>
     <string name="fill_in_valid_marks">Συμπλήρωση έγκυρων σημειώσεων</string>
-    <string name="fill_in_valid_marks_option">Επιλογές μενού \"Συμπλήρωση έγκυρων σημειώσεων\"</string>
+    <string name="fill_in_valid_marks_option">Επιλογές μενού "Συμπλήρωση έγκυρων σημειώσεων"</string>
     <string name="restart">Επανεκκίνηση</string>
     <string name="congrats">Συγχαρητήρια, λύσατε το παζλ!</string>
     <string name="congrats_duration">\nΔιάρκεια: %s</string>

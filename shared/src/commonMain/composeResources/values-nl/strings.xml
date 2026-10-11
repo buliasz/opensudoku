@@ -61,7 +61,7 @@
     <string name="undo">Annuleren</string>
     <string name="clear_all_marks">Alle kandidaten wissen</string>
     <string name="fill_in_valid_marks">Vul geldige nummers in</string>
-    <string name="fill_in_valid_marks_option">\"Vul geldige nummers in\" menu optie</string>
+    <string name="fill_in_valid_marks_option">"Vul geldige nummers in" menu optie</string>
     <string name="restart">Opnieuw</string>
     <string name="congrats">Gefeliciteerd, je hebt de puzzel opgelost !</string>
     <string name="congrats_duration">\nDuur: %s</string>
@@ -147,7 +147,7 @@
     <string name="highlight_similar_cells">Cellen met dezelfde nummers accentueren</string>
     <string name="highlight_similar_cells_summary">Accentueer cellen met hetzelfde nummer als de geselecteerde cel.</string>
     <string name="bidirectional_selection">Tweerichtingsselectie</string>
-    <string name="bidirectional_selection_summary">In de invoermodus \'Invoegen op cel tikken\' wordt bij het tikken op een niet-wijzigbare cel automatisch de nummerknop van de cel geselecteerd.</string>
+    <string name="bidirectional_selection_summary">In de invoermodus 'Invoegen op cel tikken' wordt bij het tikken op een niet-wijzigbare cel automatisch de nummerknop van de cel geselecteerd.</string>
     <string name="contributors_label">Andere codebijdragers</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_graph_paper">Rasterpapier</string>
@@ -228,7 +228,7 @@
     <string name="pref_border_title">Vakjes randen</string>
     <string name="pref_border_summary">Rand kleur van vakjes en vierkanten.</string>
     <string name="pref_touched_title">Getikte vakjes</string>
-    <string name="pref_touched_summary">Vakjes in de \"selectie kruis\".</string>
+    <string name="pref_touched_summary">Vakjes in de "selectie kruis".</string>
     <string name="pref_selected_title">Geselecteerd vakje</string>
     <string name="pref_selected_summary">De focusindicator van de geselecteerde vakjes.</string>
     <string name="pref_highlighted_title">Geaccentueerd</string>
@@ -421,7 +421,7 @@
     <string name="error_could_not_find_puzzle_in_database">Fout: Kon puzzel niet vinden in de database.</string>
     <string name="home_page_label">Startpagina</string>
     <string name="short_app_description">Open Sudoku is een Open Source Sudoku spel.</string>
-    <string name="app_features">Features:\n\t- Zonder advertenties\n\t- Puzzels kunnen worden gedownload van het web, met de hand ingevoerd of gegenereerd op de startpagina van het project\n\t- Spelstatistieken (bestede tijd, fouten)\n\t- Hints voor de volgende stap met meerdere strategiesuggesties\n\t- Importeren naar en exporteren uit een bestand\n\t- Visuele thema\'s inclusief aangepaste thema-editor\n\t- Verschillende invoermodi (vingervriendelijk numpad, popup, toetsenbord enz.)\n\t- Dubbele kandidaten markering\n...en nog veel meer.</string>
+    <string name="app_features">Features:\n\t- Zonder advertenties\n\t- Puzzels kunnen worden gedownload van het web, met de hand ingevoerd of gegenereerd op de startpagina van het project\n\t- Spelstatistieken (bestede tijd, fouten)\n\t- Hints voor de volgende stap met meerdere strategiesuggesties\n\t- Importeren naar en exporteren uit een bestand\n\t- Visuele thema's inclusief aangepaste thema-editor\n\t- Verschillende invoermodi (vingervriendelijk numpad, popup, toetsenbord enz.)\n\t- Dubbele kandidaten markering\n...en nog veel meer.</string>
     <string name="changes_in_v4_3">- Nieuwe “lege rechthoek” “Hint” strategie [Rainer Popella].\n- Nieuwe vertaling naar het Fins! [Joonas Reinholm]\n- Nieuwe vertaling naar Tamil! [தமிழ்நேரம் (anishprabu.t)]\n- Nieuwe waarschuwing wanneer speler een onoplosbare puzzel begint te spelen [Bart Uliasz]\n- Problemen met schermrotatie bij importeren/exporteren en annulering bij terug-knop opgelost [Bart Uliasz]\n- Oplossingen voor puzzel-editor [Bart Uliasz]:\n\t- Opgeslagen meerdere puzzels gemaakt op een nieuwe puzzel Opslaan optie gebruik\n\t- Aangepast thema dat niet wordt gebruikt in de editor is opgelost (probleem #107)\n\t- Inconsistentie in dialoogvensters voor opslaan opgelost (probleem 127)\n- Gedrag opgelost wanneer gebruiker huidige celwaarde invoert (probleem #125) [Bart Uliasz]\n- Fixed fysieke toetsenbord waarde-invoer niet inschakelen markering van soortgelijke waarden [Bart Uliasz]\n- Fout opgelost op sommige apparaten die ToneGenerator niet correct ondersteunen [Bart Uliasz]\n- Oplosser fixes [Bart Uliasz]\n- Reactievermogen toepassing verbeterd [Bart Uliasz]\n- Bijgewerkte “Over” en “Nieuws” dialogen [Bart Uliasz]\n- Instellingen UI verbeteringen [Bart Uliasz]\n- Code refactors [Bart Uliasz, Rainer Popella].\n- Vertalingen bijgewerkt [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Nieuwe “Hint” strategieën: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 en 5 [Rainer Popella].\n- Nieuwe knop “Speel willekeurige onopgeloste puzzel” als er geen hervatting is [ReisMiner].\n- Nieuwe SUID (Sudoku Unique ID) om een geldige puzzel te identificeren. Je kunt het naar het klembord kopiëren (druk lang op de puzzel om te kopiëren uit de lijst) en plakken (in een map of in de ingebouwde puzzel-editor) [Bart Uliasz].\n- Bugfixes en verbeteringen [Bart Uliasz]\n- UI updates [Bart Uliasz]\n- Vertalingen bijgewerkt [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- Nieuwe hintstrategieën: Unieke rechthoek types 6 en 7 [Rainer Popella].\n- Nieuwe vertaling naar het Roemeens! [Dragos Miron]\n- Nieuwe titel scherm menu optie om logs op te slaan [Bart Uliasz]\n- Bugfixes [Bart Uliasz]\n- Vertalingen bijgewerkt [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]\n- Nieuwe “Hint” strategie (Unieke rechthoek type 3) [Rainer Popella].\n- Bestaande “Hint” strategieën verbeterd [Rainer Popella]\n- Bugfixes en code verbeteringen [ILikeYourHat]\n- Vertaalupdates [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="full_change_log">De volledige versie van het wijzigingslogboek voor vorige versies is online beschikbaar in het bestand CHANGELOG.md:</string>
