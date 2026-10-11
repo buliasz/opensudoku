@@ -18,7 +18,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -28,13 +27,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.moire.opensudoku.db.AndroidDatabaseDriverFactory
 import org.moire.opensudoku.db.OpenSudokuDatabase
-import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.screen.SudokuScanActivity
 import org.moire.opensudoku.repository.DatabaseSeeder
@@ -78,11 +72,11 @@ class MainActivity : ComponentActivity() {
 				GameSettingsRepository(settings)
 			}
 
-			var importTrigger by remember { mutableStateOf(0) }
+			var externalFileContent by remember { mutableStateOf<String?>(null) }
 
-			LaunchedEffect(intent, importTrigger) {
-				handleImportIntent(intent, repository, settingsRepository) {
-					importTrigger++
+			LaunchedEffect(intent) {
+				handleImportIntent(intent) { content ->
+					externalFileContent = content
 				}
 			}
 
@@ -95,6 +89,10 @@ class MainActivity : ComponentActivity() {
 						putExtra(Tag.FOLDER_ID, folderId)
 					}
 					scanLauncher.launch(scanIntent)
+				},
+				externalFileContent = externalFileContent,
+				onExternalFileImported = {
+					externalFileContent = null
 				}
 			)
 		}
@@ -107,9 +105,7 @@ class MainActivity : ComponentActivity() {
 
 	private fun handleImportIntent(
 		incomingIntent: Intent?,
-		repository: SqlDelightSudokuRepository,
-		settingsRepository: GameSettingsRepository,
-		onImported: () -> Unit
+		onContent: (String) -> Unit
 	) {
 		if (incomingIntent == null) return
 		val action = incomingIntent.action
@@ -128,7 +124,7 @@ class MainActivity : ComponentActivity() {
 		val textContent = if (uri != null) {
 			try {
 				contentResolver.openInputStream(uri)?.use { it.reader().readText() }
-			} catch (e: Exception) {
+			} catch (_: Exception) {
 				null
 			}
 		} else {
@@ -136,24 +132,7 @@ class MainActivity : ComponentActivity() {
 		}
 
 		if (!textContent.isNullOrBlank()) {
-			val parsed = SudokuImportExport.parse(textContent)
-			if (parsed.isNotEmpty()) {
-				lifecycleScope.launch(Dispatchers.IO) {
-					repository.batchInsertPuzzles(
-						targetFolderId = 0L,
-						puzzles = parsed,
-						importStrategy = settingsRepository.importStrategy
-					)
-					withContext(Dispatchers.Main) {
-						Toast.makeText(
-							this@MainActivity,
-							"Imported ${parsed.size} puzzle(s)",
-							Toast.LENGTH_SHORT
-						).show()
-						onImported()
-					}
-				}
-			}
+			onContent(textContent)
 		}
 	}
 }

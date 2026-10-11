@@ -85,7 +85,9 @@ fun OpenSudokuApp(
     modifier: Modifier = Modifier,
     initialScreen: Screen = Screen.Title,
     darkTheme: Boolean = false,
-    onScanPuzzle: ((folderId: Long, onScanned: (String) -> Unit) -> Unit)? = null
+    onScanPuzzle: ((folderId: Long, onScanned: (String) -> Unit) -> Unit)? = null,
+    externalFileContent: String? = null,
+    onExternalFileImported: (() -> Unit)? = null
 ) {
     val resolvedInitialScreen = remember(initialScreen, settingsRepository?.isShowPuzzleListOnStartup) {
         if (initialScreen == Screen.Title && settingsRepository?.isShowPuzzleListOnStartup == true) {
@@ -110,6 +112,64 @@ fun OpenSudokuApp(
     var showAboutDialog by remember { mutableStateOf(false) }
     var showHintStrategiesDialog by remember { mutableStateOf(false) }
     var showSaveLogsDialog by remember { mutableStateOf(false) }
+
+    // Handle externally provided puzzle files (e.g. from system URL / AirDrop / Send intent)
+    LaunchedEffect(externalFileContent) {
+        val content = externalFileContent
+        if (!content.isNullOrBlank()) {
+            val parsed = SudokuImportExport.parse(content)
+            if (parsed.isNotEmpty()) {
+                val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
+                val targetFolderName = parsed.firstOrNull()?.folderName?.ifEmpty { null } ?: "Imported"
+                isImportCancelled = false
+                importProgressState = ImportProgressState(
+                    targetFolderName = targetFolderName,
+                    total = parsed.size,
+                    current = 0,
+                    importedCount = 0,
+                    duplicatesCount = 0,
+                    updatedCount = 0,
+                    strategy = currentStrategy,
+                    isComplete = false,
+                    isCancelled = false
+                )
+                coroutineScope.launch(Dispatchers.Default) {
+                    val result = repository?.batchInsertPuzzles(
+                        targetFolderId = 0L,
+                        puzzles = parsed,
+                        importStrategy = currentStrategy,
+                        onProgress = { current, _, imported, duplicates ->
+                            importProgressState = importProgressState?.copy(
+                                current = current,
+                                importedCount = imported,
+                                duplicatesCount = duplicates
+                            )
+                        },
+                        isCancelled = { isImportCancelled }
+                    )
+                    if (result != null) {
+                        importProgressState = importProgressState?.copy(
+                            current = result.totalProcessed,
+                            importedCount = result.importedCount,
+                            duplicatesCount = result.duplicatesCount,
+                            updatedCount = result.updatedCount,
+                            isComplete = true,
+                            isCancelled = result.isCancelled
+                        )
+                    } else {
+                        importProgressState = importProgressState?.copy(
+                            isComplete = true,
+                            isCancelled = isImportCancelled
+                        )
+                    }
+                    refreshTrigger++
+                    onExternalFileImported?.invoke()
+                }
+            } else {
+                onExternalFileImported?.invoke()
+            }
+        }
+    }
 
     // Automatically show What's New on first run of a new app version
     LaunchedEffect(Unit) {

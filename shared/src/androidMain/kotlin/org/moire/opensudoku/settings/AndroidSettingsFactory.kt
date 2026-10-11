@@ -21,6 +21,20 @@ import com.russhwolf.settings.SharedPreferencesSettings
 class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
     override fun createSettings(): Settings {
         val sp = PreferenceManager.getDefaultSharedPreferences(context)
+        if (sp.contains("selected_input_modes")) {
+            try {
+                val modes = sp.getStringSet("selected_input_modes", null)
+                if (modes != null) {
+                    sp.edit()
+                        .putBoolean("im_popup", modes.contains("im_popup"))
+                        .putBoolean("insert_on_tap", modes.contains("insert_on_tap"))
+                        .putBoolean("select_on_tap", modes.contains("select_on_tap"))
+                        .remove("selected_input_modes")
+                        .apply()
+                }
+            } catch (_: Exception) {
+            }
+        }
         return SharedPreferencesSettings(sp)
     }
 }

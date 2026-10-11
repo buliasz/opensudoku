@@ -13,7 +13,10 @@
 
 package org.moire.opensudoku
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.window.ComposeUIViewController
 import org.moire.opensudoku.db.IosDatabaseDriverFactory
 import org.moire.opensudoku.db.OpenSudokuDatabase
@@ -23,6 +26,18 @@ import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.IosSettingsFactory
 import org.moire.opensudoku.ui.OpenSudokuApp
 import platform.UIKit.UIViewController
+
+object IosFileImporter {
+    var incomingContent by mutableStateOf<String?>(null)
+
+    fun handleOpenFile(content: String) {
+        incomingContent = content
+    }
+}
+
+fun handleIncomingFile(content: String) {
+    IosFileImporter.handleOpenFile(content)
+}
 
 fun MainViewController(): UIViewController = ComposeUIViewController(
     configure = {
@@ -43,8 +58,14 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
         GameSettingsRepository(settings)
     }
 
+    val incomingContent = IosFileImporter.incomingContent
+
     OpenSudokuApp(
         repository = repository,
-        settingsRepository = settingsRepository
+        settingsRepository = settingsRepository,
+        externalFileContent = incomingContent,
+        onExternalFileImported = {
+            IosFileImporter.incomingContent = null
+        }
     )
 }
