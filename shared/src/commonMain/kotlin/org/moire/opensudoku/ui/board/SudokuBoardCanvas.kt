@@ -215,7 +215,7 @@ fun SudokuBoardCanvas(
                     cell.hintHighlight == HintHighlight.CAUSE -> colors.cellTouchedBackground
                     cell.hintHighlight == HintHighlight.REGION -> colors.cellHighlightedBackground
                     isSameValue -> colors.cellHighlightedBackground
-                    isSameMark -> colors.cellHighlightedBackground
+                    isSameMark -> colors.pencilMarksBackground
                     cellTint != null -> cellTint
                     isTouched -> colors.cellTouchedBackground
                     isEvenBoxColoringEnabled && (boxNumber % 2 == 0) -> {
@@ -237,6 +237,7 @@ fun SudokuBoardCanvas(
                         isInvalid -> colors.textInvalid
                         isSameValue -> colors.textHighlighted
                         !cell.isEditable -> colors.textGivenValue
+                        isTouched -> colors.textTouched
                         else -> colors.textValue
                     }
                     val fontWeight = if (!cell.isEditable) FontWeight.Bold else FontWeight.Medium
@@ -481,7 +482,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f)
             if (isHighlighted) {
                 drawCircle(
-                    color = colors.textMarkHighlighted.copy(alpha = 0.25f),
+                    color = colors.pencilMarksBackground,
                     radius = circleRadius,
                     center = offset
                 )
@@ -542,7 +543,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 val circleRadius = minOf(cellWidth / (totalCols * 2f), cellHeight / 7f)
                 if (isHighlighted) {
                     drawCircle(
-                        color = colors.textMarkHighlighted.copy(alpha = 0.25f),
+                        color = colors.pencilMarksBackground,
                         radius = circleRadius,
                         center = offset
                     )
@@ -597,7 +598,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 if (isHighlighted) {
                     drawCircle(
-                        color = colors.textMarkHighlighted.copy(alpha = 0.25f),
+                        color = colors.pencilMarksBackground,
                         radius = circleRadius,
                         center = offset
                     )
