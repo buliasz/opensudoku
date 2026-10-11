@@ -117,14 +117,14 @@
     <string name="export">Esportatu</string>
     <string name="export_folder">Esportatu karpeta</string>
     <string name="export_all_folders">Esportatu karpeta guztiak</string>
-    <string name="exporting">Karpetatik \'%s\'…</string>
+    <string name="exporting">Karpetatik '%s'…</string>
     <string name="exported_num">Esportatutako buru-hausturak %1$d/%2$d…</string>
     <string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>
     <string name="highlight_completed_values">Nabarmendu osatutako balioak</string>
     <string name="highlight_completed_values_summary">9 aldiz sartutako zenbakien botoiak nabarmentzen ditu</string>
     <string name="light_theme">Itxura</string>
     <string name="select_theme">Hautatu itxura</string>
-    <string name="puzzles_have_been_exported">Sudokuak \'%s\' direktoriora esportatu dira</string>
+    <string name="puzzles_have_been_exported">Sudokuak '%s' direktoriora esportatu dira</string>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Zailak</string>
     <string name="difficulty_medium">Bitartekoak</string>
@@ -134,7 +134,7 @@
     <string name="what_is_new">Zer berri?</string>
     <string name="enable_double_marks">Habilitar Center Notes</string>
     <string name="enable_double_marks_summary">Bigarren nota mota bat bezalako notak zentratzeko gaitzen du. Gaituta badago, izkinetako nota guztiak ziega baten goiko eta behealdean erakutsiko dira, eta erdiko notak erdian.</string>
-    <string name="fill_in_valid_marks_summary">Gaitu \"Osatu oharrak\" menu-aukera.</string>
+    <string name="fill_in_valid_marks_summary">Gaitu "Osatu oharrak" menu-aukera.</string>
     <string name="set_checkpoint">Ezarri kontrol-puntua</string>
     <string name="undo_to_checkpoint">Desegin kontrol-puntura</string>
     <string name="undo_to_checkpoint_confirm">Ziur azken kontrol-puntuaz geroztiko ekintza guztiak desegin nahi dituzula?</string>
@@ -154,7 +154,7 @@
     <string name="theme_inverted_high_contrast">Kontraste handi alderantzikatua</string>
     <string name="theme_custom_dark">Itxura pertsonalizatua</string>
     <string name="light_theme_colors_title">Itxura pertsonalizatuaren koloreak</string>
-    <string name="custom_theme_disabled_summary">Ezarpen hau gaitzeko, aukeratu \"Itxura pertsonalizatua\" gaineko \"Itxura\" atalean
+    <string name="custom_theme_disabled_summary">Ezarpen hau gaitzeko, aukeratu "Itxura pertsonalizatua" gaineko "Itxura" atalean
 	</string>
     <string name="cell_border">Ingerada</string>
     <string name="box_border">Sektore-ingerada</string>

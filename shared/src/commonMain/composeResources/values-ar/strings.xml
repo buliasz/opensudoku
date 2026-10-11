@@ -64,7 +64,7 @@
     <string name="undo">تراجع</string>
     <string name="clear_all_marks">مسح كل علامات القلم الرصاص</string>
     <string name="fill_in_valid_marks">ملء العلامات الأولية الصالحة</string>
-    <string name="fill_in_valid_marks_option">خيار القائمة \"ملء العلامات الأولية الصالحة\"</string>
+    <string name="fill_in_valid_marks_option">خيار القائمة "ملء العلامات الأولية الصالحة"</string>
     <string name="restart">إعادة البدء</string>
     <string name="congrats">تهانينا، لقد قمت بحل اللغز!</string>
     <string name="congrats_duration">\nالمدة: %s</string>
@@ -145,13 +145,13 @@
     <string name="export">تصدير</string>
     <string name="export_folder">تصدير المجلد</string>
     <string name="export_all_folders">تصدير جميع المجلدات</string>
-    <string name="exporting">من المجلد \'%s\'…</string>
+    <string name="exporting">من المجلد '%s'…</string>
     <string name="exported_num">تم تصدير %1$d/%2$d ألغاز…</string>
     <string name="unknown_export_error">حدث خطأ غير معروف أثناء تصدير الألغاز</string>
     <string name="highlight_completed_values">تمييز الأرقام المكتملة</string>
     <string name="highlight_completed_values_summary">تمييز أزرار الأرقام التي تم إدخالها 9 مرات. أيضًا، جعل الأرقام على اللوحة تومض.</string>
     <string name="select_theme">اختر المظهر</string>
-    <string name="puzzles_have_been_exported">تم تصدير الألغاز بنجاح إلى الملف \'%s\'</string>
+    <string name="puzzles_have_been_exported">تم تصدير الألغاز بنجاح إلى الملف '%s'</string>
     <string name="puzzles_have_been_exported_with_corrupted">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %d ألغاز تالفة</string>
     <string name="corrupted_count">تم تخطي %d ألعاب تالفة</string>
     <string name="difficulty_hard">صعب</string>
@@ -162,7 +162,7 @@
     <string name="show_number_totals_summary">يعرض عدد كل رقم موضوعة على لوحة المفاتيح.</string>
     <string name="enable_double_marks">علامات قلم رصاص مزدوجة</string>
     <string name="enable_double_marks_summary">يُمكّن نوعين من علامات قلم الرصاص: المركزية (كأولية) والزاوية (كثانوية).</string>
-    <string name="fill_in_valid_marks_summary">عنصر القائمة \"ملء العلامات الأولية الصالحة\" سيملأ فقط القيم الصالحة في علامات قلم الرصاص الأولية.</string>
+    <string name="fill_in_valid_marks_summary">عنصر القائمة "ملء العلامات الأولية الصالحة" سيملأ فقط القيم الصالحة في علامات قلم الرصاص الأولية.</string>
     <string name="set_checkpoint">تعيين نقطة فحص</string>
     <string name="undo_to_checkpoint">تراجع إلى نقطة الفحص</string>
     <string name="undo_to_checkpoint_confirm">هل أنت متأكد من أنك تريد التراجع عن جميع الإجراءات منذ
@@ -171,7 +171,7 @@
     <string name="highlight_similar_cells">تمييز الخلايا ذات القيمة المماثلة</string>
     <string name="highlight_similar_cells_summary">تمييز الخلايا التي لها نفس قيمة الخلية المحددة.</string>
     <string name="bidirectional_selection">تحديد ثنائي الاتجاه</string>
-    <string name="bidirectional_selection_summary">في وضع الإدخال \'إدخال عند النقر على الخلية\'، يؤدي النقر على خلية غير قابلة للتحرير إلى تحديد زر قيمة الخلية
+    <string name="bidirectional_selection_summary">في وضع الإدخال 'إدخال عند النقر على الخلية'، يؤدي النقر على خلية غير قابلة للتحرير إلى تحديد زر قيمة الخلية
 		تلقائيًا.
 	</string>
     <string name="contributors_label">مساهمو التعليمات البرمجية الآخرون</string>
@@ -254,7 +254,7 @@
     <string name="pref_border_title">حدود الخلايا</string>
     <string name="pref_border_summary">ألوان الحدود حول الخلايا ومربعات 3x3.</string>
     <string name="pref_touched_title">الخلايا الملموسة</string>
-    <string name="pref_touched_summary">الخلايا في \"صليب التحديد\".</string>
+    <string name="pref_touched_summary">الخلايا في "صليب التحديد".</string>
     <string name="pref_selected_title">الخلية المحددة</string>
     <string name="pref_selected_summary">مؤشر التركيز للخلية المحددة.</string>
     <string name="pref_highlighted_title">مميز</string>
@@ -453,16 +453,16 @@
 		إحصائيات اللعبة (الوقت المستغرق، الأخطاء)\n\t- تلميحات للخطوة التالية مع اقتراحات إستراتيجيات متعددة\n\t- استيراد من وتصدير إلى ملف\n\t- سمات بصرية بما
 		في ذلك محرر السمات المخصص\n\t- عدة أوضاع إدخال (لوحة أرقام ملائمة للمس، منبثقة، لوحة مفاتيح، إلخ)\n\t- علامات قلم رصاص مزدوجة\n…والمزيد.
 	</string>
-    <string name="changes_in_v4_3">- إستراتيجية \"تلميح\" جديدة \"مستطيل فارغ\" [Rainer Popella]\n- ترجمة جديدة إلى الفنلندية! [Joonas Reinholm]\n- ترجمة جديدة
+    <string name="changes_in_v4_3">- إستراتيجية "تلميح" جديدة "مستطيل فارغ" [Rainer Popella]\n- ترجمة جديدة إلى الفنلندية! [Joonas Reinholm]\n- ترجمة جديدة
 		إلى التاميلية! [தமிழ்நேரம் (anishprabu.t)]\n- تنبيه جديد عندما يبدأ اللاعب بلعب لغز غير قابل للحل [Bart Uliasz]\n- إصلاح مشكلات دوران شاشة
 		الاستيراد/التصدير والإلغاء عند زر الرجوع [Bart Uliasz]\n- إصلاحات محرر الألغاز [Bart Uliasz]:\n\t- إصلاح إنشاء ألغاز متعددة عند استخدام خيار حفظ لغز
 		جديد\n\t- إصلاح عدم استخدام المظهر المخصص في المحرر (الإصدار #107)\n\t- إصلاح عدم الاتساق في مربعات حوار الحفظ (الإصدار #127)\n- إصلاح السلوك عندما يدخل
 		المستخدم قيمة الخلية الحالية (الإصدار #125) [Bart Uliasz]\n- إصلاح إدخال قيمة لوحة المفاتيح المادية الذي لم يمكن تمييز القيم المماثلة [Bart Uliasz]\n-
 		إصلاح خطأ في بعض الأجهزة التي لا تدعم ToneGenerator بشكل صحيح [Bart Uliasz]\n- إصلاحات أداة الحل [Bart Uliasz]\n- تحسين استجابة التطبيق [Bart Uliasz]\n-
-		تحديث مربعات حوار \"حول\" و\"ما الجديد\" [Bart Uliasz]\n- تحسينات واجهة مستخدم الإعدادات [Bart Uliasz]\n- إعادة هيكلة التعليمات البرمجية [Bart Uliasz,
+		تحديث مربعات حوار "حول" و"ما الجديد" [Bart Uliasz]\n- تحسينات واجهة مستخدم الإعدادات [Bart Uliasz]\n- إعادة هيكلة التعليمات البرمجية [Bart Uliasz,
 		Rainer Popella]\n- تحديثات الترجمة [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]
 	</string>
-    <string name="changes_in_v4_4">- إستراتيجيات \"تلميح\" جديدة: زوج بعيد، B.U.G. (قبر ثنائي القيمة العالمي)، أنواع المستطيل الفريد 1، 2، 4 و 5 [Rainer\n\t\tPopella]\n- زر جديد \"لعب لغز عشوائي غير محلول\" إذا لم يكن هناك استئناف [ReisMiner]\n- معرف فريد جديد للسودوكو (SUID) لتحديد أي لغز صالح. يمكنك نسخه\n\t\tإلى الحافظة (اضغط مطولاً على اللغز للنسخ من القائمة) ولصقه (داخل مجلد أو في محرر الألغاز المدمج) [Bart Uliasz]\n- إصلاحات أخطاء وتحسينات [Bart\n\t\tUliasz]\n- تحديثات واجهة المستخدم [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- إستراتيجيات تلميح جديدة: أنواع المستطيل الفريد 6 و 7 [Rainer Popella]\n- ترجمة جديدة إلى الرومانية! [Dragos Miron]\n-\n\t\tخيار جديد في قائمة شاشة العنوان لحفظ السجلات [Bart Uliasz]\n- إصلاحات أخطاء [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Ettore Atalan,\n\t\tErik Dorner]\n- إستراتيجية \"تلميح\" جديدة (المستطيل الفريد النوع 3) [Rainer Popella] \n- تحسينات في إستراتيجيات \"تلميح\" الحالية\n\t\t[Rainer Popella] \n- إصلاحات أخطاء وتحسينات في التعليمات البرمجية [ILikeYourHat] \n- تحديثات الترجمة [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart\n\t\tUliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]\n- إستراتيجيات \"تلميح\" جديدة (المستطيل الفريد 1-، زوج بعيد ممر) [Rainer Popella]\n- تحسينات في إستراتيجيات \"تلميح\"\n\t\tالحالية [Rainer Popella]\n- إزالة إلغاء تحديد الخلية غير الضروري عند الضغط على رقم في وضع الإدخال عند النقر [Bart Uliasz]\n- تحديثات الترجمة\n\t\t[AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
+    <string name="changes_in_v4_4">- إستراتيجيات "تلميح" جديدة: زوج بعيد، B.U.G. (قبر ثنائي القيمة العالمي)، أنواع المستطيل الفريد 1، 2، 4 و 5 [Rainer\n\t\tPopella]\n- زر جديد "لعب لغز عشوائي غير محلول" إذا لم يكن هناك استئناف [ReisMiner]\n- معرف فريد جديد للسودوكو (SUID) لتحديد أي لغز صالح. يمكنك نسخه\n\t\tإلى الحافظة (اضغط مطولاً على اللغز للنسخ من القائمة) ولصقه (داخل مجلد أو في محرر الألغاز المدمج) [Bart Uliasz]\n- إصلاحات أخطاء وتحسينات [Bart\n\t\tUliasz]\n- تحديثات واجهة المستخدم [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- إستراتيجيات تلميح جديدة: أنواع المستطيل الفريد 6 و 7 [Rainer Popella]\n- ترجمة جديدة إلى الرومانية! [Dragos Miron]\n-\n\t\tخيار جديد في قائمة شاشة العنوان لحفظ السجلات [Bart Uliasz]\n- إصلاحات أخطاء [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Ettore Atalan,\n\t\tErik Dorner]\n- إستراتيجية "تلميح" جديدة (المستطيل الفريد النوع 3) [Rainer Popella] \n- تحسينات في إستراتيجيات "تلميح" الحالية\n\t\t[Rainer Popella] \n- إصلاحات أخطاء وتحسينات في التعليمات البرمجية [ILikeYourHat] \n- تحديثات الترجمة [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart\n\t\tUliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]\n- إستراتيجيات "تلميح" جديدة (المستطيل الفريد 1-، زوج بعيد ممر) [Rainer Popella]\n- تحسينات في إستراتيجيات "تلميح"\n\t\tالحالية [Rainer Popella]\n- إزالة إلغاء تحديد الخلية غير الضروري عند الضغط على رقم في وضع الإدخال عند النقر [Bart Uliasz]\n- تحديثات الترجمة\n\t\t[AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
     <string name="full_change_log">إصدار كامل من سجل التغييرات للإصدارات السابقة متاح في ملف CHANGELOG.md عبر الإنترنت:</string>
     <string name="puzzle_already_saved">تم حفظ اللغز بالفعل</string>
     <string name="in_order_to_create_your_own_puzzle">لإنشاء لغزك الخاص، حدد هذا الخيار من المجلد الهدف الذي تريد حفظ اللغز الجديد فيه.</string>

@@ -63,7 +63,7 @@
     <string name="undo">Inapoi</string>
     <string name="clear_all_marks">Sterge toate notitele</string>
     <string name="fill_in_valid_marks">Introdu toate notitele valide</string>
-    <string name="fill_in_valid_marks_option">\"Introdu toate notitele valide\" optiune meniu</string>
+    <string name="fill_in_valid_marks_option">"Introdu toate notitele valide" optiune meniu</string>
     <string name="restart">Restart</string>
     <string name="congrats">Felicitari, ai rezolvat puzzle-ul!</string>
     <string name="congrats_duration">\nDurata: %s</string>
@@ -116,7 +116,7 @@
     <string name="experimental_features_summary">Pornește funcții experimentale care nu sunt testate complet și sunt încă în creare</string>
     <string name="scan_puzzle_with_camera">Scanează Puzzle cu camera</string>
     <string name="puzzle_info">Informații despre puzzle</string>
-    <string name="playing_random_puzzle_toast">Se joacă puzzle-ul din folderul %s. Uită-te în \'Informați despre puzzle\' pentru detalii.</string>
+    <string name="playing_random_puzzle_toast">Se joacă puzzle-ul din folderul %s. Uită-te în 'Informați despre puzzle' pentru detalii.</string>
     <string name="invalid_format">Format invalid; importarea a fost anulată</string>
     <string name="no_puzzles_found">Niciun puzzle găsit</string>
     <string name="resume_puzzle">Continue Game</string>
