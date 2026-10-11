@@ -16,8 +16,6 @@ package org.moire.opensudoku
 import android.app.Application
 import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
-import android.util.Log
-import org.moire.opensudoku.gui.settings.GameSettings
 
 class OpenSudoku : Application() {
 	init {
@@ -28,19 +26,6 @@ class OpenSudoku : Application() {
 					.penaltyLog()
 					.build()
 			)
-		}
-	}
-
-	override fun onCreate() {
-		super.onCreate()
-
-		// Migrate shared preference keys from version to version.
-		val settings = GameSettings(applicationContext)
-		val oldVersion = settings.schemaVersion
-		val newVersion = BuildConfig.VERSION_CODE
-		if (oldVersion != newVersion) {
-			if (BuildConfig.DEBUG) Log.d(javaClass.simpleName, "Upgrading shared preferences: $oldVersion -> $newVersion")
-			settings.schemaVersion = newVersion
 		}
 	}
 }

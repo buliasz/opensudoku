@@ -84,7 +84,8 @@ fun OpenSudokuApp(
     settingsRepository: GameSettingsRepository? = null,
     modifier: Modifier = Modifier,
     initialScreen: Screen = Screen.Title,
-    darkTheme: Boolean = false
+    darkTheme: Boolean = false,
+    onScanPuzzle: ((folderId: Long, onScanned: (String) -> Unit) -> Unit)? = null
 ) {
     val resolvedInitialScreen = remember(initialScreen, settingsRepository?.isShowPuzzleListOnStartup) {
         if (initialScreen == Screen.Title && settingsRepository?.isShowPuzzleListOnStartup == true) {
@@ -356,6 +357,19 @@ fun OpenSudokuApp(
                             refreshTrigger++
                         }
                     },
+                    onScanPuzzle = onScanPuzzle?.let { scanner ->
+                        {
+                            scanner(screen.folderId) { scanned ->
+                                navController.navigateTo(
+                                    Screen.Edit(
+                                        puzzleId = null,
+                                        folderId = screen.folderId,
+                                        initialValues = scanned
+                                    )
+                                )
+                            }
+                        }
+                    },
                     onNavigateBack = {
                         navController.popBackStack()
                         refreshTrigger++
@@ -389,9 +403,14 @@ fun OpenSudokuApp(
                     value = repository?.getFolderList() ?: emptyList()
                 }
 
-                val initialGame = remember(screen.puzzleId, repository) {
+                val initialGame = remember(screen.puzzleId, screen.initialValues, repository) {
                     if (screen.puzzleId != null) {
                         repository?.getPuzzle(screen.puzzleId, isEditMode = true)
+                    } else if (!screen.initialValues.isNullOrEmpty()) {
+                        val (board, _) = SudokuBoard.deserialize(screen.initialValues, true)
+                        SudokuGame(board).apply {
+                            if (screen.folderId != null) folderId = screen.folderId
+                        }
                     } else {
                         null
                     }

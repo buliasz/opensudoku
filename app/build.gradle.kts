@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 //file:noinspection HardCodedStringLiteral
 plugins {
 	id("com.android.application")
+	alias(libs.plugins.compose.compiler)
 }
 
 android {
@@ -83,6 +84,7 @@ android {
 
 	buildFeatures {
 		buildConfig = true
+		compose = true
 	}
 }
 
@@ -98,16 +100,9 @@ tasks.withType<Test> {
 
 dependencies {
 	implementation(project(":shared"))
-	implementation(libs.preference)
-	implementation(libs.gridlayout)
+	implementation("androidx.activity:activity-compose:1.8.2")
 	implementation(libs.material)
-
-	// The original net.margaritov.preference.colorpicker.ColorPickerPreference does not work
-	// with androidx.preference.Preference.
-	// This fork does, but is not published to a repository, so use the module direct from
-	// GitHub. Gradle source dependencies do not support specifying a git ref or tag, so for
-	// reproducibility, use the tag and depend on jitpack.io in the parent build.gradle.
-	implementation(libs.android.colorpickerpreference)
+	implementation(libs.multiplatform.settings)
 
 	// dependencies needed for Sudoku scanning
 	implementation(libs.opencv) // camera view

@@ -115,8 +115,8 @@ data class ParsedPuzzle(
 object SudokuImportExport {
 
     private val attributeRegex = Regex("""(\w+)="([^"]*)"""")
-    private val folderTagRegex = Regex("""<folder\s+([^>]*?)>(.*?)</folder>""", RegexOption.DOT_MATCHES_ALL)
-    private val standaloneGameTagRegex = Regex("""<game\s+([^>]*?)(?:/>|>(.*?)</game>)""", RegexOption.DOT_MATCHES_ALL)
+    private val folderTagRegex = Regex("""(?s)<folder\s+([^>]*?)>(.*?)</folder>""")
+    private val standaloneGameTagRegex = Regex("""(?s)<game\s+([^>]*?)(?:/>|>(.*?)</game>)""")
 
     /**
      * Parses puzzles from input text.

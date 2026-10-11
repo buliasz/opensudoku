@@ -102,6 +102,7 @@ fun PuzzleListScreen(
     onUpdateUserNote: ((puzzleId: Long, note: String) -> Unit)? = null,
     onResetFolder: (() -> Unit)? = null,
     onImportParsedPuzzles: ((List<ParsedPuzzle>) -> Unit)? = null,
+    onScanPuzzle: (() -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
@@ -345,6 +346,15 @@ fun PuzzleListScreen(
                                     onImportPuzzles()
                                 }
                             )
+                            if (onScanPuzzle != null) {
+                                DropdownMenuItem(
+                                    text = { Text("📷  Scan Puzzle") },
+                                    onClick = {
+                                        showTopOptionsMenu = false
+                                        onScanPuzzle()
+                                    }
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text("📤  Export Folder Puzzles") },
                                 onClick = {
