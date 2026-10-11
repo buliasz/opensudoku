@@ -27,7 +27,7 @@ sealed interface Screen {
     data class Play(val puzzleId: Long) : Screen
     data object Settings : Screen
     data object About : Screen
-    data class Edit(val puzzleId: Long? = null, val folderId: Long? = null) : Screen
+    data class Edit(val puzzleId: Long? = null, val folderId: Long? = null, val initialValues: String? = null) : Screen
     data class CustomTheme(val isDark: Boolean) : Screen
 }
 
