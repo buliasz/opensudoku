@@ -18,6 +18,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +55,7 @@ import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
 import org.moire.opensudoku.ui.dialog.RandomPuzzleDialog
 import org.moire.opensudoku.ui.edit.PuzzleEditScreen
 import org.moire.opensudoku.ui.folder.FolderListScreen
+import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.game.OpenSudokuPlayScreen
 import org.moire.opensudoku.ui.game.SudokuGameState
 import org.moire.opensudoku.ui.navigation.NavigationController
@@ -113,6 +115,15 @@ fun OpenSudokuApp(
     var showAboutDialog by remember { mutableStateOf(false) }
     var showHintStrategiesDialog by remember { mutableStateOf(false) }
     var showSaveLogsDialog by remember { mutableStateOf(false) }
+    var activePlayGameState by remember { mutableStateOf<SudokuGameState?>(null) }
+    var activePlayPuzzleId by remember { mutableStateOf<Long?>(null) }
+
+    LaunchedEffect(navController.backStack.toList()) {
+        if (navController.backStack.none { it is Screen.Play }) {
+            activePlayGameState = null
+            activePlayPuzzleId = null
+        }
+    }
 
     // Handle externally provided puzzle files (e.g. from system URL / AirDrop / Send intent)
     LaunchedEffect(externalFileContent) {
@@ -462,7 +473,15 @@ fun OpenSudokuApp(
                     repository = repository,
                     settingsRepository = settingsRepository,
                     settingsVersion = settingsVersion,
+                    activeGameState = activePlayGameState,
+                    activePuzzleId = activePlayPuzzleId,
+                    onGameStateCreated = { newState, pId ->
+                        activePlayGameState = newState
+                        activePlayPuzzleId = pId
+                    },
                     onNavigateBack = {
+                        activePlayGameState = null
+                        activePlayPuzzleId = null
                         navController.popBackStack()
                         refreshTrigger++
                     },
@@ -708,6 +727,9 @@ private fun PlayScreenContainer(
     repository: SudokuRepository?,
     settingsRepository: GameSettingsRepository?,
     settingsVersion: Int = 0,
+    activeGameState: SudokuGameState? = null,
+    activePuzzleId: Long? = null,
+    onGameStateCreated: ((SudokuGameState, Long) -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     modifier: Modifier = Modifier
@@ -715,38 +737,72 @@ private fun PlayScreenContainer(
     @Suppress("UNUSED_EXPRESSION")
     settingsVersion // read to trigger recomposition when settings change
     val gameState = remember(puzzleId, repository) {
-        val game = repository?.getPuzzle(puzzleId, isEditMode = false) ?: run {
-            val (board, _) = SudokuBoard.deserialize(DEFAULT_PUZZLE, false)
-            SudokuGame(board)
+        if (activeGameState != null && activePuzzleId == puzzleId) {
+            activeGameState
+        } else {
+            val game = repository?.getPuzzle(puzzleId, isEditMode = false) ?: run {
+                val (board, _) = SudokuBoard.deserialize(DEFAULT_PUZZLE, false)
+                SudokuGame(board)
+            }
+            if (game.id > 0 && game.solution == null) {
+                val count = game.board.solutionCount
+                if (count == 1) {
+                    val sol = game.board.serializeSolution()
+                    game.solution = sol
+                    repository?.updatePuzzleSolution(game.id, sol)
+                } else if (count == 0) {
+                    game.solution = "none"
+                    repository?.updatePuzzleSolution(game.id, "none")
+                }
+            }
+            val folder = repository?.getFolderInfo(game.folderId)
+            val folderName = folder?.name ?: ""
+            val initialInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
+            val initialHighlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
+            game.isCheckDirectErrors = initialHighlightWrongValues != WrongValueHighlightMode.OFF
+            game.isCheckIndirectErrors = initialHighlightWrongValues == WrongValueHighlightMode.INDIRECT
+            val newState = SudokuGameState(
+                game = game,
+                title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
+                folderName = folderName,
+                initialInputMethod = initialInputMethod,
+                initialHighlightWrongValues = initialHighlightWrongValues
+            ).apply {
+                onStateChanged = {
+                    repository?.updatePuzzle(game)
+                }
+            }
+            onGameStateCreated?.invoke(newState, puzzleId)
+            newState
         }
-        if (game.id > 0 && game.solution == null) {
-            val count = game.board.solutionCount
-            if (count == 1) {
-                val sol = game.board.serializeSolution()
-                game.solution = sol
-                repository?.updatePuzzleSolution(game.id, sol)
-            } else if (count == 0) {
-                game.solution = "none"
-                repository?.updatePuzzleSolution(game.id, "none")
+    }
+
+    // Ensure state change callback is bound to current repository
+    gameState.onStateChanged = {
+        repository?.updatePuzzle(gameState.game)
+    }
+
+    // Synchronize input method if changed in settings
+    val currentSettingInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
+    if (gameState.inputMethod != currentSettingInputMethod) {
+        gameState.inputMethod = currentSettingInputMethod
+        gameState.selectedKeypadDigit = 0
+        if (currentSettingInputMethod == InputMethodMode.CONTROL_PANEL || currentSettingInputMethod == InputMethodMode.POPUP_DIAL) {
+            val cell = gameState.selectedCell
+            if (cell != null && cell.value != 0 && (gameState.editMode == SudokuEditMode.CORNER_NOTE || gameState.editMode == SudokuEditMode.CENTER_NOTE)) {
+                gameState.editMode = SudokuEditMode.VALUE
             }
         }
-        val folder = repository?.getFolderInfo(game.folderId)
-        val folderName = folder?.name ?: ""
-        val initialInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
-        val initialHighlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
-        game.isCheckDirectErrors = initialHighlightWrongValues != WrongValueHighlightMode.OFF
-        game.isCheckIndirectErrors = initialHighlightWrongValues == WrongValueHighlightMode.INDIRECT
-        SudokuGameState(
-            game = game,
-            title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
-            folderName = folderName,
-            initialInputMethod = initialInputMethod,
-            initialHighlightWrongValues = initialHighlightWrongValues
-        ).apply {
-            onStateChanged = {
-                repository?.updatePuzzle(game)
-            }
-        }
+    }
+
+    // Synchronize wrong values highlight mode if changed in settings
+    val highlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
+    if (gameState.highlightWrongValues != highlightWrongValues) {
+        gameState.highlightWrongValues = highlightWrongValues
+    }
+    LaunchedEffect(highlightWrongValues) {
+        gameState.game.isCheckDirectErrors = highlightWrongValues != WrongValueHighlightMode.OFF
+        gameState.game.isCheckIndirectErrors = highlightWrongValues == WrongValueHighlightMode.INDIRECT
     }
 
     // Persist input method changes
@@ -757,6 +813,14 @@ private fun PlayScreenContainer(
     // Persist as last played
     remember(puzzleId) {
         settingsRepository?.lastGamePuzzleId = puzzleId
+    }
+
+    // Pause timer and save puzzle state when navigating away (e.g. to Settings)
+    DisposableEffect(gameState) {
+        onDispose {
+            gameState.pause()
+            repository?.updatePuzzle(gameState.game)
+        }
     }
 
     val showTime = settingsRepository?.isShowTime ?: true
@@ -772,16 +836,11 @@ private fun PlayScreenContainer(
     val doubleMarksMode = settingsRepository?.doubleMarksMode ?: org.moire.opensudoku.gui.settings.DoubleMarksMode.SINGLE
     val sameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
     val highlightInvalidPencilMarks = settingsRepository?.isValidatePencilMarks ?: false
-    val highlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
     val highlightTouchedCell = settingsRepository?.highlightTouchedCell ?: true
     val enabledInputMethods = settingsRepository?.getEnabledInputMethods() ?: org.moire.opensudoku.gui.settings.InputMethodMode.entries
     val showHints = settingsRepository?.isShowHints ?: true
     val shareService = rememberShareService()
 
-    LaunchedEffect(highlightWrongValues) {
-        gameState.game.isCheckDirectErrors = highlightWrongValues != WrongValueHighlightMode.OFF
-        gameState.game.isCheckIndirectErrors = highlightWrongValues == WrongValueHighlightMode.INDIRECT
-    }
 
     OpenSudokuPlayScreen(
         gameState = gameState,
