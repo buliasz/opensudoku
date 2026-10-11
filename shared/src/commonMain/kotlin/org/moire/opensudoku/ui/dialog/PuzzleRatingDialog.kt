@@ -96,7 +96,7 @@ fun PuzzleRatingDialog(
         StrategyLevelIds.INTERMEDIATE -> Color(0xFF1976D2)
         StrategyLevelIds.ADVANCED -> Color(0xFFE65100)
         StrategyLevelIds.MASTER -> Color(0xFF6A1B9A)
-        else -> colors.cellSelectedBorder
+        else -> colors.activeModeBackground
     }
 
     AlertDialog(
@@ -119,7 +119,7 @@ fun PuzzleRatingDialog(
                         verticalArrangement = Arrangement.Center
                     ) {
                         CircularProgressIndicator(
-                            color = colors.cellSelectedBorder,
+                            color = colors.activeModeBackground,
                             modifier = Modifier.size(36.dp)
                         )
                         Spacer(modifier = Modifier.height(16.dp))
@@ -226,14 +226,14 @@ fun PuzzleRatingDialog(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(4.dp))
-                                        .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                                        .background(colors.activeModeBackground.copy(alpha = 0.15f))
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 ) {
                                     Text(
                                         text = "${count}×",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.cellSelectedBorder
+                                        color = colors.activeModeBackground
                                     )
                                 }
                             }

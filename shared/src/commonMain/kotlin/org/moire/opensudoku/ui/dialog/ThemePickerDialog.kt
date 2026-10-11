@@ -192,7 +192,7 @@ fun ThemePickerDialog(
                                 selected = isSelected,
                                 onClick = null,
                                 colors = RadioButtonDefaults.colors(
-                                    selectedColor = colors.cellSelectedBorder,
+                                    selectedColor = colors.activeModeBackground,
                                     unselectedColor = colors.gridLine
                                 )
                             )
@@ -214,7 +214,7 @@ fun ThemePickerDialog(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
                                         .background(colors.surface)
-                                        .border(1.dp, colors.cellSelectedBorder, RoundedCornerShape(6.dp))
+                                        .border(1.dp, colors.activeModeBackground, RoundedCornerShape(6.dp))
                                         .clickable {
                                             onThemeSelected(theme.code)
                                             onDismiss()
@@ -227,7 +227,7 @@ fun ThemePickerDialog(
                                         text = "✎ Edit",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = colors.cellSelectedBorder
+                                        color = colors.activeModeBackground
                                     )
                                 }
                             }
@@ -246,7 +246,7 @@ fun ThemePickerDialog(
                 TextButton(onClick = onDismiss) {
                     Text(
                         text = "Cancel",
-                        color = colors.cellSelectedBorder,
+                        color = colors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )
                 }

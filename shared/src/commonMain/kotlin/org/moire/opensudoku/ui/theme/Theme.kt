@@ -84,16 +84,20 @@ fun OpenSudokuTheme(
         )
     }
     val materialColors = remember(darkTheme, sudokuColors) {
+        val primaryColor = sudokuColors.activeModeBackground
+        val onPrimaryColor = getContrastingContentColor(primaryColor)
         if (darkTheme) {
             darkColorScheme(
-                primary = sudokuColors.cellSelectedBorder,
+                primary = primaryColor,
+                onPrimary = onPrimaryColor,
                 background = sudokuColors.background,
                 surface = sudokuColors.surface,
                 error = sudokuColors.textInvalid
             )
         } else {
             lightColorScheme(
-                primary = sudokuColors.cellSelectedBorder,
+                primary = primaryColor,
+                onPrimary = onPrimaryColor,
                 background = sudokuColors.background,
                 surface = sudokuColors.surface,
                 error = sudokuColors.textInvalid

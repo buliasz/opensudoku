@@ -72,6 +72,7 @@ import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 @Composable
 fun PuzzleListScreen(
@@ -288,7 +289,7 @@ fun PuzzleListScreen(
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.cellSelectedBorder)
+                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.activeModeBackground)
                     }
 
                     // Settings Button
@@ -392,7 +393,7 @@ fun PuzzleListScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(16.dp))
-                            .background(colors.cellSelectedBorder.copy(alpha = 0.15f))
+                            .background(colors.activeModeBackground.copy(alpha = 0.15f))
                             .padding(horizontal = 14.dp, vertical = 5.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -400,7 +401,7 @@ fun PuzzleListScreen(
                             text = msg,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.cellSelectedBorder
+                            color = colors.activeModeBackground
                         )
                     }
                 }
@@ -478,7 +479,7 @@ fun PuzzleListScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         CircularProgressIndicator(
-                            color = colors.cellSelectedBorder
+                            color = colors.activeModeBackground
                         )
                         Text(
                             text = "Loading puzzles...",
@@ -681,8 +682,8 @@ private fun StatusChip(
         colors = FilterChipDefaults.filterChipColors(
             containerColor = colors.keypadButtonBackground,
             labelColor = colors.textGivenValue,
-            selectedContainerColor = colors.cellSelectedBorder,
-            selectedLabelColor = Color.White
+            selectedContainerColor = colors.activeModeBackground,
+            selectedLabelColor = getContrastingContentColor(colors.activeModeBackground)
         ),
         shape = RoundedCornerShape(16.dp)
     )
@@ -717,7 +718,7 @@ private fun PuzzleRow(
         }
         SudokuGame.GAME_STATE_PLAYING -> {
             val text = if (showTime) "⏱ $timeFormatted" else "Playing"
-            Triple(text, colors.cellSelectedBorder, Color.White)
+            Triple(text, colors.activeModeBackground, getContrastingContentColor(colors.activeModeBackground))
         }
         else -> {
             Triple("Not Started", colors.background, colors.keypadButtonContent.copy(alpha = 0.7f))
@@ -752,7 +753,7 @@ private fun PuzzleRow(
                         StrategyLevelIds.INTERMEDIATE -> Color(0xFF1976D2)
                         StrategyLevelIds.ADVANCED -> Color(0xFFE65100)
                         StrategyLevelIds.MASTER -> Color(0xFF6A1B9A)
-                        else -> colors.cellSelectedBorder
+                        else -> colors.activeModeBackground
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(

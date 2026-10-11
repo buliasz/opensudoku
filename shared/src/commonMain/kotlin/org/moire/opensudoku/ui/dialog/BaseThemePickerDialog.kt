@@ -111,7 +111,7 @@ fun BaseThemePickerDialog(
                                 selected = isSelected,
                                 onClick = null,
                                 colors = RadioButtonDefaults.colors(
-                                    selectedColor = colors.cellSelectedBorder,
+                                    selectedColor = colors.activeModeBackground,
                                     unselectedColor = colors.gridLine
                                 )
                             )
@@ -138,7 +138,7 @@ fun BaseThemePickerDialog(
                 TextButton(onClick = onDismiss) {
                     Text(
                         text = "Cancel",
-                        color = colors.cellSelectedBorder,
+                        color = colors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )
                 }

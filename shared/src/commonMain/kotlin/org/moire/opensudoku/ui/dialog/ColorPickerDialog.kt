@@ -194,7 +194,7 @@ fun ColorPickerDialog(
                     fontSize = 14.sp
                 ),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = sudokuColors.cellSelectedBorder,
+                    focusedBorderColor = sudokuColors.activeModeBackground,
                     unfocusedBorderColor = sudokuColors.gridLine,
                     focusedTextColor = sudokuColors.textGivenValue,
                     unfocusedTextColor = sudokuColors.textGivenValue
@@ -333,7 +333,7 @@ fun ColorPickerDialog(
                 TextButton(onClick = onDismiss) {
                     Text(
                         text = "Cancel",
-                        color = sudokuColors.cellSelectedBorder,
+                        color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -346,7 +346,7 @@ fun ColorPickerDialog(
                 ) {
                     Text(
                         text = "OK",
-                        color = sudokuColors.cellSelectedBorder,
+                        color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -384,7 +384,7 @@ private fun ColorSlider(
             onValueChange = onValueChange,
             valueRange = valueRange,
             colors = SliderDefaults.colors(
-                thumbColor = sudokuColors.cellSelectedBorder,
+                thumbColor = sudokuColors.activeModeBackground,
                 activeTrackColor = Color.Transparent,
                 inactiveTrackColor = Color.Transparent
             ),
