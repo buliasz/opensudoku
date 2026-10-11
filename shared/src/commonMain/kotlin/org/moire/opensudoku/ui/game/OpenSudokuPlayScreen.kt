@@ -81,6 +81,7 @@ import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
+import org.moire.opensudoku.platform.BackHandler
 import org.moire.opensudoku.platform.HapticFeedbackType
 import org.moire.opensudoku.platform.getPlatformFeedback
 import org.moire.opensudoku.platform.rememberShareService
@@ -136,6 +137,10 @@ fun OpenSudokuPlayScreen(
     val focusRequester = remember { FocusRequester() }
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
+
+    BackHandler(enabled = true) {
+        onNavigateBack()
+    }
 
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
@@ -991,7 +996,7 @@ fun OpenSudokuPlayScreen(
                     gameState.game.playingDuration = 0L
                 }
                 AlertDialog(
-                    onDismissRequest = { },
+                    onDismissRequest = onNavigateBack,
                     title = { Text("⚡ Solver Used") },
                     text = {
                         Text("You used the solver to complete this puzzle.")
@@ -1013,7 +1018,7 @@ fun OpenSudokuPlayScreen(
                 val mistakes = gameState.mistakesCount ?: 0
 
                 AlertDialog(
-                    onDismissRequest = { },
+                    onDismissRequest = onNavigateBack,
                     title = { Text("🎉 Puzzle Solved!") },
                     text = {
                         Column {

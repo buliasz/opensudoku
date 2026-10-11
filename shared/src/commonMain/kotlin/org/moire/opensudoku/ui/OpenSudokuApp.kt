@@ -63,6 +63,7 @@ import org.moire.opensudoku.OpenSudokuVersion
 import org.moire.opensudoku.ui.dialog.AboutDialog
 import org.moire.opensudoku.ui.dialog.HintStrategiesDialog
 import org.moire.opensudoku.ui.dialog.SaveLogsDialog
+import org.moire.opensudoku.platform.BackHandler
 import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
@@ -194,6 +195,19 @@ fun OpenSudokuApp(
         settingsRepository?.darkTheme ?: THEME_AMOLED
     } else {
         settingsRepository?.theme ?: THEME_OPENSUDOKU
+    }
+
+    val canNavigateBack = navController.backStack.size > 1
+    BackHandler(enabled = canNavigateBack) {
+        val current = navController.currentScreen
+        if (current is Screen.FolderList) {
+            if (!navController.popBackStack()) {
+                navController.navigateTo(Screen.Title)
+            }
+        } else {
+            navController.popBackStack()
+            refreshTrigger++
+        }
     }
 
     OpenSudokuTheme(
