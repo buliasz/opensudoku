@@ -61,6 +61,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.SudokuSolver
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.suid.SuidGenerator3F
+import org.moire.opensudoku.platform.BackHandler
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
@@ -134,6 +135,10 @@ fun PuzzleEditScreen(
         } else {
             onNavigateBack()
         }
+    }
+
+    BackHandler(enabled = true) {
+        handleBack()
     }
 
     fun checkSolvability(): SolvabilityStatus {
