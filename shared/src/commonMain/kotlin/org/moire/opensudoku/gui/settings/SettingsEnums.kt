@@ -67,8 +67,8 @@ enum class DoubleMarksMode {
     companion object {
         fun fromString(string: String?): DoubleMarksMode {
             return when (string) {
-                "corner" -> WITH_CORNER
-                "positional" -> WITH_POSITIONAL
+                "corner", "WITH_CORNER" -> WITH_CORNER
+                "positional", "WITH_POSITIONAL" -> WITH_POSITIONAL
                 else -> SINGLE
             }
         }
