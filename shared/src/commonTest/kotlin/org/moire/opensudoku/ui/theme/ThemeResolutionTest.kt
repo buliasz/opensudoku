@@ -110,6 +110,23 @@ class ThemeResolutionTest {
     }
 
     @Test
+    fun testHighlightedPencilMarksContrast() {
+        val allThemes = BuiltInLightThemes + BuiltInDarkThemes
+        for (theme in allThemes) {
+            val bg = theme.colors.pencilMarksBackground
+            val text = theme.colors.textMarkHighlighted
+            val ratio = calculateContrastRatio(text, bg)
+            // Every theme must achieve at least 4.0:1 contrast for highlighted pencil marks
+            (ratio >= 4.0f) shouldBe true
+        }
+
+        // Test dynamic fallback when given low-contrast text on pencilMarksBackground
+        val sameColorFallback = getContrastingMarkColor(Color(0xFF37A69C), Color(0xFF37A69C))
+        calculateContrastRatio(sameColorFallback, Color(0xFF37A69C)) shouldBe (calculateContrastRatio(Color(0xFF000000), Color(0xFF37A69C)))
+        (calculateContrastRatio(sameColorFallback, Color(0xFF37A69C)) >= 3.0f) shouldBe true
+    }
+
+    @Test
     fun testGetAvailableThemesIncludesCustom() {
         val mapSettings = com.russhwolf.settings.MapSettings()
         val repo = org.moire.opensudoku.settings.GameSettingsRepository(mapSettings)
