@@ -13,8 +13,6 @@
 
 package org.moire.opensudoku.gui
 
-import org.moire.opensudoku.db.ColumnName
-
 // Intent data names and XML tags for export and import
 object Tag {
 	const val FOLDER = "folder"
@@ -22,20 +20,20 @@ object Tag {
 	const val PUZZLE_ID = "puzzle_id"
 	const val IS_RANDOM_PUZZLE = "is_random_puzzle"
 	const val CELL_COLLECTION = "cell_collection"
-	const val FOLDER_ID = ColumnName.FOLDER_ID
-	const val CREATED = ColumnName.CREATED
-	const val STATE = ColumnName.STATE
-	const val MISTAKE_COUNTER = ColumnName.MISTAKE_COUNTER
-	const val HINT_USAGE = ColumnName.HINT_USAGE
-	const val TIME = ColumnName.TIME
-	const val LAST_PLAYED = ColumnName.LAST_PLAYED
-	const val CELLS_DATA = ColumnName.CELLS_DATA
-	const val USER_NOTE = ColumnName.USER_NOTE
-	const val COMMAND_STACK = ColumnName.COMMAND_STACK
-	const val NAME = ColumnName.NAME
-	const val RATING_LEVEL = ColumnName.RATING_LEVEL
-	const val RATING_VALUE = ColumnName.RATING_VALUE
-	const val RATING_STRATEGIES = ColumnName.RATING_STRATEGIES
+	const val FOLDER_ID = "folder_id"
+	const val CREATED = "created"
+	const val STATE = "state"
+	const val MISTAKE_COUNTER = "mistake_counter"
+	const val HINT_USAGE = "hint_usage"
+	const val TIME = "time"
+	const val LAST_PLAYED = "last_played"
+	const val CELLS_DATA = "cells_data"
+	const val USER_NOTE = "user_note"
+	const val COMMAND_STACK = "command_stack"
+	const val NAME = "name"
+	const val RATING_LEVEL = "rating_level"
+	const val RATING_VALUE = "rating_value"
+	const val RATING_STRATEGIES = "rating_strategies"
 	const val IMPORT_STRATEGY = "import_strategy"
 }
 

@@ -19,7 +19,7 @@ import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 
 class AndroidDatabaseDriverFactory(
     private val context: Context,
-    private val databaseName: String = "opensudoku.db"
+    private val databaseName: String = "opensudoku"
 ) : DatabaseDriverFactory {
     override fun createDriver(): SqlDriver {
         return AndroidSqliteDriver(
