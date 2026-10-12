@@ -62,7 +62,7 @@ kotlin {
             implementation(libs.sqldelight.android.driver)
             implementation(libs.preference)
             implementation("androidx.activity:activity-compose:1.8.2")
-            implementation("androidx.core:core:1.15.0")
+            implementation("androidx.core:core:1.19.1")
         }
         iosMain.dependencies {
             implementation(libs.sqldelight.native.driver)
