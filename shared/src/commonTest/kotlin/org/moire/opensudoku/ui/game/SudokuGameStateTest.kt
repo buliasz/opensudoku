@@ -290,10 +290,15 @@ class SudokuGameStateTest {
 
     @Test
     fun testCycleInputMethod() {
+        var notifiedMethod: org.moire.opensudoku.gui.settings.InputMethodMode? = null
+        gameState.onInputMethodChanged = { notifiedMethod = it }
         gameState.inputMethod shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
         gameState.cycleInputMethod() shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
+        notifiedMethod shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
         gameState.cycleInputMethod() shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
+        notifiedMethod shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.POPUP_DIAL
         gameState.cycleInputMethod() shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
+        notifiedMethod shouldBe org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
     }
 
     @Test

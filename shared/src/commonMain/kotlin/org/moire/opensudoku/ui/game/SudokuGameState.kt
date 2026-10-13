@@ -62,6 +62,7 @@ class SudokuGameState(
     var pendingOverwrite by mutableStateOf<PendingOverwrite?>(null)
 
     var onStateChanged: (() -> Unit)? = null
+    var onInputMethodChanged: ((InputMethodMode) -> Unit)? = null
 
     fun shouldConfirmOverwrite(cell: Cell, value: Int): Boolean {
         if (value == 0 || cell.value == 0 || cell.value == value || game.board.isEditMode || !cell.isEditable) {
@@ -281,12 +282,14 @@ class SudokuGameState(
         val nextIndex = if (currentIndex >= 0) (currentIndex + 1) % list.size else 0
         inputMethod = list[nextIndex]
         selectedKeypadDigit = 0
+        showPopupDial = false
         if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
             val cell = selectedCell
             if (cell != null && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
                 editMode = SudokuEditMode.VALUE
             }
         }
+        onInputMethodChanged?.invoke(inputMethod)
         return inputMethod
     }
 
