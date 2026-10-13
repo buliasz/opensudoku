@@ -128,7 +128,8 @@ fun OpenSudokuPlayScreen(
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
     onExportPuzzle: ((SudokuGame) -> Unit)? = null,
-    onToggleBell: ((Boolean) -> Unit)? = null
+    onToggleBell: ((Boolean) -> Unit)? = null,
+    onInputMethodChanged: ((InputMethodMode) -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
@@ -341,6 +342,7 @@ fun OpenSudokuPlayScreen(
                                     onClick = {
                                         showOptionsMenu = false
                                         val newMode = gameState.cycleInputMethod(enabledInputMethods)
+                                        onInputMethodChanged?.invoke(newMode)
                                         bannerMessage = "Input: ${newMode.shortName}"
                                     }
                                 )
@@ -596,6 +598,7 @@ fun OpenSudokuPlayScreen(
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                 }
                                 val newMode = gameState.cycleInputMethod(enabledInputMethods)
+                                onInputMethodChanged?.invoke(newMode)
                                 bannerMessage = "Input: ${newMode.shortName}"
                             }
                         }

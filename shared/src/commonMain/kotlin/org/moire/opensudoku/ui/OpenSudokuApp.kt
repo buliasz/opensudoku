@@ -771,6 +771,9 @@ private fun PlayScreenContainer(
                 onStateChanged = {
                     repository?.updatePuzzle(game)
                 }
+                onInputMethodChanged = { method ->
+                    settingsRepository?.activeInputMethod = method
+                }
             }
             onGameStateCreated?.invoke(newState, puzzleId)
             newState
@@ -781,16 +784,27 @@ private fun PlayScreenContainer(
     gameState.onStateChanged = {
         repository?.updatePuzzle(gameState.game)
     }
+    gameState.onInputMethodChanged = { method ->
+        settingsRepository?.activeInputMethod = method
+    }
 
     // Synchronize input method if changed in settings
-    val currentSettingInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
-    if (gameState.inputMethod != currentSettingInputMethod) {
-        gameState.inputMethod = currentSettingInputMethod
-        gameState.selectedKeypadDigit = 0
-        if (currentSettingInputMethod == InputMethodMode.CONTROL_PANEL || currentSettingInputMethod == InputMethodMode.POPUP_DIAL) {
-            val cell = gameState.selectedCell
-            if (cell != null && cell.value != 0 && (gameState.editMode == SudokuEditMode.CORNER_NOTE || gameState.editMode == SudokuEditMode.CENTER_NOTE)) {
-                gameState.editMode = SudokuEditMode.VALUE
+    LaunchedEffect(settingsVersion) {
+        val currentSettingInputMethod = settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL
+        val enabledMethods = settingsRepository?.getEnabledInputMethods() ?: InputMethodMode.entries
+        val targetMethod = if (enabledMethods.contains(currentSettingInputMethod)) {
+            currentSettingInputMethod
+        } else {
+            enabledMethods.firstOrNull() ?: InputMethodMode.CONTROL_PANEL
+        }
+        if (gameState.inputMethod != targetMethod || !enabledMethods.contains(gameState.inputMethod)) {
+            gameState.inputMethod = targetMethod
+            gameState.selectedKeypadDigit = 0
+            if (targetMethod == InputMethodMode.CONTROL_PANEL || targetMethod == InputMethodMode.POPUP_DIAL) {
+                val cell = gameState.selectedCell
+                if (cell != null && cell.value != 0 && (gameState.editMode == SudokuEditMode.CORNER_NOTE || gameState.editMode == SudokuEditMode.CENTER_NOTE)) {
+                    gameState.editMode = SudokuEditMode.VALUE
+                }
             }
         }
     }
@@ -869,6 +883,9 @@ private fun PlayScreenContainer(
         onSettingsClicked = onSettingsClicked,
         onToggleBell = { newBell ->
             settingsRepository?.bellEnabled = newBell
+        },
+        onInputMethodChanged = { newMethod ->
+            settingsRepository?.activeInputMethod = newMethod
         },
         onExportPuzzle = { game ->
             val folderName = gameState.folderName.ifEmpty { "Sudoku" }
