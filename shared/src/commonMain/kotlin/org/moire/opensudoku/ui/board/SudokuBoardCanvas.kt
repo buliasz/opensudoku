@@ -417,6 +417,47 @@ internal fun getSecondaryMarkPosition(values: List<Int>, index: Int, doubleMarks
     return 9 - corner4Count + atCornerIndex
 }
 
+internal fun getPrimaryMarkScale(numberOfMarks: Int): Float = when {
+    numberOfMarks <= 5 -> 1.0f
+    numberOfMarks == 6 -> 0.96f
+    numberOfMarks == 7 -> 0.88f
+    numberOfMarks == 8 -> 0.80f
+    else -> 0.72f
+}
+
+internal fun getPrimaryMarkLayout(
+    numberOfMarks: Int,
+    index: Int,
+    cellLeft: Float,
+    cellTop: Float,
+    cellWidth: Float,
+    cellHeight: Float
+): Pair<Offset, Float> {
+    val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f)
+    if (numberOfMarks < 4) {
+        val positionShift = 1
+        val totalCols = numberOfMarks + 2 * positionShift
+        val position = index + positionShift
+        val offset = getCellMarkXY(0, totalCols, position, cellLeft, cellTop, cellWidth, cellHeight)
+        return offset to circleRadius
+    }
+
+    val spanFraction = when (numberOfMarks) {
+        4 -> 0.52f
+        5 -> 0.62f
+        6 -> 0.70f
+        7 -> 0.76f
+        8 -> 0.80f
+        else -> 0.84f
+    }
+    val span = cellWidth * spanFraction
+    val spacing = span / (numberOfMarks - 1)
+    val centerX = cellLeft + cellWidth * 0.5f
+    val centerY = cellTop + cellHeight * 0.5f
+    val posX = centerX + (index - (numberOfMarks - 1) / 2f) * spacing
+    return Offset(posX, centerY) to circleRadius
+}
+
 internal fun getCellMarkXY(
     row0Cols: Int,
     row1Cols: Int,
@@ -524,16 +565,23 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
         val primaryValues = cell.primaryMarks.marksValues
         if (primaryValues.isNotEmpty()) {
             val numberOfCols = primaryValues.size
-            val positionShift = if (numberOfCols < 4) 1 else 0
-            val totalCols = numberOfCols + 2 * positionShift
+            val primaryMaxTextSize = markTextSizeSp.value * 1.20f
+            val primaryTextSize = (primaryMaxTextSize * getPrimaryMarkScale(numberOfCols)).sp
 
-            // Dynamic scaling if many primary marks in middle row
-            val scale = if (numberOfCols > 4) (4f / numberOfCols.toFloat()) else 1f
-            val primaryTextSize = (markTextSizeSp.value * scale).sp
+            val markLayouts = primaryValues.indices.map { index ->
+                getPrimaryMarkLayout(
+                    numberOfMarks = numberOfCols,
+                    index = index,
+                    cellLeft = cellLeft,
+                    cellTop = cellTop,
+                    cellWidth = cellWidth,
+                    cellHeight = cellHeight
+                )
+            }
 
+            // Draw background circles first so they stay behind all pencil marks
             primaryValues.forEachIndexed { index, value ->
-                val position = index + positionShift
-                val offset = getCellMarkXY(0, totalCols, position, cellLeft, cellTop, cellWidth, cellHeight)
+                val (offset, circleRadius) = markLayouts[index]
 
                 val isHighlighted = value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
@@ -543,7 +591,6 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                         cell.sector?.contains(value) == true
                 )
 
-                val circleRadius = minOf(cellWidth / (totalCols * 2f), cellHeight / 7f)
                 if (isHighlighted) {
                     drawCircle(
                         color = colors.pencilMarksBackground,
@@ -558,6 +605,19 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                         center = offset
                     )
                 }
+            }
+
+            // Draw digits on top of the background circles
+            primaryValues.forEachIndexed { index, value ->
+                val (offset, _) = markLayouts[index]
+
+                val isHighlighted = value == highlightedValue &&
+                        sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                val isInvalid = highlightInvalidPencilMarks && (
+                        cell.row?.contains(value) == true ||
+                        cell.column?.contains(value) == true ||
+                        cell.sector?.contains(value) == true
+                )
 
                 val textColor = when {
                     isInvalid -> colors.textInvalid
@@ -584,8 +644,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
         // 2) Secondary marks: drawn in 1st row (5 cols) and 3rd row (4 cols)
         val secondaryValues = cell.secondaryMarks.marksValues
         if (secondaryValues.isNotEmpty()) {
-            val secondaryTextSize = (markTextSizeSp.value * 0.85f).sp
-            val circleRadius = minOf(cellWidth / 11f, cellHeight / 7f)
+            val secondaryTextSize = (markTextSizeSp.value * 1.05f).sp
+            val circleRadius = minOf(cellWidth / 10f, cellHeight / 7f)
 
             secondaryValues.forEachIndexed { index, value ->
                 val position = getSecondaryMarkPosition(secondaryValues, index, doubleMarksMode)
