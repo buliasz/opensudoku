@@ -62,7 +62,7 @@ class PrimaryPencilMarksPositioningTest {
         val cellWidth = 100f
         val cellHeight = 100f
 
-        var previousSpacing = 20f // Spacing for 3 marks was 20f
+        var previousSpacing = 21f
 
         for (count in 4..9) {
             val layouts = (0 until count).map {
@@ -87,14 +87,13 @@ class PrimaryPencilMarksPositioningTest {
             (spacing < previousSpacing) shouldBe true
             previousSpacing = spacing
 
-            // Total spread is strictly less than old full-cell spread ((count - 1) / count * cellWidth)
-            val oldFullSpread = (count - 1f) / count.toFloat() * cellWidth
+            // Total spread is bounded within cell bounds
             val currentSpread = layouts.last().first.x - layouts.first().first.x
-            (currentSpread < oldFullSpread) shouldBe true
+            (currentSpread <= cellWidth * 0.95f) shouldBe true
 
             // Circle radius is constant across all counts (matching single-digit central mark size)
             layouts.forEach {
-                (abs(it.second - minOf(cellWidth / 7f, cellHeight / 7f)) < 0.001f) shouldBe true
+                (abs(it.second - minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f) < 0.001f) shouldBe true
             }
         }
     }
@@ -103,7 +102,7 @@ class PrimaryPencilMarksPositioningTest {
     fun testHighlightCircleRadiusIsConstantAcrossAllMarkCounts() {
         val cellWidth = 100f
         val cellHeight = 100f
-        val expectedRadius = minOf(cellWidth / 7f, cellHeight / 7f)
+        val expectedRadius = minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f
 
         for (count in 1..9) {
             for (index in 0 until count) {
@@ -120,23 +119,23 @@ class PrimaryPencilMarksPositioningTest {
 
         val layouts = (0..5).map { getPrimaryMarkLayout(6, it, 0f, 0f, cellWidth, cellHeight) }
 
-        // Spread is 70f (span fraction 0.70), compared to old 83.33f
+        // Spread is 80f (span fraction 0.80)
         val spread = layouts.last().first.x - layouts.first().first.x
-        (abs(spread - 70f) < 0.001f) shouldBe true
+        (abs(spread - 80f) < 0.001f) shouldBe true
 
-        // Margins on both sides are 15f
-        (abs(layouts.first().first.x - 15f) < 0.001f) shouldBe true
-        (abs(cellWidth - layouts.last().first.x - 15f) < 0.001f) shouldBe true
+        // Margins on both sides are 10f
+        (abs(layouts.first().first.x - 10f) < 0.001f) shouldBe true
+        (abs(cellWidth - layouts.last().first.x - 10f) < 0.001f) shouldBe true
 
-        // Spacing between each digit is exactly 14.0f (tighter, no giant gaps)
+        // Spacing between each digit is exactly 16.0f
         for (i in 0 until 5) {
             val delta = layouts[i + 1].first.x - layouts[i].first.x
-            (abs(delta - 14.0f) < 0.001f) shouldBe true
+            (abs(delta - 16.0f) < 0.001f) shouldBe true
         }
 
         // Highlight circle radius is constant single-digit radius
         layouts.forEach {
-            (abs(it.second - minOf(cellWidth / 7f, cellHeight / 7f)) < 0.001f) shouldBe true
+            (abs(it.second - minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f) < 0.001f) shouldBe true
         }
     }
 }

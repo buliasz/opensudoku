@@ -433,7 +433,7 @@ internal fun getPrimaryMarkLayout(
     cellWidth: Float,
     cellHeight: Float
 ): Pair<Offset, Float> {
-    val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f)
+    val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f
     if (numberOfMarks < 4) {
         val positionShift = 1
         val totalCols = numberOfMarks + 2 * positionShift
@@ -443,12 +443,12 @@ internal fun getPrimaryMarkLayout(
     }
 
     val spanFraction = when (numberOfMarks) {
-        4 -> 0.52f
-        5 -> 0.62f
-        6 -> 0.70f
-        7 -> 0.76f
-        8 -> 0.80f
-        else -> 0.84f
+        4 -> 0.62f
+        5 -> 0.72f
+        6 -> 0.80f
+        7 -> 0.86f
+        8 -> 0.90f
+        else -> 0.94f
     }
     val span = cellWidth * spanFraction
     val spacing = span / (numberOfMarks - 1)
@@ -523,7 +523,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                     cell.sector?.contains(value) == true
             )
 
-            val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f)
+            val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f
             if (isHighlighted) {
                 drawCircle(
                     color = colors.pencilMarksBackground,
@@ -548,7 +548,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             val layout = textMeasurer.measure(
                 text = formatSudokuDigit(value, selectedFont),
                 style = TextStyle(
-                    fontSize = markTextSizeSp,
+                    fontSize = markTextSizeSp * 1.6f,
                     color = textColor,
                     fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal
                 )
@@ -565,7 +565,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
         val primaryValues = cell.primaryMarks.marksValues
         if (primaryValues.isNotEmpty()) {
             val numberOfCols = primaryValues.size
-            val primaryMaxTextSize = markTextSizeSp.value * 1.20f
+            val primaryMaxTextSize = markTextSizeSp.value * 1.60f
             val primaryTextSize = (primaryMaxTextSize * getPrimaryMarkScale(numberOfCols)).sp
 
             val markLayouts = primaryValues.indices.map { index ->
@@ -644,8 +644,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
         // 2) Secondary marks: drawn in 1st row (5 cols) and 3rd row (4 cols)
         val secondaryValues = cell.secondaryMarks.marksValues
         if (secondaryValues.isNotEmpty()) {
-            val secondaryTextSize = (markTextSizeSp.value * 1.05f).sp
-            val circleRadius = minOf(cellWidth / 10f, cellHeight / 7f)
+            val secondaryTextSize = (markTextSizeSp.value * 1.45f).sp
+            val circleRadius = minOf(cellWidth / 10f, cellHeight / 7f) * 1.5f
 
             secondaryValues.forEachIndexed { index, value ->
                 val position = getSecondaryMarkPosition(secondaryValues, index, doubleMarksMode)
