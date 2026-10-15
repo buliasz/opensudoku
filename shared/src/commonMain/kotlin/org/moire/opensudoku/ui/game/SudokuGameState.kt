@@ -501,6 +501,18 @@ class SudokuGameState(
     }
 
     fun applyNextStep(nextStep: NextStep) {
+        val maxLevelValue = HintLevels.LEVEL4.getHintUsageValue()
+        var currentUsage = game.hintUsage ?: 0
+        val previousLevel = lastHintLevel
+        val signature = nextStep.getNextStepSignature()
+        val additionalTokens = if (!hasMoveSinceHint && signature == lastHintSignature && previousLevel != null) {
+            maxOf(0, maxLevelValue - previousLevel.getHintUsageValue()) + 1
+        } else {
+            maxLevelValue + 1
+        }
+        currentUsage += additionalTokens
+        game.hintUsage = currentUsage
+
         for ((value, cells) in nextStep.nextStepActionSetValues) {
             for (cell in cells) {
                 game.setCellValue(cell, value, isManual = true)
@@ -516,6 +528,11 @@ class SudokuGameState(
         if (nextStep.nextStepActionSetValues.isEmpty() && nextStep.nextStepActionRemoveCandidates.isEmpty()) {
             solveSelectedCell()
         }
+        lastHintLevel = null
+        lastHintSignature = ""
+        lastHintBoardSnapshot = null
+        hasMoveSinceHint = true
+        onHintStateCleared?.invoke()
         clearHintHighlights()
         boardVersion++
         isCompleted = game.board.isSolved

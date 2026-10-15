@@ -467,8 +467,10 @@ class SudokuGameStateTest {
             game.hintUsage shouldBe 8
             gameState.hintUsageCount shouldBe 8
 
-            // Applying next step clears highlights
+            // Applying next step clears highlights and adds 1 token (since all detail levels revealed: 8 + 1 = 9)
             gameState.applyNextStep(hint4)
+            game.hintUsage shouldBe 9
+            gameState.hintUsageCount shouldBe 9
             var hasHighlight = false
             for (r in 0..8) {
                 for (c in 0..8) {
@@ -478,6 +480,84 @@ class SudokuGameStateTest {
                 }
             }
             hasHighlight shouldBe false
+        }
+    }
+
+    @Test
+    fun testApplyNextStepFromLevel1ChargesAllLevelsPlusOneToken() {
+        val hint1 = gameState.findNextStepHint(HintLevels.LEVEL1)
+        if (hint1.nextStepState == NextStepStates.STEP_FOUND) {
+            game.hintUsage shouldBe 1
+            gameState.hintUsageCount shouldBe 1
+
+            // Applying step without revealing further levels should charge remaining levels (8 - 1 = 7) plus 1 = 8 -> total 9
+            gameState.applyNextStep(hint1)
+            game.hintUsage shouldBe 9
+            gameState.hintUsageCount shouldBe 9
+        }
+    }
+
+    @Test
+    fun testApplyNextStepFromLevel2ChargesAllLevelsPlusOneToken() {
+        val hint2 = gameState.findNextStepHint(HintLevels.LEVEL2)
+        if (hint2.nextStepState == NextStepStates.STEP_FOUND) {
+            game.hintUsage shouldBe 2
+            gameState.hintUsageCount shouldBe 2
+
+            // Applying step should charge remaining levels (8 - 2 = 6) plus 1 = 7 -> total 9
+            gameState.applyNextStep(hint2)
+            game.hintUsage shouldBe 9
+            gameState.hintUsageCount shouldBe 9
+        }
+    }
+
+    @Test
+    fun testApplyNextStepFromLevel3ChargesAllLevelsPlusOneToken() {
+        val hint3 = gameState.findNextStepHint(HintLevels.LEVEL3)
+        if (hint3.nextStepState == NextStepStates.STEP_FOUND) {
+            game.hintUsage shouldBe 4
+            gameState.hintUsageCount shouldBe 4
+
+            // Applying step should charge remaining levels (8 - 4 = 4) plus 1 = 5 -> total 9
+            gameState.applyNextStep(hint3)
+            game.hintUsage shouldBe 9
+            gameState.hintUsageCount shouldBe 9
+        }
+    }
+
+    @Test
+    fun testApplyNextStepFromLevel4ChargesOnlyOneAdditionalToken() {
+        gameState.findNextStepHint(HintLevels.LEVEL1)
+        gameState.findNextStepHint(HintLevels.LEVEL2)
+        gameState.findNextStepHint(HintLevels.LEVEL3)
+        val hint4 = gameState.findNextStepHint(HintLevels.LEVEL4)
+        if (hint4.nextStepState == NextStepStates.STEP_FOUND) {
+            game.hintUsage shouldBe 8
+            gameState.hintUsageCount shouldBe 8
+
+            // Since all levels were already revealed, applying adds only 1 more token -> total 9
+            gameState.applyNextStep(hint4)
+            game.hintUsage shouldBe 9
+            gameState.hintUsageCount shouldBe 9
+        }
+    }
+
+    @Test
+    fun testApplyNextStepWithoutPriorHintChargesAllLevelsPlusOneToken() {
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val freshGame = SudokuGame(board)
+        val freshGameState = SudokuGameState(freshGame, "Fresh Puzzle")
+
+        val hint = freshGameState.findNextStepHint(HintLevels.LEVEL1)
+        if (hint.nextStepState == NextStepStates.STEP_FOUND) {
+            // Suppose a new game state applies this hint directly without prior hint session
+            val testGame = SudokuGame(board)
+            val testGameState = SudokuGameState(testGame, "Test Direct Apply")
+            (testGame.hintUsage ?: 0) shouldBe 0
+
+            testGameState.applyNextStep(hint)
+            testGame.hintUsage shouldBe 9
+            testGameState.hintUsageCount shouldBe 9
         }
     }
 
