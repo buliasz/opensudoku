@@ -14,6 +14,7 @@
 package org.moire.opensudoku.game.command
 
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.StringTokenizer
 
 class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
@@ -51,8 +52,13 @@ class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
 
 	override fun execute() {
 		primaryMarksBeforeCommandEntries.clear()
+		secondaryMarksBeforeCommandEntries.clear()
 		saveOldMarks()
 		cells.removeMarksForChangedCell(cell, value)
+		if (value > 0) {
+			cell.primaryMarks = CellMarks.EMPTY
+			cell.secondaryMarks = CellMarks.EMPTY
+		}
 		oldValue = cell.value
 		cell.value = value
 	}

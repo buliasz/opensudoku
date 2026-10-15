@@ -21,6 +21,16 @@ class StringTokenizer(private val data: String, private val delimiter: String = 
 
 	fun hasMoreTokens(): Boolean = pos < data.length
 
+	fun peekToken(): String? {
+		if (pos >= data.length) return null
+		val nextDelim = data.indexOf(delimiter, pos)
+		return if (nextDelim == -1) {
+			data.substring(pos)
+		} else {
+			data.substring(pos, nextDelim)
+		}
+	}
+
 	fun nextToken(): String {
 		if (pos >= data.length) throw NoSuchElementException("No more tokens")
 		val nextDelim = data.indexOf(delimiter, pos)
