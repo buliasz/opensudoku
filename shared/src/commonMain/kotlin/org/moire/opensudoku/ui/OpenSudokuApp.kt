@@ -392,10 +392,12 @@ fun OpenSudokuApp(
                     },
                     onResetPuzzle = { puzzleId ->
                         repository?.resetPuzzle(puzzleId)
+                        settingsRepository?.clearLastHintState(puzzleId)
                         refreshTrigger++
                     },
                     onDeletePuzzle = { puzzleId ->
                         repository?.deletePuzzle(puzzleId)
+                        settingsRepository?.clearLastHintState(puzzleId)
                         refreshTrigger++
                     },
                     onExportFolder = {
@@ -761,18 +763,30 @@ private fun PlayScreenContainer(
             val initialHighlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
             game.isCheckDirectErrors = initialHighlightWrongValues != WrongValueHighlightMode.OFF
             game.isCheckIndirectErrors = initialHighlightWrongValues == WrongValueHighlightMode.INDIRECT
+            val persistedHintLevel = settingsRepository?.getLastHintLevel(game.id)
+            val persistedHintSignature = settingsRepository?.getLastHintSignature(game.id)
+            val persistedHintSnapshot = settingsRepository?.getLastHintBoardSnapshot(game.id)
             val newState = SudokuGameState(
                 game = game,
                 title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
                 folderName = folderName,
                 initialInputMethod = initialInputMethod,
-                initialHighlightWrongValues = initialHighlightWrongValues
+                initialHighlightWrongValues = initialHighlightWrongValues,
+                initialHintLevel = persistedHintLevel,
+                initialHintSignature = persistedHintSignature,
+                initialHintBoardSnapshot = persistedHintSnapshot
             ).apply {
                 onStateChanged = {
                     repository?.updatePuzzle(game)
                 }
                 onInputMethodChanged = { method ->
                     settingsRepository?.activeInputMethod = method
+                }
+                onHintStateChanged = { level, signature, snapshot ->
+                    settingsRepository?.setLastHintState(game.id, level, signature, snapshot)
+                }
+                onHintStateCleared = {
+                    settingsRepository?.clearLastHintState(game.id)
                 }
             }
             onGameStateCreated?.invoke(newState, puzzleId)
@@ -786,6 +800,12 @@ private fun PlayScreenContainer(
     }
     gameState.onInputMethodChanged = { method ->
         settingsRepository?.activeInputMethod = method
+    }
+    gameState.onHintStateChanged = { level, signature, snapshot ->
+        settingsRepository?.setLastHintState(gameState.game.id, level, signature, snapshot)
+    }
+    gameState.onHintStateCleared = {
+        settingsRepository?.clearLastHintState(gameState.game.id)
     }
 
     // Synchronize input method if changed in settings

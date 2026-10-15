@@ -18,6 +18,8 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -476,6 +478,127 @@ class SudokuGameStateTest {
                 }
             }
             hasHighlight shouldBe false
+        }
+    }
+
+    @Test
+    fun testReopeningHintWithoutMovePreservesLevelAndUsage() {
+        val defaultLevel = HintLevels.LEVEL1
+        gameState.getActiveHintLevel(defaultLevel) shouldBe defaultLevel
+
+        // First hint at Level 1
+        val hint1 = gameState.findNextStepHint(HintLevels.LEVEL1)
+        if (hint1.nextStepState == NextStepStates.STEP_FOUND) {
+            game.hintUsage shouldBe 1
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL1
+
+            // Reveal to Level 2: usage increases by (2 - 1) = 1 -> 2
+            val hint2 = gameState.findNextStepHint(HintLevels.LEVEL2)
+            game.hintUsage shouldBe 2
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL2
+
+            // Reveal to Level 3: usage increases by (4 - 2) = 2 -> 4
+            val hint3 = gameState.findNextStepHint(HintLevels.LEVEL3)
+            game.hintUsage shouldBe 4
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL3
+
+            // Now simulate user closing the hint dialog and opening it again WITHOUT making any move
+            val activeLevel = gameState.getActiveHintLevel(defaultLevel)
+            activeLevel shouldBe HintLevels.LEVEL3
+            val reopenedHint = gameState.findNextStepHint(activeLevel)
+            // Usage should stay exactly the same (4)
+            game.hintUsage shouldBe 4
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL3
+            reopenedHint.getNextStepSignature() shouldBe hint3.getNextStepSignature()
+
+            // If user reveals from Level 3 to Level 4: usage increases by (8 - 4) = 4 -> 8
+            val hint4 = gameState.findNextStepHint(HintLevels.LEVEL4)
+            game.hintUsage shouldBe 8
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL4
+
+            // Reopening again without move still charges 0 and stays at Level 4
+            val reopenedLevel4 = gameState.findNextStepHint(gameState.getActiveHintLevel(defaultLevel))
+            game.hintUsage shouldBe 8
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL4
+        }
+    }
+
+    @Test
+    fun testReopeningHintAfterAppReopenWithoutMovePreservesLevelAndUsage() {
+        val defaultLevel = HintLevels.LEVEL1
+        val hint1 = gameState.findNextStepHint(HintLevels.LEVEL1)
+        if (hint1.nextStepState == NextStepStates.STEP_FOUND) {
+            val hint2 = gameState.findNextStepHint(HintLevels.LEVEL2)
+            game.hintUsage shouldBe 2
+            val snapshot = gameState.lastHintBoardSnapshot
+            val signature = gameState.lastHintSignature
+
+            // Simulate app close and reopen: construct new SudokuGameState with persisted state
+            val restoredGameState = SudokuGameState(
+                game = game,
+                title = "Restored Puzzle",
+                folderName = "Default",
+                initialInputMethod = InputMethodMode.CONTROL_PANEL,
+                initialHintLevel = HintLevels.LEVEL2,
+                initialHintSignature = signature,
+                initialHintBoardSnapshot = snapshot
+            )
+
+            // Since board is identical (no move was made), active hint level should be LEVEL2
+            restoredGameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL2
+            val hintRestored = restoredGameState.findNextStepHint(HintLevels.LEVEL2)
+            // Usage should remain unchanged at 2
+            game.hintUsage shouldBe 2
+            restoredGameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL2
+
+            // Revealing more details in the reopened session only charges delta (4 - 2 = 2) -> 4
+            val hintLevel3 = restoredGameState.findNextStepHint(HintLevels.LEVEL3)
+            game.hintUsage shouldBe 4
+            restoredGameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL3
+        }
+    }
+
+    @Test
+    fun testMoveInvalidatesHintSessionAndResetsToDefaultLevel() {
+        val defaultLevel = HintLevels.LEVEL1
+        val hint1 = gameState.findNextStepHint(HintLevels.LEVEL1)
+        if (hint1.nextStepState == NextStepStates.STEP_FOUND) {
+            gameState.findNextStepHint(HintLevels.LEVEL3)
+            game.hintUsage shouldBe 4
+            gameState.getActiveHintLevel(defaultLevel) shouldBe HintLevels.LEVEL3
+
+            // Make a move on the board (e.g. toggle a pencil mark)
+            gameState.selectCell(0, 0)
+            gameState.editMode = SudokuEditMode.CORNER_NOTE
+            gameState.inputDigit(1)
+
+            // Move was made, so active hint level must reset to defaultLevel
+            gameState.getActiveHintLevel(defaultLevel) shouldBe defaultLevel
+
+            // Next hint calculation is charged as a fresh hint request (+1 token)
+            gameState.findNextStepHint(defaultLevel)
+            game.hintUsage shouldBe 5
+            gameState.getActiveHintLevel(defaultLevel) shouldBe defaultLevel
+        }
+    }
+
+    @Test
+    fun testBoardMismatchDoesNotRestorePersistedHint() {
+        val defaultLevel = HintLevels.LEVEL1
+        val hint = gameState.findNextStepHint(HintLevels.LEVEL2)
+        if (hint.nextStepState == NextStepStates.STEP_FOUND) {
+            // Suppose persisted snapshot belongs to a different board state
+            val mismatchedGameState = SudokuGameState(
+                game = game,
+                title = "Mismatched Puzzle",
+                folderName = "Default",
+                initialHintLevel = HintLevels.LEVEL2,
+                initialHintSignature = gameState.lastHintSignature,
+                initialHintBoardSnapshot = "mismatched_snapshot_different_board"
+            )
+
+            // Should not restore hint session because board snapshot doesn't match
+            mismatchedGameState.getActiveHintLevel(defaultLevel) shouldBe defaultLevel
         }
     }
 

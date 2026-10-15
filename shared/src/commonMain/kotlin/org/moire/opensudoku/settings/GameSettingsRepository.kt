@@ -437,6 +437,40 @@ class GameSettingsRepository(val settings: Settings) {
 
     fun clear() = settings.clear()
 
+    // --- Last Hint State Methods ---
+
+    fun getLastHintLevel(puzzleId: Long): HintLevels? {
+        val name = settings.getString("last_hint_level_$puzzleId", "")
+        if (name.isEmpty()) return null
+        return try {
+            HintLevels.valueOf(name)
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun getLastHintSignature(puzzleId: Long): String? {
+        val sig = settings.getString("last_hint_signature_$puzzleId", "")
+        return sig.ifEmpty { null }
+    }
+
+    fun getLastHintBoardSnapshot(puzzleId: Long): String? {
+        val snap = settings.getString("last_hint_board_$puzzleId", "")
+        return snap.ifEmpty { null }
+    }
+
+    fun setLastHintState(puzzleId: Long, level: HintLevels, signature: String, boardSnapshot: String) {
+        settings.putString("last_hint_level_$puzzleId", level.name)
+        settings.putString("last_hint_signature_$puzzleId", signature)
+        settings.putString("last_hint_board_$puzzleId", boardSnapshot)
+    }
+
+    fun clearLastHintState(puzzleId: Long) {
+        settings.remove("last_hint_level_$puzzleId")
+        settings.remove("last_hint_signature_$puzzleId")
+        settings.remove("last_hint_board_$puzzleId")
+    }
+
     // --- Custom Theme Color Methods ---
 
     fun getCustomColorKey(isDark: Boolean, suffix: String): String {
