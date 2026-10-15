@@ -135,7 +135,7 @@ fun AboutContent(
                 "Import to and export from a file",
                 "Visual themes including custom theme editor",
                 "Several input modes (finger-friendly numpad, popup, keyboard etc.)",
-                "Double pencil marks",
+                "Primary & Secondary pencil marks",
                 "…and much more."
             )
             features.forEach { feature ->
