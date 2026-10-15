@@ -47,7 +47,10 @@ class SudokuGameState(
     val title: String = "Sudoku",
     val folderName: String = "",
     initialInputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
-    initialHighlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT
+    initialHighlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
+    initialHintLevel: HintLevels? = null,
+    initialHintSignature: String? = null,
+    initialHintBoardSnapshot: String? = null
 ) {
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
@@ -63,6 +66,40 @@ class SudokuGameState(
 
     var onStateChanged: (() -> Unit)? = null
     var onInputMethodChanged: ((InputMethodMode) -> Unit)? = null
+    var onHintStateChanged: ((level: HintLevels, signature: String, boardSnapshot: String) -> Unit)? = null
+    var onHintStateCleared: (() -> Unit)? = null
+
+    var lastHintLevel: HintLevels? = null
+        private set
+    var lastHintSignature: String = ""
+        private set
+    var lastHintBoardSnapshot: String? = null
+        private set
+    var hasMoveSinceHint: Boolean = true
+        private set
+
+    fun getActiveHintLevel(defaultHintLevel: HintLevels): HintLevels {
+        return if (!hasMoveSinceHint && lastHintLevel != null) {
+            lastHintLevel!!
+        } else {
+            defaultHintLevel
+        }
+    }
+
+    private val boardChangeListener: () -> Unit = {
+        onBoardChanged()
+    }
+
+    private fun onBoardChanged() {
+        val hadHint = lastHintLevel != null || lastHintSignature.isNotEmpty()
+        lastHintLevel = null
+        lastHintSignature = ""
+        lastHintBoardSnapshot = null
+        hasMoveSinceHint = true
+        if (hadHint) {
+            onHintStateCleared?.invoke()
+        }
+    }
 
     fun shouldConfirmOverwrite(cell: Cell, value: Int): Boolean {
         if (value == 0 || cell.value == 0 || cell.value == value || game.board.isEditMode || !cell.isEditable) {
@@ -100,6 +137,21 @@ class SudokuGameState(
         } else if (game.state == SudokuGame.GAME_STATE_PLAYING) {
             game.resume()
         }
+
+        if (initialHintLevel != null && !initialHintSignature.isNullOrEmpty() && !initialHintBoardSnapshot.isNullOrEmpty()) {
+            if (game.board.serialize() == initialHintBoardSnapshot) {
+                lastHintLevel = initialHintLevel
+                lastHintSignature = initialHintSignature
+                lastHintBoardSnapshot = initialHintBoardSnapshot
+                hasMoveSinceHint = false
+            } else {
+                lastHintLevel = null
+                lastHintSignature = ""
+                lastHintBoardSnapshot = null
+                hasMoveSinceHint = true
+            }
+        }
+        game.board.ensureOnChangeListener(boardChangeListener)
     }
 
     val selectedCell: Cell?
@@ -372,32 +424,39 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
-    private var lastHintSignature: String = ""
-    private var lastHintLevel: HintLevels = HintLevels.LEVEL1
-
     fun findNextStepHint(hintLevel: HintLevels = HintLevels.LEVEL1): NextStep {
         val nextStep = NextStepHint(DefaultStringResolver, game.board, hintLevel).getNextStepHint()
         if (nextStep.nextStepState == NextStepStates.STEP_FOUND) {
             val signature = nextStep.getNextStepSignature()
             var currentUsage = game.hintUsage ?: 0
-            if (signature == lastHintSignature) {
-                if (hintLevel.getHintUsageValue() > lastHintLevel.getHintUsageValue()) {
-                    currentUsage += (hintLevel.getHintUsageValue() - lastHintLevel.getHintUsageValue())
+            val previousLevel = lastHintLevel
+            if (!hasMoveSinceHint && signature == lastHintSignature && previousLevel != null) {
+                if (hintLevel.getHintUsageValue() > previousLevel.getHintUsageValue()) {
+                    currentUsage += (hintLevel.getHintUsageValue() - previousLevel.getHintUsageValue())
                     lastHintLevel = hintLevel
                 }
             } else {
                 currentUsage += hintLevel.getHintUsageValue()
                 lastHintLevel = hintLevel
                 lastHintSignature = signature
+                hasMoveSinceHint = false
             }
+            val snapshot = game.board.serialize()
+            lastHintBoardSnapshot = snapshot
             game.hintUsage = currentUsage
             boardVersion++
             applyHintHighlights(nextStep.cellsToHighlight)
             onStateChanged?.invoke()
+            lastHintLevel?.let { lvl ->
+                onHintStateChanged?.invoke(lvl, signature, snapshot)
+            }
         } else {
-            lastHintLevel = HintLevels.LEVEL1
+            lastHintLevel = null
             lastHintSignature = ""
+            lastHintBoardSnapshot = null
+            hasMoveSinceHint = false
             clearHintHighlights()
+            onHintStateCleared?.invoke()
         }
         return nextStep
     }
@@ -580,6 +639,11 @@ class SudokuGameState(
         elapsedSeconds = 0L
         boardVersion++
         isCompleted = false
+        lastHintLevel = null
+        lastHintSignature = ""
+        lastHintBoardSnapshot = null
+        hasMoveSinceHint = true
+        onHintStateCleared?.invoke()
         onStateChanged?.invoke()
     }
 

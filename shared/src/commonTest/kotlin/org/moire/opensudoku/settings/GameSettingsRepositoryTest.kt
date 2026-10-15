@@ -197,4 +197,29 @@ class GameSettingsRepositoryTest {
         repository.importStrategy = ImportStrategy.NO_DUPLICATES
         repository.importStrategy shouldBe ImportStrategy.NO_DUPLICATES
     }
+
+    @Test
+    fun testLastHintStatePersistence() {
+        val puzzleId = 123L
+        repository.getLastHintLevel(puzzleId) shouldBe null
+        repository.getLastHintSignature(puzzleId) shouldBe null
+        repository.getLastHintBoardSnapshot(puzzleId) shouldBe null
+
+        repository.setLastHintState(
+            puzzleId = puzzleId,
+            level = org.moire.opensudoku.game.nextstep.HintLevels.LEVEL3,
+            signature = "001 r2c3={5}",
+            boardSnapshot = "snapshot_data_123"
+        )
+
+        repository.getLastHintLevel(puzzleId) shouldBe org.moire.opensudoku.game.nextstep.HintLevels.LEVEL3
+        repository.getLastHintSignature(puzzleId) shouldBe "001 r2c3={5}"
+        repository.getLastHintBoardSnapshot(puzzleId) shouldBe "snapshot_data_123"
+
+        repository.clearLastHintState(puzzleId)
+
+        repository.getLastHintLevel(puzzleId) shouldBe null
+        repository.getLastHintSignature(puzzleId) shouldBe null
+        repository.getLastHintBoardSnapshot(puzzleId) shouldBe null
+    }
 }

@@ -210,7 +210,7 @@ fun OpenSudokuPlayScreen(
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
     var showUndoToBeforeMistakeDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
-    var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(defaultHintLevel) }
+    var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(gameState.getActiveHintLevel(defaultHintLevel)) }
     var bannerMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(bannerMessage) {
@@ -364,7 +364,7 @@ fun OpenSudokuPlayScreen(
                                             if (isHapticFeedbackEnabled) {
                                                 platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                             }
-                                            currentHintLevel = defaultHintLevel
+                                            currentHintLevel = gameState.getActiveHintLevel(defaultHintLevel)
                                             activeHint = gameState.findNextStepHint(currentHintLevel)
                                         }
                                     }
@@ -520,7 +520,7 @@ fun OpenSudokuPlayScreen(
                                     if (isHapticFeedbackEnabled) {
                                         platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                     }
-                                    currentHintLevel = defaultHintLevel
+                                    currentHintLevel = gameState.getActiveHintLevel(defaultHintLevel)
                                     activeHint = gameState.findNextStepHint(currentHintLevel)
                                 }
                             }
