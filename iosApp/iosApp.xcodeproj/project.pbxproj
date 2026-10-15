@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A10000012C12345600000001 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012C12345600000001 /* iOSApp.swift */; };
 		A10000022C12345600000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000022C12345600000002 /* ContentView.swift */; };
+		A10000032C12345600000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000032C12345600000003 /* Assets.xcassets */; };
 		A10000042C12345600000004 /* ComposeApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B10000052C12345600000005 /* ComposeApp.framework */; };
 /* End PBXBuildFile section */
 
@@ -128,6 +129,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000032C12345600000003 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -171,7 +173,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "xcrun actool \"$SRCROOT/iosApp/Assets.xcassets\" --compile \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app\" --minimum-deployment-target 16.0 --platform macosx >/dev/null 2>&1 || true\ncp \"$SRCROOT/iosApp/Assets.xcassets/AppIcon.appiconset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\ncp \"$SRCROOT/iosApp/Assets.xcassets/LaunchLogo.imageset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\n";
+			shellScript = "cp \"$SRCROOT/iosApp/Assets.xcassets/AppIcon.appiconset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\ncp \"$SRCROOT/iosApp/Assets.xcassets/LaunchLogo.imageset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -261,6 +263,8 @@
 		G10000032C12345600000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261011;
 				DEVELOPMENT_TEAM = 8HRBY99R96;
@@ -295,6 +299,8 @@
 		G10000042C12345600000004 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261011;
 				DEVELOPMENT_TEAM = 8HRBY99R96;
