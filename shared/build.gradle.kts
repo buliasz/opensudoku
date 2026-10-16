@@ -88,3 +88,8 @@ sqldelight {
     }
 }
 
+compose.resources {
+    packageOfResClass = "opensudoku.shared.generated.resources"
+}
+
+
