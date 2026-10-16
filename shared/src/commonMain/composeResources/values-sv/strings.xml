@@ -55,8 +55,8 @@
     <string name="fill_in_valid_marks">Fyll i giltiga primära markeringar</string>
     <string name="restart">Starta om</string>
     <string name="congrats">Grattis, du har löst pusslet!</string>
-    <string name="congrats_duration">\nVaraktighet: %s</string>
-    <string name="congrats_mistakes">\nAntal misstag: %d</string>
+    <string name="congrats_duration">\nVaraktighet: %1$s</string>
+    <string name="congrats_mistakes">\nAntal misstag: %1$d</string>
     <string name="restart_confirm">Är du säker på att du vill starta om det här spelet?</string>
     <string name="well_done">Bra gjort!</string>
     <string name="clear_all_marks_confirm">Är du säker på att du vill ta bort alla anteckningar?</string>
@@ -348,7 +348,7 @@
     <string name="with_hints">Med tips</string>
     <string name="unsolved">Olöst</string>
     <string name="fill_in_valid_marks_option">Menyalternativet "Fyll i giltiga primära markeringar"</string>
-    <string name="congrats_hints">\nTipsanvändning: %d poäng</string>
+    <string name="congrats_hints">\nTipsanvändning: %1$d poäng</string>
     <plurals name="puzzle_processed_status">
         <item quantity="one">Bearbetade %s pussel.</item>
         <item quantity="other">Bearbetade %s pussel.</item>

@@ -61,7 +61,7 @@ class SudokuGame {
 	var ratingValue: Int = 0
 	var ratingStrategies:  Map<StrategyIds, Int> = mapOf()
 
-	private var isSolverUsed = false
+	var isSolverUsed: Boolean = false
 	var isRemoveMarksOnEntry = true
 	var isCheckIndirectErrors: Boolean = true
 	var isCheckDirectErrors: Boolean = true
@@ -148,10 +148,10 @@ class SudokuGame {
 	 * Time of game-play in milliseconds.
 	 */
 	var playingDuration: Long = 0
-		get() = if (isPaused) field else field + (activeTimeMark?.elapsedNow()?.inWholeMilliseconds ?: 0L)
+		get() = if (isPaused || isSolverUsed) field else field + (activeTimeMark?.elapsedNow()?.inWholeMilliseconds ?: 0L)
 		set(value) {
 			field = value
-			if (!isPaused) {
+			if (!isPaused && !isSolverUsed) {
 				activeTimeMark = TimeSource.Monotonic.markNow()
 			}
 		}
@@ -302,7 +302,9 @@ class SudokuGame {
 	fun resume() {
 		// reset time we have spent playing so far, so time when activity was not active
 		// will not be part of the game play time
-		activeTimeMark = TimeSource.Monotonic.markNow()
+		if (!isSolverUsed) {
+			activeTimeMark = TimeSource.Monotonic.markNow()
+		}
 	}
 
 	/**
@@ -324,6 +326,8 @@ class SudokuGame {
 	 */
 	fun solve(): Int {
 		isSolverUsed = true
+		pause()
+		playingDuration = 0L
 		if (board.solutionCount != 1) {
 			return board.solutionCount
 		}
@@ -336,7 +340,7 @@ class SudokuGame {
 		return 1
 	}
 
-	fun usedSolver(): Boolean = isSolverUsed
+	fun usedSolver(): Boolean = isSolverUsed || (state == GAME_STATE_COMPLETED && playingDuration == 0L)
 
 	/**
 	 * Solves puzzle and fills in correct value for selected cell
@@ -346,6 +350,8 @@ class SudokuGame {
 			@Suppress("HardCodedStringLiteral")
 			"This puzzle has " + board.solutionCount + " solutions"
 		}
+		isSolverUsed = true
+		pause()
 		setCellValue(cell, cell.solution, true)
 	}
 

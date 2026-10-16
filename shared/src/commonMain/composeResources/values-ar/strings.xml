@@ -67,9 +67,9 @@
     <string name="fill_in_valid_marks_option">خيار القائمة "ملء العلامات الأولية الصالحة"</string>
     <string name="restart">إعادة البدء</string>
     <string name="congrats">تهانينا، لقد قمت بحل اللغز!</string>
-    <string name="congrats_duration">\nالمدة: %s</string>
-    <string name="congrats_mistakes">\nعدد الأخطاء: %d</string>
-    <string name="congrats_hints">\nعدد المساعدات: %d</string>
+    <string name="congrats_duration">\nالمدة: %1$s</string>
+    <string name="congrats_mistakes">\nعدد الأخطاء: %1$d</string>
+    <string name="congrats_hints">\nعدد المساعدات: %1$d</string>
     <string name="restart_confirm">هل أنت متأكد من أنك تريد إعادة بدء هذه اللعبة؟</string>
     <string name="well_done">أحسنت!</string>
     <string name="clear_all_marks_confirm">هل أنت متأكد من أنك تريد مسح كل علامات القلم الرصاص؟</string>

@@ -139,9 +139,9 @@
     <string name="fill_in_valid_marks_option">"Fill in valid primary marks" menu option</string>
     <string name="restart">Restart Puzzle</string>
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
-    <string name="congrats_duration">\nDuration: %s</string>
-    <string name="congrats_mistakes">\nMistake count: %d</string>
-    <string name="congrats_hints">\nHint usage: %d points</string>
+    <string name="congrats_duration">\nDuration: %1$s</string>
+    <string name="congrats_mistakes">\nMistake count: %1$d</string>
+    <string name="congrats_hints">\nHint usage: %1$d points</string>
     <string name="restart_confirm">Are you sure you want to restart this game?</string>
     <string name="well_done">Well done!</string>
     <string name="clear_all_marks_confirm">Are you sure you want to clear all pencil marks across the entire board?</string>
@@ -281,6 +281,7 @@
     <string name="solve_puzzle">Solve puzzle</string>
     <string name="solve_puzzle_confirm">Are you sure you want to see the solution?</string>
     <string name="used_solver">You have used the solver to see the solution!</string>
+    <string name="solver_used">Solver used</string>
     <string name="puzzle_has_no_solution">This puzzle has no solution.</string>
     <string name="puzzle_has_multiple_solutions">This is an invalid puzzle because it has multiple solutions.</string>
     <string name="puzzle_already_exists">This puzzle already exists in the %s folder.</string>

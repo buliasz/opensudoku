@@ -24,8 +24,8 @@
     <string name="clear_all_marks">அனைத்து எழுதுகோல் குறிப்புகளையும் அழி</string>
     <string name="fill_in_valid_marks">செல்லுபடியாகும் முதன்மை குறிப்புகளை நிரப்பு</string>
     <string name="congrats">வாழ்த்துக்கள், நீங்கள் புதிரைத் தீர்த்துள்ளீர்கள்!</string>
-    <string name="congrats_duration">\nகாலம்: %s</string>
-    <string name="congrats_mistakes">\nதவறு எண்ணிக்கை: %d</string>
+    <string name="congrats_duration">\nகாலம்: %1$s</string>
+    <string name="congrats_mistakes">\nதவறு எண்ணிக்கை: %1$d</string>
     <string name="restart_confirm">இந்த விளையாட்டை மறுதொடக்கம் செய்ய விரும்புகிறீர்களா?</string>
     <string name="well_done">அருமை!</string>
     <string name="clear_all_marks_confirm">எல்லா எழுதுகோல் குறிப்புகளையும் அழிக்க விரும்புகிறீர்களா?</string>
@@ -435,7 +435,7 @@
     <string name="with_mistakes">தவறுகளுடன்</string>
     <string name="with_hints">குறிப்புகளுடன்</string>
     <string name="unsolved">தீர்க்கப்படாதது</string>
-    <string name="congrats_hints">\nகுறிப்பு பயன்பாடு: %d புள்ளிகள்</string>
+    <string name="congrats_hints">\nகுறிப்பு பயன்பாடு: %1$d புள்ளிகள்</string>
     <string name="dark_theme">இருண்ட கருப்பொருள்</string>
     <string name="dark_theme_colors_title">டார்க் கருப்பொருள் நிறங்கள்</string>
     <string name="even_box_given_cell_value">கூட பெட்டியில் செல் மதிப்பு கொடுக்கப்பட்டுள்ளது</string>

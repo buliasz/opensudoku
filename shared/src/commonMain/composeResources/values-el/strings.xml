@@ -44,9 +44,9 @@
     <string name="fill_in_valid_marks_option">Επιλογές μενού "Συμπλήρωση έγκυρων σημειώσεων"</string>
     <string name="restart">Επανεκκίνηση</string>
     <string name="congrats">Συγχαρητήρια, λύσατε το παζλ!</string>
-    <string name="congrats_duration">\nΔιάρκεια: %s</string>
-    <string name="congrats_mistakes">\nΑριθμός λαθών: %d</string>
-    <string name="congrats_hints">\nΧρήση υποδείξεων: %d πόντοι</string>
+    <string name="congrats_duration">\nΔιάρκεια: %1$s</string>
+    <string name="congrats_mistakes">\nΑριθμός λαθών: %1$d</string>
+    <string name="congrats_hints">\nΧρήση υποδείξεων: %1$d πόντοι</string>
     <string name="restart_confirm">Είστε σίγουροι ότι θέλετε να επανεκκινήσετε αυτό το παιχνίδι;</string>
     <string name="well_done">Μπράβο!</string>
     <string name="clear_all_marks_confirm">Είστε σίγουροι ότι θέλετε να διαγράψετε όλα τα σημάδια μολυβιού;</string>

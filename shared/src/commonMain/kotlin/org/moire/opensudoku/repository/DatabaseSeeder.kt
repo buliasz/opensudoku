@@ -149,7 +149,8 @@ object DatabaseSeeder {
                     suid = null,
                     solution = null,
                     rating_strategies = "",
-                    rating_version = 0L
+                    rating_version = 0L,
+                    is_solver_used = 0L
                 )
             }
 
@@ -174,7 +175,8 @@ object DatabaseSeeder {
                     suid = null,
                     solution = null,
                     rating_strategies = "",
-                    rating_version = 0L
+                    rating_version = 0L,
+                    is_solver_used = 0L
                 )
             }
 
@@ -199,7 +201,8 @@ object DatabaseSeeder {
                     suid = null,
                     solution = null,
                     rating_strategies = "",
-                    rating_version = 0L
+                    rating_version = 0L,
+                    is_solver_used = 0L
                 )
             }
         }

@@ -99,6 +99,9 @@ class AndroidDatabaseDriverFactory(
                 if (!existingColumns.contains("rating_version")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_version INTEGER NOT NULL DEFAULT 0;")
                 }
+                if (!existingColumns.contains("is_solver_used")) {
+                    db.execSQL("ALTER TABLE puzzles ADD COLUMN is_solver_used INTEGER NOT NULL DEFAULT 0;")
+                }
 
                 // In legacy OpenSudoku, last_played (and other non-null integer fields) could be NULL.
                 // SQLDelight expects non-null primitives, so clean up NULL values.
@@ -109,6 +112,7 @@ class AndroidDatabaseDriverFactory(
                 db.execSQL("UPDATE puzzles SET rating_level = 0 WHERE rating_level IS NULL;")
                 db.execSQL("UPDATE puzzles SET rating_value = 0 WHERE rating_value IS NULL;")
                 db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
+                db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
 
                 // Ensure indexes exist
                 db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")

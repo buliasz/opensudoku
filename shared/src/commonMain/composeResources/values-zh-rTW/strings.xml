@@ -43,7 +43,7 @@
     <string name="reset_puzzle_confirm">你確定要重置選取的謎題嗎？</string>
     <string name="reset_puzzle">重置謎題</string>
     <string name="undo">復原</string>
-    <string name="congrats_duration">\n經過時間：%s</string>
+    <string name="congrats_duration">\n經過時間：%1$s</string>
     <string name="restart_confirm">你確定要重新開始遊戲嗎？</string>
     <string name="well_done">非常好！</string>
     <string name="highlight_directly_wrong_values">突顯直接錯誤的值</string>
@@ -125,7 +125,7 @@
     <string name="restart">重新開始</string>
     <string name="settings">設定</string>
     <string name="board_view_settings">遊戲幫助</string>
-    <string name="congrats_mistakes">\n錯誤計數：%d</string>
+    <string name="congrats_mistakes">\n錯誤計數：%1$d</string>
     <string name="game_settings">遊戲設定</string>
     <string name="highlight_indirectly_wrong_values">突顯間接錯誤的值</string>
     <string name="show_hints_summary">顯示提示引導你使用應用程式。</string>

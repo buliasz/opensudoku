@@ -54,9 +54,9 @@
     <string name="clear_all_marks">Limpar todas as marcas do lapis</string>
     <string name="restart">Restablecer</string>
     <string name="congrats">Parabéns, solucionaches o sudoku!</string>
-    <string name="congrats_duration">\nDuración: %s</string>
-    <string name="congrats_mistakes">\nNúmero de erros: %d</string>
-    <string name="congrats_hints">\nAxuda recibida: %d puntos</string>
+    <string name="congrats_duration">\nDuración: %1$s</string>
+    <string name="congrats_mistakes">\nNúmero de erros: %1$d</string>
+    <string name="congrats_hints">\nAxuda recibida: %1$d puntos</string>
     <string name="restart_confirm">Tes certeza de querer restablecer este taboleiro?</string>
     <string name="well_done">Ben feito!</string>
     <string name="resume_puzzle">Continue Game</string>

@@ -16,7 +16,8 @@ CREATE TABLE puzzles (
     suid TEXT,
     solution TEXT,
     rating_strategies TEXT,
-    rating_version INTEGER NOT NULL DEFAULT 0
+    rating_version INTEGER NOT NULL DEFAULT 0,
+    is_solver_used INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX puzzles_folder_id_idx ON puzzles(folder_id);
@@ -56,22 +57,26 @@ insertPuzzle:
 INSERT INTO puzzles (
     folder_id, created, state, time, mistake_counter, hint_usage,
     last_played, original_values, cells_data, command_stack, user_note,
-    rating_level, rating_value, suid, solution, rating_strategies, rating_version
+    rating_level, rating_value, suid, solution, rating_strategies, rating_version,
+    is_solver_used
 ) VALUES (
     :folder_id, :created, :state, :time, :mistake_counter, :hint_usage,
     :last_played, :original_values, :cells_data, :command_stack, :user_note,
-    :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version
+    :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version,
+    :is_solver_used
 );
 
 insertPuzzleWithId:
 INSERT OR REPLACE INTO puzzles (
     _id, folder_id, created, state, time, mistake_counter, hint_usage,
     last_played, original_values, cells_data, command_stack, user_note,
-    rating_level, rating_value, suid, solution, rating_strategies, rating_version
+    rating_level, rating_value, suid, solution, rating_strategies, rating_version,
+    is_solver_used
 ) VALUES (
     :id, :folder_id, :created, :state, :time, :mistake_counter, :hint_usage,
     :last_played, :original_values, :cells_data, :command_stack, :user_note,
-    :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version
+    :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version,
+    :is_solver_used
 );
 
 updatePuzzle:
@@ -92,7 +97,8 @@ UPDATE puzzles SET
     suid = :suid,
     solution = :solution,
     rating_strategies = :rating_strategies,
-    rating_version = :rating_version
+    rating_version = :rating_version,
+    is_solver_used = :is_solver_used
 WHERE _id = :id;
 
 updatePuzzleRating:
@@ -125,7 +131,8 @@ UPDATE puzzles SET
     rating_version = 0,
     rating_level = 0,
     rating_value = 0,
-    rating_strategies = ''
+    rating_strategies = '',
+    is_solver_used = 0
 WHERE folder_id = :folderId;
 
 deletePuzzle:

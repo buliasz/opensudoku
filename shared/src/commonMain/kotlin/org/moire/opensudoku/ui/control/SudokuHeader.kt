@@ -34,6 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.solver_used
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
@@ -43,6 +46,7 @@ fun SudokuHeader(
     mistakesCount: Int? = null,
     hintsCount: Int? = null,
     isPaused: Boolean = false,
+    isSolverUsed: Boolean = false,
     showTime: Boolean = true,
     showMistakes: Boolean = true,
     canUndo: Boolean = false,
@@ -133,7 +137,22 @@ fun SudokuHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            if (showTime) {
+            if (isSolverUsed) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.keypadButtonBackground)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "⚡ " + stringResource(Res.string.solver_used),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.keypadButtonContent
+                    )
+                }
+            } else if (showTime) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))

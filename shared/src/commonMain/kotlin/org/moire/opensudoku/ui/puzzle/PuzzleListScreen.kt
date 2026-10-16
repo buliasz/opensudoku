@@ -713,11 +713,11 @@ private fun PuzzleRow(
 
     val (badgeText, badgeBg, badgeTextColor) = when (game.state) {
         SudokuGame.GAME_STATE_COMPLETED -> {
-            val text = if (showTime) "✓ Solved ($timeFormatted)" else "✓ Solved"
+            val text = if (game.usedSolver()) "⚡ Solved (Solver)" else if (showTime) "✓ Solved ($timeFormatted)" else "✓ Solved"
             Triple(text, Color(0xFF2E7D32), Color.White)
         }
         SudokuGame.GAME_STATE_PLAYING -> {
-            val text = if (showTime) "⏱ $timeFormatted" else "Playing"
+            val text = if (game.usedSolver()) "⚡ Playing (Solver)" else if (showTime) "⏱ $timeFormatted" else "Playing"
             Triple(text, colors.activeModeBackground, getContrastingContentColor(colors.activeModeBackground))
         }
         else -> {

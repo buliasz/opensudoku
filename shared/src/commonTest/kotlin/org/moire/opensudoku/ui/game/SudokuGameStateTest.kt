@@ -1157,4 +1157,68 @@ class SudokuGameStateTest {
         gameState.reset()
         gameState.elapsedSeconds shouldBe 0L
     }
+
+    @Test
+    fun testSolveSelectedCellMarksSolverUsedAndFreezesTimer() {
+        // (0, 0) is editable in puzzleString
+        gameState.selectCell(0, 0)
+        gameState.selectedCell?.isEditable shouldBe true
+        gameState.isSolverUsed shouldBe false
+
+        val durationBefore = game.playingDuration
+        gameState.solveSelectedCell()
+
+        gameState.isSolverUsed shouldBe true
+        gameState.game.usedSolver() shouldBe true
+        gameState.game.isSolverUsed shouldBe true
+        gameState.selectedCell?.value shouldBe 3 // expected correct digit for (0, 0)
+
+        // Resuming or ticking should not advance playingDuration because solver was used
+        gameState.resume()
+        gameState.game.playingDuration shouldBe durationBefore
+    }
+
+    @Test
+    fun testSolvePuzzleMarksSolverUsedAndResetsDuration() {
+        gameState.isSolverUsed shouldBe false
+        gameState.isCompleted shouldBe false
+
+        gameState.solvePuzzle()
+
+        gameState.isSolverUsed shouldBe true
+        gameState.game.usedSolver() shouldBe true
+        gameState.game.isSolverUsed shouldBe true
+        gameState.isCompleted shouldBe true
+        gameState.game.playingDuration shouldBe 0L
+
+        // Resuming or ticking should not advance playingDuration
+        gameState.resume()
+        gameState.game.playingDuration shouldBe 0L
+    }
+
+    @Test
+    fun testUsedSolverBackwardCompatibility() {
+        val board = SudokuBoard.createEmpty(false)
+        val game1 = SudokuGame(board).apply {
+            state = SudokuGame.GAME_STATE_COMPLETED
+            playingDuration = 0L
+            isSolverUsed = false
+        }
+        game1.usedSolver() shouldBe true
+
+        val game2 = SudokuGame(board).apply {
+            state = SudokuGame.GAME_STATE_COMPLETED
+            playingDuration = 12000L
+            isSolverUsed = false
+        }
+        game2.usedSolver() shouldBe false
+
+        val game3 = SudokuGame(board).apply {
+            state = SudokuGame.GAME_STATE_PLAYING
+            playingDuration = 12000L
+            isSolverUsed = true
+        }
+        game3.usedSolver() shouldBe true
+    }
 }
+

@@ -59,8 +59,8 @@
     <string name="fill_in_valid_marks">Megjegyzések generálása</string>
     <string name="restart">Újrakezdés</string>
     <string name="congrats">Gratulálok!</string>
-    <string name="congrats_duration">\nTeljes játékidő: %s</string>
-    <string name="congrats_mistakes">\nHibák száma: %d</string>
+    <string name="congrats_duration">\nTeljes játékidő: %1$s</string>
+    <string name="congrats_mistakes">\nHibák száma: %1$d</string>
     <string name="restart_confirm">Biztosan újra akarod kezdeni a kiválaszott feladványt?</string>
     <string name="well_done">Szép volt!</string>
     <string name="clear_all_marks_confirm">Biztosan törölni akarod az összes megjegyzést?</string>

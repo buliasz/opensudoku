@@ -55,8 +55,8 @@
     <string name="fill_in_valid_marks">Riempi le note valide</string>
     <string name="restart">Riavvia</string>
     <string name="congrats">Congratulazioni, hai risolto il rompicapo!</string>
-    <string name="congrats_duration">\nDurata: %s</string>
-    <string name="congrats_mistakes">\nConteggio degli errori: %d</string>
+    <string name="congrats_duration">\nDurata: %1$s</string>
+    <string name="congrats_mistakes">\nConteggio degli errori: %1$d</string>
     <string name="restart_confirm">Sei sicuro di voler riavviare questo gioco?</string>
     <string name="well_done">Ben fatto!</string>
     <string name="clear_all_marks_confirm">Sei sicuro di voler rimuovere tutte le note?</string>
@@ -363,7 +363,7 @@
     <string name="with_mistakes">Con errori</string>
     <string name="with_hints">Con suggerimenti</string>
     <string name="unsolved">Non risolto</string>
-    <string name="congrats_hints">\nUtilizzo dei suggerimenti: %d punti</string>
+    <string name="congrats_hints">\nUtilizzo dei suggerimenti: %1$d punti</string>
     <string name="hint_strategy_missing_candidate_note">I tuoi segni a matita primari sono validi?</string>
     <string name="hint_strategy_obsolete_candidate">Candidato obsoleto</string>
     <string name="hint_add_candidate_into">✎ aggiungi il candidato %1$s in %2$s</string>

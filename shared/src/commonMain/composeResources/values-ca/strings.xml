@@ -57,9 +57,9 @@
     <string name="fill_in_valid_marks_option">Opció de menú «Omple les marques principals vàlides»</string>
     <string name="restart">Reinicia</string>
     <string name="congrats">Enhorabona, heu resolt el puzle!</string>
-    <string name="congrats_duration">\nDurada: %s</string>
-    <string name="congrats_mistakes">\nNombre d'errors: %d</string>
-    <string name="congrats_hints">\nÚs de pistes: %d punts</string>
+    <string name="congrats_duration">\nDurada: %1$s</string>
+    <string name="congrats_mistakes">\nNombre d'errors: %1$d</string>
+    <string name="congrats_hints">\nÚs de pistes: %1$d punts</string>
     <string name="restart_confirm">Esteu segur de voler reinciar aquest joc?</string>
     <string name="well_done">Ben fet!</string>
     <string name="clear_all_marks_confirm">Esteu segur de voler netejar totes les anotacions de llapis?</string>

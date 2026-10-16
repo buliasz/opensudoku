@@ -214,6 +214,12 @@ class SudokuGameState(
             return game.hintUsage
         }
 
+    val isSolverUsed: Boolean
+        get() {
+            boardVersion
+            return game.usedSolver()
+        }
+
     fun tick() {
         elapsedSeconds = game.playingDuration / 1000L
     }
@@ -551,6 +557,7 @@ class SudokuGameState(
         }
         if (targetCell != null) {
             game.solveCell(targetCell)
+            pause()
             selectedRow = targetCell.rowIndex
             selectedCol = targetCell.columnIndex
             boardVersion++
@@ -643,6 +650,7 @@ class SudokuGameState(
     fun solvePuzzle() {
         clearHintHighlights()
         game.solve()
+        pause()
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()

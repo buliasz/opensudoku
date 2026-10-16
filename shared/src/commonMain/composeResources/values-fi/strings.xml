@@ -56,7 +56,7 @@
     <string name="clear_all_marks">Poista kaikki apumerkinnät</string>
     <string name="fill_in_valid_marks">Täytä ensisijaiset apumerkinnät</string>
     <string name="congrats">Onnittelut, ratkaisit pulman!</string>
-    <string name="congrats_duration">\nKesto: %s</string>
+    <string name="congrats_duration">\nKesto: %1$s</string>
     <string name="restart_confirm">Haluatko varmasti aloittaa tämän pulman alusta?</string>
     <string name="clear_all_marks_confirm">Haluatko varmasti poistaa kaikki apumerkinnät?</string>
     <string name="game_settings">Pelin asetukset</string>
@@ -180,7 +180,7 @@
     <string name="discard">Hylkää</string>
     <string name="get_more_puzzles_online">Hanki lisää sudokuja internetistä</string>
     <string name="add_folder">Lisää kansio</string>
-    <string name="congrats_mistakes">\nVirheitä: %d</string>
+    <string name="congrats_mistakes">\nVirheitä: %1$d</string>
     <string name="filter">Suodata</string>
     <string name="light_theme_colors_title">Mukautetun teeman värit</string>
     <string name="playing">Kesken</string>
@@ -436,7 +436,7 @@
     <string name="with_mistakes">Virheiden kanssa</string>
     <string name="with_hints">Vinkkien kanssa</string>
     <string name="unsolved">Ratkaisematon</string>
-    <string name="congrats_hints">\nVinkkien määrä: %d</string>
+    <string name="congrats_hints">\nVinkkien määrä: %1$d</string>
     <string name="dark_theme">Tumma teema</string>
     <string name="dark_theme_colors_title">Tumman teeman värit</string>
     <string name="custom">Mukautettu</string>
