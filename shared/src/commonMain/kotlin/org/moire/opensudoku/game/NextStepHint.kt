@@ -18,6 +18,7 @@ import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepBUG
 import org.moire.opensudoku.game.nextstep.NextStepClaimingPairTriple
+import org.moire.opensudoku.game.nextstep.NextStepContradiction
 import org.moire.opensudoku.game.nextstep.NextStepChuteRemotePair
 import org.moire.opensudoku.game.nextstep.NextStepEmptyRectangle
 import org.moire.opensudoku.game.nextstep.NextStepFish3nSwordfish
@@ -216,6 +217,10 @@ class NextStepHint(private val stringResolver: StringResolver,
 
 		// check for Leviathan -> Fish Basic Group with size 7
 		nextStep = NextStepFish7nLeviathan(stringResolver,board,hintLevel)
+		if ( nextStep.search() ) return nextStep
+
+		// check for Proof by Contradiction
+		nextStep = NextStepContradiction(stringResolver,board,hintLevel)
 		if ( nextStep.search() ) return nextStep
 
 		// no next step found
