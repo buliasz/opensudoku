@@ -53,6 +53,7 @@ import org.moire.opensudoku.ui.dialog.ImportProgressDialog
 import org.moire.opensudoku.ui.dialog.ImportProgressState
 import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
 import org.moire.opensudoku.ui.dialog.RandomPuzzleDialog
+import org.moire.opensudoku.ui.dialog.SelectTargetFolderDialog
 import org.moire.opensudoku.ui.edit.PuzzleEditScreen
 import org.moire.opensudoku.ui.folder.FolderListScreen
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -90,6 +91,7 @@ fun OpenSudokuApp(
     darkTheme: Boolean = false,
     onScanPuzzle: ((folderId: Long, onScanned: (String) -> Unit) -> Unit)? = null,
     externalFileContent: String? = null,
+    externalFileName: String? = null,
     onExternalFileImported: (() -> Unit)? = null
 ) {
     val resolvedInitialScreen = remember(initialScreen, settingsRepository?.isShowPuzzleListOnStartup) {
@@ -104,11 +106,15 @@ fun OpenSudokuApp(
     val clipboardManager = LocalClipboardManager.current
     val shareService = rememberShareService()
     var refreshTrigger by remember { mutableStateOf(0) }
+    val allFolders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
+        value = repository?.getFolderList() ?: emptyList()
+    }
     var settingsVersion by remember { mutableStateOf(0) }
     var showImportDialog by remember { mutableStateOf(false) }
     var importTargetFolderId by remember { mutableStateOf<Long?>(null) }
     var importProgressState by remember { mutableStateOf<ImportProgressState?>(null) }
     var isImportCancelled by remember { mutableStateOf(false) }
+    var pendingExternalImport by remember { mutableStateOf<Pair<List<org.moire.opensudoku.game.io.ParsedPuzzle>, String?>?>(null) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
     var showWhatsNewDialog by remember { mutableStateOf(false) }
@@ -126,60 +132,66 @@ fun OpenSudokuApp(
     }
 
     // Handle externally provided puzzle files (e.g. from system URL / AirDrop / Send intent)
-    LaunchedEffect(externalFileContent) {
+    LaunchedEffect(externalFileContent, externalFileName) {
         val content = externalFileContent
+        val fileName = externalFileName
         if (!content.isNullOrBlank()) {
             val parsed = SudokuImportExport.parse(content)
             if (parsed.isNotEmpty()) {
-                val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
-                val targetFolderName = parsed.firstOrNull()?.folderName?.ifEmpty { null } ?: "Imported"
-                isImportCancelled = false
-                importProgressState = ImportProgressState(
-                    targetFolderName = targetFolderName,
-                    total = parsed.size,
-                    current = 0,
-                    importedCount = 0,
-                    duplicatesCount = 0,
-                    updatedCount = 0,
-                    strategy = currentStrategy,
-                    isComplete = false,
-                    isCancelled = false
-                )
-                coroutineScope.launch(Dispatchers.Default) {
-                    val result = repository?.batchInsertPuzzles(
-                        targetFolderId = 0L,
-                        puzzles = parsed,
-                        importStrategy = currentStrategy,
-                        onProgress = { current, _, imported, duplicates ->
-                            importProgressState = importProgressState?.copy(
-                                current = current,
-                                importedCount = imported,
-                                duplicatesCount = duplicates
-                            )
-                        },
-                        isCancelled = { isImportCancelled }
+                val hasFolderNames = SudokuImportExport.hasExplicitFolderNames(parsed)
+                if (hasFolderNames) {
+                    val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
+                    val targetFolderName = parsed.firstOrNull()?.folderName?.ifEmpty { null } ?: "Imported"
+                    isImportCancelled = false
+                    importProgressState = ImportProgressState(
+                        targetFolderName = targetFolderName,
+                        total = parsed.size,
+                        current = 0,
+                        importedCount = 0,
+                        duplicatesCount = 0,
+                        updatedCount = 0,
+                        strategy = currentStrategy,
+                        isComplete = false,
+                        isCancelled = false
                     )
-                    if (result != null) {
-                        importProgressState = importProgressState?.copy(
-                            current = result.totalProcessed,
-                            importedCount = result.importedCount,
-                            duplicatesCount = result.duplicatesCount,
-                            updatedCount = result.updatedCount,
-                            isComplete = true,
-                            isCancelled = result.isCancelled
+                    coroutineScope.launch(Dispatchers.Default) {
+                        val result = repository?.batchInsertPuzzles(
+                            targetFolderId = 0L,
+                            puzzles = parsed,
+                            targetFolderName = null,
+                            importStrategy = currentStrategy,
+                            onProgress = { current, _, imported, duplicates ->
+                                importProgressState = importProgressState?.copy(
+                                    current = current,
+                                    importedCount = imported,
+                                    duplicatesCount = duplicates
+                                )
+                            },
+                            isCancelled = { isImportCancelled }
                         )
-                    } else {
-                        importProgressState = importProgressState?.copy(
-                            isComplete = true,
-                            isCancelled = isImportCancelled
-                        )
+                        if (result != null) {
+                            importProgressState = importProgressState?.copy(
+                                current = result.totalProcessed,
+                                importedCount = result.importedCount,
+                                duplicatesCount = result.duplicatesCount,
+                                updatedCount = result.updatedCount,
+                                isComplete = true,
+                                isCancelled = result.isCancelled
+                            )
+                        } else {
+                            importProgressState = importProgressState?.copy(
+                                isComplete = true,
+                                isCancelled = isImportCancelled
+                            )
+                        }
+                        refreshTrigger++
                     }
-                    refreshTrigger++
-                    onExternalFileImported?.invoke()
+                } else {
+                    // Puzzles do not have folder names: ask user to select target folder
+                    pendingExternalImport = Pair(parsed, fileName)
                 }
-            } else {
-                onExternalFileImported?.invoke()
             }
+            onExternalFileImported?.invoke()
         }
     }
 
@@ -574,11 +586,72 @@ fun OpenSudokuApp(
             }
         }
 
-        if (showImportDialog) {
-            val allFolders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
-                value = repository?.getFolderList() ?: emptyList()
-            }
+        pendingExternalImport?.let { pending ->
+            val puzzles = pending.first
+            val fileName = pending.second
+            SelectTargetFolderDialog(
+                folders = allFolders,
+                fileName = fileName,
+                puzzleCount = puzzles.size,
+                currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
+                onDismiss = {
+                    pendingExternalImport = null
+                },
+                onConfirm = { targetFolderId, newFolderName, folderDisplayName ->
+                    pendingExternalImport = null
+                    isImportCancelled = false
 
+                    val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
+                    importProgressState = ImportProgressState(
+                        targetFolderName = folderDisplayName,
+                        total = puzzles.size,
+                        current = 0,
+                        importedCount = 0,
+                        duplicatesCount = 0,
+                        updatedCount = 0,
+                        strategy = currentStrategy,
+                        isComplete = false,
+                        isCancelled = false
+                    )
+
+                    coroutineScope.launch(Dispatchers.Default) {
+                        val result = repository?.batchInsertPuzzles(
+                            targetFolderId = targetFolderId ?: 0L,
+                            puzzles = puzzles,
+                            targetFolderName = newFolderName,
+                            importStrategy = currentStrategy,
+                            onProgress = { current, _, imported, duplicates ->
+                                importProgressState = importProgressState?.copy(
+                                    current = current,
+                                    importedCount = imported,
+                                    duplicatesCount = duplicates
+                                )
+                            },
+                            isCancelled = { isImportCancelled }
+                        )
+
+                        if (result != null) {
+                            importProgressState = importProgressState?.copy(
+                                current = result.totalProcessed,
+                                importedCount = result.importedCount,
+                                duplicatesCount = result.duplicatesCount,
+                                updatedCount = result.updatedCount,
+                                isComplete = true,
+                                isCancelled = result.isCancelled
+                            )
+                        } else {
+                            importProgressState = importProgressState?.copy(
+                                isComplete = true,
+                                isCancelled = isImportCancelled
+                            )
+                        }
+                        refreshTrigger++
+                    }
+                }
+            )
+        }
+
+        if (showImportDialog) {
             ImportPuzzlesDialog(
                 folders = allFolders,
                 initialFolderId = importTargetFolderId,

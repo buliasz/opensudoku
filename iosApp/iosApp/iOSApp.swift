@@ -21,7 +21,8 @@ struct iOSApp: App {
         }
         do {
             let content = try String(contentsOf: url, encoding: .utf8)
-            MainViewControllerKt.handleIncomingFile(content: content)
+            let fileName = url.lastPathComponent
+            MainViewControllerKt.handleIncomingFile(content: content, fileName: fileName)
         } catch {
             print("Failed to read file from URL \(url): \(error)")
         }

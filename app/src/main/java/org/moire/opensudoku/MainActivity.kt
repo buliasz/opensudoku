@@ -18,6 +18,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -73,10 +74,12 @@ class MainActivity : ComponentActivity() {
 			}
 
 			var externalFileContent by remember { mutableStateOf<String?>(null) }
+			var externalFileName by remember { mutableStateOf<String?>(null) }
 
 			LaunchedEffect(intent) {
-				handleImportIntent(intent) { content ->
+				handleImportIntent(intent) { content, name ->
 					externalFileContent = content
+					externalFileName = name
 				}
 			}
 
@@ -91,8 +94,10 @@ class MainActivity : ComponentActivity() {
 					scanLauncher.launch(scanIntent)
 				},
 				externalFileContent = externalFileContent,
+				externalFileName = externalFileName,
 				onExternalFileImported = {
 					externalFileContent = null
+					externalFileName = null
 				}
 			)
 		}
@@ -105,7 +110,7 @@ class MainActivity : ComponentActivity() {
 
 	private fun handleImportIntent(
 		incomingIntent: Intent?,
-		onContent: (String) -> Unit
+		onContent: (content: String, fileName: String?) -> Unit
 	) {
 		if (incomingIntent == null) return
 		val action = incomingIntent.action
@@ -121,8 +126,21 @@ class MainActivity : ComponentActivity() {
 				incomingIntent.getParcelableExtra(Intent.EXTRA_STREAM)
 			}
 
+		var fileName: String? = null
 		val textContent = if (uri != null) {
 			try {
+				val cursor = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+				cursor?.use {
+					if (it.moveToFirst()) {
+						val index = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+						if (index >= 0) {
+							fileName = it.getString(index)
+						}
+					}
+				}
+				if (fileName == null) {
+					fileName = uri.lastPathSegment
+				}
 				contentResolver.openInputStream(uri)?.use { it.reader().readText() }
 			} catch (_: Exception) {
 				null
@@ -132,7 +150,7 @@ class MainActivity : ComponentActivity() {
 		}
 
 		if (!textContent.isNullOrBlank()) {
-			onContent(textContent)
+			onContent(textContent, fileName)
 		}
 	}
 }
