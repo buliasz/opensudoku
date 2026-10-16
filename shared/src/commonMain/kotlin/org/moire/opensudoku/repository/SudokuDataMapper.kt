@@ -46,6 +46,7 @@ fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
         ratingStrategies = ratingStrategiesDeserialize(this@toSudokuGame.rating_strategies.orEmpty())
         suid = this@toSudokuGame.suid
         solution = this@toSudokuGame.solution
+        isSolverUsed = if (isEditMode) false else (this@toSudokuGame.is_solver_used != 0L)
     }
 }
 

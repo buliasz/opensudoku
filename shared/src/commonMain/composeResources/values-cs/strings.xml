@@ -59,8 +59,8 @@
     <string name="fill_in_valid_marks">Vyplnit poznámky</string>
     <string name="restart">Restartovat</string>
     <string name="congrats">Gratuluji, sudoku je vyřešené!</string>
-    <string name="congrats_duration">\nTrvání: %s</string>
-    <string name="congrats_mistakes">\nPočet chyb: %d</string>
+    <string name="congrats_duration">\nTrvání: %1$s</string>
+    <string name="congrats_mistakes">\nPočet chyb: %1$d</string>
     <string name="restart_confirm">Opravdu chcete restartovat vybrané sudoku?</string>
     <string name="well_done">Dobrá práce!</string>
     <string name="clear_all_marks_confirm">Opravdu chcete smazat všechny poznámky?</string>

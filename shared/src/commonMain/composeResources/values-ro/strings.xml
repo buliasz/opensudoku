@@ -66,8 +66,8 @@
     <string name="fill_in_valid_marks_option">"Introdu toate notitele valide" optiune meniu</string>
     <string name="restart">Restart</string>
     <string name="congrats">Felicitari, ai rezolvat puzzle-ul!</string>
-    <string name="congrats_duration">\nDurata: %s</string>
-    <string name="congrats_mistakes">\nNumar greseli: %d</string>
+    <string name="congrats_duration">\nDurata: %1$s</string>
+    <string name="congrats_mistakes">\nNumar greseli: %1$d</string>
     <string name="restart_confirm">Esti sigur ca vrei sa restartezi acest puzzle?</string>
     <string name="well_done">Felicitari!</string>
     <string name="clear_all_marks_confirm">Esti sigur ca vrei sa stergi toate notitele?</string>
@@ -93,7 +93,7 @@
     <string name="with_mistakes">Cu erori</string>
     <string name="with_hints">Cu indicii</string>
     <string name="unsolved">Nerezolvat</string>
-    <string name="congrats_hints">\nUtilizare indicii: %d puncte</string>
+    <string name="congrats_hints">\nUtilizare indicii: %1$d puncte</string>
     <string name="im_popup_hint">Acum ești în modul de introducere <i>Popup</i>. Alege orice celulă prin atingere pentru a edita conținutul ei. Observă butonul din colțul din dreapta de jos. Îl poți folosi pentru a schimba între modurile de introducere.</string>
     <string name="game">Alte setări de joc</string>
     <string name="show_hints">Indicii de prima deschidere</string>

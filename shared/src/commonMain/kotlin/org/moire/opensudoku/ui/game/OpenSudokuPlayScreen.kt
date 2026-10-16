@@ -94,6 +94,15 @@ import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.dialog.SudokuPopupDial
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.well_done
+import opensudoku.shared.generated.resources.congrats
+import opensudoku.shared.generated.resources.congrats_duration
+import opensudoku.shared.generated.resources.congrats_mistakes
+import opensudoku.shared.generated.resources.congrats_hints
+import opensudoku.shared.generated.resources.solver_used
+import opensudoku.shared.generated.resources.used_solver
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
@@ -187,14 +196,14 @@ fun OpenSudokuPlayScreen(
     }
 
     // Active timer loop
-    LaunchedEffect(gameState.isPaused, gameState.isCompleted) {
-        if (!gameState.isPaused && !gameState.isCompleted) {
+    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed) {
+        if (!gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
             gameState.resume()
             while (true) {
                 delay(1000L)
                 gameState.tick()
             }
-        } else if (gameState.isPaused) {
+        } else {
             gameState.pause()
         }
     }
@@ -253,6 +262,7 @@ fun OpenSudokuPlayScreen(
                     mistakesCount = gameState.mistakesCount,
                     hintsCount = gameState.hintUsageCount,
                     isPaused = gameState.isPaused,
+                    isSolverUsed = gameState.isSolverUsed,
                     showTime = showTime,
                     showMistakes = showMistakes,
                     canUndo = gameState.canUndo && !gameState.isPaused,
@@ -1001,9 +1011,9 @@ fun OpenSudokuPlayScreen(
                 }
                 AlertDialog(
                     onDismissRequest = onNavigateBack,
-                    title = { Text("⚡ Solver Used") },
+                    title = { Text("⚡ " + stringResource(Res.string.solver_used)) },
                     text = {
-                        Text("You used the solver to complete this puzzle.")
+                        Text(stringResource(Res.string.used_solver))
                     },
                     confirmButton = {
                         Button(onClick = onNavigateBack) {
@@ -1017,27 +1027,44 @@ fun OpenSudokuPlayScreen(
                     }
                 )
             } else {
-                val minutes = gameState.elapsedSeconds / 60
-                val seconds = gameState.elapsedSeconds % 60
-                val mistakes = gameState.mistakesCount ?: 0
+                val totalSeconds = gameState.elapsedSeconds
+                val minutes = totalSeconds / 60
+                val seconds = totalSeconds % 60
+                val formattedTime = if (minutes >= 60) {
+                    val hours = minutes / 60
+                    val remMinutes = minutes % 60
+                    "${hours}:${remMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
+                } else {
+                    "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
+                }
+
+                val summaryMessage = buildString {
+                    append(stringResource(Res.string.congrats))
+                    if (showTime) {
+                        val durationText = stringResource(Res.string.congrats_duration, formattedTime)
+                            .replace("%1\$s", formattedTime)
+                            .replace("%s", formattedTime)
+                        append(durationText)
+                    }
+                    if (showMistakes) {
+                        val mistakes = gameState.mistakesCount ?: 0
+                        val mistakesText = stringResource(Res.string.congrats_mistakes, mistakes)
+                            .replace("%1\$d", mistakes.toString())
+                            .replace("%d", mistakes.toString())
+                        append(mistakesText)
+                        val hints = gameState.hintUsageCount ?: 0
+                        val hintsText = stringResource(Res.string.congrats_hints, hints)
+                            .replace("%1\$d", hints.toString())
+                            .replace("%d", hints.toString())
+                        append(hintsText)
+                    }
+                }
 
                 AlertDialog(
                     onDismissRequest = onNavigateBack,
-                    title = { Text("🎉 Puzzle Solved!") },
+                    title = { Text(stringResource(Res.string.well_done)) },
                     text = {
-                        Column {
-                            Text(
-                                "Congratulations! You solved the puzzle in ${minutes}m ${seconds}s."
-                            )
-                            if (mistakes > 0) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    "Total mistakes: $mistakes",
-                                    fontSize = 13.sp,
-                                    color = colors.keypadButtonContent.copy(alpha = 0.8f)
-                                )
-                            }
-                        }
+                        Text(summaryMessage)
                     },
                     confirmButton = {
                         Button(onClick = onNavigateBack) {
@@ -1100,13 +1127,18 @@ fun OpenSudokuPlayScreen(
                         InfoRow(
                             label = "Status",
                             value = when {
+                                gameState.isCompleted && gameState.game.usedSolver() -> "Solved (Solver) ⚡"
                                 gameState.isCompleted -> "Solved 🎉"
+                                gameState.game.usedSolver() -> "In Progress (Solver) ⚡"
                                 gameState.isPaused -> "Paused ⏸"
                                 completed > 0 -> "In Progress"
                                 else -> "Not Started"
                             }
                         )
-                        InfoRow(label = "Playing Time", value = formattedTime)
+                        InfoRow(
+                            label = "Playing Time",
+                            value = if (gameState.game.usedSolver()) "Solver used ⚡" else formattedTime
+                        )
                         InfoRow(label = "Givens / Clues", value = "$givens")
                         InfoRow(label = "Cells Completed", value = "$completed ($progressPercent% done)")
                         InfoRow(label = "Mistakes", value = "${gameState.mistakesCount ?: 0}")

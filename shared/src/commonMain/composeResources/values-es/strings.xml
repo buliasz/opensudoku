@@ -64,8 +64,8 @@
     <string name="fill_in_valid_marks">Autorellenar anotaciones primarias</string>
     <string name="restart">Reiniciar</string>
     <string name="congrats">Felicidades, has resuelto el puzle!</string>
-    <string name="congrats_duration">\nDuración: %s</string>
-    <string name="congrats_mistakes">\nRecuento de errores: %d</string>
+    <string name="congrats_duration">\nDuración: %1$s</string>
+    <string name="congrats_mistakes">\nRecuento de errores: %1$d</string>
     <string name="restart_confirm">¿Estas seguro de querer reiniciar el juego?</string>
     <string name="well_done">¡Bien hecho!</string>
     <string name="clear_all_marks_confirm">¿Estas seguro de querer borrar todas las anotaciones?</string>
@@ -440,7 +440,7 @@
     <string name="with_mistakes">Con errores</string>
     <string name="with_hints">Con sugerencias</string>
     <string name="unsolved">Sin resolver</string>
-    <string name="congrats_hints">\nUso de la sugerencia: %d puntos</string>
+    <string name="congrats_hints">\nUso de la sugerencia: %1$d puntos</string>
     <string name="dark_theme">Tema oscuro</string>
     <string name="dark_theme_colors_title">Colores del tema oscuro</string>
     <string name="even_box_given_cell_value">Casilla par con el valor de la celda</string>

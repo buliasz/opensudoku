@@ -61,8 +61,8 @@
     <string name="undo">Вернуть</string>
     <string name="restart">Начать заново</string>
     <string name="congrats">Поздравляем, вы завершили пазл!</string>
-    <string name="congrats_duration">\nДлительность: %s</string>
-    <string name="congrats_mistakes">\nКоличество ошибок: %d</string>
+    <string name="congrats_duration">\nДлительность: %1$s</string>
+    <string name="congrats_mistakes">\nКоличество ошибок: %1$d</string>
     <string name="restart_confirm">Вы точно хотите начать эту игру заново?</string>
     <string name="welcome">Добро пожаловать</string>
     <string name="hint">Подсказка</string>

@@ -59,8 +59,8 @@
     <string name="fill_in_valid_marks">Osatu oharrak</string>
     <string name="restart">Berrasi</string>
     <string name="congrats">Zorionak, sudokua ebatzi duzu!</string>
-    <string name="congrats_duration">\nIraupena: %s</string>
-    <string name="congrats_mistakes">\nAkatsen zenbaketa: %d</string>
+    <string name="congrats_duration">\nIraupena: %1$s</string>
+    <string name="congrats_mistakes">\nAkatsen zenbaketa: %1$d</string>
     <string name="restart_confirm">Are you sure you want to restart this game?</string>
     <string name="well_done">Well done!</string>
     <string name="clear_all_marks_confirm">Ziur ohar guztiak garbitu nahi dituzula?</string>

@@ -59,8 +59,8 @@
     <string name="fill_in_valid_marks">Preencher anotação</string>
     <string name="restart">Reiniciar</string>
     <string name="congrats">Parabéns, você resolveu o jogo!</string>
-    <string name="congrats_duration">\nDuração: %s</string>
-    <string name="congrats_mistakes">\nContagem de erros: %d</string>
+    <string name="congrats_duration">\nDuração: %1$s</string>
+    <string name="congrats_mistakes">\nContagem de erros: %1$d</string>
     <string name="restart_confirm">Quer realmente reiniciar este jogo?</string>
     <string name="well_done">Bom Trabalho!</string>
     <string name="clear_all_marks_confirm">Quer realmente limpar todas as anotações?</string>
@@ -245,7 +245,7 @@
     <string name="with_hints">Com dicas</string>
     <string name="unsolved">Não-resolvido</string>
     <string name="fill_in_valid_marks_option">Opção de menu "Preencher notas primárias válidas"</string>
-    <string name="congrats_hints">\nDica de uso: %d pontos</string>
+    <string name="congrats_hints">\nDica de uso: %1$d pontos</string>
     <string name="dark_theme">Tema escuro</string>
     <string name="puzzles_have_been_exported_with_corrupted">A tarefa de exportação foi concluída, mas infelizmente %d puzzles foram corrompidos e ignorados</string>
     <string name="corrupted_count">Jogos corrompidos %d ignorados</string>

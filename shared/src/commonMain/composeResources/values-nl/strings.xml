@@ -64,8 +64,8 @@
     <string name="fill_in_valid_marks_option">"Vul geldige nummers in" menu optie</string>
     <string name="restart">Opnieuw</string>
     <string name="congrats">Gefeliciteerd, je hebt de puzzel opgelost !</string>
-    <string name="congrats_duration">\nDuur: %s</string>
-    <string name="congrats_mistakes">\nAantal fouten: %d</string>
+    <string name="congrats_duration">\nDuur: %1$s</string>
+    <string name="congrats_mistakes">\nAantal fouten: %1$d</string>
     <string name="restart_confirm">Weet je zeker dat je deze puzzel opnieuw wilt starten ?</string>
     <string name="well_done">Gefeliciteerd !</string>
     <string name="clear_all_marks_confirm">Weet je zeker dat je alle kantidaten wilt wissen ?</string>
@@ -436,7 +436,7 @@
     <string name="with_mistakes">Met fouten</string>
     <string name="with_hints">Met tips</string>
     <string name="unsolved">Niet opgelost</string>
-    <string name="congrats_hints">\nTip gebruik: %d punten</string>
+    <string name="congrats_hints">\nTip gebruik: %1$d punten</string>
     <string name="dark_theme">Donkere Thema</string>
     <string name="dark_theme_colors_title">Donkere Thema Kleuren</string>
     <string name="custom">Personaliseren</string>

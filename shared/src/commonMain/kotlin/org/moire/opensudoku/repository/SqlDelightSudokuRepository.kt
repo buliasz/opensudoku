@@ -124,7 +124,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                 suid = game.suid,
                 solution = game.solution,
                 rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
-                rating_version = game.ratingVersion.toLong()
+                rating_version = game.ratingVersion.toLong(),
+                is_solver_used = if (game.usedSolver()) 1L else 0L
             )
             val id = puzzleQueries.lastInsertRowId().executeAsOne()
             if (id > 0L) id else (puzzleQueries.selectByOriginalValues(game.board.originalValues).executeAsOneOrNull()?._id ?: id)
@@ -152,7 +153,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             suid = game.suid,
             solution = game.solution,
             rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
-            rating_version = game.ratingVersion.toLong()
+            rating_version = game.ratingVersion.toLong(),
+            is_solver_used = if (game.usedSolver()) 1L else 0L
         )
     }
 
@@ -175,6 +177,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             solution = game.solution,
             rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
             rating_version = game.ratingVersion.toLong(),
+            is_solver_used = if (game.usedSolver()) 1L else 0L,
             id = game.id
         )
         return 1
@@ -381,7 +384,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     suid = puzzle.suid,
                                     solution = puzzle.solution,
                                     rating_strategies = puzzle.ratingStrategies,
-                                    rating_version = puzzle.ratingVersion.toLong()
+                                    rating_version = puzzle.ratingVersion.toLong(),
+                                    is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L
                                 )
                                 val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
                                 existingAll[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state)
@@ -406,6 +410,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                         solution = puzzle.solution,
                                         rating_strategies = puzzle.ratingStrategies,
                                         rating_version = puzzle.ratingVersion.toLong(),
+                                        is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L,
                                         id = existing.id
                                     )
                                     existingAll[orig] = ExistingPuzzleSummary(existing.id, existing.folderId, puzzle.state)
@@ -444,7 +449,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     suid = puzzle.suid,
                                     solution = puzzle.solution,
                                     rating_strategies = puzzle.ratingStrategies,
-                                    rating_version = puzzle.ratingVersion.toLong()
+                                    rating_version = puzzle.ratingVersion.toLong(),
+                                    is_solver_used = 0L
                                 )
                                 val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
                                 getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, SudokuGame.GAME_STATE_NOT_STARTED)
@@ -469,6 +475,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                         solution = puzzle.solution,
                                         rating_strategies = puzzle.ratingStrategies,
                                         rating_version = puzzle.ratingVersion.toLong(),
+                                        is_solver_used = 0L,
                                         id = existing.id
                                     )
                                     affectedFolders.add(existingFId)
@@ -506,7 +513,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     suid = puzzle.suid,
                                     solution = puzzle.solution,
                                     rating_strategies = puzzle.ratingStrategies,
-                                    rating_version = puzzle.ratingVersion.toLong()
+                                    rating_version = puzzle.ratingVersion.toLong(),
+                                    is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L
                                 )
                                 val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
                                 getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state)
@@ -530,6 +538,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     solution = puzzle.solution,
                                     rating_strategies = puzzle.ratingStrategies,
                                     rating_version = puzzle.ratingVersion.toLong(),
+                                    is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L,
                                     id = existing.id
                                 )
                                 getFolderEntries(existingFId)[orig] = ExistingPuzzleSummary(existing.id, existingFId, puzzle.state)

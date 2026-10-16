@@ -569,4 +569,29 @@ class SudokuRepositoryTest {
         repository.folderExists("File Level Folder Never Created") shouldBe false
         repository.getFolderInfoByName("File Level Folder Never Created").shouldBeNull()
     }
+
+    @Test
+    fun testPuzzleSolverUsedPersistence() {
+        val folder = repository.insertFolder("Solver Test", 100L)
+        val puzzleStr = "456789123789123456123456789567891234891234567234567891678912345912345678345678912"
+        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        val game = SudokuGame(board).apply {
+            folderId = folder.id
+            isSolverUsed = true
+        }
+        val insertedId = repository.insertPuzzle(game)
+
+        val fetched = repository.getPuzzle(insertedId)
+        fetched.shouldNotBeNull()
+        fetched.isSolverUsed shouldBe true
+        fetched.usedSolver() shouldBe true
+
+        // Update with solver flag false
+        fetched.isSolverUsed = false
+        repository.updatePuzzle(fetched)
+        val updated = repository.getPuzzle(insertedId)
+        updated.shouldNotBeNull()
+        updated.isSolverUsed shouldBe false
+    }
 }
+

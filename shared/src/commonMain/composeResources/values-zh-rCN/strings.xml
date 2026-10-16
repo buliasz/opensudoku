@@ -59,8 +59,8 @@
     <string name="fill_in_valid_marks">填写有效的主要记号</string>
     <string name="restart">重新开始</string>
     <string name="congrats">恭喜你，你已经解决了这个难题！</string>
-    <string name="congrats_duration">\n用时： %s</string>
-    <string name="congrats_mistakes">\n错误次数： %d</string>
+    <string name="congrats_duration">\n用时： %1$s</string>
+    <string name="congrats_mistakes">\n错误次数： %1$d</string>
     <string name="restart_confirm">你确定要重新开始此游戏吗？</string>
     <string name="well_done">非常好！</string>
     <string name="clear_all_marks_confirm">你确定要清除所有记号吗？</string>
@@ -319,7 +319,7 @@
     <string name="with_hints">包含提示</string>
     <string name="unsolved">未解决</string>
     <string name="fill_in_valid_marks_option">“填入有效主标记”菜单选项</string>
-    <string name="congrats_hints">\n提示使用：%d 分</string>
+    <string name="congrats_hints">\n提示使用：%1$d 分</string>
     <plurals name="puzzle_processed_status">
         <item quantity="other">已处理 %s 个谜题。</item>
     </plurals>

@@ -58,8 +58,8 @@
     <string name="clear_all_marks">Tüm notları sil</string>
     <string name="restart">Tekrar başlat</string>
     <string name="congrats">Tebrikler, bulmacayı çözdünüz!</string>
-    <string name="congrats_duration">\nSüre: %s</string>
-    <string name="congrats_mistakes">\nHata sayısı: %d</string>
+    <string name="congrats_duration">\nSüre: %1$s</string>
+    <string name="congrats_mistakes">\nHata sayısı: %1$d</string>
     <string name="restart_confirm">Bu oyunu yeniden başlatmak istediğinizden emin misiniz?</string>
     <string name="well_done">Tebrikler!</string>
     <string name="clear_all_marks_confirm">Tüm notları silmek istediğinizden emin misiniz?</string>
@@ -271,7 +271,7 @@
     <string name="with_mistakes">Hatalarla</string>
     <string name="with_hints">İpuçlarıyla</string>
     <string name="unsolved">Çözülmemiş</string>
-    <string name="congrats_hints">\nİpucu kullanımı: %d puan</string>
+    <string name="congrats_hints">\nİpucu kullanımı: %1$d puan</string>
     <string name="experimental_features">Deneysel Özellikler</string>
     <string name="experimental_features_summary">Henüz tam olarak test edilmemiş veya geliştirilme aşamasında olan deneysel özellikleri etkinleştirir</string>
     <string name="scan_puzzle_with_camera">Bulmacayı kamerayla tara</string>
