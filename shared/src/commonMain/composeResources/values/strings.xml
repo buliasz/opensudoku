@@ -691,4 +691,11 @@
     <string name="sound_on">Sound: On</string>
     <string name="sound_off">Sound: Off</string>
     <string name="resume_puzzle">Continue Game</string>
+    <string name="select_target_folder">Select Target Folder</string>
+    <string name="create_new_folder">Create new folder</string>
+    <string name="choose_existing_folder">Choose existing folder</string>
+    <string name="target_folder_defined_in_file">Folder defined in file</string>
+    <string name="target_folder_defined_in_file_desc">Puzzles will be imported into the folders specified in the file.</string>
+    <string name="import_puzzles_from_file">Importing %1$d puzzles from %2$s</string>
+    <string name="import_puzzles_count">Importing %1$d puzzles</string>
 </resources>

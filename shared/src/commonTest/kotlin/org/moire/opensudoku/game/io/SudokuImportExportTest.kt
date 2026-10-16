@@ -195,4 +195,41 @@ class SudokuImportExportTest {
         puzzles[0].suid shouldBe suid
         puzzles[1].board.originalValues shouldBe sampleSdm2
     }
+
+    @Test
+    fun hasExplicitFolderNamesDetection() {
+        val withFolder = listOf(
+            ParsedPuzzle(originalValues = sampleSdm1, folderName = "Hard"),
+            ParsedPuzzle(originalValues = sampleSdm2, folderName = null)
+        )
+        SudokuImportExport.hasExplicitFolderNames(withFolder) shouldBe true
+
+        val withoutFolder = listOf(
+            ParsedPuzzle(originalValues = sampleSdm1, folderName = null),
+            ParsedPuzzle(originalValues = sampleSdm2, folderName = "")
+        )
+        SudokuImportExport.hasExplicitFolderNames(withoutFolder) shouldBe false
+
+        SudokuImportExport.hasExplicitFolderNames(emptyList()) shouldBe false
+    }
+
+    @Test
+    fun suggestFolderNameFromFileName() {
+        SudokuImportExport.suggestFolderNameFromFileName("hard.txt") shouldBe "Hard"
+        SudokuImportExport.suggestFolderNameFromFileName("my_expert_puzzles.sdm") shouldBe "My_expert_puzzles"
+        SudokuImportExport.suggestFolderNameFromFileName("Diabolical.opensudoku") shouldBe "Diabolical"
+        SudokuImportExport.suggestFolderNameFromFileName("sudoku17") shouldBe "Sudoku17"
+        SudokuImportExport.suggestFolderNameFromFileName("") shouldBe "Imported"
+        SudokuImportExport.suggestFolderNameFromFileName(null) shouldBe "Imported"
+    }
+
+    @Test
+    fun suggestUniqueFolderName() {
+        val existing = listOf("Easy", "Medium", "Hard", "Hard 2")
+        SudokuImportExport.suggestUniqueFolderName("Expert", existing) shouldBe "Expert"
+        SudokuImportExport.suggestUniqueFolderName("Hard", existing) shouldBe "Hard 3"
+        SudokuImportExport.suggestUniqueFolderName("hard", existing) shouldBe "Hard 3"
+        SudokuImportExport.suggestUniqueFolderName("Easy", existing) shouldBe "Easy 2"
+        SudokuImportExport.suggestUniqueFolderName("", existing) shouldBe "Imported"
+    }
 }

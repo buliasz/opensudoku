@@ -29,14 +29,20 @@ import platform.UIKit.UIViewController
 
 object IosFileImporter {
     var incomingContent by mutableStateOf<String?>(null)
+    var incomingFileName by mutableStateOf<String?>(null)
 
-    fun handleOpenFile(content: String) {
+    fun handleOpenFile(content: String, fileName: String? = null) {
         incomingContent = content
+        incomingFileName = fileName
     }
 }
 
 fun handleIncomingFile(content: String) {
-    IosFileImporter.handleOpenFile(content)
+    IosFileImporter.handleOpenFile(content, null)
+}
+
+fun handleIncomingFile(content: String, fileName: String?) {
+    IosFileImporter.handleOpenFile(content, fileName)
 }
 
 fun MainViewController(): UIViewController = ComposeUIViewController(
@@ -59,13 +65,16 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
     }
 
     val incomingContent = IosFileImporter.incomingContent
+    val incomingFileName = IosFileImporter.incomingFileName
 
     OpenSudokuApp(
         repository = repository,
         settingsRepository = settingsRepository,
         externalFileContent = incomingContent,
+        externalFileName = incomingFileName,
         onExternalFileImported = {
             IosFileImporter.incomingContent = null
+            IosFileImporter.incomingFileName = null
         }
     )
 }

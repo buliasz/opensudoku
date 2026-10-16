@@ -453,4 +453,42 @@ object SudokuImportExport {
             .replace("\"", "&quot;")
             .replace("'", "&apos;")
     }
+
+    /**
+     * Checks if any parsed puzzle has an explicit folder name.
+     * Only .opensudoku XML format with <folder> elements defines folder names.
+     */
+    fun hasExplicitFolderNames(puzzles: List<ParsedPuzzle>): Boolean {
+        return puzzles.any { !it.folderName.isNullOrBlank() }
+    }
+
+    /**
+     * Extracts a user-friendly suggested folder name from a file name.
+     * E.g. "hard.txt" -> "Hard", "sudoku17.sdm" -> "Sudoku17".
+     */
+    fun suggestFolderNameFromFileName(fileName: String?): String {
+        val base = fileName?.substringBeforeLast('.').orEmpty().trim()
+        return if (base.isNotBlank()) {
+            base.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+        } else {
+            "Imported"
+        }
+    }
+
+    /**
+     * Computes a unique folder name if the suggested name already exists.
+     * E.g. "Hard" -> "Hard 2" if "Hard" exists, "Hard 3" if "Hard 2" exists.
+     */
+    fun suggestUniqueFolderName(baseName: String, existingFolderNames: Collection<String>): String {
+        val rawClean = baseName.trim().ifEmpty { "Imported" }
+        val clean = rawClean.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+        if (existingFolderNames.none { it.equals(clean, ignoreCase = true) }) {
+            return clean
+        }
+        var counter = 2
+        while (existingFolderNames.any { it.equals("$clean $counter", ignoreCase = true) }) {
+            counter++
+        }
+        return "$clean $counter"
+    }
 }

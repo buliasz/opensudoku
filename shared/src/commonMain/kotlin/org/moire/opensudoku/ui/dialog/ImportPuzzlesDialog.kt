@@ -31,9 +31,19 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.choose_existing_folder
+import opensudoku.shared.generated.resources.create_new_folder
+import opensudoku.shared.generated.resources.folder_already_exists
+import opensudoku.shared.generated.resources.folder_name
+import opensudoku.shared.generated.resources.target_folder_defined_in_file
+import opensudoku.shared.generated.resources.target_folder_defined_in_file_desc
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -101,6 +111,7 @@ fun ImportPuzzlesDialog(
         isParsing = false
     }
 
+    val hasFolderNames = SudokuImportExport.hasExplicitFolderNames(parsedPuzzles)
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
     val effectiveDisplayName = if (isCreatingNewFolder) {
         if (newFolderName.isNotBlank()) "New: $newFolderName" else "New Folder"
@@ -124,94 +135,149 @@ fun ImportPuzzlesDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // Target Folder Selection
-                if (isCreatingNewFolder) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                if (hasFolderNames) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(colors.keypadButtonBackground)
+                            .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
-                        OutlinedTextField(
-                            value = newFolderName,
-                            onValueChange = { newFolderName = it },
-                            label = { Text("New Folder Name") },
-                            placeholder = { Text("e.g. Diabolical") },
-                            modifier = Modifier.weight(1f),
-                            singleLine = true
-                        )
-                        TextButton(
-                            onClick = {
-                                isCreatingNewFolder = false
-                                newFolderName = ""
-                            }
-                        ) {
-                            Text("Use Existing", fontSize = 12.sp)
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(8.dp))
-                } else if (folders.isNotEmpty()) {
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(colors.keypadButtonBackground)
-                                .clickable { showFolderDropdown = true }
-                                .padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column {
-                                Text(
-                                    text = "Target Folder",
-                                    fontSize = 10.sp,
-                                    color = colors.keypadButtonContent.copy(alpha = 0.6f)
-                                )
-                                Text(
-                                    text = effectiveDisplayName,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.keypadButtonContent
-                                )
-                            }
-                            Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
-                        }
-
-                        DropdownMenu(
-                            expanded = showFolderDropdown,
-                            onDismissRequest = { showFolderDropdown = false },
-                            modifier = Modifier.fillMaxWidth(0.85f).heightIn(max = 280.dp)
-                        ) {
-                            for (folder in folders) {
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            text = folder.name,
-                                            fontWeight = if (folder.id == selectedFolderId && !isCreatingNewFolder) FontWeight.Bold else FontWeight.Normal
-                                        )
-                                    },
-                                    onClick = {
-                                        selectedFolderId = folder.id
-                                        isCreatingNewFolder = false
-                                        showFolderDropdown = false
-                                    }
-                                )
-                            }
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = "➕ Create New Folder...",
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.activeModeBackground
-                                    )
-                                },
-                                onClick = {
-                                    isCreatingNewFolder = true
-                                    showFolderDropdown = false
-                                }
+                        Column {
+                            Text(
+                                text = "Target Folder",
+                                fontSize = 10.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.6f)
+                            )
+                            Text(
+                                text = stringResource(Res.string.target_folder_defined_in_file),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.activeModeBackground
+                            )
+                            Text(
+                                text = stringResource(Res.string.target_folder_defined_in_file_desc),
+                                fontSize = 11.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
                         }
                     }
                     Spacer(modifier = Modifier.height(8.dp))
+                } else {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable { isCreatingNewFolder = true }
+                            .padding(vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = isCreatingNewFolder,
+                            onClick = { isCreatingNewFolder = true },
+                            colors = RadioButtonDefaults.colors(selectedColor = colors.activeModeBackground)
+                        )
+                        Text(
+                            text = stringResource(Res.string.create_new_folder),
+                            fontSize = 13.sp,
+                            fontWeight = if (isCreatingNewFolder) FontWeight.Bold else FontWeight.Normal,
+                            color = colors.keypadButtonContent
+                        )
+                    }
+
+                    if (isCreatingNewFolder) {
+                        val isDuplicateName = folders.any { it.name.equals(newFolderName.trim(), ignoreCase = true) }
+                        Column(modifier = Modifier.fillMaxWidth().padding(start = 32.dp, bottom = 6.dp)) {
+                            OutlinedTextField(
+                                value = newFolderName,
+                                onValueChange = { newFolderName = it },
+                                label = { Text(stringResource(Res.string.folder_name)) },
+                                singleLine = true,
+                                isError = isDuplicateName,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            if (isDuplicateName) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = stringResource(Res.string.folder_already_exists),
+                                    fontSize = 11.sp,
+                                    color = colors.textInvalid
+                                )
+                            }
+                        }
+                    }
+
+                    if (folders.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(6.dp))
+                                .clickable { isCreatingNewFolder = false }
+                                .padding(vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = !isCreatingNewFolder,
+                                onClick = { isCreatingNewFolder = false },
+                                colors = RadioButtonDefaults.colors(selectedColor = colors.activeModeBackground)
+                            )
+                            Text(
+                                text = stringResource(Res.string.choose_existing_folder),
+                                fontSize = 13.sp,
+                                fontWeight = if (!isCreatingNewFolder) FontWeight.Bold else FontWeight.Normal,
+                                color = colors.keypadButtonContent
+                            )
+                        }
+
+                        if (!isCreatingNewFolder) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 32.dp, bottom = 6.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(colors.keypadButtonBackground)
+                                        .clickable { showFolderDropdown = true }
+                                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = effectiveDisplayName,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.keypadButtonContent
+                                    )
+                                    Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
+                                }
+
+                                DropdownMenu(
+                                    expanded = showFolderDropdown,
+                                    onDismissRequest = { showFolderDropdown = false },
+                                    modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 240.dp)
+                                ) {
+                                    for (folder in folders) {
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = folder.name,
+                                                    fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
+                                                )
+                                            },
+                                            onClick = {
+                                                selectedFolderId = folder.id
+                                                showFolderDropdown = false
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
                 }
 
                 // File card or text input area
@@ -293,11 +359,16 @@ fun ImportPuzzlesDialog(
                                     selectedFileContent = content
                                     inputText = ""
 
-                                    // If filename is available and no pack with that name exists, offer to use it as new pack name
-                                    val baseName = fileName?.substringBeforeLast('.').orEmpty()
-                                    if (baseName.isNotBlank() && folders.none { it.name.equals(baseName, ignoreCase = true) }) {
+                                    val suggestedName = SudokuImportExport.suggestFolderNameFromFileName(fileName)
+                                    val matching = folders.firstOrNull { it.name.equals(suggestedName, ignoreCase = true) }
+                                    val existingNames = folders.map { it.name }
+                                    if (matching != null) {
+                                        selectedFolderId = matching.id
+                                        newFolderName = SudokuImportExport.suggestUniqueFolderName(suggestedName, existingNames)
+                                        isCreatingNewFolder = false
+                                    } else {
+                                        newFolderName = suggestedName
                                         isCreatingNewFolder = true
-                                        newFolderName = baseName.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
                                     }
                                 }
                             }
@@ -342,18 +413,28 @@ fun ImportPuzzlesDialog(
             }
         },
         confirmButton = {
+            val trimmedNewName = newFolderName.trim()
+            val isDuplicateName = isCreatingNewFolder && folders.any { it.name.equals(trimmedNewName, ignoreCase = true) }
+            val isNewNameBlank = isCreatingNewFolder && trimmedNewName.isEmpty()
+            val canConfirm = parsedPuzzles.isNotEmpty() && !isParsing && (
+                hasFolderNames ||
+                (isCreatingNewFolder && !isNewNameBlank && !isDuplicateName) ||
+                (!isCreatingNewFolder && folders.any { it.id == selectedFolderId })
+            )
+
             Button(
                 onClick = {
-                    if (parsedPuzzles.isNotEmpty() && !isParsing) {
-                        if (isCreatingNewFolder) {
-                            val targetName = newFolderName.trim().ifEmpty { "Imported Folder" }
-                            onImport(null, targetName, targetName, parsedPuzzles)
+                    if (canConfirm) {
+                        if (hasFolderNames) {
+                            onImport(null, null, "Defined in file", parsedPuzzles)
+                        } else if (isCreatingNewFolder) {
+                            onImport(null, trimmedNewName, trimmedNewName, parsedPuzzles)
                         } else {
                             onImport(selectedFolderId, null, effectiveDisplayName, parsedPuzzles)
                         }
                     }
                 },
-                enabled = parsedPuzzles.isNotEmpty() && !isParsing && (!isCreatingNewFolder || newFolderName.isNotBlank()),
+                enabled = canConfirm,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.activeModeBackground,
                     contentColor = getContrastingContentColor(colors.activeModeBackground)
