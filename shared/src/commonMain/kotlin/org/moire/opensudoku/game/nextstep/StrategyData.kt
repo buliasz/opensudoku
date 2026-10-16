@@ -137,6 +137,7 @@ enum class StrategyIds(val id: Int)  {
 	BASIC_FISH_5N_STARFISH(61),
 	BASIC_FISH_6N_WHALE(62),
 	BASIC_FISH_7N_LEVIATHAN(63),
+	CONTRADICTION(64),
 	NO_NEXT_STEP_FOUND(999);
 
 
@@ -226,6 +227,7 @@ enum class StrategyIds(val id: Int)  {
 			BASIC_FISH_5N_STARFISH -> stringResolver.getString(R.string.hint_strategy_fish_basic_5n)
 			BASIC_FISH_6N_WHALE -> stringResolver.getString(R.string.hint_strategy_fish_basic_6n)
 			BASIC_FISH_7N_LEVIATHAN -> stringResolver.getString(R.string.hint_strategy_fish_basic_7n)
+			CONTRADICTION -> stringResolver.getString(R.string.hint_strategy_contradiction)
 			NO_NEXT_STEP_FOUND -> stringResolver.getString(R.string.hint_strategy_no_step_found)
 		}
 		return strategyName
@@ -299,6 +301,7 @@ enum class StrategyIds(val id: Int)  {
 			BASIC_FISH_5N_STARFISH -> StrategyLevelIds.MASTER
 			BASIC_FISH_6N_WHALE -> StrategyLevelIds.MASTER
 			BASIC_FISH_7N_LEVIATHAN -> StrategyLevelIds.MASTER
+			CONTRADICTION -> StrategyLevelIds.MASTER
 			NO_NEXT_STEP_FOUND -> StrategyLevelIds.MASTER
 		}
 		return strategyLevel
@@ -386,6 +389,7 @@ enum class StrategyIds(val id: Int)  {
 			BASIC_FISH_5N_STARFISH-> Pair(100,300)		//  100, 300
 			BASIC_FISH_6N_WHALE-> Pair(120,360)			//  120, 360
 			BASIC_FISH_7N_LEVIATHAN-> Pair(140,4000) 	//  140, 400
+			CONTRADICTION -> Pair(350,600)
 			NO_NEXT_STEP_FOUND -> Pair(9999,9999)
 			else -> Pair(9999,9999)
 		}

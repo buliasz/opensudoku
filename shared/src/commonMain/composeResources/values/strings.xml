@@ -576,6 +576,11 @@
 	<string name="hint_strategy_level_intermediate">Intermediate</string>
 	<string name="hint_strategy_level_advanced">Advanced</string>
 	<string name="hint_strategy_level_master">Master</string>
+    <string name="hint_strategy_contradiction">Proof by Contradiction</string>
+    <string name="hint_strategy_contradiction_hypothesis"> ⊞ Hypothesis ➠ %1$s = %2$s</string>
+    <string name="hint_strategy_contradiction_forced_move"> ⊞ Forced move ➠ %1$s</string>
+    <string name="hint_strategy_contradiction_forced_moves"> ⊞ Forced moves ➠ %1$s</string>
+    <string name="hint_strategy_contradiction_impossible_cell"> ⊞ Impossible cell ➠ %1$s has no valid candidates</string>
     <!-- End of resources for hint / next step -->
     <string name="permission_denied">Permission DENIED</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
