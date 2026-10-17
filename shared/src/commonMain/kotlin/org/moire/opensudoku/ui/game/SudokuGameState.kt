@@ -494,7 +494,9 @@ class SudokuGameState(
                 game.board.getCell(r, c).hintHighlight = highlight
             }
         }
-        cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { (r, c) ->
+        val targetCellPos = cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()
+            ?: nextStep.chainLinks.firstOrNull()
+        targetCellPos?.let { (r, c) ->
             selectedRow = r
             selectedCol = c
         }

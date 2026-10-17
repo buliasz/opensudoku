@@ -297,7 +297,15 @@ fun SudokuBoardCanvas(
                 }
 
                 // Draw selected cell highlight
-                if (!isStrategyHighlightActive && row == selectedRow && col == selectedCol) {
+                val isStartingCellOfChain = activeHintChainLinks.isNotEmpty() &&
+                        row == activeHintChainLinks.first().first && col == activeHintChainLinks.first().second
+                val shouldDrawSelectionBorder = if (isStrategyHighlightActive) {
+                    isStartingCellOfChain
+                } else {
+                    row == selectedRow && col == selectedCol
+                }
+
+                if (shouldDrawSelectionBorder) {
                     drawRect(
                         color = colors.cellSelectedBorder,
                         topLeft = Offset(
@@ -356,15 +364,16 @@ fun SudokuBoardCanvas(
             val headAngle = 30.0 * kotlin.math.PI / 180.0
             val startOffset = minOf(cellWidth, cellHeight) * 0.28f
             val endOffset = minOf(cellWidth, cellHeight) * 0.32f
+            val laneOffsetDistance = maxOf(minOf(cellWidth, cellHeight) * 0.13f, headSize * 0.55f)
 
-            for (i in 0 until activeHintChainLinks.size - 1) {
-                val (r1, c1) = activeHintChainLinks[i]
-                val (r2, c2) = activeHintChainLinks[i + 1]
+            val segments = calculateChainArrowSegments(activeHintChainLinks)
+            val segmentLanes = calculateChainArrowLanes(segments)
 
-                val startX = (c1 + 0.5f) * cellWidth
-                val startY = (r1 + 0.5f) * cellHeight
-                val endX = (c2 + 0.5f) * cellWidth
-                val endY = (r2 + 0.5f) * cellHeight
+            for (seg in segments) {
+                val startX = (seg.c1 + 0.5f) * cellWidth
+                val startY = (seg.r1 + 0.5f) * cellHeight
+                val endX = (seg.c2 + 0.5f) * cellWidth
+                val endY = (seg.r2 + 0.5f) * cellHeight
 
                 val dx = endX - startX
                 val dy = endY - startY
@@ -373,21 +382,38 @@ fun SudokuBoardCanvas(
 
                 val angle = kotlin.math.atan2(dy.toDouble(), dx.toDouble())
 
+                val lane = segmentLanes[seg.index] ?: 0
+                val shiftX: Float
+                val shiftY: Float
+                if (lane != 0) {
+                    val (nx, ny) = getCanonicalLaneNormal(seg.dr, seg.dc, cellWidth, cellHeight)
+                    shiftX = lane * laneOffsetDistance * nx
+                    shiftY = lane * laneOffsetDistance * ny
+                } else {
+                    shiftX = 0f
+                    shiftY = 0f
+                }
+
+                val sX = startX + shiftX
+                val sY = startY + shiftY
+                val eX = endX + shiftX
+                val eY = endY + shiftY
+
                 val arrowStartX: Float
                 val arrowStartY: Float
                 val arrowEndX: Float
                 val arrowEndY: Float
 
                 if (distance > startOffset + endOffset) {
-                    arrowStartX = startX + (dx / distance) * startOffset
-                    arrowStartY = startY + (dy / distance) * startOffset
-                    arrowEndX = endX - (dx / distance) * endOffset
-                    arrowEndY = endY - (dy / distance) * endOffset
+                    arrowStartX = sX + (dx / distance) * startOffset
+                    arrowStartY = sY + (dy / distance) * startOffset
+                    arrowEndX = eX - (dx / distance) * endOffset
+                    arrowEndY = eY - (dy / distance) * endOffset
                 } else {
-                    arrowStartX = startX
-                    arrowStartY = startY
-                    arrowEndX = endX
-                    arrowEndY = endY
+                    arrowStartX = sX
+                    arrowStartY = sY
+                    arrowEndX = eX
+                    arrowEndY = eY
                 }
 
                 // Draw shaft
@@ -802,4 +828,136 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             }
         }
     }
+}
+
+internal data class ChainArrowSegment(
+    val index: Int,
+    val r1: Int,
+    val c1: Int,
+    val r2: Int,
+    val c2: Int,
+    val dr: Int,
+    val dc: Int,
+    val k: Int,
+    val a: Int,
+    val b: Int,
+    val dir: Int
+)
+
+internal fun gcdChain(a: Int, b: Int): Int {
+    var x = if (a < 0) -a else a
+    var y = if (b < 0) -b else b
+    while (y != 0) {
+        val t = x % y
+        x = y
+        y = t
+    }
+    return if (x == 0) 1 else x
+}
+
+internal fun calculateChainArrowSegments(chainLinks: List<Pair<Int, Int>>): List<ChainArrowSegment> {
+    val segments = mutableListOf<ChainArrowSegment>()
+    for (i in 0 until chainLinks.size - 1) {
+        val (r1, c1) = chainLinks[i]
+        val (r2, c2) = chainLinks[i + 1]
+        val deltaR = r2 - r1
+        val deltaC = c2 - c1
+        if (deltaR == 0 && deltaC == 0) continue
+
+        val g = gcdChain(deltaR, deltaC)
+        var dr = deltaR / g
+        var dc = deltaC / g
+        if (dc < 0 || (dc == 0 && dr < 0)) {
+            dr = -dr
+            dc = -dc
+        }
+        val k = dr * c1 - dc * r1
+        val t1 = if (dc != 0) c1 else r1
+        val t2 = if (dc != 0) c2 else r2
+        val a = minOf(t1, t2)
+        val b = maxOf(t1, t2)
+        val dir = if (t2 >= t1) 1 else -1
+
+        segments.add(ChainArrowSegment(i, r1, c1, r2, c2, dr, dc, k, a, b, dir))
+    }
+    return segments
+}
+
+internal fun getCanonicalLaneNormal(
+    dr: Int,
+    dc: Int,
+    cellWidth: Float,
+    cellHeight: Float
+): Pair<Float, Float> {
+    val vx = dc * cellWidth
+    val vy = dr * cellHeight
+    val len = kotlin.math.hypot(vx.toDouble(), vy.toDouble()).toFloat()
+    if (len < 1e-4f) return 0f to 0f
+    var nx = -vy / len
+    var ny = vx / len
+
+    if (kotlin.math.abs(vy) > kotlin.math.abs(vx)) {
+        // Vertical or vertical-leaning: normal points LEFT (nx < 0)
+        if (nx > 0f) {
+            nx = -nx
+            ny = -ny
+        }
+    } else {
+        // Horizontal or horizontal-leaning: normal points UPPER (ny < 0)
+        if (ny > 0f) {
+            nx = -nx
+            ny = -ny
+        }
+    }
+    return nx to ny
+}
+
+internal fun calculateChainArrowLanes(segments: List<ChainArrowSegment>): Map<Int, Int> {
+    val segmentLanes = mutableMapOf<Int, Int>()
+    val lineGroups = segments.groupBy { Triple(it.dr, it.dc, it.k) }
+
+    for ((_, lineSegments) in lineGroups) {
+        if (lineSegments.size <= 1) {
+            for (seg in lineSegments) {
+                segmentLanes[seg.index] = 0
+            }
+            continue
+        }
+
+        val sortedSegments = lineSegments.sortedBy { it.index }
+
+        val overlapMap = sortedSegments.associate { seg ->
+            seg.index to sortedSegments.filter { other ->
+                other.index != seg.index && maxOf(seg.a, other.a) < minOf(seg.b, other.b)
+            }.map { it.index }
+        }
+
+        for (seg in sortedSegments) {
+            val overlappingIndices = overlapMap[seg.index] ?: emptyList()
+            if (overlappingIndices.isEmpty()) {
+                segmentLanes[seg.index] = 0
+                continue
+            }
+
+            val overlappingPredecessors = overlappingIndices.filter { it < seg.index }
+            val overlappingSuccessors = overlappingIndices.filter { it > seg.index }
+
+            val chosenLane = if (overlappingPredecessors.isEmpty()) {
+                // Earliest in the chain among overlapping peers: assign positive lane (left / upper)
+                1
+            } else {
+                // Has overlapping predecessor(s): assign a lane strictly lower (further right / lower)
+                val minPredLane = overlappingPredecessors.mapNotNull { segmentLanes[it] }.minOrNull() ?: 1
+                if (minPredLane == 1 && overlappingSuccessors.isEmpty()) {
+                    // Exactly 2 overlapping segments: use -1 for symmetric +1 / -1 separation
+                    -1
+                } else {
+                    minPredLane - 1
+                }
+            }
+
+            segmentLanes[seg.index] = chosenLane
+        }
+    }
+    return segmentLanes
 }
