@@ -562,6 +562,38 @@ class SudokuGameStateTest {
     }
 
     @Test
+    fun testApplyNextStepSelectsLastModifiedCell() {
+        val (board, _) = SudokuBoard.deserialize(puzzleString, false)
+        val testGame = SudokuGame(board)
+        val testGameState = SudokuGameState(testGame, "Test Selection")
+        testGameState.selectedRow = 0
+        testGameState.selectedCol = 0
+
+        val cell1 = board.getCell(2, 3)
+        val cell2 = board.getCell(5, 7)
+        cell1.primaryMarks = org.moire.opensudoku.game.CellMarks.fromIntArray(arrayOf(1, 2, 3))
+        cell2.primaryMarks = org.moire.opensudoku.game.CellMarks.fromIntArray(arrayOf(2, 4))
+
+        // Multiple cells modified by candidate removal: last cell (5, 7) selected
+        val step1 = object : org.moire.opensudoku.game.nextstep.NextStep(org.moire.opensudoku.game.nextstep.DefaultStringResolver) {
+            override fun search(): Boolean = true
+        }
+        step1.nextStepActionRemoveCandidates[2] = mutableListOf(cell1, cell2)
+        testGameState.applyNextStep(step1)
+        testGameState.selectedRow shouldBe 5
+        testGameState.selectedCol shouldBe 7
+
+        // Single cell modified by set-value: cell (2, 3) selected
+        val step2 = object : org.moire.opensudoku.game.nextstep.NextStep(org.moire.opensudoku.game.nextstep.DefaultStringResolver) {
+            override fun search(): Boolean = true
+        }
+        step2.nextStepActionSetValues[1] = mutableListOf(cell1)
+        testGameState.applyNextStep(step2)
+        testGameState.selectedRow shouldBe 2
+        testGameState.selectedCol shouldBe 3
+    }
+
+    @Test
     fun testReopeningHintWithoutMovePreservesLevelAndUsage() {
         val defaultLevel = HintLevels.LEVEL1
         gameState.getActiveHintLevel(defaultLevel) shouldBe defaultLevel

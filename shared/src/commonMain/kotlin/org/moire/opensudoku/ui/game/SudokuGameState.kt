@@ -555,20 +555,27 @@ class SudokuGameState(
         currentUsage += additionalTokens
         game.hintUsage = currentUsage
 
+        var lastModifiedCell: Cell? = null
+
         for ((value, cells) in nextStep.nextStepActionSetValues) {
             for (cell in cells) {
                 game.setCellValue(cell, value, isManual = true)
-                selectedRow = cell.rowIndex
-                selectedCol = cell.columnIndex
+                lastModifiedCell = cell
             }
         }
         for ((candidate, cells) in nextStep.nextStepActionRemoveCandidates) {
             for (cell in cells) {
                 game.removeNumberFromCellPrimaryMarks(cell, candidate, isManual = true)
+                lastModifiedCell = cell
             }
         }
         if (nextStep.nextStepActionSetValues.isEmpty() && nextStep.nextStepActionRemoveCandidates.isEmpty()) {
             solveSelectedCell()
+        } else {
+            lastModifiedCell?.let { cell ->
+                selectedRow = cell.rowIndex
+                selectedCol = cell.columnIndex
+            }
         }
         lastHintLevel = null
         lastHintSignature = ""
