@@ -63,6 +63,10 @@ class SudokuGameState(
     var isCompleted by mutableStateOf(game.board.isSolved)
     var highlightWrongValues by mutableStateOf(initialHighlightWrongValues)
     var pendingOverwrite by mutableStateOf<PendingOverwrite?>(null)
+    var activeHintCandidates by mutableStateOf<Map<Pair<Int, Int>, Set<Int>>>(emptyMap())
+    var activeHintChainLinks by mutableStateOf<List<Pair<Int, Int>>>(emptyList())
+    var activeHintErrorCells by mutableStateOf<List<Pair<Int, Int>>>(emptyList())
+    var isStrategyHighlightActive by mutableStateOf(false)
 
     var onStateChanged: (() -> Unit)? = null
     var onInputMethodChanged: ((InputMethodMode) -> Unit)? = null
@@ -451,7 +455,7 @@ class SudokuGameState(
             lastHintBoardSnapshot = snapshot
             game.hintUsage = currentUsage
             boardVersion++
-            applyHintHighlights(nextStep.cellsToHighlight)
+            applyHint(nextStep)
             onStateChanged?.invoke()
             lastHintLevel?.let { lvl ->
                 onHintStateChanged?.invoke(lvl, signature, snapshot)
@@ -478,6 +482,29 @@ class SudokuGameState(
             selectedRow = r
             selectedCol = c
         }
+        isStrategyHighlightActive = cellsToHighlight.isNotEmpty()
+        boardVersion++
+    }
+
+    fun applyHint(nextStep: NextStep) {
+        clearHintHighlights()
+        val cellsToHighlight = nextStep.cellsToHighlight
+        cellsToHighlight.forEach { (highlight, cellList) ->
+            cellList.forEach { (r, c) ->
+                game.board.getCell(r, c).hintHighlight = highlight
+            }
+        }
+        cellsToHighlight[HintHighlight.TARGET]?.firstOrNull()?.let { (r, c) ->
+            selectedRow = r
+            selectedCol = c
+        }
+        activeHintCandidates = nextStep.candidatesToHighlight
+        activeHintChainLinks = nextStep.chainLinks
+        activeHintErrorCells = nextStep.errorHighlightCells
+        isStrategyHighlightActive = cellsToHighlight.isNotEmpty() ||
+                nextStep.candidatesToHighlight.isNotEmpty() ||
+                nextStep.chainLinks.isNotEmpty() ||
+                nextStep.errorHighlightCells.isNotEmpty()
         boardVersion++
     }
 
@@ -491,6 +518,13 @@ class SudokuGameState(
                     changed = true
                 }
             }
+        }
+        if (activeHintCandidates.isNotEmpty() || activeHintChainLinks.isNotEmpty() || activeHintErrorCells.isNotEmpty() || isStrategyHighlightActive) {
+            activeHintCandidates = emptyMap()
+            activeHintChainLinks = emptyList()
+            activeHintErrorCells = emptyList()
+            isStrategyHighlightActive = false
+            changed = true
         }
         if (changed) boardVersion++
     }

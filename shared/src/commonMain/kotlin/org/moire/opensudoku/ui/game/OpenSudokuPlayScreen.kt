@@ -1383,6 +1383,10 @@ private fun PlayBoardView(
                 highlightWrongValues = highlightWrongValues,
                 highlightTouchedCell = highlightTouchedCell,
                 blinkingDigit = gameState.blinkingDigit,
+                isStrategyHighlightActive = gameState.isStrategyHighlightActive,
+                activeHintCandidates = gameState.activeHintCandidates,
+                activeHintChainLinks = gameState.activeHintChainLinks,
+                activeHintErrorCells = gameState.activeHintErrorCells,
                 modifier = Modifier.size(boardSize),
                 onCellClicked = { row, col ->
                     if (!gameState.isPaused) {

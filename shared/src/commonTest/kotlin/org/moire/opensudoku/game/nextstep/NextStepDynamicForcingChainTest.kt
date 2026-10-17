@@ -24,12 +24,12 @@ import org.moire.opensudoku.game.NextStepHint
 import org.moire.opensudoku.game.SudokuBoard
 import kotlin.test.Test
 
-class NextStepContradictionTest {
+class NextStepDynamicForcingChainTest {
 
     private val resolver = DefaultStringResolver
 
     @Test
-    fun `should find contradiction with 1 forced step and remove invalid candidate`() {
+    fun `should find dynamic forcing chain with 1 forced step and remove invalid candidate`() {
         val board = SudokuBoard.createEmpty(false)
         // Setup cell (0, 0) with marks {1, 2}
         // Setup cell (0, 1) with marks {1, 3}
@@ -42,13 +42,13 @@ class NextStepContradictionTest {
         board.getCell(0, 1).primaryMarks = CellMarks.fromIntArray(arrayOf(1, 3))
         board.getCell(0, 2).primaryMarks = CellMarks.fromIntArray(arrayOf(1, 3))
 
-        val step = NextStepContradiction(resolver, board, HintLevels.LEVEL4)
+        val step = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL4)
         val found = step.search()
 
         found.shouldBeTrue()
         step.nextStepState shouldBe NextStepStates.STEP_FOUND
-        step.nextStepStrategyId shouldBe StrategyIds.CONTRADICTION
-        step.nextStepStrategyName shouldBe "Dead End"
+        step.nextStepStrategyId shouldBe StrategyIds.DYNAMIC_FORCING_CHAIN
+        step.nextStepStrategyName shouldBe "Dynamic Forcing Chain"
 
         // Candidate 1 must be removed from cell (0, 0)
         step.nextStepActionRemoveCandidates.containsKey(1).shouldBeTrue()
@@ -63,8 +63,14 @@ class NextStepContradictionTest {
         cause shouldContain (0 to 1)
         cause shouldContain (0 to 2)
 
+        // Chain links, candidate marks, and error highlight cells
+        step.candidatesToHighlight[0 to 0] shouldBe setOf(1)
+        step.candidatesToHighlight[0 to 1] shouldBe setOf(3)
+        step.errorHighlightCells shouldBe listOf(0 to 2)
+        step.chainLinks shouldBe listOf(0 to 0, 0 to 1, 0 to 2)
+
         // Text explanations
-        step.nextStepText shouldContain "Dead End"
+        step.nextStepText shouldContain "Dynamic Forcing Chain"
         step.nextStepText shouldContain "[r1c1] = {1}"
         step.nextStepText shouldContain "[r1c2] = {3}"
         step.nextStepText shouldContain "[r1c3] has no valid candidates"
@@ -72,10 +78,10 @@ class NextStepContradictionTest {
     }
 
     @Test
-    fun `should prefer hypothesis with fewer steps to contradiction`() {
+    fun `should prefer hypothesis with fewer steps in dynamic forcing chain`() {
         val board = SudokuBoard.createEmpty(false)
 
-        // Hypothesis A on (0, 0) with 2 forced steps to contradiction:
+        // Hypothesis A on (0, 0) with 2 forced steps to impossible cell:
         // (0, 0) = 1
         // (0, 1) = {1, 3} -> forced to 3
         // (0, 2) = {3, 4} -> forced to 4
@@ -85,7 +91,7 @@ class NextStepContradictionTest {
         board.getCell(0, 2).primaryMarks = CellMarks.fromIntArray(arrayOf(3, 4))
         board.getCell(0, 3).primaryMarks = CellMarks.fromIntArray(arrayOf(1, 4))
 
-        // Hypothesis B on (5, 5) with only 1 forced step to contradiction:
+        // Hypothesis B on (5, 5) with only 1 forced step to impossible cell:
         // (5, 5) = 8
         // (5, 6) = {8, 9} -> forced to 9
         // (5, 7) = {8, 9} -> loses 8 from (5,5), loses 9 from (5,6) -> empty in 1 step!
@@ -93,24 +99,24 @@ class NextStepContradictionTest {
         board.getCell(5, 6).primaryMarks = CellMarks.fromIntArray(arrayOf(8, 9))
         board.getCell(5, 7).primaryMarks = CellMarks.fromIntArray(arrayOf(8, 9))
 
-        val step = NextStepContradiction(resolver, board, HintLevels.LEVEL4)
+        val step = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL4)
         step.search().shouldBeTrue()
 
         // Hypothesis B requires only 1 step, while Hypothesis A requires 2 steps.
-        // The strategy must choose the quickest contradiction (Hypothesis B).
+        // The strategy must choose the quickest chain (Hypothesis B).
         step.nextStepActionRemoveCandidates.containsKey(8).shouldBeTrue()
         step.nextStepActionRemoveCandidates[8] shouldBe listOf(board.getCell(5, 5))
         step.cellsToHighlight[HintHighlight.TARGET] shouldBe listOf(5 to 5)
     }
 
     @Test
-    fun `should handle direct contradiction with 0 forced steps`() {
+    fun `should handle direct dynamic forcing chain with 0 forced steps`() {
         val board = SudokuBoard.createEmpty(false)
         // If (2, 2) = 5, peer (2, 3) which only has {5} immediately has 0 candidates left
         board.getCell(2, 2).primaryMarks = CellMarks.fromIntArray(arrayOf(4, 5))
         board.getCell(2, 3).primaryMarks = CellMarks.fromIntArray(arrayOf(5))
 
-        val step = NextStepContradiction(resolver, board, HintLevels.LEVEL4)
+        val step = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL4)
         step.search().shouldBeTrue()
 
         step.nextStepActionRemoveCandidates[5] shouldBe listOf(board.getCell(2, 2))
@@ -127,21 +133,27 @@ class NextStepContradictionTest {
         board.getCell(0, 2).primaryMarks = CellMarks.fromIntArray(arrayOf(1, 3))
 
         // Level 1: Name only
-        val step1 = NextStepContradiction(resolver, board, HintLevels.LEVEL1)
+        val step1 = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL1)
         step1.search()
-        step1.nextStepText shouldBe "Dead End"
+        step1.nextStepText shouldBe "Dynamic Forcing Chain"
         step1.cellsToHighlight.isEmpty().shouldBeTrue()
+        step1.candidatesToHighlight.isEmpty().shouldBeTrue()
+        step1.chainLinks.isEmpty().shouldBeTrue()
+        step1.errorHighlightCells.isEmpty().shouldBeTrue()
 
         // Level 2: Name + hypothesis
-        val step2 = NextStepContradiction(resolver, board, HintLevels.LEVEL2)
+        val step2 = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL2)
         step2.search()
-        step2.nextStepText shouldBe "Dead End\n ⊞ Hypothesis ➠ [r1c1] = {1}"
+        step2.nextStepText shouldBe "Dynamic Forcing Chain\n ⊞ Hypothesis ➠ [r1c1] = {1}"
         step2.cellsToHighlight.isEmpty().shouldBeTrue()
+        step2.candidatesToHighlight.isEmpty().shouldBeTrue()
+        step2.chainLinks.isEmpty().shouldBeTrue()
+        step2.errorHighlightCells.isEmpty().shouldBeTrue()
 
         // Level 3: Name + hypothesis + forced moves + impossible cell + REGION/CAUSE highlights
-        val step3 = NextStepContradiction(resolver, board, HintLevels.LEVEL3)
+        val step3 = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL3)
         step3.search()
-        step3.nextStepText shouldContain "Dead End"
+        step3.nextStepText shouldContain "Dynamic Forcing Chain"
         step3.nextStepText shouldContain "[r1c1] = {1}"
         step3.nextStepText shouldContain "[r1c2] = {3}"
         step3.nextStepText shouldContain "[r1c3] has no valid candidates"
@@ -149,16 +161,22 @@ class NextStepContradictionTest {
         step3.cellsToHighlight.containsKey(HintHighlight.CAUSE).shouldBeTrue()
         step3.cellsToHighlight.containsKey(HintHighlight.REGION).shouldBeTrue()
         step3.cellsToHighlight.containsKey(HintHighlight.TARGET).shouldBeFalse()
+        step3.candidatesToHighlight.isNotEmpty().shouldBeTrue()
+        step3.chainLinks.isNotEmpty().shouldBeTrue()
+        step3.errorHighlightCells.isNotEmpty().shouldBeTrue()
 
         // Level 4: Level 3 + remove candidate action + TARGET highlight
-        val step4 = NextStepContradiction(resolver, board, HintLevels.LEVEL4)
+        val step4 = NextStepDynamicForcingChain(resolver, board, HintLevels.LEVEL4)
         step4.search()
         step4.nextStepText shouldContain "remove candidate {1} from [r1c1]"
         step4.cellsToHighlight.containsKey(HintHighlight.TARGET).shouldBeTrue()
+        step4.candidatesToHighlight.isNotEmpty().shouldBeTrue()
+        step4.chainLinks.isNotEmpty().shouldBeTrue()
+        step4.errorHighlightCells.isNotEmpty().shouldBeTrue()
     }
 
     @Test
-    fun `NextStepHint should return NextStepContradiction when generic contradiction is available`() {
+    fun `NextStepHint should return NextStepDynamicForcingChain when dynamic forcing chain is available`() {
         val puzzle = "000200000007000309100308204040000038000905000750000060401709003509000700000004000"
         val (board, _) = SudokuBoard.deserialize(puzzle, false)
         board.solutionCount shouldBe 1
@@ -170,15 +188,18 @@ class NextStepContradictionTest {
                 break
             }
             val hint = NextStepHint(resolver, game.board, HintLevels.LEVEL4).getNextStepHint()
-            if (hint.nextStepStrategyId == StrategyIds.CONTRADICTION) {
+            if (hint.nextStepStrategyId == StrategyIds.DYNAMIC_FORCING_CHAIN) {
                 hint.nextStepState shouldBe NextStepStates.STEP_FOUND
-                hint.nextStepStrategyId shouldBe StrategyIds.CONTRADICTION
-                hint.nextStepStrategyName shouldBe "Dead End"
+                hint.nextStepStrategyId shouldBe StrategyIds.DYNAMIC_FORCING_CHAIN
+                hint.nextStepStrategyName shouldBe "Dynamic Forcing Chain"
                 hint.nextStepActionRemoveCandidates.isNotEmpty().shouldBeTrue()
                 hint.cellsToHighlight.containsKey(HintHighlight.TARGET).shouldBeTrue()
                 hint.cellsToHighlight.containsKey(HintHighlight.CAUSE).shouldBeTrue()
                 hint.cellsToHighlight.containsKey(HintHighlight.REGION).shouldBeTrue()
-                hint.nextStepText shouldContain "Dead End"
+                hint.candidatesToHighlight.isNotEmpty().shouldBeTrue()
+                hint.chainLinks.isNotEmpty().shouldBeTrue()
+                hint.errorHighlightCells.isNotEmpty().shouldBeTrue()
+                hint.nextStepText shouldContain "Dynamic Forcing Chain"
                 hint.nextStepText shouldContain "Hypothesis"
                 hint.nextStepText shouldContain "has no valid candidates"
                 hint.nextStepText shouldContain "remove candidate"

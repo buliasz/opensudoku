@@ -18,5 +18,5 @@ package org.moire.opensudoku
  */
 object OpenSudokuVersion {
     const val VERSION_NAME = "5.0.0"
-    const val VERSION_CODE = 20261015L
+    const val VERSION_CODE = 20261016L
 }

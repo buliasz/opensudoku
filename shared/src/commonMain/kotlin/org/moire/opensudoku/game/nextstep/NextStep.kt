@@ -87,7 +87,7 @@
  * 	- Starfish -> Fish Basic Group with size 5
  * 	- Whale -> Fish Basic Group with size 6
  * 	- Leviathan -> Fish Basic Group with size 7
- * 	- Dead End (Proof by Contradiction)
+ * 	- Dynamic Forcing Chain
  *
  *
  *
@@ -203,6 +203,24 @@ abstract class NextStep( private val stringResolver: StringResolver ) {
 	 *  The program logic to highlight the cells must take care of this.
 	 */
 	var cellsToHighlight = mutableMapOf<HintHighlight, List<Pair<Int, Int>>>()
+		protected set
+
+	/** candidatesToHighlight
+	 *  Maps cell coordinates (rowIndex to colIndex) to a set of candidate digits to highlight.
+	 */
+	var candidatesToHighlight: Map<Pair<Int, Int>, Set<Int>> = emptyMap()
+		protected set
+
+	/** chainLinks
+	 *  Sequence of cell coordinates (rowIndex to colIndex) forming a deduction chain to connect with arrows.
+	 */
+	var chainLinks: List<Pair<Int, Int>> = emptyList()
+		protected set
+
+	/** errorHighlightCells
+	 *  Cells to highlight with the error/invalid style (e.g. impossible cell with 0 valid candidates).
+	 */
+	var errorHighlightCells: List<Pair<Int, Int>> = emptyList()
 		protected set
 
 	/** search
