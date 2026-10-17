@@ -18,7 +18,7 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 
-/** Strategy: Dead End (Proof by Contradiction)
+/** Strategy: Dynamic Forcing Chain
  *
  * Generic fallback strategy when no pattern-based strategy is found.
  * Tests candidate moves from pencil marks and searches for an assumption that leads to an
@@ -26,7 +26,7 @@ import org.moire.opensudoku.game.SudokuBoard
  * Among all such candidates, the one that produces an impossible cell with the fewest forced steps
  * is chosen. The candidate is then eliminated from the target cell's primary pencil marks.
  */
-class NextStepContradiction(
+class NextStepDynamicForcingChain(
 	private val stringResolver: StringResolver,
 	private val board: SudokuBoard,
 	private val hintLevel: HintLevels
@@ -40,7 +40,7 @@ class NextStepContradiction(
 		val idx: Int
 	)
 
-	private class ContradictionResult(
+	private class DynamicForcingChainResult(
 		val targetCell: Cell,
 		val targetCandidate: Int,
 		val forcedSteps: List<ForcedStep>,
@@ -96,10 +96,10 @@ class NextStepContradiction(
 	}
 
 	override fun search(): Boolean {
-		return checkForContradiction()
+		return checkForDynamicForcingChain()
 	}
 
-	private fun findContradictionForHypothesis(
+	private fun findForcingChainForHypothesis(
 		startIdx: Int,
 		startDigit: Int,
 		maxDepth: Int,
@@ -227,7 +227,7 @@ class NextStepContradiction(
 		return null
 	}
 
-	private fun checkForContradiction(): Boolean {
+	private fun checkForDynamicForcingChain(): Boolean {
 		// Collect all unsolved cells with primary pencil marks
 		val candidatesList = mutableListOf<Pair<Cell, Int>>()
 		for (row in board.cells) {
@@ -261,7 +261,7 @@ class NextStepContradiction(
 			}
 		}
 
-		var bestResult: ContradictionResult? = null
+		var bestResult: DynamicForcingChainResult? = null
 		var minSteps = Int.MAX_VALUE
 		val defaultMaxDepth = 10
 
@@ -270,7 +270,7 @@ class NextStepContradiction(
 
 			val startIdx = cell.rowIndex * 9 + cell.columnIndex
 			val currentMaxDepth = minOf(defaultMaxDepth, minSteps - 1)
-			val found = findContradictionForHypothesis(
+			val found = findForcingChainForHypothesis(
 				startIdx,
 				candidate,
 				currentMaxDepth,
@@ -283,7 +283,7 @@ class NextStepContradiction(
 				val emptyCell = board.getCell(emptyCellIdx / 9, emptyCellIdx % 9)
 				if (steps.size < minSteps) {
 					minSteps = steps.size
-					bestResult = ContradictionResult(cell, candidate, steps, emptyCell)
+					bestResult = DynamicForcingChainResult(cell, candidate, steps, emptyCell)
 					if (minSteps == 0) {
 						break
 					}
@@ -299,21 +299,26 @@ class NextStepContradiction(
 		val emptyCell = bestResult.emptyCell
 
 		nextStepState = NextStepStates.STEP_FOUND
-		nextStepStrategyId = StrategyIds.CONTRADICTION
+		nextStepStrategyId = StrategyIds.DYNAMIC_FORCING_CHAIN
 		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
 
 		nextStepActionRemoveCandidates[targetCandidate] = mutableListOf(targetCell)
 
-		val causeCells = (listOf(targetCell) + steps.map { board.getCell(it.rowIndex, it.colIndex) } + emptyCell).distinct()
-		val regionCells = mutableSetOf<Cell>()
-		for (c in causeCells) {
-			c.row?.cells?.let { regionCells.addAll(it) }
-			c.column?.cells?.let { regionCells.addAll(it) }
-			c.sector?.cells?.let { regionCells.addAll(it) }
+		val chainCells = (listOf(targetCell) + steps.map { board.getCell(it.rowIndex, it.colIndex) }).distinct()
+		val causeCells = (chainCells + emptyCell).distinct()
+		val regionCells = chainCells
+
+		val candidateMap = mutableMapOf<Pair<Int, Int>, Set<Int>>()
+		candidateMap[targetCell.rowIndex to targetCell.columnIndex] = setOf(targetCandidate)
+		for (step in steps) {
+			candidateMap[step.rowIndex to step.colIndex] = setOf(step.value)
 		}
 
+		val orderedChainLinks = (chainCells + emptyCell).map { it.rowIndex to it.columnIndex }
+		val errorCells = listOf(emptyCell.rowIndex to emptyCell.columnIndex)
+
 		val hypothesisText = stringResolver.getString(
-			R.string.hint_strategy_dead_end_hypothesis,
+			R.string.hint_strategy_dynamic_forcing_chain_hypothesis,
 			"[${targetCell.gridAddress}]",
 			"{$targetCandidate}"
 		)
@@ -322,14 +327,14 @@ class NextStepContradiction(
 			steps.size == 1 -> {
 				val step = steps.first()
 				stringResolver.getString(
-					R.string.hint_strategy_dead_end_forced_move,
+					R.string.hint_strategy_dynamic_forcing_chain_forced_move,
 					"[${step.gridAddress}] = {${step.value}}"
 				)
 			}
 			steps.size > 1 -> {
 				val chainText = steps.joinToString(" ➔ ") { "[${it.gridAddress}] = {${it.value}}" }
 				stringResolver.getString(
-					R.string.hint_strategy_dead_end_forced_moves,
+					R.string.hint_strategy_dynamic_forcing_chain_forced_moves,
 					chainText
 				)
 			}
@@ -337,7 +342,7 @@ class NextStepContradiction(
 		}
 
 		val impossibleCellText = stringResolver.getString(
-			R.string.hint_strategy_dead_end_impossible_cell,
+			R.string.hint_strategy_dynamic_forcing_chain_impossible_cell,
 			"[${emptyCell.gridAddress}]"
 		)
 
@@ -357,6 +362,9 @@ class NextStepContradiction(
 				nextStepText = text
 				cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.CAUSE] = causeCells.map { it.rowIndex to it.columnIndex }
+				candidatesToHighlight = candidateMap
+				chainLinks = orderedChainLinks
+				errorHighlightCells = errorCells
 			}
 			HintLevels.LEVEL4 -> {
 				var text = nextStepStrategyName + "\n" + hypothesisText
@@ -369,6 +377,9 @@ class NextStepContradiction(
 				cellsToHighlight[HintHighlight.REGION] = regionCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.CAUSE] = causeCells.map { it.rowIndex to it.columnIndex }
 				cellsToHighlight[HintHighlight.TARGET] = listOf(targetCell).map { it.rowIndex to it.columnIndex }
+				candidatesToHighlight = candidateMap
+				chainLinks = orderedChainLinks
+				errorHighlightCells = errorCells
 			}
 		}
 

@@ -31,6 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -121,6 +123,10 @@ fun SudokuBoardCanvas(
     isEvenBoxColoringEnabled: Boolean = true,
     isBackgroundColorEnabled: Boolean = true,
     blinkingDigit: Int = 0,
+    isStrategyHighlightActive: Boolean = false,
+    activeHintCandidates: Map<Pair<Int, Int>, Set<Int>> = emptyMap(),
+    activeHintChainLinks: List<Pair<Int, Int>> = emptyList(),
+    activeHintErrorCells: List<Pair<Int, Int>> = emptyList(),
     modifier: Modifier = Modifier,
     onCellClicked: (row: Int, col: Int) -> Unit = { _, _ -> }
 ) {
@@ -136,10 +142,17 @@ fun SudokuBoardCanvas(
     val sectorLineWidth = with(density) { 2.5.dp.toPx() }
     val selectionBorderWidth = with(density) { 3.dp.toPx() }
 
+    val effectiveHighlightedValue = if (isStrategyHighlightActive) 0 else highlightedValue
+    val effectiveHighlightTouchedCell = if (isStrategyHighlightActive) false else highlightTouchedCell
+    val effectiveHighlightWrongValues = if (isStrategyHighlightActive) WrongValueHighlightMode.OFF else highlightWrongValues
+    val effectiveIsBackgroundColorEnabled = if (isStrategyHighlightActive) false else isBackgroundColorEnabled
+    val effectiveHighlightInvalidPencilMarks = if (isStrategyHighlightActive) false else highlightInvalidPencilMarks
+    val effectiveBlinkingDigit = if (isStrategyHighlightActive) 0 else blinkingDigit
+
     var activeTouchedRow by remember { mutableStateOf(-1) }
     var activeTouchedCol by remember { mutableStateOf(-1) }
-    val effectiveTouchedRow = if (touchedRow >= 0) touchedRow else activeTouchedRow
-    val effectiveTouchedCol = if (touchedCol >= 0) touchedCol else activeTouchedCol
+    val effectiveTouchedRow = if (isStrategyHighlightActive) -1 else (if (touchedRow >= 0) touchedRow else activeTouchedRow)
+    val effectiveTouchedCol = if (isStrategyHighlightActive) -1 else (if (touchedCol >= 0) touchedCol else activeTouchedCol)
 
     BoxWithConstraints(
         modifier = modifier,
@@ -204,13 +217,15 @@ fun SudokuBoardCanvas(
                 val cellTop = row * cellHeight
                 val boxNumber = (row / 3) + (col / 3) + 1
 
-                val isInvalid = shouldHighlightAsInvalid(cell, board, highlightWrongValues)
-                val isTouched = highlightTouchedCell && (row == effectiveTouchedRow || col == effectiveTouchedCol)
-                val isSameValue = shouldHighlightSameValue(cell, highlightedValue, sameValueHighlightMode)
-                val isSameMark = shouldHighlightSameMark(cell, highlightedValue, sameValueHighlightMode, doubleMarksMode)
+                val isHintError = activeHintErrorCells.contains(row to col)
+                val isInvalid = shouldHighlightAsInvalid(cell, board, effectiveHighlightWrongValues)
+                val isTouched = effectiveHighlightTouchedCell && (row == effectiveTouchedRow || col == effectiveTouchedCol)
+                val isSameValue = shouldHighlightSameValue(cell, effectiveHighlightedValue, sameValueHighlightMode)
+                val isSameMark = shouldHighlightSameMark(cell, effectiveHighlightedValue, sameValueHighlightMode, doubleMarksMode)
 
-                val cellTint = if (isBackgroundColorEnabled) getCellTintColor(cell.color, colors.isDark, settingsRepo) else null
+                val cellTint = if (effectiveIsBackgroundColorEnabled) getCellTintColor(cell.color, colors.isDark, settingsRepo) else null
                 val backgroundColor = when {
+                    isHintError -> colors.cellInvalidBackground
                     isInvalid -> colors.cellInvalidBackground
                     cell.hintHighlight == HintHighlight.TARGET -> colors.cellSelectedBorder.copy(alpha = 0.35f)
                     cell.hintHighlight == HintHighlight.CAUSE -> colors.cellTouchedBackground
@@ -233,8 +248,9 @@ fun SudokuBoardCanvas(
                 )
 
                 // Draw cell value
-                if (cell.value != 0 && (blinkingDigit == 0 || cell.value != blinkingDigit)) {
+                if (cell.value != 0 && (effectiveBlinkingDigit == 0 || cell.value != effectiveBlinkingDigit)) {
                     val textColor = when {
+                        isHintError -> colors.textInvalid
                         isInvalid -> colors.textInvalid
                         isSameValue -> colors.textHighlighted
                         isTouched -> colors.textTouched
@@ -267,11 +283,13 @@ fun SudokuBoardCanvas(
                         cellTop = cellTop,
                         cellWidth = cellWidth,
                         cellHeight = cellHeight,
-                        highlightedValue = highlightedValue,
+                        highlightedValue = effectiveHighlightedValue,
                         sameValueHighlightMode = sameValueHighlightMode,
                         doubleMarksMode = doubleMarksMode,
                         selectedFont = selectedFont,
-                        highlightInvalidPencilMarks = highlightInvalidPencilMarks,
+                        highlightInvalidPencilMarks = effectiveHighlightInvalidPencilMarks,
+                        candidateMarks = activeHintCandidates[row to col],
+                        isStrategyHighlightActive = isStrategyHighlightActive,
                         markTextSizeSp = markTextSizeSp,
                         colors = colors,
                         textMeasurer = textMeasurer
@@ -279,7 +297,7 @@ fun SudokuBoardCanvas(
                 }
 
                 // Draw selected cell highlight
-                if (row == selectedRow && col == selectedCol) {
+                if (!isStrategyHighlightActive && row == selectedRow && col == selectedCol) {
                     drawRect(
                         color = colors.cellSelectedBorder,
                         topLeft = Offset(
@@ -328,6 +346,73 @@ fun SudokuBoardCanvas(
                 end = Offset(size.width, pos),
                 strokeWidth = sectorLineWidth
             )
+        }
+
+        // 4. Draw strategy chain arrows
+        if (activeHintChainLinks.size >= 2) {
+            val arrowColor = Color(0xFFFF9800).copy(alpha = 0.60f)
+            val arrowStrokeWidth = with(density) { 2.5.dp.toPx() }
+            val headSize = with(density) { 9.dp.toPx() }
+            val headAngle = 30.0 * kotlin.math.PI / 180.0
+            val startOffset = minOf(cellWidth, cellHeight) * 0.28f
+            val endOffset = minOf(cellWidth, cellHeight) * 0.32f
+
+            for (i in 0 until activeHintChainLinks.size - 1) {
+                val (r1, c1) = activeHintChainLinks[i]
+                val (r2, c2) = activeHintChainLinks[i + 1]
+
+                val startX = (c1 + 0.5f) * cellWidth
+                val startY = (r1 + 0.5f) * cellHeight
+                val endX = (c2 + 0.5f) * cellWidth
+                val endY = (r2 + 0.5f) * cellHeight
+
+                val dx = endX - startX
+                val dy = endY - startY
+                val distance = kotlin.math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
+                if (distance < 1f) continue
+
+                val angle = kotlin.math.atan2(dy.toDouble(), dx.toDouble())
+
+                val arrowStartX: Float
+                val arrowStartY: Float
+                val arrowEndX: Float
+                val arrowEndY: Float
+
+                if (distance > startOffset + endOffset) {
+                    arrowStartX = startX + (dx / distance) * startOffset
+                    arrowStartY = startY + (dy / distance) * startOffset
+                    arrowEndX = endX - (dx / distance) * endOffset
+                    arrowEndY = endY - (dy / distance) * endOffset
+                } else {
+                    arrowStartX = startX
+                    arrowStartY = startY
+                    arrowEndX = endX
+                    arrowEndY = endY
+                }
+
+                // Draw shaft
+                drawLine(
+                    color = arrowColor,
+                    start = Offset(arrowStartX, arrowStartY),
+                    end = Offset(arrowEndX, arrowEndY),
+                    strokeWidth = arrowStrokeWidth,
+                    cap = StrokeCap.Round
+                )
+
+                // Draw arrowhead
+                val p1X = arrowEndX - headSize * kotlin.math.cos(angle - headAngle).toFloat()
+                val p1Y = arrowEndY - headSize * kotlin.math.sin(angle - headAngle).toFloat()
+                val p2X = arrowEndX - headSize * kotlin.math.cos(angle + headAngle).toFloat()
+                val p2Y = arrowEndY - headSize * kotlin.math.sin(angle + headAngle).toFloat()
+
+                val arrowHeadPath = Path().apply {
+                    moveTo(arrowEndX, arrowEndY)
+                    lineTo(p1X, p1Y)
+                    lineTo(p2X, p2Y)
+                    close()
+                }
+                drawPath(path = arrowHeadPath, color = arrowColor)
+            }
         }
     }
 }
@@ -500,11 +585,15 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     doubleMarksMode: DoubleMarksMode,
     selectedFont: String,
     highlightInvalidPencilMarks: Boolean,
+    candidateMarks: Set<Int>?,
+    isStrategyHighlightActive: Boolean,
     markTextSizeSp: androidx.compose.ui.unit.TextUnit,
     colors: org.moire.opensudoku.ui.theme.SudokuColorScheme,
     textMeasurer: androidx.compose.ui.text.TextMeasurer
 ) {
     val highlightedMarkTextColor = getContrastingMarkColor(colors.textMarkHighlighted, colors.pencilMarksBackground)
+    val candidateHighlightColor = Color(0xFFFF9800)
+    val candidateMarkTextColor = getContrastingMarkColor(Color.Black, candidateHighlightColor)
 
     if (doubleMarksMode == DoubleMarksMode.SINGLE) {
         // Single marks mode: positional 3x3 across all 3 rows
@@ -515,16 +604,23 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             val position = value - 1
             val offset = getCellMarkXY(3, 3, position, cellLeft, cellTop, cellWidth, cellHeight)
 
-            val isHighlighted = value == highlightedValue &&
+            val isCandidate = candidateMarks?.contains(value) == true
+            val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
                     sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-            val isInvalid = highlightInvalidPencilMarks && (
+            val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                     cell.row?.contains(value) == true ||
                     cell.column?.contains(value) == true ||
                     cell.sector?.contains(value) == true
             )
 
             val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f
-            if (isHighlighted) {
+            if (isCandidate) {
+                drawCircle(
+                    color = candidateHighlightColor,
+                    radius = circleRadius,
+                    center = offset
+                )
+            } else if (isHighlighted) {
                 drawCircle(
                     color = colors.pencilMarksBackground,
                     radius = circleRadius,
@@ -540,6 +636,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             }
 
             val textColor = when {
+                isCandidate -> candidateMarkTextColor
                 isInvalid -> colors.textInvalid
                 isHighlighted -> highlightedMarkTextColor
                 else -> colors.textMark
@@ -550,7 +647,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 style = TextStyle(
                     fontSize = markTextSizeSp * 1.6f,
                     color = textColor,
-                    fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal
+                    fontWeight = if (isCandidate || isHighlighted) FontWeight.Bold else FontWeight.Normal
                 )
             )
 
@@ -583,15 +680,22 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             primaryValues.forEachIndexed { index, value ->
                 val (offset, circleRadius) = markLayouts[index]
 
-                val isHighlighted = value == highlightedValue &&
+                val isCandidate = candidateMarks?.contains(value) == true
+                val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-                val isInvalid = highlightInvalidPencilMarks && (
+                val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                         cell.row?.contains(value) == true ||
                         cell.column?.contains(value) == true ||
                         cell.sector?.contains(value) == true
                 )
 
-                if (isHighlighted) {
+                if (isCandidate) {
+                    drawCircle(
+                        color = candidateHighlightColor,
+                        radius = circleRadius,
+                        center = offset
+                    )
+                } else if (isHighlighted) {
                     drawCircle(
                         color = colors.pencilMarksBackground,
                         radius = circleRadius,
@@ -611,15 +715,17 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             primaryValues.forEachIndexed { index, value ->
                 val (offset, _) = markLayouts[index]
 
-                val isHighlighted = value == highlightedValue &&
+                val isCandidate = candidateMarks?.contains(value) == true
+                val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-                val isInvalid = highlightInvalidPencilMarks && (
+                val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                         cell.row?.contains(value) == true ||
                         cell.column?.contains(value) == true ||
                         cell.sector?.contains(value) == true
                 )
 
                 val textColor = when {
+                    isCandidate -> candidateMarkTextColor
                     isInvalid -> colors.textInvalid
                     isHighlighted -> highlightedMarkTextColor
                     else -> colors.textMark
@@ -651,9 +757,9 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 val position = getSecondaryMarkPosition(secondaryValues, index, doubleMarksMode)
                 val offset = getCellMarkXY(5, 0, position, cellLeft, cellTop, cellWidth, cellHeight)
 
-                val isHighlighted = value == highlightedValue &&
+                val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-                val isInvalid = highlightInvalidPencilMarks && (
+                val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                         cell.row?.contains(value) == true ||
                         cell.column?.contains(value) == true ||
                         cell.sector?.contains(value) == true
