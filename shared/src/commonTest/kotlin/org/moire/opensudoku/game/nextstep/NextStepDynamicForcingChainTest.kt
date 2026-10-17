@@ -225,4 +225,154 @@ class NextStepDynamicForcingChainTest {
         }
         return
     }
+
+    @Test
+    fun `tie breaker - fewer steps strictly beats more steps`() {
+        val board = SudokuBoard.createEmpty(false)
+        val cellA = board.getCell(0, 0)
+        val cellB = board.getCell(0, 1)
+        val cellC = board.getCell(0, 2)
+        val cellD = board.getCell(0, 3)
+
+        val res1 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 1,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 2, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 10,
+            startingCellCandidateCount = 5,
+            usedCellsArea = 81
+        )
+
+        val res2 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellC,
+            targetCandidate = 3,
+            forcedSteps = listOf(
+                NextStepDynamicForcingChain.ForcedStep(0, 1, 2, "r1c2", 1),
+                NextStepDynamicForcingChain.ForcedStep(0, 2, 4, "r1c3", 2)
+            ),
+            emptyCell = cellD,
+            otherCellsCandidateCount = 2,
+            startingCellCandidateCount = 2,
+            usedCellsArea = 1
+        )
+
+        res1.isBetterThan(res2).shouldBeTrue()
+        res2.isBetterThan(res1).shouldBeFalse()
+    }
+
+    @Test
+    fun `tie breaker - equal steps selects fewer candidates in subsequent used cells`() {
+        val board = SudokuBoard.createEmpty(false)
+        val cellA = board.getCell(0, 0)
+        val cellB = board.getCell(0, 1)
+
+        val res1 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 1,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 2, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 4,
+            startingCellCandidateCount = 5,
+            usedCellsArea = 50
+        )
+
+        val res2 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 2,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 3, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 6,
+            startingCellCandidateCount = 2,
+            usedCellsArea = 10
+        )
+
+        res1.isBetterThan(res2).shouldBeTrue()
+        res2.isBetterThan(res1).shouldBeFalse()
+    }
+
+    @Test
+    fun `tie breaker - equal steps and equal subsequent candidates selects fewer starting cell candidates`() {
+        val board = SudokuBoard.createEmpty(false)
+        val cellA = board.getCell(0, 0)
+        val cellB = board.getCell(0, 1)
+
+        val res1 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 1,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 2, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 4,
+            startingCellCandidateCount = 2,
+            usedCellsArea = 50
+        )
+
+        val res2 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 2,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 3, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 4,
+            startingCellCandidateCount = 4,
+            usedCellsArea = 10
+        )
+
+        res1.isBetterThan(res2).shouldBeTrue()
+        res2.isBetterThan(res1).shouldBeFalse()
+    }
+
+    @Test
+    fun `tie breaker - equal candidates selects lowest bounding rectangle area of used cells`() {
+        val board = SudokuBoard.createEmpty(false)
+        val cellA = board.getCell(0, 0)
+        val cellB = board.getCell(0, 1)
+
+        val res1 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 1,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 2, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 4,
+            startingCellCandidateCount = 2,
+            usedCellsArea = 12
+        )
+
+        val res2 = NextStepDynamicForcingChain.DynamicForcingChainResult(
+            targetCell = cellA,
+            targetCandidate = 2,
+            forcedSteps = listOf(NextStepDynamicForcingChain.ForcedStep(0, 1, 3, "r1c2", 1)),
+            emptyCell = cellB,
+            otherCellsCandidateCount = 4,
+            startingCellCandidateCount = 2,
+            usedCellsArea = 36
+        )
+
+        res1.isBetterThan(res2).shouldBeTrue()
+        res2.isBetterThan(res1).shouldBeFalse()
+    }
+
+    @Test
+    fun `tie breaker - create computes area and candidate counts accurately`() {
+        val board = SudokuBoard.createEmpty(false)
+        val cellStart = board.getCell(1, 2)
+        val cellStep = board.getCell(3, 5)
+        val cellEmpty = board.getCell(4, 2)
+
+        cellStart.primaryMarks = CellMarks.fromIntArray(arrayOf(1, 2, 3))
+        cellStep.primaryMarks = CellMarks.fromIntArray(arrayOf(4, 5))
+        cellEmpty.primaryMarks = CellMarks.fromIntArray(arrayOf(6, 7, 8, 9))
+
+        val step = NextStepDynamicForcingChain.ForcedStep(3, 5, 4, "r4c6", 32)
+        val res = NextStepDynamicForcingChain.DynamicForcingChainResult.create(
+            board = board,
+            targetCell = cellStart,
+            targetCandidate = 1,
+            forcedSteps = listOf(step),
+            emptyCell = cellEmpty
+        )
+
+        res.startingCellCandidateCount shouldBe 3
+        res.otherCellsCandidateCount shouldBe 6
+        res.usedCellsArea shouldBe 16
+    }
 }

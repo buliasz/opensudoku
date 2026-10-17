@@ -40,12 +40,64 @@ class NextStepDynamicForcingChain(
 		val idx: Int
 	)
 
-	private class DynamicForcingChainResult(
+	internal class DynamicForcingChainResult(
 		val targetCell: Cell,
 		val targetCandidate: Int,
 		val forcedSteps: List<ForcedStep>,
-		val emptyCell: Cell
-	)
+		val emptyCell: Cell,
+		val otherCellsCandidateCount: Int,
+		val startingCellCandidateCount: Int,
+		val usedCellsArea: Int
+	) {
+		val stepCount: Int get() = forcedSteps.size
+
+		fun isBetterThan(other: DynamicForcingChainResult): Boolean {
+			if (this.stepCount != other.stepCount) {
+				return this.stepCount < other.stepCount
+			}
+			if (this.otherCellsCandidateCount != other.otherCellsCandidateCount) {
+				return this.otherCellsCandidateCount < other.otherCellsCandidateCount
+			}
+			if (this.startingCellCandidateCount != other.startingCellCandidateCount) {
+				return this.startingCellCandidateCount < other.startingCellCandidateCount
+			}
+			if (this.usedCellsArea != other.usedCellsArea) {
+				return this.usedCellsArea < other.usedCellsArea
+			}
+			return false
+		}
+
+		companion object {
+			fun create(
+				board: SudokuBoard,
+				targetCell: Cell,
+				targetCandidate: Int,
+				forcedSteps: List<ForcedStep>,
+				emptyCell: Cell
+			): DynamicForcingChainResult {
+				val otherCells = (forcedSteps.map { board.getCell(it.rowIndex, it.colIndex) } + emptyCell).distinct()
+				val otherCandidates = otherCells.sumOf { it.primaryMarks.marksValues.size }
+				val startingCandidates = targetCell.primaryMarks.marksValues.size
+
+				val allUsedCells = (listOf(targetCell) + otherCells).distinct()
+				val minRow = allUsedCells.minOf { it.rowIndex }
+				val maxRow = allUsedCells.maxOf { it.rowIndex }
+				val minCol = allUsedCells.minOf { it.columnIndex }
+				val maxCol = allUsedCells.maxOf { it.columnIndex }
+				val area = (maxRow - minRow + 1) * (maxCol - minCol + 1)
+
+				return DynamicForcingChainResult(
+					targetCell = targetCell,
+					targetCandidate = targetCandidate,
+					forcedSteps = forcedSteps,
+					emptyCell = emptyCell,
+					otherCellsCandidateCount = otherCandidates,
+					startingCellCandidateCount = startingCandidates,
+					usedCellsArea = area
+				)
+			}
+		}
+	}
 
 	// Precomputed peers for every cell index (0..80)
 	private val peers: Array<IntArray> = Array(81) { idx ->
@@ -266,10 +318,8 @@ class NextStepDynamicForcingChain(
 		val defaultMaxDepth = 10
 
 		for ((cell, candidate) in candidatesList) {
-			if (minSteps == 0) break
-
 			val startIdx = cell.rowIndex * 9 + cell.columnIndex
-			val currentMaxDepth = minOf(defaultMaxDepth, minSteps - 1)
+			val currentMaxDepth = minOf(defaultMaxDepth, minSteps)
 			val found = findForcingChainForHypothesis(
 				startIdx,
 				candidate,
@@ -281,12 +331,16 @@ class NextStepDynamicForcingChain(
 			if (found != null) {
 				val (steps, emptyCellIdx) = found
 				val emptyCell = board.getCell(emptyCellIdx / 9, emptyCellIdx % 9)
-				if (steps.size < minSteps) {
-					minSteps = steps.size
-					bestResult = DynamicForcingChainResult(cell, candidate, steps, emptyCell)
-					if (minSteps == 0) {
-						break
-					}
+				val candidateResult = DynamicForcingChainResult.create(
+					board,
+					cell,
+					candidate,
+					steps,
+					emptyCell
+				)
+				if (bestResult == null || candidateResult.isBetterThan(bestResult)) {
+					bestResult = candidateResult
+					minSteps = candidateResult.stepCount
 				}
 			}
 		}
