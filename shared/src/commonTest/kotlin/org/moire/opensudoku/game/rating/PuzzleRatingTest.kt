@@ -72,4 +72,9 @@ class PuzzleRatingTest {
         resultState shouldBe RatingResultState.PROBLEM_FOUND
         rating.getProblemText() shouldContain "multiple solutions"
     }
+
+    @Test
+    fun testRatingVersion() {
+        org.moire.opensudoku.game.nextstep.StrategyIds.RATING_VERSION shouldBe 2
+    }
 }

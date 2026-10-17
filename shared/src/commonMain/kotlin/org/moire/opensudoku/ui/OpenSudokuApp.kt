@@ -59,6 +59,11 @@ import org.moire.opensudoku.ui.folder.FolderListScreen
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.game.OpenSudokuPlayScreen
 import org.moire.opensudoku.ui.game.SudokuGameState
+import org.moire.opensudoku.game.nextstep.DefaultStringResolver
+import org.moire.opensudoku.game.nextstep.StrategyIds
+import org.moire.opensudoku.game.nextstep.StrategyLevelIds
+import org.moire.opensudoku.game.rating.PuzzleRating
+import org.moire.opensudoku.game.rating.RatingResultState
 import org.moire.opensudoku.ui.navigation.NavigationController
 import org.moire.opensudoku.ui.navigation.Screen
 import org.moire.opensudoku.ui.navigation.rememberNavigationController
@@ -433,7 +438,7 @@ fun OpenSudokuApp(
                         clipboardManager.setText(AnnotatedString(sdm))
                     },
                     onUpdatePuzzleRating = { puzzleId, level, value, strategies ->
-                        repository?.updatePuzzleRating(puzzleId, 1, level, value, strategies)
+                        repository?.updatePuzzleRating(puzzleId, StrategyIds.RATING_VERSION, level, value, strategies)
                         refreshTrigger++
                     },
                     onUpdatePuzzleSuid = { puzzleId, suid ->
@@ -879,6 +884,46 @@ private fun PlayScreenContainer(
     }
     gameState.onHintStateCleared = {
         settingsRepository?.clearLastHintState(gameState.game.id)
+    }
+
+    // Update rating for the puzzle if it is missing or computed with an outdated rating engine version
+    LaunchedEffect(gameState.game.id, repository) {
+        val game = gameState.game
+        if (game.id > 0 && (game.ratingLevel < 1 || game.ratingVersion < StrategyIds.RATING_VERSION)) {
+            withContext(Dispatchers.Default) {
+                val (boardCopy, _) = SudokuBoard.deserialize(game.board.originalValues, false)
+                val testGame = SudokuGame(boardCopy)
+                val puzzleRating = PuzzleRating(testGame, DefaultStringResolver)
+                val state = puzzleRating.startRatingOriginal()
+                if (state == RatingResultState.RATING_FINISHED) {
+                    game.ratingVersion = StrategyIds.RATING_VERSION
+                    game.ratingLevel = puzzleRating.getRatingLevel()
+                    game.ratingValue = puzzleRating.getRatingValue()
+                    game.ratingStrategies = puzzleRating.getStrategyUsedMap()
+                    repository?.updatePuzzleRating(
+                        game.id,
+                        StrategyIds.RATING_VERSION,
+                        game.ratingLevel,
+                        game.ratingValue,
+                        game.ratingStrategies
+                    )
+                    gameState.boardVersion++
+                } else if (state == RatingResultState.RATING_INCOMPLETE) {
+                    game.ratingVersion = StrategyIds.RATING_VERSION
+                    game.ratingLevel = StrategyLevelIds.MASTER.getStrategyLevelId()
+                    game.ratingValue = 999
+                    game.ratingStrategies = puzzleRating.getStrategyUsedMap()
+                    repository?.updatePuzzleRating(
+                        game.id,
+                        StrategyIds.RATING_VERSION,
+                        game.ratingLevel,
+                        game.ratingValue,
+                        game.ratingStrategies
+                    )
+                    gameState.boardVersion++
+                }
+            }
+        }
     }
 
     // Synchronize input method if changed in settings

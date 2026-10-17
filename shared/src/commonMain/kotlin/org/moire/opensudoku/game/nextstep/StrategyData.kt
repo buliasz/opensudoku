@@ -227,7 +227,7 @@ enum class StrategyIds(val id: Int)  {
 			BASIC_FISH_5N_STARFISH -> stringResolver.getString(R.string.hint_strategy_fish_basic_5n)
 			BASIC_FISH_6N_WHALE -> stringResolver.getString(R.string.hint_strategy_fish_basic_6n)
 			BASIC_FISH_7N_LEVIATHAN -> stringResolver.getString(R.string.hint_strategy_fish_basic_7n)
-			CONTRADICTION -> stringResolver.getString(R.string.hint_strategy_contradiction)
+			CONTRADICTION -> stringResolver.getString(R.string.hint_strategy_dead_end)
 			NO_NEXT_STEP_FOUND -> stringResolver.getString(R.string.hint_strategy_no_step_found)
 		}
 		return strategyName
@@ -414,7 +414,7 @@ enum class StrategyIds(val id: Int)  {
 	companion object{
 
 		// Increase this counter every time changes affect saved ratings
-		public const val RATING_VERSION: Int = 1
+		public const val RATING_VERSION: Int = 2
 
 		fun fromId(id: Int): StrategyIds? = entries.find { it.id == id }
 
