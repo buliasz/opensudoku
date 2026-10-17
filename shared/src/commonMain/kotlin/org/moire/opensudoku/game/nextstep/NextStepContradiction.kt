@@ -18,7 +18,7 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.HintHighlight
 import org.moire.opensudoku.game.SudokuBoard
 
-/** Strategy: Proof by Contradiction
+/** Strategy: Dead End (Proof by Contradiction)
  *
  * Generic fallback strategy when no pattern-based strategy is found.
  * Tests candidate moves from pencil marks and searches for an assumption that leads to an
@@ -313,7 +313,7 @@ class NextStepContradiction(
 		}
 
 		val hypothesisText = stringResolver.getString(
-			R.string.hint_strategy_contradiction_hypothesis,
+			R.string.hint_strategy_dead_end_hypothesis,
 			"[${targetCell.gridAddress}]",
 			"{$targetCandidate}"
 		)
@@ -322,14 +322,14 @@ class NextStepContradiction(
 			steps.size == 1 -> {
 				val step = steps.first()
 				stringResolver.getString(
-					R.string.hint_strategy_contradiction_forced_move,
+					R.string.hint_strategy_dead_end_forced_move,
 					"[${step.gridAddress}] = {${step.value}}"
 				)
 			}
 			steps.size > 1 -> {
 				val chainText = steps.joinToString(" ➔ ") { "[${it.gridAddress}] = {${it.value}}" }
 				stringResolver.getString(
-					R.string.hint_strategy_contradiction_forced_moves,
+					R.string.hint_strategy_dead_end_forced_moves,
 					chainText
 				)
 			}
@@ -337,7 +337,7 @@ class NextStepContradiction(
 		}
 
 		val impossibleCellText = stringResolver.getString(
-			R.string.hint_strategy_contradiction_impossible_cell,
+			R.string.hint_strategy_dead_end_impossible_cell,
 			"[${emptyCell.gridAddress}]"
 		)
 

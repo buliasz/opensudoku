@@ -48,7 +48,7 @@ class NextStepContradictionTest {
         found.shouldBeTrue()
         step.nextStepState shouldBe NextStepStates.STEP_FOUND
         step.nextStepStrategyId shouldBe StrategyIds.CONTRADICTION
-        step.nextStepStrategyName shouldBe "Proof by Contradiction"
+        step.nextStepStrategyName shouldBe "Dead End"
 
         // Candidate 1 must be removed from cell (0, 0)
         step.nextStepActionRemoveCandidates.containsKey(1).shouldBeTrue()
@@ -64,7 +64,7 @@ class NextStepContradictionTest {
         cause shouldContain (0 to 2)
 
         // Text explanations
-        step.nextStepText shouldContain "Proof by Contradiction"
+        step.nextStepText shouldContain "Dead End"
         step.nextStepText shouldContain "[r1c1] = {1}"
         step.nextStepText shouldContain "[r1c2] = {3}"
         step.nextStepText shouldContain "[r1c3] has no valid candidates"
@@ -129,19 +129,19 @@ class NextStepContradictionTest {
         // Level 1: Name only
         val step1 = NextStepContradiction(resolver, board, HintLevels.LEVEL1)
         step1.search()
-        step1.nextStepText shouldBe "Proof by Contradiction"
+        step1.nextStepText shouldBe "Dead End"
         step1.cellsToHighlight.isEmpty().shouldBeTrue()
 
         // Level 2: Name + hypothesis
         val step2 = NextStepContradiction(resolver, board, HintLevels.LEVEL2)
         step2.search()
-        step2.nextStepText shouldBe "Proof by Contradiction\n ⊞ Hypothesis ➠ [r1c1] = {1}"
+        step2.nextStepText shouldBe "Dead End\n ⊞ Hypothesis ➠ [r1c1] = {1}"
         step2.cellsToHighlight.isEmpty().shouldBeTrue()
 
         // Level 3: Name + hypothesis + forced moves + impossible cell + REGION/CAUSE highlights
         val step3 = NextStepContradiction(resolver, board, HintLevels.LEVEL3)
         step3.search()
-        step3.nextStepText shouldContain "Proof by Contradiction"
+        step3.nextStepText shouldContain "Dead End"
         step3.nextStepText shouldContain "[r1c1] = {1}"
         step3.nextStepText shouldContain "[r1c2] = {3}"
         step3.nextStepText shouldContain "[r1c3] has no valid candidates"
@@ -173,12 +173,12 @@ class NextStepContradictionTest {
             if (hint.nextStepStrategyId == StrategyIds.CONTRADICTION) {
                 hint.nextStepState shouldBe NextStepStates.STEP_FOUND
                 hint.nextStepStrategyId shouldBe StrategyIds.CONTRADICTION
-                hint.nextStepStrategyName shouldBe "Proof by Contradiction"
+                hint.nextStepStrategyName shouldBe "Dead End"
                 hint.nextStepActionRemoveCandidates.isNotEmpty().shouldBeTrue()
                 hint.cellsToHighlight.containsKey(HintHighlight.TARGET).shouldBeTrue()
                 hint.cellsToHighlight.containsKey(HintHighlight.CAUSE).shouldBeTrue()
                 hint.cellsToHighlight.containsKey(HintHighlight.REGION).shouldBeTrue()
-                hint.nextStepText shouldContain "Proof by Contradiction"
+                hint.nextStepText shouldContain "Dead End"
                 hint.nextStepText shouldContain "Hypothesis"
                 hint.nextStepText shouldContain "has no valid candidates"
                 hint.nextStepText shouldContain "remove candidate"

@@ -87,7 +87,7 @@
  * 	- Starfish -> Fish Basic Group with size 5
  * 	- Whale -> Fish Basic Group with size 6
  * 	- Leviathan -> Fish Basic Group with size 7
- * 	- Proof by Contradiction
+ * 	- Dead End (Proof by Contradiction)
  *
  *
  *

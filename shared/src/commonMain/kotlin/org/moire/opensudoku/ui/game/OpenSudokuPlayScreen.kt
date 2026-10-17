@@ -80,6 +80,7 @@ import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
 import org.moire.opensudoku.game.nextstep.NextStepStates
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.platform.BackHandler
 import org.moire.opensudoku.platform.HapticFeedbackType
@@ -1210,7 +1211,7 @@ fun OpenSudokuPlayScreen(
                     gameState.game.ratingLevel = level
                     gameState.game.ratingValue = value
                     gameState.game.ratingStrategies = strategies
-                    gameState.game.ratingVersion = 1
+                    gameState.game.ratingVersion = StrategyIds.RATING_VERSION
                     gameState.onStateChanged?.invoke()
                     showRatingDialog = false
                 }
