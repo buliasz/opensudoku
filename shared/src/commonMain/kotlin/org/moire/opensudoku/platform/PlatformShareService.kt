@@ -16,6 +16,11 @@ import androidx.compose.runtime.Composable
 interface PlatformShareService {
     fun shareText(text: String, title: String = "")
     fun shareFile(fileName: String, content: String)
+    fun shareStreamedFile(fileName: String, writer: (Appendable) -> Unit) {
+        val sb = StringBuilder()
+        writer(sb)
+        shareFile(fileName, sb.toString())
+    }
 }
 
 @Composable

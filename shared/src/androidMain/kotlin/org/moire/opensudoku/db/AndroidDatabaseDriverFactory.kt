@@ -36,6 +36,15 @@ class AndroidDatabaseDriverFactory(
     private class OpenSudokuDatabaseCallback(
         schema: SqlSchema<QueryResult.Value<Unit>>
     ) : AndroidSqliteDriver.Callback(schema) {
+        override fun onUpgrade(
+            db: SupportSQLiteDatabase,
+            oldVersion: Int,
+            newVersion: Int
+        ) {
+            super.onUpgrade(db, oldVersion, newVersion)
+            ensureLegacySchemaCompatibility(db, isMigration = true)
+        }
+
         override fun onDowngrade(
             db: SupportSQLiteDatabase,
             oldVersion: Int,
@@ -48,14 +57,27 @@ class AndroidDatabaseDriverFactory(
             // By default, onDowngrade throws an SQLiteException.
             // Here we ensure legacy database schema compatibility and clean up any
             // null values in non-nullable columns so SQLDelight can safely interact with it.
-            ensureLegacySchemaCompatibility(db)
+            ensureLegacySchemaCompatibility(db, isMigration = true)
         }
 
-        private fun ensureLegacySchemaCompatibility(db: SupportSQLiteDatabase) {
+        override fun onOpen(db: SupportSQLiteDatabase) {
+            super.onOpen(db)
+            // Also verify columns on open in case columns were added to the SQLDelight schema
+            // while the schema version remained 1 across development builds.
+            ensureLegacySchemaCompatibility(db, isMigration = false)
+        }
+
+        private fun ensureLegacySchemaCompatibility(
+            db: SupportSQLiteDatabase,
+            isMigration: Boolean
+        ) {
+            var schemaModified = false
+
             // If the database has the 'folder' table from legacy versions (< 11), rename to 'folders'
             db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='folder'").use { cursor ->
                 if (cursor.moveToFirst()) {
                     db.execSQL("ALTER TABLE folder RENAME TO folders;")
+                    schemaModified = true
                 }
             }
 
@@ -73,6 +95,7 @@ class AndroidDatabaseDriverFactory(
             if (existingColumns.isNotEmpty()) {
                 if (!existingColumns.contains("mistake_counter")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN mistake_counter INTEGER DEFAULT NULL;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("hint_usage")) {
                     if (existingColumns.contains("hint_counter")) {
@@ -80,43 +103,53 @@ class AndroidDatabaseDriverFactory(
                     } else {
                         db.execSQL("ALTER TABLE puzzles ADD COLUMN hint_usage INTEGER DEFAULT NULL;")
                     }
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("rating_level")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_level INTEGER NOT NULL DEFAULT 0;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("rating_value")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_value INTEGER NOT NULL DEFAULT 0;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("suid")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN suid TEXT;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("solution")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN solution TEXT;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("rating_strategies")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_strategies TEXT;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("rating_version")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN rating_version INTEGER NOT NULL DEFAULT 0;")
+                    schemaModified = true
                 }
                 if (!existingColumns.contains("is_solver_used")) {
                     db.execSQL("ALTER TABLE puzzles ADD COLUMN is_solver_used INTEGER NOT NULL DEFAULT 0;")
+                    schemaModified = true
                 }
 
-                // In legacy OpenSudoku, last_played (and other non-null integer fields) could be NULL.
-                // SQLDelight expects non-null primitives, so clean up NULL values.
-                db.execSQL("UPDATE puzzles SET last_played = 0 WHERE last_played IS NULL;")
-                db.execSQL("UPDATE puzzles SET created = 0 WHERE created IS NULL;")
-                db.execSQL("UPDATE puzzles SET state = 0 WHERE state IS NULL;")
-                db.execSQL("UPDATE puzzles SET time = 0 WHERE time IS NULL;")
-                db.execSQL("UPDATE puzzles SET rating_level = 0 WHERE rating_level IS NULL;")
-                db.execSQL("UPDATE puzzles SET rating_value = 0 WHERE rating_value IS NULL;")
-                db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
-                db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
+                if (isMigration || schemaModified) {
+                    // In legacy OpenSudoku, last_played (and other non-null integer fields) could be NULL.
+                    // SQLDelight expects non-null primitives, so clean up NULL values.
+                    db.execSQL("UPDATE puzzles SET last_played = 0 WHERE last_played IS NULL;")
+                    db.execSQL("UPDATE puzzles SET created = 0 WHERE created IS NULL;")
+                    db.execSQL("UPDATE puzzles SET state = 0 WHERE state IS NULL;")
+                    db.execSQL("UPDATE puzzles SET time = 0 WHERE time IS NULL;")
+                    db.execSQL("UPDATE puzzles SET rating_level = 0 WHERE rating_level IS NULL;")
+                    db.execSQL("UPDATE puzzles SET rating_value = 0 WHERE rating_value IS NULL;")
+                    db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
+                    db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
 
-                // Ensure indexes exist
-                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")
-                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_original_values_idx ON puzzles(original_values);")
+                    // Ensure indexes exist
+                    db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_original_values_idx ON puzzles(original_values);")
+                }
             }
         }
     }

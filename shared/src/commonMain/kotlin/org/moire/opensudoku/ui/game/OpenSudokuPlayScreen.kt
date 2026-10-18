@@ -67,8 +67,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.suid.SuidGenerator3F
@@ -339,10 +341,14 @@ fun OpenSudokuPlayScreen(
                                         if (onExportPuzzle != null) {
                                             onExportPuzzle(gameState.game)
                                         } else {
-                                            val folderName = gameState.folderName.ifEmpty { "Sudoku" }
-                                            val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                                            val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
-                                            shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}.opensudoku", xml)
+                                            coroutineScope.launch(Dispatchers.Default) {
+                                                val folderName = gameState.folderName.ifEmpty { "Sudoku" }
+                                                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                                                val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
+                                                withContext(Dispatchers.Main) {
+                                                    shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}.opensudoku", xml)
+                                                }
+                                            }
                                         }
                                         bannerMessage = "✓ Exported puzzle"
                                     }
