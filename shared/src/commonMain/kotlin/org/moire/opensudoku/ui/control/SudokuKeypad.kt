@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -121,7 +122,7 @@ fun SudokuKeypad(
     selectedFont: String = "123456789",
     modifier: Modifier = Modifier,
     canCycleInputMode: Boolean = true,
-    buttonHeight: Dp = 58.dp,
+    buttonHeight: Dp = Dp.Unspecified,
     isEditMode: Boolean = false,
     onDigitClicked: (Int) -> Unit = {},
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
@@ -144,17 +145,28 @@ fun SudokuKeypad(
 
     val isValueKeysDimmed = isNonModifiableCell && editMode != SudokuEditMode.COLOR
     val isEraseEnabled = !isNonModifiableCell || editMode == SudokuEditMode.COLOR
-    val rowSpacing = if (buttonHeight >= 60.dp) 6.dp else 4.dp
 
-    CompositionLocalProvider(LocalKeypadButtonHeight provides buttonHeight) {
-        Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(horizontal = 6.dp, vertical = 2.dp),
-            verticalArrangement = Arrangement.spacedBy(rowSpacing)
-        ) {
-            @Suppress("UNUSED_EXPRESSION")
-            boardVersion // Read to trigger recomposition when board contents change
+    BoxWithConstraints(
+        modifier = modifier
+    ) {
+        val totalKeypadWidth = maxWidth
+        val computedButtonWidth = ((totalKeypadWidth - 12.dp - 20.dp) / 5f).coerceAtLeast(32.dp)
+        val effectiveButtonHeight = if (buttonHeight != Dp.Unspecified && buttonHeight > 0.dp) {
+            buttonHeight
+        } else {
+            computedButtonWidth
+        }
+        val rowSpacing = 5.dp
+
+        CompositionLocalProvider(LocalKeypadButtonHeight provides effectiveButtonHeight) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(rowSpacing)
+            ) {
+                @Suppress("UNUSED_EXPRESSION")
+                boardVersion // Read to trigger recomposition when board contents change
 
             // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
                 Row(
@@ -356,6 +368,7 @@ fun SudokuKeypad(
                         onClick = onCycleInputMethod
                     )
                 }
+            }
         }
     }
 }

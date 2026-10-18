@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.AnimatedVisibility
@@ -631,6 +632,15 @@ fun OpenSudokuPlayScreen(
             }
 
             if (isLandscape) {
+                val availableLandscapeHeight = screenMaxHeight - 50.dp
+                val landscapeHintReserve = if (showHints) 44.dp else 0.dp
+                val maxLandscapeButtonHeight = ((availableLandscapeHeight - landscapeHintReserve - 14.dp) / 3f).coerceAtLeast(36.dp)
+                val availableLandscapeRightPaneWidth = (screenMaxWidth / 2f) - 16.dp
+                val maxLandscapeButtonWidth = ((availableLandscapeRightPaneWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
+                val theoreticalPortraitButtonSize = ((screenMaxHeight - (8 + screenBorderSize).dp * 2 - 32.dp) / 5f).coerceIn(40.dp, 72.dp)
+                val landscapeButtonSize = minOf(theoreticalPortraitButtonSize, maxLandscapeButtonHeight, maxLandscapeButtonWidth, 68.dp).coerceAtLeast(36.dp)
+                val landscapeKeypadWidth = landscapeButtonSize * 5 + 32.dp
+
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.Top,
@@ -671,23 +681,24 @@ fun OpenSudokuPlayScreen(
                                 .padding(start = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            val buttonHeight = if (isCompactLandscapeHeight) 40.dp else 48.dp
                             Box(
                                 modifier = Modifier
-                                .fillMaxWidth()
-                                .widthIn(max = 440.dp),
+                                    .width(landscapeKeypadWidth),
                                 contentAlignment = Alignment.Center
                             ) {
-                                keypadSection(buttonHeight)
+                                keypadSection(landscapeButtonSize)
                             }
                         }
                     }
                 }
             } else {
-                val headerAndSpacingReserve = 62.dp
-                val hintReserve = if (showHints) 52.dp else 0.dp
-                val availableForKeypadRows = screenMaxHeight - screenMaxWidth - headerAndSpacingReserve - hintReserve - 16.dp
-                val portraitButtonHeight = (availableForKeypadRows / 3f).coerceIn(50.dp, 74.dp)
+                val availablePortraitWidth = screenMaxWidth - (8 + screenBorderSize).dp * 2
+                val maxPortraitButtonWidth = ((availablePortraitWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
+                val headerAndSpacingReserve = 58.dp
+                val hintReserve = if (showHints) 48.dp else 0.dp
+                val maxPortraitButtonHeight = ((screenMaxHeight - screenMaxWidth - headerAndSpacingReserve - hintReserve - 16.dp) / 3f).coerceAtLeast(36.dp)
+                val portraitButtonSize = minOf(maxPortraitButtonWidth, maxPortraitButtonHeight, 72.dp).coerceAtLeast(36.dp)
+                val portraitKeypadWidth = portraitButtonSize * 5 + 32.dp
 
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -717,9 +728,15 @@ fun OpenSudokuPlayScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 2.dp)
+                            .padding(bottom = 2.dp),
+                        contentAlignment = Alignment.Center
                     ) {
-                        keypadSection(portraitButtonHeight)
+                        Box(
+                            modifier = Modifier.width(portraitKeypadWidth),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            keypadSection(portraitButtonSize)
+                        }
                     }
                 }
             }
