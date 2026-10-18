@@ -29,7 +29,9 @@ fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
     val cmdStack = if (isEditMode) null else command_stack
     return SudokuGame(
         boardProvider = { SudokuBoard.deserialize(serializedData, isEditMode) },
-        serializedCommandStack = cmdStack
+        serializedCommandStack = cmdStack,
+        rawCellsData = if (isEditMode) null else cells_data,
+        rawOriginalValues = original_values
     ).apply {
         id = this@toSudokuGame._id
         created = this@toSudokuGame.created

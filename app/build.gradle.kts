@@ -27,7 +27,7 @@ android {
 		applicationId = "org.moire.opensudoku"
 		minSdk = 26
 		targetSdk = 37
-		versionCode = 20261016
+		versionCode = 20261017
 		versionName = "5.0.0"
 
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

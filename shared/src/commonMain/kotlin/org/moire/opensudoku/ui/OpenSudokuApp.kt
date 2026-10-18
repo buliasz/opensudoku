@@ -14,7 +14,13 @@
 package org.moire.opensudoku.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -25,9 +31,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
@@ -78,6 +88,7 @@ import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
 import org.moire.opensudoku.ui.settings.AboutScreen
 import org.moire.opensudoku.ui.settings.SettingsScreen
 import org.moire.opensudoku.ui.theme.CustomThemeScreen
+import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.OpenSudokuTheme
 import org.moire.opensudoku.ui.title.TitleScreen
 
@@ -109,7 +120,6 @@ fun OpenSudokuApp(
     val navController = rememberNavigationController(resolvedInitialScreen)
     val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboardManager.current
-    val shareService = rememberShareService()
     var refreshTrigger by remember { mutableStateOf(0) }
     val allFolders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
         value = repository?.getFolderList() ?: emptyList()
@@ -119,6 +129,7 @@ fun OpenSudokuApp(
     var importTargetFolderId by remember { mutableStateOf<Long?>(null) }
     var importProgressState by remember { mutableStateOf<ImportProgressState?>(null) }
     var isImportCancelled by remember { mutableStateOf(false) }
+    var isExporting by remember { mutableStateOf(false) }
     var pendingExternalImport by remember { mutableStateOf<Pair<List<org.moire.opensudoku.game.io.ParsedPuzzle>, String?>?>(null) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
@@ -244,6 +255,8 @@ fun OpenSudokuApp(
         settingsRepository = settingsRepository,
         settingsVersion = settingsVersion
     ) {
+        val shareService = rememberShareService()
+
         when (val screen = navController.currentScreen) {
             is Screen.Title -> {
                 val lastPuzzleId = settingsRepository?.lastGamePuzzleId ?: 0L
@@ -328,21 +341,39 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = { folderId, folderName ->
-                        val folderPuzzles = repository?.getPuzzlesForFolder(folderId) ?: emptyList()
-                        val xml = SudokuImportExport.exportToXml(folderName, folderPuzzles)
-                        clipboardManager.setText(AnnotatedString(xml))
-                        val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                        shareService.shareFile("$cleanFolderName.opensudoku", xml)
+                        isExporting = true
+                        coroutineScope.launch(Dispatchers.Default) {
+                            try {
+                                val folderPuzzles = repository?.getPuzzlesForFolder(folderId) ?: emptyList()
+                                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
+                                shareService.shareStreamedFile("$cleanFolderName.opensudoku") { out ->
+                                    SudokuImportExport.exportToXmlTo(folderName, folderPuzzles, out)
+                                }
+                            } finally {
+                                withContext(Dispatchers.Main) {
+                                    isExporting = false
+                                }
+                            }
+                        }
                     },
                     onExportAllFolders = {
-                        val allFolders = repository?.getFolderList() ?: emptyList()
-                        val foldersWithGames = allFolders.map { folder ->
-                            val games = repository?.getPuzzlesForFolder(folder.id) ?: emptyList()
-                            folder to games
+                        isExporting = true
+                        coroutineScope.launch(Dispatchers.Default) {
+                            try {
+                                val allFolders = repository?.getFolderList() ?: emptyList()
+                                val foldersWithGames = allFolders.asSequence().map { folder ->
+                                    val games = repository?.getPuzzlesForFolder(folder.id) ?: emptyList()
+                                    folder to games
+                                }
+                                shareService.shareStreamedFile("opensudoku-backup.opensudoku") { out ->
+                                    SudokuImportExport.exportAllToXmlTo(foldersWithGames, out)
+                                }
+                            } finally {
+                                withContext(Dispatchers.Main) {
+                                    isExporting = false
+                                }
+                            }
                         }
-                        val xml = SudokuImportExport.exportAllToXml(foldersWithGames)
-                        clipboardManager.setText(AnnotatedString(xml))
-                        shareService.shareFile("opensudoku-backup.opensudoku", xml)
                     },
                     onImportPuzzles = { folderId ->
                         importTargetFolderId = folderId
@@ -418,16 +449,36 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = {
-                        val xml = SudokuImportExport.exportToXml(screen.folderName, puzzles)
-                        clipboardManager.setText(AnnotatedString(xml))
-                        val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                        shareService.shareFile("$cleanFolderName.opensudoku", xml)
+                        isExporting = true
+                        coroutineScope.launch(Dispatchers.Default) {
+                            try {
+                                val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
+                                shareService.shareStreamedFile("$cleanFolderName.opensudoku") { out ->
+                                    SudokuImportExport.exportToXmlTo(screen.folderName, puzzles, out)
+                                }
+                            } finally {
+                                withContext(Dispatchers.Main) {
+                                    isExporting = false
+                                }
+                            }
+                        }
                     },
                     onExportPuzzle = { game ->
-                        val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                        val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
-                        val xml = SudokuImportExport.exportToXml(screen.folderName, game)
-                        shareService.shareFile(fileName, xml)
+                        isExporting = true
+                        coroutineScope.launch(Dispatchers.Default) {
+                            try {
+                                val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                                val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
+                                val xml = SudokuImportExport.exportToXml(screen.folderName, game)
+                                withContext(Dispatchers.Main) {
+                                    shareService.shareFile(fileName, xml)
+                                }
+                            } finally {
+                                withContext(Dispatchers.Main) {
+                                    isExporting = false
+                                }
+                            }
+                        }
                     },
                     onImportPuzzles = {
                         importTargetFolderId = screen.folderId
@@ -798,6 +849,43 @@ fun OpenSudokuApp(
                 onDismiss = { showSaveLogsDialog = false }
             )
         }
+
+        if (isExporting) {
+            val colors = LocalSudokuColors.current
+            AlertDialog(
+                onDismissRequest = {},
+                title = {
+                    Text(
+                        text = "Exporting Puzzles",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        color = colors.textGivenValue
+                    )
+                },
+                text = {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(32.dp),
+                            color = colors.activeModeBackground,
+                            strokeWidth = 3.dp
+                        )
+                        Text(
+                            text = "Preparing export file, please wait…",
+                            fontSize = 14.sp,
+                            color = colors.textGivenValue
+                        )
+                    }
+                },
+                confirmButton = {},
+                containerColor = colors.surface
+            )
+        }
     }
 }
 
@@ -992,6 +1080,7 @@ private fun PlayScreenContainer(
     val enabledInputMethods = settingsRepository?.getEnabledInputMethods() ?: org.moire.opensudoku.gui.settings.InputMethodMode.entries
     val showHints = settingsRepository?.isShowHints ?: true
     val shareService = rememberShareService()
+    val coroutineScope = rememberCoroutineScope()
 
 
     OpenSudokuPlayScreen(
@@ -1026,11 +1115,15 @@ private fun PlayScreenContainer(
             settingsRepository?.activeInputMethod = newMethod
         },
         onExportPuzzle = { game ->
-            val folderName = gameState.folderName.ifEmpty { "Sudoku" }
-            val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-            val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
-            val xml = SudokuImportExport.exportToXml(folderName, game)
-            shareService.shareFile(fileName, xml)
+            coroutineScope.launch(Dispatchers.Default) {
+                val folderName = gameState.folderName.ifEmpty { "Sudoku" }
+                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
+                val xml = SudokuImportExport.exportToXml(folderName, game)
+                withContext(Dispatchers.Main) {
+                    shareService.shareFile(fileName, xml)
+                }
+            }
         },
         modifier = modifier
     )

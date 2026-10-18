@@ -378,80 +378,103 @@ object SudokuImportExport {
      * Exports a list of puzzles into OpenSudoku v3 XML format.
      */
     fun exportToXml(folderName: String, games: List<SudokuGame>): String {
-        return buildString {
-            appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
-            appendLine("""<opensudoku version="3">""")
-            appendLine("""  <folder name="${escapeXml(folderName)}" created="${currentTimeMillis()}">""")
-            for (game in games) {
-                val cellsData = escapeXml(game.board.serialize())
-                val note = escapeXml(game.userNote)
-                append("""    <game created="${game.created}" """)
-                append("""state="${game.state}" """)
-                append("""time="${game.playingDuration}" """)
-                append("""mistake_counter="${game.mistakeCounter ?: 0}" """)
-                append("""hint_usage="${game.hintUsage ?: 0}" """)
-                append("""last_played="${game.lastPlayed}" """)
-                append("""cells_data="$cellsData" """)
-                append("""user_note="$note" """)
-                append("""rating_level="${game.ratingLevel}" """)
-                append("""rating_value="${game.ratingValue}" />""")
-                appendLine()
-            }
-            appendLine("""  </folder>""")
-            appendLine("""</opensudoku>""")
+        return buildString(256 + games.size * 950) {
+            exportToXmlTo(folderName, games, this)
         }
+    }
+
+    /**
+     * Streams a list of puzzles into OpenSudoku v3 XML format directly to [out].
+     */
+    fun exportToXmlTo(folderName: String, games: Iterable<SudokuGame>, out: Appendable) {
+        out.appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
+        out.appendLine("""<opensudoku version="3">""")
+        out.append("""  <folder name="""")
+        appendXmlEscaped(out, folderName)
+        out.append("""" created="""").append(currentTimeMillis().toString()).appendLine("""">""")
+        for (game in games) {
+            appendGameXml(out, game)
+        }
+        out.appendLine("""  </folder>""")
+        out.appendLine("""</opensudoku>""")
     }
 
     /**
      * Exports all folders and puzzles into a single OpenSudoku v3 XML backup document.
      */
-    fun exportAllToXml(foldersWithGames: List<Pair<FolderInfo, List<SudokuGame>>>): String {
+    fun exportAllToXml(foldersWithGames: Iterable<Pair<FolderInfo, List<SudokuGame>>>): String {
         return buildString {
-            appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
-            appendLine("""<opensudoku version="3">""")
-            for ((folder, games) in foldersWithGames) {
-                appendLine("""  <folder name="${escapeXml(folder.name)}" created="${folder.created}">""")
-                for (game in games) {
-                    val cellsData = escapeXml(game.board.serialize())
-                    val note = escapeXml(game.userNote)
-                    append("""    <game created="${game.created}" """)
-                    append("""state="${game.state}" """)
-                    append("""time="${game.playingDuration}" """)
-                    append("""mistake_counter="${game.mistakeCounter ?: 0}" """)
-                    append("""hint_usage="${game.hintUsage ?: 0}" """)
-                    append("""last_played="${game.lastPlayed}" """)
-                    append("""cells_data="$cellsData" """)
-                    append("""user_note="$note" """)
-                    append("""rating_level="${game.ratingLevel}" """)
-                    append("""rating_value="${game.ratingValue}" />""")
-                    appendLine()
-                }
-                appendLine("""  </folder>""")
-            }
-            appendLine("""</opensudoku>""")
+            exportAllToXmlTo(foldersWithGames, this)
         }
+    }
+
+    fun exportAllToXml(foldersWithGames: Sequence<Pair<FolderInfo, List<SudokuGame>>>): String {
+        return exportAllToXml(foldersWithGames.asIterable())
+    }
+
+    /**
+     * Streams all folders and puzzles into a single OpenSudoku v3 XML backup document directly to [out].
+     */
+    fun exportAllToXmlTo(foldersWithGames: Iterable<Pair<FolderInfo, List<SudokuGame>>>, out: Appendable) {
+        out.appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
+        out.appendLine("""<opensudoku version="3">""")
+        for ((folder, games) in foldersWithGames) {
+            out.append("""  <folder name="""")
+            appendXmlEscaped(out, folder.name)
+            out.append("""" created="""").append(folder.created.toString()).appendLine("""">""")
+            for (game in games) {
+                appendGameXml(out, game)
+            }
+            out.appendLine("""  </folder>""")
+        }
+        out.appendLine("""</opensudoku>""")
+    }
+
+    fun exportAllToXmlTo(foldersWithGames: Sequence<Pair<FolderInfo, List<SudokuGame>>>, out: Appendable) {
+        exportAllToXmlTo(foldersWithGames.asIterable(), out)
+    }
+
+    private fun appendGameXml(out: Appendable, game: SudokuGame) {
+        out.append("""    <game created="""").append(game.created.toString())
+            .append("""" state="""").append(game.state.toString())
+            .append("""" time="""").append(game.playingDuration.toString())
+            .append("""" mistake_counter="""").append((game.mistakeCounter ?: 0).toString())
+            .append("""" hint_usage="""").append((game.hintUsage ?: 0).toString())
+            .append("""" last_played="""").append(game.lastPlayed.toString())
+            .append("""" cells_data="""")
+        game.appendSerializedBoardForExport(out)
+        out.append("""" user_note="""")
+        appendXmlEscaped(out, game.userNote)
+        out.append("""" rating_level="""").append(game.ratingLevel.toString())
+            .append("""" rating_value="""").append(game.ratingValue.toString())
+            .appendLine("""" />""")
     }
 
     /**
      * Exports puzzles to SDM format (one 81-character puzzle per line).
      */
     fun exportToSdm(games: List<SudokuGame>): String {
-        return games.joinToString("\n") { it.board.originalValues }
+        return games.joinToString("\n") { it.getOriginalValuesForExport() }
     }
 
     /**
      * Exports a single puzzle to an 81-character string.
      */
     fun exportSinglePuzzle(game: SudokuGame): String {
-        return game.board.originalValues
+        return game.getOriginalValuesForExport()
     }
 
-    private fun escapeXml(str: String): String {
-        return str.replace("&", "&amp;")
-            .replace("<", "&lt;")
-            .replace(">", "&gt;")
-            .replace("\"", "&quot;")
-            .replace("'", "&apos;")
+    private fun appendXmlEscaped(out: Appendable, str: String) {
+        for (i in 0 until str.length) {
+            when (val ch = str[i]) {
+                '&' -> out.append("&amp;")
+                '<' -> out.append("&lt;")
+                '>' -> out.append("&gt;")
+                '"' -> out.append("&quot;")
+                '\'' -> out.append("&apos;")
+                else -> out.append(ch)
+            }
+        }
     }
 
     /**

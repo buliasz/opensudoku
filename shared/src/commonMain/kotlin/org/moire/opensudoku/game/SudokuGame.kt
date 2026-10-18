@@ -35,6 +35,8 @@ class SudokuGame {
 	private var boardProvider: (() -> Pair<SudokuBoard, Int>)? = null
 	private var serializedCommandStack: String? = null
 	private var _commandStack: CommandStack? = null
+	internal var rawCellsData: String? = null
+	internal var rawOriginalValues: String? = null
 
 	var id: Long = -1
 	var folderId: Long = -1
@@ -172,10 +174,88 @@ class SudokuGame {
 
 	constructor(
 		boardProvider: () -> Pair<SudokuBoard, Int>,
-		serializedCommandStack: String? = null
+		serializedCommandStack: String? = null,
+		rawCellsData: String? = null,
+		rawOriginalValues: String? = null
 	) {
 		this.boardProvider = boardProvider
 		this.serializedCommandStack = serializedCommandStack
+		this.rawCellsData = rawCellsData
+		this.rawOriginalValues = rawOriginalValues
+	}
+
+	/**
+	 * Appends the serialized board string for XML export directly to [out] without
+	 * materializing or caching a full [SudokuBoard] and [CommandStack] in memory.
+	 */
+	fun appendSerializedBoardForExport(out: Appendable) {
+		val loadedBoard = _board
+		if (loadedBoard != null) {
+			out.append(loadedBoard.serialize())
+			return
+		}
+		val data = rawCellsData?.takeIf { it.isNotEmpty() } ?: rawOriginalValues?.takeIf { it.isNotEmpty() }
+		if (data != null) {
+			val currentHeader = "version: ${SudokuBoard.CURRENT_DATA_VERSION}\n"
+			if (data.startsWith(currentHeader)) {
+				out.append(data)
+				return
+			}
+			if (!data.startsWith("version:")) {
+				out.append(currentHeader)
+				var count = 0
+				for (i in 0 until data.length) {
+					val ch = data[i]
+					val d = if (ch == '.') '0' else if (ch in '0'..'9') ch else continue
+					out.append(d).append("|0|0|0|").append(if (d == '0') '1' else '0').append('|')
+					count++
+					if (count == 81) break
+				}
+				while (count < 81) {
+					out.append("0|0|0|0|1|")
+					count++
+				}
+				return
+			}
+			out.append(SudokuBoard.deserialize(data, false).first.serialize())
+			return
+		}
+		val tempBoard = boardProvider?.invoke()?.first ?: SudokuBoard.createEmpty(false)
+		out.append(tempBoard.serialize())
+	}
+
+	fun serializeBoardForExport(): String {
+		val loadedBoard = _board
+		if (loadedBoard != null) {
+			return loadedBoard.serialize()
+		}
+		val data = rawCellsData?.takeIf { it.isNotEmpty() } ?: rawOriginalValues?.takeIf { it.isNotEmpty() }
+		if (data != null) {
+			val currentHeader = "version: ${SudokuBoard.CURRENT_DATA_VERSION}\n"
+			if (data.startsWith(currentHeader)) {
+				return data
+			}
+		}
+		return buildString(10 + 81 * 10) {
+			appendSerializedBoardForExport(this)
+		}
+	}
+
+	/**
+	 * Returns the 81-character original values string without materializing or caching
+	 * a full [SudokuBoard] in memory when the puzzle has not been opened.
+	 */
+	fun getOriginalValuesForExport(): String {
+		val loadedBoard = _board
+		if (loadedBoard != null) {
+			return loadedBoard.originalValues
+		}
+		val orig = rawOriginalValues?.takeIf { it.isNotEmpty() }
+		if (orig != null) {
+			return orig
+		}
+		val tempBoard = boardProvider?.invoke()?.first ?: SudokuBoard.createEmpty(false)
+		return tempBoard.originalValues
 	}
 
 	/**
