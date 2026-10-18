@@ -49,7 +49,7 @@ import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
-private val LocalKeypadButtonHeight = compositionLocalOf { 50.dp }
+private val LocalKeypadButtonHeight = compositionLocalOf { 58.dp }
 
 /**
  * Determines whether a digit on the keypad should be highlighted.
@@ -121,7 +121,7 @@ fun SudokuKeypad(
     selectedFont: String = "123456789",
     modifier: Modifier = Modifier,
     canCycleInputMode: Boolean = true,
-    buttonHeight: Dp = 50.dp,
+    buttonHeight: Dp = 58.dp,
     isEditMode: Boolean = false,
     onDigitClicked: (Int) -> Unit = {},
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
@@ -144,13 +144,14 @@ fun SudokuKeypad(
 
     val isValueKeysDimmed = isNonModifiableCell && editMode != SudokuEditMode.COLOR
     val isEraseEnabled = !isNonModifiableCell || editMode == SudokuEditMode.COLOR
+    val rowSpacing = if (buttonHeight >= 60.dp) 6.dp else 4.dp
 
     CompositionLocalProvider(LocalKeypadButtonHeight provides buttonHeight) {
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(horizontal = 6.dp, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(horizontal = 6.dp, vertical = 2.dp),
+            verticalArrangement = Arrangement.spacedBy(rowSpacing)
         ) {
             @Suppress("UNUSED_EXPRESSION")
             boardVersion // Read to trigger recomposition when board contents change
@@ -158,7 +159,7 @@ fun SudokuKeypad(
             // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     DigitKeypadButton(
                         digit = 1,
@@ -222,7 +223,7 @@ fun SudokuKeypad(
                 // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Pencil Marks ] [ Background Color ]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     DigitKeypadButton(
                         digit = 4,
@@ -293,7 +294,7 @@ fun SudokuKeypad(
                 // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Secondary Pencil Marks ] [ Reserved for Cell Coloring ]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     DigitKeypadButton(
                         digit = 7,
@@ -430,9 +431,15 @@ private fun DigitKeypadButton(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+            val digitFontSize = when {
+                buttonHeight < 45.dp -> 19.sp
+                buttonHeight < 58.dp -> 23.sp
+                else -> 27.sp
+            }
             Text(
                 text = org.moire.opensudoku.ui.board.formatSudokuDigit(digit, selectedFont),
-                fontSize = if (buttonHeight < 45.dp) 17.sp else 20.sp,
+                fontSize = digitFontSize,
+                lineHeight = digitFontSize,
                 fontWeight = if (isHighlighted || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor
             )
@@ -440,7 +447,8 @@ private fun DigitKeypadButton(
                 if (isColorSelected) {
                     Text(
                         text = "●",
-                        fontSize = if (buttonHeight < 45.dp) 7.sp else 8.sp,
+                        fontSize = if (buttonHeight < 45.dp) 7.sp else 9.sp,
+                        lineHeight = if (buttonHeight < 45.dp) 8.sp else 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = contentColor
                     )
@@ -448,7 +456,8 @@ private fun DigitKeypadButton(
             } else if (showDigitCount && placed > 0) {
                 Text(
                     text = if (isCompleted) "✓" else "${9 - placed}",
-                    fontSize = if (buttonHeight < 45.dp) 8.sp else 10.sp,
+                    fontSize = if (buttonHeight < 45.dp) 8.sp else 11.sp,
+                    lineHeight = if (buttonHeight < 45.dp) 9.sp else 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = contentColor.copy(alpha = 0.7f)
                 )
@@ -499,7 +508,7 @@ private fun ModeKeypadButton(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = iconTint,
-            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else 24.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp else 24.dp)
         )
     }
 }
@@ -540,7 +549,7 @@ private fun ColorModeKeypadButton(
             painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
             contentDescription = "Cell Color Mode",
             tint = Color.Unspecified,
-            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else 24.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp else 24.dp)
         )
     }
 }
@@ -598,7 +607,7 @@ private fun ActionKeypadButton(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = iconTint,
-            modifier = Modifier.size(if (buttonHeight < 45.dp) 19.dp else 22.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 19.dp else if (buttonHeight >= 60.dp) 26.dp else 22.dp)
         )
     }
 }
@@ -638,16 +647,17 @@ private fun SwitchInputModeKeypadButton(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.alpha(if (isEnabled) 1f else 0.4f)
         ) {
+            val labelSize = if (buttonHeight < 45.dp) 9.sp else if (buttonHeight >= 60.dp) 11.sp else 10.sp
             Text(
                 text = line1,
-                fontSize = if (buttonHeight < 45.dp) 9.sp else 10.sp,
+                fontSize = labelSize,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
                 textAlign = TextAlign.Center
             )
             Text(
                 text = line2,
-                fontSize = if (buttonHeight < 45.dp) 9.sp else 10.sp,
+                fontSize = labelSize,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
                 textAlign = TextAlign.Center

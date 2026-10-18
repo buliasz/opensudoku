@@ -240,10 +240,12 @@ fun OpenSudokuPlayScreen(
         modifier = modifier.fillMaxSize(),
         containerColor = colors.background
     ) { paddingValues ->
+        val topInset = paddingValues.calculateTopPadding()
+        val bottomInset = (paddingValues.calculateBottomPadding() - 10.dp).coerceAtLeast(2.dp)
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(top = topInset, bottom = bottomInset)
                 .padding(horizontal = (8 + screenBorderSize).dp)
                 .focusRequester(focusRequester)
                 .focusable()
@@ -530,8 +532,13 @@ fun OpenSudokuPlayScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     if (showHints) {
+                        val hintButtonHeight = when {
+                            buttonHeight < 45.dp -> 32.dp
+                            buttonHeight >= 60.dp -> 44.dp
+                            else -> 38.dp
+                        }
                         SudokuControls(
-                            buttonHeight = if (buttonHeight < 45.dp) 32.dp else 38.dp,
+                            buttonHeight = hintButtonHeight,
                             onHintClicked = {
                                 if (!gameState.isPaused) {
                                     if (isHapticFeedbackEnabled) {
@@ -543,7 +550,7 @@ fun OpenSudokuPlayScreen(
                             }
                         )
 
-                        Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 3.dp))
+                        Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 4.dp))
                     }
 
                     SudokuKeypad(
@@ -677,6 +684,11 @@ fun OpenSudokuPlayScreen(
                     }
                 }
             } else {
+                val headerAndSpacingReserve = 62.dp
+                val hintReserve = if (showHints) 52.dp else 0.dp
+                val availableForKeypadRows = screenMaxHeight - screenMaxWidth - headerAndSpacingReserve - hintReserve - 16.dp
+                val portraitButtonHeight = (availableForKeypadRows / 3f).coerceIn(50.dp, 74.dp)
+
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.SpaceBetween,
@@ -699,15 +711,15 @@ fun OpenSudokuPlayScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
-                            .padding(vertical = 4.dp)
+                            .padding(vertical = 2.dp)
                     )
 
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 8.dp)
+                            .padding(bottom = 2.dp)
                     ) {
-                        keypadSection(50.dp)
+                        keypadSection(portraitButtonHeight)
                     }
                 }
             }
