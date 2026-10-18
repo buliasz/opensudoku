@@ -343,20 +343,23 @@ private fun DialButton(
         ) {
             Text(
                 text = org.moire.opensudoku.ui.board.formatSudokuDigit(digit, selectedFont),
-                fontSize = 22.sp,
+                fontSize = 25.sp,
+                lineHeight = 25.sp,
                 fontWeight = FontWeight.Bold,
                 color = textColor
             )
             if (remainingCount != null && remainingCount in 1..8) {
                 Text(
                     text = "$remainingCount",
-                    fontSize = 9.sp,
+                    fontSize = 10.sp,
+                    lineHeight = 11.sp,
                     color = textColor.copy(alpha = 0.7f)
                 )
             } else if (isCompleted) {
                 Text(
                     text = "✓",
-                    fontSize = 9.sp,
+                    fontSize = 10.sp,
+                    lineHeight = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = textColor.copy(alpha = 0.7f)
                 )

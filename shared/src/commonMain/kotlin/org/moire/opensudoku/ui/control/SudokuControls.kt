@@ -71,12 +71,12 @@ fun SudokuControls(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                Text(text = "💡", fontSize = 15.sp)
+                Text(text = "💡", fontSize = if (buttonHeight >= 42.dp) 16.sp else 15.sp)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = "Hint",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontSize = if (buttonHeight >= 42.dp) 15.sp else 13.sp,
+                    fontWeight = FontWeight.SemiBold,
                     color = colors.keypadButtonContent
                 )
             }
