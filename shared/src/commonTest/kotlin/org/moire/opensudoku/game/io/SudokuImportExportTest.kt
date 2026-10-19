@@ -232,4 +232,11 @@ class SudokuImportExportTest {
         SudokuImportExport.suggestUniqueFolderName("Easy", existing) shouldBe "Easy 2"
         SudokuImportExport.suggestUniqueFolderName("", existing) shouldBe "Imported"
     }
+
+    @Test
+    fun getTimestampFormatTest() {
+        val timestamp = org.moire.opensudoku.game.getTimestamp()
+        val regex = Regex("""^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}$""")
+        (regex.matches(timestamp)) shouldBe true
+    }
 }

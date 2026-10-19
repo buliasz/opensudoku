@@ -73,6 +73,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.getTimestamp
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
@@ -347,9 +348,10 @@ fun OpenSudokuPlayScreen(
                                             coroutineScope.launch(Dispatchers.Default) {
                                                 val folderName = gameState.folderName.ifEmpty { "Sudoku" }
                                                 val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                                                val timestamp = getTimestamp()
                                                 val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
                                                 withContext(Dispatchers.Main) {
-                                                    shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}.opensudoku", xml)
+                                                    shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}-$timestamp.opensudoku", xml)
                                                 }
                                             }
                                         }

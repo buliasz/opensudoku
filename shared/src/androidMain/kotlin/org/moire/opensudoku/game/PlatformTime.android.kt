@@ -14,3 +14,8 @@
 package org.moire.opensudoku.game
 
 actual fun currentTimeMillis(): Long = System.currentTimeMillis()
+
+actual fun getTimestamp(): String {
+    val sdf = java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.US)
+    return sdf.format(java.util.Date())
+}
