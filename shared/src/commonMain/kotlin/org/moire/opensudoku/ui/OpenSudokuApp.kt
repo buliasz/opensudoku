@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.getTimestamp
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
@@ -346,7 +347,8 @@ fun OpenSudokuApp(
                             try {
                                 val folderPuzzles = repository?.getPuzzlesForFolder(folderId) ?: emptyList()
                                 val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                                shareService.shareStreamedFile("$cleanFolderName.opensudoku") { out ->
+                                val timestamp = getTimestamp()
+                                shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
                                     SudokuImportExport.exportToXmlTo(folderName, folderPuzzles, out)
                                 }
                             } finally {
@@ -365,7 +367,8 @@ fun OpenSudokuApp(
                                     val games = repository?.getPuzzlesForFolder(folder.id) ?: emptyList()
                                     folder to games
                                 }
-                                shareService.shareStreamedFile("opensudoku-backup.opensudoku") { out ->
+                                val timestamp = getTimestamp()
+                                shareService.shareStreamedFile("all-folders-$timestamp.opensudoku") { out ->
                                     SudokuImportExport.exportAllToXmlTo(foldersWithGames, out)
                                 }
                             } finally {
@@ -453,7 +456,8 @@ fun OpenSudokuApp(
                         coroutineScope.launch(Dispatchers.Default) {
                             try {
                                 val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                                shareService.shareStreamedFile("$cleanFolderName.opensudoku") { out ->
+                                val timestamp = getTimestamp()
+                                shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
                                     SudokuImportExport.exportToXmlTo(screen.folderName, puzzles, out)
                                 }
                             } finally {
@@ -468,7 +472,8 @@ fun OpenSudokuApp(
                         coroutineScope.launch(Dispatchers.Default) {
                             try {
                                 val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                                val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
+                                val timestamp = getTimestamp()
+                                val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"
                                 val xml = SudokuImportExport.exportToXml(screen.folderName, game)
                                 withContext(Dispatchers.Main) {
                                     shareService.shareFile(fileName, xml)
@@ -1118,7 +1123,8 @@ private fun PlayScreenContainer(
             coroutineScope.launch(Dispatchers.Default) {
                 val folderName = gameState.folderName.ifEmpty { "Sudoku" }
                 val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                val fileName = "$cleanFolderName-puzzle-${game.id}.opensudoku"
+                val timestamp = getTimestamp()
+                val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"
                 val xml = SudokuImportExport.exportToXml(folderName, game)
                 withContext(Dispatchers.Main) {
                     shareService.shareFile(fileName, xml)

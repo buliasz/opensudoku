@@ -14,3 +14,6 @@
 package org.moire.opensudoku.game
 
 expect fun currentTimeMillis(): Long
+
+/** Returns a compact timestamp string for export file names, e.g. "2026-10-18_13-15-34". */
+expect fun getTimestamp(): String
