@@ -19,15 +19,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +39,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -166,129 +170,248 @@ fun TitleScreen(
             )
         }
     ) { paddingValues ->
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 24.dp)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
         ) {
-            // Brand Logo / Hero Image
-            Image(
-                painter = painterResource(Res.drawable.main_banner),
-                contentDescription = "OpenSudoku",
-                modifier = Modifier
-                    .size(165.dp)
-            )
+            val isLandscape = maxWidth > maxHeight
+            val isCompact = isLandscape && maxHeight < 480.dp
 
-            Spacer(modifier = Modifier.height(16.dp))
+            LaunchedEffect(isLandscape) {
+                showOptionsMenu = false
+            }
 
-            Text(
-                text = "OpenSudoku",
-                fontSize = 30.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textGivenValue
-            )
+            if (isLandscape) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    // Left: Brand Logo & Title
+                    Box(
+                        modifier = Modifier
+                            .weight(0.9f)
+                            .fillMaxHeight(),
+                        contentAlignment = Alignment.TopCenter
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .widthIn(max = 360.dp)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            TitleBrandSection(isCompact = isCompact)
+                        }
+                    }
 
-            Text(
-                text = stringResource(Res.string.clean_open_source_sudoku),
-                fontSize = 14.sp,
-                color = colors.keypadButtonContent.copy(alpha = 0.7f)
-            )
+                    // Right: Action Buttons
+                    Box(
+                        modifier = Modifier
+                            .weight(1.1f)
+                            .fillMaxHeight(),
+                        contentAlignment = Alignment.TopCenter
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .widthIn(max = 440.dp)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            TitleActionButtonsSection(
+                                hasResumePuzzle = hasResumePuzzle,
+                                resumePuzzleTitle = resumePuzzleTitle,
+                                onContinueClicked = onContinueClicked,
+                                onRandomClicked = onRandomClicked,
+                                onRandomFilterClicked = onRandomFilterClicked,
+                                onFoldersClicked = onFoldersClicked,
+                                onWhatsNewClicked = onWhatsNewClicked,
+                                onAboutClicked = onAboutClicked,
+                                isCompact = isCompact
+                            )
+                        }
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    TitleBrandSection(isCompact = false)
 
-            Spacer(modifier = Modifier.height(36.dp))
+                    Spacer(modifier = Modifier.height(36.dp))
 
-            // Action Buttons
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                if (hasResumePuzzle) {
-                    TitleActionButton(
-                        title = "▶  " + stringResource(Res.string.resume_puzzle),
-                        subtitle = resumePuzzleTitle ?: stringResource(Res.string.resume_puzzle_subtitle),
-                        isPrimary = true,
-                        onClick = onContinueClicked
+                    TitleActionButtonsSection(
+                        hasResumePuzzle = hasResumePuzzle,
+                        resumePuzzleTitle = resumePuzzleTitle,
+                        onContinueClicked = onContinueClicked,
+                        onRandomClicked = onRandomClicked,
+                        onRandomFilterClicked = onRandomFilterClicked,
+                        onFoldersClicked = onFoldersClicked,
+                        onWhatsNewClicked = onWhatsNewClicked,
+                        onAboutClicked = onAboutClicked,
+                        isCompact = false
                     )
                 }
+            }
+        }
+    }
+}
 
-                TitleActionButton(
-                    title = "🎲  " + stringResource(Res.string.play_random_puzzle),
-                    subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
-                    isPrimary = !hasResumePuzzle,
-                    onClick = onRandomClicked,
-                    trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
-                        {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable { onClickFilter() }
-                                    .padding(8.dp)
-                            ) {
-                                Text(text = "⚙️", fontSize = 18.sp)
-                            }
-                        }
+@Composable
+private fun TitleBrandSection(
+    isCompact: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Brand Logo / Hero Image
+        Image(
+            painter = painterResource(Res.drawable.main_banner),
+            contentDescription = "OpenSudoku",
+            modifier = Modifier.size(if (isCompact) 115.dp else 165.dp)
+        )
+
+        Spacer(modifier = Modifier.height(if (isCompact) 8.dp else 16.dp))
+
+        Text(
+            text = "OpenSudoku",
+            fontSize = if (isCompact) 24.sp else 30.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.textGivenValue
+        )
+
+        Spacer(modifier = Modifier.height(if (isCompact) 2.dp else 0.dp))
+
+        Text(
+            text = stringResource(Res.string.clean_open_source_sudoku),
+            fontSize = if (isCompact) 12.sp else 14.sp,
+            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+        )
+    }
+}
+
+@Composable
+private fun TitleActionButtonsSection(
+    hasResumePuzzle: Boolean,
+    resumePuzzleTitle: String?,
+    onContinueClicked: () -> Unit,
+    onRandomClicked: () -> Unit,
+    onRandomFilterClicked: (() -> Unit)?,
+    onFoldersClicked: () -> Unit,
+    onWhatsNewClicked: () -> Unit,
+    onAboutClicked: () -> Unit,
+    isCompact: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+    val buttonSpacing = if (isCompact) 8.dp else 14.dp
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(buttonSpacing)
+    ) {
+        if (hasResumePuzzle) {
+            TitleActionButton(
+                title = "▶  " + stringResource(Res.string.resume_puzzle),
+                subtitle = resumePuzzleTitle ?: stringResource(Res.string.resume_puzzle_subtitle),
+                isPrimary = true,
+                onClick = onContinueClicked,
+                isCompact = isCompact
+            )
+        }
+
+        TitleActionButton(
+            title = "🎲  " + stringResource(Res.string.play_random_puzzle),
+            subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
+            isPrimary = !hasResumePuzzle,
+            onClick = onRandomClicked,
+            trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
+                {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onClickFilter() }
+                            .padding(if (isCompact) 6.dp else 8.dp)
+                    ) {
+                        Text(text = "⚙️", fontSize = if (isCompact) 16.sp else 18.sp)
                     }
-                )
+                }
+            },
+            isCompact = isCompact
+        )
 
-                TitleActionButton(
-                    title = "📂  " + stringResource(Res.string.browse_puzzles),
-                    subtitle = stringResource(Res.string.browse_puzzles_subtitle),
-                    isPrimary = false,
-                    onClick = onFoldersClicked
-                )
+        TitleActionButton(
+            title = "📂  " + stringResource(Res.string.browse_puzzles),
+            subtitle = stringResource(Res.string.browse_puzzles_subtitle),
+            isPrimary = false,
+            onClick = onFoldersClicked,
+            isCompact = isCompact
+        )
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
+                    .background(colors.keypadButtonBackground)
+                    .clickable { onWhatsNewClicked() }
+                    .padding(vertical = if (isCompact) 8.dp else 12.dp, horizontal = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(colors.keypadButtonBackground)
-                            .clickable { onWhatsNewClicked() }
-                            .padding(vertical = 12.dp, horizontal = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(text = "📰", fontSize = 15.sp)
-                            Text(
-                                text = stringResource(Res.string.whats_new),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.keypadButtonContent
-                            )
-                        }
-                    }
+                    Text(text = "📰", fontSize = if (isCompact) 14.sp else 15.sp)
+                    Text(
+                        text = stringResource(Res.string.whats_new),
+                        fontSize = if (isCompact) 12.sp else 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.keypadButtonContent
+                    )
+                }
+            }
 
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(colors.keypadButtonBackground)
-                            .clickable { onAboutClicked() }
-                            .padding(vertical = 12.dp, horizontal = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(text = "ℹ️", fontSize = 15.sp)
-                            Text(
-                                text = stringResource(Res.string.about),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.keypadButtonContent
-                            )
-                        }
-                    }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
+                    .background(colors.keypadButtonBackground)
+                    .clickable { onAboutClicked() }
+                    .padding(vertical = if (isCompact) 8.dp else 12.dp, horizontal = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(text = "ℹ️", fontSize = if (isCompact) 14.sp else 15.sp)
+                    Text(
+                        text = stringResource(Res.string.about),
+                        fontSize = if (isCompact) 12.sp else 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.keypadButtonContent
+                    )
                 }
             }
         }
@@ -301,7 +424,8 @@ private fun TitleActionButton(
     subtitle: String,
     isPrimary: Boolean,
     onClick: () -> Unit,
-    trailingIcon: (@Composable () -> Unit)? = null
+    trailingIcon: (@Composable () -> Unit)? = null,
+    isCompact: Boolean = false
 ) {
     val colors = LocalSudokuColors.current
     val primaryContentColor = getContrastingContentColor(colors.activeModeBackground)
@@ -324,13 +448,18 @@ private fun TitleActionButton(
         colors.keypadButtonContent.copy(alpha = 0.65f)
     }
 
+    val verticalPadding = if (isCompact) 10.dp else 16.dp
+    val horizontalPadding = if (isCompact) 16.dp else 20.dp
+    val titleFontSize = if (isCompact) 15.sp else 17.sp
+    val subtitleFontSize = if (isCompact) 11.sp else 12.sp
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(if (isCompact) 12.dp else 14.dp))
             .background(bg)
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .padding(horizontal = horizontalPadding, vertical = verticalPadding)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -340,14 +469,14 @@ private fun TitleActionButton(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    fontSize = 17.sp,
+                    fontSize = titleFontSize,
                     fontWeight = FontWeight.Bold,
                     color = textCol
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(if (isCompact) 1.dp else 2.dp))
                 Text(
                     text = subtitle,
-                    fontSize = 12.sp,
+                    fontSize = subtitleFontSize,
                     color = subTextCol
                 )
             }
