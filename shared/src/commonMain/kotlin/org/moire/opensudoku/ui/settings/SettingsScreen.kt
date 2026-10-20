@@ -712,7 +712,7 @@ fun SettingsScreen(
 
             item {
                 SegmentedPickerRow(
-                    title = "Import Strategy",
+                    title = "Default Import Strategy",
                     subtitle = importStrategy.summary,
                     options = listOf(
                         ImportStrategy.NO_DUPLICATES to "No Duplicates",
