@@ -28,22 +28,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import opensudoku.shared.generated.resources.Res
-import opensudoku.shared.generated.resources.choose_existing_folder
-import opensudoku.shared.generated.resources.create_new_folder
-import opensudoku.shared.generated.resources.folder_already_exists
-import opensudoku.shared.generated.resources.folder_name
-import opensudoku.shared.generated.resources.target_folder_defined_in_file
-import opensudoku.shared.generated.resources.target_folder_defined_in_file_desc
-import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +49,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.folder_already_exists
+import opensudoku.shared.generated.resources.folder_name
+import opensudoku.shared.generated.resources.target_folder_defined_in_file
+import opensudoku.shared.generated.resources.target_folder_defined_in_file_desc
+import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
@@ -66,24 +63,30 @@ import org.moire.opensudoku.platform.rememberDocumentPicker
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
+enum class ImportSourceTab { FROM_CLIPBOARD, FROM_FILE }
+
+private const val CREATE_NEW_FOLDER_ID = -1L
+
 @Composable
 fun ImportPuzzlesDialog(
     folders: List<FolderInfo>,
     initialFolderId: Long? = null,
     currentStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     onDismiss: () -> Unit,
-    onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: List<ParsedPuzzle>) -> Unit
+    onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: List<ParsedPuzzle>, strategy: ImportStrategy) -> Unit
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
     val documentPicker = rememberDocumentPicker()
 
+    var activeTab by remember { mutableStateOf(ImportSourceTab.FROM_CLIPBOARD) }
+    var selectedStrategy by remember(currentStrategy) { mutableStateOf(currentStrategy) }
+
     var selectedFolderId by remember(folders, initialFolderId) {
-        val defaultId = initialFolderId ?: folders.firstOrNull()?.id ?: 1L
+        val defaultId = initialFolderId ?: folders.firstOrNull()?.id ?: CREATE_NEW_FOLDER_ID
         mutableStateOf(defaultId)
     }
 
-    var isCreatingNewFolder by remember { mutableStateOf(false) }
     var newFolderName by remember { mutableStateOf("") }
     var showFolderDropdown by remember { mutableStateOf(false) }
 
@@ -91,7 +94,11 @@ fun ImportPuzzlesDialog(
     var selectedFileName by remember { mutableStateOf<String?>(null) }
     var selectedFileContent by remember { mutableStateOf<String?>(null) }
 
-    val activeContent = selectedFileContent ?: inputText
+    val activeContent = if (activeTab == ImportSourceTab.FROM_FILE) {
+        selectedFileContent.orEmpty()
+    } else {
+        inputText
+    }
 
     var isParsing by remember { mutableStateOf(false) }
     var parsedPuzzles by remember { mutableStateOf<List<ParsedPuzzle>>(emptyList()) }
@@ -111,12 +118,47 @@ fun ImportPuzzlesDialog(
         isParsing = false
     }
 
-    val hasFolderNames = SudokuImportExport.hasExplicitFolderNames(parsedPuzzles)
+    val hasFolderNames = activeTab == ImportSourceTab.FROM_FILE && SudokuImportExport.hasExplicitFolderNames(parsedPuzzles)
+    val isCreatingNewFolder = selectedFolderId == CREATE_NEW_FOLDER_ID
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
     val effectiveDisplayName = if (isCreatingNewFolder) {
-        if (newFolderName.isNotBlank()) "New: $newFolderName" else "New Folder"
+        if (newFolderName.isNotBlank()) newFolderName.trim() else "New Folder"
     } else {
         selectedFolder?.name ?: "Folder #$selectedFolderId"
+    }
+
+    val trimmedNewName = newFolderName.trim()
+    val isDuplicateName = isCreatingNewFolder && folders.any { it.name.equals(trimmedNewName, ignoreCase = true) }
+    val isNewNameBlank = isCreatingNewFolder && trimmedNewName.isEmpty()
+
+    val isTargetFolderValid = if (hasFolderNames) {
+        true
+    } else if (isCreatingNewFolder) {
+        !isNewNameBlank && !isDuplicateName
+    } else {
+        folders.any { it.id == selectedFolderId }
+    }
+
+    val canConfirm = parsedPuzzles.isNotEmpty() && !isParsing && isTargetFolderValid
+
+    fun pickFile() {
+        documentPicker.pickDocument { fileName, content ->
+            if (content.isNotBlank()) {
+                selectedFileName = fileName
+                selectedFileContent = content
+
+                val suggestedName = SudokuImportExport.suggestFolderNameFromFileName(fileName)
+                val matching = folders.firstOrNull { it.name.equals(suggestedName, ignoreCase = true) }
+                val existingNames = folders.map { it.name }
+                if (matching != null) {
+                    selectedFolderId = matching.id
+                    newFolderName = SudokuImportExport.suggestUniqueFolderName(suggestedName, existingNames)
+                } else {
+                    selectedFolderId = CREATE_NEW_FOLDER_ID
+                    newFolderName = suggestedName
+                }
+            }
+        }
     }
 
     AlertDialog(
@@ -126,68 +168,324 @@ fun ImportPuzzlesDialog(
         },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "Select a file or paste .opensudoku XML, SDM, or 81-character puzzle strings:",
-                    fontSize = 13.sp,
-                    color = colors.keypadButtonContent.copy(alpha = 0.8f)
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                // Target Folder Selection
-                if (hasFolderNames) {
+                // Top Tab Selector (From Clipboard / From File)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(colors.keypadButtonBackground)
+                        .padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    val isClipboard = activeTab == ImportSourceTab.FROM_CLIPBOARD
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(1f)
                             .clip(RoundedCornerShape(6.dp))
-                            .background(colors.keypadButtonBackground)
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .background(if (isClipboard) colors.activeModeBackground else colors.keypadButtonBackground)
+                            .clickable {
+                                activeTab = ImportSourceTab.FROM_CLIPBOARD
+                            }
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Column {
-                            Text(
-                                text = "Target Folder",
-                                fontSize = 10.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.6f)
-                            )
-                            Text(
-                                text = stringResource(Res.string.target_folder_defined_in_file),
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.activeModeBackground
-                            )
-                            Text(
-                                text = stringResource(Res.string.target_folder_defined_in_file_desc),
-                                fontSize = 11.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                            )
-                        }
+                        Text(
+                            text = "From Clipboard",
+                            fontSize = 13.sp,
+                            fontWeight = if (isClipboard) FontWeight.Bold else FontWeight.Normal,
+                            color = if (isClipboard) getContrastingContentColor(colors.activeModeBackground) else colors.keypadButtonContent
+                        )
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
-                } else {
-                    Row(
+
+                    val isFile = activeTab == ImportSourceTab.FROM_FILE
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(if (isFile) colors.activeModeBackground else colors.keypadButtonBackground)
+                            .clickable {
+                                activeTab = ImportSourceTab.FROM_FILE
+                                if (selectedFileContent == null) {
+                                    pickFile()
+                                }
+                            }
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "From File",
+                            fontSize = 13.sp,
+                            fontWeight = if (isFile) FontWeight.Bold else FontWeight.Normal,
+                            color = if (isFile) getContrastingContentColor(colors.activeModeBackground) else colors.keypadButtonContent
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                if (activeTab == ImportSourceTab.FROM_CLIPBOARD) {
+                    // Clipboard Tab Content
+                    OutlinedTextField(
+                        value = inputText,
+                        onValueChange = { inputText = it },
+                        placeholder = { Text("Paste puzzle data here...", fontSize = 13.sp) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(6.dp))
-                            .clickable { isCreatingNewFolder = true }
-                            .padding(vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .height(110.dp),
+                        maxLines = 5
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedButton(
+                        onClick = {
+                            val clipText = clipboardManager.getText()?.text.orEmpty().trim()
+                            if (clipText.isNotBlank()) {
+                                inputText = clipText
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        RadioButton(
-                            selected = isCreatingNewFolder,
-                            onClick = { isCreatingNewFolder = true },
-                            colors = RadioButtonDefaults.colors(selectedColor = colors.activeModeBackground)
-                        )
-                        Text(
-                            text = stringResource(Res.string.create_new_folder),
-                            fontSize = 13.sp,
-                            fontWeight = if (isCreatingNewFolder) FontWeight.Bold else FontWeight.Normal,
-                            color = colors.keypadButtonContent
-                        )
+                        Text("📋 Paste", fontSize = 13.sp)
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Target Folder Selection
+                    Text(
+                        text = "Target Folder",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.keypadButtonContent
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(colors.keypadButtonBackground)
+                                .clickable { showFolderDropdown = true }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = if (isCreatingNewFolder) "<Create New Folder>" else (selectedFolder?.name ?: "Folder #$selectedFolderId"),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (isCreatingNewFolder) colors.activeModeBackground else colors.keypadButtonContent
+                            )
+                            Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
+                        }
+
+                        DropdownMenu(
+                            expanded = showFolderDropdown,
+                            onDismissRequest = { showFolderDropdown = false },
+                            modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 240.dp)
+                        ) {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = "<Create New Folder>",
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.activeModeBackground
+                                    )
+                                },
+                                onClick = {
+                                    selectedFolderId = CREATE_NEW_FOLDER_ID
+                                    showFolderDropdown = false
+                                }
+                            )
+                            if (folders.isNotEmpty()) {
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 8.dp),
+                                    color = colors.keypadButtonContent.copy(alpha = 0.12f)
+                                )
+                                for (folder in folders) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = folder.name,
+                                                fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
+                                            )
+                                        },
+                                        onClick = {
+                                            selectedFolderId = folder.id
+                                            showFolderDropdown = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
                     }
 
                     if (isCreatingNewFolder) {
-                        val isDuplicateName = folders.any { it.name.equals(newFolderName.trim(), ignoreCase = true) }
-                        Column(modifier = Modifier.fillMaxWidth().padding(start = 32.dp, bottom = 6.dp)) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        OutlinedTextField(
+                            value = newFolderName,
+                            onValueChange = { newFolderName = it },
+                            label = { Text(stringResource(Res.string.folder_name)) },
+                            singleLine = true,
+                            isError = isDuplicateName,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        if (isDuplicateName) {
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(Res.string.folder_already_exists),
+                                fontSize = 11.sp,
+                                color = colors.textInvalid
+                            )
+                        }
+                    }
+                } else {
+                    // File Tab Content
+                    if (selectedFileContent != null) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(colors.keypadButtonBackground)
+                                .padding(12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "📄 ${selectedFileName ?: "Selected file"}",
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.keypadButtonContent
+                                    )
+                                    val sizeKb = (selectedFileContent?.length ?: 0) / 1024
+                                    val sizeStr = if (sizeKb > 1024) "${sizeKb / 1024} MB" else "$sizeKb KB"
+                                    Text(
+                                        text = "Size: $sizeStr",
+                                        fontSize = 12.sp,
+                                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                                    )
+                                }
+                                TextButton(onClick = { pickFile() }) {
+                                    Text("Change File", color = colors.activeModeBackground, fontSize = 12.sp)
+                                }
+                            }
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = { pickFile() },
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
+                        ) {
+                            Text("📁 Select File", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Target Folder Selection for File (if file does not specify folder names)
+                    if (hasFolderNames) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(colors.keypadButtonBackground)
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Target Folder",
+                                    fontSize = 10.sp,
+                                    color = colors.keypadButtonContent.copy(alpha = 0.6f)
+                                )
+                                Text(
+                                    text = stringResource(Res.string.target_folder_defined_in_file),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.activeModeBackground
+                                )
+                                Text(
+                                    text = stringResource(Res.string.target_folder_defined_in_file_desc),
+                                    fontSize = 11.sp,
+                                    color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                                )
+                            }
+                        }
+                    } else if (selectedFileContent != null) {
+                        Text(
+                            text = "Target Folder",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.keypadButtonContent
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(colors.keypadButtonBackground)
+                                    .clickable { showFolderDropdown = true }
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = if (isCreatingNewFolder) "<Create New Folder>" else (selectedFolder?.name ?: "Folder #$selectedFolderId"),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (isCreatingNewFolder) colors.activeModeBackground else colors.keypadButtonContent
+                                )
+                                Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
+                            }
+
+                            DropdownMenu(
+                                expanded = showFolderDropdown,
+                                onDismissRequest = { showFolderDropdown = false },
+                                modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 240.dp)
+                            ) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = "<Create New Folder>",
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.activeModeBackground
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedFolderId = CREATE_NEW_FOLDER_ID
+                                        showFolderDropdown = false
+                                    }
+                                )
+                                if (folders.isNotEmpty()) {
+                                    HorizontalDivider(
+                                        modifier = Modifier.padding(horizontal = 8.dp),
+                                        color = colors.keypadButtonContent.copy(alpha = 0.12f)
+                                    )
+                                    for (folder in folders) {
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = folder.name,
+                                                    fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
+                                                )
+                                            },
+                                            onClick = {
+                                                selectedFolderId = folder.id
+                                                showFolderDropdown = false
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        if (isCreatingNewFolder) {
+                            Spacer(modifier = Modifier.height(6.dp))
                             OutlinedTextField(
                                 value = newFolderName,
                                 onValueChange = { newFolderName = it },
@@ -206,178 +504,16 @@ fun ImportPuzzlesDialog(
                             }
                         }
                     }
-
-                    if (folders.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(6.dp))
-                                .clickable { isCreatingNewFolder = false }
-                                .padding(vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(
-                                selected = !isCreatingNewFolder,
-                                onClick = { isCreatingNewFolder = false },
-                                colors = RadioButtonDefaults.colors(selectedColor = colors.activeModeBackground)
-                            )
-                            Text(
-                                text = stringResource(Res.string.choose_existing_folder),
-                                fontSize = 13.sp,
-                                fontWeight = if (!isCreatingNewFolder) FontWeight.Bold else FontWeight.Normal,
-                                color = colors.keypadButtonContent
-                            )
-                        }
-
-                        if (!isCreatingNewFolder) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(start = 32.dp, bottom = 6.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .background(colors.keypadButtonBackground)
-                                        .clickable { showFolderDropdown = true }
-                                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Text(
-                                        text = effectiveDisplayName,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.keypadButtonContent
-                                    )
-                                    Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
-                                }
-
-                                DropdownMenu(
-                                    expanded = showFolderDropdown,
-                                    onDismissRequest = { showFolderDropdown = false },
-                                    modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 240.dp)
-                                ) {
-                                    for (folder in folders) {
-                                        DropdownMenuItem(
-                                            text = {
-                                                Text(
-                                                    text = folder.name,
-                                                    fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
-                                                )
-                                            },
-                                            onClick = {
-                                                selectedFolderId = folder.id
-                                                showFolderDropdown = false
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
                 }
 
-                // File card or text input area
-                if (selectedFileContent != null) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.keypadButtonBackground)
-                            .padding(12.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "📄 ${selectedFileName ?: "Selected file"}",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.keypadButtonContent
-                                )
-                                val sizeKb = (selectedFileContent?.length ?: 0) / 1024
-                                val sizeStr = if (sizeKb > 1024) "${sizeKb / 1024} MB" else "$sizeKb KB"
-                                Text(
-                                    text = "Size: $sizeStr",
-                                    fontSize = 12.sp,
-                                    color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                                )
-                            }
-                            TextButton(onClick = {
-                                selectedFileContent = null
-                                selectedFileName = null
-                            }) {
-                                Text("Clear", color = colors.textInvalid, fontSize = 12.sp)
-                            }
-                        }
-                    }
-                } else {
-                    OutlinedTextField(
-                        value = inputText,
-                        onValueChange = { inputText = it },
-                        placeholder = { Text("Paste puzzle data here...", fontSize = 13.sp) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(120.dp),
-                        maxLines = 6
-                    )
-                }
+                Spacer(modifier = Modifier.height(12.dp))
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Paste & Browse buttons
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OutlinedButton(
-                        onClick = {
-                            val clipText = clipboardManager.getText()?.text.orEmpty().trim()
-                            if (clipText.isNotBlank()) {
-                                selectedFileContent = null
-                                selectedFileName = null
-                                inputText = clipText
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("📋 Paste", fontSize = 12.sp)
-                    }
-
-                    OutlinedButton(
-                        onClick = {
-                            documentPicker.pickDocument { fileName, content ->
-                                if (content.isNotBlank()) {
-                                    selectedFileName = fileName
-                                    selectedFileContent = content
-                                    inputText = ""
-
-                                    val suggestedName = SudokuImportExport.suggestFolderNameFromFileName(fileName)
-                                    val matching = folders.firstOrNull { it.name.equals(suggestedName, ignoreCase = true) }
-                                    val existingNames = folders.map { it.name }
-                                    if (matching != null) {
-                                        selectedFolderId = matching.id
-                                        newFolderName = SudokuImportExport.suggestUniqueFolderName(suggestedName, existingNames)
-                                        isCreatingNewFolder = false
-                                    } else {
-                                        newFolderName = suggestedName
-                                        isCreatingNewFolder = true
-                                    }
-                                }
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("📁 Browse File", fontSize = 12.sp)
-                    }
-                }
+                // Import Strategy Selector (ALWAYS present for both Clipboard and File tabs)
+                ImportStrategySelector(
+                    selectedStrategy = selectedStrategy,
+                    onStrategySelected = { selectedStrategy = it },
+                    modifier = Modifier.fillMaxWidth()
+                )
 
                 // Status indication
                 if (isParsing) {
@@ -396,41 +532,26 @@ fun ImportPuzzlesDialog(
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
                 } else if (parsedPuzzles.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "Found: ${parsedPuzzles.size} puzzle${if (parsedPuzzles.size == 1) "" else "s"}",
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = colors.activeModeBackground
                     )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "Strategy: ${currentStrategy.title}",
-                        fontSize = 12.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                    )
                 }
             }
         },
         confirmButton = {
-            val trimmedNewName = newFolderName.trim()
-            val isDuplicateName = isCreatingNewFolder && folders.any { it.name.equals(trimmedNewName, ignoreCase = true) }
-            val isNewNameBlank = isCreatingNewFolder && trimmedNewName.isEmpty()
-            val canConfirm = parsedPuzzles.isNotEmpty() && !isParsing && (
-                hasFolderNames ||
-                (isCreatingNewFolder && !isNewNameBlank && !isDuplicateName) ||
-                (!isCreatingNewFolder && folders.any { it.id == selectedFolderId })
-            )
-
             Button(
                 onClick = {
                     if (canConfirm) {
                         if (hasFolderNames) {
-                            onImport(null, null, "Defined in file", parsedPuzzles)
+                            onImport(null, null, "Defined in file", parsedPuzzles, selectedStrategy)
                         } else if (isCreatingNewFolder) {
-                            onImport(null, trimmedNewName, trimmedNewName, parsedPuzzles)
+                            onImport(null, trimmedNewName, trimmedNewName, parsedPuzzles, selectedStrategy)
                         } else {
-                            onImport(selectedFolderId, null, effectiveDisplayName, parsedPuzzles)
+                            onImport(selectedFolderId, null, effectiveDisplayName, parsedPuzzles, selectedStrategy)
                         }
                     }
                 },
@@ -449,4 +570,82 @@ fun ImportPuzzlesDialog(
             }
         }
     )
+}
+
+@Composable
+fun ImportStrategySelector(
+    selectedStrategy: ImportStrategy,
+    onStrategySelected: (ImportStrategy) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+    var showDropdown by remember { mutableStateOf(false) }
+
+    Box(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(6.dp))
+                .background(colors.keypadButtonBackground)
+                .clickable { showDropdown = true }
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Import Strategy: ${selectedStrategy.title}",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.keypadButtonContent
+                )
+                Text("▾", fontSize = 13.sp, color = colors.keypadButtonContent)
+            }
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = selectedStrategy.summary,
+                fontSize = 11.sp,
+                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+            )
+        }
+
+        DropdownMenu(
+            expanded = showDropdown,
+            onDismissRequest = { showDropdown = false },
+            modifier = Modifier.fillMaxWidth(0.85f)
+        ) {
+            for ((index, strategy) in ImportStrategy.entries.withIndex()) {
+                if (index > 0) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                        color = colors.keypadButtonContent.copy(alpha = 0.12f)
+                    )
+                }
+                DropdownMenuItem(
+                    text = {
+                        Column(modifier = Modifier.padding(vertical = 2.dp)) {
+                            Text(
+                                text = strategy.title,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                color = if (strategy == selectedStrategy) colors.activeModeBackground else colors.keypadButtonContent
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = strategy.summary,
+                                fontSize = 11.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                            )
+                        }
+                    },
+                    onClick = {
+                        onStrategySelected(strategy)
+                        showDropdown = false
+                    }
+                )
+            }
+        }
+    }
 }

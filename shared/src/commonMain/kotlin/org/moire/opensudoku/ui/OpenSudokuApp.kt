@@ -155,58 +155,7 @@ fun OpenSudokuApp(
         if (!content.isNullOrBlank()) {
             val parsed = SudokuImportExport.parse(content)
             if (parsed.isNotEmpty()) {
-                val hasFolderNames = SudokuImportExport.hasExplicitFolderNames(parsed)
-                if (hasFolderNames) {
-                    val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
-                    val targetFolderName = parsed.firstOrNull()?.folderName?.ifEmpty { null } ?: "Imported"
-                    isImportCancelled = false
-                    importProgressState = ImportProgressState(
-                        targetFolderName = targetFolderName,
-                        total = parsed.size,
-                        current = 0,
-                        importedCount = 0,
-                        duplicatesCount = 0,
-                        updatedCount = 0,
-                        strategy = currentStrategy,
-                        isComplete = false,
-                        isCancelled = false
-                    )
-                    coroutineScope.launch(Dispatchers.Default) {
-                        val result = repository?.batchInsertPuzzles(
-                            targetFolderId = 0L,
-                            puzzles = parsed,
-                            targetFolderName = null,
-                            importStrategy = currentStrategy,
-                            onProgress = { current, _, imported, duplicates ->
-                                importProgressState = importProgressState?.copy(
-                                    current = current,
-                                    importedCount = imported,
-                                    duplicatesCount = duplicates
-                                )
-                            },
-                            isCancelled = { isImportCancelled }
-                        )
-                        if (result != null) {
-                            importProgressState = importProgressState?.copy(
-                                current = result.totalProcessed,
-                                importedCount = result.importedCount,
-                                duplicatesCount = result.duplicatesCount,
-                                updatedCount = result.updatedCount,
-                                isComplete = true,
-                                isCancelled = result.isCancelled
-                            )
-                        } else {
-                            importProgressState = importProgressState?.copy(
-                                isComplete = true,
-                                isCancelled = isImportCancelled
-                            )
-                        }
-                        refreshTrigger++
-                    }
-                } else {
-                    // Puzzles do not have folder names: ask user to select target folder
-                    pendingExternalImport = Pair(parsed, fileName)
-                }
+                pendingExternalImport = Pair(parsed, fileName)
             }
             onExternalFileImported?.invoke()
         }
@@ -654,15 +603,15 @@ fun OpenSudokuApp(
                 folders = allFolders,
                 fileName = fileName,
                 puzzleCount = puzzles.size,
+                puzzles = puzzles,
                 currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
                 onDismiss = {
                     pendingExternalImport = null
                 },
-                onConfirm = { targetFolderId, newFolderName, folderDisplayName ->
+                onConfirm = { targetFolderId, newFolderName, folderDisplayName, selectedStrategy ->
                     pendingExternalImport = null
                     isImportCancelled = false
 
-                    val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
                     importProgressState = ImportProgressState(
                         targetFolderName = folderDisplayName,
                         total = puzzles.size,
@@ -670,7 +619,7 @@ fun OpenSudokuApp(
                         importedCount = 0,
                         duplicatesCount = 0,
                         updatedCount = 0,
-                        strategy = currentStrategy,
+                        strategy = selectedStrategy,
                         isComplete = false,
                         isCancelled = false
                     )
@@ -680,7 +629,7 @@ fun OpenSudokuApp(
                             targetFolderId = targetFolderId ?: 0L,
                             puzzles = puzzles,
                             targetFolderName = newFolderName,
-                            importStrategy = currentStrategy,
+                            importStrategy = selectedStrategy,
                             onProgress = { current, _, imported, duplicates ->
                                 importProgressState = importProgressState?.copy(
                                     current = current,
@@ -718,11 +667,10 @@ fun OpenSudokuApp(
                 initialFolderId = importTargetFolderId,
                 currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
                 onDismiss = { showImportDialog = false },
-                onImport = { targetFolderId, newFolderName, folderDisplayName, parsedPuzzles ->
+                onImport = { targetFolderId, newFolderName, folderDisplayName, parsedPuzzles, selectedStrategy ->
                     showImportDialog = false
                     isImportCancelled = false
 
-                    val currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES
                     importProgressState = ImportProgressState(
                         targetFolderName = folderDisplayName,
                         total = parsedPuzzles.size,
@@ -730,7 +678,7 @@ fun OpenSudokuApp(
                         importedCount = 0,
                         duplicatesCount = 0,
                         updatedCount = 0,
-                        strategy = currentStrategy,
+                        strategy = selectedStrategy,
                         isComplete = false,
                         isCancelled = false
                     )
@@ -740,7 +688,7 @@ fun OpenSudokuApp(
                             targetFolderId = targetFolderId ?: 0L,
                             puzzles = parsedPuzzles,
                             targetFolderName = newFolderName,
-                            importStrategy = currentStrategy,
+                            importStrategy = selectedStrategy,
                             onProgress = { current, total, imported, duplicates ->
                                 importProgressState = importProgressState?.copy(
                                     current = current,
