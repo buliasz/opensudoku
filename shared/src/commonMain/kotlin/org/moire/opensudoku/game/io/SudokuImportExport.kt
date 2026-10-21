@@ -16,6 +16,8 @@ import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.suid.SuidGenerator3F
+import org.moire.opensudoku.repository.ratingStrategiesDeserialize
+import org.moire.opensudoku.repository.ratingStrategiesSerialize
 
 data class ParsedPuzzle(
     val folderName: String? = null,
@@ -106,6 +108,8 @@ data class ParsedPuzzle(
             this.userNote = this@ParsedPuzzle.userNote
             this.ratingLevel = this@ParsedPuzzle.ratingLevel
             this.ratingValue = this@ParsedPuzzle.ratingValue
+			this.ratingVersion = this@ParsedPuzzle.ratingVersion
+			this@ParsedPuzzle.ratingStrategies?.let { this.ratingStrategies = ratingStrategiesDeserialize(it) }
             this.suid = this@ParsedPuzzle.suid
             this.solution = this@ParsedPuzzle.solution
         }
@@ -445,8 +449,10 @@ object SudokuImportExport {
         game.appendSerializedBoardForExport(out)
         out.append("""" user_note="""")
         appendXmlEscaped(out, game.userNote)
-        out.append("""" rating_level="""").append(game.ratingLevel.toString())
-            .append("""" rating_value="""").append(game.ratingValue.toString())
+        out.append("""" rating_version="""").append(game.ratingVersion.toString())
+            .append("""" rating_level="""").append(game.ratingLevel.toString())
+			.append("""" rating_value="""").append(game.ratingValue.toString())
+			.append("""" rating_strategies="""").append( ratingStrategiesSerialize(game.ratingStrategies))
             .appendLine("""" />""")
     }
 
