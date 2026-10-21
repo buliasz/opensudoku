@@ -108,8 +108,8 @@ data class ParsedPuzzle(
             this.userNote = this@ParsedPuzzle.userNote
             this.ratingLevel = this@ParsedPuzzle.ratingLevel
             this.ratingValue = this@ParsedPuzzle.ratingValue
-			this.ratingVersion = this@ParsedPuzzle.ratingVersion
-			this@ParsedPuzzle.ratingStrategies?.let { this.ratingStrategies = ratingStrategiesDeserialize(it) }
+            this.ratingVersion = this@ParsedPuzzle.ratingVersion
+            this@ParsedPuzzle.ratingStrategies?.let { this.ratingStrategies = ratingStrategiesDeserialize(it) }
             this.suid = this@ParsedPuzzle.suid
             this.solution = this@ParsedPuzzle.solution
         }
@@ -451,8 +451,8 @@ object SudokuImportExport {
         appendXmlEscaped(out, game.userNote)
         out.append("""" rating_version="""").append(game.ratingVersion.toString())
             .append("""" rating_level="""").append(game.ratingLevel.toString())
-			.append("""" rating_value="""").append(game.ratingValue.toString())
-			.append("""" rating_strategies="""").append( ratingStrategiesSerialize(game.ratingStrategies))
+            .append("""" rating_value="""").append(game.ratingValue.toString())
+            .append("""" rating_strategies="""").append(ratingStrategiesSerialize(game.ratingStrategies))
             .appendLine("""" />""")
     }
 

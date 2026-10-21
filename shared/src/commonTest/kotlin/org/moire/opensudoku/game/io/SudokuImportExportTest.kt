@@ -16,6 +16,7 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import kotlin.test.Test
 
@@ -105,6 +106,37 @@ class SudokuImportExportTest {
         parsed[0].folderName shouldBe "Medium Puzzles"
         parsed[0].userNote shouldBe "Single puzzle export note"
         parsed[0].board.originalValues shouldBe sampleSdm1
+    }
+
+    @Test
+    fun exportSinglePuzzleWithRatingToXmlTest() {
+        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val game = SudokuGame(board).apply {
+            id = 8L
+            userNote = "Rating test"
+            ratingVersion = 2
+            ratingLevel = 3
+            ratingValue = 42
+            ratingStrategies = mapOf(StrategyIds.NAKED_SINGLE to 4, StrategyIds.HIDDEN_PAIR to 1)
+        }
+        val xml = SudokuImportExport.exportToXml("Rated Puzzles", game)
+        xml shouldContain "rating_version=\"2\""
+        xml shouldContain "rating_level=\"3\""
+        xml shouldContain "rating_value=\"42\""
+        xml shouldContain "rating_strategies=\"S5*4S12*1\""
+
+        val parsed = SudokuImportExport.parse(xml)
+        parsed shouldHaveSize 1
+        parsed[0].ratingVersion shouldBe 2
+        parsed[0].ratingLevel shouldBe 3
+        parsed[0].ratingValue shouldBe 42
+        parsed[0].ratingStrategies shouldBe "S5*4S12*1"
+
+        val restoredGame = parsed[0].toSudokuGame(targetFolderId = 1L)
+        restoredGame.ratingVersion shouldBe 2
+        restoredGame.ratingLevel shouldBe 3
+        restoredGame.ratingValue shouldBe 42
+        restoredGame.ratingStrategies shouldBe mapOf(StrategyIds.NAKED_SINGLE to 4, StrategyIds.HIDDEN_PAIR to 1)
     }
 
     @Test
