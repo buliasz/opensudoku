@@ -1,0 +1,8 @@
+- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]
+- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]
+- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]
+- Redesigned virtual keypad matching Android 5×3 numpad layout with vector icons [Bart Uliasz]
+- Native tactile haptics, completion sound chime, and non-modifiable clue dimming [Bart Uliasz]
+- Full suite of authentic light and dark color themes, including classic OpenSudoku teal palette [Bart Uliasz]
+- Pause overlay mask [Bart Uliasz]
+- Native document picker, file association (.opensudoku, .sdm), and multi-format puzzle export [Bart Uliasz]

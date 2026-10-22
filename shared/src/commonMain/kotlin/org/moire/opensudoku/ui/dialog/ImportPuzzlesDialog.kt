@@ -53,7 +53,6 @@ import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.folder_already_exists
 import opensudoku.shared.generated.resources.folder_name
 import opensudoku.shared.generated.resources.target_folder_defined_in_file
-import opensudoku.shared.generated.resources.target_folder_defined_in_file_desc
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
@@ -66,6 +65,7 @@ import org.moire.opensudoku.ui.theme.getContrastingContentColor
 enum class ImportSourceTab { FROM_CLIPBOARD, FROM_FILE }
 
 private const val CREATE_NEW_FOLDER_ID = -1L
+private const val FOLDER_DEFINED_IN_FILE_ID = -2L
 
 @Composable
 fun ImportPuzzlesDialog(
@@ -119,24 +119,32 @@ fun ImportPuzzlesDialog(
     }
 
     val hasFolderNames = activeTab == ImportSourceTab.FROM_FILE && SudokuImportExport.hasExplicitFolderNames(parsedPuzzles)
+
+    LaunchedEffect(hasFolderNames) {
+        if (hasFolderNames) {
+            selectedFolderId = FOLDER_DEFINED_IN_FILE_ID
+        } else if (selectedFolderId == FOLDER_DEFINED_IN_FILE_ID) {
+            selectedFolderId = initialFolderId ?: folders.firstOrNull()?.id ?: CREATE_NEW_FOLDER_ID
+        }
+    }
+
+    val isFolderDefinedInFile = selectedFolderId == FOLDER_DEFINED_IN_FILE_ID
     val isCreatingNewFolder = selectedFolderId == CREATE_NEW_FOLDER_ID
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
-    val effectiveDisplayName = if (isCreatingNewFolder) {
-        if (newFolderName.isNotBlank()) newFolderName.trim() else "New Folder"
-    } else {
-        selectedFolder?.name ?: "Folder #$selectedFolderId"
+    val effectiveDisplayName = when {
+        isFolderDefinedInFile -> stringResource(Res.string.target_folder_defined_in_file)
+        isCreatingNewFolder -> if (newFolderName.isNotBlank()) newFolderName.trim() else "New Folder"
+        else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
     }
 
     val trimmedNewName = newFolderName.trim()
     val isDuplicateName = isCreatingNewFolder && folders.any { it.name.equals(trimmedNewName, ignoreCase = true) }
     val isNewNameBlank = isCreatingNewFolder && trimmedNewName.isEmpty()
 
-    val isTargetFolderValid = if (hasFolderNames) {
-        true
-    } else if (isCreatingNewFolder) {
-        !isNewNameBlank && !isDuplicateName
-    } else {
-        folders.any { it.id == selectedFolderId }
+    val isTargetFolderValid = when {
+        isFolderDefinedInFile -> true
+        isCreatingNewFolder -> !isNewNameBlank && !isDuplicateName
+        else -> folders.any { it.id == selectedFolderId }
     }
 
     val canConfirm = parsedPuzzles.isNotEmpty() && !isParsing && isTargetFolderValid
@@ -272,10 +280,14 @@ fun ImportPuzzlesDialog(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = if (isCreatingNewFolder) "<Create New Folder>" else (selectedFolder?.name ?: "Folder #$selectedFolderId"),
+                                text = when {
+                                    isFolderDefinedInFile -> "<${stringResource(Res.string.target_folder_defined_in_file)}>"
+                                    isCreatingNewFolder -> "<Create New Folder>"
+                                    else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
+                                },
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = if (isCreatingNewFolder) colors.activeModeBackground else colors.keypadButtonContent
+                                color = if (isFolderDefinedInFile || isCreatingNewFolder) colors.activeModeBackground else colors.keypadButtonContent
                             )
                             Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
                         }
@@ -283,8 +295,23 @@ fun ImportPuzzlesDialog(
                         DropdownMenu(
                             expanded = showFolderDropdown,
                             onDismissRequest = { showFolderDropdown = false },
-                            modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 240.dp)
+                            modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 280.dp)
                         ) {
+                            if (hasFolderNames) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = "<${stringResource(Res.string.target_folder_defined_in_file)}>",
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.activeModeBackground
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedFolderId = FOLDER_DEFINED_IN_FILE_ID
+                                        showFolderDropdown = false
+                                    }
+                                )
+                            }
                             DropdownMenuItem(
                                 text = {
                                     Text(
@@ -375,46 +402,10 @@ fun ImportPuzzlesDialog(
                                 }
                             }
                         }
-                    } else {
-                        OutlinedButton(
-                            onClick = { pickFile() },
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
-                        ) {
-                            Text("📁 Select File", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                        }
-                    }
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
 
-                    // Target Folder Selection for File (if file does not specify folder names)
-                    if (hasFolderNames) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(colors.keypadButtonBackground)
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Column {
-                                Text(
-                                    text = "Target Folder",
-                                    fontSize = 10.sp,
-                                    color = colors.keypadButtonContent.copy(alpha = 0.6f)
-                                )
-                                Text(
-                                    text = stringResource(Res.string.target_folder_defined_in_file),
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.activeModeBackground
-                                )
-                                Text(
-                                    text = stringResource(Res.string.target_folder_defined_in_file_desc),
-                                    fontSize = 11.sp,
-                                    color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                                )
-                            }
-                        }
-                    } else if (selectedFileContent != null) {
+                        // Target Folder Selection for File
                         Text(
                             text = "Target Folder",
                             fontSize = 12.sp,
@@ -435,10 +426,14 @@ fun ImportPuzzlesDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = if (isCreatingNewFolder) "<Create New Folder>" else (selectedFolder?.name ?: "Folder #$selectedFolderId"),
+                                    text = when {
+                                        isFolderDefinedInFile -> "<${stringResource(Res.string.target_folder_defined_in_file)}>"
+                                        isCreatingNewFolder -> "<Create New Folder>"
+                                        else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
+                                    },
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (isCreatingNewFolder) colors.activeModeBackground else colors.keypadButtonContent
+                                    color = if (isFolderDefinedInFile || isCreatingNewFolder) colors.activeModeBackground else colors.keypadButtonContent
                                 )
                                 Text("▾", fontSize = 14.sp, color = colors.keypadButtonContent)
                             }
@@ -446,8 +441,23 @@ fun ImportPuzzlesDialog(
                             DropdownMenu(
                                 expanded = showFolderDropdown,
                                 onDismissRequest = { showFolderDropdown = false },
-                                modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 240.dp)
+                                modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 280.dp)
                             ) {
+                                if (hasFolderNames) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = "<${stringResource(Res.string.target_folder_defined_in_file)}>",
+                                                fontWeight = FontWeight.Bold,
+                                                color = colors.activeModeBackground
+                                            )
+                                        },
+                                        onClick = {
+                                            selectedFolderId = FOLDER_DEFINED_IN_FILE_ID
+                                            showFolderDropdown = false
+                                        }
+                                    )
+                                }
                                 DropdownMenuItem(
                                     text = {
                                         Text(
@@ -503,6 +513,13 @@ fun ImportPuzzlesDialog(
                                 )
                             }
                         }
+                    } else {
+                        OutlinedButton(
+                            onClick = { pickFile() },
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
+                        ) {
+                            Text("📁 Select File", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        }
                     }
                 }
 
@@ -546,7 +563,7 @@ fun ImportPuzzlesDialog(
             Button(
                 onClick = {
                     if (canConfirm) {
-                        if (hasFolderNames) {
+                        if (isFolderDefinedInFile) {
                             onImport(null, null, "Defined in file", parsedPuzzles, selectedStrategy)
                         } else if (isCreatingNewFolder) {
                             onImport(null, trimmedNewName, trimmedNewName, parsedPuzzles, selectedStrategy)

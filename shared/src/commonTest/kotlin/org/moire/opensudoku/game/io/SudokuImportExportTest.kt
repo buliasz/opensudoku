@@ -147,6 +147,43 @@ class SudokuImportExportTest {
     }
 
     @Test
+    fun parseXmlWithEscapedQuotesAndSingleQuotes() {
+        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val game = SudokuGame(board).apply { userNote = "Note \"1\"" }
+        val xml = SudokuImportExport.exportToXml("Folder \"Quotes\" Test", game)
+
+        val parsed = SudokuImportExport.parse(xml)
+        parsed shouldHaveSize 1
+        parsed[0].folderName shouldBe "Folder \"Quotes\" Test"
+        parsed[0].userNote shouldBe "Note \"1\""
+
+        // Test single quotes and whitespace around =
+        val singleQuoteXml = """
+            <opensudoku version='3'>
+                <folder name = 'Single Quote Folder'>
+                    <game cells_data = '$sampleSdm1' user_note = 'Test note' />
+                </folder>
+            </opensudoku>
+        """.trimIndent()
+        val parsedSingle = SudokuImportExport.parse(singleQuoteXml)
+        parsedSingle shouldHaveSize 1
+        parsedSingle[0].folderName shouldBe "Single Quote Folder"
+        parsedSingle[0].userNote shouldBe "Test note"
+
+        // Test standalone game element with direct folder attribute
+        val standaloneFolderXml = """
+            <opensudoku version="3">
+                <game folder="Direct Game Folder" cells_data="$sampleSdm1" />
+                <game folder_name="Direct Game Folder 2" cells_data="$sampleSdm2" />
+            </opensudoku>
+        """.trimIndent()
+        val parsedStandalone = SudokuImportExport.parse(standaloneFolderXml)
+        parsedStandalone shouldHaveSize 2
+        parsedStandalone[0].folderName shouldBe "Direct Game Folder"
+        parsedStandalone[1].folderName shouldBe "Direct Game Folder 2"
+    }
+
+    @Test
     fun exportAllToXmlTest() {
         val (board1, _) = SudokuBoard.deserialize(sampleSdm1, false)
         val (board2, _) = SudokuBoard.deserialize(sampleSdm2, false)

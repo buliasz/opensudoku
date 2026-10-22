@@ -243,7 +243,8 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
     private data class ExistingPuzzleSummary(
         val id: Long,
         val folderId: Long,
-        val state: Int
+        val state: Int,
+        val lastPlayed: Long
     )
 
     override fun batchInsertPuzzles(
@@ -266,26 +267,18 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         }
 
         val folderCache = mutableMapOf<String, Long>()
-        val hasMultipleFoldersInBatch = puzzles.mapNotNull { it.folderName }.distinct().size > 1
 
         fun getTargetFolderNameForPuzzle(puzzle: org.moire.opensudoku.game.io.ParsedPuzzle): String? {
-            return if (targetFolderId > 0L && !hasMultipleFoldersInBatch) {
-                null
-            } else if (!hasMultipleFoldersInBatch && !targetFolderName.isNullOrBlank()) {
-                targetFolderName
-            } else if (!puzzle.folderName.isNullOrBlank()) {
-                puzzle.folderName
-            } else if (!targetFolderName.isNullOrBlank()) {
-                targetFolderName
-            } else {
-                null
+            if (!puzzle.folderName.isNullOrBlank()) {
+                return puzzle.folderName
             }
+            if (!targetFolderName.isNullOrBlank()) {
+                return targetFolderName
+            }
+            return null
         }
 
         fun findExistingFolderId(puzzle: org.moire.opensudoku.game.io.ParsedPuzzle): Long? {
-            if (targetFolderId > 0L && !hasMultipleFoldersInBatch) {
-                return targetFolderId
-            }
             val name = getTargetFolderNameForPuzzle(puzzle)
             if (!name.isNullOrBlank()) {
                 return folderCache[name] ?: getFolderInfoByName(name)?.id
@@ -294,9 +287,6 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         }
 
         fun resolveFolderIdOnDemand(puzzle: org.moire.opensudoku.game.io.ParsedPuzzle): Long {
-            if (targetFolderId > 0L && !hasMultipleFoldersInBatch) {
-                return targetFolderId
-            }
             val name = getTargetFolderNameForPuzzle(puzzle)
             if (!name.isNullOrBlank()) {
                 return folderCache.getOrPut(name) {
@@ -319,7 +309,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             val all = puzzleQueries.selectAllSummariesForImport().executeAsList()
             for (row in all) {
                 if (!map.containsKey(row.original_values)) {
-                    map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt())
+                    map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt(), row.last_played)
                 }
             }
             map
@@ -332,7 +322,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                 val summaries = puzzleQueries.selectFolderSummariesForImport(fId).executeAsList()
                 for (row in summaries) {
                     if (!map.containsKey(row.original_values)) {
-                        map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt())
+                        map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt(), row.last_played)
                     }
                 }
                 map
@@ -388,10 +378,18 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L
                                 )
                                 val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
-                                existingAll[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state)
+                                existingAll[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state, puzzle.lastPlayed)
                                 imported++
                             } else {
-                                if (puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                                val shouldUpdate = if (existing.state == SudokuGame.GAME_STATE_NOT_STARTED && puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                                    true
+                                } else if (existing.state != SudokuGame.GAME_STATE_NOT_STARTED && puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                                    puzzle.lastPlayed > existing.lastPlayed
+                                } else {
+                                    false
+                                }
+
+                                if (shouldUpdate) {
                                     puzzleQueries.updatePuzzle(
                                         folder_id = existing.folderId,
                                         created = puzzle.created,
@@ -413,7 +411,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                         is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L,
                                         id = existing.id
                                     )
-                                    existingAll[orig] = ExistingPuzzleSummary(existing.id, existing.folderId, puzzle.state)
+                                    existingAll[orig] = ExistingPuzzleSummary(existing.id, existing.folderId, puzzle.state, puzzle.lastPlayed)
                                     affectedFolders.add(existing.folderId)
                                     updated++
                                 } else {
@@ -453,7 +451,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     is_solver_used = 0L
                                 )
                                 val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
-                                getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, SudokuGame.GAME_STATE_NOT_STARTED)
+                                getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, SudokuGame.GAME_STATE_NOT_STARTED, 0L)
                                 imported++
                             } else {
                                 if (existing.state == SudokuGame.GAME_STATE_NOT_STARTED) {
@@ -517,7 +515,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L
                                 )
                                 val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
-                                getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state)
+                                getFolderEntries(destFolderId)[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state, puzzle.lastPlayed)
                                 imported++
                             } else {
                                 puzzleQueries.updatePuzzle(
@@ -541,7 +539,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L,
                                     id = existing.id
                                 )
-                                getFolderEntries(existingFId)[orig] = ExistingPuzzleSummary(existing.id, existingFId, puzzle.state)
+                                getFolderEntries(existingFId)[orig] = ExistingPuzzleSummary(existing.id, existingFId, puzzle.state, puzzle.lastPlayed)
                                 affectedFolders.add(existingFId)
                                 updated++
                             }
