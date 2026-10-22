@@ -118,7 +118,7 @@ data class ParsedPuzzle(
 
 object SudokuImportExport {
 
-    private val attributeRegex = Regex("""(\w+)="([^"]*)"""")
+    private val attributeRegex = Regex("""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
     private val folderTagRegex = Regex("""(?s)<folder\s+([^>]*?)>(.*?)</folder>""")
     private val standaloneGameTagRegex = Regex("""(?s)<game\s+([^>]*?)(?:/>|>(.*?)</game>)""")
 
@@ -188,7 +188,11 @@ object SudokuImportExport {
     private fun parseAttributes(raw: String): Map<String, String> {
         val map = mutableMapOf<String, String>()
         for (match in attributeRegex.findAll(raw)) {
-            map[match.groupValues[1]] = unescapeXml(match.groupValues[2])
+            val key = match.groupValues[1]
+            val valDouble = match.groupValues[2]
+            val valSingle = match.groupValues[3]
+            val value = if (valDouble.isNotEmpty()) valDouble else valSingle
+            map[key] = unescapeXml(value)
         }
         return map
     }
@@ -203,6 +207,10 @@ object SudokuImportExport {
 
     private fun createParsedPuzzleFromAttributes(attrs: Map<String, String>, folderName: String?): ParsedPuzzle? {
         val cellsData = attrs["cells_data"] ?: attrs["data"] ?: return null
+        val resolvedFolderName = folderName?.ifBlank { null }
+            ?: attrs["folder"]?.ifBlank { null }
+            ?: attrs["folder_name"]?.ifBlank { null }
+            ?: attrs["category"]?.ifBlank { null }
         val originalValues = attrs["original_values"]
         val orig = if (!originalValues.isNullOrBlank() && originalValues.length >= 81) {
             originalValues
@@ -220,7 +228,7 @@ object SudokuImportExport {
         }
 
         return ParsedPuzzle(
-            folderName = folderName,
+            folderName = resolvedFolderName,
             originalValues = orig,
             created = attrs["created"]?.toLongOrNull() ?: currentTimeMillis(),
             state = attrs["state"]?.toIntOrNull() ?: SudokuGame.GAME_STATE_NOT_STARTED,

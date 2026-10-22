@@ -457,6 +457,68 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun testBatchImportInProgressPuzzleTimestampComparisonInNoDuplicates() {
+        val folder = repository.insertFolder("In-Progress Timestamp Folder", 150L)
+        val puzzleStr = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
+
+        val initialImport = org.moire.opensudoku.game.io.ParsedPuzzle(
+            originalValues = puzzleStr,
+            state = SudokuGame.GAME_STATE_PLAYING,
+            time = 120000L,
+            lastPlayed = 10000L,
+            userNote = "Initial played puzzle"
+        )
+
+        // 1. Initial import of played puzzle
+        val result1 = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = listOf(initialImport),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+        result1.importedCount shouldBe 1
+        result1.duplicatesCount shouldBe 0
+        result1.updatedCount shouldBe 0
+
+        // 2. Re-import with IDENTICAL lastPlayed timestamp (10000L) -> should be duplicate
+        val result2 = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = listOf(initialImport),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+        result2.importedCount shouldBe 0
+        result2.duplicatesCount shouldBe 1
+        result2.updatedCount shouldBe 0
+
+        // 3. Re-import with OLDER lastPlayed timestamp (5000L < 10000L) -> should be duplicate
+        val olderImport = initialImport.copy(lastPlayed = 5000L, userNote = "Older state")
+        val result3 = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = listOf(olderImport),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+        result3.importedCount shouldBe 0
+        result3.duplicatesCount shouldBe 1
+        result3.updatedCount shouldBe 0
+
+        // 4. Re-import with NEWER lastPlayed timestamp (20000L > 10000L) -> should update
+        val newerImport = initialImport.copy(lastPlayed = 20000L, userNote = "Newer state", time = 240000L)
+        val result4 = repository.batchInsertPuzzles(
+            targetFolderId = folder.id,
+            puzzles = listOf(newerImport),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+        result4.importedCount shouldBe 0
+        result4.duplicatesCount shouldBe 0
+        result4.updatedCount shouldBe 1
+
+        val updatedPuzzles = repository.getPuzzlesForFolder(folder.id)
+        updatedPuzzles shouldHaveSize 1
+        updatedPuzzles[0].userNote shouldBe "Newer state"
+        updatedPuzzles[0].playingDuration shouldBe 240000L
+        updatedPuzzles[0].lastPlayed shouldBe 20000L
+    }
+
+    @Test
     fun testBatchImportCleanStrategyAllowsImportIntoEmptyFolder() {
         val folder1 = repository.insertFolder("Source Folder 2", 300L)
         val folder2 = repository.insertFolder("Target Folder 2", 400L)
@@ -568,6 +630,53 @@ class SudokuRepositoryTest {
         resultFileFolder.duplicatesCount shouldBe 1
         repository.folderExists("File Level Folder Never Created") shouldBe false
         repository.getFolderInfoByName("File Level Folder Never Created").shouldBeNull()
+    }
+
+    @Test
+    fun testBatchInsertPuzzlesRoutingAndFallbacks() {
+        val existingFolder = repository.insertFolder("Existing Folder", 100L)
+        val puzzleStr1 = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
+        val puzzleStr2 = "987654321654321987321987654876543219543219876219876543765432198432198765198765432"
+
+        // 1. Single puzzle with explicit folderName imported when targetFolderId > 0L
+        val result1 = repository.batchInsertPuzzles(
+            targetFolderId = existingFolder.id,
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(
+                    originalValues = puzzleStr1,
+                    folderName = "Explicit XML Folder"
+                )
+            ),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+
+        result1.importedCount shouldBe 1
+        repository.folderExists("Explicit XML Folder") shouldBe true
+        val xmlFolder = repository.getFolderInfoByName("Explicit XML Folder")
+        xmlFolder.shouldNotBeNull()
+        val xmlFolderPuzzles = repository.getPuzzlesForFolder(xmlFolder.id)
+        xmlFolderPuzzles shouldHaveSize 1
+
+        // 2. Mixed batch: puzzle without folderName uses targetFolderName fallback instead of "Imported"
+        val result2 = repository.batchInsertPuzzles(
+            targetFolderId = 0L,
+            targetFolderName = "Target Fallback Folder",
+            puzzles = listOf(
+                org.moire.opensudoku.game.io.ParsedPuzzle(
+                    originalValues = puzzleStr2,
+                    folderName = null
+                )
+            ),
+            importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+
+        result2.importedCount shouldBe 1
+        repository.folderExists("Target Fallback Folder") shouldBe true
+        repository.folderExists("Imported") shouldBe false
+        val fallbackFolder = repository.getFolderInfoByName("Target Fallback Folder")
+        fallbackFolder.shouldNotBeNull()
+        val fallbackPuzzles = repository.getPuzzlesForFolder(fallbackFolder.id)
+        fallbackPuzzles shouldHaveSize 1
     }
 
     @Test
