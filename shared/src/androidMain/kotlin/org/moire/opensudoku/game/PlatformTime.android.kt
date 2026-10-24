@@ -19,3 +19,11 @@ actual fun getTimestamp(): String {
     val sdf = java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.US)
     return sdf.format(java.util.Date())
 }
+
+actual fun formatDateTime(millis: Long): String {
+    val df = java.text.DateFormat.getDateTimeInstance(
+        java.text.DateFormat.MEDIUM,
+        java.text.DateFormat.SHORT
+    )
+    return df.format(java.util.Date(millis))
+}

@@ -15,6 +15,9 @@ package org.moire.opensudoku.game
 
 import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
+import platform.Foundation.NSDateFormatterMediumStyle
+import platform.Foundation.NSDateFormatterShortStyle
+import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.timeIntervalSince1970
 
 actual fun currentTimeMillis(): Long = (NSDate().timeIntervalSince1970 * 1000.0).toLong()
@@ -23,4 +26,11 @@ actual fun getTimestamp(): String {
     val formatter = NSDateFormatter()
     formatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
     return formatter.stringFromDate(NSDate())
+}
+
+actual fun formatDateTime(millis: Long): String {
+    val formatter = NSDateFormatter()
+    formatter.dateStyle = NSDateFormatterMediumStyle
+    formatter.timeStyle = NSDateFormatterShortStyle
+    return formatter.stringFromDate(NSDate.dateWithTimeIntervalSince1970(millis / 1000.0))
 }

@@ -63,6 +63,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
+import org.moire.opensudoku.ui.dialog.PuzzleDetailsDialog
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
@@ -120,6 +121,7 @@ fun PuzzleListScreen(
     var showTopOptionsMenu by remember { mutableStateOf(false) }
 
     // Dialog & Feedback states
+    var detailsPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var resettingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var deletingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var ratingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
@@ -511,6 +513,7 @@ fun PuzzleListScreen(
                             showTime = showTime,
                             showMistakes = showMistakes,
                             onClick = { onPuzzleClicked(game.id) },
+                            onShowDetails = { detailsPuzzle = game },
                             onEdit = { onEditPuzzle(game.id) },
                             onEditNote = { editingNotePuzzle = game },
                             onExport = { onExportPuzzle(game) },
@@ -526,6 +529,22 @@ fun PuzzleListScreen(
     }
 
     // --- DIALOGS ---
+
+    // Puzzle Details Dialog
+    detailsPuzzle?.let { game ->
+        PuzzleDetailsDialog(
+            game = game,
+            folderName = folderName,
+            title = "Puzzle #${game.id}",
+            elapsedSeconds = game.playingDuration / 1000L,
+            isActivelyPlaying = false,
+            onDismiss = { detailsPuzzle = null },
+            onEditNote = {
+                detailsPuzzle = null
+                editingNotePuzzle = game
+            }
+        )
+    }
 
     // Edit User Note Dialog
     editingNotePuzzle?.let { game ->
@@ -695,6 +714,7 @@ private fun PuzzleRow(
     showTime: Boolean = true,
     showMistakes: Boolean = true,
     onClick: () -> Unit,
+    onShowDetails: () -> Unit = {},
     onEdit: () -> Unit = {},
     onEditNote: () -> Unit = {},
     onExport: () -> Unit = {},
@@ -825,8 +845,15 @@ private fun PuzzleRow(
                     DropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
-                        modifier = Modifier.heightIn(max = 280.dp)
+                        modifier = Modifier.heightIn(max = 320.dp)
                     ) {
+                        DropdownMenuItem(
+                            text = { Text("ℹ️  Puzzle Details") },
+                            onClick = {
+                                showMenu = false
+                                onShowDetails()
+                            }
+                        )
                         DropdownMenuItem(
                             text = { Text("⭐  Difficulty Rating Details") },
                             onClick = {

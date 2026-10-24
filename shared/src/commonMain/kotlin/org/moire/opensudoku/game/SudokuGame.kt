@@ -422,6 +422,12 @@ class SudokuGame {
 
 	fun usedSolver(): Boolean = isSolverUsed || (state == GAME_STATE_COMPLETED && playingDuration == 0L)
 
+	val givensCount: Int
+		get() = (0..8).sumOf { r -> (0..8).count { c -> !board.getCell(r, c).isEditable } }
+
+	val inputtedCellsCount: Int
+		get() = (0..8).sumOf { r -> (0..8).count { c -> board.getCell(r, c).isEditable && board.getCell(r, c).value != 0 } }
+
 	/**
 	 * Solves puzzle and fills in correct value for selected cell
 	 */

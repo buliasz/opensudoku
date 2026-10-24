@@ -73,6 +73,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.ui.dialog.PuzzleDetailsDialog
 import org.moire.opensudoku.game.getTimestamp
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.suid.SuidGenerator3F
@@ -311,7 +312,7 @@ fun OpenSudokuPlayScreen(
                                 )
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("ℹ️  Puzzle Info") },
+                                    text = { Text("ℹ️  Puzzle Details") },
                                     onClick = {
                                         showOptionsMenu = false
                                         showInfoDialog = true
@@ -1118,124 +1119,18 @@ fun OpenSudokuPlayScreen(
             }
         }
 
-        // Puzzle Info Dialog
+        // Puzzle Details Dialog
         if (showInfoDialog) {
-            val totalSeconds = gameState.elapsedSeconds
-            val minutes = totalSeconds / 60
-            val seconds = totalSeconds % 60
-            val formattedTime = "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-            val givens = gameState.givensCount
-            val completed = gameState.inputtedCellsCount
-            val totalToFill = 81 - givens
-            val progressPercent = if (totalToFill > 0) {
-                ((completed * 100) / totalToFill).coerceIn(0, 100)
-            } else 0
-            val suid = remember(gameState.game.id, gameState.game.suid) {
-                gameState.game.suid?.takeIf { it.isNotBlank() } ?: run {
-                    val encoded = SuidGenerator3F().encode(gameState.game.board)
-                    if (encoded.isNotEmpty()) {
-                        gameState.game.suid = encoded
-                        encoded
-                    } else null
-                }
-            }
-            var suidCopied by remember { mutableStateOf(false) }
-
-            LaunchedEffect(suidCopied) {
-                if (suidCopied) {
-                    delay(1500L)
-                    suidCopied = false
-                }
-            }
-
-            AlertDialog(
-                onDismissRequest = { showInfoDialog = false },
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = "ℹ️ ", fontSize = 20.sp)
-                        Text(text = gameState.title, fontWeight = FontWeight.Bold)
-                    }
-                },
-                text = {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        InfoRow(label = "Folder", value = gameState.folderName.ifBlank { "Unfiled" })
-                        InfoRow(
-                            label = "Status",
-                            value = when {
-                                gameState.isCompleted && gameState.game.usedSolver() -> "Solved (Solver) ⚡"
-                                gameState.isCompleted -> "Solved 🎉"
-                                gameState.game.usedSolver() -> "In Progress (Solver) ⚡"
-                                gameState.isPaused -> "Paused ⏸"
-                                completed > 0 -> "In Progress"
-                                else -> "Not Started"
-                            }
-                        )
-                        InfoRow(
-                            label = "Playing Time",
-                            value = if (gameState.game.usedSolver()) "Solver used ⚡" else formattedTime
-                        )
-                        InfoRow(label = "Givens / Clues", value = "$givens")
-                        InfoRow(label = "Cells Completed", value = "$completed ($progressPercent% done)")
-                        InfoRow(label = "Mistakes", value = "${gameState.mistakesCount ?: 0}")
-                        InfoRow(label = "Hints Used", value = "${gameState.game.hintUsage ?: 0}")
-                        if (gameState.hasCheckpoint) {
-                            InfoRow(label = "Checkpoint", value = "Active 🔖")
-                        }
-                        if (gameState.game.ratingLevel > 0) {
-                            val levelEnum = StrategyLevelIds.getStrategyLevel(gameState.game.ratingLevel)
-                            InfoRow(
-                                label = "Difficulty Rating",
-                                value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${gameState.game.ratingValue})"
-                            )
-                        }
-                        InfoRow(
-                            label = "SUID",
-                            value = if (suidCopied) "✓ Copied" else (suid ?: "N/A"),
-                            onClick = if (!suid.isNullOrBlank()) {
-                                {
-                                    clipboardManager.setText(AnnotatedString("SUID:$suid"))
-                                    suidCopied = true
-                                }
-                            } else null
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text("Note:", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                            Text(
-                                text = if (gameState.game.userNote.isNotBlank()) "✏️ Edit" else "+ Add Note",
-                                fontSize = 12.sp,
-                                color = colors.activeModeBackground,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .clickable {
-                                        showInfoDialog = false
-                                        showEditNoteDialog = true
-                                    }
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                        if (gameState.game.userNote.isNotBlank()) {
-                            Text(
-                                gameState.game.userNote,
-                                fontSize = 13.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.8f)
-                            )
-                        }
-                    }
-                },
-                confirmButton = {
-                    TextButton(onClick = { showInfoDialog = false }) {
-                        Text("Close", fontWeight = FontWeight.Bold)
-                    }
-                }
+            PuzzleDetailsDialog(
+                game = gameState.game,
+                folderName = gameState.folderName,
+                title = gameState.title,
+                elapsedSeconds = gameState.elapsedSeconds,
+                isActivelyPlaying = true,
+                isPaused = gameState.isPaused,
+                hasCheckpoint = gameState.hasCheckpoint,
+                onDismiss = { showInfoDialog = false },
+                onEditNote = { showEditNoteDialog = true }
             )
         }
 
@@ -1333,44 +1228,6 @@ fun OpenSudokuPlayScreen(
                 }
             )
         }
-    }
-}
-
-@Composable
-private fun InfoRow(
-    label: String,
-    value: String,
-    onClick: (() -> Unit)? = null
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (onClick != null) {
-                    Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .clickable(onClick = onClick)
-                        .padding(vertical = 2.dp)
-                } else {
-                    Modifier
-                }
-            ),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            fontSize = 13.sp,
-            color = LocalSudokuColors.current.keypadButtonContent.copy(alpha = 0.7f)
-        )
-        Text(
-            text = value,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            color = LocalSudokuColors.current.textGivenValue,
-            textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f, fill = false).padding(start = 8.dp)
-        )
     }
 }
 
