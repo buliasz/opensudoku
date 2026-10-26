@@ -70,4 +70,55 @@ class SudokuBoardSerializationTest {
         SudokuBoard.getDataVersion("short") shouldBe -2
         SudokuBoard.getDataVersion("version: unknown\n...") shouldBe -2
     }
+
+    @Test
+    fun `should deserialize historical board versions 1 2 3 4`() {
+        val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val board = SudokuBoard.fromString(puzzle, false)
+
+        // Version 1
+        val sb1 = StringBuilder("version: 1\n")
+        board.cells.forEach { row ->
+            row.forEach { cell ->
+                sb1.append(cell.value).append("|0|").append(if (cell.isEditable) "1" else "0").append("|")
+            }
+        }
+        val (b1, v1) = SudokuBoard.deserialize(sb1.toString(), false)
+        v1 shouldBe SudokuBoard.DATA_VERSION_1
+        b1.getCell(0, 0).value shouldBe 5
+        b1.getCell(0, 0).isEditable.shouldBeFalse()
+
+        // Version 2
+        val sb2 = StringBuilder("version: 2\n")
+        board.cells.forEach { row ->
+            row.forEach { cell ->
+                sb2.append(cell.value).append("|0|").append(if (cell.isEditable) "1" else "0").append("|")
+            }
+        }
+        val (b2, v2) = SudokuBoard.deserialize(sb2.toString(), false)
+        v2 shouldBe SudokuBoard.DATA_VERSION_2
+        b2.getCell(0, 0).value shouldBe 5
+
+        // Version 3
+        val sb3 = StringBuilder("version: 3\n")
+        board.cells.forEach { row ->
+            row.forEach { cell ->
+                sb3.append(cell.value).append("|0|").append(if (cell.isEditable) "1" else "0").append("|")
+            }
+        }
+        val (b3, v3) = SudokuBoard.deserialize(sb3.toString(), false)
+        v3 shouldBe SudokuBoard.DATA_VERSION_3
+        b3.getCell(0, 0).value shouldBe 5
+
+        // Version 4
+        val sb4 = StringBuilder("version: 4\n")
+        board.cells.forEach { row ->
+            row.forEach { cell ->
+                sb4.append(cell.value).append("|0|0|").append(if (cell.isEditable) "1" else "0").append("|")
+            }
+        }
+        val (b4, v4) = SudokuBoard.deserialize(sb4.toString(), false)
+        v4 shouldBe SudokuBoard.DATA_VERSION_4
+        b4.getCell(0, 0).value shouldBe 5
+    }
 }

@@ -67,6 +67,7 @@ class SudokuImportExportTest {
         parsed shouldHaveSize 1
         parsed[0].folderName shouldBe "Challenging Puzzles"
         parsed[0].userNote shouldBe "Test Note & Special <Chars>"
+        parsed[0].originalValues shouldBe sampleSdm1
         parsed[0].board.originalValues shouldBe sampleSdm1
     }
 
@@ -307,5 +308,99 @@ class SudokuImportExportTest {
         val timestamp = org.moire.opensudoku.game.getTimestamp()
         val regex = Regex("""^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}$""")
         (regex.matches(timestamp)) shouldBe true
+    }
+
+    @Test
+    fun parseLegacyV1XmlWithChildTags() {
+        val legacyV1Xml = """
+            <opensudoku>
+                <name>Legacy Easy Folder</name>
+                <created>2009-05-15</created>
+                <game data="$sampleSdm1" note="Legacy Note 1" />
+                <game data="$sampleSdm2" note="Legacy Note 2" />
+            </opensudoku>
+        """.trimIndent()
+
+        val parsed = SudokuImportExport.parse(legacyV1Xml)
+        parsed shouldHaveSize 2
+        parsed[0].folderName shouldBe "Legacy Easy Folder"
+        parsed[0].userNote shouldBe "Legacy Note 1"
+        parsed[0].created shouldBe 1242345600000L
+        parsed[0].originalValues shouldBe sampleSdm1
+
+        parsed[1].folderName shouldBe "Legacy Easy Folder"
+        parsed[1].userNote shouldBe "Legacy Note 2"
+        parsed[1].created shouldBe 1242345600000L
+        parsed[1].originalValues shouldBe sampleSdm2
+    }
+
+    @Test
+    fun parseCreatedTimestampTest() {
+        SudokuImportExport.parseCreatedTimestamp("2009-05-15") shouldBe 1242345600000L
+        SudokuImportExport.parseCreatedTimestamp("1242345600000") shouldBe 1242345600000L
+        SudokuImportExport.parseCreatedTimestamp("1242345600") shouldBe 1242345600000L
+        SudokuImportExport.parseCreatedTimestamp("") shouldBe null
+    }
+
+    @Test
+    fun parseOpenSudokuV2Xml() {
+        val v2Xml = """
+            <opensudoku version="2">
+                <folder name="Medium Puzzles v2" created="1250000000000">
+                    <game data="$sampleSdm1" state="1" time="120000" created="1250000001000" last_played="1250000002000" note="v2 Note 1" />
+                    <game data="$sampleSdm2" state="0" time="0" created="1250000003000" last_played="0" note="v2 Note 2" />
+                </folder>
+            </opensudoku>
+        """.trimIndent()
+
+        val parsed = SudokuImportExport.parse(v2Xml)
+        parsed shouldHaveSize 2
+        parsed[0].folderName shouldBe "Medium Puzzles v2"
+        parsed[0].userNote shouldBe "v2 Note 1"
+        parsed[0].created shouldBe 1250000001000L
+        parsed[0].lastPlayed shouldBe 1250000002000L
+        parsed[0].state shouldBe 1
+        parsed[0].time shouldBe 120000L
+        parsed[0].originalValues shouldBe sampleSdm1
+
+        parsed[1].folderName shouldBe "Medium Puzzles v2"
+        parsed[1].userNote shouldBe "v2 Note 2"
+        parsed[1].created shouldBe 1250000003000L
+        parsed[1].originalValues shouldBe sampleSdm2
+    }
+
+    @Test
+    fun exportAndImportSuidFormat() {
+        val uniquePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val (board, _) = SudokuBoard.deserialize(uniquePuzzle, false)
+        val game = SudokuGame(board).apply {
+            // Simulate user playing the puzzle: enter values into empty cells
+            setCellValue(this.board.getCell(0, 2), 4, false)
+            setCellValue(this.board.getCell(0, 3), 1, false)
+            playingDuration = 120L
+            userNote = "In progress note"
+        }
+
+        // Export to SUID
+        val suid = SuidGenerator3F().encode(game.board)
+        val exportedSuidText = "SUID:$suid"
+
+        // Import SUID
+        val parsed = SudokuImportExport.parse(exportedSuidText)
+        parsed shouldHaveSize 1
+
+        val importedPuzzle = parsed[0]
+        importedPuzzle.suid shouldBe suid
+        importedPuzzle.board.originalValues shouldBe uniquePuzzle
+
+        // Verify that imported puzzle has NO user-inputted values (only initial starting clues)
+        importedPuzzle.board.getCell(0, 2).value shouldBe 0
+        importedPuzzle.board.getCell(0, 2).isEditable shouldBe true
+        importedPuzzle.board.getCell(0, 3).value shouldBe 0
+        importedPuzzle.board.getCell(0, 3).isEditable shouldBe true
+
+        // Verify starting clue cell (0, 0) remains 5
+        importedPuzzle.board.getCell(0, 0).value shouldBe 5
+        importedPuzzle.board.getCell(0, 0).isEditable shouldBe false
     }
 }

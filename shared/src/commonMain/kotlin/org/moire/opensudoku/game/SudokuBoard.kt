@@ -439,9 +439,8 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		 * Marks are stored as an array of numbers
 		 */
 		var DATA_VERSION_1 = 1
-
-		private var DATA_VERSION_2 = 2
-		private var DATA_VERSION_3 = 3
+		var DATA_VERSION_2 = 2
+		var DATA_VERSION_3 = 3
 
 		/**
 		 * Primary marks added
