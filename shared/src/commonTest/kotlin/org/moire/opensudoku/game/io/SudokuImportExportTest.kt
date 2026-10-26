@@ -403,4 +403,29 @@ class SudokuImportExportTest {
         importedPuzzle.board.getCell(0, 0).value shouldBe 5
         importedPuzzle.board.getCell(0, 0).isEditable shouldBe false
     }
+
+    @Test
+    fun toSudokuGamePreservesCommandStackTest() {
+        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val game = SudokuGame(board).apply {
+            folderId = 10L
+            userNote = "Command stack test"
+            // Perform a manual move on an editable (empty) cell
+            setCellValue(this.board.getCell(0, 0), 4, true)
+        }
+
+        // Export to XML
+        val xml = SudokuImportExport.exportToXml("In Progress Folder", listOf(game))
+        val parsed = SudokuImportExport.parse(xml)
+        parsed shouldHaveSize 1
+        (parsed[0].commandStack.isNullOrEmpty()) shouldBe false
+
+        // Convert ParsedPuzzle to SudokuGame via toSudokuGame
+        val restoredGame = parsed[0].toSudokuGame(targetFolderId = 10L)
+        restoredGame.hasSomethingToUndo() shouldBe true
+
+        // Undo the move on the restored SudokuGame
+        restoredGame.undo()
+        restoredGame.board.getCell(0, 0).value shouldBe 0
+    }
 }
