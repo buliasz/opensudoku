@@ -97,7 +97,14 @@ data class ParsedPuzzle(
     )
 
     fun toSudokuGame(targetFolderId: Long): SudokuGame {
-        return SudokuGame(board).apply {
+        val cd = cellsData ?: board.serialize()
+        val dataVer = SudokuBoard.getDataVersion(cd).let { if (it < 0) SudokuBoard.DATA_VERSION_5 else it }
+        return SudokuGame(
+            boardProvider = { board to dataVer },
+            serializedCommandStack = commandStack,
+            rawCellsData = cd,
+            rawOriginalValues = originalValues
+        ).apply {
             this.folderId = targetFolderId
             this.created = this@ParsedPuzzle.created
             this.state = this@ParsedPuzzle.state
@@ -504,6 +511,8 @@ object SudokuImportExport {
             .append("""" last_played="""").append(game.lastPlayed.toString())
             .append("""" cells_data="""")
         game.appendSerializedBoardForExport(out)
+        out.append("""" command_stack="""")
+        appendXmlEscaped(out, game.commandStack.serialize())
         out.append("""" user_note="""")
         appendXmlEscaped(out, game.userNote)
         out.append("""" rating_version="""").append(game.ratingVersion.toString())
