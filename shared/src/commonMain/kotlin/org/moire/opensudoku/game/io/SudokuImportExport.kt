@@ -121,6 +121,8 @@ object SudokuImportExport {
     private val attributeRegex = Regex("""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
     private val folderTagRegex = Regex("""(?s)<folder\s+([^>]*?)>(.*?)</folder>""")
     private val standaloneGameTagRegex = Regex("""(?s)<game\s+([^>]*?)(?:/>|>(.*?)</game>)""")
+    private val nameTagRegex = Regex("""(?s)<name\s*>(.*?)</name\s*>""")
+    private val createdTagRegex = Regex("""(?s)<created\s*>(.*?)</created\s*>""")
 
     /**
      * Parses puzzles from input text.
@@ -171,11 +173,15 @@ object SudokuImportExport {
                 }
             }
         } else {
-            // Standalone game elements without enclosing folder
+            // Standalone game elements or legacy OpenSudoku v1 XML without enclosing <folder> tags
+            val legacyFolderName = nameTagRegex.find(xml)?.groupValues?.get(1)?.trim()?.let { unescapeXml(it) }?.ifBlank { null }
+            val legacyCreatedRaw = createdTagRegex.find(xml)?.groupValues?.get(1)?.trim()
+            val legacyCreated = legacyCreatedRaw?.let { parseCreatedTimestamp(it) }
+
             val gameMatches = standaloneGameTagRegex.findAll(xml)
             for (gameMatch in gameMatches) {
                 val gameAttrs = parseAttributes(gameMatch.groupValues[1])
-                val parsed = createParsedPuzzleFromAttributes(gameAttrs, null)
+                val parsed = createParsedPuzzleFromAttributes(gameAttrs, legacyFolderName, legacyCreated)
                 if (parsed != null) {
                     results.add(parsed)
                 }
@@ -205,7 +211,46 @@ object SudokuImportExport {
             .replace("&amp;", "&")
     }
 
-    private fun createParsedPuzzleFromAttributes(attrs: Map<String, String>, folderName: String?): ParsedPuzzle? {
+    fun parseCreatedTimestamp(raw: String): Long? {
+        val clean = raw.trim()
+        if (clean.isEmpty()) return null
+
+        clean.toLongOrNull()?.let { num ->
+            return if (num < 10_000_000_000L) num * 1000L else num
+        }
+
+        val isoRegex = Regex("""^(\d{4})-(\d{2})-(\d{2})""")
+        val match = isoRegex.find(clean)
+        if (match != null) {
+            val year = match.groupValues[1].toIntOrNull() ?: return null
+            val month = match.groupValues[2].toIntOrNull() ?: return null
+            val day = match.groupValues[3].toIntOrNull() ?: return null
+            return epochMillisFromDate(year, month, day)
+        }
+
+        return null
+    }
+
+    private fun epochMillisFromDate(year: Int, month: Int, day: Int): Long {
+        var y = year
+        var m = month
+        if (m <= 2) {
+            y -= 1
+            m += 12
+        }
+        val era = y / 400
+        val yoe = y - era * 400
+        val doy = (153 * (m - 3) + 2) / 5 + day - 1
+        val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+        val days = era * 146097L + doe - 719468L
+        return days * 86400_000L
+    }
+
+    private fun createParsedPuzzleFromAttributes(
+        attrs: Map<String, String>,
+        folderName: String?,
+        defaultCreated: Long? = null
+    ): ParsedPuzzle? {
         val cellsData = attrs["cells_data"] ?: attrs["data"] ?: return null
         val resolvedFolderName = folderName?.ifBlank { null }
             ?: attrs["folder"]?.ifBlank { null }
@@ -216,21 +261,25 @@ object SudokuImportExport {
             originalValues
         } else {
             try {
-                SudokuBoard.fromString(cellsData, false).originalValues
+                val (deserializedBoard, _) = SudokuBoard.deserialize(cellsData, false)
+                deserializedBoard.originalValues
             } catch (_: Exception) {
                 try {
-                    val (deserializedBoard, _) = SudokuBoard.deserialize(cellsData, false)
-                    deserializedBoard.originalValues
+                    SudokuBoard.fromString(cellsData, false).originalValues
                 } catch (_: Exception) {
                     return null
                 }
             }
         }
 
+        val createdAttr = attrs["created"]?.let { parseCreatedTimestamp(it) }
+            ?: defaultCreated
+            ?: currentTimeMillis()
+
         return ParsedPuzzle(
             folderName = resolvedFolderName,
             originalValues = orig,
-            created = attrs["created"]?.toLongOrNull() ?: currentTimeMillis(),
+            created = createdAttr,
             state = attrs["state"]?.toIntOrNull() ?: SudokuGame.GAME_STATE_NOT_STARTED,
             time = attrs["time"]?.toLongOrNull() ?: 0L,
             mistakeCounter = attrs["mistake_counter"]?.toIntOrNull(),
@@ -238,7 +287,7 @@ object SudokuImportExport {
             lastPlayed = attrs["last_played"]?.toLongOrNull() ?: 0L,
             cellsData = cellsData,
             commandStack = attrs["command_stack"],
-            userNote = attrs["user_note"] ?: "",
+            userNote = attrs["user_note"] ?: attrs["note"] ?: "",
             ratingLevel = attrs["rating_level"]?.toIntOrNull() ?: 0,
             ratingValue = attrs["rating_value"]?.toIntOrNull() ?: 0,
             suid = attrs["suid"],
