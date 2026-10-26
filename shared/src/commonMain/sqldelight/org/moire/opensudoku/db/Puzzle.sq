@@ -44,11 +44,19 @@ SELECT original_values FROM puzzles WHERE folder_id = :folderId;
 selectAllOriginalValues:
 SELECT original_values FROM puzzles;
 
+selectAllOriginalValuesDistinct:
+SELECT DISTINCT original_values FROM puzzles;
+
 selectAllSummariesForImport:
 SELECT _id, folder_id, original_values, state, last_played FROM puzzles;
 
 selectFolderSummariesForImport:
 SELECT _id, folder_id, original_values, state, last_played FROM puzzles WHERE folder_id = :folderId;
+
+selectPuzzleSummariesForImport:
+SELECT _id, folder_id, original_values, state, last_played
+  FROM puzzles
+  WHERE folder_id = :folderId AND original_values = :originalValues AND created = :created;
 
 countPuzzlesByStateForFolder:
 SELECT state, COUNT(*) AS count FROM puzzles WHERE folder_id = :folderId GROUP BY state;

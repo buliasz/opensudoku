@@ -315,6 +315,9 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             map
         } else null
 
+		// create a unique list with original values from all puzzles
+		val allOriginalValues = puzzleQueries.selectAllOriginalValuesDistinct().executeAsList().toMutableList()
+
         val existingByFolder = mutableMapOf<Long, MutableMap<String, ExistingPuzzleSummary>>()
         fun getFolderEntries(fId: Long): MutableMap<String, ExistingPuzzleSummary> {
             return existingByFolder.getOrPut(fId) {
@@ -353,9 +356,11 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
 
                     when (importStrategy) {
                         ImportStrategy.NO_DUPLICATES -> {
-                            val existing = existingAll!![orig]
-                            if (existing == null) {
-                                val destFolderId = resolveFolderIdOnDemand(puzzle)
+							println("List $allOriginalValues")
+							val existing = allOriginalValues.contains(orig)
+							println("Orig $orig")
+							if (!existing) {
+								val destFolderId = resolveFolderIdOnDemand(puzzle)
                                 affectedFolders.add(destFolderId)
                                 puzzleQueries.insertPuzzle(
                                     folder_id = destFolderId,
@@ -377,21 +382,38 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     rating_version = puzzle.ratingVersion.toLong(),
                                     is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L
                                 )
-                                val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
-                                existingAll[orig] = ExistingPuzzleSummary(insertedId, destFolderId, puzzle.state, puzzle.lastPlayed)
+                                //val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
+								allOriginalValues.add(orig)
                                 imported++
                             } else {
-                                val shouldUpdate = if (existing.state == SudokuGame.GAME_STATE_NOT_STARTED && puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
-                                    true
-                                } else if (existing.state != SudokuGame.GAME_STATE_NOT_STARTED && puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
-                                    puzzle.lastPlayed > existing.lastPlayed
-                                } else {
-                                    false
-                                }
-
+								// get destination
+								val destFolderId = resolveFolderIdOnDemand(puzzle)
+								// read puzzle with pseudo key
+								val puzzleSummaries =
+									puzzleQueries.selectPuzzleSummariesForImport(
+										destFolderId,
+										orig,
+										puzzle.created ).executeAsList()
+								// only one found?
+								println("X $destFolderId ${puzzle.created} $orig")
+								println("y $puzzleSummaries")
+								var shouldUpdate = puzzleSummaries.size == 1
+								// if update allowed?
+								if (shouldUpdate) {
+									if (puzzleSummaries.first().state == SudokuGame.GAME_STATE_COMPLETED.toLong()) {
+										// no update if local puzzle is completed
+										shouldUpdate = false
+									} else {
+										if (puzzleSummaries.first().last_played > puzzle.lastPlayed) {
+											// no update if local last played is higher
+											shouldUpdate = false
+										}
+									}
+								}
+								// update
                                 if (shouldUpdate) {
                                     puzzleQueries.updatePuzzle(
-                                        folder_id = existing.folderId,
+                                        folder_id = puzzleSummaries.first().folder_id,
                                         created = puzzle.created,
                                         state = puzzle.state.toLong(),
                                         time = puzzle.time,
@@ -409,10 +431,9 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                         rating_strategies = puzzle.ratingStrategies,
                                         rating_version = puzzle.ratingVersion.toLong(),
                                         is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L,
-                                        id = existing.id
+                                        id = puzzleSummaries.first()._id
                                     )
-                                    existingAll[orig] = ExistingPuzzleSummary(existing.id, existing.folderId, puzzle.state, puzzle.lastPlayed)
-                                    affectedFolders.add(existing.folderId)
+                                    affectedFolders.add(destFolderId)
                                     updated++
                                 } else {
                                     duplicates++
