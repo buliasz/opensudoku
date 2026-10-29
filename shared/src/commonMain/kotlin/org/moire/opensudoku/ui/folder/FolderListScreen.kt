@@ -116,6 +116,9 @@ fun FolderListScreen(
             }
             FolderSortOption.PUZZLES_COUNT_DESC -> folders.sortedByDescending { it.puzzleCount }
             FolderSortOption.DATE_CREATED_DESC -> folders.sortedByDescending { it.created }
+            FolderSortOption.DATE_CREATED_ASC -> folders.sortedBy { it.created }
+            FolderSortOption.ID_ASC -> folders.sortedBy { it.id }
+            FolderSortOption.ID_DESC -> folders.sortedByDescending { it.id }
         }
     }
 

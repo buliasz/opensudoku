@@ -120,7 +120,10 @@ enum class FolderSortOption {
     NAME_DESC,
     PROGRESS_DESC,
     PUZZLES_COUNT_DESC,
-    DATE_CREATED_DESC;
+    DATE_CREATED_DESC,
+    DATE_CREATED_ASC,
+    ID_ASC,
+    ID_DESC;
 
     companion object {
         fun fromName(name: String?): FolderSortOption {
@@ -145,11 +148,14 @@ enum class PuzzleStatusFilter {
 enum class PuzzleSortOption {
     NUMBER_ASC,
     NUMBER_DESC,
+    CREATED_ASC,
+    CREATED_DESC,
     TIME_ASC,
     TIME_DESC,
     STATUS_SOLVED_FIRST,
     STATUS_UNSOLVED_FIRST,
     LAST_PLAYED_DESC,
+    LAST_PLAYED_ASC,
     RATING_DESC,
     RATING_ASC;
 
@@ -159,4 +165,3 @@ enum class PuzzleSortOption {
         }
     }
 }
-
