@@ -28,7 +28,13 @@ fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
     val serializedData = if (isEditMode) original_values else if (!cells_data.isNullOrEmpty()) cells_data else original_values
     val cmdStack = if (isEditMode) null else command_stack
     return SudokuGame(
-        boardProvider = { SudokuBoard.deserialize(serializedData, isEditMode) },
+        boardProvider = {
+            try {
+                SudokuBoard.deserialize(serializedData, isEditMode)
+            } catch (_: Exception) {
+                SudokuBoard.fromString(original_values, isEditMode) to SudokuBoard.DATA_VERSION_PLAIN
+            }
+        },
         serializedCommandStack = cmdStack,
         rawCellsData = if (isEditMode) null else cells_data,
         rawOriginalValues = original_values

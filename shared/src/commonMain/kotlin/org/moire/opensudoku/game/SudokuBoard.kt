@@ -485,20 +485,33 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 		 * earlier.
 		 */
 		fun deserialize(data: String, isEditMode: Boolean): Pair<SudokuBoard, Int> {
-			val lines = data.split("\n".toRegex())
+			val normalizedData = data
+				.replace("&#10;", "\n")
+				.replace("&#x0A;", "\n")
+				.replace("&#x0a;", "\n")
+				.replace("&#13;", "\r")
+				.replace("&#x0D;", "\r")
+				.replace("&#x0d;", "\r")
+				.replace("\r\n", "\n")
+				.replace("\r", "\n")
+			val lines = normalizedData.split("\n".toRegex())
 				.dropLastWhile(String::isEmpty)
 				.toTypedArray()
 			require(lines.isNotEmpty()) { "Cannot deserialize Sudoku, data corrupted." }
 			val line = lines[0]
 			return if (line.startsWith("version:")) {
-				val kv = line.split(":".toRegex())
-					.dropLastWhile(String::isEmpty)
-					.toTypedArray()
-				val version = kv[1].trim { it <= ' ' }.toInt()
-				val tokenizer = StringTokenizer(lines[1], "|")
-				deserialize(tokenizer, version, isEditMode) to version
+				try {
+					val kv = line.split(":".toRegex())
+						.dropLastWhile(String::isEmpty)
+						.toTypedArray()
+					val version = kv[1].trim { it <= ' ' }.toInt()
+					val tokenizer = StringTokenizer(lines[1], "|")
+					deserialize(tokenizer, version, isEditMode) to version
+				} catch (_: Exception) {
+					fromString(normalizedData, isEditMode) to DATA_VERSION_PLAIN
+				}
 			} else {
-				fromString(data, isEditMode) to DATA_VERSION_PLAIN
+				fromString(normalizedData, isEditMode) to DATA_VERSION_PLAIN
 			}
 		}
 
@@ -560,22 +573,31 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 			if (data == null) {
 				return -2
 			}
-			if (DATA_PATTERN_VERSION_PLAIN.matches(data)) {
+			val normalizedData = data
+				.replace("&#10;", "\n")
+				.replace("&#x0A;", "\n")
+				.replace("&#x0a;", "\n")
+				.replace("&#13;", "\r")
+				.replace("&#x0D;", "\r")
+				.replace("&#x0d;", "\r")
+				.replace("\r\n", "\n")
+				.replace("\r", "\n")
+			if (DATA_PATTERN_VERSION_PLAIN.matches(normalizedData)) {
 				return DATA_VERSION_PLAIN
 			}
-			if (DATA_PATTERN_VERSION_1.matches(data)) {
+			if (DATA_PATTERN_VERSION_1.matches(normalizedData)) {
 				return DATA_VERSION_1
 			}
-			if (DATA_PATTERN_VERSION_2.matches(data)) {
+			if (DATA_PATTERN_VERSION_2.matches(normalizedData)) {
 				return DATA_VERSION_2
 			}
-			if (DATA_PATTERN_VERSION_3.matches(data)) {
+			if (DATA_PATTERN_VERSION_3.matches(normalizedData)) {
 				return DATA_VERSION_3
 			}
-			if (DATA_PATTERN_VERSION_4.matches(data)) {
+			if (DATA_PATTERN_VERSION_4.matches(normalizedData)) {
 				return DATA_VERSION_4
 			}
-			if (DATA_PATTERN_VERSION_5.matches(data)) {
+			if (DATA_PATTERN_VERSION_5.matches(normalizedData)) {
 				return DATA_VERSION_5
 			}
 			return -2

@@ -26,9 +26,10 @@ enum class WrongValueHighlightMode {
 
     companion object {
         fun fromString(string: String?): WrongValueHighlightMode {
-            return when (string) {
-                "off" -> OFF
+            return when (string?.lowercase()) {
+                "off", "false" -> OFF
                 "direct" -> DIRECT
+                "indirect", "true" -> INDIRECT
                 else -> INDIRECT
             }
         }
@@ -44,9 +45,10 @@ enum class SameValueHighlightMode {
 
     companion object {
         fun fromString(string: String?): SameValueHighlightMode {
-            return when (string) {
+            return when (string?.lowercase()) {
                 "values" -> NUMBERS_AND_MARK_VALUES
                 "cells" -> NUMBERS_AND_MARK_CELLS
+                "off", "none", "false" -> NONE
                 else -> NUMBERS
             }
         }

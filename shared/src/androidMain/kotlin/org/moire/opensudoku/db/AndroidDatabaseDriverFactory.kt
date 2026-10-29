@@ -145,6 +145,7 @@ class AndroidDatabaseDriverFactory(
                     db.execSQL("UPDATE puzzles SET rating_value = 0 WHERE rating_value IS NULL;")
                     db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
                     db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
+                    db.execSQL("UPDATE folders SET created = 0 WHERE created IS NULL;")
 
                     // Ensure indexes exist
                     db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")

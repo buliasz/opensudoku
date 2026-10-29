@@ -97,7 +97,11 @@ class SudokuGame {
 					val cs = CommandStack(b)
 					cs.onEmptyChangeListener = onHasUndoChangedListener
 					if (!serializedCommandStack.isNullOrEmpty()) {
-						cs.deserialize(serializedCommandStack!!, dataVersion)
+						try {
+							cs.deserialize(serializedCommandStack!!, dataVersion)
+						} catch (_: Exception) {
+							cs.clean()
+						}
 					}
 					_commandStack = cs
 				}
