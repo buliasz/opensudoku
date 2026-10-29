@@ -106,7 +106,7 @@ const val COLOR_PREFERENCE_PREFIX_LIGHT = "custom_light_theme_color"
 const val COLOR_PREFERENCE_PREFIX_DARK = "custom_dark_theme_color"
 const val LEGACY_THEME_KEY = "theme"
 const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
-const val UI_MODE_KEY = "ui_mode_key"
+const val UI_MODE_KEY = "ui_mode"
 const val UI_MODE_SYSTEM = "system"
 const val UI_MODE_LIGHT = "light"
 const val UI_MODE_DARK = "dark"
@@ -125,6 +125,7 @@ class GameSettingsRepository(val settings: Settings) {
     }
 
     fun migrateLegacySettingsIfNeeded() {
+        migrateLegacySortSettingsIfNeeded()
         if (settings.hasKey(LEGACY_THEME_KEY)) {
             val legacyTheme = settings.getString(LEGACY_THEME_KEY, "")
             if (legacyTheme.isNotEmpty()) {
@@ -170,6 +171,35 @@ class GameSettingsRepository(val settings: Settings) {
                 }
             }
         }
+    }
+
+    private fun migrateLegacySortSettingsIfNeeded() {
+        if (!settings.hasKey(SORT_TYPE)) return
+
+        val legacySortType = settings.getInt(SORT_TYPE, 0)
+        val isAscending = settings.getBoolean(SORT_ORDER, false)
+
+        if (!settings.hasKey(FOLDER_SORT_OPTION)) {
+            folderSortOption = when (legacySortType) {
+                0 -> if (isAscending) FolderSortOption.NAME_ASC else FolderSortOption.NAME_DESC
+                1 -> if (isAscending) FolderSortOption.DATE_CREATED_ASC else FolderSortOption.DATE_CREATED_DESC
+                2 -> if (isAscending) FolderSortOption.ID_ASC else FolderSortOption.ID_DESC
+                else -> if (isAscending) FolderSortOption.NAME_ASC else FolderSortOption.NAME_DESC
+            }
+        }
+
+        if (!settings.hasKey(PUZZLE_SORT_OPTION)) {
+            puzzleSortOption = when (legacySortType) {
+                0 -> if (isAscending) PuzzleSortOption.CREATED_ASC else PuzzleSortOption.CREATED_DESC
+                1 -> if (isAscending) PuzzleSortOption.TIME_ASC else PuzzleSortOption.TIME_DESC
+                2 -> if (isAscending) PuzzleSortOption.LAST_PLAYED_ASC else PuzzleSortOption.LAST_PLAYED_DESC
+                3 -> if (isAscending) PuzzleSortOption.RATING_ASC else PuzzleSortOption.RATING_DESC
+                else -> if (isAscending) PuzzleSortOption.CREATED_ASC else PuzzleSortOption.CREATED_DESC
+            }
+        }
+
+        settings.remove(SORT_TYPE)
+        settings.remove(SORT_ORDER)
     }
 
     var schemaVersion: Int
@@ -300,7 +330,7 @@ class GameSettingsRepository(val settings: Settings) {
         set(value) = settings.putString(DOUBLE_MARKS_MODE_KEY, value.toPreferenceValue())
 
     var isBackgroundColorEnabled: Boolean
-        get() = settings.getBoolean(BACKGROUND_COLOR_ENABLED, true)
+        get() = settings.getBoolean(BACKGROUND_COLOR_ENABLED, false)
         set(value) = settings.putBoolean(BACKGROUND_COLOR_ENABLED, value)
 
     var isShowHints: Boolean

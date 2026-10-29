@@ -159,6 +159,8 @@ fun PuzzleListScreen(
         when (sortOption) {
             PuzzleSortOption.NUMBER_ASC -> filtered.sortedBy { it.id }
             PuzzleSortOption.NUMBER_DESC -> filtered.sortedByDescending { it.id }
+            PuzzleSortOption.CREATED_ASC -> filtered.sortedBy { it.created }
+            PuzzleSortOption.CREATED_DESC -> filtered.sortedByDescending { it.created }
             PuzzleSortOption.TIME_ASC -> filtered.sortedBy { it.playingDuration }
             PuzzleSortOption.TIME_DESC -> filtered.sortedByDescending { it.playingDuration }
             PuzzleSortOption.STATUS_SOLVED_FIRST -> filtered.sortedWith(
@@ -172,6 +174,7 @@ fun PuzzleListScreen(
                     .thenBy { it.id }
             )
             PuzzleSortOption.LAST_PLAYED_DESC -> filtered.sortedByDescending { it.lastPlayed }
+            PuzzleSortOption.LAST_PLAYED_ASC -> filtered.sortedBy { it.lastPlayed }
             PuzzleSortOption.RATING_DESC -> filtered.sortedWith(
                 compareByDescending<SudokuGame> { it.ratingLevel }
                     .thenByDescending { it.ratingValue }
