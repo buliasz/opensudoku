@@ -1,0 +1,14 @@
+Open Sudoku adalah gim Sudoku Sumber Terbuka.
+
+Fitur:
+	• Tanpa iklan
+	• Puzzle bisa diunduh dari web, diinput sendiri atau generate langsung dari halaman utama proyek
+	• Statistik gim (waktu bermain, kesalahan)
+	• Petunjuk dengan saran strategi yang beragam
+	• Impor ke dan ekspor dari fail
+	• Tema visual termasuk editor tema kustom
+	• Moda masukan yang beragam (numpad, popup, kibor dll.)
+	• Tanda pensil ganda
+…dan masih banyak yang lain.
+
+Informasi selengkapnya (termasuk cara melaporkan saran dan kendala) bisa dilihat di halaman utama proyek: http://opensudoku.moire.org.
