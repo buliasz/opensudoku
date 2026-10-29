@@ -172,7 +172,15 @@ object SudokuImportExport {
 
                 val gameMatches = standaloneGameTagRegex.findAll(folderContent)
                 for (gameMatch in gameMatches) {
-                    val gameAttrs = parseAttributes(gameMatch.groupValues[1])
+                    val gameAttrs = parseAttributes(gameMatch.groupValues[1]).toMutableMap()
+                    val childContent = gameMatch.groupValues[2].trim()
+                    if (childContent.isNotEmpty() && !gameAttrs.containsKey("cells_data") && !gameAttrs.containsKey("data")) {
+                        val dataTagMatch = Regex("""(?s)<data\s*>(.*?)</data\s*>""").find(childContent)
+                        val extractedData = dataTagMatch?.groupValues?.get(1)?.trim() ?: childContent
+                        if (extractedData.isNotBlank()) {
+                            gameAttrs["data"] = unescapeXml(extractedData)
+                        }
+                    }
                     val parsed = createParsedPuzzleFromAttributes(gameAttrs, folderName)
                     if (parsed != null) {
                         results.add(parsed)
@@ -187,7 +195,15 @@ object SudokuImportExport {
 
             val gameMatches = standaloneGameTagRegex.findAll(xml)
             for (gameMatch in gameMatches) {
-                val gameAttrs = parseAttributes(gameMatch.groupValues[1])
+                val gameAttrs = parseAttributes(gameMatch.groupValues[1]).toMutableMap()
+                val childContent = gameMatch.groupValues[2].trim()
+                if (childContent.isNotEmpty() && !gameAttrs.containsKey("cells_data") && !gameAttrs.containsKey("data")) {
+                    val dataTagMatch = Regex("""(?s)<data\s*>(.*?)</data\s*>""").find(childContent)
+                    val extractedData = dataTagMatch?.groupValues?.get(1)?.trim() ?: childContent
+                    if (extractedData.isNotBlank()) {
+                        gameAttrs["data"] = unescapeXml(extractedData)
+                    }
+                }
                 val parsed = createParsedPuzzleFromAttributes(gameAttrs, legacyFolderName, legacyCreated)
                 if (parsed != null) {
                     results.add(parsed)
@@ -210,12 +226,28 @@ object SudokuImportExport {
         return map
     }
 
+    private val numericXmlEntityRegex = Regex("""&#(x[0-9a-fA-F]+|\d+);""")
+
     private fun unescapeXml(str: String): String {
-        return str.replace("&quot;", "\"")
+        val named = str.replace("&quot;", "\"")
             .replace("&apos;", "'")
             .replace("&lt;", "<")
             .replace("&gt;", ">")
             .replace("&amp;", "&")
+
+        return numericXmlEntityRegex.replace(named) { matchResult ->
+            val rawValue = matchResult.groupValues[1]
+            try {
+                val codePoint = if (rawValue.startsWith("x", ignoreCase = true)) {
+                    rawValue.substring(1).toInt(16)
+                } else {
+                    rawValue.toInt(10)
+                }
+                codePoint.toChar().toString()
+            } catch (_: Exception) {
+                matchResult.value
+            }
+        }
     }
 
     fun parseCreatedTimestamp(raw: String): Long? {
@@ -510,7 +542,7 @@ object SudokuImportExport {
             .append("""" hint_usage="""").append((game.hintUsage ?: 0).toString())
             .append("""" last_played="""").append(game.lastPlayed.toString())
             .append("""" cells_data="""")
-        game.appendSerializedBoardForExport(out)
+        appendXmlEscaped(out, game.serializeBoardForExport())
         out.append("""" command_stack="""")
         appendXmlEscaped(out, game.commandStack.serialize())
         out.append("""" user_note="""")
@@ -544,6 +576,8 @@ object SudokuImportExport {
                 '>' -> out.append("&gt;")
                 '"' -> out.append("&quot;")
                 '\'' -> out.append("&apos;")
+                '\n' -> out.append("&#10;")
+                '\r' -> out.append("&#13;")
                 else -> out.append(ch)
             }
         }
