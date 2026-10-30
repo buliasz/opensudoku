@@ -304,19 +304,9 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             }
         }
 
-        val existingAll = if (importStrategy == ImportStrategy.NO_DUPLICATES) {
-            val map = mutableMapOf<String, ExistingPuzzleSummary>()
-            val all = puzzleQueries.selectAllSummariesForImport().executeAsList()
-            for (row in all) {
-                if (!map.containsKey(row.original_values)) {
-                    map[row.original_values] = ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt(), row.last_played)
-                }
-            }
-            map
-        } else null
-
 		// create a unique list with original values from all puzzles
-		val allOriginalValues = puzzleQueries.selectAllOriginalValuesDistinct().executeAsList().toMutableList()
+		val allOriginalValues =
+			puzzleQueries.selectAllOriginalValuesDistinct().executeAsList().toMutableList()
 
         val existingByFolder = mutableMapOf<Long, MutableMap<String, ExistingPuzzleSummary>>()
         fun getFolderEntries(fId: Long): MutableMap<String, ExistingPuzzleSummary> {
@@ -355,10 +345,16 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                     val orig = puzzle.originalValues
 
                     when (importStrategy) {
-                        ImportStrategy.NO_DUPLICATES -> {
-							println("List $allOriginalValues")
+
+						/** Import strategy NO_DUPLICATES
+						 * - create the puzzle only if the original values are not present
+						 *   in the database (in all folders)
+						 * - update the puzzle only the destination folder
+						 * - do not update completed puzzle
+						 * - do not update a puzzle with a higher last played
+						 */
+						ImportStrategy.NO_DUPLICATES -> {
 							val existing = allOriginalValues.contains(orig)
-							println("Orig $orig")
 							if (!existing) {
 								val destFolderId = resolveFolderIdOnDemand(puzzle)
                                 affectedFolders.add(destFolderId)
@@ -382,10 +378,10 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     rating_version = puzzle.ratingVersion.toLong(),
                                     is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L
                                 )
-                                //val insertedId = puzzleQueries.lastInsertRowId().executeAsOne()
 								allOriginalValues.add(orig)
                                 imported++
                             } else {
+								var shouldUpdate = false
 								// get destination
 								val destFolderId = resolveFolderIdOnDemand(puzzle)
 								// read puzzle with pseudo key
@@ -395,19 +391,17 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
 										orig,
 										puzzle.created ).executeAsList()
 								// only one found?
-								println("X $destFolderId ${puzzle.created} $orig")
-								println("y $puzzleSummaries")
-								var shouldUpdate = puzzleSummaries.size == 1
+								if (puzzleSummaries.size == 1) {
+									shouldUpdate = true
+								} else {
+									duplicates++
+								}
 								// if update allowed?
 								if (shouldUpdate) {
 									if (puzzleSummaries.first().state == SudokuGame.GAME_STATE_COMPLETED.toLong()) {
-										// no update if local puzzle is completed
 										shouldUpdate = false
-									} else {
-										if (puzzleSummaries.first().last_played > puzzle.lastPlayed) {
-											// no update if local last played is higher
-											shouldUpdate = false
-										}
+									} else if (puzzleSummaries.first().last_played > puzzle.lastPlayed) {
+										shouldUpdate = false
 									}
 								}
 								// update
@@ -435,8 +429,6 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     )
                                     affectedFolders.add(destFolderId)
                                     updated++
-                                } else {
-                                    duplicates++
                                 }
                             }
                         }
