@@ -490,8 +490,7 @@ public class SudokuListActivity extends ListActivity {
 
 			TextView label = null;
 
-			switch (view.getId()) {
-				case R.id.sudoku_board:
+			if (view.getId() == R.id.sudoku_board) {
 					String data = c.getString(columnIndex);
 					// TODO: still can be faster, I don't have to call initCollection and read notes
 					CellCollection cells = null;
@@ -506,8 +505,7 @@ public class SudokuListActivity extends ListActivity {
 					board.setReadOnly(true);
 					board.setFocusable(false);
 					((SudokuBoardView) view).setCells(cells);
-					break;
-				case R.id.state:
+			} else if (view.getId() == R.id.state) {
 					label = ((TextView) view);
 					String stateString = null;
 					switch (state) {
@@ -528,8 +526,7 @@ public class SudokuListActivity extends ListActivity {
 						label.setTextColor(Color.rgb(255, 255, 255));
 						//label.setTextColor(SudokuListActivity.this.getResources().getColor(R.));
 					}
-					break;
-				case R.id.time:
+			} else if (view.getId() == R.id.time) {
 					long time = c.getLong(columnIndex);
 					label = ((TextView) view);
 					String timeString = null;
@@ -545,8 +542,7 @@ public class SudokuListActivity extends ListActivity {
 					} else {
 						label.setTextColor(Color.rgb(255, 255, 255));
 					}
-					break;
-				case R.id.last_played:
+			} else if (view.getId() == R.id.last_played) {
 					long lastPlayed = c.getLong(columnIndex);
 					label = ((TextView) view);
 					String lastPlayedString = null;
@@ -557,8 +553,7 @@ public class SudokuListActivity extends ListActivity {
 					label.setVisibility(lastPlayedString == null ? View.GONE
 							: View.VISIBLE);
 					label.setText(lastPlayedString);
-					break;
-				case R.id.created:
+			} else if (view.getId() == R.id.created) {
 					long created = c.getLong(columnIndex);
 					label = ((TextView) view);
 					String createdString = null;
@@ -570,8 +565,7 @@ public class SudokuListActivity extends ListActivity {
 					label.setVisibility(createdString == null ? View.GONE
 							: View.VISIBLE);
 					label.setText(createdString);
-					break;
-				case R.id.note:
+			} else if (view.getId() == R.id.note) {
 					String note = c.getString(columnIndex);
 					label = ((TextView) view);
 					if (note == null || note.trim() == "") {
@@ -583,7 +577,6 @@ public class SudokuListActivity extends ListActivity {
 							.setVisibility((note == null || note.trim().equals("")) ? View.GONE
 									: View.VISIBLE);
 					label.setText(note);
-					break;
 			}
 
 			return true;
