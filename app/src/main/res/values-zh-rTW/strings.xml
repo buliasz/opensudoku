@@ -2,4 +2,6 @@
 <resources>
     <string name="app_name">開源數獨</string>
     <string name="scan_puzzle">掃描謎題</string>
+    <string name="edit"></string>
+    <string name="camera_initialization_failed"></string>
 </resources>
