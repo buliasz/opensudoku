@@ -21,7 +21,7 @@ alt="Get it on Google Play"
 height="80">](https://play.google.com/store/apps/details?id=org.moire.opensudoku)
 [<img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
 alt="Download on the App Store"
-height="80">](https://apps.apple.com/app/id6822969441)
+height="54">](https://apps.apple.com/app/id6822969441)
 
 ## Testing Pre-Release Versions
 
