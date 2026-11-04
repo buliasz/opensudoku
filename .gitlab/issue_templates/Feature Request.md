@@ -11,7 +11,7 @@ Include this section only if you consider that is relevant to this ticket,
 otherwise you may remove it.
 
 * **Open Sudoku**: *version of the app*
-* **Android version**: *Version of Android OS on the device*
+* **Operating System**: *iOS or Android version on the device*
 * **Device info**: *Device manufacturer, model*
 
 ## Additional notes
