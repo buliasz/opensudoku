@@ -1,0 +1,6 @@
+version: 1
+translation:
+  - name: Open Sudoku
+    file_format: android
+    source: shared/src/commonMain/composeResources/values/strings.xml
+    translation: shared/src/commonMain/composeResources/values-*/strings.xml
