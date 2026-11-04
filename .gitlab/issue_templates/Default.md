@@ -12,7 +12,7 @@ share here any logins and passwords!
 ## System information
 
 * **Open Sudoku version**: *version of the app*
-* **Android version**: *Version of Android OS on the device*
+* **Operating System**: *iOS or Android version on the device*
 * **Device info**: *Device manufacturer, model*
 
 ## Additional notes
