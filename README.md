@@ -16,12 +16,12 @@ height="80">](https://f-droid.org/packages/org.moire.opensudoku/)
 [<img src="https://opensudoku.moire.org/img/get-it-on-gitlab.png"
 alt="Get it on GitLab"
 height="80">](https://gitlab.com/opensudoku/opensudoku/-/releases)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
 alt="Get it on Google Play"
 height="80">](https://play.google.com/store/apps/details?id=org.moire.opensudoku)
-[<img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+[<img src="assets/get-it-on-appstore.png"
 alt="Download on the App Store"
-height="54">](https://apps.apple.com/app/id6822969441)
+height="80">](https://apps.apple.com/app/id6822969441)
 
 ## Testing Pre-Release Versions
 
