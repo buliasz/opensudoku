@@ -325,7 +325,7 @@
     <string name="sort_puzzles_by">Sort puzzles by</string>
     <string name="sort_creation_date">Creation date</string>
     <string name="sort_play_time">Play time</string>
-	<string name="sort_rating">Rating</string>
+    <string name="sort_rating">Rating</string>
     <string name="sort_last_played">Last played</string>
     <string name="sort_folders_by">Sort folders by</string>
     <string name="sort_folders_by_name">Name</string>
@@ -565,17 +565,17 @@
     <string name="hint_strategy_x_chain_candidate"> ⊞ Candidate ➠ %1$s</string>
     <string name="hint_strategy_x_chain_start"> ⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells"> ⊞ Cells ➠ %1$s</string>
-	<string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
-	<string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Type 1 (N4)</string>
-	<string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Type 2 (N5)</string>
-	<string name="hint_strategy_sue_de_coq_line"> ⊞ Line cell ➠ %1$s</string>
-	<string name="hint_strategy_sue_de_coq_block"> ⊞ Block cell ➠ %1$s</string>
-	<string name="hint_strategy_sue_de_coq_subset"> ⊞ Subset cells ➠ %1$s</string>
-	<string name="hint_strategy_sue_de_coq_extra_candidate"> ⊞ Extra candidate ➠ %1$s</string>
-	<string name="hint_strategy_level_basic">Basic</string>
-	<string name="hint_strategy_level_intermediate">Intermediate</string>
-	<string name="hint_strategy_level_advanced">Advanced</string>
-	<string name="hint_strategy_level_master">Master</string>
+    <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
+    <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Type 1 (N4)</string>
+    <string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Type 2 (N5)</string>
+    <string name="hint_strategy_sue_de_coq_line"> ⊞ Line cell ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_block"> ⊞ Block cell ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_subset"> ⊞ Subset cells ➠ %1$s</string>
+    <string name="hint_strategy_sue_de_coq_extra_candidate"> ⊞ Extra candidate ➠ %1$s</string>
+    <string name="hint_strategy_level_basic">Basic</string>
+    <string name="hint_strategy_level_intermediate">Intermediate</string>
+    <string name="hint_strategy_level_advanced">Advanced</string>
+    <string name="hint_strategy_level_master">Master</string>
     <string name="hint_strategy_dynamic_forcing_chain">Dynamic Forcing Chain</string>
     <string name="hint_strategy_dynamic_forcing_chain_hypothesis"> ⊞ Hypothesis ➠ %1$s = %2$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Forced move ➠ %1$s</string>
@@ -624,7 +624,7 @@
     <string name="changes_in_v4_7_0">- New Puzzle Rating feature [Rainer Popella]\n- New feature to select fonts for digits [Andras Porjesz]\n- New translation to Greek! [Michalis]\n- Bugfixes/improvements [Bart Uliasz]\n- Translations updates [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
     <string name="changes_in_v4_8_0">- New 'Puzzle info' option in game screen menu [Bart Uliasz]\n- New 'Experimental Functions' option in Settings [Bart Uliasz]\n- New puzzle scanning using camera experimental feature [Bart Uliasz, Nik Clayton]\n- New cell coloring experimental feature [Andras Porjesz]\n- New cell value overwrite confirmation [Bart Uliasz]\n- New 'Apply' button for hint function [Rainer Popella]\n- Added random puzzle folder info toast [Bart Uliasz]\n- Performance improvements by caching SUID and solutions [Bart Uliasz]\n- Fixed database stability issues [Bart Uliasz]\n- Bugfixes and stability improvements [Bart Uliasz, Rainer Popella]\n- Translations updates [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
     <string name="changes_in_v4_9_0">- Experimental Puzzle Scanning feature improvements (portrait scanning support, new 'Edit' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) [Bart Uliasz]\n- New 'with mistakes' and 'with hints' filter options [Bart Uliasz]\n- Improved primary color selection for custom themes [Bart Uliasz]\n- Full edge-to-edge support for all major screens [Bart Uliasz]\n- Updated targetSdk to 37 [Bart Uliasz]\n- Translations updates [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v5_0_0">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- Classic 5×3 virtual keypad layout with crisp vector icons [Bart Uliasz]\n- Native tactile haptics, completion sound chime, and non-modifiable clue dimming [Bart Uliasz]\n- Full suite of authentic light and dark color themes, including classic OpenSudoku teal palette [Bart Uliasz]\n- Pause overlay mask [Bart Uliasz]\n- Native document picker, file association (.opensudoku, .sdm), and multi-format puzzle export [Bart Uliasz]</string>
+    <string name="changes_in_v5_0_0">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- New tactile haptics and completion sound chime [Bart Uliasz]\n- Updated color themes support [Bart Uliasz]\n- Native document picker, file association (.opensudoku, .sdm) [Bart Uliasz]\n- Updated puzzle export [Bart Uliasz, Rainer Popella]</string>
     <string name="changes_in_v4_11_3">- Fix crash on 16 KB page size compatible devices [Bart Uliasz]</string>
     <string name="changes_in_v4_11_2">- Improvements to puzzle rating and strategy storage [Rainer Popella]\n- Translations updates [RainSlide]</string>
     <string name="changes_in_v4_11_1">- Edge-to-edge layout updates for Play Console requirements [Bart Uliasz]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
@@ -672,7 +672,6 @@
     <string name="editable_cells">Editable cells</string>
     <string name="camera_initialization_failed">Camera initialization failed!</string>
     <string name="suid_prefix">"SUID: "</string>
-
     <!-- Multiplatform UI Strings -->
     <string name="browse_puzzles">Browse Puzzles</string>
     <string name="browse_puzzles_subtitle">Browse and manage your puzzle folders</string>
