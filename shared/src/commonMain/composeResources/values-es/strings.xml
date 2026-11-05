@@ -133,7 +133,7 @@
     <string name="difficulty_easy">Fácil</string>
     <string name="show_number_totals">Mostrar totales</string>
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número en el teclado.</string>
-    <string name="what_is_new">Novedades</string>
+    <string name="what_is_new">Últimos cambios</string>
     <string name="enable_double_marks">Anotaciones dobles</string>
     <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y secundarias (esquina o posicional).</string>
     <string name="fill_in_valid_marks_summary">Habilitar el elemento del menú “Autorellenar anotaciones primarias” que permite que las anotaciones primarias se cubran de forma automática solamente con valores válidos.</string>
@@ -187,7 +187,7 @@
     <string name="theme_forest">Bosque</string>
     <string name="theme_amethyst">Amatista</string>
     <string name="theme_ruby">Rubí</string>
-    <string name="app_color_primary_title">Color primario de la aplicación</string>
+    <string name="app_color_primary_title">Color principal de la aplicación</string>
     <string name="app_color_primary_summary">Barra de estado, botones, tintado.</string>
     <string name="app_color_accent_title">Color de acento de la aplicación</string>
     <string name="app_color_accent_summary">Conmutadores y otros widgets.</string>
@@ -523,4 +523,18 @@
     <string name="changes_in_v4_6_0">- Nueva funcion de ordenamiento de carpetas [Rainer Popella] \n- Arregle de errores/Mejoras [Bart Uliasz] \n- Actualización de traducciones existentes [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
     <string name="sound_effects">Sonido</string>
     <string name="resume_puzzle">Continuar</string>
+    <string name="edit">Editar</string>
+    <string name="filter_and_also">Y solo</string>
+    <string name="experimental_features">Características experimentales</string>
+    <string name="experimental_features_summary">Activar funciones experimentales que aún no se han probado por completo o que todavía están en fase de desarrollo</string>
+    <string name="scan_puzzle_with_camera">Escanear el puzle con la cámara</string>
+    <string name="puzzle_info">Detalles del puzle</string>
+    <string name="playing_random_puzzle_toast">Se está jugando un puzle de la carpeta %1$s. Marca la opción «Detalles del puzle» para obtener más información.</string>
+    <string name="whats_new">Novedades</string>
+    <string name="validate_pencil_marks_title">Resalta las anotaciones que sean claramente erróneas</string>
+    <string name="validate_pencil_marks_summary">Resalta las anotaciones que incumplen las reglas básicas del sudoku (valor que ya aparece en una fila, columna o bloque).</string>
+    <string name="primary_color_title">Color principal</string>
+    <string name="select_primary_color">Selecciona el color principal</string>
+    <string name="primary_color_summary">Selecciona el color principal para los menús, botones, etc.</string>
+    <string name="primary_color_explanation">Debido a las limitaciones del sistema, este color solo se puede seleccionar de entre los temas de color predefinidos por la aplicación.</string>
 </resources>
