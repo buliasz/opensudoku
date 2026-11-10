@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
@@ -81,6 +82,7 @@ import org.moire.opensudoku.ui.theme.getContrastingContentColor
 @Composable
 fun FolderListScreen(
     folders: List<FolderInfo>,
+    isLoading: Boolean = false,
     initialSortOption: FolderSortOption = FolderSortOption.NAME_ASC,
     onSortOptionChanged: (FolderSortOption) -> Unit = {},
     onFolderClicked: (Long, String) -> Unit,
@@ -275,7 +277,28 @@ fun FolderListScreen(
             )
         }
     ) { paddingValues ->
-        if (sortedFolders.isEmpty()) {
+        if (isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    CircularProgressIndicator(
+                        color = colors.activeModeBackground
+                    )
+                    Text(
+                        text = "Loading folders...",
+                        fontSize = 14.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+                }
+            }
+        } else if (sortedFolders.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()

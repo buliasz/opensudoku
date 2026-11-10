@@ -411,67 +411,69 @@ fun PuzzleListScreen(
                     }
                 }
             }
-            // Horizontal Filter Chips Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                StatusChip(
-                    label = "All (${puzzles.size})",
-                    selected = statusFilter == PuzzleStatusFilter.ALL,
-                    onClick = {
-                        statusFilter = PuzzleStatusFilter.ALL
-                        onStatusFilterChanged(PuzzleStatusFilter.ALL)
-                    }
-                )
-                StatusChip(
-                    label = "Not Started ($notStartedCount)",
-                    selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
-                    onClick = {
-                        statusFilter = PuzzleStatusFilter.NOT_STARTED
-                        onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
-                    }
-                )
-                StatusChip(
-                    label = "Playing ($playingCount)",
-                    selected = statusFilter == PuzzleStatusFilter.PLAYING,
-                    onClick = {
-                        statusFilter = PuzzleStatusFilter.PLAYING
-                        onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
-                    }
-                )
-                StatusChip(
-                    label = "Solved ($solvedCount)",
-                    selected = statusFilter == PuzzleStatusFilter.SOLVED,
-                    onClick = {
-                        statusFilter = PuzzleStatusFilter.SOLVED
-                        onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
-                    }
-                )
+            if (!isLoading) {
+                // Horizontal Filter Chips Row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    StatusChip(
+                        label = "All (${puzzles.size})",
+                        selected = statusFilter == PuzzleStatusFilter.ALL,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.ALL
+                            onStatusFilterChanged(PuzzleStatusFilter.ALL)
+                        }
+                    )
+                    StatusChip(
+                        label = "Not Started ($notStartedCount)",
+                        selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.NOT_STARTED
+                            onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
+                        }
+                    )
+                    StatusChip(
+                        label = "Playing ($playingCount)",
+                        selected = statusFilter == PuzzleStatusFilter.PLAYING,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.PLAYING
+                            onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
+                        }
+                    )
+                    StatusChip(
+                        label = "Solved ($solvedCount)",
+                        selected = statusFilter == PuzzleStatusFilter.SOLVED,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.SOLVED
+                            onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
+                        }
+                    )
 
-                // Optional refine toggles
-                StatusChip(
-                    label = "With Mistakes",
-                    selected = filterWithMistakes,
-                    onClick = {
-                        val next = !filterWithMistakes
-                        filterWithMistakes = next
-                        onFilterWithMistakesChanged(next)
-                    }
-                )
-                StatusChip(
-                    label = "With Hints",
-                    selected = filterWithHints,
-                    onClick = {
-                        val next = !filterWithHints
-                        filterWithHints = next
-                        onFilterWithHintsChanged(next)
-                    }
-                )
+                    // Optional refine toggles
+                    StatusChip(
+                        label = "With Mistakes",
+                        selected = filterWithMistakes,
+                        onClick = {
+                            val next = !filterWithMistakes
+                            filterWithMistakes = next
+                            onFilterWithMistakesChanged(next)
+                        }
+                    )
+                    StatusChip(
+                        label = "With Hints",
+                        selected = filterWithHints,
+                        onClick = {
+                            val next = !filterWithHints
+                            filterWithHints = next
+                            onFilterWithHintsChanged(next)
+                        }
+                    )
+                }
             }
 
             if (isLoading) {
