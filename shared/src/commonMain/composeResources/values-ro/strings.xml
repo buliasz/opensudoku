@@ -108,7 +108,11 @@
         <item quantity="other">S-au procesat %s puzzle-uri.</item>
     </plurals>
     <string name="import_title">Importare</string>
-    <string name="found_n_puzzles">S-au găsit %d puzzle-uri…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">S-a găsit %1$d puzzle…</item>
+        <item quantity="few">S-au găsit %1$d puzzle-uri…</item>
+        <item quantity="other">S-au găsit %1$d puzzle-uri…</item>
+    </plurals>
     <string name="checking_duplicates">Verificând puzzle-uri Sudoku existente…</string>
     <string name="edit">Editează</string>
     <string name="filter_and_also">Și doar</string>

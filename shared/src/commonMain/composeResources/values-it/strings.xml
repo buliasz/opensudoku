@@ -120,7 +120,10 @@
     <string name="highlight_completed_values_summary">Evidenzia i tasti per i numeri che sono stati inseriti 9 volte. Lampeggiano anche i numeri sulla griglia.</string>
     <string name="light_theme">Tema</string>
     <string name="select_theme">Seleziona tema</string>
-    <string name="puzzles_have_been_exported">Rompicapi esportati con successo nel file %s</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Rompicapo esportato con successo nel file %1$s</item>
+        <item quantity="other">Rompicapi esportati con successo nel file %1$s</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Difficile</string>
     <string name="difficulty_medium">Medio</string>
@@ -229,7 +232,10 @@
     <string name="pref_even_summary">Celle in caselle 3x3 pari.</string>
     <string name="do_you_want_to_save_anyway">Vuoi salvarlo comunque?</string>
     <string name="do_you_want_to_save">Vuoi salvare le modifiche?</string>
-    <string name="found_n_puzzles">Trovati %d puzzle…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Trovato 1 puzzle…</item>
+        <item quantity="other">Trovati %1$d puzzle…</item>
+    </plurals>
     <string name="folder_already_exists">La cartella con questo nome esiste già. Si prega di utilizzare un nome di cartella univoco.</string>
     <string name="sudoku_board_widget">Widget per la bacheca del Sudoku</string>
     <string name="folder_name">Nome della cartella</string>
@@ -307,8 +313,14 @@
     <string name="highlight_wrong_values">Evidenzia le celle con valori errati</string>
     <string name="hint_strategy_empty_rectangle">Rettangolo vuoto</string>
     <string name="logs_saved">Registri di debug salvati</string>
-    <string name="puzzles_have_been_exported_with_corrupted">L'attività di esportazione è terminata, ma sfortunatamente %d puzzle si sono danneggiati e sono stati saltati</string>
-    <string name="corrupted_count">Saltati %d giochi corrotti</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">L'attività di esportazione è terminata, ma sfortunatamente 1 puzzle era danneggiato ed è stato saltato</item>
+        <item quantity="other">L'attività di esportazione è terminata, ma sfortunatamente %1$d puzzle si sono danneggiati e sono stati saltati</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Saltato 1 gioco corrotto</item>
+        <item quantity="other">Saltati %1$d giochi corrotti</item>
+    </plurals>
     <string name="import_strategy_clean">Pulisci: importa il puzzle senza stato di avanzamento e cronologia</string>
     <plurals name="hint_strategy_naked_group_house">
         <item quantity="one">⊞ Casa ➠ %1$s</item>

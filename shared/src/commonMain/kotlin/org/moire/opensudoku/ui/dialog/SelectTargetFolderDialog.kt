@@ -51,6 +51,7 @@ import opensudoku.shared.generated.resources.import_puzzles_count
 import opensudoku.shared.generated.resources.import_puzzles_from_file
 import opensudoku.shared.generated.resources.select_target_folder
 import opensudoku.shared.generated.resources.target_folder_defined_in_file
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
@@ -131,15 +132,9 @@ fun SelectTargetFolderDialog(
     val folderAlreadyExistsText = stringResource(Res.string.folder_already_exists)
 
     val subtitleText = if (!fileName.isNullOrBlank()) {
-        stringResource(Res.string.import_puzzles_from_file)
-            .replace("%1\$d", puzzleCount.toString())
-            .replace("%d", puzzleCount.toString())
-            .replace("%2\$s", fileName)
-            .replace("%s", fileName)
+        pluralStringResource(Res.plurals.import_puzzles_from_file, puzzleCount, puzzleCount, fileName)
     } else {
-        stringResource(Res.string.import_puzzles_count)
-            .replace("%1\$d", puzzleCount.toString())
-            .replace("%d", puzzleCount.toString())
+        pluralStringResource(Res.plurals.import_puzzles_count, puzzleCount, puzzleCount)
     }
 
     AlertDialog(

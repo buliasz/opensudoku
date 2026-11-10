@@ -129,7 +129,9 @@
     <string name="game_settings">遊戲設定</string>
     <string name="highlight_indirectly_wrong_values">突顯間接錯誤的值</string>
     <string name="show_hints_summary">顯示提示引導你使用應用程式。</string>
-    <string name="found_n_puzzles">找到 %d 個謎題…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="other">找到 %1$d 個謎題…</item>
+    </plurals>
     <string name="checking_duplicates">正在檢查已存在的數獨謎題…</string>
     <plurals name="target_folders">
         <item quantity="other">目標資料夾：%s。</item>
@@ -141,7 +143,9 @@
     <string name="exporting">從資料夾 %s…</string>
     <string name="export_folder">匯出資料夾</string>
     <string name="export_all_folders">匯出所有資料夾</string>
-    <string name="puzzles_have_been_exported">謎題已成功匯出到 %s 檔案</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="other">謎題已成功匯出到 %1$s 檔案</item>
+    </plurals>
     <string name="exported_num">已匯出 %1$d/%2$d 個謎題…</string>
     <string name="set_checkpoint">設定檢查點</string>
     <string name="undo_to_checkpoint">復原到檢查點</string>

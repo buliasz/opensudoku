@@ -114,7 +114,10 @@
     <string name="highlight_completed_values_summary">Hervorgehobene Schaltflächen für Zahlen, die 9 Mal eingegeben wurden. Außerdem blinken die Zahlen auf dem Brett.</string>
     <string name="light_theme">Farbschema</string>
     <string name="select_theme">Farbschema auswählen</string>
-    <string name="puzzles_have_been_exported">Rätsel wurden erfolgreich in die Datei %s exportiert</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Rätsel wurde erfolgreich in die Datei %1$s exportiert</item>
+        <item quantity="other">Rätsel wurden erfolgreich in die Datei %1$s exportiert</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Schwer</string>
     <string name="difficulty_medium">Mittel</string>
@@ -222,7 +225,10 @@
     <string name="pref_even_summary">Zellen in gerade nummerierten 3x3-Blöcken.</string>
     <string name="do_you_want_to_save_anyway">Wollen Sie es trotzdem speichern?</string>
     <string name="do_you_want_to_save">Wollen sie die Änderungen speichern?</string>
-    <string name="found_n_puzzles">%d Rätsel gefunden…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">1 Rätsel gefunden…</item>
+        <item quantity="other">%1$d Rätsel gefunden…</item>
+    </plurals>
     <string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
     <string name="sudoku_board_widget">Sudoku-Board-Widget</string>
     <string name="folder_name">Name des Ordners</string>
@@ -355,11 +361,17 @@
     <string name="invalid_puzzle">Ungültiges Rätsel</string>
     <string name="full_change_log">Das Änderungsprotokoll aller Vorgängerversionen ist in der Datei CHANGELOG.md online verfügbar:</string>
     <string name="hint_remove_candidates_from">✎ lösche Kandidaten %1$s aus %2$s</string>
-    <string name="corrupted_count">%d fehlerhafte Rätsel übersprungen</string>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 fehlerhaftes Rätsel übersprungen</item>
+        <item quantity="other">%1$d fehlerhafte Rätsel übersprungen</item>
+    </plurals>
     <string name="hint_strategy_bug1">BUG +1 (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Zelle ➠ %1$s</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Export beendet. Es wurden %d defekte Rätsel nicht exportiert</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Export beendet. Es wurde 1 defektes Rätsel nicht exportiert</item>
+        <item quantity="other">Export beendet. Es wurden %1$d defekte Rätsel nicht exportiert</item>
+    </plurals>
     <string name="operation_cancelled">Vorgang abgebrochen</string>
     <string name="save_logs">Debug-Protokolle speichern</string>
     <string name="logs_saved">Debug-Protokolle gespeichert</string>

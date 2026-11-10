@@ -76,7 +76,12 @@
     <string name="puzzle_created">Новый пазл был сохранен</string>
     <string name="puzzle_updated">Головоломка была обновлена</string>
     <string name="import_title">Импорт</string>
-    <string name="found_n_puzzles">Найдено %d пазлов…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Найден %1$d пазл…</item>
+        <item quantity="few">Найдено %1$d пазла…</item>
+        <item quantity="many">Найдено %1$d пазлов…</item>
+        <item quantity="other">Найдено %1$d пазла…</item>
+    </plurals>
     <string name="invalid_format">Неверный формат. Импорт отменен</string>
     <string name="no_puzzles_found">Пазлы не найдены</string>
     <string name="unknown_import_error">Произошла неизвестная ошибка при импорте пазлов. Импортирование было прервано.</string>
@@ -146,7 +151,12 @@
     <string name="well_done">Так держать!</string>
     <string name="screen_border_size_summary">Некоторые экраны не регистрируют нажатия на краях. Эта настройка поможет в таком случае.</string>
     <string name="highlight_touched_cell">Подсвечивать ячейки при нажатии</string>
-    <string name="puzzles_have_been_exported">Пазлы были экспортированы в файл - %s</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Пазл успешно экспортирован в файл %1$s.</item>
+        <item quantity="few">Экспорт нескольких пазлов в файл %1$s выполнен успешно.</item>
+        <item quantity="many">Экспорт пазлов в файл %1$s выполнен успешно.</item>
+        <item quantity="other">Экспорт пазлов в файл %1$s выполнен успешно.</item>
+    </plurals>
     <string name="what_is_new">Последние изменения</string>
     <string name="cell_border">Граница ячейки</string>
     <string name="puzzle_has_multiple_solutions">Пазл неверный потому что у него множество решений.</string>
@@ -302,8 +312,18 @@
     <string name="highlight_indirectly_wrong_values">Значения, не соответствующие окончательному решению</string>
     <string name="enable_double_marks">Двойные пометки</string>
     <string name="fill_in_valid_marks_option">Пункт меню "Заполнить действительные первичные отметки"</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Экспорт заданий завершён, но, к сожалению, %d головоломок оказались повреждены и были пропущены</string>
-    <string name="corrupted_count">Пропущено %d поврежденных игр</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Экспорт завершён, но, к сожалению, %1$d пазл повреждён и пропущен.</item>
+        <item quantity="few">Экспорт завершён, но, к сожалению, %1$d пазла повреждены и пропущены.</item>
+        <item quantity="many">Экспорт завершён, но, к сожалению, %1$d пазлов повреждены и пропущены.</item>
+        <item quantity="other">Экспорт завершён, но, к сожалению, %1$d пазла повреждены и пропущены.</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Пропущен %1$d повреждённый пазл</item>
+        <item quantity="few">Пропущено %1$d повреждённых пазла</item>
+        <item quantity="many">Пропущено %1$d повреждённых пазлов</item>
+        <item quantity="other">Пропущено %1$d повреждённого пазла</item>
+    </plurals>
     <string name="help_text"><b>Настройки клавиатуры</b> Используйте трекбол для перемещения к нужной ячейке, затем нажмите цифру на клавиатуре, чтобы ввести значение. Для редактирования пометок используйте Alt+цифра (основные пометки) или Shift+цифра (дополнительные пометки, если включены).\n<b>Режимы ввода</b> Вы можете переключаться между различными режимами ввода с помощью кнопки в правом нижнем углу экрана. Любой режим ввода можно отключить в настройках игры, после чего он будет скрыт во время игры.\n<b>Режим всплывающего ввода</b> При нажатии на ячейку появляется всплывающее окно, в котором можно редактировать содержимое ячейки.\n<b>Режим вставки по нажатию</b> Сначала выберите цифру, нажав соответствующую кнопку, затем нажмите на ячейку, в которую хотите вставить выбранное число.\n<b>Режим выбора по нажатию</b> Кнопки работают как стандартная цифровая клавиатура.\nВо всех режимах нажмите кнопку пометок, чтобы переключиться на редактирование пометок.</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Ячейка ➠ %1$s ➠ %2$s</string>
     <string name="hint_remove_candidates_from">✎ удалить кандидатов %1$s из %2$s</string>

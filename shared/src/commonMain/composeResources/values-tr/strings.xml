@@ -117,7 +117,10 @@
     <string name="highlight_completed_values_summary">9 defa kullanılan rakamları gösterir. Ayrıca tahtadaki rakamların yanıp sönmesini sağlar.</string>
     <string name="light_theme">Aydınlık Tema</string>
     <string name="select_theme">Tema seç</string>
-    <string name="puzzles_have_been_exported">Bulmacalar başarıyla %s dosyasına aktarıldı</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Bulmaca %1$s dosyasına başarıyla aktarıldı</item>
+        <item quantity="other">Bulmacalar %1$s dosyasına başarıyla aktarıldı</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Zor</string>
     <string name="difficulty_medium">Orta</string>
@@ -218,7 +221,10 @@
     <string name="pref_error_summary">Geçersiz değerler içeren hücreler.</string>
     <string name="do_you_want_to_save_anyway">Yine de kaydetmek istiyor musunuz?</string>
     <string name="do_you_want_to_save">Değişiklikleri kaydetmek istiyor musunuz?</string>
-    <string name="found_n_puzzles">%d bulmaca bulundu…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">1 bulmaca bulundu…</item>
+        <item quantity="other">%1$d bulmaca bulundu…</item>
+    </plurals>
     <string name="folder_already_exists">Bu isimde bir klasör zaten mevcut. Lütfen benzersiz bir klasör adı kullanın.</string>
     <string name="sudoku_board_widget">Sudoku tahta bileşeni</string>
     <string name="folder_name">Klasör adı</string>
@@ -282,8 +288,14 @@
         <item quantity="other">İşlenen bulmaca sayısı %s.</item>
     </plurals>
     <string name="dark_theme">Koyu Tema</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Dışa aktarma işlemi tamamlandı ancak maalesef %d bulmaca bozuldu ve atlandı</string>
-    <string name="corrupted_count">%d bozuk oyun atlandı</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Dışa aktarma tamamlandı ancak maalesef 1 bulmaca bozulduğu için atlandı</item>
+        <item quantity="other">Dışa aktarma tamamlandı ancak maalesef %1$d bulmaca bozulduğu için atlandı</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 bozuk bulmaca atlandı</item>
+        <item quantity="other">%1$d bozuk bulmaca atlandı</item>
+    </plurals>
     <string name="whats_new">Yenilikler</string>
     <string name="validate_pencil_marks_title">Yanlış notları net bir şekilde vurgula</string>
     <string name="validate_pencil_marks_summary">Sudoku kurallarının temelini ihlal eden (değer zaten aynı satırda, sütunda veya kutuda bulunan) kalem izlerini vurgular.</string>

@@ -120,7 +120,10 @@
     <string name="highlight_completed_values_summary">Destaque os botões correspondentes aos números que foram inseridos 9 vezes. Faça também os números no painel piscarem.</string>
     <string name="light_theme">Tema</string>
     <string name="select_theme">Selecionar tema</string>
-    <string name="puzzles_have_been_exported">Os jogos foram exportados para %s.</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">O jogo foi exportado com sucesso para o ficheiro %1$s.</item>
+        <item quantity="other">Os jogos foram exportados com sucesso para o ficheiro %1$s.</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Difícil</string>
     <string name="difficulty_medium">Médio</string>
@@ -225,7 +228,10 @@
     <string name="pref_even_summary">Cells in even-numbered 3x3 boxes</string>
     <string name="do_you_want_to_save_anyway">Pressione OK se quiser salvá-lo de qualquer maneira.</string>
     <string name="do_you_want_to_save">Pressione OK para salvar o quebra-cabeça.</string>
-    <string name="found_n_puzzles">Encontrado %d quebra-cabeças …</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Encontrado 1 quebra-cabeça…</item>
+        <item quantity="other">Encontrados %1$d quebra-cabeças…</item>
+    </plurals>
     <string name="folder_already_exists">Pasta com este nome já existe. Use o nome exclusivo da pasta.</string>
     <string name="sudoku_board_widget">Widget da placa Sudoku</string>
     <string name="folder_name">Nome da pasta</string>
@@ -247,8 +253,14 @@
     <string name="fill_in_valid_marks_option">Opção de menu "Preencher notas primárias válidas"</string>
     <string name="congrats_hints">\nDica de uso: %1$d pontos</string>
     <string name="dark_theme">Tema escuro</string>
-    <string name="puzzles_have_been_exported_with_corrupted">A tarefa de exportação foi concluída, mas infelizmente %d puzzles foram corrompidos e ignorados</string>
-    <string name="corrupted_count">Jogos corrompidos %d ignorados</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">A exportação terminou, mas infelizmente 1 quebra-cabeça estava corrompido e foi ignorado.</item>
+        <item quantity="other">A exportação terminou, mas infelizmente %1$d quebra-cabeças estavam corrompidos e foram ignorados.</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 jogo corrompido ignorado</item>
+        <item quantity="other">%1$d jogos corrompidos ignorados</item>
+    </plurals>
     <string name="solve_cell">Resolver a célula atual</string>
     <string name="no_mistakes_found">O puzzle ainda é resolvível, nenhum erro encontrado.</string>
     <string name="off">Desativado</string>

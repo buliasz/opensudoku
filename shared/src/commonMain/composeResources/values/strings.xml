@@ -189,7 +189,10 @@
         <item quantity="other">Processed %s puzzles.</item>
     </plurals>
     <string name="import_title">Import</string>
-    <string name="found_n_puzzles">Found %d puzzles…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Found 1 puzzle…</item>
+        <item quantity="other">Found %1$d puzzles…</item>
+    </plurals>
     <string name="checking_duplicates">Checking existing Sudoku puzzles…</string>
     <plurals name="target_folders">
         <item quantity="one">Target folder: %s.</item>
@@ -213,9 +216,18 @@
     <string name="light_theme">Light Theme</string>
     <string name="dark_theme">Dark Theme</string>
     <string name="select_theme">Select theme</string>
-    <string name="puzzles_have_been_exported">Puzzles have been successfully exported to the '%s' file</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Export task finished but unfortunately %d puzzles were corrupted and skipped</string>
-    <string name="corrupted_count">Skipped %d corrupted games</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Puzzle has been successfully exported to '%1$s'</item>
+        <item quantity="other">Puzzles have been successfully exported to '%1$s'</item>
+    </plurals>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Export task finished but unfortunately 1 puzzle was corrupted and skipped</item>
+        <item quantity="other">Export task finished but unfortunately %1$d puzzles were corrupted and skipped</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Skipped 1 corrupted puzzle</item>
+        <item quantity="other">Skipped %1$d corrupted puzzles</item>
+    </plurals>
     <string name="difficulty_hard">Hard</string>
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_easy">Easy</string>
@@ -678,7 +690,10 @@
     <string name="resume_puzzle_subtitle">Resume your last puzzle</string>
     <string name="play_random_puzzle_subtitle">Jump into a puzzle matching your filters</string>
     <string name="cancel">Cancel</string>
-    <string name="delete_folder_confirm_detailed">Are you sure you want to delete '%1$s' and all %2$d puzzles inside it? This cannot be undone.</string>
+    <plurals name="delete_folder_confirm_detailed">
+        <item quantity="one">Are you sure you want to delete '%1$s' and the 1 puzzle inside it? This cannot be undone.</item>
+        <item quantity="other">Are you sure you want to delete '%1$s' and all %2$d puzzles inside it? This cannot be undone.</item>
+    </plurals>
     <string name="reset_folder_confirm_detailed">Are you sure you want to reset all puzzles in '%1$s'? All completion records and ongoing timers will be cleared.</string>
     <string name="reset_puzzle_confirm_detailed">Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed play time will be cleared.</string>
     <string name="delete_puzzle_confirm_detailed">Are you sure you want to delete this puzzle from '%1$s'? This action cannot be undone.</string>
@@ -700,6 +715,12 @@
     <string name="choose_existing_folder">Choose existing folder</string>
     <string name="target_folder_defined_in_file">Folder defined in file</string>
     <string name="target_folder_defined_in_file_desc">Puzzles will be imported into the folders specified in the file.</string>
-    <string name="import_puzzles_from_file">Importing %1$d puzzles from %2$s</string>
-    <string name="import_puzzles_count">Importing %1$d puzzles</string>
+    <plurals name="import_puzzles_from_file">
+        <item quantity="one">Importing 1 puzzle from %2$s</item>
+        <item quantity="other">Importing %1$d puzzles from %2$s</item>
+    </plurals>
+    <plurals name="import_puzzles_count">
+        <item quantity="one">Importing 1 puzzle</item>
+        <item quantity="other">Importing %1$d puzzles</item>
+    </plurals>
 </resources>

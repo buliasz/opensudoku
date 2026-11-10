@@ -63,6 +63,7 @@ import opensudoku.shared.generated.resources.export_all_folders
 import opensudoku.shared.generated.resources.export_folder
 import opensudoku.shared.generated.resources.import_title
 import opensudoku.shared.generated.resources.rename_folder
+import org.jetbrains.compose.resources.pluralStringResource
 import opensudoku.shared.generated.resources.reset_all_puzzles
 import opensudoku.shared.generated.resources.reset_folder_confirm_detailed
 import opensudoku.shared.generated.resources.settings
@@ -491,7 +492,7 @@ fun FolderListScreen(
             onDismissRequest = { deletingFolder = null },
             title = { Text(stringResource(Res.string.delete_folder)) },
             text = {
-                Text(stringResource(Res.string.delete_folder_confirm_detailed, folder.name, folder.puzzleCount))
+                Text(pluralStringResource(Res.plurals.delete_folder_confirm_detailed, folder.puzzleCount, folder.name, folder.puzzleCount))
             },
             confirmButton = {
                 TextButton(

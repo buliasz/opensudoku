@@ -106,7 +106,10 @@
         <item quantity="other">%s puzzels verwerkt.</item>
     </plurals>
     <string name="import_title">Importeren</string>
-    <string name="found_n_puzzles">%d puzzels gevonden…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">1 puzzel gevonden…</item>
+        <item quantity="other">%1$d puzzels gevonden…</item>
+    </plurals>
     <string name="checking_duplicates">Bestaande Sudoku puzzels controleren…</string>
     <plurals name="target_folders">
         <item quantity="one">Doelmap: %s.</item>
@@ -129,9 +132,18 @@
     <string name="highlight_completed_values_summary">Knoppen accentueren voor nummers die 9 keer zijn ingevoerd. Ook de nummers op het bord accentueren.</string>
     <string name="light_theme">Thema</string>
     <string name="select_theme">Thema kiezen</string>
-    <string name="puzzles_have_been_exported">De puzzels zijn succesvol geëxporteerd naar het bestand %s</string>
-    <string name="puzzles_have_been_exported_with_corrupted">De exporttaak is voltooid, maar helaas zijn %d puzzels beschadigd en overgeslagen</string>
-    <string name="corrupted_count">%d beschadigde puzzels overgeslagen</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">De puzzel is succesvol geëxporteerd naar het bestand %1$s</item>
+        <item quantity="other">De puzzels zijn succesvol geëxporteerd naar het bestand %1$s</item>
+    </plurals>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">De exporttaak is voltooid, maar helaas is er 1 puzzel beschadigd en overgeslagen</item>
+        <item quantity="other">De exporttaak is voltooid, maar helaas zijn er %1$d puzzels beschadigd en overgeslagen</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 beschadigde puzzel overgeslagen</item>
+        <item quantity="other">%1$d beschadigde puzzels overgeslagen</item>
+    </plurals>
     <string name="difficulty_hard">Moeilijk</string>
     <string name="difficulty_medium">Gemiddeld</string>
     <string name="difficulty_easy">Makkelijk</string>
