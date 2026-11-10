@@ -261,12 +261,22 @@ fun OpenSudokuApp(
             }
 
             is Screen.FolderList -> {
+                var isLoadingFolders by remember(repository, refreshTrigger) { mutableStateOf(true) }
                 val folders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
-                    value = repository?.getFolderList(withCounts = true) ?: emptyList()
+                    if (repository == null) {
+                        isLoadingFolders = true
+                        return@produceState
+                    }
+                    isLoadingFolders = true
+                    value = withContext(Dispatchers.Default) {
+                        repository.getFolderList(withCounts = true)
+                    }
+                    isLoadingFolders = false
                 }
 
                 FolderListScreen(
                     folders = folders,
+                    isLoading = isLoadingFolders || repository == null,
                     initialSortOption = settingsRepository?.folderSortOption ?: FolderSortOption.NAME_ASC,
                     onSortOptionChanged = { option ->
                         settingsRepository?.folderSortOption = option
@@ -350,11 +360,15 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
-                var isLoadingPuzzles by remember(screen.folderId, refreshTrigger) { mutableStateOf(true) }
+                var isLoadingPuzzles by remember(screen.folderId, repository, refreshTrigger) { mutableStateOf(true) }
                 val puzzles by produceState<List<SudokuGame>>(initialValue = emptyList(), screen.folderId, repository, refreshTrigger) {
+                    if (repository == null) {
+                        isLoadingPuzzles = true
+                        return@produceState
+                    }
                     isLoadingPuzzles = true
                     value = withContext(Dispatchers.Default) {
-                        repository?.getPuzzlesForFolder(screen.folderId) ?: emptyList()
+                        repository.getPuzzlesForFolder(screen.folderId)
                     }
                     isLoadingPuzzles = false
                 }
@@ -362,7 +376,7 @@ fun OpenSudokuApp(
                 PuzzleListScreen(
                     folderName = screen.folderName,
                     puzzles = puzzles,
-                    isLoading = isLoadingPuzzles,
+                    isLoading = isLoadingPuzzles || repository == null,
                     initialSortOption = settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC,
                     onSortOptionChanged = { option ->
                         settingsRepository?.puzzleSortOption = option
