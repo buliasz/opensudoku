@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -39,8 +40,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -638,6 +643,8 @@ private fun SwitchInputModeKeypadButton(
 ) {
     val colors = LocalSudokuColors.current
     val buttonHeight = LocalKeypadButtonHeight.current
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
 
     val (line1, line2) = when (inputMethod) {
         InputMethodMode.CONTROL_PANEL -> "Select on" to "cell tap"
@@ -647,7 +654,7 @@ private fun SwitchInputModeKeypadButton(
 
     val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
@@ -655,25 +662,64 @@ private fun SwitchInputModeKeypadButton(
             .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
+        val buttonMaxWidth = maxWidth
+        val buttonMaxHeight = maxHeight
+        val availableWidthPx = with(density) { (buttonMaxWidth - 4.dp).toPx().coerceAtLeast(1f) }
+        val availableHeightPx = with(density) { (buttonMaxHeight - 4.dp).toPx().coerceAtLeast(1f) }
+
+        val optimalFontSize = remember(line1, line2, buttonMaxWidth, buttonMaxHeight, density) {
+            val candidateSizes = listOf(
+                11f, 10.5f, 10f, 9.5f, 9f, 8.5f, 8f, 7.5f, 7f, 6.5f, 6f
+            )
+            candidateSizes.firstOrNull { sizeSp ->
+                val layout1 = textMeasurer.measure(
+                    text = line1,
+                    style = TextStyle(fontSize = sizeSp.sp, fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    softWrap = false
+                )
+                val layout2 = textMeasurer.measure(
+                    text = line2,
+                    style = TextStyle(fontSize = sizeSp.sp, fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    softWrap = false
+                )
+                val fitsWidth = layout1.size.width <= availableWidthPx && layout2.size.width <= availableWidthPx
+                val fitsHeight = (layout1.size.height + layout2.size.height) <= availableHeightPx
+                fitsWidth && fitsHeight
+            }?.sp ?: 6.sp
+        }
+
+        val calculatedLineHeight = optimalFontSize * 1.15f
+
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier.alpha(if (isEnabled) 1f else 0.4f)
+            modifier = Modifier
+                .padding(horizontal = 2.dp)
+                .alpha(if (isEnabled) 1f else 0.4f)
         ) {
-            val labelSize = if (buttonHeight < 45.dp) 9.sp else if (buttonHeight >= 60.dp) 11.sp else 10.sp
             Text(
                 text = line1,
-                fontSize = labelSize,
+                fontSize = optimalFontSize,
+                lineHeight = calculatedLineHeight,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Clip
             )
             Text(
                 text = line2,
-                fontSize = labelSize,
+                fontSize = optimalFontSize,
+                lineHeight = calculatedLineHeight,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Clip
             )
         }
     }
