@@ -86,7 +86,10 @@
         <item quantity="other">Επεξεργάστηκαν %s παζλ.</item>
     </plurals>
     <string name="import_title">Εισαγωγή</string>
-    <string name="found_n_puzzles">Βρέθηκαν %d παζλ…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Βρέθηκε 1 παζλ…</item>
+        <item quantity="other">Βρέθηκαν %1$d παζλ…</item>
+    </plurals>
     <string name="checking_duplicates">Έλεγχος υπαρχόντων παζλ Sudoku…</string>
     <plurals name="target_folders">
         <item quantity="one">Φάκελος προορισμού: %s.</item>
@@ -109,9 +112,18 @@
     <string name="light_theme">Ανοιχτόχρωμο θέμα</string>
     <string name="dark_theme">Σκούρο θέμα</string>
     <string name="select_theme">Επιλογή θέματος</string>
-    <string name="puzzles_have_been_exported">Τα παζλ εξήχθησαν με επιτυχία στο αρχείο %s</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Η εργασία εξαγωγής ολοκληρώθηκε, αλλά δυστυχώς %d παζλ ήταν κατεστραμμένα και παραλείφθηκαν</string>
-    <string name="corrupted_count">Παράλειψη %d κατεστραμμένων παιχνιδιών</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Το παζλ εξήχθη με επιτυχία στο αρχείο %1$s</item>
+        <item quantity="other">Τα παζλ εξήχθησαν με επιτυχία στο αρχείο %1$s</item>
+    </plurals>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Η εργασία εξαγωγής ολοκληρώθηκε, αλλά δυστυχώς 1 παζλ ήταν κατεστραμμένο και παραλείφθηκε</item>
+        <item quantity="other">Η εργασία εξαγωγής ολοκληρώθηκε, αλλά δυστυχώς %1$d παζλ ήταν κατεστραμμένα και παραλείφθηκαν</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Παράλειψη 1 κατεστραμμένου παιχνιδιού</item>
+        <item quantity="other">Παράλειψη %1$d κατεστραμμένων παιχνιδιών</item>
+    </plurals>
     <string name="difficulty_hard">Δύσκολα</string>
     <string name="difficulty_medium">Μέτρια</string>
     <string name="difficulty_easy">Εύκολα</string>

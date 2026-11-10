@@ -81,7 +81,10 @@
     <string name="show_time">Näytä aika</string>
     <string name="show_time_summary">Näytä käytetty aika pulmaa ratkaistaessa.</string>
     <string name="import_title">Tuo</string>
-    <string name="found_n_puzzles">Löydettiin %d pulmaa…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Löydettiin 1 pulma…</item>
+        <item quantity="other">Löydettiin %1$d pulmaa…</item>
+    </plurals>
     <string name="checking_duplicates">Tarkistetaan olemassaolevia Sudokuja…</string>
     <plurals name="target_folders">
         <item quantity="one">Kohdekansio: %s.</item>
@@ -100,7 +103,10 @@
     <string name="highlight_completed_values">Korosta täydet numerot</string>
     <string name="light_theme">Teema</string>
     <string name="select_theme">Valitse teema</string>
-    <string name="puzzles_have_been_exported">Vietiin pulmat onnistuneesti tiedostoon %s</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Vietiin pulma onnistuneesti tiedostoon %1$s</item>
+        <item quantity="other">Vietiin pulmat onnistuneesti tiedostoon %1$s</item>
+    </plurals>
     <string name="difficulty_hard">Vaikea</string>
     <string name="difficulty_medium">Keskiverto</string>
     <string name="difficulty_easy">Helppo</string>
@@ -387,8 +393,14 @@
     <string name="save_logs">Tallenna virheenkorjauslokeja</string>
     <string name="logs_saved">Virheenkorjauslokit tallennettu</string>
     <string name="operation_cancelled">Operaatio keskeytetty</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Vienti toteutettiin, mutta valitettavasti %d pulmaa oli korruptoitunut ja ne ohitettiin</string>
-    <string name="corrupted_count">Ohitettiin %d korruptoitunutta peliä</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Vienti toteutettiin, mutta valitettavasti 1 pulma oli korruptoitunut ja se ohitettiin</item>
+        <item quantity="other">Vienti toteutettiin, mutta valitettavasti %1$d pulmaa oli korruptoitunut ja ne ohitettiin</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Ohitettiin 1 korruptoitunut peli</item>
+        <item quantity="other">Ohitettiin %1$d korruptoitunutta peliä</item>
+    </plurals>
     <string name="hint_strategy_xy_wing_pivot">⊞ Sarana XY ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_xy_wing_wing_x">⊞ Siipi X ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_remote_pair_candidates">⊞ Kandidaatit ➠ %1$s</string>

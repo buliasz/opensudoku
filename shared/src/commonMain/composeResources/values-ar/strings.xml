@@ -129,7 +129,14 @@
         <item quantity="other">تمت معالجة %s ألغاز.</item>
     </plurals>
     <string name="import_title">استيراد</string>
-    <string name="found_n_puzzles">تم العثور على %d ألغاز…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="zero">لم يتم العثور على ألغاز…</item>
+        <item quantity="one">تم العثور على لغز واحد…</item>
+        <item quantity="two">تم العثور على لغزين…</item>
+        <item quantity="few">تم العثور على %1$d ألغاز…</item>
+        <item quantity="many">تم العثور على %1$d لغزًا…</item>
+        <item quantity="other">تم العثور على %1$d ألغاز…</item>
+    </plurals>
     <string name="checking_duplicates">التحقق من ألغاز السودوكو الموجودة…</string>
     <plurals name="target_folders">
         <item quantity="one">المجلد الهدف: %s.</item>
@@ -151,9 +158,30 @@
     <string name="highlight_completed_values">تمييز الأرقام المكتملة</string>
     <string name="highlight_completed_values_summary">تمييز أزرار الأرقام التي تم إدخالها 9 مرات. أيضًا، جعل الأرقام على اللوحة تومض.</string>
     <string name="select_theme">اختر المظهر</string>
-    <string name="puzzles_have_been_exported">تم تصدير الألغاز بنجاح إلى الملف '%s'</string>
-    <string name="puzzles_have_been_exported_with_corrupted">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %d ألغاز تالفة</string>
-    <string name="corrupted_count">تم تخطي %d ألعاب تالفة</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="zero">لم يتم تصدير أي ألغاز إلى الملف '%1$s'</item>
+        <item quantity="one">تم تصدير اللغز بنجاح إلى الملف '%1$s'</item>
+        <item quantity="two">تم تصدير اللغزين بنجاح إلى الملف '%1$s'</item>
+        <item quantity="few">تم تصدير الألغاز بنجاح إلى الملف '%1$s'</item>
+        <item quantity="many">تم تصدير الألغاز بنجاح إلى الملف '%1$s'</item>
+        <item quantity="other">تم تصدير الألغاز بنجاح إلى الملف '%1$s'</item>
+    </plurals>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="zero">انتهت مهمة التصدير دون تخطي أي ألغاز تالفة</item>
+        <item quantity="one">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي لغز تالف واحد</item>
+        <item quantity="two">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي لغزين تالفين</item>
+        <item quantity="few">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %1$d ألغاز تالفة</item>
+        <item quantity="many">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %1$d لغزًا تالفًا</item>
+        <item quantity="other">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %1$d ألغاز تالفة</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="zero">لم يتم تخطي أي ألغاز تالفة</item>
+        <item quantity="one">تم تخطي لغز تالف واحد</item>
+        <item quantity="two">تم تخطي لغزين تالفين</item>
+        <item quantity="few">تم تخطي %1$d ألغاز تالفة</item>
+        <item quantity="many">تم تخطي %1$d لغزًا تالفًا</item>
+        <item quantity="other">تم تخطي %1$d ألعاب تالفة</item>
+    </plurals>
     <string name="difficulty_hard">صعب</string>
     <string name="difficulty_medium">متوسط</string>
     <string name="difficulty_easy">سهل</string>

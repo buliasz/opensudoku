@@ -96,7 +96,12 @@
     <string name="puzzle_created">Zapisano nową łamigłówkę</string>
     <string name="puzzle_updated">Łamigłówka została zaktualizowana</string>
     <string name="import_title">Importuj</string>
-    <string name="found_n_puzzles">Znaleziono %d łamigłówek…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Znaleziono 1 łamigłówkę…</item>
+        <item quantity="few">Znaleziono %1$d łamigłówki…</item>
+        <item quantity="many">Znaleziono %1$d łamigłówek…</item>
+        <item quantity="other">Znaleziono %1$d łamigłówek…</item>
+    </plurals>
     <string name="checking_duplicates">Sprawdzam istniejące łamigłówki Sudoku…</string>
     <plurals name="target_folders">
         <item quantity="one">Katalog docelowy: %s.</item>
@@ -120,7 +125,12 @@
     <string name="highlight_completed_values_summary">Podświetla przyciski dla cyfr które zostały wprowadzone 9 razy. Także mruga tą cyfrą na tablicy.</string>
     <string name="light_theme">Motyw</string>
     <string name="select_theme">Wybierz motyw kolorów</string>
-    <string name="puzzles_have_been_exported">Eksport łamigłówek do pliku '%s' zakończył się powodzeniem</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Eksport łamigłówki do pliku '%1$s' zakończył się powodzeniem</item>
+        <item quantity="few">Eksport łamigłówek do pliku '%1$s' zakończył się powodzeniem</item>
+        <item quantity="many">Eksport łamigłówek do pliku '%1$s' zakończył się powodzeniem</item>
+        <item quantity="other">Eksport łamigłówek do pliku '%1$s' zakończył się powodzeniem</item>
+    </plurals>
     <string name="difficulty_hard">Trudne</string>
     <string name="difficulty_medium">Średnie</string>
     <string name="difficulty_easy">Łatwe</string>
@@ -371,8 +381,18 @@
     <string name="play_random_puzzle">Losowa łamigłówka</string>
     <string name="hint_remove_candidates_from">✎ usuń adnotacje %1$s z %2$s</string>
     <string name="changes_in_v4_5">- Dodano ocenę poziomu trudności łamigłówki [Rainer Popella] \n- Funkcjonalność motywów kolorystycznych została przerobiona [Bart Uliasz] \n- Wygląd i zachowanie adnotacji zostały zmienione [Bart Uliasz] \n- Nowe strategie "Podpowiedzi" (Proste Kolorowanie Typu 1 i 2, Łańcuch-X, Łańcuch-XY) [Rainer Popella] \n- Istniejące strategie "Podpowiedzi" zostały usprawnione [Rainer Popella] \n- Dodano statystyki użycia funkcji "Podpowiedzi" [Bart Uliasz, Rainer Popella] \n- Dodano opcję wyboru filtrów przy kliknięciu "Losowa łamigłówka" \n- Usprawnienia i poprawki klawiatury ekranowej [Bart Uliasz] \n- Wiele łatek i usprawnień [Bart Uliasz, Rainer Popella] \n- Nowe tłumaczenie na język Arabski! [E2EEAES256] \n- Nowe tłumaczenie na język galicyjski! [José M.] \n- Aktualizacje tłumaczeń [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Eksport się zakończył, ale niestety %d łamigłówek było uszkodzonych i pominiętych</string>
-    <string name="corrupted_count">Pominięto %d uszkodzonych łamigłówek</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Eksport się zakończył, ale niestety 1 łamigłówka była uszkodzona i została pominięta</item>
+        <item quantity="few">Eksport się zakończył, ale niestety %1$d łamigłówki były uszkodzone i zostały pominięte</item>
+        <item quantity="many">Eksport się zakończył, ale niestety %1$d łamigłówek było uszkodzonych i zostało pominiętych</item>
+        <item quantity="other">Eksport się zakończył, ale niestety %1$d łamigłówek było uszkodzonych i zostało pominiętych</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Pominięto 1 uszkodzoną łamigłówkę</item>
+        <item quantity="few">Pominięto %1$d uszkodzone łamigłówki</item>
+        <item quantity="many">Pominięto %1$d uszkodzonych łamigłówek</item>
+        <item quantity="other">Pominięto %1$d uszkodzonych łamigłówek</item>
+    </plurals>
     <string name="save_logs">Zapisz dzienniki debugowania</string>
     <string name="logs_saved">Zapisano dzienniki debugowania</string>
     <string name="operation_cancelled">Anulowano zadanie</string>
@@ -582,7 +602,12 @@
     <string name="resume_puzzle_subtitle">Uruchom ponownie ostatnią łamigłówkę</string>
     <string name="play_random_puzzle_subtitle">Przejdź do łamigłówki odpowiadającej wybranym filtrom</string>
     <string name="cancel">Anuluj</string>
-    <string name="delete_folder_confirm_detailed">Czy napewno chcesz usunąć \'%1$s\' i wszystkie %2$d łamigłówki w środku? Tej operacji nie można cofnąć.</string>
+    <plurals name="delete_folder_confirm_detailed">
+        <item quantity="one">Czy na pewno chcesz usunąć '%1$s' i 1 łamigłówkę w środku? Tej operacji nie można cofnąć.</item>
+        <item quantity="few">Czy na pewno chcesz usunąć '%1$s' i wszystkie %2$d łamigłówki w środku? Tej operacji nie można cofnąć.</item>
+        <item quantity="many">Czy na pewno chcesz usunąć '%1$s' i wszystkie %2$d łamigłówek w środku? Tej operacji nie można cofnąć.</item>
+        <item quantity="other">Czy na pewno chcesz usunąć '%1$s' i wszystkie %2$d łamigłówki w środku? Tej operacji nie można cofnąć.</item>
+    </plurals>
     <string name="reset_folder_confirm_detailed">Czy na pewno chcesz zresetować wszystkie łamigłówki w \'%1$s\'? Wszystkie ruchy i liczniki zostaną wyczyszczone.</string>
     <string name="reset_puzzle_confirm_detailed">Czy na pewno chcesz zresetować tę łamigłówkę? Wszystkie wprowadzone wartości, adnotacje i liczniki zostaną wyczyszczone.</string>
     <string name="delete_puzzle_confirm_detailed">Czy napewno chcesz usunąć tę łamigłówkę z \'%1$s\'? Ta operacja nie może być cofnięta.</string>
@@ -602,6 +627,16 @@
     <string name="choose_existing_folder">Wybierz istniejący katalog</string>
     <string name="target_folder_defined_in_file">Katalog zdefiniowany w pliku</string>
     <string name="target_folder_defined_in_file_desc">Łamigłówki zostaną zaimportowane do katalogu zdefiniowanego w pliku.</string>
-    <string name="import_puzzles_from_file">Importuję %1$d puzli z %2$s</string>
-    <string name="import_puzzles_count">Importuję %1$d puzli</string>
+    <plurals name="import_puzzles_from_file">
+        <item quantity="one">Importuję 1 łamigłówkę z %2$s</item>
+        <item quantity="few">Importuję %1$d łamigłówki z %2$s</item>
+        <item quantity="many">Importuję %1$d łamigłówek z %2$s</item>
+        <item quantity="other">Importuję %1$d łamigłówek z %2$s</item>
+    </plurals>
+    <plurals name="import_puzzles_count">
+        <item quantity="one">Importuję 1 łamigłówkę</item>
+        <item quantity="few">Importuję %1$d łamigłówki</item>
+        <item quantity="many">Importuję %1$d łamigłówek</item>
+        <item quantity="other">Importuję %1$d łamigłówek</item>
+    </plurals>
 </resources>

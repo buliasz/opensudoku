@@ -95,7 +95,10 @@
         <item quantity="other">%s puzles processats.</item>
     </plurals>
     <string name="import_title">Importa</string>
-    <string name="found_n_puzzles">S'han trobat %d puzles…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">S'ha trobat 1 puzle…</item>
+        <item quantity="other">S'han trobat %1$d puzles…</item>
+    </plurals>
     <string name="checking_duplicates">S'estan comprovant els puzles de Sudoku existents…</string>
     <plurals name="target_folders">
         <item quantity="one">Carpeta destí: %s.</item>
@@ -114,7 +117,10 @@
     <string name="light_theme">Tema clar</string>
     <string name="dark_theme">Tema fosc</string>
     <string name="select_theme">Trieu un tema</string>
-    <string name="puzzles_have_been_exported">Els puzles s'han exportat correctament al fitxer %s</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">El puzle s'ha exportat correctament al fitxer %1$s</item>
+        <item quantity="other">Els puzles s'han exportat correctament al fitxer %1$s</item>
+    </plurals>
     <string name="difficulty_hard">Difícil</string>
     <string name="difficulty_medium">Mitjà</string>
     <string name="difficulty_easy">Fàcil</string>
@@ -266,7 +272,10 @@
     <string name="unknown_export_error">S'ha produït un error desconegut en exportar puzles</string>
     <string name="highlight_completed_values">Ressalta els nombres completats</string>
     <string name="highlight_completed_values_summary">Ressalta els botons dels nombres que s'han introduït 9 vegades. També fes parpellejar les xifres al tauler.</string>
-    <string name="corrupted_count">S'han omès %d jocs malmesos</string>
+    <plurals name="corrupted_count">
+        <item quantity="one">S'ha omès 1 joc malmès</item>
+        <item quantity="other">S'han omès %1$d jocs malmesos</item>
+    </plurals>
     <string name="show_number_totals_summary">Mostra el total de vegades que s'ha col·locat cada nombre en el teclat.</string>
     <string name="enable_double_marks">Anotacions dobles</string>
     <string name="enable_double_marks_summary">Habilitat dues menes d'anotacions: central (com a primària) i una secundària (cantonada o posicional).</string>
@@ -355,7 +364,10 @@
     <string name="xmas_challenge">🎄🎅Repte de Nadal🎅🎄</string>
     <string name="error_could_not_find_puzzle_in_database">Error: no s'ha trobat el puzle en la base de dades.</string>
     <string name="help_text"><b>Controls de teclat</b> Useu el ratolí de bola per a navegar a la cel·la desitjada i després premeu un número al teclat per a omplir el valor. Si voleu editar l'anotació de la cel·la, premeu el número amb Alt (marca primària) o Maj (secundària, si està activada). \n<b>Modes d'entrada</b> Podeu canviar entre diversos modes d'entrada usant el botó a la cantonada inferior dreta de la pantalla. També podeu desactivar qualsevol mode d'entrada a la configuració del joc, que s'ocultarà durant el joc. \n<b>Mode d'entrada emergent</b> Es mostra un diàleg emergent quan toqueu la cel·la. Podeu editar-ne el contingut usant el diàleg. \n<b>Mode d'inserció en tocar la cel·la</b> Seleccioneu qualsevol botó de tecla prement-lo, i després simplement premeu sobre una cel·la en la qual voleu que s'insereixi el número seleccionat. \n<b>Mode de selecció en tocar la cel·la</b> Els botons actuen com un teclat numèric estàndard. \nEn qualsevol mode, premeu el botó d'anotacions per a canviar l'edició de les anotacions de la cel·la.</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Ha finalitzat la tasca d'exportació, però malauradament %d puzles estaven malmesos i s'han omès</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Ha finalitzat la tasca d'exportació, però malauradament 1 puzle estava malmès i s'ha omès</item>
+        <item quantity="other">Ha finalitzat la tasca d'exportació, però malauradament %1$d puzles estaven malmesos i s'han omès</item>
+    </plurals>
     <string name="sound_effects">So</string>
     <string name="resume_puzzle">Reprèn</string>
 </resources>

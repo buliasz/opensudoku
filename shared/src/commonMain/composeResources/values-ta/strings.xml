@@ -282,7 +282,10 @@
     <string name="undo_to_checkpoint_confirm">கடைசி சோதனைச் சாவடியிலிருந்து எல்லா செயல்களையும் செயல்தவிர்க்க விரும்புகிறீர்களா?</string>
     <string name="highlight_similar_cells_summary">தேர்ந்தெடுக்கப்பட்ட அறையின் அதே மதிப்பைக் கொண்ட கலங்களை முன்னிலைப்படுத்து.</string>
     <string name="bidirectional_selection">இருதரப்பு தேர்வு</string>
-    <string name="found_n_puzzles">%d புதிர்கள் கிடைத்தன…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">ஒரு புதிர் கிடைத்தது…</item>
+        <item quantity="other">%1$d புதிர்கள் கிடைத்தன…</item>
+    </plurals>
     <string name="checking_duplicates">தற்போதுள்ள சுடோகு புதிர்களைச் சரிபார்க்கிறது…</string>
     <plurals name="target_folders">
         <item quantity="one">இலக்கு கோப்புறை: %s.</item>
@@ -304,7 +307,10 @@
     <string name="highlight_completed_values_summary">9 முறை உள்ளிடப்பட்ட எண்களுக்கான பொத்தான்களை முன்னிலைப்படுத்து. பலகையில் எண்களையும் ஒளிரச் செய்.</string>
     <string name="light_theme">கருப்பொருள்</string>
     <string name="select_theme">கருப்பொருள் தேர்ந்தெடு</string>
-    <string name="puzzles_have_been_exported">புதிர்கள் வெற்றிகரமாக %s கோப்பிற்கு ஏற்றுமதி செய்யப்பட்டுள்ளன</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">புதிர் வெற்றிகரமாக %1$s கோப்பிற்கு ஏற்றுமதி செய்யப்பட்டது</item>
+        <item quantity="other">புதிர்கள் வெற்றிகரமாக %1$s கோப்பிற்கு ஏற்றுமதி செய்யப்பட்டுள்ளன</item>
+    </plurals>
     <string name="difficulty_hard">கடினம்</string>
     <string name="difficulty_medium">சராசரி</string>
     <string name="difficulty_easy">எளிது</string>
@@ -341,8 +347,14 @@
     <string name="hint_strategy_unique_rectangle_type_3_extra_text">⊞ துணைக்குழு ➠ %1$s ➠ கலங்கள் ➠ %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_4">தனிப்பட்ட செவ்வக வகை 4 (தனிப்பட்ட துணைக்குழு)</string>
     <string name="hint_strategy_unique_rectangle_type_7_extra_text_1">⊞ %1$s ➠ %2$s இல் உள்ள அறைகள்</string>
-    <string name="puzzles_have_been_exported_with_corrupted">ஏற்றுமதி பணி முடிந்தது, ஆனால் எதிர்பாராதவிதமாக %d புதிர்கள் சிதைக்கப்பட்டு தவிர்க்கப்பட்டன</string>
-    <string name="corrupted_count">%d சிதைந்த விளையாட்டுகளைத் தவிர்த்தது</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">ஏற்றுமதி பணி முடிந்தது, ஆனால் எதிர்பாராதவிதமாக 1 புதிர் சிதைந்து தவிர்க்கப்பட்டது</item>
+        <item quantity="other">ஏற்றுமதி பணி முடிந்தது, ஆனால் எதிர்பாராதவிதமாக %1$d புதிர்கள் சிதைக்கப்பட்டு தவிர்க்கப்பட்டன</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 சிதைந்த புதிர் தவிர்க்கப்பட்டது</item>
+        <item quantity="other">%1$d சிதைந்த புதிர்கள் தவிர்க்கப்பட்டன</item>
+    </plurals>
     <string name="hint_strategy_obsolete_candidate">வழக்கற்றுப் போன வேட்பாளர்</string>
     <string name="hint_add_candidate_into">✎ வேட்பாளர் %1$s ஐ %2$s இல் சேர்</string>
     <string name="hint_remove_candidate_from">✎ %2$s இலிருந்து வேட்பாளர் %1$s ஐ அகற்று</string>

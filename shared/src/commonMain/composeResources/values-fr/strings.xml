@@ -119,7 +119,10 @@
     <string name="highlight_completed_values_summary">Surligne les boutons des nombres ayant été entré 9 fois. Clignoter aussi les chiffres sur le plateau.</string>
     <string name="light_theme">Thème</string>
     <string name="select_theme">Selection du thème</string>
-    <string name="puzzles_have_been_exported">Les grilles ont été exportées vers '%s'</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">La grille a été exportée vers '%1$s'</item>
+        <item quantity="other">Les grilles ont été exportées vers '%1$s'</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Difficile</string>
     <string name="difficulty_medium">Moyen</string>
@@ -225,7 +228,10 @@
     <string name="pref_even_summary">Cellules dans des boîtes paires de 3x3</string>
     <string name="do_you_want_to_save_anyway">Voulez-vous l’enregistrer quand même ?</string>
     <string name="do_you_want_to_save">Voulez-vous enregistrer les changements ?</string>
-    <string name="found_n_puzzles">%d puzzles trouvés…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">1 puzzle trouvé…</item>
+        <item quantity="other">%1$d puzzles trouvés…</item>
+    </plurals>
     <string name="folder_already_exists">Le dossier portant ce nom existe déjà. Veuillez utiliser un nom de dossier unique.</string>
     <string name="sudoku_board_widget">Widget Tableau Sudoku</string>
     <string name="folder_name">Nom du dossier</string>
@@ -317,8 +323,14 @@
         <item quantity="many">Traité %s puzzles.</item>
         <item quantity="other">Traité %s puzzles.</item>
     </plurals>
-    <string name="puzzles_have_been_exported_with_corrupted">Exportation terminée mais malheureusement %d puzzles ont été corrompus et ignorés</string>
-    <string name="corrupted_count">%d jeux corrompus ignorés</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Exportation terminée mais malheureusement 1 puzzle était corrompu et a été ignoré</item>
+        <item quantity="other">Exportation terminée mais malheureusement %1$d puzzles ont été corrompus et ignorés</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 jeu corrompu ignoré</item>
+        <item quantity="other">%1$d jeux corrompus ignorés</item>
+    </plurals>
     <string name="hint_strategy_missing_candidate">Candidat manquant dans les notes primaires</string>
     <string name="hint_strategy_obsolete_candidate">Candidat obsolète</string>
     <string name="hint_strategy_last_digit_value">⊞ Valeur ➠ %1$s</string>

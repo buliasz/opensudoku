@@ -116,7 +116,10 @@
     <string name="highlight_completed_values_summary">Markera de siffror som använts 9 gånger. Blinkar också siffran på brädet.</string>
     <string name="light_theme">Ljust tema</string>
     <string name="select_theme">Välj tema</string>
-    <string name="puzzles_have_been_exported">Pusslen har exporterats till %s</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Pusslet har exporterats till %1$s</item>
+        <item quantity="other">Pusslen har exporterats till %1$s</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Svår</string>
     <string name="difficulty_medium">Mellan</string>
@@ -222,7 +225,10 @@
     <string name="pref_even_summary">Celler i jämna numrerade 3x3-rutor.</string>
     <string name="do_you_want_to_save_anyway">Vill du spara den ändå?</string>
     <string name="do_you_want_to_save">Vill du spara ändringarna?</string>
-    <string name="found_n_puzzles">Hittade %d pussel…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Hittade 1 pussel…</item>
+        <item quantity="other">Hittade %1$d pussel…</item>
+    </plurals>
     <string name="folder_already_exists">Mapp med detta namn finns redan. Använd ett unikt mappnamn.</string>
     <string name="sudoku_board_widget">Widget för Sudoku-bräda</string>
     <string name="folder_name">Mappnamn</string>
@@ -354,8 +360,14 @@
         <item quantity="other">Bearbetade %s pussel.</item>
     </plurals>
     <string name="dark_theme">Mörkt tema</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Exportuppgiften är klar men tyvärr blev %d pussel skadade och hoppades över</string>
-    <string name="corrupted_count">Hoppade över %d korrupta spel</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Exporten är klar, men tyvärr var 1 pussel skadat och hoppades över</item>
+        <item quantity="other">Exporten är klar, men tyvärr var %1$d pussel skadade och hoppades över</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 skadat pussel hoppades över</item>
+        <item quantity="other">%1$d skadade pussel hoppades över</item>
+    </plurals>
     <string name="pencil_marks_background">Bakgrund för anteckning</string>
     <string name="sort_folders_by">Sortera mappar efter</string>
     <string name="sort_folders_by_name">Namn</string>

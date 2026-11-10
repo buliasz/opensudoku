@@ -124,7 +124,10 @@
     <string name="highlight_completed_values_summary">Megjelöli azon számok gombjait, melyek már 9-szer fel lettek használva.</string>
     <string name="light_theme">Téma</string>
     <string name="select_theme">Téma kiválasztása</string>
-    <string name="puzzles_have_been_exported">Feladványok exportálva a(z) "%s" mappába</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Feladvány exportálva a(z) "%1$s" mappába</item>
+        <item quantity="other">Feladványok exportálva a(z) "%1$s" mappába</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Nehéz</string>
     <string name="difficulty_medium">Közepes</string>
@@ -231,7 +234,10 @@
     <string name="pref_even_summary">Páros számú 3x3-as dobozok cellái</string>
     <string name="do_you_want_to_save_anyway">Nyomja meg az OK gombot, ha mindenképpen el szeretné menteni.</string>
     <string name="do_you_want_to_save">Nyomja meg az OK gombot a puzzle mentéséhez.</string>
-    <string name="found_n_puzzles">Talált %d rejtvények …</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">1 rejtvény található…</item>
+        <item quantity="other">%1$d rejtvény található…</item>
+    </plurals>
     <string name="folder_already_exists">Az ilyen nevű mappa már létezik. Kérjük, használjon egyedi mappanevet.</string>
     <string name="sudoku_board_widget">Sudoku tábla widget</string>
     <string name="folder_name">Mappa neve</string>
@@ -307,8 +313,14 @@
     <string name="operation_cancelled">Művelet megszakítva</string>
     <string name="hint_remove_candidate_from">✎ távolítsd el a %1$s megjegyzést a %2$s cellából</string>
     <string name="hint_replace_value">✎ javítsd ki a következő értéket: %1$s erre: %2$s</string>
-    <string name="puzzles_have_been_exported_with_corrupted">Az exportálás befejeződött, de %d db sérült feadvány kihagyásra került</string>
-    <string name="corrupted_count">%d érvénytelen játék kihagyásra került</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">Az exportálás befejeződött, de 1 db sérült feladvány kihagyásra került</item>
+        <item quantity="other">Az exportálás befejeződött, de %1$d db sérült feladvány kihagyásra került</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">1 érvénytelen játék kihagyásra került</item>
+        <item quantity="other">%1$d érvénytelen játék kihagyásra került</item>
+    </plurals>
     <string name="solve_cell">Aktuális mező megoldása</string>
     <string name="no_mistakes_found">A rejtvény továbbra is megoldható, nem találtam hibákat.</string>
     <string name="whole_cells">Teljes mezők kiemelése</string>

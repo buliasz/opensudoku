@@ -126,7 +126,10 @@
     <string name="highlight_completed_values_summary">Resalta los botones de los números que ya se han introducido nueve veces. También parpadean los números en el tablero.</string>
     <string name="light_theme">Tema</string>
     <string name="select_theme">Seleccionar tema</string>
-    <string name="puzzles_have_been_exported">Los puzles se han exportado en %s</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">El puzle se ha exportado en %1$s</item>
+        <item quantity="other">Los puzles se han exportado en %1$s</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Difícil</string>
     <string name="difficulty_medium">Medio</string>
@@ -233,7 +236,10 @@
     <string name="pref_even_summary">Celdas en casillas pares de 3x3.</string>
     <string name="do_you_want_to_save_anyway">¿Desea guardarlo de todos modos?</string>
     <string name="do_you_want_to_save">¿Desea guardar los cambios?</string>
-    <string name="found_n_puzzles">Encontrados %d puzles…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Encontrado 1 puzle…</item>
+        <item quantity="other">Encontrados %1$d puzles…</item>
+    </plurals>
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
     <string name="folder_name">Nombre de la carpeta</string>
@@ -395,8 +401,14 @@
     <string name="hint_strategy_bug1">ERROR</string>
     <string name="save_logs">Guardar registros de depuración</string>
     <string name="logs_saved">Registros de depuración guardados</string>
-    <string name="puzzles_have_been_exported_with_corrupted">La tarea de exportación ha finalizado pero desafortunadamente %d puzles estaban corruptos y se han omitido</string>
-    <string name="corrupted_count">Omitidos %d juegos corruptos</string>
+    <plurals name="puzzles_have_been_exported_with_corrupted">
+        <item quantity="one">La tarea de exportación ha finalizado pero desafortunadamente 1 puzle estaba corrupto y se ha omitido</item>
+        <item quantity="other">La tarea de exportación ha finalizado pero desafortunadamente %1$d puzles estaban corruptos y se han omitido</item>
+    </plurals>
+    <plurals name="corrupted_count">
+        <item quantity="one">Omitido 1 juego corrupto</item>
+        <item quantity="other">Omitidos %1$d juegos corruptos</item>
+    </plurals>
     <string name="hint_strategy_wxyz_wing_candidates">⊞ Candidatos Pivote , Z ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_wing_w">⊞ Wing W ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_xy_wing_candidates">⊞ Candidatos XY+Z ➠ %1$s</string>

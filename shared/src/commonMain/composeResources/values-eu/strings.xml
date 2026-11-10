@@ -124,7 +124,10 @@
     <string name="highlight_completed_values_summary">9 aldiz sartutako zenbakien botoiak nabarmentzen ditu</string>
     <string name="light_theme">Itxura</string>
     <string name="select_theme">Hautatu itxura</string>
-    <string name="puzzles_have_been_exported">Sudokuak '%s' direktoriora esportatu dira</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Sudokua '%1$s' direktoriora esportatu da</item>
+        <item quantity="other">Sudokuak '%1$s' direktoriora esportatu dira</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Zailak</string>
     <string name="difficulty_medium">Bitartekoak</string>
@@ -230,7 +233,10 @@
     <string name="pref_even_summary">Zeilak 3x3-ko kaxa bikoietan</string>
     <string name="do_you_want_to_save_anyway">Presione OK, dena dela, gorde nahi baduzu.</string>
     <string name="do_you_want_to_save">Presione OK buru-hauskagailua gordetzeko.</string>
-    <string name="found_n_puzzles">Aurkituta %d rompecabezas…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Burubide 1 aurkituta…</item>
+        <item quantity="other">%1$d burubide aurkituta…</item>
+    </plurals>
     <string name="folder_already_exists">Izen honekin karpeta existitzen da. Erabil ezazu karpeta bakar baten izena.</string>
     <string name="sudoku_board_widget">Sudoku taulako Widgeta</string>
     <string name="folder_name">Karpetaren izena</string>

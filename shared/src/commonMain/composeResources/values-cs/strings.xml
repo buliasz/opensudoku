@@ -120,7 +120,11 @@
     <string name="highlight_completed_values_summary">Zvýrazní tlačítka čísel, která byla zadána víc než 9-krát.</string>
     <string name="light_theme">Motiv</string>
     <string name="select_theme">Vyberte téma</string>
-    <string name="puzzles_have_been_exported">Sudoku byla exportována do %s.</string>
+    <plurals name="puzzles_have_been_exported">
+        <item quantity="one">Sudoku byla exportována do %1$s.</item>
+        <item quantity="few">Sudoku byly exportovány do %1$s.</item>
+        <item quantity="other">Sudoku bylo exportováno do %1$s.</item>
+    </plurals>
     <!-- localization of default folder names -->
 	<string name="difficulty_hard">Obtížné</string>
     <string name="difficulty_medium">Střední obtížnost</string>
@@ -220,7 +224,11 @@
     <string name="pref_even_summary">Buňky v sudých polích 3x3</string>
     <string name="do_you_want_to_save_anyway">Stiskněte OK, pokud jej přesto chcete uložit.</string>
     <string name="do_you_want_to_save">Stisknutím tlačítka OK křížovku uložte.</string>
-    <string name="found_n_puzzles">Nalezeno %d hádanky…</string>
+    <plurals name="found_n_puzzles">
+        <item quantity="one">Nalezena 1 hádanka…</item>
+        <item quantity="few">Nalezeny %1$d hádanky…</item>
+        <item quantity="other">Nalezeno %1$d hádanek…</item>
+    </plurals>
     <string name="folder_already_exists">Složka s tímto názvem již existuje. Použijte prosím jedinečný název složky.</string>
     <string name="sudoku_board_widget">Widget desky sudoku</string>
     <string name="folder_name">Název složky</string>
