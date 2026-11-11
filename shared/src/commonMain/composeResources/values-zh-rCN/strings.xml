@@ -600,4 +600,5 @@
     </plurals>
     <string name="changes_in_v4_11_2">- 改进谜题等级和策略存储 [Rainer Popella]\n- 翻译更新 [RainSlide]</string>
     <string name="changes_in_v4_11_3">- 修复兼容 16 KB 页面大小设备上的崩溃 [Bart Uliasz]</string>
+    <string name="changes_in_v5_0_0">- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 新的触感振动和完成声音 [Bart Uliasz]\n- 更新了颜色主题支持 [Bart Uliasz]\n- 原生文档选择器、文件关联 (.opensudoku, .sdm) [Bart Uliasz]\n- 更新了谜题导出 [Bart Uliasz, Rainer Popella]</string>
 </resources>
