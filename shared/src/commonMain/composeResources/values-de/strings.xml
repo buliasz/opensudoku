@@ -557,6 +557,17 @@
     <string name="hint_strategy_sue_de_coq_block">⊞ Zelle in Block ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ Zellen in Subset ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Extra-Kandidat ➠ %1$s</string>
-    <string name="sound_effects">Sound</string>
-    <string name="resume_puzzle">Fortsetzen</string>
+    <string name="sound_effects">Soundeffekte</string>
+    <string name="resume_puzzle">Rätsel fortsetzen</string>
+    <string name="sort_rating">Bewertung</string>
+    <string name="hint_strategy_dynamic_forcing_chain">Dynamic Forcing Chain</string>
+    <string name="enable_background_colors_summary">Aktivieren des vierten Bearbeitungsmodus, um Zellenhintergründe mit benutzerdefinierten Farben zu malen.</string>
+    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">Wählen Sie aus, zwischen welchen Eingabemodi Sie während des Spiels wechseln möchten.</string>
+    <string name="browse_puzzles">Rätsellisten</string>
+    <string name="browse_puzzles_subtitle">Durchsuchen und verwalten der Rätsellisten</string>
+    <string name="resume_puzzle_subtitle">Letztes Rätsel fortsetzen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="secondary_marks_off">Aus</string>
+    <string name="sound_on">Sound: Ein</string>
+    <string name="sound_off">Sound: Aus</string>
 </resources>
