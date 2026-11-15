@@ -2,11 +2,10 @@
 - Full native iOS platform support with Compose Multiplatform \[Bart Uliasz\]
 - Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core \[Bart Uliasz\]
 - Unified SQLite database engine using SQLDelight with automatic schema migration \[Bart Uliasz\]
-- Classic 5×3 virtual keypad layout with crisp vector icons \[Bart Uliasz\]
-- Native tactile haptics, completion sound chime, and non-modifiable clue dimming \[Bart Uliasz\]
-- Full suite of authentic light and dark color themes, including classic OpenSudoku teal palette \[Bart Uliasz\]
-- Pause overlay mask \[Bart Uliasz\]
-- Native document picker, file association (.opensudoku, .sdm), and multi-format puzzle export \[Bart Uliasz\]
+- New "Dynamic Forcing Chain" fallback hint strategy with link visualization \[Bart Uliasz\]
+- Enhanced puzzle import & export with per-import strategy selection and difficulty ratings \[Bart Uliasz, Rainer Popella\]
+- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention \[Bart Uliasz\]
+- Translations updates \[AndyRn.t.me, Bart Uliasz, Diego Pierotto, Dragos Miron, Dream X, E2EEAES256, gallegonovato, guy-teube, Joan Montané, Joaquim Pedroto Costa, Joonas Reinholm, kaajjo, Libor Rejč, Luan M. D. Lima, Maksim_220 Кабанов, Michalis, michte, Muha Aliss, ONE (LonelyChinaDay), Óscar García Amor, Poesty Li, Porrumentzio, Rainer Popella, RainSlide, Stankendesokies, தமிழ்நேரம்\]
 
 
 **4.11.3**
