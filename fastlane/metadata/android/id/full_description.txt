@@ -8,7 +8,7 @@ Fitur:
 	• Impor ke dan ekspor dari fail
 	• Tema visual termasuk editor tema kustom
 	• Moda masukan yang beragam (numpad, popup, kibor dll.)
-	• Tanda pensil ganda
+	• Tanda pensil sekunder
 …dan masih banyak yang lain.
 
 Informasi selengkapnya (termasuk cara melaporkan saran dan kendala) bisa dilihat di halaman utama proyek: http://opensudoku.moire.org.
