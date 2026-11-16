@@ -465,6 +465,21 @@
     <string name="custom">Пользовательский</string>
     <string name="rating">Рейтинг</string>
     <string name="rating_puzzle">Рейтинг головоломки</string>
-    <string name="sound_effects">Звук</string>
+    <string name="sound_effects">Звуковые эффекты</string>
     <string name="resume_puzzle">Продолжить</string>
+    <string name="experimental_features">Экспериментальные функции</string>
+    <string name="experimental_features_summary">Включить экспериментальные функции, которые не протестированы полностью или все еще находятся в разработке</string>
+    <string name="whats_new">Что нового</string>
+    <string name="primary_color_title">Основной цвет</string>
+    <string name="select_primary_color">Выбрать основной цвет</string>
+    <string name="primary_color_summary">Выбрать основной цвет для меню, кнопок и т. д.</string>
+    <string name="pencil_marks_background">Фон пометок</string>
+    <string name="sort_rating">Рейтингу</string>
+    <string name="sort_folders_by">Сортировать папки по</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="cancel">Отмена</string>
+    <string name="create_new_folder">Создать новую папку</string>
+    <string name="edit">Редактировать</string>
+    <string name="camera_initialization_failed">Не удалось инициализировать камеру!</string>
 </resources>
