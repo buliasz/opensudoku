@@ -13,7 +13,9 @@
 
 package org.moire.opensudoku.ui.navigation
 
+import androidx.compose.runtime.saveable.SaverScope
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.shouldNotBe
 import kotlin.test.Test
 
 class NavigationControllerTest {
@@ -96,5 +98,37 @@ class NavigationControllerTest {
         nav.popBackStack() shouldBe true
         nav.currentScreen shouldBe Screen.PuzzleList(1L, "Easy")
         nav.backStack.none { it is Screen.Play } shouldBe true
+    }
+
+    @Test
+    fun testSaverRestoration() {
+        val original = NavigationController(Screen.Title)
+        original.navigateTo(Screen.FolderList)
+        original.navigateTo(Screen.PuzzleList(3L, "Hard"))
+        original.navigateTo(Screen.Play(99L))
+        original.navigateTo(Screen.Settings)
+        original.navigateTo(Screen.About)
+        original.navigateTo(Screen.Edit(puzzleId = 12L, folderId = 3L, initialValues = "123"))
+        original.navigateTo(Screen.CustomTheme(isDark = true))
+
+        val saver = NavigationController.Saver
+        val scope = SaverScope { true }
+        val saved = with(saver) { scope.save(original) }
+        saved shouldBe listOf(
+            listOf("Title"),
+            listOf("FolderList"),
+            listOf("PuzzleList", 3L, "Hard"),
+            listOf("Play", 99L),
+            listOf("Settings"),
+            listOf("About"),
+            listOf("Edit", 12L, 3L, "123"),
+            listOf("CustomTheme", true)
+        )
+
+        val restored = saver.restore(saved!!)
+        restored shouldNotBe null
+        restored!!.backStack.size shouldBe original.backStack.size
+        restored.backStack shouldBe original.backStack
+        restored.currentScreen shouldBe Screen.CustomTheme(isDark = true)
     }
 }
