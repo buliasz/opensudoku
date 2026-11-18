@@ -47,6 +47,7 @@
 			android:name=".MainActivity"
 			android:exported="true"
 			android:screenOrientation="fullUser"
+			android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize|uiMode"
 			android:theme="@android:style/Theme.Material.Light.NoActionBar"
 			android:windowSoftInputMode="adjustResize"
 			>
@@ -105,6 +106,7 @@
 			android:name=".gui.screen.SudokuScanActivity"
 			android:label="@string/scan_puzzle"
 			android:screenOrientation="fullUser"
+			android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize|uiMode"
 			android:theme="@android:style/Theme.Translucent.NoTitleBar"
 			android:exported="false"
 			android:windowSoftInputMode="adjustResize"

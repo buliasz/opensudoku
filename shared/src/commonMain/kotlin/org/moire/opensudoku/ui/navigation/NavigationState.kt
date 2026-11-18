@@ -15,7 +15,8 @@ package org.moire.opensudoku.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 
 /**
  * Available screen destinations in OpenSudoku.
@@ -57,9 +58,67 @@ class NavigationController(initialScreen: Screen = Screen.Title) {
             backStack.removeAt(backStack.size - 1)
         }
     }
+
+    companion object {
+        val Saver: Saver<NavigationController, List<List<Any?>>> = Saver(
+            save = { controller ->
+                controller.backStack.map { screen ->
+                    when (screen) {
+                        is Screen.Title -> listOf("Title")
+                        is Screen.FolderList -> listOf("FolderList")
+                        is Screen.PuzzleList -> listOf("PuzzleList", screen.folderId, screen.folderName)
+                        is Screen.Play -> listOf("Play", screen.puzzleId)
+                        is Screen.Settings -> listOf("Settings")
+                        is Screen.About -> listOf("About")
+                        is Screen.Edit -> listOf("Edit", screen.puzzleId, screen.folderId, screen.initialValues)
+                        is Screen.CustomTheme -> listOf("CustomTheme", screen.isDark)
+                    }
+                }
+            },
+            restore = { saved ->
+                val controller = NavigationController()
+                val restoredScreens = saved.mapNotNull { item ->
+                    val type = item.firstOrNull() as? String ?: return@mapNotNull null
+                    when (type) {
+                        "Title" -> Screen.Title
+                        "FolderList" -> Screen.FolderList
+                        "PuzzleList" -> {
+                            val id = (item.getOrNull(1) as? Number)?.toLong() ?: return@mapNotNull null
+                            val name = item.getOrNull(2) as? String ?: ""
+                            Screen.PuzzleList(id, name)
+                        }
+                        "Play" -> {
+                            val id = (item.getOrNull(1) as? Number)?.toLong() ?: return@mapNotNull null
+                            Screen.Play(id)
+                        }
+                        "Settings" -> Screen.Settings
+                        "About" -> Screen.About
+                        "Edit" -> {
+                            val pId = (item.getOrNull(1) as? Number)?.toLong()
+                            val fId = (item.getOrNull(2) as? Number)?.toLong()
+                            val initVal = item.getOrNull(3) as? String
+                            Screen.Edit(pId, fId, initVal)
+                        }
+                        "CustomTheme" -> {
+                            val isDark = item.getOrNull(1) as? Boolean ?: false
+                            Screen.CustomTheme(isDark)
+                        }
+                        else -> null
+                    }
+                }
+                if (restoredScreens.isNotEmpty()) {
+                    controller.backStack.clear()
+                    controller.backStack.addAll(restoredScreens)
+                }
+                controller
+            }
+        )
+    }
 }
 
 @Composable
 fun rememberNavigationController(initialScreen: Screen = Screen.Title): NavigationController {
-    return remember { NavigationController(initialScreen) }
+    return rememberSaveable(saver = NavigationController.Saver) {
+        NavigationController(initialScreen)
+    }
 }
