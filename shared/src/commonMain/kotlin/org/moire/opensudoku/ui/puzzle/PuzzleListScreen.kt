@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -850,7 +849,7 @@ private fun PuzzleRow(
                     DropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
-                        modifier = Modifier.heightIn(max = 320.dp)
+                        modifier = Modifier.heightIn(max = 460.dp)
                     ) {
                         DropdownMenuItem(
                             text = { Text("ℹ️  Puzzle Details") },
