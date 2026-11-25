@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 androidColorpickerpreference = "1.2.1"
 composeMultiplatform = "1.12.2"
 espressoCore = "3.7.0"
