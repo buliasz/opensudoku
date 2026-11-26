@@ -134,23 +134,22 @@ class AndroidDatabaseDriverFactory(
                     schemaModified = true
                 }
 
-                if (isMigration || schemaModified) {
-                    // In legacy OpenSudoku, last_played (and other non-null integer fields) could be NULL.
-                    // SQLDelight expects non-null primitives, so clean up NULL values.
-                    db.execSQL("UPDATE puzzles SET last_played = 0 WHERE last_played IS NULL;")
-                    db.execSQL("UPDATE puzzles SET created = 0 WHERE created IS NULL;")
-                    db.execSQL("UPDATE puzzles SET state = 0 WHERE state IS NULL;")
-                    db.execSQL("UPDATE puzzles SET time = 0 WHERE time IS NULL;")
-                    db.execSQL("UPDATE puzzles SET rating_level = 0 WHERE rating_level IS NULL;")
-                    db.execSQL("UPDATE puzzles SET rating_value = 0 WHERE rating_value IS NULL;")
-                    db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
-                    db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
-                    db.execSQL("UPDATE folders SET created = 0 WHERE created IS NULL;")
+                // In legacy OpenSudoku and initial 5.0.0 release, NULL states or corrupted state = 0 (PLAYING)
+                // for unplayed puzzles could exist. Automatically repair state and non-null primitive invariants on open.
+                db.execSQL("UPDATE puzzles SET last_played = 0 WHERE last_played IS NULL;")
+                db.execSQL("UPDATE puzzles SET created = 0 WHERE created IS NULL;")
+                db.execSQL("UPDATE puzzles SET state = 1 WHERE state IS NULL;")
+                db.execSQL("UPDATE puzzles SET state = 1 WHERE state = 0 AND time = 0 AND (cells_data IS NULL OR cells_data = '') AND (command_stack IS NULL OR command_stack = '');")
+                db.execSQL("UPDATE puzzles SET time = 0 WHERE time IS NULL;")
+                db.execSQL("UPDATE puzzles SET rating_level = 0 WHERE rating_level IS NULL;")
+                db.execSQL("UPDATE puzzles SET rating_value = 0 WHERE rating_value IS NULL;")
+                db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
+                db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
+                db.execSQL("UPDATE folders SET created = 0 WHERE created IS NULL;")
 
-                    // Ensure indexes exist
-                    db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")
-                    db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_original_values_idx ON puzzles(original_values);")
-                }
+                // Ensure indexes exist
+                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")
+                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_original_values_idx ON puzzles(original_values);")
             }
         }
     }

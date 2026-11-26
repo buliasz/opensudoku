@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
@@ -78,6 +79,7 @@ import org.moire.opensudoku.ui.theme.getContrastingContentColor
 fun PuzzleListScreen(
     folderName: String,
     puzzles: List<SudokuGame>,
+    folderInfo: FolderInfo? = null,
     isLoading: Boolean = false,
     initialSortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
@@ -138,54 +140,12 @@ fun PuzzleListScreen(
     }
 
     // Counts for filter chips
-    val notStartedCount = remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_NOT_STARTED } }
-    val playingCount = remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_PLAYING } }
-    val solvedCount = remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_COMPLETED } }
+    val totalCount = folderInfo?.puzzleCount ?: puzzles.size
+    val solvedCount = folderInfo?.solvedCount ?: remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_COMPLETED } }
+    val playingCount = folderInfo?.playingCount ?: remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_PLAYING } }
+    val notStartedCount = if (folderInfo != null) (totalCount - solvedCount - playingCount) else remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_NOT_STARTED } }
 
-    val filteredAndSortedPuzzles = remember(puzzles, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
-        val filtered = puzzles.filter { game ->
-            val matchesStatus = when (statusFilter) {
-                PuzzleStatusFilter.ALL -> true
-                PuzzleStatusFilter.NOT_STARTED -> game.state == SudokuGame.GAME_STATE_NOT_STARTED
-                PuzzleStatusFilter.PLAYING -> game.state == SudokuGame.GAME_STATE_PLAYING
-                PuzzleStatusFilter.SOLVED -> game.state == SudokuGame.GAME_STATE_COMPLETED
-            }
-            val matchesMistakes = !filterWithMistakes || (game.mistakeCounter ?: 0) > 0
-            val matchesHints = !filterWithHints || (game.hintUsage ?: 0) > 0
-            matchesStatus && matchesMistakes && matchesHints
-        }
-
-        when (sortOption) {
-            PuzzleSortOption.NUMBER_ASC -> filtered.sortedBy { it.id }
-            PuzzleSortOption.NUMBER_DESC -> filtered.sortedByDescending { it.id }
-            PuzzleSortOption.CREATED_ASC -> filtered.sortedBy { it.created }
-            PuzzleSortOption.CREATED_DESC -> filtered.sortedByDescending { it.created }
-            PuzzleSortOption.TIME_ASC -> filtered.sortedBy { it.playingDuration }
-            PuzzleSortOption.TIME_DESC -> filtered.sortedByDescending { it.playingDuration }
-            PuzzleSortOption.STATUS_SOLVED_FIRST -> filtered.sortedWith(
-                compareByDescending<SudokuGame> { it.state == SudokuGame.GAME_STATE_COMPLETED }
-                    .thenByDescending { it.state == SudokuGame.GAME_STATE_PLAYING }
-                    .thenBy { it.id }
-            )
-            PuzzleSortOption.STATUS_UNSOLVED_FIRST -> filtered.sortedWith(
-                compareBy<SudokuGame> { it.state == SudokuGame.GAME_STATE_COMPLETED }
-                    .thenByDescending { it.state == SudokuGame.GAME_STATE_PLAYING }
-                    .thenBy { it.id }
-            )
-            PuzzleSortOption.LAST_PLAYED_DESC -> filtered.sortedByDescending { it.lastPlayed }
-            PuzzleSortOption.LAST_PLAYED_ASC -> filtered.sortedBy { it.lastPlayed }
-            PuzzleSortOption.RATING_DESC -> filtered.sortedWith(
-                compareByDescending<SudokuGame> { it.ratingLevel }
-                    .thenByDescending { it.ratingValue }
-                    .thenBy { it.id }
-            )
-            PuzzleSortOption.RATING_ASC -> filtered.sortedWith(
-                compareBy<SudokuGame> { it.ratingLevel }
-                    .thenBy { it.ratingValue }
-                    .thenBy { it.id }
-            )
-        }
-    }
+    val filteredAndSortedPuzzles = puzzles
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -511,7 +471,7 @@ fun PuzzleListScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(filteredAndSortedPuzzles, key = { it.id }) { game ->
+                    items(filteredAndSortedPuzzles) { game ->
                         PuzzleRow(
                             game = game,
                             showTime = showTime,

@@ -17,6 +17,8 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.ImportStrategy
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 
 interface SudokuRepository {
     fun getFolderList(withCounts: Boolean = false): List<FolderInfo>
@@ -30,7 +32,14 @@ interface SudokuRepository {
 
     fun getPuzzle(puzzleId: Long, isEditMode: Boolean = false): SudokuGame?
     fun findPuzzle(originalValues: String, isEditMode: Boolean = false): SudokuGame?
-    fun getPuzzlesForFolder(folderId: Long, isEditMode: Boolean = false): List<SudokuGame>
+    fun getPuzzlesForFolder(
+        folderId: Long,
+        isEditMode: Boolean = false,
+        statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
+        withMistakes: Boolean = false,
+        withHints: Boolean = false,
+        sortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC
+    ): List<SudokuGame>
     fun insertPuzzle(game: SudokuGame): Long
     fun insertPuzzleWithId(game: SudokuGame)
     fun updatePuzzle(game: SudokuGame): Int
