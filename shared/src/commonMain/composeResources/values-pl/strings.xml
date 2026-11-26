@@ -639,4 +639,8 @@
         <item quantity="many">Importuję %1$d łamigłówek</item>
         <item quantity="other">Importuję %1$d łamigłówek</item>
     </plurals>
+    <string name="new_badge">NOWOŚĆ</string>
+    <string name="view_full_changelog_online">Zobacz pełną listę zmian w internecie</string>
+    <string name="ok">OK</string>
+    <string name="changes_in_v5_0_1">- Zmniejszone zużycie pamięci podczas przeglądania dużych list łamigłówek i eksportowania dużych folderów [Bart Uliasz]\n- Ulepszone migracje starszych baz danych, kompatybilność importu łamigłówek i przywracanie stanu rozgrywki [Bart Uliasz]\n- Udoskonalony wybór łańcucha podpowiedzi, wyświetlanie śladów ołówka i sterowanie w trybie poziomym [Bart Uliasz]</string>
 </resources>
