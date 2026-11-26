@@ -1,3 +1,8 @@
+**5.0.1**
+- Reduced memory use when browsing large puzzle lists and exporting large folders \[Bart Uliasz\]
+- Improved legacy database migrations, puzzle import compatibility, and gameplay state restoration \[Bart Uliasz\]
+- Refined hint-chain selection, pencil-mark display, and landscape controls \[Bart Uliasz\]
+
 **5.0.0**
 - Full native iOS platform support with Compose Multiplatform \[Bart Uliasz\]
 - Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core \[Bart Uliasz\]
