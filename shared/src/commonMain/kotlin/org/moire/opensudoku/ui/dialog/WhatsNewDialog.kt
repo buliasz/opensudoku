@@ -40,6 +40,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.OpenSudokuVersion
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.changes_in_v4_10_0
+import opensudoku.shared.generated.resources.changes_in_v4_11_0
+import opensudoku.shared.generated.resources.changes_in_v4_11_1
+import opensudoku.shared.generated.resources.changes_in_v4_11_2
+import opensudoku.shared.generated.resources.changes_in_v4_11_3
+import opensudoku.shared.generated.resources.changes_in_v4_9_0
+import opensudoku.shared.generated.resources.changes_in_v5_0_0
+import opensudoku.shared.generated.resources.changes_in_v5_0_1
+import opensudoku.shared.generated.resources.full_change_log
+import opensudoku.shared.generated.resources.new_badge
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.readme_md_url
+import opensudoku.shared.generated.resources.view_full_changelog_online
+import opensudoku.shared.generated.resources.whats_new
+import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
@@ -49,6 +65,7 @@ fun WhatsNewDialog(
 ) {
     val colors = LocalSudokuColors.current
     val uriHandler = LocalUriHandler.current
+    val changelogUrl = stringResource(Res.string.readme_md_url)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -63,7 +80,7 @@ fun WhatsNewDialog(
                     fontSize = 22.sp
                 )
                 Text(
-                    text = "What's New",
+                    text = stringResource(Res.string.whats_new),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue
@@ -93,11 +110,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "5.0.1",
                     isLatest = true,
-                    changes = listOf(
-                        "Reduced memory use when browsing large puzzle lists and exporting large folders [Bart Uliasz]",
-                        "Improved legacy database migrations, puzzle import compatibility, and gameplay state restoration [Bart Uliasz]",
-                        "Refined hint-chain selection, pencil-mark display, and landscape controls [Bart Uliasz]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v5_0_1)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -105,15 +118,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "5.0.0",
                     isLatest = false,
-                    changes = listOf(
-                        "Full native iOS platform support with Compose Multiplatform [Bart Uliasz]",
-                        "Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]",
-                        "Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]",
-                        "New \"Dynamic Forcing Chain\" fallback hint strategy with link visualization [Bart Uliasz]",
-                        "Enhanced puzzle import & export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]",
-                        "UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]",
-                        "Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v5_0_0)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -121,9 +126,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "4.11.3",
                     isLatest = false,
-                    changes = listOf(
-                        "Fix crash on 16 KB page size compatible devices [Bart Uliasz]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v4_11_3)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -131,10 +134,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "4.11.2",
                     isLatest = false,
-                    changes = listOf(
-                        "Improvements to puzzle rating and strategy storage [Rainer Popella]",
-                        "Translations updates [RainSlide]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v4_11_2)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -142,10 +142,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "4.11.1",
                     isLatest = false,
-                    changes = listOf(
-                        "Edge-to-edge layout updates for Play Console requirements [Bart Uliasz]",
-                        "Translations updates [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v4_11_1)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -153,11 +150,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "4.11.0",
                     isLatest = false,
-                    changes = listOf(
-                        "New \"Hint\" strategies: SDC (Sue de Coq) Type 1 and Type 2 [Rainer Popella]",
-                        "New 'Sort puzzles by rating' feature [Rainer Popella]",
-                        "Translations updates [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v4_11_0)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -165,15 +158,7 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "4.10.0",
                     isLatest = false,
-                    changes = listOf(
-                        "New 'Validate pencil marks' feature to highlight clearly invalid marks [Bart Uliasz]",
-                        "Fix multiple landscape visibility issues (board and keypad) [Bart Uliasz]",
-                        "Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]",
-                        "Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]",
-                        "Fix App Not Responding issues during batch undo operations [Bart Uliasz]",
-                        "Performance optimizations [Bart Uliasz]",
-                        "Translations updates [Bart Uliasz, Michalis, hamburger2048]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v4_10_0)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -181,20 +166,13 @@ fun WhatsNewDialog(
                 ReleaseNotesSection(
                     version = "4.9.0",
                     isLatest = false,
-                    changes = listOf(
-                        "Experimental Puzzle Scanning feature improvements [Bart Uliasz]",
-                        "New 'with mistakes' and 'with hints' filter options [Bart Uliasz]",
-                        "Improved primary color selection for custom themes [Bart Uliasz]",
-                        "Full edge-to-edge support for all major screens [Bart Uliasz]",
-                        "Updated targetSdk to 37 [Bart Uliasz]",
-                        "Translations updates [Bart Uliasz, Andreas Pettersson, hamburger2048]"
-                    )
+                    changes = stringResource(Res.string.changes_in_v4_9_0)
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 Text(
-                    text = "Full version of change log for previous versions is available in the CHANGELOG.md file online:",
+                    text = stringResource(Res.string.full_change_log),
                     fontSize = 12.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.7f),
                     lineHeight = 16.sp
@@ -207,12 +185,12 @@ fun WhatsNewDialog(
                         .clip(RoundedCornerShape(8.dp))
                         .background(colors.keypadButtonBackground)
                         .clickable {
-                            uriHandler.openUri("https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md")
+                            uriHandler.openUri(changelogUrl)
                         }
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = "🌐  View Full Changelog Online",
+                        text = "🌐  " + stringResource(Res.string.view_full_changelog_online),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.activeModeBackground
@@ -223,7 +201,7 @@ fun WhatsNewDialog(
         confirmButton = {
             TextButton(onClick = onDismiss) {
                 Text(
-                    text = "OK",
+                    text = stringResource(Res.string.ok),
                     fontWeight = FontWeight.Bold,
                     color = colors.activeModeBackground
                 )
@@ -236,9 +214,13 @@ fun WhatsNewDialog(
 private fun ReleaseNotesSection(
     version: String,
     isLatest: Boolean,
-    changes: List<String>
+    changes: String
 ) {
     val colors = LocalSudokuColors.current
+    val changeLines = changes
+        .lineSequence()
+        .map { it.trim().removePrefix("- ").removePrefix("• ") }
+        .filter { it.isNotEmpty() }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -259,7 +241,7 @@ private fun ReleaseNotesSection(
                         .padding(horizontal = 5.dp, vertical = 1.dp)
                 ) {
                     Text(
-                        text = "NEW",
+                        text = stringResource(Res.string.new_badge),
                         fontSize = 9.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = getContrastingContentColor(colors.activeModeBackground)
@@ -270,7 +252,7 @@ private fun ReleaseNotesSection(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        changes.forEach { change ->
+        changeLines.forEach { change ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
