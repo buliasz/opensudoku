@@ -233,6 +233,9 @@
     <string name="difficulty_easy">Easy</string>
     <string name="what_is_new">Latest changes</string>
     <string name="whats_new">What's New</string>
+    <string name="new_badge">NEW</string>
+    <string name="view_full_changelog_online">View Full Changelog Online</string>
+    <string name="ok">OK</string>
     <string name="show_number_totals">Show Number Totals</string>
     <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
     <string name="enable_double_marks">Double Pencil Marks</string>
