@@ -361,35 +361,68 @@ fun OpenSudokuApp(
 
             is Screen.PuzzleList -> {
                 var isLoadingPuzzles by remember(screen.folderId, repository, refreshTrigger) { mutableStateOf(true) }
-                val puzzles by produceState<List<SudokuGame>>(initialValue = emptyList(), screen.folderId, repository, refreshTrigger) {
+                val statusFilter = settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL
+                val filterWithMistakes = settingsRepository?.isShowWithMistakes ?: false
+                val filterWithHints = settingsRepository?.isShowWithHints ?: false
+                val sortOption = settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC
+
+                val puzzles by produceState<List<SudokuGame>>(
+                    initialValue = emptyList(),
+                    screen.folderId,
+                    repository,
+                    refreshTrigger,
+                    statusFilter,
+                    filterWithMistakes,
+                    filterWithHints,
+                    sortOption
+                ) {
                     if (repository == null) {
                         isLoadingPuzzles = true
                         return@produceState
                     }
                     isLoadingPuzzles = true
                     value = withContext(Dispatchers.Default) {
-                        repository.getPuzzlesForFolder(screen.folderId)
+                        repository.getPuzzlesForFolder(
+                            folderId = screen.folderId,
+                            statusFilter = statusFilter,
+                            withMistakes = filterWithMistakes,
+                            withHints = filterWithHints,
+                            sortOption = sortOption
+                        )
                     }
                     isLoadingPuzzles = false
+                }
+
+                val folderInfo by produceState<org.moire.opensudoku.game.FolderInfo?>(
+                    initialValue = null,
+                    screen.folderId,
+                    repository,
+                    refreshTrigger
+                ) {
+                    if (repository == null) return@produceState
+                    value = withContext(Dispatchers.Default) {
+                        repository.getFolderInfoWithCounts(screen.folderId)
+                    }
                 }
 
                 PuzzleListScreen(
                     folderName = screen.folderName,
                     puzzles = puzzles,
+                    folderInfo = folderInfo,
                     isLoading = isLoadingPuzzles || repository == null,
-                    initialSortOption = settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC,
+                    initialSortOption = sortOption,
                     onSortOptionChanged = { option ->
                         settingsRepository?.puzzleSortOption = option
                     },
-                    initialStatusFilter = settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL,
+                    initialStatusFilter = statusFilter,
                     onStatusFilterChanged = { filter ->
                         settingsRepository?.puzzleStatusFilter = filter
                     },
-                    initialFilterWithMistakes = settingsRepository?.isShowWithMistakes ?: false,
+                    initialFilterWithMistakes = filterWithMistakes,
                     onFilterWithMistakesChanged = { withMistakes ->
                         settingsRepository?.isShowWithMistakes = withMistakes
                     },
-                    initialFilterWithHints = settingsRepository?.isShowWithHints ?: false,
+                    initialFilterWithHints = filterWithHints,
                     onFilterWithHintsChanged = { withHints ->
                         settingsRepository?.isShowWithHints = withHints
                     },

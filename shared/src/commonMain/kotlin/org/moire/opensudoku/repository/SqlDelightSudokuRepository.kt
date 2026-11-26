@@ -19,6 +19,8 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.ImportStrategy
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 
 class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : SudokuRepository {
 
@@ -100,8 +102,41 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         return puzzleQueries.selectByOriginalValues(originalValues).executeAsOneOrNull()?.toSudokuGame(isEditMode)
     }
 
-    override fun getPuzzlesForFolder(folderId: Long, isEditMode: Boolean): List<SudokuGame> {
-        return puzzleQueries.selectByFolderId(folderId).executeAsList().map { it.toSudokuGame(isEditMode) }
+    override fun getPuzzlesForFolder(
+        folderId: Long,
+        isEditMode: Boolean,
+        statusFilter: PuzzleStatusFilter,
+        withMistakes: Boolean,
+        withHints: Boolean,
+        sortOption: PuzzleSortOption
+    ): List<SudokuGame> {
+        val statusState = when (statusFilter) {
+            PuzzleStatusFilter.ALL -> -1L
+            PuzzleStatusFilter.NOT_STARTED -> SudokuGame.GAME_STATE_NOT_STARTED.toLong()
+            PuzzleStatusFilter.PLAYING -> SudokuGame.GAME_STATE_PLAYING.toLong()
+            PuzzleStatusFilter.SOLVED -> SudokuGame.GAME_STATE_COMPLETED.toLong()
+        }
+        val sortCode = when (sortOption) {
+            PuzzleSortOption.NUMBER_ASC -> 0L
+            PuzzleSortOption.NUMBER_DESC -> 1L
+            PuzzleSortOption.CREATED_ASC -> 2L
+            PuzzleSortOption.CREATED_DESC -> 3L
+            PuzzleSortOption.TIME_ASC -> 4L
+            PuzzleSortOption.TIME_DESC -> 5L
+            PuzzleSortOption.STATUS_SOLVED_FIRST -> 6L
+            PuzzleSortOption.STATUS_UNSOLVED_FIRST -> 7L
+            PuzzleSortOption.LAST_PLAYED_DESC -> 8L
+            PuzzleSortOption.LAST_PLAYED_ASC -> 9L
+            PuzzleSortOption.RATING_DESC -> 10L
+            PuzzleSortOption.RATING_ASC -> 11L
+        }
+        return puzzleQueries.selectByFolderIdFiltered(
+            folderId = folderId,
+            statusState = statusState,
+            withMistakes = if (withMistakes) 1L else 0L,
+            withHints = if (withHints) 1L else 0L,
+            sortOption = sortCode
+        ).executeAsList().map { it.toSudokuGame(isEditMode) }
     }
 
     override fun insertPuzzle(game: SudokuGame): Long {
@@ -381,33 +416,25 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
 								allOriginalValues.add(orig)
                                 imported++
                             } else {
-								var shouldUpdate = false
-								// get destination
-								val destFolderId = resolveFolderIdOnDemand(puzzle)
-								// read puzzle with pseudo key
-								val puzzleSummaries =
-									puzzleQueries.selectPuzzleSummariesForImport(
-										destFolderId,
-										orig,
-										puzzle.created ).executeAsList()
-								// only one found?
-								if (puzzleSummaries.size == 1) {
-									shouldUpdate = true
-								} else {
-									duplicates++
-								}
-								// if update allowed?
-								if (shouldUpdate) {
-									if (puzzleSummaries.first().state == SudokuGame.GAME_STATE_COMPLETED.toLong()) {
-										shouldUpdate = false
-									} else if (puzzleSummaries.first().last_played > puzzle.lastPlayed) {
-										shouldUpdate = false
-									}
-								}
-								// update
-                                if (shouldUpdate) {
+                                var shouldUpdate = false
+                                val existingFId = findExistingFolderId(puzzle)
+                                val existingSummary = if (existingFId != null) getFolderEntries(existingFId)[orig] else null
+
+                                if (existingSummary != null) {
+                                    if (existingSummary.state == SudokuGame.GAME_STATE_NOT_STARTED) {
+                                        if (puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                                            shouldUpdate = true
+                                        }
+                                    } else {
+                                        if (puzzle.state != SudokuGame.GAME_STATE_NOT_STARTED && puzzle.lastPlayed > existingSummary.lastPlayed) {
+                                            shouldUpdate = true
+                                        }
+                                    }
+                                }
+
+                                if (shouldUpdate && existingFId != null) {
                                     puzzleQueries.updatePuzzle(
-                                        folder_id = puzzleSummaries.first().folder_id,
+                                        folder_id = existingFId,
                                         created = puzzle.created,
                                         state = puzzle.state.toLong(),
                                         time = puzzle.time,
@@ -425,10 +452,13 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                         rating_strategies = puzzle.ratingStrategies,
                                         rating_version = puzzle.ratingVersion.toLong(),
                                         is_solver_used = if (puzzle.state == SudokuGame.GAME_STATE_COMPLETED && puzzle.time == 0L) 1L else 0L,
-                                        id = puzzleSummaries.first()._id
+                                        id = existingSummary!!.id
                                     )
-                                    affectedFolders.add(destFolderId)
+                                    getFolderEntries(existingFId)[orig] = ExistingPuzzleSummary(existingSummary.id, existingFId, puzzle.state, puzzle.lastPlayed)
+                                    affectedFolders.add(existingFId)
                                     updated++
+                                } else {
+                                    duplicates++
                                 }
                             }
                         }
