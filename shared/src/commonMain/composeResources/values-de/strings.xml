@@ -570,4 +570,7 @@
     <string name="secondary_marks_off">Aus</string>
     <string name="sound_on">Sound: Ein</string>
     <string name="sound_off">Sound: Aus</string>
+    <string name="new_badge">NEU</string>
+    <string name="view_full_changelog_online">Vollständiges Änderungsprotokoll online ansehen</string>
+    <string name="ok">OK</string>
 </resources>
