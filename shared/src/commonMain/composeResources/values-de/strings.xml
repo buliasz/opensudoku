@@ -156,8 +156,8 @@
     <string name="pencil_marks_text">Kandidatentext</string>
     <string name="background">Hintergrund</string>
     <string name="resume">Fortsetzen</string>
-    <string name="show_puzzle_lists_on_startup_summary">Rätsellisten zum Start anzeigen und Titelbildschirm überspringen.</string>
-    <string name="show_puzzle_lists_on_startup_title">Rätsellisten zum Start anzeigen</string>
+    <string name="show_puzzle_lists_on_startup_summary">Ordner zum Start anzeigen und Titelbildschirm überspringen.</string>
+    <string name="show_puzzle_lists_on_startup_title">Ordner zum Start anzeigen</string>
     <string name="solve_cell">Löse aktuelle Zelle</string>
     <string name="solve_puzzle">Rätsel lösen</string>
     <string name="solve_puzzle_confirm">Möchten Sie die Lösung wirklich sehen?</string>
@@ -166,7 +166,7 @@
     <string name="sort_last_played">Zuletzt gespielt</string>
     <string name="sort_play_time">Spielzeit</string>
     <string name="sort_puzzles_by">Rätsel sortieren nach</string>
-    <string name="puzzle_lists">Rätsellisten</string>
+    <string name="puzzle_lists">Ordner mit Rätseln</string>
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_crystal">Kristall</string>
     <string name="theme_default">Dunkel</string>
@@ -430,7 +430,7 @@
     <string name="hint_strategy_turbot_2_string_kite_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_cells">⊞ Zellen ➠ %1$s</string>
     <string name="hint_strategy_turbot_skyscraper_candidate">⊞ Kandidat ➠ %1$s</string>
-    <string name="hint_strategy_last_digit_value">⊞ Kandidat ➠ %1$s</string>
+    <string name="hint_strategy_last_digit_value">⊞ Wert ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_house">⊞ Haus ➠ %1$s</string>
     <string name="hint_strategy_hidden_single_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_bug1_cells_involved">⊞ beteiligte Zellen ➠ %1$s</string>
@@ -527,7 +527,7 @@
     <string name="experimental_features_summary">Freischalten von experimentellen Funktionen (nicht vollständig getestet oder in Entwicklung)</string>
     <string name="scan_puzzle_with_camera">Erfasse Rätsel mit Kammera</string>
     <string name="puzzle_info">Rätsel Informationen</string>
-    <string name="playing_random_puzzle_toast">Spiele Rätsel aus Verzeichnis %s . Benutzte 'Rätsel Informationen' um Details zu sehen.</string>
+    <string name="playing_random_puzzle_toast">Spiele Rätsel aus Verzeichnis %1$s . Benutzte \'Rätsel Informationen\' um Details zu sehen.</string>
     <string name="whats_new">Was ist neu</string>
     <string name="validate_pencil_marks_title">Hervorheben von eindeutig falschen Kandidaten</string>
     <string name="validate_pencil_marks_summary">Hervorheben von Kandidaten, welche gegen die Regeln verstossen (Wert in Zeile, Spalte oder Block schon vorhanden).</string>
@@ -563,8 +563,8 @@
     <string name="hint_strategy_dynamic_forcing_chain">Dynamic Forcing Chain</string>
     <string name="enable_background_colors_summary">Aktivieren des vierten Bearbeitungsmodus, um Zellenhintergründe mit benutzerdefinierten Farben zu malen.</string>
     <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">Wählen Sie aus, zwischen welchen Eingabemodi Sie während des Spiels wechseln möchten.</string>
-    <string name="browse_puzzles">Rätsellisten</string>
-    <string name="browse_puzzles_subtitle">Durchsuchen und verwalten der Rätsellisten</string>
+    <string name="browse_puzzles">Rätsel durchsuchen</string>
+    <string name="browse_puzzles_subtitle">Durchsuchen und Verwalten der Ordner und Rätsel</string>
     <string name="resume_puzzle_subtitle">Letztes Rätsel fortsetzen</string>
     <string name="cancel">Abbrechen</string>
     <string name="secondary_marks_off">Aus</string>
@@ -573,4 +573,12 @@
     <string name="new_badge">NEU</string>
     <string name="view_full_changelog_online">Vollständiges Änderungsprotokoll online ansehen</string>
     <string name="ok">OK</string>
+    <string name="solver_used">Solver benutzt</string>
+    <string name="hint_strategy_dynamic_forcing_chain_hypothesis">⊞ Hypothesis ➠ %1$s = %2$s</string>
+    <string name="hint_strategy_dynamic_forcing_chain_forced_move">⊞ Forced move ➠ %1$s</string>
+    <string name="hint_strategy_dynamic_forcing_chain_forced_moves">⊞ Forced moves ➠ %1$s</string>
+    <plurals name="delete_folder_confirm_detailed">
+        <item quantity="one">Wollen sie wirklich den Ordner \'%1$s\' mit einem Rätsel löschen? Gelöscht ist gelöscht ...</item>
+        <item quantity="other">Wollen sie den Ordner \'%1$s\' mit %2$d Rätseln löschen? Gelöscht ist gelöscht ...</item>
+    </plurals>
 </resources>
