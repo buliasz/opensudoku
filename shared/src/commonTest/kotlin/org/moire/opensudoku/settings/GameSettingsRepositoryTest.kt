@@ -66,6 +66,7 @@ class GameSettingsRepositoryTest {
         repository.isBackgroundColorEnabled shouldBe false
         repository.isShowHints shouldBe true
         repository.isShowPuzzleListOnStartup shouldBe false
+        repository.keepScreenOn shouldBe true
 
         repository.isShowNotStarted shouldBe true
         repository.isShowPlaying shouldBe true
@@ -107,6 +108,9 @@ class GameSettingsRepositoryTest {
 
         repository.isShowWithMistakes = true
         repository.isShowWithMistakes shouldBe true
+
+        repository.keepScreenOn = false
+        repository.keepScreenOn shouldBe false
     }
 
     @Test

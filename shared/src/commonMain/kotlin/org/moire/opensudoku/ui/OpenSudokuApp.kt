@@ -83,6 +83,7 @@ import org.moire.opensudoku.ui.dialog.AboutDialog
 import org.moire.opensudoku.ui.dialog.HintStrategiesDialog
 import org.moire.opensudoku.ui.dialog.SaveLogsDialog
 import org.moire.opensudoku.platform.BackHandler
+import org.moire.opensudoku.platform.KeepScreenOn
 import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
@@ -1062,6 +1063,11 @@ private fun PlayScreenContainer(
             repository?.updatePuzzle(gameState.game)
         }
     }
+
+    // Keep screen awake while actively playing a puzzle
+    val keepScreenOnSetting = settingsRepository?.keepScreenOn ?: true
+    val isKeepScreenOn = keepScreenOnSetting && !gameState.isPaused && !gameState.isCompleted
+    KeepScreenOn(enabled = isKeepScreenOn)
 
     val showTime = settingsRepository?.isShowTime ?: true
     val showMistakes = settingsRepository?.isShowMistakeCounter ?: true

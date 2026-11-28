@@ -162,6 +162,9 @@ fun SettingsScreen(
     var skipTitleScreen by remember {
         mutableStateOf(settingsRepository?.isShowPuzzleListOnStartup ?: false)
     }
+    var keepScreenOn by remember {
+        mutableStateOf(settingsRepository?.keepScreenOn ?: true)
+    }
     var screenBorderSize by remember {
         mutableStateOf(settingsRepository?.screenBorderSize ?: 0)
     }
@@ -570,6 +573,19 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         skipTitleScreen = checked
                         settingsRepository?.isShowPuzzleListOnStartup = checked
+                        onSettingsChanged()
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = "Keep Screen Awake",
+                    subtitle = "Prevent screen timeout while playing a puzzle",
+                    checked = keepScreenOn,
+                    onCheckedChange = { checked ->
+                        keepScreenOn = checked
+                        settingsRepository?.keepScreenOn = checked
                         onSettingsChanged()
                     }
                 )
