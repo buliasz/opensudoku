@@ -60,6 +60,7 @@ const val SORT_ORDER = "sort_order"
 const val SHOW_TIME = "show_time"
 const val SHOW_MISTAKE_COUNTER = "show_mistake_counter"
 const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
+const val KEEP_SCREEN_ON = "keep_screen_on"
 const val SCHEMA_VERSION = "schema_version"
 const val SCREEN_BORDER_SIZE = "screen_border_size"
 const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
@@ -340,6 +341,10 @@ class GameSettingsRepository(val settings: Settings) {
     var isShowPuzzleListOnStartup: Boolean
         get() = settings.getBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, false)
         set(value) = settings.putBoolean(SHOW_PUZZLE_LISTS_ON_STARTUP, value)
+
+    var keepScreenOn: Boolean
+        get() = settings.getBoolean(KEEP_SCREEN_ON, true)
+        set(value) = settings.putBoolean(KEEP_SCREEN_ON, value)
 
     var isShowNotStarted: Boolean
         get() = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
