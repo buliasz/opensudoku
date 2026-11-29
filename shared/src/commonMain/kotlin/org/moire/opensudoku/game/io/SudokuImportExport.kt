@@ -502,20 +502,20 @@ object SudokuImportExport {
     /**
      * Exports all folders and puzzles into a single OpenSudoku v3 XML backup document.
      */
-    fun exportAllToXml(foldersWithGames: Iterable<Pair<FolderInfo, List<SudokuGame>>>): String {
+    fun exportAllToXml(foldersWithGames: Iterable<Pair<FolderInfo, Iterable<SudokuGame>>>): String {
         return buildString {
             exportAllToXmlTo(foldersWithGames, this)
         }
     }
 
-    fun exportAllToXml(foldersWithGames: Sequence<Pair<FolderInfo, List<SudokuGame>>>): String {
+    fun exportAllToXml(foldersWithGames: Sequence<Pair<FolderInfo, Iterable<SudokuGame>>>): String {
         return exportAllToXml(foldersWithGames.asIterable())
     }
 
     /**
      * Streams all folders and puzzles into a single OpenSudoku v3 XML backup document directly to [out].
      */
-    fun exportAllToXmlTo(foldersWithGames: Iterable<Pair<FolderInfo, List<SudokuGame>>>, out: Appendable) {
+    fun exportAllToXmlTo(foldersWithGames: Iterable<Pair<FolderInfo, Iterable<SudokuGame>>>, out: Appendable) {
         out.appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
         out.appendLine("""<opensudoku version="3">""")
         for ((folder, games) in foldersWithGames) {
@@ -530,7 +530,7 @@ object SudokuImportExport {
         out.appendLine("""</opensudoku>""")
     }
 
-    fun exportAllToXmlTo(foldersWithGames: Sequence<Pair<FolderInfo, List<SudokuGame>>>, out: Appendable) {
+    fun exportAllToXmlTo(foldersWithGames: Sequence<Pair<FolderInfo, Iterable<SudokuGame>>>, out: Appendable) {
         exportAllToXmlTo(foldersWithGames.asIterable(), out)
     }
 

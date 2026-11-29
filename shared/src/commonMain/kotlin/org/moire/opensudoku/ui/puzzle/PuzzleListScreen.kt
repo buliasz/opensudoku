@@ -47,6 +47,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,7 +82,10 @@ fun PuzzleListScreen(
     folderName: String,
     puzzles: List<SudokuGame>,
     folderInfo: FolderInfo? = null,
+    totalPuzzleCount: Int = puzzles.size,
     isLoading: Boolean = false,
+    hasMorePuzzles: Boolean = false,
+    onLoadMore: () -> Unit = {},
     initialSortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
     initialStatusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
@@ -370,6 +375,9 @@ fun PuzzleListScreen(
                     }
                 }
             }
+
+            val displayTotalCount = folderInfo?.puzzleCount ?: totalPuzzleCount
+
             if (!isLoading) {
                 // Horizontal Filter Chips Row
                 Row(
@@ -381,7 +389,7 @@ fun PuzzleListScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     StatusChip(
-                        label = "All (${puzzles.size})",
+                        label = "All ($displayTotalCount)",
                         selected = statusFilter == PuzzleStatusFilter.ALL,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.ALL
@@ -466,12 +474,29 @@ fun PuzzleListScreen(
                     )
                 }
             } else {
+                val lazyListState = rememberLazyListState()
+
+                val shouldLoadMore = remember(lazyListState, puzzles.size, totalPuzzleCount, hasMorePuzzles) {
+                    derivedStateOf {
+                        val totalItems = lazyListState.layoutInfo.totalItemsCount
+                        val lastVisibleItem = lazyListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+                        hasMorePuzzles && totalItems > 0 && lastVisibleItem >= totalItems - 15
+                    }
+                }
+
+                LaunchedEffect(shouldLoadMore.value) {
+                    if (shouldLoadMore.value) {
+                        onLoadMore()
+                    }
+                }
+
                 LazyColumn(
+                    state = lazyListState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(filteredAndSortedPuzzles) { game ->
+                    items(filteredAndSortedPuzzles, key = { it.id }) { game ->
                         PuzzleRow(
                             game = game,
                             showTime = showTime,
@@ -486,6 +511,23 @@ fun PuzzleListScreen(
                             onReset = { resettingPuzzle = game },
                             onDelete = { deletingPuzzle = game }
                         )
+                    }
+
+                    if (hasMorePuzzles) {
+                        item(key = "loading_more_indicator") {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(24.dp),
+                                    color = colors.activeModeBackground,
+                                    strokeWidth = 2.5.dp
+                                )
+                            }
+                        }
                     }
                 }
             }

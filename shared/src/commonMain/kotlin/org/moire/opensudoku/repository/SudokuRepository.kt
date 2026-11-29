@@ -38,8 +38,20 @@ interface SudokuRepository {
         statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
         withMistakes: Boolean = false,
         withHints: Boolean = false,
-        sortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC
+        sortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
+        limit: Int = -1,
+        offset: Int = 0
     ): List<SudokuGame>
+    fun countPuzzlesForFolder(
+        folderId: Long,
+        statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
+        withMistakes: Boolean = false,
+        withHints: Boolean = false
+    ): Long
+    fun getPuzzlesForFolderSequence(
+        folderId: Long,
+        chunkSize: Int = 1000
+    ): Sequence<SudokuGame>
     fun insertPuzzle(game: SudokuGame): Long
     fun insertPuzzleWithId(game: SudokuGame)
     fun updatePuzzle(game: SudokuGame): Int
@@ -59,7 +71,8 @@ interface SudokuRepository {
     fun getRandomPuzzleId(
         unsolved: Boolean = false,
         withMistakes: Boolean = false,
-        withHints: Boolean = false
+        withHints: Boolean = false,
+        folderId: Long? = null
     ): Long?
 
     fun batchInsertPuzzles(

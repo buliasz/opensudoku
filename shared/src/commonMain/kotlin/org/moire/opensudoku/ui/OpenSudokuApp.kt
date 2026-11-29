@@ -305,7 +305,7 @@ fun OpenSudokuApp(
                         isExporting = true
                         coroutineScope.launch(Dispatchers.Default) {
                             try {
-                                val folderPuzzles = repository?.getPuzzlesForFolder(folderId) ?: emptyList()
+                                val folderPuzzles = repository?.getPuzzlesForFolderSequence(folderId)?.asIterable() ?: emptyList()
                                 val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
                                 val timestamp = getTimestamp()
                                 shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
@@ -324,7 +324,7 @@ fun OpenSudokuApp(
                             try {
                                 val allFolders = repository?.getFolderList() ?: emptyList()
                                 val foldersWithGames = allFolders.asSequence().map { folder ->
-                                    val games = repository?.getPuzzlesForFolder(folder.id) ?: emptyList()
+                                    val games = repository?.getPuzzlesForFolderSequence(folder.id)?.asIterable() ?: emptyList()
                                     folder to games
                                 }
                                 val timestamp = getTimestamp()
@@ -361,36 +361,50 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
-                var isLoadingPuzzles by remember(screen.folderId, repository, refreshTrigger) { mutableStateOf(true) }
                 val statusFilter = settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL
                 val filterWithMistakes = settingsRepository?.isShowWithMistakes ?: false
                 val filterWithHints = settingsRepository?.isShowWithHints ?: false
                 val sortOption = settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC
 
-                val puzzles by produceState<List<SudokuGame>>(
-                    initialValue = emptyList(),
-                    screen.folderId,
-                    repository,
-                    refreshTrigger,
-                    statusFilter,
-                    filterWithMistakes,
-                    filterWithHints,
-                    sortOption
-                ) {
+                var loadedPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
+                    mutableStateOf<List<SudokuGame>>(emptyList())
+                }
+                var totalFilteredCount by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints) {
+                    mutableStateOf(0)
+                }
+                var isLoadingPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
+                    mutableStateOf(true)
+                }
+                var isLoadingMore by remember { mutableStateOf(false) }
+
+                val pageSize = 100
+
+                LaunchedEffect(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
                     if (repository == null) {
                         isLoadingPuzzles = true
-                        return@produceState
+                        return@LaunchedEffect
                     }
                     isLoadingPuzzles = true
-                    value = withContext(Dispatchers.Default) {
-                        repository.getPuzzlesForFolder(
+                    val (count, initialList) = withContext(Dispatchers.Default) {
+                        val total = repository.countPuzzlesForFolder(
+                            folderId = screen.folderId,
+                            statusFilter = statusFilter,
+                            withMistakes = filterWithMistakes,
+                            withHints = filterWithHints
+                        ).toInt()
+                        val list = repository.getPuzzlesForFolder(
                             folderId = screen.folderId,
                             statusFilter = statusFilter,
                             withMistakes = filterWithMistakes,
                             withHints = filterWithHints,
-                            sortOption = sortOption
+                            sortOption = sortOption,
+                            limit = pageSize,
+                            offset = 0
                         )
+                        Pair(total, list)
                     }
+                    totalFilteredCount = count
+                    loadedPuzzles = initialList
                     isLoadingPuzzles = false
                 }
 
@@ -408,9 +422,31 @@ fun OpenSudokuApp(
 
                 PuzzleListScreen(
                     folderName = screen.folderName,
-                    puzzles = puzzles,
+                    puzzles = loadedPuzzles,
                     folderInfo = folderInfo,
+                    totalPuzzleCount = totalFilteredCount,
                     isLoading = isLoadingPuzzles || repository == null,
+                    hasMorePuzzles = loadedPuzzles.size < totalFilteredCount,
+                    onLoadMore = {
+                        if (!isLoadingMore && !isLoadingPuzzles && loadedPuzzles.size < totalFilteredCount) {
+                            isLoadingMore = true
+                            coroutineScope.launch(Dispatchers.Default) {
+                                val nextBatch = repository?.getPuzzlesForFolder(
+                                    folderId = screen.folderId,
+                                    statusFilter = statusFilter,
+                                    withMistakes = filterWithMistakes,
+                                    withHints = filterWithHints,
+                                    sortOption = sortOption,
+                                    limit = pageSize,
+                                    offset = loadedPuzzles.size
+                                ) ?: emptyList()
+                                withContext(Dispatchers.Main) {
+                                    loadedPuzzles = loadedPuzzles + nextBatch
+                                    isLoadingMore = false
+                                }
+                            }
+                        }
+                    },
                     initialSortOption = sortOption,
                     onSortOptionChanged = { option ->
                         settingsRepository?.puzzleSortOption = option
@@ -452,10 +488,11 @@ fun OpenSudokuApp(
                         isExporting = true
                         coroutineScope.launch(Dispatchers.Default) {
                             try {
+                                val folderPuzzles = repository?.getPuzzlesForFolderSequence(screen.folderId)?.asIterable() ?: emptyList()
                                 val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
                                 val timestamp = getTimestamp()
                                 shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
-                                    SudokuImportExport.exportToXmlTo(screen.folderName, puzzles, out)
+                                    SudokuImportExport.exportToXmlTo(screen.folderName, folderPuzzles, out)
                                 }
                             } finally {
                                 withContext(Dispatchers.Main) {
