@@ -288,4 +288,13 @@
     <string name="hint_strategy_claiming_triple">行列區塊摒除三鏈數</string>
     <string name="sound_effects">聲音</string>
     <string name="resume_puzzle">繼續</string>
+    <string name="edit">編輯</string>
+    <string name="homepage_introduction">更多資訊（包含回報想法和問題）可以在專案主頁找到</string>
+    <string name="with_mistakes">包含錯誤</string>
+    <string name="with_hints">包含提示</string>
+    <string name="unsolved">未解決</string>
+    <string name="experimental_features">實驗性功能</string>
+    <string name="experimental_features_summary">開啟未經完整測試或還在開發的實驗性功能</string>
+    <string name="scan_puzzle_with_camera">用相機掃描謎題</string>
+    <string name="puzzle_info">謎題資訊</string>
 </resources>
