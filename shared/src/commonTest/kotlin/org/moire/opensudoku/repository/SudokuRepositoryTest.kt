@@ -702,5 +702,38 @@ class SudokuRepositoryTest {
         updated.shouldNotBeNull()
         updated.isSolverUsed shouldBe false
     }
+
+    @Test
+    fun testPaginationAndStreamingForLargeFolders() {
+        val folder = repository.insertFolder("Large Folder Test", 2000L)
+        val basePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val (board, _) = SudokuBoard.deserialize(basePuzzle, false)
+
+        for (i in 1..25) {
+            repository.insertPuzzle(SudokuGame(board).apply {
+                folderId = folder.id
+                created = 2000L + i
+            })
+        }
+
+        val totalCount = repository.countPuzzlesForFolder(folder.id)
+        totalCount shouldBe 25L
+
+        val page1 = repository.getPuzzlesForFolder(folder.id, limit = 10, offset = 0)
+        page1.size shouldBe 10
+
+        val page2 = repository.getPuzzlesForFolder(folder.id, limit = 10, offset = 10)
+        page2.size shouldBe 10
+
+        val page3 = repository.getPuzzlesForFolder(folder.id, limit = 10, offset = 20)
+        page3.size shouldBe 5
+
+        val sequencePuzzles = repository.getPuzzlesForFolderSequence(folder.id, chunkSize = 10).toList()
+        sequencePuzzles.size shouldBe 25
+
+        val randomId = repository.getRandomPuzzleId(folderId = folder.id)
+        randomId.shouldNotBeNull()
+        sequencePuzzles.any { it.id == randomId } shouldBe true
+    }
 }
 

@@ -42,8 +42,8 @@ selectByFolderIdFiltered:
 SELECT * FROM puzzles
 WHERE folder_id = :folderId
   AND (:statusState < 0 OR state = :statusState)
-  AND (:withMistakes = 0 OR (mistake_counter IS NOT NULL AND mistake_counter > 0))
-  AND (:withHints = 0 OR (hint_usage IS NOT NULL AND hint_usage > 0))
+  AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
+  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
 ORDER BY
   CASE WHEN :sortOption = 0 THEN _id END ASC,
   CASE WHEN :sortOption = 1 THEN _id END DESC,
@@ -51,9 +51,9 @@ ORDER BY
   CASE WHEN :sortOption = 3 THEN created END DESC,
   CASE WHEN :sortOption = 4 THEN time END ASC,
   CASE WHEN :sortOption = 5 THEN time END DESC,
-  CASE WHEN :sortOption = 6 THEN (CASE WHEN state = 2 THEN 0 WHEN state = 0 THEN 1 ELSE 2 END) END ASC,
+  CASE WHEN :sortOption = 6 THEN (CASE WHEN state = 2 THEN 0 WHEN state = 1 THEN 1 ELSE 2 END) END ASC,
   CASE WHEN :sortOption = 6 THEN _id END ASC,
-  CASE WHEN :sortOption = 7 THEN (CASE WHEN state = 0 THEN 0 WHEN state = 1 THEN 1 ELSE 2 END) END ASC,
+  CASE WHEN :sortOption = 7 THEN (CASE WHEN state = 1 THEN 0 WHEN state = 0 THEN 1 ELSE 2 END) END ASC,
   CASE WHEN :sortOption = 7 THEN _id END ASC,
   CASE WHEN :sortOption = 8 THEN last_played END DESC,
   CASE WHEN :sortOption = 9 THEN last_played END ASC,
@@ -62,7 +62,24 @@ ORDER BY
   CASE WHEN :sortOption = 10 THEN _id END ASC,
   CASE WHEN :sortOption = 11 THEN rating_level END ASC,
   CASE WHEN :sortOption = 11 THEN rating_value END ASC,
-  CASE WHEN :sortOption = 11 THEN _id END ASC;
+  CASE WHEN :sortOption = 11 THEN _id END ASC
+LIMIT :limit OFFSET :offset;
+
+countPuzzlesByFolderFiltered:
+SELECT COUNT(*) FROM puzzles
+WHERE folder_id = :folderId
+  AND (:statusState < 0 OR state = :statusState)
+  AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
+  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0));
+
+selectRandomPuzzleId:
+SELECT _id FROM puzzles
+WHERE (:folderId IS NULL OR folder_id = :folderId)
+  AND (:unsolved = 0 OR state != 2)
+  AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
+  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+ORDER BY RANDOM()
+LIMIT 1;
 
 selectOriginalValuesForFolder:
 SELECT original_values FROM puzzles WHERE folder_id = :folderId;
