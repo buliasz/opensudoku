@@ -101,4 +101,57 @@ class SecondaryPencilMarksPositioningTest {
             (offsets[i].x < offsets[i + 1].x) shouldBe true
         }
     }
+
+    @Test
+    fun testEdgeRowInsetMovesMarksAwayFromCellBorders() {
+        val cellHeight = 90f
+        val inset = 4f
+
+        val top = getCellMarkXY(3, 3, 0, 0f, 0f, 90f, cellHeight, edgeRowInset = inset)
+        val bottom = getCellMarkXY(3, 3, 6, 0f, 0f, 90f, cellHeight, edgeRowInset = inset)
+
+        top.y shouldBe 19f
+        bottom.y shouldBe 71f
+    }
+
+    @Test
+    fun testSingleMarkTopRowGetsSlightlyLargerVerticalInset() {
+        val offset = getCellMarkXY(
+            row0Cols = 3,
+            row1Cols = 3,
+            position = 0,
+            cellLeft = 0f,
+            cellTop = 0f,
+            cellWidth = 90f,
+            cellHeight = 90f,
+            edgeRowInset = 3.6f,
+            topEdgeRowInset = 4.5f
+        )
+
+        offset.y shouldBe 19.5f
+    }
+
+    @Test
+    fun testHorizontalEdgeInsetMovesOutermostMarksInward() {
+        val cellWidth = 90f
+        val inset = 4f
+
+        val offsets = (0..4).map { position ->
+            getCellMarkXY(
+                row0Cols = 5,
+                row1Cols = 0,
+                position = position,
+                cellLeft = 0f,
+                cellTop = 0f,
+                cellWidth = cellWidth,
+                cellHeight = 90f,
+                horizontalEdgeInset = inset
+            )
+        }
+
+        offsets.first().x shouldBe 13f
+        offsets.last().x shouldBe 77f
+        offsets[1].x shouldBe 27f
+        offsets[2].x shouldBe 45f
+    }
 }

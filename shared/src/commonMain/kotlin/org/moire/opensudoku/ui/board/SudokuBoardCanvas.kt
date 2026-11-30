@@ -247,6 +247,30 @@ fun SudokuBoardCanvas(
                     size = Size(cellWidth, cellHeight)
                 )
 
+                // Draw the selection frame before cell content so pencil marks remain legible over it.
+                val isStartingCellOfChain = activeHintChainLinks.isNotEmpty() &&
+                        row == activeHintChainLinks.first().first && col == activeHintChainLinks.first().second
+                val shouldDrawSelectionBorder = if (isStrategyHighlightActive) {
+                    isStartingCellOfChain
+                } else {
+                    row == selectedRow && col == selectedCol
+                }
+
+                if (shouldDrawSelectionBorder) {
+                    drawRect(
+                        color = colors.cellSelectedBorder,
+                        topLeft = Offset(
+                            cellLeft + selectionBorderWidth / 2f,
+                            cellTop + selectionBorderWidth / 2f
+                        ),
+                        size = Size(
+                            cellWidth - selectionBorderWidth,
+                            cellHeight - selectionBorderWidth
+                        ),
+                        style = Stroke(width = selectionBorderWidth)
+                    )
+                }
+
                 // Draw cell value
                 if (cell.value != 0 && (effectiveBlinkingDigit == 0 || cell.value != effectiveBlinkingDigit)) {
                     val textColor = when {
@@ -293,30 +317,6 @@ fun SudokuBoardCanvas(
                         markTextSizeSp = markTextSizeSp,
                         colors = colors,
                         textMeasurer = textMeasurer
-                    )
-                }
-
-                // Draw selected cell highlight
-                val isStartingCellOfChain = activeHintChainLinks.isNotEmpty() &&
-                        row == activeHintChainLinks.first().first && col == activeHintChainLinks.first().second
-                val shouldDrawSelectionBorder = if (isStrategyHighlightActive) {
-                    isStartingCellOfChain
-                } else {
-                    row == selectedRow && col == selectedCol
-                }
-
-                if (shouldDrawSelectionBorder) {
-                    drawRect(
-                        color = colors.cellSelectedBorder,
-                        topLeft = Offset(
-                            cellLeft + selectionBorderWidth / 2f,
-                            cellTop + selectionBorderWidth / 2f
-                        ),
-                        size = Size(
-                            cellWidth - selectionBorderWidth,
-                            cellHeight - selectionBorderWidth
-                        ),
-                        style = Stroke(width = selectionBorderWidth)
                     )
                 }
             }
@@ -576,7 +576,10 @@ internal fun getCellMarkXY(
     cellLeft: Float,
     cellTop: Float,
     cellWidth: Float,
-    cellHeight: Float
+    cellHeight: Float,
+    edgeRowInset: Float = 0f,
+    topEdgeRowInset: Float = edgeRowInset,
+    horizontalEdgeInset: Float = 0f
 ): Offset {
     var markCol = position
     var markRow = 0
@@ -595,8 +598,16 @@ internal fun getCellMarkXY(
     val safeNumberOfCols = maxOf(1, numberOfCols)
     val markSpaceWidth = cellWidth / safeNumberOfCols.toFloat()
     val markSpaceHeight = cellHeight / 3f
-    val posX = cellLeft + (markCol + 0.5f) * markSpaceWidth
-    val posY = cellTop + (markRow + 0.5f) * markSpaceHeight
+    val posX = cellLeft + (markCol + 0.5f) * markSpaceWidth + when {
+        markCol == 0 -> horizontalEdgeInset
+        markCol == safeNumberOfCols - 1 -> -horizontalEdgeInset
+        else -> 0f
+    }
+    val posY = cellTop + (markRow + 0.5f) * markSpaceHeight + when (markRow) {
+        0 -> topEdgeRowInset
+        2 -> -edgeRowInset
+        else -> 0f
+    }
     return Offset(posX, posY)
 }
 
@@ -628,7 +639,17 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
         for (value in primaryValues) {
             val position = value - 1
-            val offset = getCellMarkXY(3, 3, position, cellLeft, cellTop, cellWidth, cellHeight)
+            val offset = getCellMarkXY(
+                3,
+                3,
+                position,
+                cellLeft,
+                cellTop,
+                cellWidth,
+                cellHeight,
+                edgeRowInset = cellHeight * 0.04f,
+                topEdgeRowInset = cellHeight * 0.05f
+            )
 
             val isCandidate = candidateMarks?.contains(value) == true
             val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
@@ -781,7 +802,17 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
             secondaryValues.forEachIndexed { index, value ->
                 val position = getSecondaryMarkPosition(secondaryValues, index, doubleMarksMode)
-                val offset = getCellMarkXY(5, 0, position, cellLeft, cellTop, cellWidth, cellHeight)
+                val offset = getCellMarkXY(
+                    5,
+                    0,
+                    position,
+                    cellLeft,
+                    cellTop,
+                    cellWidth,
+                    cellHeight,
+                    edgeRowInset = cellHeight * 0.04f,
+                    horizontalEdgeInset = cellWidth * 0.04f
+                )
 
                 val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
                         sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
