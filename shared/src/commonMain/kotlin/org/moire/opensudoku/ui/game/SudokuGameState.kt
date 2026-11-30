@@ -57,6 +57,7 @@ class SudokuGameState(
     var editMode by mutableStateOf(SudokuEditMode.VALUE)
     var inputMethod by mutableStateOf(initialInputMethod)
     var selectedKeypadDigit by mutableStateOf(0)
+    var highlightedKeypadDigit by mutableStateOf(0)
     var showPopupDial by mutableStateOf(false)
     var isPaused by mutableStateOf(false)
     var boardVersion by mutableStateOf(0)
@@ -163,6 +164,7 @@ class SudokuGameState(
 
     val highlightedValue: Int
         get() {
+            if (highlightedKeypadDigit > 0) return highlightedKeypadDigit
             return when (inputMethod) {
                 InputMethodMode.INSERT_ON_TAP -> selectedKeypadDigit
                 InputMethodMode.POPUP_DIAL -> selectedKeypadDigit
@@ -246,9 +248,16 @@ class SudokuGameState(
         selectedCol = col
         if (row in 0..8 && col in 0..8) {
             val cell = game.board.getCell(row, col)
-            if (cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
+            val isModifiable = cell.isEditable || game.board.isEditMode
+            if (isModifiable && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
                 if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
                     editMode = SudokuEditMode.VALUE
+                }
+            }
+            if (cell.value != 0) {
+                highlightedKeypadDigit = 0
+                if (inputMethod == InputMethodMode.CONTROL_PANEL) {
+                    selectedKeypadDigit = 0
                 }
             }
         }
@@ -264,7 +273,7 @@ class SudokuGameState(
             }
             InputMethodMode.INSERT_ON_TAP -> {
                 val isPencilMarksEnabled = editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE
-                if (isPencilMarksEnabled && cell.value != 0) {
+                if (isPencilMarksEnabled && cell.isEditable && cell.value != 0) {
                     return
                 }
                 if (!cell.isEditable && !game.board.isEditMode) {
@@ -332,9 +341,24 @@ class SudokuGameState(
                 selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
             }
             InputMethodMode.POPUP_DIAL -> {
-                selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
+                togglePopupDialHighlightedDigit(digit)
             }
         }
+    }
+
+    fun onKeypadDigitLongClicked(digit: Int) {
+        if (isPaused) return
+        clearHintHighlights()
+        if (inputMethod == InputMethodMode.POPUP_DIAL) {
+            togglePopupDialHighlightedDigit(digit)
+        } else {
+            highlightedKeypadDigit = if (highlightedKeypadDigit == digit) 0 else digit
+        }
+    }
+
+    private fun togglePopupDialHighlightedDigit(digit: Int) {
+        highlightedKeypadDigit = 0
+        selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
     }
 
     fun cycleInputMethod(allowed: List<InputMethodMode> = InputMethodMode.entries): InputMethodMode {
@@ -344,10 +368,12 @@ class SudokuGameState(
         val nextIndex = if (currentIndex >= 0) (currentIndex + 1) % list.size else 0
         inputMethod = list[nextIndex]
         selectedKeypadDigit = 0
+        highlightedKeypadDigit = 0
         showPopupDial = false
         if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
             val cell = selectedCell
-            if (cell != null && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
+            val isModifiable = cell != null && (cell.isEditable || game.board.isEditMode)
+            if (isModifiable && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
                 editMode = SudokuEditMode.VALUE
             }
         }

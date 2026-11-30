@@ -583,12 +583,20 @@ fun OpenSudokuPlayScreen(
                                 gameState.onKeypadDigitClicked(digit)
                             }
                         },
+                        onDigitLongClicked = { digit ->
+                            if (!gameState.isPaused) {
+                                if (isHapticFeedbackEnabled) {
+                                    platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                                }
+                                gameState.onKeypadDigitLongClicked(digit)
+                            }
+                        },
                         onEditModeChanged = { newMode ->
                             if (!gameState.isPaused) {
                                 if (gameState.inputMethod == InputMethodMode.CONTROL_PANEL &&
                                     (newMode == SudokuEditMode.CORNER_NOTE || newMode == SudokuEditMode.CENTER_NOTE) &&
-                                    gameState.selectedCell?.value != 0 &&
-                                    gameState.selectedCell != null
+                                    gameState.selectedCell?.isEditable == true &&
+                                    gameState.selectedCell?.value != 0
                                 ) {
                                     return@SudokuKeypad
                                 }
