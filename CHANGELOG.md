@@ -1,3 +1,9 @@
+**5.0.2**
+- Prevented inactivity timeout during gameplay \[Bart Uliasz\]
+- Fixed out-of-memory crashes when opening large folders and playing random puzzles \[Bart Uliasz\]
+- Fixed puzzle-list filters and Android navigation bar overlap \[Bart Uliasz\]
+- Improved Sudoku number readability and pencil-mark spacing and highlight layering \[Bart Uliasz\]
+
 **5.0.1**
 - Reduced memory use when browsing large puzzle lists and exporting large folders \[Bart Uliasz\]
 - Improved legacy database migrations, puzzle import compatibility, and gameplay state restoration \[Bart Uliasz\]
