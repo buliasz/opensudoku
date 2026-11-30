@@ -1,0 +1,4 @@
+- Prevented inactivity timeout during gameplay [Bart Uliasz]
+- Fixed out-of-memory crashes when opening large folders and playing random puzzles [Bart Uliasz]
+- Fixed puzzle-list filters and Android navigation bar overlap [Bart Uliasz]
+- Improved Sudoku number readability and pencil-mark spacing and highlight layering [Bart Uliasz]
