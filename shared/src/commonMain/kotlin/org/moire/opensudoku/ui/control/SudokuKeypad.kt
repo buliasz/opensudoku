@@ -474,10 +474,10 @@ private fun DigitKeypadButton(
             } else if (showDigitCount && placed > 0) {
                 Text(
                     text = if (isCompleted) "✓" else "${9 - placed}",
-                    fontSize = if (buttonHeight < 45.dp) 8.sp else 11.sp,
-                    lineHeight = if (buttonHeight < 45.dp) 9.sp else 12.sp,
+                    fontSize = if (buttonHeight < 45.dp) 10.sp else 12.sp,
+                    lineHeight = if (buttonHeight < 45.dp) 11.sp else 13.sp,
                     fontWeight = FontWeight.Medium,
-                    color = contentColor.copy(alpha = 0.7f)
+                    color = if (isCompleted) contentColor.copy(alpha = 0.7f) else contentColor
                 )
             }
         }

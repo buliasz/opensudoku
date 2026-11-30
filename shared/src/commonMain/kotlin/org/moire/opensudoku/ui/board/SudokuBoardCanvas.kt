@@ -206,7 +206,7 @@ fun SudokuBoardCanvas(
 
             val cellWidth = size.width / 9f
             val cellHeight = size.height / 9f
-            val mainTextSizeSp = (cellHeight * 0.65f / density.density).sp
+            val mainTextSizeSp = (cellHeight * 0.72f / density.density).sp
             val markTextSizeSp = (cellHeight * 0.22f / density.density).sp
 
         // 1. Draw cell backgrounds
@@ -257,7 +257,7 @@ fun SudokuBoardCanvas(
                         !cell.isEditable -> colors.textGivenValue
                         else -> colors.textValue
                     }
-                    val fontWeight = if (!cell.isEditable) FontWeight.Bold else FontWeight.Medium
+                    val fontWeight = if (!cell.isEditable) FontWeight.SemiBold else FontWeight.Normal
 
                     val textLayout = textMeasurer.measure(
                         text = formatSudokuDigit(cell.value, selectedFont),

@@ -44,6 +44,18 @@ class ThemeResolutionTest {
     }
 
     @Test
+    fun testBuiltInBoardAndKeypadTextColorsHaveSufficientContrast() {
+        val allThemes = BuiltInLightThemes + BuiltInDarkThemes
+        for (theme in allThemes) {
+            val colors = theme.colors
+            (calculateContrastRatio(colors.textValue, colors.cellBackground) >= 4.5f) shouldBe true
+            (calculateContrastRatio(colors.textValue, colors.cellEvenBoxBackground) >= 4.5f) shouldBe true
+            (calculateContrastRatio(colors.textGivenValue, colors.cellGivenBackground) >= 4.5f) shouldBe true
+            (calculateContrastRatio(colors.keypadButtonContent, colors.keypadButtonBackground) >= 4.5f) shouldBe true
+        }
+    }
+
+    @Test
     fun testResolveLightThemes() {
         resolveSudokuColors(darkTheme = false, themeVariant = "opensudoku") shouldBe LightSudokuColors
         resolveSudokuColors(darkTheme = false, themeVariant = "latte") shouldBe LatteSudokuColors
@@ -191,4 +203,3 @@ class ThemeResolutionTest {
         generated.cellHighlightedBackground shouldBe brandPurple
     }
 }
-
