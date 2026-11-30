@@ -361,10 +361,18 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
-                val statusFilter = settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL
-                val filterWithMistakes = settingsRepository?.isShowWithMistakes ?: false
-                val filterWithHints = settingsRepository?.isShowWithHints ?: false
-                val sortOption = settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC
+                var statusFilter by remember(screen.folderId, settingsRepository) {
+                    mutableStateOf(settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL)
+                }
+                var filterWithMistakes by remember(screen.folderId, settingsRepository) {
+                    mutableStateOf(settingsRepository?.isShowWithMistakes ?: false)
+                }
+                var filterWithHints by remember(screen.folderId, settingsRepository) {
+                    mutableStateOf(settingsRepository?.isShowWithHints ?: false)
+                }
+                var sortOption by remember(screen.folderId, settingsRepository) {
+                    mutableStateOf(settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC)
+                }
 
                 var loadedPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
                     mutableStateOf<List<SudokuGame>>(emptyList())
@@ -449,18 +457,22 @@ fun OpenSudokuApp(
                     },
                     initialSortOption = sortOption,
                     onSortOptionChanged = { option ->
+                        sortOption = option
                         settingsRepository?.puzzleSortOption = option
                     },
                     initialStatusFilter = statusFilter,
                     onStatusFilterChanged = { filter ->
+                        statusFilter = filter
                         settingsRepository?.puzzleStatusFilter = filter
                     },
                     initialFilterWithMistakes = filterWithMistakes,
                     onFilterWithMistakesChanged = { withMistakes ->
+                        filterWithMistakes = withMistakes
                         settingsRepository?.isShowWithMistakes = withMistakes
                     },
                     initialFilterWithHints = filterWithHints,
                     onFilterWithHintsChanged = { withHints ->
+                        filterWithHints = withHints
                         settingsRepository?.isShowWithHints = withHints
                     },
                     showTime = settingsRepository?.isShowTime ?: true,
