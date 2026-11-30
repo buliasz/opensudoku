@@ -201,4 +201,59 @@ class SudokuKeypadHighlightTest {
             isHighlighted shouldBe (digit == 3)
         }
     }
+
+    @Test
+    fun testControlPanelSelectedKeypadDigitHighlightsDigitWhenCellIsSelected() {
+        val board = createTestBoard()
+        val cell = board.getCell(0, 0)
+        cell.primaryMarks = CellMarks.fromIntArray(arrayOf(1, 4, 8))
+
+        // Long press on keypad digit 7 sets selectedKeypadDigit = 7.
+        // Green background fill (isKeypadDigitSelected) should ONLY show pencil marks (1, 4, 8) of current cell.
+        for (digit in 1..9) {
+            val isSelected = isKeypadDigitSelected(
+                digit = digit,
+                inputMethod = InputMethodMode.CONTROL_PANEL,
+                selectedCell = cell,
+                editMode = SudokuEditMode.CORNER_NOTE,
+                selectedKeypadDigit = 7
+            )
+            isSelected shouldBe (digit in listOf(1, 4, 8))
+        }
+
+        // Yellow border frame (isKeypadDigitBorderHighlighted) should show digit 7 (the long-pressed digit for board highlighting).
+        for (digit in 1..9) {
+            val isBorderHighlighted = isKeypadDigitBorderHighlighted(
+                digit = digit,
+                inputMethod = InputMethodMode.CONTROL_PANEL,
+                selectedKeypadDigit = 7,
+                highlightedDigit = 7
+            )
+            isBorderHighlighted shouldBe (digit == 7)
+        }
+    }
+
+    @Test
+    fun testInsertOnTapLongPressUpdatesBorderFrameToHighlightedDigit() {
+        // Digit 3 is armed for insertion (selectedKeypadDigit = 3).
+        // Digit 7 is long-pressed for board highlighting (highlightedDigit = 7).
+        for (digit in 1..9) {
+            val isSelected = isKeypadDigitSelected(
+                digit = digit,
+                inputMethod = InputMethodMode.INSERT_ON_TAP,
+                selectedKeypadDigit = 3
+            )
+            // Green background fill shows digit 3 (armed digit for insertion)
+            isSelected shouldBe (digit == 3)
+
+            val isBorderHighlighted = isKeypadDigitBorderHighlighted(
+                digit = digit,
+                inputMethod = InputMethodMode.INSERT_ON_TAP,
+                selectedKeypadDigit = 3,
+                highlightedDigit = 7
+            )
+            // Yellow border frame shows digit 7 (the long-pressed highlighted digit)
+            isBorderHighlighted shouldBe (digit == 7)
+        }
+    }
 }

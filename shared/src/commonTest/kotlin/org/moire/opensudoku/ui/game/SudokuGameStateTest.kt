@@ -773,8 +773,8 @@ class SudokuGameStateTest {
 
         // (0, 1) has value 5 (given)
         gameState.selectCell(0, 1)
-        // Edit mode should automatically revert to VALUE because (0, 1) has a value
-        gameState.editMode shouldBe SudokuEditMode.VALUE
+        // Given cells should NOT revert edit mode to VALUE
+        gameState.editMode shouldBe SudokuEditMode.CORNER_NOTE
 
         // Select empty cell again, set to CENTER_NOTE
         gameState.selectCell(0, 0)
@@ -790,34 +790,13 @@ class SudokuGameStateTest {
         gameState.selectCell(0, 3) // another empty cell
         gameState.editMode = SudokuEditMode.CORNER_NOTE
         gameState.selectCell(0, 0) // cell with user-entered value 3
+        // User-entered value cell SHOULD revert edit mode to VALUE
         gameState.editMode shouldBe SudokuEditMode.VALUE
     }
 
     @Test
     fun testInsertOnTapWithPencilMarksDoesNotSelectOrModifyValueCell() {
-        gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.INSERT_ON_TAP
-        gameState.selectedKeypadDigit = 7
-        gameState.editMode = SudokuEditMode.CORNER_NOTE
-
-        // (0, 1) has value 5 (given)
-        val givenCell = game.board.getCell(0, 1)
-        givenCell.value shouldBe 5
-        givenCell.primaryMarks.hasNumber(7) shouldBe false
-
-        gameState.selectCell(0, 0) // initial selection on empty cell
-        gameState.selectedRow shouldBe 0
-        gameState.selectedCol shouldBe 0
-
-        // Tap on given cell (0, 1) with pencil marks enabled
-        gameState.onCellClicked(0, 1)
-
-        // Cell should NOT be selected
-        gameState.selectedRow shouldBe 0
-        gameState.selectedCol shouldBe 0
-        // Pencil marks should NOT be modified
-        givenCell.primaryMarks.hasNumber(7) shouldBe false
-
-        // Now test on a user-entered cell with a value:
+        // Test on a user-entered cell with a value:
         gameState.inputMethod = org.moire.opensudoku.gui.settings.InputMethodMode.CONTROL_PANEL
         gameState.selectCell(0, 0)
         gameState.editMode = SudokuEditMode.VALUE
@@ -1252,5 +1231,128 @@ class SudokuGameStateTest {
         }
         game3.usedSolver() shouldBe true
     }
-}
 
+    @Test
+    fun testTappingGivenCellDoesNotSwitchFromPencilMarkModeToValueModeInControlPanel() {
+        gameState.inputMethod = InputMethodMode.CONTROL_PANEL
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+
+        // (0, 1) has value 5 and is a given cell (!isEditable)
+        gameState.onCellClicked(0, 1)
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 1
+        gameState.editMode shouldBe SudokuEditMode.CORNER_NOTE
+
+        // (0, 0) is editable; enter a value into it first
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.VALUE
+        gameState.inputDigit(3)
+
+        // Switch back to CORNER_NOTE and tap the solved editable cell (0, 0)
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.onCellClicked(0, 0)
+
+        // Tapping a solved editable cell SHOULD revert to VALUE mode
+        gameState.editMode shouldBe SudokuEditMode.VALUE
+    }
+
+    @Test
+    fun testTappingGivenCellDoesNotSwitchFromPencilMarkModeToValueModeInPopupDial() {
+        gameState.inputMethod = InputMethodMode.POPUP_DIAL
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+
+        // (0, 1) has value 5 and is a given cell
+        gameState.onCellClicked(0, 1)
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 1
+        gameState.editMode shouldBe SudokuEditMode.CENTER_NOTE
+        gameState.showPopupDial shouldBe false
+        gameState.selectedKeypadDigit shouldBe 5
+    }
+
+    @Test
+    fun testTappingGivenCellInInsertOnTapModePreservesPencilMarkMode() {
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+
+        // (0, 1) has value 5 and is a given cell
+        gameState.onCellClicked(0, 1)
+        gameState.selectedRow shouldBe 0
+        gameState.selectedCol shouldBe 1
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.editMode shouldBe SudokuEditMode.CORNER_NOTE
+    }
+
+    @Test
+    fun testLongPressKeypadDigitUpdatesHighlightedValueInControlPanel() {
+        gameState.inputMethod = InputMethodMode.CONTROL_PANEL
+        gameState.selectCell(0, 0) // Empty cell
+        gameState.highlightedValue shouldBe 0
+
+        // Long press digit 7
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.highlightedKeypadDigit shouldBe 7
+        gameState.highlightedValue shouldBe 7
+        gameState.selectedKeypadDigit shouldBe 0 // Does not armed selectedKeypadDigit in Control Panel
+
+        // Long press digit 7 again toggles off
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
+
+        // Long press digit 4
+        gameState.onKeypadDigitLongClicked(4)
+        gameState.highlightedKeypadDigit shouldBe 4
+        gameState.highlightedValue shouldBe 4
+
+        // Selecting a cell with a value (0, 1) (given value 5) resets highlightedKeypadDigit and highlights 5
+        gameState.onCellClicked(0, 1)
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 5
+    }
+
+    @Test
+    fun testLongPressKeypadDigitUpdatesHighlightedValueInInsertOnTap() {
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+
+        // Short-click digit 3 arms 3 for insertion
+        gameState.onKeypadDigitClicked(3)
+        gameState.selectedKeypadDigit shouldBe 3
+        gameState.highlightedValue shouldBe 3
+
+        // Long-press digit 7 highlights 7 for board values without altering selectedKeypadDigit
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.selectedKeypadDigit shouldBe 3 // Armed digit for insertion remains 3
+        gameState.highlightedKeypadDigit shouldBe 7
+        gameState.highlightedValue shouldBe 7 // Board highlight changes to 7
+
+        // Long-press digit 7 again toggles board highlight off back to 3
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.selectedKeypadDigit shouldBe 3
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 3
+    }
+
+    @Test
+    fun testPopupDialShortAndLongPressBothUpdateHighlightedValue() {
+        gameState.inputMethod = InputMethodMode.POPUP_DIAL
+
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.selectedKeypadDigit shouldBe 7
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 7
+
+        gameState.onKeypadDigitClicked(3)
+        gameState.selectedKeypadDigit shouldBe 3
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 3
+
+        gameState.onKeypadDigitLongClicked(3)
+        gameState.selectedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
+
+        gameState.onKeypadDigitClicked(5)
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.highlightedValue shouldBe 5
+    }
+}

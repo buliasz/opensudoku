@@ -1078,7 +1078,8 @@ private fun PlayScreenContainer(
             gameState.selectedKeypadDigit = 0
             if (targetMethod == InputMethodMode.CONTROL_PANEL || targetMethod == InputMethodMode.POPUP_DIAL) {
                 val cell = gameState.selectedCell
-                if (cell != null && cell.value != 0 && (gameState.editMode == SudokuEditMode.CORNER_NOTE || gameState.editMode == SudokuEditMode.CENTER_NOTE)) {
+                val isModifiable = cell != null && (cell.isEditable || gameState.game.board.isEditMode)
+                if (isModifiable && cell.value != 0 && (gameState.editMode == SudokuEditMode.CORNER_NOTE || gameState.editMode == SudokuEditMode.CENTER_NOTE)) {
                     gameState.editMode = SudokuEditMode.VALUE
                 }
             }

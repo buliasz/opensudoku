@@ -58,25 +58,20 @@ import org.moire.opensudoku.ui.theme.getContrastingContentColor
 private val LocalKeypadButtonHeight = compositionLocalOf { 58.dp }
 
 /**
- * Determines whether a digit on the keypad should be highlighted.
+ * Determines whether a keypad digit should be green-selected (filled background).
  * - In [InputMethodMode.CONTROL_PANEL] ("Select on cell tap"):
- *   - When editing pencil marks (primary or secondary), highlights keys that match the pencil marks
- *     set on the active cell (matching SudokuPopupDial behavior).
- *   - In value mode, highlights the digit matching the selected cell's value.
- *   - When no cell is selected, falls back to highlightedDigit / selectedKeypadDigit.
+ *   - Shows ONLY the values or pencil marks present in the selected cell for the active edit mode.
  * - In [InputMethodMode.INSERT_ON_TAP] ("Insert on tap"):
- *   - Only highlights the key that is armed to be inserted when a cell is tapped (selectedKeypadDigit > 0).
+ *   - Shows the key armed to be inserted (selectedKeypadDigit > 0).
  * - In [InputMethodMode.POPUP_DIAL] ("Pop-up on cell tap"):
- *   - Only highlights the currently highlighted value on the board (highlightedDigit > 0 or selectedKeypadDigit > 0),
- *     never cell pencil marks.
+ *   - Never fills a keypad digit; the yellow frame indicates the highlighted value.
  */
-fun isKeypadDigitHighlighted(
+fun isKeypadDigitSelected(
     digit: Int,
     inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
-    selectedKeypadDigit: Int = 0,
     selectedCell: Cell? = null,
     editMode: SudokuEditMode = SudokuEditMode.VALUE,
-    highlightedDigit: Int = 0
+    selectedKeypadDigit: Int = 0
 ): Boolean {
     return when (inputMethod) {
         InputMethodMode.CONTROL_PANEL -> {
@@ -88,18 +83,45 @@ fun isKeypadDigitHighlighted(
                     SudokuEditMode.COLOR -> false
                 }
             } else {
-                (selectedKeypadDigit > 0 && digit == selectedKeypadDigit) ||
-                    (highlightedDigit > 0 && digit == highlightedDigit)
+                false
             }
         }
         InputMethodMode.INSERT_ON_TAP -> {
             selectedKeypadDigit > 0 && digit == selectedKeypadDigit
         }
         InputMethodMode.POPUP_DIAL -> {
-            (selectedKeypadDigit > 0 && digit == selectedKeypadDigit) ||
-                (highlightedDigit > 0 && digit == highlightedDigit)
+            false
         }
     }
+}
+
+/**
+ * Determines whether a keypad digit should have the yellow selection frame (border).
+ * Highlights the digit currently selected for board value highlighting (via long-press or active value).
+ */
+fun isKeypadDigitBorderHighlighted(
+    digit: Int,
+    @Suppress("UNUSED_PARAMETER") inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
+    selectedKeypadDigit: Int = 0,
+    highlightedDigit: Int = 0
+): Boolean {
+    return if (highlightedDigit > 0) {
+        digit == highlightedDigit
+    } else {
+        selectedKeypadDigit > 0 && digit == selectedKeypadDigit
+    }
+}
+
+fun isKeypadDigitHighlighted(
+    digit: Int,
+    inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
+    selectedKeypadDigit: Int = 0,
+    selectedCell: Cell? = null,
+    editMode: SudokuEditMode = SudokuEditMode.VALUE,
+    highlightedDigit: Int = 0
+): Boolean {
+    return isKeypadDigitSelected(digit, inputMethod, selectedCell, editMode, selectedKeypadDigit) ||
+        isKeypadDigitBorderHighlighted(digit, inputMethod, selectedKeypadDigit, highlightedDigit)
 }
 
 /**
@@ -130,6 +152,7 @@ fun SudokuKeypad(
     buttonHeight: Dp = Dp.Unspecified,
     isEditMode: Boolean = false,
     onDigitClicked: (Int) -> Unit = {},
+    onDigitLongClicked: ((Int) -> Unit)? = null,
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
     onEraseClicked: () -> Unit = {},
     onEraseLongClicked: (() -> Unit)? = null,
@@ -138,7 +161,7 @@ fun SudokuKeypad(
     val colors = LocalSudokuColors.current
 
     val arePencilMarksEnabled = when (inputMethod) {
-        InputMethodMode.CONTROL_PANEL -> selectedCell == null || selectedCell.value == 0
+        InputMethodMode.CONTROL_PANEL -> selectedCell == null || !selectedCell.isEditable || selectedCell.value == 0
         InputMethodMode.INSERT_ON_TAP,
         InputMethodMode.POPUP_DIAL -> true
     }
@@ -184,12 +207,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(1, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(1, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(1, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(1) }
+                        onClick = { onDigitClicked(1) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(1) } }
                     )
                     DigitKeypadButton(
                         digit = 2,
@@ -197,12 +222,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(2, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(2, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(2, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(2) }
+                        onClick = { onDigitClicked(2) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(2) } }
                     )
                     DigitKeypadButton(
                         digit = 3,
@@ -210,12 +237,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(3, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(3, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(3, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(3) }
+                        onClick = { onDigitClicked(3) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(3) } }
                     )
                     ModeKeypadButton(
                         icon = SudokuIcons.EnterNumber,
@@ -248,12 +277,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(4, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(4, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(4, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(4) }
+                        onClick = { onDigitClicked(4) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(4) } }
                     )
                     DigitKeypadButton(
                         digit = 5,
@@ -261,12 +292,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(5, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(5, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(5, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(5) }
+                        onClick = { onDigitClicked(5) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(5) } }
                     )
                     DigitKeypadButton(
                         digit = 6,
@@ -274,12 +307,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(6, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(6, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(6, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(6) }
+                        onClick = { onDigitClicked(6) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(6) } }
                     )
                     ModeKeypadButton(
                         icon = SudokuIcons.PrimaryMark,
@@ -319,12 +354,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(7, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(7, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(7, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(7) }
+                        onClick = { onDigitClicked(7) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(7) } }
                     )
                     DigitKeypadButton(
                         digit = 8,
@@ -332,12 +369,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(8, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(8, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(8, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(8) }
+                        onClick = { onDigitClicked(8) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(8) } }
                     )
                     DigitKeypadButton(
                         digit = 9,
@@ -345,12 +384,14 @@ fun SudokuKeypad(
                         digitsPlacedCount = digitsPlacedCount,
                         showDigitCount = showDigitCount,
                         highlightCompletedValues = highlightCompletedValues,
-                        isHighlighted = isKeypadDigitHighlighted(9, inputMethod, selectedKeypadDigit, selectedCell, editMode, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(9, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = isKeypadDigitBorderHighlighted(9, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(9) }
+                        onClick = { onDigitClicked(9) },
+                        onLongClick = onDigitLongClicked?.let { lambda -> { lambda(9) } }
                     )
                     ModeKeypadButton(
                         icon = SudokuIcons.SecondaryMark,
@@ -387,12 +428,14 @@ private fun DigitKeypadButton(
     digitsPlacedCount: Map<Int, Int>,
     showDigitCount: Boolean,
     highlightCompletedValues: Boolean = true,
-    isHighlighted: Boolean,
+    isSelected: Boolean = false,
+    isBorderHighlighted: Boolean = false,
     isDimmed: Boolean = false,
     editMode: SudokuEditMode,
     selectedCellColor: Int,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val buttonHeight = LocalKeypadButtonHeight.current
@@ -406,8 +449,8 @@ private fun DigitKeypadButton(
 
     val buttonBackground = when {
         colorTint != null -> colorTint
-        isHighlighted && isEffectivelyDimmed -> colors.activeModeBackground.copy(alpha = 0.35f)
-        isHighlighted -> colors.activeModeBackground
+        isSelected && isEffectivelyDimmed -> colors.activeModeBackground.copy(alpha = 0.35f)
+        isSelected -> colors.activeModeBackground
         isEffectivelyDimmed -> colors.keypadButtonBackground.copy(alpha = 0.4f)
         else -> colors.keypadButtonBackground
     }
@@ -419,22 +462,31 @@ private fun DigitKeypadButton(
     }
 
     val contentColor = when {
-        isHighlighted && isEffectivelyDimmed -> activeTextColor.copy(alpha = 0.5f)
-        isHighlighted -> activeTextColor
+        isSelected && isEffectivelyDimmed -> activeTextColor.copy(alpha = 0.5f)
+        isSelected -> activeTextColor
         colorTint != null -> activeTextColor
         isEffectivelyDimmed -> colors.keypadButtonContent.copy(alpha = 0.35f)
         else -> colors.keypadButtonContent
     }
 
     val borderModifier = when {
-        isColorSelected || (isHighlighted && !isColorMode) -> {
+        isColorSelected || (isBorderHighlighted && !isColorMode) -> {
             val borderColor = if (isEffectivelyDimmed) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
             Modifier.border(2.dp, borderColor, RoundedCornerShape(8.dp))
         }
         else -> Modifier
     }
 
-    val clickModifier = if (isDimmed) Modifier else Modifier.clickable(onClick = onClick)
+    val clickModifier = if (onLongClick != null) {
+        Modifier.combinedClickable(
+            onClick = { if (!isDimmed) onClick() },
+            onLongClick = onLongClick
+        )
+    } else if (isDimmed) {
+        Modifier
+    } else {
+        Modifier.clickable(onClick = onClick)
+    }
 
     Box(
         modifier = modifier
@@ -458,7 +510,7 @@ private fun DigitKeypadButton(
                 text = org.moire.opensudoku.ui.board.formatSudokuDigit(digit, selectedFont),
                 fontSize = digitFontSize,
                 lineHeight = digitFontSize,
-                fontWeight = if (isHighlighted || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
+                fontWeight = if (isSelected || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor
             )
             if (isColorMode) {
