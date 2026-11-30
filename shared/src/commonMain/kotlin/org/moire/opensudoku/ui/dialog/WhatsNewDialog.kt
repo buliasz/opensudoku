@@ -107,7 +107,7 @@ fun WhatsNewDialog(
                     .verticalScroll(rememberScrollState())
             ) {
                 ReleaseNotesSection(
-                    version = "5.0.2",
+                    version = "5.0.0-5.0.2",
                     isLatest = true,
                     changes = stringResource(Res.string.changes_in_v5_0_2)
                 )
