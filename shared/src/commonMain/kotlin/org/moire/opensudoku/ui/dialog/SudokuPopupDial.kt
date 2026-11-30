@@ -351,9 +351,9 @@ private fun DialButton(
             if (remainingCount != null && remainingCount in 1..8) {
                 Text(
                     text = "$remainingCount",
-                    fontSize = 10.sp,
-                    lineHeight = 11.sp,
-                    color = textColor.copy(alpha = 0.7f)
+                    fontSize = 12.sp,
+                    lineHeight = 13.sp,
+                    color = textColor
                 )
             } else if (isCompleted) {
                 Text(
