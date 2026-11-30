@@ -244,7 +244,7 @@ fun OpenSudokuPlayScreen(
         containerColor = colors.background
     ) { paddingValues ->
         val topInset = paddingValues.calculateTopPadding()
-        val bottomInset = (paddingValues.calculateBottomPadding() - 10.dp).coerceAtLeast(2.dp)
+        val bottomInset = paddingValues.calculateBottomPadding()
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
@@ -1343,4 +1343,3 @@ private fun PlayBoardView(
         }
     }
 }
-
