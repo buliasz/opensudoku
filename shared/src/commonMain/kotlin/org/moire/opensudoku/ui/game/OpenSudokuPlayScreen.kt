@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.ui.game
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -44,6 +45,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,8 +61,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -109,6 +120,10 @@ import opensudoku.shared.generated.resources.congrats_mistakes
 import opensudoku.shared.generated.resources.congrats_hints
 import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.used_solver
+import opensudoku.shared.generated.resources.long_tap_tutorial_title
+import opensudoku.shared.generated.resources.long_tap_tutorial_message
+import opensudoku.shared.generated.resources.got_it
+import opensudoku.shared.generated.resources.new_badge
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
@@ -144,7 +159,9 @@ fun OpenSudokuPlayScreen(
     onSettingsClicked: (() -> Unit)? = null,
     onExportPuzzle: ((SudokuGame) -> Unit)? = null,
     onToggleBell: ((Boolean) -> Unit)? = null,
-    onInputMethodChanged: ((InputMethodMode) -> Unit)? = null
+    onInputMethodChanged: ((InputMethodMode) -> Unit)? = null,
+    hasSeenLongTapTutorial: Boolean = true,
+    onLongTapTutorialSeen: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
@@ -154,6 +171,25 @@ fun OpenSudokuPlayScreen(
     val focusRequester = remember { FocusRequester() }
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
+    var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
+    var showLongTapTutorial by remember { mutableStateOf(false) }
+    var tutorialOverlayPositionInRoot by remember { mutableStateOf(Offset.Zero) }
+    var digitGridBoundsInRoot by remember { mutableStateOf<Rect?>(null) }
+
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen) {
+        if (!longTapTutorialSeen &&
+            (gameState.inputMethod == InputMethodMode.CONTROL_PANEL ||
+                gameState.inputMethod == InputMethodMode.INSERT_ON_TAP)
+        ) {
+            showLongTapTutorial = true
+        }
+    }
+
+    val dismissLongTapTutorial: () -> Unit = {
+        showLongTapTutorial = false
+        longTapTutorialSeen = true
+        onLongTapTutorialSeen?.invoke()
+    }
 
     BackHandler(enabled = true) {
         onNavigateBack()
@@ -571,6 +607,7 @@ fun OpenSudokuPlayScreen(
                         isColoringEnabled = isCellColoringEnabled,
                         isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
                         isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
+                        onDigitGridBoundsChanged = { digitGridBoundsInRoot = it },
                         inputMethod = gameState.inputMethod,
                         selectedFont = selectedFont,
                         canCycleInputMode = enabledInputMethods.size > 1,
@@ -754,6 +791,94 @@ fun OpenSudokuPlayScreen(
         }
 
         // --- DIALOGS ---
+
+        if (showLongTapTutorial) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable(onClick = dismissLongTapTutorial)
+            ) {
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .onGloballyPositioned {
+                            tutorialOverlayPositionInRoot = it.positionInRoot()
+                        }
+                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                ) {
+                    drawRect(Color.Black.copy(alpha = 0.68f))
+                    digitGridBoundsInRoot?.let { bounds ->
+                        val inset = 8.dp.toPx()
+                        val topLeft = Offset(
+                            x = bounds.left - tutorialOverlayPositionInRoot.x - inset,
+                            y = bounds.top - tutorialOverlayPositionInRoot.y - inset
+                        )
+                        val spotlightSize = Size(
+                            width = bounds.width + inset * 2,
+                            height = bounds.height + inset * 2
+                        )
+                        drawRoundRect(
+                            color = Color.Transparent,
+                            topLeft = topLeft,
+                            size = spotlightSize,
+                            cornerRadius = CornerRadius(12.dp.toPx()),
+                            blendMode = BlendMode.Clear
+                        )
+                    }
+                }
+
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .fillMaxWidth()
+                        .widthIn(max = 560.dp)
+                        .padding(horizontal = 24.dp)
+                        .clickable {},
+                    shape = RoundedCornerShape(28.dp),
+                    color = colors.background,
+                    tonalElevation = 6.dp
+                ) {
+                    Column(
+                        modifier = Modifier.padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.long_tap_tutorial_title),
+                                fontWeight = FontWeight.Bold
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(colors.activeModeBackground.copy(alpha = 0.15f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(Res.string.new_badge),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.activeModeBackground
+                                )
+                            }
+                        }
+
+                        Text(stringResource(Res.string.long_tap_tutorial_message))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End
+                        ) {
+                            TextButton(onClick = dismissLongTapTutorial) {
+                                Text(stringResource(Res.string.got_it))
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         // Puzzle Solvability Alert Dialog
         gameState.solvabilityAlertMessage?.let { alertMsg ->

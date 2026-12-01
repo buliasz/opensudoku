@@ -1158,6 +1158,10 @@ private fun PlayScreenContainer(
         showHints = showHints,
         enabledInputMethods = enabledInputMethods,
         highlightTouchedCell = highlightTouchedCell,
+        hasSeenLongTapTutorial = settingsRepository?.hasSeenLongTapTutorial ?: true,
+        onLongTapTutorialSeen = {
+            settingsRepository?.hasSeenLongTapTutorial = true
+        },
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)

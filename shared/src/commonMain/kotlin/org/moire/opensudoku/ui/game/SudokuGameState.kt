@@ -338,6 +338,7 @@ class SudokuGameState(
                 inputDigit(digit)
             }
             InputMethodMode.INSERT_ON_TAP -> {
+                highlightedKeypadDigit = 0
                 selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
             }
             InputMethodMode.POPUP_DIAL -> {
