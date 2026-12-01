@@ -1331,6 +1331,15 @@ class SudokuGameStateTest {
         gameState.selectedKeypadDigit shouldBe 3
         gameState.highlightedKeypadDigit shouldBe 0
         gameState.highlightedValue shouldBe 3
+
+        // A short tap arms its digit for insertion and makes that digit the board highlight.
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.selectedKeypadDigit shouldBe 3
+        gameState.highlightedValue shouldBe 7
+        gameState.onKeypadDigitClicked(5)
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 5
     }
 
     @Test

@@ -36,10 +36,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -145,6 +148,7 @@ fun SudokuKeypad(
     isColoringEnabled: Boolean = true,
     isDoubleMarksEnabled: Boolean = true,
     isEraseActive: Boolean = false,
+    onDigitGridBoundsChanged: ((Rect) -> Unit)? = null,
     inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
     selectedFont: String = "123456789",
     modifier: Modifier = Modifier,
@@ -185,6 +189,7 @@ fun SudokuKeypad(
             computedButtonWidth
         }
         val rowSpacing = 5.dp
+        val density = LocalDensity.current
 
         CompositionLocalProvider(LocalKeypadButtonHeight provides effectiveButtonHeight) {
             Column(
@@ -198,7 +203,27 @@ fun SudokuKeypad(
 
             // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onGloballyPositioned { coordinates ->
+                            onDigitGridBoundsChanged?.let { onBoundsChanged ->
+                                val position = coordinates.positionInRoot()
+                                val spacingPx = with(density) { rowSpacing.toPx() }
+                                val digitButtonWidth =
+                                    (coordinates.size.width - spacingPx * 4) / 5f
+                                val digitGridWidth = digitButtonWidth * 3 + spacingPx * 2
+                                val digitGridHeight =
+                                    coordinates.size.height * 3f + spacingPx * 2
+                                onBoundsChanged(
+                                    Rect(
+                                        left = position.x,
+                                        top = position.y,
+                                        right = position.x + digitGridWidth,
+                                        bottom = position.y + digitGridHeight
+                                    )
+                                )
+                            }
+                        },
                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     DigitKeypadButton(

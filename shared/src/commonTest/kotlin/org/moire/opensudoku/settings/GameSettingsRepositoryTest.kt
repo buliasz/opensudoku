@@ -58,6 +58,7 @@ class GameSettingsRepositoryTest {
         repository.isShowTime shouldBe true
         repository.isShowMistakeCounter shouldBe true
         repository.isHighlightCompletedValues shouldBe true
+        repository.hasSeenLongTapTutorial shouldBe false
         repository.isMoveCellSelectionOnPress shouldBe false
         repository.isBidirectionalSelection shouldBe true
         repository.isHighlightSimilar shouldBe true
@@ -111,6 +112,10 @@ class GameSettingsRepositoryTest {
 
         repository.keepScreenOn = false
         repository.keepScreenOn shouldBe false
+
+        repository.hasSeenLongTapTutorial = true
+        repository.hasSeenLongTapTutorial shouldBe true
+        GameSettingsRepository(mapSettings).hasSeenLongTapTutorial shouldBe true
     }
 
     @Test

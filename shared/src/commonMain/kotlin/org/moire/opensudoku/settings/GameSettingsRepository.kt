@@ -112,6 +112,7 @@ const val UI_MODE_SYSTEM = "system"
 const val UI_MODE_LIGHT = "light"
 const val UI_MODE_DARK = "dark"
 const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
+const val HAS_SEEN_LONG_TAP_TUTORIAL = "has_seen_long_tap_tutorial"
 const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
 const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
@@ -286,6 +287,10 @@ class GameSettingsRepository(val settings: Settings) {
     var isHighlightCompletedValues: Boolean
         get() = settings.getBoolean(HIGHLIGHT_COMPLETED_VALUES, true)
         set(value) = settings.putBoolean(HIGHLIGHT_COMPLETED_VALUES, value)
+
+    var hasSeenLongTapTutorial: Boolean
+        get() = settings.getBoolean(HAS_SEEN_LONG_TAP_TUTORIAL, false)
+        set(value) = settings.putBoolean(HAS_SEEN_LONG_TAP_TUTORIAL, value)
 
     var isMoveCellSelectionOnPress: Boolean
         get() = settings.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
