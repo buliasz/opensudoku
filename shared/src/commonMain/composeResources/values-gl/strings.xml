@@ -60,4 +60,16 @@
     <string name="restart_confirm">Tes certeza de querer restablecer este taboleiro?</string>
     <string name="well_done">Ben feito!</string>
     <string name="resume_puzzle">Continue Game</string>
+
+    <string name="clear_all_pencil_marks">Limpar todas as marcas do lapis</string>
+    <string name="delete_puzzle_2">Eliminar partida</string>
+    <string name="edit_note_2">Editar nota</string>
+    <string name="edit_puzzle_2">Editar partida</string>
+    <string name="puzzle_not_started">Sen comezar</string>
+    <string name="puzzle_playing">Xogando</string>
+    <string name="puzzle_solved">Solucionada</string>
+    <string name="puzzle_solved_status">Solucionada</string>
+    <string name="reset_puzzle_2">Restablecer partida</string>
+    <string name="with_hints_2">Con axudas</string>
+    <string name="with_mistakes_2">Con erros</string>
 </resources>

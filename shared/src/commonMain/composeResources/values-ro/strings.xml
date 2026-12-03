@@ -124,4 +124,18 @@
     <string name="invalid_format">Format invalid; importarea a fost anulată</string>
     <string name="no_puzzles_found">Niciun puzzle găsit</string>
     <string name="resume_puzzle">Continue Game</string>
+
+    <string name="clear_all_pencil_marks">Sterge toate notitele</string>
+    <string name="delete_puzzle_2">Sterge puzzle</string>
+    <string name="edit_note_2">Editeaza note</string>
+    <string name="edit_puzzle_2">Editeaza puzzle</string>
+    <string name="input_mode_popup_dial_short">Popup</string>
+    <string name="popup_2">Popup</string>
+    <string name="puzzle_not_started">Neincepute</string>
+    <string name="puzzle_playing">Incepute</string>
+    <string name="puzzle_solved">Rezolvate</string>
+    <string name="puzzle_solved_status">Rezolvate</string>
+    <string name="reset_puzzle_2">Reseteaza puzzle</string>
+    <string name="with_hints_2">Cu indicii</string>
+    <string name="with_mistakes_2">Cu erori</string>
 </resources>
