@@ -19,12 +19,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +45,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.nextstep.HintLevels
@@ -444,7 +448,7 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         for ((optionValue, optionLabel) in listOf(
@@ -457,7 +461,8 @@ fun SettingsScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(44.dp)
+                                    .fillMaxHeight()
+                                    .heightIn(min = 52.dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(if (isSelected) selectedBg else colors.background)
                                     .border(
@@ -479,10 +484,10 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = optionLabel,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
                                     fontSize = 12.sp,
                                     lineHeight = 14.sp,
-                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    textAlign = TextAlign.Center,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                     color = if (isSelected) {
                                         getContrastingContentColor(selectedBg)
@@ -511,7 +516,7 @@ fun SettingsScreen(
 
                         Spacer(modifier = Modifier.height(10.dp))
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             val selectedStyle = if (
@@ -530,7 +535,8 @@ fun SettingsScreen(
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(44.dp)
+                                        .fillMaxHeight()
+                                        .heightIn(min = 52.dp)
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(if (isSelected) selectedBg else colors.background)
                                         .border(
@@ -548,10 +554,10 @@ fun SettingsScreen(
                                 ) {
                                     Text(
                                         text = label,
-                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
                                         fontSize = 12.sp,
                                         lineHeight = 14.sp,
-                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        textAlign = TextAlign.Center,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                         color = if (isSelected) {
                                             getContrastingContentColor(selectedBg)
@@ -1059,7 +1065,7 @@ private fun <T> SegmentedPickerRow(
         Spacer(modifier = Modifier.height(10.dp))
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             for ((value, label) in options) {
@@ -1071,6 +1077,8 @@ private fun <T> SegmentedPickerRow(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .fillMaxHeight()
+                        .heightIn(min = 52.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .alpha(if (isEnabled) 1f else 0.4f)
                         .background(if (isSelected) selectedBg else colors.background)
@@ -1080,12 +1088,15 @@ private fun <T> SegmentedPickerRow(
                             RoundedCornerShape(8.dp)
                         )
                         .then(clickModifier)
-                        .padding(vertical = 10.dp, horizontal = 4.dp),
+                        .padding(vertical = 8.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = label,
+                        modifier = Modifier.fillMaxWidth(),
                         fontSize = 12.sp,
+                        lineHeight = 14.sp,
+                        textAlign = TextAlign.Center,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = if (isSelected) selectedText else colors.keypadButtonContent
                     )
