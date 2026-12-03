@@ -247,4 +247,31 @@
     <string name="user_note_value">Erabiltzaile-oharraren balioa</string>
     <string name="scan_puzzle">Eskaneatzeko buru-hauskagarriak</string>
     <string name="resume_puzzle">Berrekin</string>
+
+    <string name="cell_border_2">Ingerada</string>
+    <string name="clear_all_pencil_marks">Ezabatu ohar guztiak</string>
+    <string name="delete_puzzle_2">Ezabatu sudokua</string>
+    <string name="edit_note_2">Editatu oharra</string>
+    <string name="edit_puzzle_2">Editatu sudokua</string>
+    <string name="highlight_completed_numbers">Nabarmendu osatutako balioak</string>
+    <string name="highlight_touched_cell_2">Nabarmendu gelaxka ukitzean</string>
+    <string name="input_mode_popup_dial_short">Leihotxoa</string>
+    <string name="input_your_note_here">Erabiltzaile-oharraren balioa</string>
+    <string name="last_played">Azkenengoz jolastua</string>
+    <string name="no_solution_alert">Sudoku honek ez du soluziorik.</string>
+    <string name="pencil_marks_text_2">Oharren testua</string>
+    <string name="popup_2">Leihotxoa</string>
+    <string name="primary_pencil_marks">erdiko oharrean</string>
+    <string name="puzzle_not_started">Hasi gabe</string>
+    <string name="puzzle_playing">Jolasten</string>
+    <string name="puzzle_solved">Ebatzita</string>
+    <string name="puzzle_solved_status">Ebatzita</string>
+    <string name="reset_all">Berrezarri guztiak</string>
+    <string name="reset_all_puzzles_2">Berrezarri guztiak</string>
+    <string name="reset_puzzle_2">Berrezarri sudokua</string>
+    <string name="scan_puzzle_2">Eskaneatzeko buru-hauskagarriak</string>
+    <string name="set_checkpoint_2">Ezarri kontrol-puntua</string>
+    <string name="solve_puzzle_2">Ebatzi sudokua</string>
+    <string name="undo_to_before_mistake_2">Desegin aurreko akatsera</string>
+    <string name="undo_to_checkpoint_2">Desegin kontrol-puntura</string>
 </resources>

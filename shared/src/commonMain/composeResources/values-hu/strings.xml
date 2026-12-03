@@ -337,4 +337,41 @@
     </plurals>
     <string name="sound_effects">Hang</string>
     <string name="resume_puzzle">Folytatás</string>
+
+    <string name="cell_border_2">Cella keret</string>
+    <string name="clear_all_pencil_marks">Minden megjegyzés törlése</string>
+    <string name="copy_to_clipboard">Másolás vágólapra</string>
+    <string name="delete_puzzle_2">Feladvány törlése</string>
+    <string name="edit_note_2">Megjegyzés szerkesztése</string>
+    <string name="edit_puzzle_2">Sudoku szerkesztése</string>
+    <string name="highlight_completed_numbers">Elfogyott számok jelzése</string>
+    <string name="highlight_touched_cell_2">Kiemelés érintéskor</string>
+    <string name="import_strategy_clean_title">Tiszta</string>
+    <string name="import_strategy_no_duplicates_title">Duplikátumok kihagyása</string>
+    <string name="import_strategy_synchronize_title">Szinkronizáció</string>
+    <string name="input_mode_popup_dial_short">Felugró ablak</string>
+    <string name="input_your_note_here">Felhasználói megjegyzés értéke</string>
+    <string name="last_played">Legutóbbi végigjátszás ideje</string>
+    <string name="no_duplicates">Duplikátumok kihagyása</string>
+    <string name="no_solution_alert">A feladvány nem oldható meg!</string>
+    <string name="pencil_marks_text_2">Megjegyzés szövege</string>
+    <string name="play_random_puzzle_2">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
+    <string name="popup_2">Felugró ablak</string>
+    <string name="primary_pencil_marks">Megjegyzés középen</string>
+    <string name="puzzle_not_started">Nem elkezdett</string>
+    <string name="puzzle_playing">Folyamatban</string>
+    <string name="puzzle_solved">Megoldott</string>
+    <string name="puzzle_solved_status">Megoldott</string>
+    <string name="reset_all">Az összes visszaállítása</string>
+    <string name="reset_all_puzzles_2">Az összes visszaállítása</string>
+    <string name="reset_puzzle_2">Visszaállítás</string>
+    <string name="scan_puzzle_2">Rejtvény beolvasása</string>
+    <string name="set_checkpoint_2">Állapot mentése</string>
+    <string name="show_mistake_counter_2">Hiba számláló mutatása</string>
+    <string name="solve_cell_2">Aktuális mező megoldása</string>
+    <string name="solve_puzzle_2">Teljes faladvány megoldása</string>
+    <string name="undo_to_before_mistake_2">Vissza a hiba előtti állapotra</string>
+    <string name="undo_to_checkpoint_2">Mentett állapot visszaállítása</string>
+    <string name="values_only_2">Kizárólag azonos értékek kiemelése</string>
+    <string name="whole_cells_2">Teljes mezők kiemelése</string>
 </resources>

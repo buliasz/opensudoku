@@ -370,4 +370,44 @@
     </plurals>
     <string name="sound_effects">So</string>
     <string name="resume_puzzle">Reprèn</string>
+
+    <string name="cell_border_2">Vora de la cel·la</string>
+    <string name="cell_coordinates">⊞ Cel·la ➠ %1$d ➠ %2$d</string>
+    <string name="clear_all_pencil_marks">Neteja totes les anotacions de llapis</string>
+    <string name="copy_to_clipboard">Copia al porta-retalls</string>
+    <string name="delete_puzzle_2">Suprimeix el puzle</string>
+    <string name="edit_note_2">Edita la nota</string>
+    <string name="edit_puzzle_2">Edita el sudoku</string>
+    <string name="highlight_completed_numbers">Ressalta els nombres completats</string>
+    <string name="highlight_touched_cell_2">Ressalta les cel·les en tocar-les</string>
+    <string name="import_strategy_clean_title">Neta</string>
+    <string name="import_strategy_no_duplicates_title">Sense duplicats</string>
+    <string name="import_strategy_synchronize_title">Sincronitza</string>
+    <string name="input_mode_popup_dial_short">Finestra emergent</string>
+    <string name="input_your_note_here">Introduïu la nota aquí</string>
+    <string name="last_played">Últim jugat</string>
+    <string name="no_duplicates">Sense duplicats</string>
+    <string name="no_solution_alert">Aquest puzle no té solució.</string>
+    <string name="pencil_marks_background_2">Fons de les anotacions</string>
+    <string name="pencil_marks_text_2">Text de l'anotació a llapis</string>
+    <string name="popup_2">Finestra emergent</string>
+    <string name="primary_pencil_marks">anotació primària</string>
+    <string name="puzzle_not_started">Sense començar</string>
+    <string name="puzzle_playing">En joc</string>
+    <string name="puzzle_solved">Resolt</string>
+    <string name="puzzle_solved_status">Resolt</string>
+    <string name="reset_all">Reinicialitza-ho tot</string>
+    <string name="reset_all_puzzles_2">Reinicialitza-ho tot</string>
+    <string name="reset_puzzle_2">Reinicia el puzle</string>
+    <string name="scan_puzzle_2">Escaneja un puzle</string>
+    <string name="set_checkpoint_2">Estableix un punt de control</string>
+    <string name="show_mistake_counter_2">Motra els comptadors d'errors i suggeriments</string>
+    <string name="solve_cell_2">Resol la cel·la actual</string>
+    <string name="solve_puzzle_2">Resol el puzle</string>
+    <string name="undo_to_before_mistake_2">Desfés fins abans de l'error</string>
+    <string name="undo_to_checkpoint_2">Desfés el punt de control</string>
+    <string name="values_only_2">Ressalta només els valors iguals</string>
+    <string name="whole_cells_2">Ressalta les cel·les enteres</string>
+    <string name="with_hints_2">Amb pistes</string>
+    <string name="with_mistakes_2">Amb errors</string>
 </resources>
