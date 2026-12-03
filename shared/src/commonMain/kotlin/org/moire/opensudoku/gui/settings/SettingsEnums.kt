@@ -77,10 +77,10 @@ enum class DoubleMarksMode {
     }
 }
 
-enum class InputMethodMode(val id: Int, val title: String, val shortName: String) {
-    CONTROL_PANEL(0, "Cell-First (Select on Tap)", "Cell-First"),
-    INSERT_ON_TAP(1, "Digit-First (Insert on Tap)", "Digit-First"),
-    POPUP_DIAL(2, "Popup (Pop-up on Tap)", "Popup");
+enum class InputMethodMode(val id: Int) {
+    CONTROL_PANEL(0),
+    INSERT_ON_TAP(1),
+    POPUP_DIAL(2);
 
     fun next(): InputMethodMode = when (this) {
         CONTROL_PANEL -> INSERT_ON_TAP
@@ -95,10 +95,10 @@ enum class InputMethodMode(val id: Int, val title: String, val shortName: String
     }
 }
 
-enum class ImportStrategy(val value: Int, val key: String, val title: String, val summary: String) {
-    NO_DUPLICATES(0, "nodup", "No Duplicates", "If the puzzle already exists in any folder it won't be imported"),
-    CLEAN(1, "clean", "Clean", "Import puzzle without progress state and history"),
-    SYNCHRONIZE(2, "sync", "Synchronize", "Mirror puzzles, progress state, and history");
+enum class ImportStrategy(val value: Int, val key: String) {
+    NO_DUPLICATES(0, "nodup"),
+    CLEAN(1, "clean"),
+    SYNCHRONIZE(2, "sync");
 
     companion object {
         fun fromKey(key: String?): ImportStrategy = when (key?.lowercase()) {

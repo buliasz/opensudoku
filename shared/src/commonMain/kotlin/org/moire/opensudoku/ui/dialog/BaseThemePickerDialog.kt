@@ -43,6 +43,12 @@ import org.moire.opensudoku.ui.theme.BuiltInDarkThemes
 import org.moire.opensudoku.ui.theme.BuiltInLightThemes
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.ThemeDefinition
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.provides_fallback_colors_and_overall_styling_for_unspecified_elements
+import opensudoku.shared.generated.resources.select_primary_base_theme
+import org.moire.opensudoku.ui.common.localizedThemeName
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +72,7 @@ fun BaseThemePickerDialog(
                 .padding(20.dp)
         ) {
             Text(
-                text = "Select Primary Base Theme",
+                text = stringResource(Res.string.select_primary_base_theme),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.textGivenValue
@@ -74,7 +80,7 @@ fun BaseThemePickerDialog(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Provides fallback colors and overall styling for unspecified elements.",
+                text = stringResource(Res.string.provides_fallback_colors_and_overall_styling_for_unspecified_elements),
                 fontSize = 13.sp,
                 color = colors.textMark
             )
@@ -116,7 +122,7 @@ fun BaseThemePickerDialog(
                                 )
                             )
                             Text(
-                                text = theme.name,
+                                text = localizedThemeName(theme.code, theme.name),
                                 fontSize = 14.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = colors.textGivenValue,
@@ -137,7 +143,7 @@ fun BaseThemePickerDialog(
             ) {
                 TextButton(onClick = onDismiss) {
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.cancel),
                         color = colors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )

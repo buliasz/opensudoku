@@ -52,6 +52,17 @@ import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.control.SudokuIcons
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.done
+import opensudoku.shared.generated.resources.erase
+import opensudoku.shared.generated.resources.cell_coordinates
+import opensudoku.shared.generated.resources.current_cell_value
+import opensudoku.shared.generated.resources.empty_cell
+import opensudoku.shared.generated.resources.value_mode
+import opensudoku.shared.generated.resources.primary_pencil_marks
+import opensudoku.shared.generated.resources.secondary_pencil_marks
+import opensudoku.shared.generated.resources.cell_coloring_mode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,14 +105,22 @@ fun SudokuPopupDial(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Cell [${cell.rowIndex + 1}, ${cell.columnIndex + 1}]",
+                        text = stringResource(
+                            Res.string.cell_coordinates,
+                            cell.rowIndex + 1,
+                            cell.columnIndex + 1
+                        ),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.textGivenValue
                     )
 
                     Text(
-                        text = if (cell.value != 0) "Current: ${cell.value}" else "Empty",
+                        text = if (cell.value != 0) {
+                            stringResource(Res.string.current_cell_value, cell.value)
+                        } else {
+                            stringResource(Res.string.empty_cell)
+                        },
                         fontSize = 12.sp,
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
@@ -123,13 +142,13 @@ fun SudokuPopupDial(
                 ) {
                     DialModeTab(
                         icon = SudokuIcons.EnterNumber,
-                        contentDescription = "Value Mode",
+                        contentDescription = stringResource(Res.string.value_mode),
                         selected = editMode == SudokuEditMode.VALUE,
                         onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
                     )
                     DialModeTab(
                         icon = SudokuIcons.PrimaryMark,
-                        contentDescription = "Primary Pencil Marks",
+                        contentDescription = stringResource(Res.string.primary_pencil_marks),
                         selected = editMode == SudokuEditMode.CORNER_NOTE && arePencilMarksAllowed,
                         enabled = arePencilMarksAllowed,
                         onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
@@ -137,7 +156,7 @@ fun SudokuPopupDial(
                     if (isDoubleMarksEnabled) {
                         DialModeTab(
                             icon = SudokuIcons.SecondaryMark,
-                            contentDescription = "Secondary Pencil Marks",
+                            contentDescription = stringResource(Res.string.secondary_pencil_marks),
                             selected = editMode == SudokuEditMode.CENTER_NOTE && arePencilMarksAllowed,
                             enabled = arePencilMarksAllowed,
                             onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
@@ -151,7 +170,7 @@ fun SudokuPopupDial(
                         }
                         DialModeTab(
                             painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
-                            contentDescription = "Coloring Mode",
+                            contentDescription = stringResource(Res.string.cell_coloring_mode),
                             selected = editMode == SudokuEditMode.COLOR,
                             onClick = { onEditModeChanged(SudokuEditMode.COLOR) }
                         )
@@ -211,7 +230,7 @@ fun SudokuPopupDial(
                         onClick = onEraseClicked
                     ) {
                         Text(
-                            text = "⌫ Erase",
+                            text = "⌫ " + stringResource(Res.string.erase),
                             color = Color(0xFFD32F2F),
                             fontWeight = FontWeight.SemiBold
                         )
@@ -221,7 +240,7 @@ fun SudokuPopupDial(
                         onClick = onDismiss
                     ) {
                         Text(
-                            text = "✓ Done",
+                            text = "✓ " + stringResource(Res.string.done),
                             fontWeight = FontWeight.Bold,
                             color = colors.activeModeBackground
                         )

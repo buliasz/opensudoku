@@ -64,7 +64,6 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
-import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.ui.dialog.PuzzleDetailsDialog
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
@@ -75,7 +74,70 @@ import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.common.LocalizedUiMessage
+import org.moire.opensudoku.ui.common.localizedStrategyLevelName
+import org.moire.opensudoku.ui.common.localizedUiMessageText
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.copy_to_clipboard
+import opensudoku.shared.generated.resources.delete
+import opensudoku.shared.generated.resources.delete_puzzle_2
+import opensudoku.shared.generated.resources.difficulty_rating_details
+import opensudoku.shared.generated.resources.difficulty_rating_highest_first
+import opensudoku.shared.generated.resources.difficulty_rating_lowest_first
+import opensudoku.shared.generated.resources.edit_note_2
+import opensudoku.shared.generated.resources.edit_puzzle_2
+import opensudoku.shared.generated.resources.export_folder_puzzles
+import opensudoku.shared.generated.resources.export_to_file
+import opensudoku.shared.generated.resources.i_puzzle_details
+import opensudoku.shared.generated.resources.import_puzzles
+import opensudoku.shared.generated.resources.loading_puzzles
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.paste_puzzle
+import opensudoku.shared.generated.resources.playing_time_fastest
+import opensudoku.shared.generated.resources.playing_time_longest
+import opensudoku.shared.generated.resources.puzzle_ascending
+import opensudoku.shared.generated.resources.puzzle_descending
+import opensudoku.shared.generated.resources.recently_played
+import opensudoku.shared.generated.resources.reset
+import opensudoku.shared.generated.resources.reset_all
+import opensudoku.shared.generated.resources.reset_all_puzzles_2
+import opensudoku.shared.generated.resources.reset_folder_progress
+import opensudoku.shared.generated.resources.reset_puzzle_2
+import opensudoku.shared.generated.resources.reset_puzzle_confirm_detailed
+import opensudoku.shared.generated.resources.scan_puzzle_2
+import opensudoku.shared.generated.resources.solved_puzzles_first
+import opensudoku.shared.generated.resources.unsolved_puzzles_first
+import opensudoku.shared.generated.resources.with_hints_2
+import opensudoku.shared.generated.resources.with_mistakes_2
+import opensudoku.shared.generated.resources.all_items_count
+import opensudoku.shared.generated.resources.all_puzzles_in_folder_reset
+import opensudoku.shared.generated.resources.copied_to_clipboard
+import opensudoku.shared.generated.resources.delete_puzzle_from_folder_confirmation
+import opensudoku.shared.generated.resources.delete_puzzle_number_title
+import opensudoku.shared.generated.resources.mistakes_and_hints_count
+import opensudoku.shared.generated.resources.no_puzzles_in_folder
+import opensudoku.shared.generated.resources.no_puzzles_match_filter
+import opensudoku.shared.generated.resources.not_started_items_count
+import opensudoku.shared.generated.resources.note_updated
+import opensudoku.shared.generated.resources.pasted_one_puzzle_from_clipboard
+import opensudoku.shared.generated.resources.pasted_puzzles_from_clipboard
+import opensudoku.shared.generated.resources.playing_items_count
+import opensudoku.shared.generated.resources.puzzle_not_started
+import opensudoku.shared.generated.resources.puzzle_number_title
+import opensudoku.shared.generated.resources.puzzle_playing
+import opensudoku.shared.generated.resources.puzzle_playing_solver
+import opensudoku.shared.generated.resources.puzzle_solved
+import opensudoku.shared.generated.resources.puzzle_solved_solver
+import opensudoku.shared.generated.resources.puzzle_solved_with_time
+import opensudoku.shared.generated.resources.rating_level_value
+import opensudoku.shared.generated.resources.reset_all_puzzles_in_folder_confirmation
+import opensudoku.shared.generated.resources.reset_puzzle_number_title
+import opensudoku.shared.generated.resources.solved_items_count
+import opensudoku.shared.generated.resources.clipboard_empty_puzzle_hint
+import opensudoku.shared.generated.resources.clipboard_unrecognized_puzzle_hint
 
 @Composable
 fun PuzzleListScreen(
@@ -117,6 +179,8 @@ fun PuzzleListScreen(
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
+    val emptyClipboardMessage = stringResource(Res.string.clipboard_empty_puzzle_hint)
+    val unrecognizedClipboardMessage = stringResource(Res.string.clipboard_unrecognized_puzzle_hint)
 
     var statusFilter by remember(initialStatusFilter) { mutableStateOf(initialStatusFilter) }
     var filterWithMistakes by remember(initialFilterWithMistakes) { mutableStateOf(initialFilterWithMistakes) }
@@ -135,7 +199,7 @@ fun PuzzleListScreen(
     var copyingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var showResetFolderDialog by remember { mutableStateOf(false) }
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
-    var bannerMessage by remember { mutableStateOf<String?>(null) }
+    var bannerMessage by remember { mutableStateOf<LocalizedUiMessage?>(null) }
 
     LaunchedEffect(bannerMessage) {
         if (bannerMessage != null) {
@@ -176,7 +240,7 @@ fun PuzzleListScreen(
                             onDismissRequest = { showSortMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Puzzle # (Ascending)") },
+                                text = { Text(stringResource(Res.string.puzzle_ascending)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.NUMBER_ASC
                                     onSortOptionChanged(PuzzleSortOption.NUMBER_ASC)
@@ -184,7 +248,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Puzzle # (Descending)") },
+                                text = { Text(stringResource(Res.string.puzzle_descending)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.NUMBER_DESC
                                     onSortOptionChanged(PuzzleSortOption.NUMBER_DESC)
@@ -192,7 +256,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Playing Time (Fastest)") },
+                                text = { Text(stringResource(Res.string.playing_time_fastest)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.TIME_ASC
                                     onSortOptionChanged(PuzzleSortOption.TIME_ASC)
@@ -200,7 +264,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Playing Time (Longest)") },
+                                text = { Text(stringResource(Res.string.playing_time_longest)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.TIME_DESC
                                     onSortOptionChanged(PuzzleSortOption.TIME_DESC)
@@ -208,7 +272,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Recently Played") },
+                                text = { Text(stringResource(Res.string.recently_played)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.LAST_PLAYED_DESC
                                     onSortOptionChanged(PuzzleSortOption.LAST_PLAYED_DESC)
@@ -216,7 +280,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Difficulty Rating (Highest First)") },
+                                text = { Text(stringResource(Res.string.difficulty_rating_highest_first)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.RATING_DESC
                                     onSortOptionChanged(PuzzleSortOption.RATING_DESC)
@@ -224,7 +288,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Difficulty Rating (Lowest First)") },
+                                text = { Text(stringResource(Res.string.difficulty_rating_lowest_first)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.RATING_ASC
                                     onSortOptionChanged(PuzzleSortOption.RATING_ASC)
@@ -232,7 +296,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Solved Puzzles First") },
+                                text = { Text(stringResource(Res.string.solved_puzzles_first)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.STATUS_SOLVED_FIRST
                                     onSortOptionChanged(PuzzleSortOption.STATUS_SOLVED_FIRST)
@@ -240,7 +304,7 @@ fun PuzzleListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Unsolved Puzzles First") },
+                                text = { Text(stringResource(Res.string.unsolved_puzzles_first)) },
                                 onClick = {
                                     sortOption = PuzzleSortOption.STATUS_UNSOLVED_FIRST
                                     onSortOptionChanged(PuzzleSortOption.STATUS_UNSOLVED_FIRST)
@@ -292,25 +356,33 @@ fun PuzzleListScreen(
                             onDismissRequest = { showTopOptionsMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("📋  Paste Puzzle") },
+                                text = { Text("📋  " + stringResource(Res.string.paste_puzzle)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     val clipText = clipboardManager.getText()?.text.orEmpty().trim()
                                     if (clipText.isEmpty()) {
-                                        pasteAlertDialogMessage = "Clipboard is empty. Copy an 81-character puzzle string, SUID, or OpenSudoku puzzle to paste here."
+                                        pasteAlertDialogMessage = emptyClipboardMessage
                                     } else {
                                         val parsed = SudokuImportExport.parse(clipText)
                                         if (parsed.isEmpty()) {
-                                            pasteAlertDialogMessage = "The clipboard does not contain a recognized puzzle string, SUID, or OpenSudoku format."
+                                            pasteAlertDialogMessage = unrecognizedClipboardMessage
                                         } else {
                                             onImportParsedPuzzles?.invoke(parsed)
-                                            bannerMessage = "✓ Pasted ${parsed.size} puzzle${if (parsed.size > 1) "s" else ""} from clipboard"
+                                            bannerMessage = if (parsed.size == 1) {
+                                                LocalizedUiMessage(Res.string.pasted_one_puzzle_from_clipboard, prefix = "✓ ")
+                                            } else {
+                                                LocalizedUiMessage(
+                                                    Res.string.pasted_puzzles_from_clipboard,
+                                                    listOf(parsed.size),
+                                                    prefix = "✓ "
+                                                )
+                                            }
                                         }
                                     }
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📥  Import Puzzles") },
+                                text = { Text("📥  " + stringResource(Res.string.import_puzzles)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onImportPuzzles()
@@ -318,7 +390,7 @@ fun PuzzleListScreen(
                             )
                             if (onScanPuzzle != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📷  Scan Puzzle") },
+                                    text = { Text("📷  " + stringResource(Res.string.scan_puzzle_2)) },
                                     onClick = {
                                         showTopOptionsMenu = false
                                         onScanPuzzle()
@@ -326,7 +398,7 @@ fun PuzzleListScreen(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("📤  Export Folder Puzzles") },
+                                text = { Text("📤  " + stringResource(Res.string.export_folder_puzzles)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onExportFolder()
@@ -334,7 +406,7 @@ fun PuzzleListScreen(
                             )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                             DropdownMenuItem(
-                                text = { Text("🔄  Reset All Puzzles", color = Color(0xFFD32F2F)) },
+                                text = { Text("🔄  " + stringResource(Res.string.reset_all_puzzles_2), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     showResetFolderDialog = true
@@ -367,7 +439,7 @@ fun PuzzleListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = msg,
+                            text = localizedUiMessageText(msg),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.activeModeBackground
@@ -389,7 +461,7 @@ fun PuzzleListScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     StatusChip(
-                        label = "All ($displayTotalCount)",
+                        label = stringResource(Res.string.all_items_count, displayTotalCount),
                         selected = statusFilter == PuzzleStatusFilter.ALL,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.ALL
@@ -397,7 +469,7 @@ fun PuzzleListScreen(
                         }
                     )
                     StatusChip(
-                        label = "Not Started ($notStartedCount)",
+                        label = stringResource(Res.string.not_started_items_count, notStartedCount),
                         selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.NOT_STARTED
@@ -405,7 +477,7 @@ fun PuzzleListScreen(
                         }
                     )
                     StatusChip(
-                        label = "Playing ($playingCount)",
+                        label = stringResource(Res.string.playing_items_count, playingCount),
                         selected = statusFilter == PuzzleStatusFilter.PLAYING,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.PLAYING
@@ -413,7 +485,7 @@ fun PuzzleListScreen(
                         }
                     )
                     StatusChip(
-                        label = "Solved ($solvedCount)",
+                        label = stringResource(Res.string.solved_items_count, solvedCount),
                         selected = statusFilter == PuzzleStatusFilter.SOLVED,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.SOLVED
@@ -423,7 +495,7 @@ fun PuzzleListScreen(
 
                     // Optional refine toggles
                     StatusChip(
-                        label = "With Mistakes",
+                        label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
                         onClick = {
                             val next = !filterWithMistakes
@@ -432,7 +504,7 @@ fun PuzzleListScreen(
                         }
                     )
                     StatusChip(
-                        label = "With Hints",
+                        label = stringResource(Res.string.with_hints_2),
                         selected = filterWithHints,
                         onClick = {
                             val next = !filterWithHints
@@ -456,7 +528,7 @@ fun PuzzleListScreen(
                             color = colors.activeModeBackground
                         )
                         Text(
-                            text = "Loading puzzles...",
+                            text = stringResource(Res.string.loading_puzzles),
                             fontSize = 14.sp,
                             color = colors.keypadButtonContent.copy(alpha = 0.7f)
                         )
@@ -468,7 +540,9 @@ fun PuzzleListScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (puzzles.isEmpty()) "No puzzles in this folder." else "No puzzles match the current filter.",
+                        text = stringResource(
+                            if (puzzles.isEmpty()) Res.string.no_puzzles_in_folder else Res.string.no_puzzles_match_filter
+                        ),
                         color = colors.keypadButtonContent.copy(alpha = 0.6f),
                         fontSize = 15.sp
                     )
@@ -541,7 +615,7 @@ fun PuzzleListScreen(
         PuzzleDetailsDialog(
             game = game,
             folderName = folderName,
-            title = "Puzzle #${game.id}",
+            title = stringResource(Res.string.puzzle_number_title, game.id),
             elapsedSeconds = game.playingDuration / 1000L,
             isActivelyPlaying = false,
             onDismiss = { detailsPuzzle = null },
@@ -556,13 +630,13 @@ fun PuzzleListScreen(
     editingNotePuzzle?.let { game ->
         EditUserNoteDialog(
             initialNote = game.userNote,
-            puzzleTitle = "Puzzle #${game.id}",
+            puzzleTitle = stringResource(Res.string.puzzle_number_title, game.id),
             onDismiss = { editingNotePuzzle = null },
             onSave = { newNote ->
                 game.userNote = newNote
                 onUpdateUserNote?.invoke(game.id, newNote)
                 editingNotePuzzle = null
-                bannerMessage = "✓ Note updated"
+                bannerMessage = LocalizedUiMessage(Res.string.note_updated, prefix = "✓ ")
             }
         )
     }
@@ -571,24 +645,24 @@ fun PuzzleListScreen(
     if (showResetFolderDialog) {
         AlertDialog(
             onDismissRequest = { showResetFolderDialog = false },
-            title = { Text("Reset Folder Progress") },
+            title = { Text(stringResource(Res.string.reset_folder_progress)) },
             text = {
-                Text("Are you sure you want to reset all puzzles in '$folderName'? All completion records, pencil marks, and ongoing timers will be cleared.")
+                Text(stringResource(Res.string.reset_all_puzzles_in_folder_confirmation, folderName))
             },
             confirmButton = {
                 TextButton(
                     onClick = {
                         onResetFolder?.invoke()
                         showResetFolderDialog = false
-                        bannerMessage = "✓ All puzzles in folder reset"
+                        bannerMessage = LocalizedUiMessage(Res.string.all_puzzles_in_folder_reset, prefix = "✓ ")
                     }
                 ) {
-                    Text("Reset All", color = Color(0xFFD32F2F))
+                    Text(stringResource(Res.string.reset_all), color = Color(0xFFD32F2F))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showResetFolderDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -598,11 +672,11 @@ fun PuzzleListScreen(
     pasteAlertDialogMessage?.let { msg ->
         AlertDialog(
             onDismissRequest = { pasteAlertDialogMessage = null },
-            title = { Text("Paste Puzzle") },
+            title = { Text(stringResource(Res.string.paste_puzzle)) },
             text = { Text(msg) },
             confirmButton = {
                 TextButton(onClick = { pasteAlertDialogMessage = null }) {
-                    Text("OK")
+                    Text(stringResource(Res.string.ok))
                 }
             }
         )
@@ -612,9 +686,9 @@ fun PuzzleListScreen(
     resettingPuzzle?.let { game ->
         AlertDialog(
             onDismissRequest = { resettingPuzzle = null },
-            title = { Text("Reset Puzzle #${game.id}") },
+            title = { Text(stringResource(Res.string.reset_puzzle_number_title, game.id)) },
             text = {
-                Text("Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed play time will be cleared.")
+                Text(stringResource(Res.string.reset_puzzle_confirm_detailed))
             },
             confirmButton = {
                 TextButton(
@@ -623,12 +697,12 @@ fun PuzzleListScreen(
                         resettingPuzzle = null
                     }
                 ) {
-                    Text("Reset", color = Color(0xFFD32F2F))
+                    Text(stringResource(Res.string.reset), color = Color(0xFFD32F2F))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { resettingPuzzle = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -638,9 +712,9 @@ fun PuzzleListScreen(
     deletingPuzzle?.let { game ->
         AlertDialog(
             onDismissRequest = { deletingPuzzle = null },
-            title = { Text("Delete Puzzle #${game.id}") },
+            title = { Text(stringResource(Res.string.delete_puzzle_number_title, game.id)) },
             text = {
-                Text("Are you sure you want to delete this puzzle from '$folderName'? This action cannot be undone.")
+                Text(stringResource(Res.string.delete_puzzle_from_folder_confirmation, folderName))
             },
             confirmButton = {
                 TextButton(
@@ -649,12 +723,12 @@ fun PuzzleListScreen(
                         deletingPuzzle = null
                     }
                 ) {
-                    Text("Delete", color = Color(0xFFD32F2F))
+                    Text(stringResource(Res.string.delete), color = Color(0xFFD32F2F))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { deletingPuzzle = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -679,7 +753,7 @@ fun PuzzleListScreen(
             onDismiss = { copyingPuzzle = null },
             onCopied = { msg ->
                 copyingPuzzle = null
-                bannerMessage = msg
+                bannerMessage = LocalizedUiMessage(Res.string.copied_to_clipboard, prefix = "✓ ")
             },
             onUpdatePuzzleSuid = onUpdatePuzzleSuid
         )
@@ -739,15 +813,23 @@ private fun PuzzleRow(
 
     val (badgeText, badgeBg, badgeTextColor) = when (game.state) {
         SudokuGame.GAME_STATE_COMPLETED -> {
-            val text = if (game.usedSolver()) "⚡ Solved (Solver)" else if (showTime) "✓ Solved ($timeFormatted)" else "✓ Solved"
-            Triple(text, Color(0xFF2E7D32), Color.White)
+        val text = when {
+            game.usedSolver() -> "⚡ " + stringResource(Res.string.puzzle_solved_solver)
+            showTime -> "✓ " + stringResource(Res.string.puzzle_solved_with_time, timeFormatted)
+            else -> "✓ " + stringResource(Res.string.puzzle_solved)
+        }
+        Triple(text, Color(0xFF2E7D32), Color.White)
         }
         SudokuGame.GAME_STATE_PLAYING -> {
-            val text = if (game.usedSolver()) "⚡ Playing (Solver)" else if (showTime) "⏱ $timeFormatted" else "Playing"
-            Triple(text, colors.activeModeBackground, getContrastingContentColor(colors.activeModeBackground))
+        val text = when {
+            game.usedSolver() -> "⚡ " + stringResource(Res.string.puzzle_playing_solver)
+            showTime -> "⏱ $timeFormatted"
+            else -> stringResource(Res.string.puzzle_playing)
+        }
+        Triple(text, colors.activeModeBackground, getContrastingContentColor(colors.activeModeBackground))
         }
         else -> {
-            Triple("Not Started", colors.background, colors.keypadButtonContent.copy(alpha = 0.7f))
+        Triple(stringResource(Res.string.puzzle_not_started), colors.background, colors.keypadButtonContent.copy(alpha = 0.7f))
         }
     }
 
@@ -766,7 +848,7 @@ private fun PuzzleRow(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Puzzle #${game.id}",
+                    text = stringResource(Res.string.puzzle_number_title, game.id),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.textGivenValue
@@ -783,7 +865,11 @@ private fun PuzzleRow(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "⭐ ${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${game.ratingValue})",
+                        text = "⭐ " + stringResource(
+                            Res.string.rating_level_value,
+                            localizedStrategyLevelName(levelEnum),
+                            game.ratingValue
+                        ),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = levelColor
@@ -804,7 +890,11 @@ private fun PuzzleRow(
                 if (showMistakes && ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0)) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Mistakes: ${game.mistakeCounter ?: 0}  •  Hints: ${game.hintUsage ?: 0}",
+                        text = stringResource(
+                            Res.string.mistakes_and_hints_count,
+                            game.mistakeCounter ?: 0,
+                            game.hintUsage ?: 0
+                        ),
                         fontSize = 11.sp,
                         color = colors.keypadButtonContent.copy(alpha = 0.6f)
                     )
@@ -854,42 +944,42 @@ private fun PuzzleRow(
                         modifier = Modifier.heightIn(max = 460.dp)
                     ) {
                         DropdownMenuItem(
-                            text = { Text("ℹ️  Puzzle Details") },
+                            text = { Text(stringResource(Res.string.i_puzzle_details)) },
                             onClick = {
                                 showMenu = false
                                 onShowDetails()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("⭐  Difficulty Rating Details") },
+                            text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
                             onClick = {
                                 showMenu = false
                                 onRate()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("📝  Edit Note") },
+                            text = { Text("📝  " + stringResource(Res.string.edit_note_2)) },
                             onClick = {
                                 showMenu = false
                                 onEditNote()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("✏️  Edit Puzzle") },
+                            text = { Text("✏️  " + stringResource(Res.string.edit_puzzle_2)) },
                             onClick = {
                                 showMenu = false
                                 onEdit()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("📤  Export to File") },
+                            text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
                             onClick = {
                                 showMenu = false
                                 onExport()
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("📋  Copy to Clipboard") },
+                            text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
                             onClick = {
                                 showMenu = false
                                 onCopy()
@@ -897,7 +987,7 @@ private fun PuzzleRow(
                         )
                         if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
                             DropdownMenuItem(
-                                text = { Text("🔄  Reset Puzzle") },
+                                text = { Text("🔄  " + stringResource(Res.string.reset_puzzle_2)) },
                                 onClick = {
                                     showMenu = false
                                     onReset()
@@ -905,7 +995,7 @@ private fun PuzzleRow(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text("🗑️  Delete Puzzle", color = Color(0xFFD32F2F)) },
+                            text = { Text("🗑️  " + stringResource(Res.string.delete_puzzle_2), color = Color(0xFFD32F2F)) },
                             onClick = {
                                 showMenu = false
                                 onDelete()

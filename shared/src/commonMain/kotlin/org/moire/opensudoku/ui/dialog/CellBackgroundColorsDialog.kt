@@ -49,6 +49,13 @@ import org.moire.opensudoku.ui.board.formatSudokuDigit
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.colorOnBackground
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cell_background_colors
+import opensudoku.shared.generated.resources.close
+import opensudoku.shared.generated.resources.customize_background_colors_for_cell_coloring_mode_19
+import opensudoku.shared.generated.resources.reset
+import opensudoku.shared.generated.resources.choose_color_for_digit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,7 +82,7 @@ fun CellBackgroundColorsDialog(
                 .padding(20.dp)
         ) {
             Text(
-                text = "Cell Background Colors",
+                text = stringResource(Res.string.cell_background_colors),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = sudokuColors.textGivenValue
@@ -83,7 +90,7 @@ fun CellBackgroundColorsDialog(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Customize background colors for cell coloring mode (1–9).",
+                text = stringResource(Res.string.customize_background_colors_for_cell_coloring_mode_19),
                 fontSize = 13.sp,
                 color = sudokuColors.textMark
             )
@@ -145,7 +152,7 @@ fun CellBackgroundColorsDialog(
                     }
                 ) {
                     Text(
-                        text = "Reset",
+                        text = stringResource(Res.string.reset),
                         color = Color(0xFFE53935),
                         fontWeight = FontWeight.SemiBold
                     )
@@ -153,7 +160,7 @@ fun CellBackgroundColorsDialog(
 
                 TextButton(onClick = onDismiss) {
                     Text(
-                        text = "Close",
+                        text = stringResource(Res.string.close),
                         color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.Bold
                     )
@@ -167,7 +174,7 @@ fun CellBackgroundColorsDialog(
         val initialColor = getCellTintColor(currentDigit, isDark, settingsRepository) ?: Color.Gray
 
         ColorPickerDialog(
-            title = "Choose color for digit $currentDigit",
+            title = stringResource(Res.string.choose_color_for_digit, currentDigit),
             initialColor = initialColor,
             allowAlpha = false,
             onColorSelected = { newColor ->

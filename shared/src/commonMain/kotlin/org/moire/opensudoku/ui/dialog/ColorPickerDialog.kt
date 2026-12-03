@@ -61,6 +61,19 @@ import org.moire.opensudoku.ui.theme.parseHexColor
 import org.moire.opensudoku.ui.theme.toHex
 import org.moire.opensudoku.ui.theme.toHsl
 import kotlin.math.roundToInt
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.hex_code
+import opensudoku.shared.generated.resources.new
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.original
+import opensudoku.shared.generated.resources.presets
+import opensudoku.shared.generated.resources.hue_value
+import opensudoku.shared.generated.resources.lightness_percent
+import opensudoku.shared.generated.resources.opacity_percent
+import opensudoku.shared.generated.resources.saturation_percent
+import opensudoku.shared.generated.resources.select_color
 
 private val PRESET_COLORS = listOf(
     Color(0xFF000000), // Black
@@ -84,7 +97,7 @@ private val PRESET_COLORS = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ColorPickerDialog(
-    title: String = "Select Color",
+    title: String? = null,
     initialColor: Color,
     allowAlpha: Boolean = true,
     onColorSelected: (Color) -> Unit,
@@ -119,7 +132,7 @@ fun ColorPickerDialog(
                 .verticalScroll(rememberScrollState())
         ) {
             Text(
-                text = title,
+                text = title ?: stringResource(Res.string.select_color),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = sudokuColors.textGivenValue
@@ -144,7 +157,7 @@ fun ColorPickerDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Original",
+                        text = stringResource(Res.string.original),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colorOnBackground(initialColor)
@@ -159,7 +172,7 @@ fun ColorPickerDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "New",
+                        text = stringResource(Res.string.new),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = colorOnBackground(currentColor)
@@ -186,7 +199,7 @@ fun ColorPickerDialog(
                         isHexError = input.isNotEmpty()
                     }
                 },
-                label = { Text("Hex Code") },
+                label = { Text(stringResource(Res.string.hex_code)) },
                 isError = isHexError,
                 singleLine = true,
                 textStyle = androidx.compose.ui.text.TextStyle(
@@ -206,7 +219,7 @@ fun ColorPickerDialog(
 
             // Hue Slider
             ColorSlider(
-                label = "Hue: ${hue.roundToInt()}°",
+                label = stringResource(Res.string.hue_value, hue.roundToInt()),
                 value = hue,
                 onValueChange = {
                     hue = it
@@ -224,7 +237,7 @@ fun ColorPickerDialog(
 
             // Saturation Slider
             ColorSlider(
-                label = "Saturation: ${(saturation * 100f).roundToInt()}%",
+                label = stringResource(Res.string.saturation_percent, (saturation * 100f).roundToInt()),
                 value = saturation,
                 onValueChange = {
                     saturation = it
@@ -242,7 +255,7 @@ fun ColorPickerDialog(
 
             // Lightness Slider
             ColorSlider(
-                label = "Lightness: ${(lightness * 100f).roundToInt()}%",
+                label = stringResource(Res.string.lightness_percent, (lightness * 100f).roundToInt()),
                 value = lightness,
                 onValueChange = {
                     lightness = it
@@ -262,7 +275,7 @@ fun ColorPickerDialog(
             // Alpha Slider (if enabled)
             if (allowAlpha) {
                 ColorSlider(
-                    label = "Opacity: ${(alpha * 100f).roundToInt()}%",
+                    label = stringResource(Res.string.opacity_percent, (alpha * 100f).roundToInt()),
                     value = alpha,
                     onValueChange = {
                         alpha = it
@@ -283,7 +296,7 @@ fun ColorPickerDialog(
 
             // Preset Swatches
             Text(
-                text = "Presets",
+                text = stringResource(Res.string.presets),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = sudokuColors.textMark
@@ -332,7 +345,7 @@ fun ColorPickerDialog(
             ) {
                 TextButton(onClick = onDismiss) {
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.cancel),
                         color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -345,7 +358,7 @@ fun ColorPickerDialog(
                     }
                 ) {
                     Text(
-                        text = "OK",
+                        text = stringResource(Res.string.ok),
                         color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.Bold
                     )

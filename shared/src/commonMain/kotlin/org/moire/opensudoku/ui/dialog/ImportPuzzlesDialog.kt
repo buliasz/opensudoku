@@ -51,16 +51,40 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.folder_already_exists
+import opensudoku.shared.generated.resources.folder_number
+import opensudoku.shared.generated.resources.new_folder
 import opensudoku.shared.generated.resources.folder_name
 import opensudoku.shared.generated.resources.target_folder_defined_in_file
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.platform.rememberDocumentPicker
+import org.moire.opensudoku.ui.common.localizedImportStrategySummary
+import org.moire.opensudoku.ui.common.localizedImportStrategyTitle
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.analyzing_puzzles
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.change_file
+import opensudoku.shared.generated.resources.create_new_folder_2
+import opensudoku.shared.generated.resources.create_new_folder_option
+import opensudoku.shared.generated.resources.from_clipboard
+import opensudoku.shared.generated.resources.from_file
+import opensudoku.shared.generated.resources.import_puzzles
+import opensudoku.shared.generated.resources.paste
+import opensudoku.shared.generated.resources.paste_puzzle_data_here
+import opensudoku.shared.generated.resources.select_file
+import opensudoku.shared.generated.resources.target_folder
+import opensudoku.shared.generated.resources.file_size_kilobytes
+import opensudoku.shared.generated.resources.file_size_label
+import opensudoku.shared.generated.resources.file_size_megabytes
+import opensudoku.shared.generated.resources.found_puzzles_count
+import opensudoku.shared.generated.resources.import_button_count
+import opensudoku.shared.generated.resources.selected_file
+import opensudoku.shared.generated.resources.import_strategy_title
 
 enum class ImportSourceTab { FROM_CLIPBOARD, FROM_FILE }
 
@@ -78,6 +102,7 @@ fun ImportPuzzlesDialog(
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
     val documentPicker = rememberDocumentPicker()
+    val folderDefinedInFileLabel = stringResource(Res.string.target_folder_defined_in_file)
 
     var activeTab by remember { mutableStateOf(ImportSourceTab.FROM_CLIPBOARD) }
     var selectedStrategy by remember(currentStrategy) { mutableStateOf(currentStrategy) }
@@ -133,8 +158,8 @@ fun ImportPuzzlesDialog(
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
     val effectiveDisplayName = when {
         isFolderDefinedInFile -> stringResource(Res.string.target_folder_defined_in_file)
-        isCreatingNewFolder -> if (newFolderName.isNotBlank()) newFolderName.trim() else "New Folder"
-        else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
+        isCreatingNewFolder -> if (newFolderName.isNotBlank()) newFolderName.trim() else stringResource(Res.string.new_folder)
+        else -> selectedFolder?.name ?: stringResource(Res.string.folder_number, selectedFolderId)
     }
 
     val trimmedNewName = newFolderName.trim()
@@ -172,7 +197,7 @@ fun ImportPuzzlesDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text("Import Puzzles", fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.import_puzzles), fontWeight = FontWeight.Bold)
         },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -198,7 +223,7 @@ fun ImportPuzzlesDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "From Clipboard",
+                            text = stringResource(Res.string.from_clipboard),
                             fontSize = 13.sp,
                             fontWeight = if (isClipboard) FontWeight.Bold else FontWeight.Normal,
                             color = if (isClipboard) getContrastingContentColor(colors.activeModeBackground) else colors.keypadButtonContent
@@ -221,7 +246,7 @@ fun ImportPuzzlesDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "From File",
+                            text = stringResource(Res.string.from_file),
                             fontSize = 13.sp,
                             fontWeight = if (isFile) FontWeight.Bold else FontWeight.Normal,
                             color = if (isFile) getContrastingContentColor(colors.activeModeBackground) else colors.keypadButtonContent
@@ -236,7 +261,7 @@ fun ImportPuzzlesDialog(
                     OutlinedTextField(
                         value = inputText,
                         onValueChange = { inputText = it },
-                        placeholder = { Text("Paste puzzle data here...", fontSize = 13.sp) },
+                        placeholder = { Text(stringResource(Res.string.paste_puzzle_data_here), fontSize = 13.sp) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(110.dp),
@@ -254,14 +279,14 @@ fun ImportPuzzlesDialog(
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("📋 Paste", fontSize = 13.sp)
+                        Text("📋 " + stringResource(Res.string.paste), fontSize = 13.sp)
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // Target Folder Selection
                     Text(
-                        text = "Target Folder",
+                        text = stringResource(Res.string.target_folder),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.keypadButtonContent
@@ -282,8 +307,8 @@ fun ImportPuzzlesDialog(
                             Text(
                                 text = when {
                                     isFolderDefinedInFile -> "<${stringResource(Res.string.target_folder_defined_in_file)}>"
-                                    isCreatingNewFolder -> "<Create New Folder>"
-                                    else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
+                                    isCreatingNewFolder -> "<${stringResource(Res.string.create_new_folder_option)}>"
+                                    else -> selectedFolder?.name ?: stringResource(Res.string.folder_number, selectedFolderId)
                                 },
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -315,7 +340,7 @@ fun ImportPuzzlesDialog(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = "<Create New Folder>",
+                                        text = "<" + stringResource(Res.string.create_new_folder_2),
                                         fontWeight = FontWeight.Bold,
                                         color = colors.activeModeBackground
                                     )
@@ -384,21 +409,25 @@ fun ImportPuzzlesDialog(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "📄 ${selectedFileName ?: "Selected file"}",
+                                        text = "📄 ${selectedFileName ?: stringResource(Res.string.selected_file)}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.keypadButtonContent
                                     )
                                     val sizeKb = (selectedFileContent?.length ?: 0) / 1024
-                                    val sizeStr = if (sizeKb > 1024) "${sizeKb / 1024} MB" else "$sizeKb KB"
+                                    val sizeStr = if (sizeKb > 1024) {
+                                        stringResource(Res.string.file_size_megabytes, sizeKb / 1024)
+                                    } else {
+                                        stringResource(Res.string.file_size_kilobytes, sizeKb)
+                                    }
                                     Text(
-                                        text = "Size: $sizeStr",
+                                        text = stringResource(Res.string.file_size_label, sizeStr),
                                         fontSize = 12.sp,
                                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                                     )
                                 }
                                 TextButton(onClick = { pickFile() }) {
-                                    Text("Change File", color = colors.activeModeBackground, fontSize = 12.sp)
+                                    Text(stringResource(Res.string.change_file), color = colors.activeModeBackground, fontSize = 12.sp)
                                 }
                             }
                         }
@@ -407,7 +436,7 @@ fun ImportPuzzlesDialog(
 
                         // Target Folder Selection for File
                         Text(
-                            text = "Target Folder",
+                            text = stringResource(Res.string.target_folder),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.keypadButtonContent
@@ -428,8 +457,8 @@ fun ImportPuzzlesDialog(
                                 Text(
                                     text = when {
                                         isFolderDefinedInFile -> "<${stringResource(Res.string.target_folder_defined_in_file)}>"
-                                        isCreatingNewFolder -> "<Create New Folder>"
-                                        else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
+                                        isCreatingNewFolder -> "<${stringResource(Res.string.create_new_folder_option)}>"
+                                        else -> selectedFolder?.name ?: stringResource(Res.string.folder_number, selectedFolderId)
                                     },
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -461,7 +490,7 @@ fun ImportPuzzlesDialog(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = "<Create New Folder>",
+                                            text = "<" + stringResource(Res.string.create_new_folder_2),
                                             fontWeight = FontWeight.Bold,
                                             color = colors.activeModeBackground
                                         )
@@ -518,7 +547,7 @@ fun ImportPuzzlesDialog(
                             onClick = { pickFile() },
                             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
                         ) {
-                            Text("📁 Select File", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text("📁 " + stringResource(Res.string.select_file), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -544,14 +573,18 @@ fun ImportPuzzlesDialog(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Analyzing puzzles...",
+                        text = stringResource(Res.string.analyzing_puzzles),
                         fontSize = 12.sp,
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
                 } else if (parsedPuzzles.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Found: ${parsedPuzzles.size} puzzle${if (parsedPuzzles.size == 1) "" else "s"}",
+                        text = pluralStringResource(
+                            Res.plurals.found_puzzles_count,
+                            parsedPuzzles.size,
+                            parsedPuzzles.size
+                        ),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = colors.activeModeBackground
@@ -564,7 +597,7 @@ fun ImportPuzzlesDialog(
                 onClick = {
                     if (canConfirm) {
                         if (isFolderDefinedInFile) {
-                            onImport(null, null, "Defined in file", parsedPuzzles, selectedStrategy)
+                            onImport(null, null, folderDefinedInFileLabel, parsedPuzzles, selectedStrategy)
                         } else if (isCreatingNewFolder) {
                             onImport(null, trimmedNewName, trimmedNewName, parsedPuzzles, selectedStrategy)
                         } else {
@@ -578,12 +611,15 @@ fun ImportPuzzlesDialog(
                     contentColor = getContrastingContentColor(colors.activeModeBackground)
                 )
             ) {
-                Text(if (isParsing) "Analyzing..." else "Import (${parsedPuzzles.size})")
+                Text(
+                    if (isParsing) stringResource(Res.string.analyzing_puzzles)
+                    else stringResource(Res.string.import_button_count, parsedPuzzles.size)
+                )
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.cancel))
             }
         }
     )
@@ -613,7 +649,7 @@ fun ImportStrategySelector(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Import Strategy: ${selectedStrategy.title}",
+                    text = "${stringResource(Res.string.import_strategy_title)}: ${localizedImportStrategyTitle(selectedStrategy)}",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.keypadButtonContent
@@ -622,7 +658,7 @@ fun ImportStrategySelector(
             }
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = selectedStrategy.summary,
+                text = localizedImportStrategySummary(selectedStrategy),
                 fontSize = 11.sp,
                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
             )
@@ -644,14 +680,14 @@ fun ImportStrategySelector(
                     text = {
                         Column(modifier = Modifier.padding(vertical = 2.dp)) {
                             Text(
-                                text = strategy.title,
+                                text = localizedImportStrategyTitle(strategy),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp,
                                 color = if (strategy == selectedStrategy) colors.activeModeBackground else colors.keypadButtonContent
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = strategy.summary,
+                                text = localizedImportStrategySummary(strategy),
                                 fontSize = 11.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )

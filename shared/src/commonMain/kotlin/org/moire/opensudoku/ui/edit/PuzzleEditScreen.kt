@@ -69,6 +69,43 @@ import org.moire.opensudoku.ui.control.SudokuKeypad
 import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.are_you_sure_you_want_to_clear_all_clues_from_this_board
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.check
+import opensudoku.shared.generated.resources.clear
+import opensudoku.shared.generated.resources.clear_board
+import opensudoku.shared.generated.resources.clear_board_2
+import opensudoku.shared.generated.resources.copy_to_clipboard
+import opensudoku.shared.generated.resources.discard
+import opensudoku.shared.generated.resources.discard_changes
+import opensudoku.shared.generated.resources.hint_apply_nextstep
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.paste_puzzle
+import opensudoku.shared.generated.resources.paste_puzzle_string
+import opensudoku.shared.generated.resources.paste_puzzle_string_81_digits_dots_or_suid
+import opensudoku.shared.generated.resources.save
+import opensudoku.shared.generated.resources.save_anyway
+import opensudoku.shared.generated.resources.save_incomplete_puzzle
+import opensudoku.shared.generated.resources.save_to_folder
+import opensudoku.shared.generated.resources.tap_a_cell_then_pick_a_number_1_9
+import opensudoku.shared.generated.resources.undo
+import opensudoku.shared.generated.resources.you_have_unsaved_changes_to_this_puzzle_are_you_sure_you_want_to_discard_them
+import opensudoku.shared.generated.resources.create_puzzle_title
+import opensudoku.shared.generated.resources.edit_puzzle_number_title
+import opensudoku.shared.generated.resources.folder_number
+import opensudoku.shared.generated.resources.invalid_empty_puzzle
+import opensudoku.shared.generated.resources.pasted_puzzle_from_clipboard
+import opensudoku.shared.generated.resources.invalid_puzzle_format_paste
+import opensudoku.shared.generated.resources.solvability_solvable_title
+import opensudoku.shared.generated.resources.solvability_no_solution_title
+import opensudoku.shared.generated.resources.solvability_multiple_solutions_title
+import opensudoku.shared.generated.resources.solvability_solvable_message
+import opensudoku.shared.generated.resources.solvability_no_solution_message
+import opensudoku.shared.generated.resources.solvability_multiple_solutions_message
+import opensudoku.shared.generated.resources.save_puzzle_without_solution_confirm
+import opensudoku.shared.generated.resources.save_puzzle_with_multiple_solutions_confirm
 
 sealed interface SolvabilityStatus {
     data object Solvable : SolvabilityStatus
@@ -119,10 +156,17 @@ fun PuzzleEditScreen(
     var pasteInputText by remember { mutableStateOf("") }
 
     val isCreatingNew = puzzleId == null || puzzleId <= 0L
-    val screenTitle = if (isCreatingNew) "Create Puzzle" else "Edit Puzzle #$puzzleId"
+    val screenTitle = if (isCreatingNew) {
+        stringResource(Res.string.create_puzzle_title)
+    } else {
+        stringResource(Res.string.edit_puzzle_number_title, puzzleId)
+    }
+    val emptyPuzzleMessage = stringResource(Res.string.invalid_empty_puzzle)
+    val pastedPuzzleMessage = stringResource(Res.string.pasted_puzzle_from_clipboard)
+    val invalidPuzzleFormatMessage = stringResource(Res.string.invalid_puzzle_format_paste)
 
     val selectedFolder = availableFolders.firstOrNull { it.id == selectedFolderId }
-    val folderDisplayName = selectedFolder?.name ?: "Folder #$selectedFolderId"
+    val folderDisplayName = selectedFolder?.name ?: stringResource(Res.string.folder_number, selectedFolderId)
 
     boardVersion // Read to trigger recomposition on board changes
 
@@ -169,7 +213,7 @@ fun PuzzleEditScreen(
     fun onSaveClicked() {
         if (game.board.isEmpty) {
             scope.launch {
-                snackbarHostState.showSnackbar("Cannot save an empty puzzle. Please enter clues.")
+                snackbarHostState.showSnackbar(emptyPuzzleMessage)
             }
             return
         }
@@ -197,7 +241,7 @@ fun PuzzleEditScreen(
                         }
                     ) {
                         Text(
-                            text = "Check",
+                            text = stringResource(Res.string.check),
                             fontWeight = FontWeight.Bold,
                             color = colors.keypadButtonContent
                         )
@@ -213,7 +257,7 @@ fun PuzzleEditScreen(
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.padding(horizontal = 4.dp)
                     ) {
-                        Text("Save", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Text(stringResource(Res.string.save), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     }
 
                     // Overflow Menu
@@ -228,14 +272,14 @@ fun PuzzleEditScreen(
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Copy to Clipboard") },
+                                text = { Text(stringResource(Res.string.copy_to_clipboard)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showCopyDialog = true
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Paste Puzzle") },
+                                text = { Text(stringResource(Res.string.paste_puzzle)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     pasteInputText = clipboardManager.getText()?.text ?: ""
@@ -243,7 +287,7 @@ fun PuzzleEditScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Clear Board", color = Color(0xFFD32F2F)) },
+                                text = { Text(stringResource(Res.string.clear_board), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showClearConfirmDialog = true
@@ -279,7 +323,7 @@ fun PuzzleEditScreen(
                     ) {
                         Column {
                             Text(
-                                text = "Save to Folder",
+                                text = stringResource(Res.string.save_to_folder),
                                 fontSize = 11.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.6f)
                             )
@@ -362,11 +406,11 @@ fun PuzzleEditScreen(
                     },
                     enabled = game.hasSomethingToUndo()
                 ) {
-                    Text("↶ Undo", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Text("↶ " + stringResource(Res.string.undo), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 }
 
                 Text(
-                    text = "Tap a cell then pick a number (1-9)",
+                    text = stringResource(Res.string.tap_a_cell_then_pick_a_number_1_9),
                     fontSize = 12.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.6f)
                 )
@@ -381,7 +425,7 @@ fun PuzzleEditScreen(
                         }
                     }
                 ) {
-                    Text("⌫ Clear", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Text("⌫ " + stringResource(Res.string.clear), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 }
             }
 
@@ -421,14 +465,14 @@ fun PuzzleEditScreen(
     // Solvability Result Dialog
     showSolvabilityDialog?.let { status ->
         val title = when (status) {
-            SolvabilityStatus.Solvable -> "✅ Solvable"
-            SolvabilityStatus.NoSolution -> "❌ No Solution"
-            SolvabilityStatus.MultipleSolutions -> "⚠️ Multiple Solutions"
+            SolvabilityStatus.Solvable -> "✅ " + stringResource(Res.string.solvability_solvable_title)
+            SolvabilityStatus.NoSolution -> "❌ " + stringResource(Res.string.solvability_no_solution_title)
+            SolvabilityStatus.MultipleSolutions -> "⚠️ " + stringResource(Res.string.solvability_multiple_solutions_title)
         }
         val message = when (status) {
-            SolvabilityStatus.Solvable -> "This puzzle is valid and has exactly 1 unique solution."
-            SolvabilityStatus.NoSolution -> "This puzzle contains conflicting clues and has 0 valid solutions."
-            SolvabilityStatus.MultipleSolutions -> "This puzzle is underspecified and has more than 1 solution."
+            SolvabilityStatus.Solvable -> stringResource(Res.string.solvability_solvable_message)
+            SolvabilityStatus.NoSolution -> stringResource(Res.string.solvability_no_solution_message)
+            SolvabilityStatus.MultipleSolutions -> stringResource(Res.string.solvability_multiple_solutions_message)
         }
 
         AlertDialog(
@@ -437,7 +481,7 @@ fun PuzzleEditScreen(
             text = { Text(message, fontSize = 14.sp) },
             confirmButton = {
                 TextButton(onClick = { showSolvabilityDialog = null }) {
-                    Text("OK", fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.ok), fontWeight = FontWeight.Bold)
                 }
             }
         )
@@ -446,14 +490,14 @@ fun PuzzleEditScreen(
     // Save Warning Dialog (if 0 or multiple solutions)
     showSaveWarningDialog?.let { status ->
         val warningText = if (status == SolvabilityStatus.NoSolution) {
-            "This puzzle has NO valid solutions. Do you still want to save it anyway?"
+            stringResource(Res.string.save_puzzle_without_solution_confirm)
         } else {
-            "This puzzle has MULTIPLE solutions and is not unique. Do you still want to save it anyway?"
+            stringResource(Res.string.save_puzzle_with_multiple_solutions_confirm)
         }
 
         AlertDialog(
             onDismissRequest = { showSaveWarningDialog = null },
-            title = { Text("Save Incomplete Puzzle?", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(Res.string.save_incomplete_puzzle), fontWeight = FontWeight.Bold) },
             text = { Text(warningText, fontSize = 14.sp) },
             confirmButton = {
                 Button(
@@ -466,12 +510,12 @@ fun PuzzleEditScreen(
                         contentColor = getContrastingContentColor(colors.activeModeBackground)
                     )
                 ) {
-                    Text("Save Anyway")
+                    Text(stringResource(Res.string.save_anyway))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showSaveWarningDialog = null }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -481,8 +525,8 @@ fun PuzzleEditScreen(
     if (showDiscardDialog) {
         AlertDialog(
             onDismissRequest = { showDiscardDialog = false },
-            title = { Text("Discard Changes?") },
-            text = { Text("You have unsaved changes to this puzzle. Are you sure you want to discard them?") },
+            title = { Text(stringResource(Res.string.discard_changes)) },
+            text = { Text(stringResource(Res.string.you_have_unsaved_changes_to_this_puzzle_are_you_sure_you_want_to_discard_them)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -491,12 +535,12 @@ fun PuzzleEditScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F))
                 ) {
-                    Text("Discard", color = Color.White)
+                    Text(stringResource(Res.string.discard), color = Color.White)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDiscardDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -506,8 +550,8 @@ fun PuzzleEditScreen(
     if (showClearConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showClearConfirmDialog = false },
-            title = { Text("Clear Board?") },
-            text = { Text("Are you sure you want to clear all clues from this board?") },
+            title = { Text(stringResource(Res.string.clear_board_2)) },
+            text = { Text(stringResource(Res.string.are_you_sure_you_want_to_clear_all_clues_from_this_board)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -525,12 +569,12 @@ fun PuzzleEditScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F))
                 ) {
-                    Text("Clear", color = Color.White)
+                    Text(stringResource(Res.string.clear), color = Color.White)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearConfirmDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -554,10 +598,10 @@ fun PuzzleEditScreen(
     if (showPasteDialog) {
         AlertDialog(
             onDismissRequest = { showPasteDialog = false },
-            title = { Text("Paste Puzzle String") },
+            title = { Text(stringResource(Res.string.paste_puzzle_string)) },
             text = {
                 Column {
-                    Text("Paste puzzle string (81 digits, dots, or SUID):", fontSize = 13.sp)
+                    Text(stringResource(Res.string.paste_puzzle_string_81_digits_dots_or_suid), fontSize = 13.sp)
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = pasteInputText,
@@ -621,21 +665,21 @@ fun PuzzleEditScreen(
                             isModified = true
                             showPasteDialog = false
                             scope.launch {
-                                snackbarHostState.showSnackbar("Pasted puzzle from clipboard!")
+                                snackbarHostState.showSnackbar(pastedPuzzleMessage)
                             }
                         } else {
                             scope.launch {
-                                snackbarHostState.showSnackbar("Invalid puzzle format. Provide an 81-character puzzle string or SUID.")
+                                snackbarHostState.showSnackbar(invalidPuzzleFormatMessage)
                             }
                         }
                     }
                 ) {
-                    Text("Apply")
+                    Text(stringResource(Res.string.hint_apply_nextstep))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showPasteDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )

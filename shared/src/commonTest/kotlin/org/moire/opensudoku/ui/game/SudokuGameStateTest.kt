@@ -68,6 +68,43 @@ class SudokuGameStateTest {
     }
 
     @Test
+    fun testSelectCellDoesNotUpdateHighlightedValueWhenHighlightingIsDisabled() {
+        gameState.sameValueHighlightMode = org.moire.opensudoku.gui.settings.SameValueHighlightMode.NONE
+
+        // In CONTROL_PANEL mode:
+        gameState.inputMethod = InputMethodMode.CONTROL_PANEL
+        gameState.selectCell(0, 1) // Given cell with value 5
+        gameState.highlightedValue shouldBe 0
+
+        // Long press digit 7 manually
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.highlightedKeypadDigit shouldBe 7
+        gameState.highlightedValue shouldBe 7
+
+        // Selecting a cell with value 5 does NOT change the highlighted digit 7
+        gameState.selectCell(0, 1)
+        gameState.highlightedKeypadDigit shouldBe 7
+        gameState.highlightedValue shouldBe 7
+
+        // Selecting an empty cell does NOT change the highlighted digit 7
+        gameState.selectCell(0, 0)
+        gameState.highlightedKeypadDigit shouldBe 7
+        gameState.highlightedValue shouldBe 7
+
+        // In INSERT_ON_TAP mode:
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        gameState.onKeypadDigitLongClicked(7) // Toggle off manual highlight
+        gameState.highlightedValue shouldBe 0
+        gameState.onCellClicked(0, 1) // Given cell with value 5
+        gameState.highlightedValue shouldBe 0
+
+        // In POPUP_DIAL mode:
+        gameState.inputMethod = InputMethodMode.POPUP_DIAL
+        gameState.onCellClicked(0, 1) // Given cell with value 5
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
     fun testInputDigitInValueMode() {
         // (0, 0) is editable
         gameState.selectCell(0, 0)
@@ -1082,15 +1119,15 @@ class SudokuGameStateTest {
     }
 
     @Test
-    fun testSolvabilityAlertMessage() {
+    fun testSolvabilityAlert() {
         // Solvable puzzle has no alert
-        gameState.solvabilityAlertMessage.shouldBeNull()
+        gameState.solvabilityAlert.shouldBeNull()
 
         // Multiple solutions board (e.g. empty board)
         val multipleSolBoard = SudokuBoard.createEmpty(false)
         val multipleSolGame = SudokuGame(multipleSolBoard)
         val multipleSolState = SudokuGameState(multipleSolGame)
-        multipleSolState.solvabilityAlertMessage shouldBe "This puzzle has multiple solutions."
+        multipleSolState.solvabilityAlert shouldBe SolvabilityAlert.MULTIPLE_SOLUTIONS
 
         // Unsolvable board has 0 solutions (contradicting clues)
         val unsolvableBoard = SudokuBoard.createEmpty(false)
@@ -1104,7 +1141,7 @@ class SudokuGameStateTest {
         }
         val unsolvableGame = SudokuGame(unsolvableBoard)
         val unsolvableState = SudokuGameState(unsolvableGame)
-        unsolvableState.solvabilityAlertMessage shouldBe "This puzzle has no solution."
+        unsolvableState.solvabilityAlert shouldBe SolvabilityAlert.NO_SOLUTION
     }
 
     @Test

@@ -138,6 +138,14 @@ class GameSettingsRepositoryTest {
     fun testSameValueHighlightModeWhenDisabled() {
         mapSettings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, false)
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NONE
+
+        repository.isHighlightSimilar = false
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NONE
+        repository.isHighlightSimilar shouldBe false
+
+        repository.isHighlightSimilar = true
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+        repository.isHighlightSimilar shouldBe true
     }
 
     @Test

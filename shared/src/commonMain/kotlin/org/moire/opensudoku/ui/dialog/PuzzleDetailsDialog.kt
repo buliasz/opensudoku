@@ -42,16 +42,48 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.formatDateTime
-import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.common.localizedStrategyLevelName
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cells_completed
+import opensudoku.shared.generated.resources.checkpoint
+import opensudoku.shared.generated.resources.date_created
+import opensudoku.shared.generated.resources.difficulty_rating
+import opensudoku.shared.generated.resources.folder
+import opensudoku.shared.generated.resources.givens_clues
+import opensudoku.shared.generated.resources.hints_used
+import opensudoku.shared.generated.resources.last_played
+import opensudoku.shared.generated.resources.mistakes
+import opensudoku.shared.generated.resources.note
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.playing_time
+import opensudoku.shared.generated.resources.status
+import opensudoku.shared.generated.resources.puzzle_number_title
+import opensudoku.shared.generated.resources.puzzle_not_started
+import opensudoku.shared.generated.resources.puzzle_solved_status_solver
+import opensudoku.shared.generated.resources.puzzle_solved_status
+import opensudoku.shared.generated.resources.puzzle_in_progress_solver
+import opensudoku.shared.generated.resources.puzzle_paused_status
+import opensudoku.shared.generated.resources.puzzle_in_progress_status
+import opensudoku.shared.generated.resources.unfiled
+import opensudoku.shared.generated.resources.not_available
+import opensudoku.shared.generated.resources.never
+import opensudoku.shared.generated.resources.solver_used
+import opensudoku.shared.generated.resources.active_status
+import opensudoku.shared.generated.resources.rating_level_value
+import opensudoku.shared.generated.resources.copied
+import opensudoku.shared.generated.resources.add_note
+import opensudoku.shared.generated.resources.edit
+import opensudoku.shared.generated.resources.completed_progress_value
 
 @Composable
 fun PuzzleDetailsDialog(
     game: SudokuGame,
     folderName: String = "",
-    title: String = "Puzzle #${game.id}",
+    title: String? = null,
     elapsedSeconds: Long = game.playingDuration / 1000L,
     isActivelyPlaying: Boolean = false,
     isPaused: Boolean = false,
@@ -77,12 +109,13 @@ fun PuzzleDetailsDialog(
     val usedSolver = game.usedSolver()
 
     val status = when {
-        isSolved && usedSolver -> "Solved (Solver) ⚡"
-        isSolved -> "Solved 🎉"
-        usedSolver -> "In Progress (Solver) ⚡"
-        isActivelyPlaying && isPaused -> "Paused ⏸"
-        isActivelyPlaying || game.state == SudokuGame.GAME_STATE_PLAYING || completed > 0 || game.playingDuration > 0 -> "In Progress"
-        else -> "Not Started"
+        isSolved && usedSolver -> stringResource(Res.string.puzzle_solved_status_solver)
+        isSolved -> stringResource(Res.string.puzzle_solved_status)
+        usedSolver -> stringResource(Res.string.puzzle_in_progress_solver)
+        isActivelyPlaying && isPaused -> stringResource(Res.string.puzzle_paused_status)
+        isActivelyPlaying || game.state == SudokuGame.GAME_STATE_PLAYING || completed > 0 || game.playingDuration > 0 ->
+            stringResource(Res.string.puzzle_in_progress_status)
+        else -> stringResource(Res.string.puzzle_not_started)
     }
 
     val suid = remember(game.id, game.suid) {
@@ -108,7 +141,10 @@ fun PuzzleDetailsDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = "ℹ️ ", fontSize = 20.sp)
-                Text(text = title, fontWeight = FontWeight.Bold)
+                Text(
+                    text = title ?: stringResource(Res.string.puzzle_number_title, game.id),
+                    fontWeight = FontWeight.Bold
+                )
             }
         },
         text = {
@@ -116,37 +152,47 @@ fun PuzzleDetailsDialog(
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                InfoRow(label = "Folder", value = folderName.ifBlank { "Unfiled" })
-                InfoRow(label = "Status", value = status)
                 InfoRow(
-                    label = "Date Created",
-                    value = if (game.created > 0L) formatDateTime(game.created) else "N/A"
+                    label = stringResource(Res.string.folder),
+                    value = if (folderName.isBlank()) stringResource(Res.string.unfiled) else folderName
+                )
+                InfoRow(label = stringResource(Res.string.status), value = status)
+                InfoRow(
+                    label = stringResource(Res.string.date_created),
+                    value = if (game.created > 0L) formatDateTime(game.created) else stringResource(Res.string.not_available)
                 )
                 InfoRow(
-                    label = "Last Played",
-                    value = if (game.lastPlayed > 0L) formatDateTime(game.lastPlayed) else "Never"
+                    label = stringResource(Res.string.last_played),
+                    value = if (game.lastPlayed > 0L) formatDateTime(game.lastPlayed) else stringResource(Res.string.never)
                 )
                 InfoRow(
-                    label = "Playing Time",
-                    value = if (usedSolver) "Solver used ⚡" else formattedTime
+                    label = stringResource(Res.string.playing_time),
+                    value = if (usedSolver) stringResource(Res.string.solver_used) + " ⚡" else formattedTime
                 )
-                InfoRow(label = "Givens / Clues", value = "$givens")
-                InfoRow(label = "Cells Completed", value = "$completed ($progressPercent% done)")
-                InfoRow(label = "Mistakes", value = "${game.mistakeCounter ?: 0}")
-                InfoRow(label = "Hints Used", value = "${game.hintUsage ?: 0}")
+                InfoRow(label = stringResource(Res.string.givens_clues), value = "$givens")
+                InfoRow(
+                    label = stringResource(Res.string.cells_completed),
+                    value = stringResource(Res.string.completed_progress_value, completed, progressPercent)
+                )
+                InfoRow(label = stringResource(Res.string.mistakes), value = "${game.mistakeCounter ?: 0}")
+                InfoRow(label = stringResource(Res.string.hints_used), value = "${game.hintUsage ?: 0}")
                 if (hasCheckpoint) {
-                    InfoRow(label = "Checkpoint", value = "Active 🔖")
+                    InfoRow(label = stringResource(Res.string.checkpoint), value = stringResource(Res.string.active_status) + " 🔖")
                 }
                 if (game.ratingLevel > 0) {
                     val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
                     InfoRow(
-                        label = "Difficulty Rating",
-                        value = "${levelEnum.getStrategyLevelName(DefaultStringResolver)} (${game.ratingValue})"
+                        label = stringResource(Res.string.difficulty_rating),
+                        value = stringResource(
+                            Res.string.rating_level_value,
+                            localizedStrategyLevelName(levelEnum),
+                            game.ratingValue
+                        )
                     )
                 }
                 InfoRow(
                     label = "SUID",
-                    value = if (suidCopied) "✓ Copied" else (suid ?: "N/A"),
+                    value = if (suidCopied) "✓ " + stringResource(Res.string.copied) else (suid ?: stringResource(Res.string.not_available)),
                     onClick = if (!suid.isNullOrBlank()) {
                         {
                             clipboardManager.setText(AnnotatedString("SUID:$suid"))
@@ -161,9 +207,13 @@ fun PuzzleDetailsDialog(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Note:", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Text(stringResource(Res.string.note), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                         Text(
-                            text = if (game.userNote.isNotBlank()) "✏️ Edit" else "+ Add Note",
+                            text = if (game.userNote.isNotBlank()) {
+                                "✏️ " + stringResource(Res.string.edit)
+                            } else {
+                                "+ " + stringResource(Res.string.add_note)
+                            },
                             fontSize = 12.sp,
                             color = colors.activeModeBackground,
                             fontWeight = FontWeight.SemiBold,
@@ -188,7 +238,7 @@ fun PuzzleDetailsDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("OK", color = colors.activeModeBackground)
+                Text(stringResource(Res.string.ok), color = colors.activeModeBackground)
             }
         }
     )

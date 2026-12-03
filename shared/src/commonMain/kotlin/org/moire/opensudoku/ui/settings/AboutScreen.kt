@@ -43,6 +43,35 @@ import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.OpenSudokuVersion
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.about
+import opensudoku.shared.generated.resources.andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t
+import opensudoku.shared.generated.resources.app_name
+import opensudoku.shared.generated.resources.bart_uliasz
+import opensudoku.shared.generated.resources.contributors_2
+import opensudoku.shared.generated.resources.current_developers_label
+import opensudoku.shared.generated.resources.features
+import opensudoku.shared.generated.resources.home_page_label
+import opensudoku.shared.generated.resources.homepage
+import opensudoku.shared.generated.resources.homepage_introduction
+import opensudoku.shared.generated.resources.licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0
+import opensudoku.shared.generated.resources.localization_contributors_label
+import opensudoku.shared.generated.resources.old_developers_label
+import opensudoku.shared.generated.resources.oscar_garcia_amor_roman_masek
+import opensudoku.shared.generated.resources.privacy_policy
+import opensudoku.shared.generated.resources.privacy_policy_url
+import opensudoku.shared.generated.resources.rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel
+import opensudoku.shared.generated.resources.short_app_description
+import opensudoku.shared.generated.resources.about_feature_no_ads
+import opensudoku.shared.generated.resources.about_feature_puzzle_sources
+import opensudoku.shared.generated.resources.about_feature_game_stats
+import opensudoku.shared.generated.resources.about_feature_hint_strategies
+import opensudoku.shared.generated.resources.about_feature_file_import_export
+import opensudoku.shared.generated.resources.about_feature_themes
+import opensudoku.shared.generated.resources.about_feature_input_modes
+import opensudoku.shared.generated.resources.about_feature_pencil_marks
+import opensudoku.shared.generated.resources.about_feature_more
 
 @Composable
 fun AboutScreen(
@@ -56,7 +85,7 @@ fun AboutScreen(
         containerColor = colors.background,
         topBar = {
             OpenSudokuTopBar(
-                title = "About",
+                title = stringResource(Res.string.about),
                 onNavigateBack = onNavigateBack
             )
         }
@@ -101,7 +130,7 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "Open Sudoku",
+            text = stringResource(Res.string.app_name),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textGivenValue
@@ -117,7 +146,7 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "Open Sudoku is an Open Source Sudoku game.",
+            text = stringResource(Res.string.short_app_description),
             fontSize = 13.sp,
             color = colors.textGivenValue,
             textAlign = TextAlign.Center
@@ -126,17 +155,17 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Features Section
-        AboutSectionCard(title = "Features") {
+        AboutSectionCard(title = stringResource(Res.string.features)) {
             val features = listOf(
-                "Without ads",
-                "Puzzles can be downloaded from web, entered by hand or generated on the project's homepage",
-                "Game stats (time spent, mistakes)",
-                "Next step hints with multiple strategies suggestions",
-                "Import to and export from a file",
-                "Visual themes including custom theme editor",
-                "Several input modes (finger-friendly numpad, popup, keyboard etc.)",
-                "Primary & Secondary pencil marks",
-                "…and much more."
+                stringResource(Res.string.about_feature_no_ads),
+                stringResource(Res.string.about_feature_puzzle_sources),
+                stringResource(Res.string.about_feature_game_stats),
+                stringResource(Res.string.about_feature_hint_strategies),
+                stringResource(Res.string.about_feature_file_import_export),
+                stringResource(Res.string.about_feature_themes),
+                stringResource(Res.string.about_feature_input_modes),
+                stringResource(Res.string.about_feature_pencil_marks),
+                stringResource(Res.string.about_feature_more)
             )
             features.forEach { feature ->
                 Row(
@@ -162,25 +191,25 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(12.dp))
 
         // Web Links Section
-        AboutSectionCard(title = "Home page") {
+        AboutSectionCard(title = stringResource(Res.string.home_page_label)) {
             Text(
-                text = "More information (including how to report ideas and issues) can be found on the project's home page:",
+                text = stringResource(Res.string.homepage_introduction),
                 fontSize = 12.sp,
                 color = colors.keypadButtonContent,
                 lineHeight = 16.sp
             )
             Spacer(modifier = Modifier.height(8.dp))
             ClickableLinkButton(
-                title = "🌐  https://opensudoku.moire.org/",
+                title = "🌐  " + stringResource(Res.string.homepage),
                 onClick = { uriHandler.openUri("https://opensudoku.moire.org/") }
             )
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        AboutSectionCard(title = "Privacy Policy") {
+        AboutSectionCard(title = stringResource(Res.string.privacy_policy)) {
             ClickableLinkButton(
-                title = "🔒  https://opensudoku.moire.org/privacy/",
+                title = "🔒  " + stringResource(Res.string.privacy_policy_url),
                 onClick = { uriHandler.openUri("https://opensudoku.moire.org/privacy/") }
             )
         }
@@ -188,9 +217,9 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(12.dp))
 
         // Credits Section
-        AboutSectionCard(title = "Open Sudoku Author (since v.4)") {
+        AboutSectionCard(title = stringResource(Res.string.current_developers_label)) {
             Text(
-                text = "Bart Uliasz",
+                text = stringResource(Res.string.bart_uliasz),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.textGivenValue
@@ -199,9 +228,9 @@ fun AboutContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        AboutSectionCard(title = "Previous Authors") {
+        AboutSectionCard(title = stringResource(Res.string.old_developers_label)) {
             Text(
-                text = "Óscar García Amor\nRoman Mašek",
+                text = stringResource(Res.string.oscar_garcia_amor_roman_masek),
                 fontSize = 12.sp,
                 color = colors.keypadButtonContent,
                 lineHeight = 18.sp
@@ -210,9 +239,9 @@ fun AboutContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        AboutSectionCard(title = "Contributors") {
+        AboutSectionCard(title = stringResource(Res.string.contributors_2)) {
             Text(
-                text = "Rainer Popella\nNik Clayton\nSergey Pimanov\nTacoTheDank\nsteve3424\nChris Lane\nJustin Nordin\nJesus Fuentes\nDaniel\nРоман",
+                text = stringResource(Res.string.rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel),
                 fontSize = 12.sp,
                 color = colors.keypadButtonContent,
                 lineHeight = 18.sp
@@ -221,9 +250,9 @@ fun AboutContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        AboutSectionCard(title = "Localization Contributors") {
+        AboutSectionCard(title = stringResource(Res.string.localization_contributors_label)) {
             Text(
-                text = "Andreas Pettersson\nAndyRn.t.me\nanenasa\nBart Uliasz\nbebehei\nbittin\nceskyDJ\nChristian Weiske (cweiske)\nClaudio Strizzolo\ncyclingcat\nDiego Pierotto\nDragos Miron\nDream X\nE2EEAES256\nErik Dorner\nEttore Atalan\nfabpolli\ngallegonovato\nGokay Can Kayki\nguy-teube\nhamburger2048\nJens Persson\nJoan Montané\nJoaquim Pedroto Costa\nJoonas Reinholm\nJosé M.\nkaajjo\nkevinshq\nLaur\nLibor Rejč\nLuan M. D. Lima\nLula Bye\nmadcrow\nMaksim_220 Кабанов\nManuel Tassi\nMartin Helff\nMartin Sobola\nMichalis\nmichte\nMuha Aliss\nNico\nONE (LonelyChinaDay)\nOğuz Ersen\nPaulo Schopf\nPoesty Li\nPorrumentzio\nRainer Popella\nRainSlide\nssantos\nStankendesokies\nStunkymonkey\ntetify\nTubix\nVit Hnilica\nXavier FORESTIER\nYurt Page\nzatrit\nÓscar García Amor\nȘtefan Zaharia\nதமிழ்நேரம் (anishprabu.t)\n大王叫我来巡山",
+                text = stringResource(Res.string.andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t),
                 fontSize = 12.sp,
                 color = colors.keypadButtonContent,
                 lineHeight = 18.sp
@@ -233,7 +262,7 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Licensed under the GNU General Public License v3.0 (GPL-3.0).",
+            text = stringResource(Res.string.licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0),
             fontSize = 11.sp,
             color = colors.keypadButtonContent.copy(alpha = 0.6f),
             textAlign = TextAlign.Center
