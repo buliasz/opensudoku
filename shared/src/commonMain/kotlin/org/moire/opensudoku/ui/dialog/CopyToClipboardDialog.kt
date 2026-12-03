@@ -48,6 +48,23 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.cannot_generate_suid
+import opensudoku.shared.generated.resources.copy
+import opensudoku.shared.generated.resources.copy_to_clp
+import opensudoku.shared.generated.resources.includes_user_entered_numbers
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.puzzle_value_current
+import opensudoku.shared.generated.resources.puzzle_value_initial
+import opensudoku.shared.generated.resources.puzzle_value_suid
+import opensudoku.shared.generated.resources.starting_puzzle_clues_only
+import opensudoku.shared.generated.resources.unique_identifier_for_valid_sudoku
+import opensudoku.shared.generated.resources.copied_to_clipboard
+import opensudoku.shared.generated.resources.puzzle_cannot_be_assigned_suid
+import opensudoku.shared.generated.resources.puzzle_has_multiple_solutions_cannot_assign_suid
+import opensudoku.shared.generated.resources.puzzle_has_no_solution_cannot_assign_suid
 
 enum class PuzzleCopyFormat {
     CURRENT_VALUES,
@@ -64,6 +81,10 @@ fun CopyToClipboardDialog(
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
+    val copiedMessage = "✓ " + stringResource(Res.string.copied_to_clipboard)
+    val noSolutionMessage = stringResource(Res.string.puzzle_has_no_solution_cannot_assign_suid)
+    val multipleSolutionsMessage = stringResource(Res.string.puzzle_has_multiple_solutions_cannot_assign_suid)
+    val cannotAssignSuidMessage = stringResource(Res.string.puzzle_cannot_be_assigned_suid)
     var selectedFormat by remember { mutableStateOf(PuzzleCopyFormat.CURRENT_VALUES) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -72,7 +93,7 @@ fun CopyToClipboardDialog(
             onDismissRequest = { errorMessage = null },
             title = {
                 Text(
-                    text = "Cannot Generate SUID",
+                    text = stringResource(Res.string.cannot_generate_suid),
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue
                 )
@@ -87,7 +108,7 @@ fun CopyToClipboardDialog(
             confirmButton = {
                 TextButton(onClick = { errorMessage = null }) {
                     Text(
-                        text = "OK",
+                        text = stringResource(Res.string.ok),
                         fontWeight = FontWeight.SemiBold,
                         color = colors.activeModeBackground
                     )
@@ -102,7 +123,7 @@ fun CopyToClipboardDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = "Copy to clipboard",
+                text = stringResource(Res.string.copy_to_clp),
                 fontWeight = FontWeight.Bold,
                 color = colors.textGivenValue
             )
@@ -113,22 +134,22 @@ fun CopyToClipboardDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 CopyFormatOption(
-                    title = "Current values",
-                    subtitle = "Includes user entered numbers",
+                    title = stringResource(Res.string.puzzle_value_current),
+                    subtitle = stringResource(Res.string.includes_user_entered_numbers),
                     selected = selectedFormat == PuzzleCopyFormat.CURRENT_VALUES,
                     onClick = { selectedFormat = PuzzleCopyFormat.CURRENT_VALUES }
                 )
 
                 CopyFormatOption(
-                    title = "Initial values",
-                    subtitle = "Starting puzzle clues only",
+                    title = stringResource(Res.string.puzzle_value_initial),
+                    subtitle = stringResource(Res.string.starting_puzzle_clues_only),
                     selected = selectedFormat == PuzzleCopyFormat.INITIAL_VALUES,
                     onClick = { selectedFormat = PuzzleCopyFormat.INITIAL_VALUES }
                 )
 
                 CopyFormatOption(
-                    title = "SUID (Sudoku Unique ID)",
-                    subtitle = "Unique identifier for valid Sudoku",
+                    title = stringResource(Res.string.puzzle_value_suid),
+                    subtitle = stringResource(Res.string.unique_identifier_for_valid_sudoku),
                     selected = selectedFormat == PuzzleCopyFormat.SUID,
                     onClick = { selectedFormat = PuzzleCopyFormat.SUID }
                 )
@@ -141,7 +162,7 @@ fun CopyToClipboardDialog(
                         PuzzleCopyFormat.CURRENT_VALUES -> {
                             val serialized = game.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
                             clipboardManager.setText(AnnotatedString(serialized))
-                            onCopied("✓ Copied to clipboard")
+                            onCopied(copiedMessage)
                             onDismiss()
                         }
 
@@ -150,7 +171,7 @@ fun CopyToClipboardDialog(
                                 game.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
                             }
                             clipboardManager.setText(AnnotatedString(initial))
-                            onCopied("✓ Copied to clipboard")
+                            onCopied(copiedMessage)
                             onDismiss()
                         }
 
@@ -159,10 +180,10 @@ fun CopyToClipboardDialog(
                             val solCount = workingBoard.solutionCount
                             when {
                                 solCount == 0 -> {
-                                    errorMessage = "This puzzle has no solution and cannot be assigned a SUID."
+                                    errorMessage = noSolutionMessage
                                 }
                                 solCount > 1 -> {
-                                    errorMessage = "This puzzle has multiple solutions and cannot be assigned a SUID."
+                                    errorMessage = multipleSolutionsMessage
                                 }
                                 else -> {
                                     val encoded = game.suid ?: SuidGenerator3F().encode(workingBoard)
@@ -172,10 +193,10 @@ fun CopyToClipboardDialog(
                                             onUpdatePuzzleSuid?.invoke(game.id, encoded)
                                         }
                                         clipboardManager.setText(AnnotatedString("SUID:$encoded"))
-                                        onCopied("✓ Copied to clipboard")
+                                        onCopied(copiedMessage)
                                         onDismiss()
                                     } else {
-                                        errorMessage = "This puzzle cannot be assigned a SUID."
+                                        errorMessage = cannotAssignSuidMessage
                                     }
                                 }
                             }
@@ -187,13 +208,13 @@ fun CopyToClipboardDialog(
                     contentColor = getContrastingContentColor(colors.activeModeBackground)
                 )
             ) {
-                Text("Copy")
+                Text(stringResource(Res.string.copy))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
                 Text(
-                    text = "Cancel",
+                    text = stringResource(Res.string.cancel),
                     color = colors.activeModeBackground,
                     fontWeight = FontWeight.SemiBold
                 )

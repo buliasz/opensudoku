@@ -64,11 +64,63 @@ import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.LocalGameSettingsRepository
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.common.localizedThemeName
 import org.moire.opensudoku.ui.dialog.BaseThemePickerDialog
 import org.moire.opensudoku.ui.dialog.CellBackgroundColorsDialog
 import org.moire.opensudoku.ui.dialog.ColorPickerDialog
 import org.moire.opensudoku.ui.dialog.ThemePickerDialog
 import org.moire.opensudoku.ui.dialog.ThemeSwatchChip
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.alternating_boxes_shading
+import opensudoku.shared.generated.resources.apply_custom_colors_to_alternating_3x3_boxes
+import opensudoku.shared.generated.resources.base_theme_primary_color
+import opensudoku.shared.generated.resources.borders
+import opensudoku.shared.generated.resources.box_border_3x3
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.cell_background
+import opensudoku.shared.generated.resources.cell_background_colors
+import opensudoku.shared.generated.resources.cell_border_2
+import opensudoku.shared.generated.resources.cell_coloring
+import opensudoku.shared.generated.resources.cell_value_text
+import opensudoku.shared.generated.resources.choose_base_color_for_theme
+import opensudoku.shared.generated.resources.clue_background
+import opensudoku.shared.generated.resources.clue_value_text
+import opensudoku.shared.generated.resources.copy_from_existing_theme
+import opensudoku.shared.generated.resources.create_from_single_color
+import opensudoku.shared.generated.resources.customize_colors_for_cell_coloring_digits_19
+import opensudoku.shared.generated.resources.editable_cells_2
+import opensudoku.shared.generated.resources.error_cell_background
+import opensudoku.shared.generated.resources.error_value_text
+import opensudoku.shared.generated.resources.errors_rule_conflicts
+import opensudoku.shared.generated.resources.even_box_background
+import opensudoku.shared.generated.resources.even_box_clue_background
+import opensudoku.shared.generated.resources.even_box_clue_text
+import opensudoku.shared.generated.resources.even_box_pencil_marks_text
+import opensudoku.shared.generated.resources.even_box_value_text
+import opensudoku.shared.generated.resources.even_odd_box_shading
+import opensudoku.shared.generated.resources.given_clue_digits
+import opensudoku.shared.generated.resources.highlighted_background
+import opensudoku.shared.generated.resources.highlighted_pencil_marks_text
+import opensudoku.shared.generated.resources.highlighted_value_text
+import opensudoku.shared.generated.resources.matching_number_highlights
+import opensudoku.shared.generated.resources.pencil_marks_background_2
+import opensudoku.shared.generated.resources.pencil_marks_text_2
+import opensudoku.shared.generated.resources.primary_base_theme
+import opensudoku.shared.generated.resources.reset
+import opensudoku.shared.generated.resources.reset_all_custom_colors_to_the_base_theme_default_colors
+import opensudoku.shared.generated.resources.reset_custom_theme
+import opensudoku.shared.generated.resources.reset_to_default_colors
+import opensudoku.shared.generated.resources.selected_cell_frame
+import opensudoku.shared.generated.resources.selection_border_color
+import opensudoku.shared.generated.resources.touched_background
+import opensudoku.shared.generated.resources.touched_pencil_marks_text
+import opensudoku.shared.generated.resources.touched_row_column_block
+import opensudoku.shared.generated.resources.touched_value_text
+import opensudoku.shared.generated.resources.dark_theme_colors_title
+import opensudoku.shared.generated.resources.light_theme_colors_title
+import opensudoku.shared.generated.resources.editable_cell_value_text
 
 private const val PREVIEW_BOARD_DATA =
     "version: 4\n" +
@@ -83,7 +135,7 @@ private const val PREVIEW_BOARD_DATA =
     "3|65|1|1|5|0|0|0|6|0|0|0|0|129|128|1|9|128|0|1|0|65|64|1|0|192|128|1|4|0|0|1|2|192|0|1|"
 
 private data class ColorPreferenceItem(
-    val title: String,
+    val title: StringResource,
     val suffix: String,
     val allowAlpha: Boolean = false
 )
@@ -143,7 +195,9 @@ fun CustomThemeScreen(
     val currentBaseThemeCode = settingsRepository?.getCustomBaseTheme(isDark) ?: (if (isDark) "amoled" else "opensudoku")
     val isEvenBoxEnabled = settingsRepository?.isEvenBoxColoringEnabled(isDark) ?: false
 
-    val screenTitle = if (isDark) "Dark Theme Colors" else "Light Theme Colors"
+    val screenTitle = stringResource(
+        if (isDark) Res.string.dark_theme_colors_title else Res.string.light_theme_colors_title
+    )
 
     CompositionLocalProvider(
         LocalSudokuColors provides currentScheme,
@@ -177,21 +231,21 @@ fun CustomThemeScreen(
                                 onDismissRequest = { showOverflowMenu = false }
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("Copy from existing theme") },
+                                    text = { Text(stringResource(Res.string.copy_from_existing_theme)) },
                                     onClick = {
                                         showOverflowMenu = false
                                         showCopyThemeDialog = true
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Create from single color") },
+                                    text = { Text(stringResource(Res.string.create_from_single_color)) },
                                     onClick = {
                                         showOverflowMenu = false
                                         showCreateFromColorDialog = true
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Reset to default colors") },
+                                    text = { Text(stringResource(Res.string.reset_to_default_colors)) },
                                     onClick = {
                                         showOverflowMenu = false
                                         showResetConfirmDialog = true
@@ -353,7 +407,7 @@ fun CustomThemeScreen(
         val initialColor = settingsRepository?.getCustomColor(isDark, item.suffix, fallbackColor) ?: fallbackColor
 
         ColorPickerDialog(
-            title = item.title,
+            title = stringResource(item.title),
             initialColor = initialColor,
             allowAlpha = item.allowAlpha,
             onColorSelected = { selectedColor ->
@@ -411,7 +465,7 @@ fun CustomThemeScreen(
     // Dialog: Create from single color
     if (showCreateFromColorDialog) {
         ColorPickerDialog(
-            title = "Choose Base Color for Theme",
+            title = stringResource(Res.string.choose_base_color_for_theme),
             initialColor = currentScheme.cellSelectedBorder,
             allowAlpha = false,
             onColorSelected = { baseColor ->
@@ -428,8 +482,8 @@ fun CustomThemeScreen(
     if (showResetConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showResetConfirmDialog = false },
-            title = { Text("Reset Custom Theme") },
-            text = { Text("Reset all custom colors to the base theme default colors?") },
+            title = { Text(stringResource(Res.string.reset_custom_theme)) },
+            text = { Text(stringResource(Res.string.reset_all_custom_colors_to_the_base_theme_default_colors)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -439,12 +493,12 @@ fun CustomThemeScreen(
                         showResetConfirmDialog = false
                     }
                 ) {
-                    Text("Reset", color = Color(0xFFE53935), fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.reset), color = Color(0xFFE53935), fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showResetConfirmDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -464,7 +518,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
 ) {
     // 1. Primary Base Theme
     item {
-        CategoryCard(title = "Base Theme & Primary Color") {
+        CategoryCard(title = stringResource(Res.string.base_theme_primary_color)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -476,13 +530,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Primary Base Theme",
+                        text = stringResource(Res.string.primary_base_theme),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = currentScheme.textGivenValue
                     )
                     Text(
-                        text = currentBaseThemeCode.replaceFirstChar { it.uppercase() },
+                        text = localizedThemeName(currentBaseThemeCode, currentBaseThemeCode.replaceFirstChar { it.uppercase() }),
                         fontSize = 13.sp,
                         color = currentScheme.textMark
                     )
@@ -494,134 +548,134 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
 
     // 2. Borders
     item {
-        CategoryCard(title = "Borders") {
+        CategoryCard(title = stringResource(Res.string.borders)) {
             ColorSettingRow(
-                title = "Cell Border",
+                title = stringResource(Res.string.cell_border_2),
                 color = settingsRepository?.getCustomColor(isDark, "Line", currentScheme.gridLine) ?: currentScheme.gridLine,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Cell Border", "Line", allowAlpha = true)) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.cell_border_2, "Line", allowAlpha = true)) }
             )
             ColorSettingRow(
-                title = "Box Border (3x3)",
+                title = stringResource(Res.string.box_border_3x3),
                 color = settingsRepository?.getCustomColor(isDark, "SectorLine", currentScheme.sectorLine) ?: currentScheme.sectorLine,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Box Border (3x3)", "SectorLine", allowAlpha = true)) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.box_border_3x3, "SectorLine", allowAlpha = true)) }
             )
         }
     }
 
     // 3. Editable Cells
     item {
-        CategoryCard(title = "Editable Cells") {
+        CategoryCard(title = stringResource(Res.string.editable_cells_2)) {
             ColorSettingRow(
-                title = "Cell Value Text",
+                title = stringResource(Res.string.cell_value_text),
                 color = settingsRepository?.getCustomColor(isDark, "ValueText", currentScheme.textValue) ?: currentScheme.textValue,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Editable Cell Value Text", "ValueText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.editable_cell_value_text, "ValueText")) }
             )
             ColorSettingRow(
-                title = "Pencil Marks Text",
+                title = stringResource(Res.string.pencil_marks_text_2),
                 color = settingsRepository?.getCustomColor(isDark, "MarksText", currentScheme.textMark) ?: currentScheme.textMark,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Pencil Marks Text", "MarksText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.pencil_marks_text_2, "MarksText")) }
             )
             ColorSettingRow(
-                title = "Cell Background",
+                title = stringResource(Res.string.cell_background),
                 color = settingsRepository?.getCustomColor(isDark, "Background", currentScheme.cellBackground) ?: currentScheme.cellBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Cell Background", "Background")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.cell_background, "Background")) }
             )
         }
     }
 
     // 4. Given Clue Digits
     item {
-        CategoryCard(title = "Given Clue Digits") {
+        CategoryCard(title = stringResource(Res.string.given_clue_digits)) {
             ColorSettingRow(
-                title = "Clue Value Text",
+                title = stringResource(Res.string.clue_value_text),
                 color = settingsRepository?.getCustomColor(isDark, "GivenValueText", currentScheme.textGivenValue) ?: currentScheme.textGivenValue,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Clue Value Text", "GivenValueText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.clue_value_text, "GivenValueText")) }
             )
             ColorSettingRow(
-                title = "Clue Background",
+                title = stringResource(Res.string.clue_background),
                 color = settingsRepository?.getCustomColor(isDark, "GivenValueBackground", currentScheme.cellGivenBackground) ?: currentScheme.cellGivenBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Clue Background", "GivenValueBackground")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.clue_background, "GivenValueBackground")) }
             )
         }
     }
 
     // 5. Touched Cells
     item {
-        CategoryCard(title = "Touched Row, Column & Block") {
+        CategoryCard(title = stringResource(Res.string.touched_row_column_block)) {
             ColorSettingRow(
-                title = "Touched Value Text",
+                title = stringResource(Res.string.touched_value_text),
                 color = settingsRepository?.getCustomColor(isDark, "TouchedText", currentScheme.textTouched) ?: currentScheme.textTouched,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Touched Value Text", "TouchedText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.touched_value_text, "TouchedText")) }
             )
             ColorSettingRow(
-                title = "Touched Pencil Marks Text",
+                title = stringResource(Res.string.touched_pencil_marks_text),
                 color = settingsRepository?.getCustomColor(isDark, "TouchedMarksText", currentScheme.textMark) ?: currentScheme.textMark,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Touched Pencil Marks Text", "TouchedMarksText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.touched_pencil_marks_text, "TouchedMarksText")) }
             )
             ColorSettingRow(
-                title = "Touched Background",
+                title = stringResource(Res.string.touched_background),
                 color = settingsRepository?.getCustomColor(isDark, "TouchedBackground", currentScheme.cellTouchedBackground) ?: currentScheme.cellTouchedBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Touched Background", "TouchedBackground")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.touched_background, "TouchedBackground")) }
             )
         }
     }
 
     // 6. Selected Cell
     item {
-        CategoryCard(title = "Selected Cell Frame") {
+        CategoryCard(title = stringResource(Res.string.selected_cell_frame)) {
             ColorSettingRow(
-                title = "Selection Border Color",
+                title = stringResource(Res.string.selection_border_color),
                 color = settingsRepository?.getCustomColor(isDark, "SelectedBackground", currentScheme.cellSelectedBorder) ?: currentScheme.cellSelectedBorder,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Selection Border Color", "SelectedBackground")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.selection_border_color, "SelectedBackground")) }
             )
         }
     }
 
     // 7. Highlighted Matching Numbers
     item {
-        CategoryCard(title = "Matching Number Highlights") {
+        CategoryCard(title = stringResource(Res.string.matching_number_highlights)) {
             ColorSettingRow(
-                title = "Highlighted Value Text",
+                title = stringResource(Res.string.highlighted_value_text),
                 color = settingsRepository?.getCustomColor(isDark, "HighlightedText", currentScheme.textHighlighted) ?: currentScheme.textHighlighted,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Highlighted Value Text", "HighlightedText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.highlighted_value_text, "HighlightedText")) }
             )
             ColorSettingRow(
-                title = "Highlighted Background",
+                title = stringResource(Res.string.highlighted_background),
                 color = settingsRepository?.getCustomColor(isDark, "HighlightedBackground", currentScheme.cellHighlightedBackground) ?: currentScheme.cellHighlightedBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Highlighted Background", "HighlightedBackground")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.highlighted_background, "HighlightedBackground")) }
             )
             ColorSettingRow(
-                title = "Highlighted Pencil Marks Text",
+                title = stringResource(Res.string.highlighted_pencil_marks_text),
                 color = settingsRepository?.getCustomColor(isDark, "HighlightedMarksText", currentScheme.textMarkHighlighted) ?: currentScheme.textMarkHighlighted,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Highlighted Pencil Marks Text", "HighlightedMarksText")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.highlighted_pencil_marks_text, "HighlightedMarksText")) }
             )
             ColorSettingRow(
-                title = "Pencil Marks Background",
+                title = stringResource(Res.string.pencil_marks_background_2),
                 color = settingsRepository?.getCustomColor(isDark, "HighlightedMarksBackground", currentScheme.pencilMarksBackground) ?: currentScheme.pencilMarksBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Pencil Marks Background", "HighlightedMarksBackground", allowAlpha = true)) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.pencil_marks_background_2, "HighlightedMarksBackground", allowAlpha = true)) }
             )
         }
     }
 
     // 8. Errors & Invalid Cells
     item {
-        CategoryCard(title = "Errors & Rule Conflicts") {
+        CategoryCard(title = stringResource(Res.string.errors_rule_conflicts)) {
             ColorSettingRow(
-                title = "Error Value Text",
+                title = stringResource(Res.string.error_value_text),
                 color = settingsRepository?.getCustomColor(isDark, "TextError", currentScheme.textInvalid) ?: currentScheme.textInvalid,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Error Value Text", "TextError")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.error_value_text, "TextError")) }
             )
             ColorSettingRow(
-                title = "Error Cell Background",
+                title = stringResource(Res.string.error_cell_background),
                 color = settingsRepository?.getCustomColor(isDark, "BackgroundError", currentScheme.cellInvalidBackground) ?: currentScheme.cellInvalidBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem("Error Cell Background", "BackgroundError")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.error_cell_background, "BackgroundError")) }
             )
         }
     }
 
     // 9. Even/Odd Box Shading
     item {
-        CategoryCard(title = "Even/Odd Box Shading") {
+        CategoryCard(title = stringResource(Res.string.even_odd_box_shading)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -633,13 +687,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Alternating Boxes Shading",
+                        text = stringResource(Res.string.alternating_boxes_shading),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = currentScheme.textGivenValue
                     )
                     Text(
-                        text = "Apply custom colors to alternating 3x3 boxes",
+                        text = stringResource(Res.string.apply_custom_colors_to_alternating_3x3_boxes),
                         fontSize = 13.sp,
                         color = currentScheme.textMark
                     )
@@ -656,29 +710,29 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
 
             if (isEvenBoxEnabled) {
                 ColorSettingRow(
-                    title = "Even Box Value Text",
+                    title = stringResource(Res.string.even_box_value_text),
                     color = settingsRepository?.getCustomColor(isDark, "EvenText", currentScheme.textValue) ?: currentScheme.textValue,
-                    onClick = { onColorItemClicked(ColorPreferenceItem("Even Box Value Text", "EvenText")) }
+                    onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_value_text, "EvenText")) }
                 )
                 ColorSettingRow(
-                    title = "Even Box Pencil Marks Text",
+                    title = stringResource(Res.string.even_box_pencil_marks_text),
                     color = settingsRepository?.getCustomColor(isDark, "EvenMarksText", currentScheme.textMark) ?: currentScheme.textMark,
-                    onClick = { onColorItemClicked(ColorPreferenceItem("Even Box Pencil Marks Text", "EvenMarksText")) }
+                    onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_pencil_marks_text, "EvenMarksText")) }
                 )
                 ColorSettingRow(
-                    title = "Even Box Background",
+                    title = stringResource(Res.string.even_box_background),
                     color = settingsRepository?.getCustomColor(isDark, "EvenBackground", currentScheme.cellEvenBoxBackground) ?: currentScheme.cellEvenBoxBackground,
-                    onClick = { onColorItemClicked(ColorPreferenceItem("Even Box Background", "EvenBackground")) }
+                    onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_background, "EvenBackground")) }
                 )
                 ColorSettingRow(
-                    title = "Even Box Clue Text",
+                    title = stringResource(Res.string.even_box_clue_text),
                     color = settingsRepository?.getCustomColor(isDark, "EvenGivenValueText", currentScheme.textGivenValue) ?: currentScheme.textGivenValue,
-                    onClick = { onColorItemClicked(ColorPreferenceItem("Even Box Clue Text", "EvenGivenValueText")) }
+                    onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_clue_text, "EvenGivenValueText")) }
                 )
                 ColorSettingRow(
-                    title = "Even Box Clue Background",
+                    title = stringResource(Res.string.even_box_clue_background),
                     color = settingsRepository?.getCustomColor(isDark, "EvenGivenValueBackground", currentScheme.cellGivenBackground) ?: currentScheme.cellGivenBackground,
-                    onClick = { onColorItemClicked(ColorPreferenceItem("Even Box Clue Background", "EvenGivenValueBackground")) }
+                    onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_clue_background, "EvenGivenValueBackground")) }
                 )
             }
         }
@@ -686,7 +740,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
 
     // 10. Cell Coloring Mode
     item {
-        CategoryCard(title = "Cell Coloring") {
+        CategoryCard(title = stringResource(Res.string.cell_coloring)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -698,13 +752,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Cell Background Colors",
+                        text = stringResource(Res.string.cell_background_colors),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = currentScheme.textGivenValue
                     )
                     Text(
-                        text = "Customize colors for cell coloring digits 1–9",
+                        text = stringResource(Res.string.customize_colors_for_cell_coloring_digits_19),
                         fontSize = 13.sp,
                         color = currentScheme.textMark
                     )

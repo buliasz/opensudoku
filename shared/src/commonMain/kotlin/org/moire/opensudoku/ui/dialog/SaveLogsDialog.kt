@@ -55,6 +55,15 @@ import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.close
+import opensudoku.shared.generated.resources.debug_logs
+import opensudoku.shared.generated.resources.copy
+import opensudoku.shared.generated.resources.copied
+import opensudoku.shared.generated.resources.generating_diagnostics
+import opensudoku.shared.generated.resources.save_share
+import opensudoku.shared.generated.resources.system_diagnostics_and_debug_logs_you_can_save_to_files_or_copy_to_clipboard_for_troubleshooting
 
 @Composable
 fun SaveLogsDialog(
@@ -65,8 +74,9 @@ fun SaveLogsDialog(
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
     val shareService = rememberShareService()
+    val generatingDiagnostics = stringResource(Res.string.generating_diagnostics)
     var isCopied by remember { mutableStateOf(false) }
-    var logText by remember { mutableStateOf("Generating diagnostics...") }
+    var logText by remember { mutableStateOf(generatingDiagnostics) }
 
     LaunchedEffect(Unit) {
         val result = withContext(Dispatchers.Default) {
@@ -88,7 +98,7 @@ fun SaveLogsDialog(
                     fontSize = 22.sp
                 )
                 Text(
-                    text = "Debug Logs",
+                    text = stringResource(Res.string.debug_logs),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue
@@ -102,7 +112,7 @@ fun SaveLogsDialog(
                     .heightIn(max = 440.dp)
             ) {
                 Text(
-                    text = "System diagnostics and debug logs. You can save to Files or copy to clipboard for troubleshooting.",
+                    text = stringResource(Res.string.system_diagnostics_and_debug_logs_you_can_save_to_files_or_copy_to_clipboard_for_troubleshooting),
                     fontSize = 13.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.8f),
                     lineHeight = 18.sp
@@ -143,7 +153,7 @@ fun SaveLogsDialog(
                     }
                 ) {
                     Text(
-                        text = if (isCopied) "Copied!" else "Copy",
+                        text = if (isCopied) stringResource(Res.string.copied) else stringResource(Res.string.copy),
                         fontWeight = FontWeight.SemiBold,
                         color = colors.activeModeBackground
                     )
@@ -160,14 +170,14 @@ fun SaveLogsDialog(
                     )
                 ) {
                     Text(
-                        text = "Save / Share",
+                        text = stringResource(Res.string.save_share),
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 TextButton(onClick = onDismiss) {
                     Text(
-                        text = "Close",
+                        text = stringResource(Res.string.close),
                         fontWeight = FontWeight.Normal,
                         color = colors.keypadButtonContent
                     )

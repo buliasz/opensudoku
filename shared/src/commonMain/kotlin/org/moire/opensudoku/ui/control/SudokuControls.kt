@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.hint
 
 enum class SudokuEditMode {
     VALUE,
@@ -74,7 +77,7 @@ fun SudokuControls(
                 Text(text = "💡", fontSize = if (buttonHeight >= 42.dp) 16.sp else 15.sp)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Hint",
+                    text = stringResource(Res.string.hint),
                     fontSize = if (buttonHeight >= 42.dp) 15.sp else 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.keypadButtonContent

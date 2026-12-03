@@ -59,6 +59,7 @@ import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
 import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.common.localizedImportStrategySummary
 import org.moire.opensudoku.ui.dialog.ThemePickerDialog
 import org.moire.opensudoku.ui.dialog.ThemeSwatchChip
 import org.moire.opensudoku.ui.theme.BuiltInDarkThemes
@@ -67,6 +68,106 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
 import org.moire.opensudoku.ui.theme.getAvailableThemes
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.abc
+import opensudoku.shared.generated.resources.appearance_themes
+import opensudoku.shared.generated.resources.auto_remove_pencil_marks
+import opensudoku.shared.generated.resources.board_symbols_2
+import opensudoku.shared.generated.resources.cell_background_coloring
+import opensudoku.shared.generated.resources.cell_first
+import opensudoku.shared.generated.resources.cell_first_select_on_cell_tap
+import opensudoku.shared.generated.resources.choose_how_matching_pencil_marks_are_highlighted
+import opensudoku.shared.generated.resources.count_and_display_number_of_incorrect_inputs
+import opensudoku.shared.generated.resources.dark_theme_palette
+import opensudoku.shared.generated.resources.default_hint_detail
+import opensudoku.shared.generated.resources.default_import_strategy
+import opensudoku.shared.generated.resources.default_input_method
+import opensudoku.shared.generated.resources.digit_first
+import opensudoku.shared.generated.resources.digit_first_insert_on_tap
+import opensudoku.shared.generated.resources.dim_numbers_on_keypad_once_all_9_are_placed
+import opensudoku.shared.generated.resources.display
+import opensudoku.shared.generated.resources.edit
+import opensudoku.shared.generated.resources.enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques
+import opensudoku.shared.generated.resources.enable_hints
+import opensudoku.shared.generated.resources.erase_pencil_marks_in_row_column_and_block_when_digit_is_placed
+import opensudoku.shared.generated.resources.filter_out_completed_puzzles_when_selecting_random
+import opensudoku.shared.generated.resources.gameplay_highlighting
+import opensudoku.shared.generated.resources.haptic_feedback
+import opensudoku.shared.generated.resources.highlight_completed_numbers
+import opensudoku.shared.generated.resources.highlight_conflicting_pencil_marks_in_row_column_or_block
+import opensudoku.shared.generated.resources.highlight_incorrect_values
+import opensudoku.shared.generated.resources.highlight_row_column_and_3x3_block_of_active_cell
+import opensudoku.shared.generated.resources.highlight_same_values
+import opensudoku.shared.generated.resources.highlight_touched_cell_2
+import opensudoku.shared.generated.resources.hints_assistance
+import opensudoku.shared.generated.resources.immediate
+import opensudoku.shared.generated.resources.import_export
+import opensudoku.shared.generated.resources.import_strategy_clean_name
+import opensudoku.shared.generated.resources.include_only_puzzles_where_hints_were_used
+import opensudoku.shared.generated.resources.include_only_puzzles_where_mistakes_were_recorded
+import opensudoku.shared.generated.resources.input_method
+import opensudoku.shared.generated.resources.keep_screen_awake
+import opensudoku.shared.generated.resources.light_theme_palette
+import opensudoku.shared.generated.resources.no_duplicates
+import opensudoku.shared.generated.resources.none_0_dp
+import opensudoku.shared.generated.resources.on_conflict
+import opensudoku.shared.generated.resources.only_unsolved_puzzles_2
+import opensudoku.shared.generated.resources.open_puzzle_folders_directly_on_application_launch
+import opensudoku.shared.generated.resources.play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion
+import opensudoku.shared.generated.resources.popup_2
+import opensudoku.shared.generated.resources.popup_pop_up_on_cell_tap
+import opensudoku.shared.generated.resources.prevent_screen_timeout_while_playing_a_puzzle
+import opensudoku.shared.generated.resources.random_puzzle_filters
+import opensudoku.shared.generated.resources.screen_border_inset
+import opensudoku.shared.generated.resources.secondary_marks_corners_first
+import opensudoku.shared.generated.resources.secondary_marks_off
+import opensudoku.shared.generated.resources.secondary_marks_positional
+import opensudoku.shared.generated.resources.secondary_marks_positional_summary
+import opensudoku.shared.generated.resources.secondary_marks_corners_first_summary
+import opensudoku.shared.generated.resources.secondary_pencil_marks
+import opensudoku.shared.generated.resources.secondary_pencil_marks_disabled
+import opensudoku.shared.generated.resources.select_cell_first_then_choose_digit_from_keypad
+import opensudoku.shared.generated.resources.select_digit_first_then_tap_cells_to_fill
+import opensudoku.shared.generated.resources.select_symbol_set_used_to_represent_digits_1_through_9
+import opensudoku.shared.generated.resources.settings
+import opensudoku.shared.generated.resources.show_counts_of_remaining_digits_below_keypad
+import opensudoku.shared.generated.resources.show_hint_recommendations_and_solving_guidance_during_gameplay
+import opensudoku.shared.generated.resources.show_mistake_counter_2
+import opensudoku.shared.generated.resources.show_number_totals
+import opensudoku.shared.generated.resources.show_time
+import opensudoku.shared.generated.resources.skip_title_screen
+import opensudoku.shared.generated.resources.sound
+import opensudoku.shared.generated.resources.sound_haptics
+import opensudoku.shared.generated.resources.standard_8_dp
+import opensudoku.shared.generated.resources.sync
+import opensudoku.shared.generated.resources.system
+import opensudoku.shared.generated.resources.tactile_feedback_on_button_presses_and_puzzle_completion
+import opensudoku.shared.generated.resources.tap_a_cell_to_open_radial_pop_up_dial
+import opensudoku.shared.generated.resources.text_1_nudge
+import opensudoku.shared.generated.resources.text_2_values
+import opensudoku.shared.generated.resources.text_3_cells
+import opensudoku.shared.generated.resources.text_4_full
+import opensudoku.shared.generated.resources.theme_default
+import opensudoku.shared.generated.resources.theme_light
+import opensudoku.shared.generated.resources.theme_mode
+import opensudoku.shared.generated.resources.track_and_show_elapsed_time_during_gameplay
+import opensudoku.shared.generated.resources.validate_pencil_marks
+import opensudoku.shared.generated.resources.values_and_pencil_marks
+import opensudoku.shared.generated.resources.same_value_highlighting_disabled
+import opensudoku.shared.generated.resources.highlight_cells_containing_selected_cell_value
+import opensudoku.shared.generated.resources.highlight_cells_and_marks_matching_selected_cell_value
+import opensudoku.shared.generated.resources.values_only_2
+import opensudoku.shared.generated.resources.whole_cells_2
+import opensudoku.shared.generated.resources.wide_16_dp
+import opensudoku.shared.generated.resources.with_recorded_mistakes_2
+import opensudoku.shared.generated.resources.with_used_hints_2
+
+private enum class SameValueHighlightOption {
+    OFF,
+    VALUES_ONLY,
+    VALUES_AND_PENCIL_MARKS
+}
 
 @Composable
 fun SettingsScreen(
@@ -131,11 +232,17 @@ fun SettingsScreen(
     var highlightTouched by remember {
         mutableStateOf(settingsRepository?.highlightTouchedCell ?: true)
     }
-    var highlightSimilar by remember {
-        mutableStateOf(settingsRepository?.isHighlightSimilar ?: true)
-    }
-    var similarMarksMode by remember {
+    var sameValueHighlightMode by remember {
         mutableStateOf(settingsRepository?.sameValueHighlightMode ?: SameValueHighlightMode.NUMBERS_AND_MARK_VALUES)
+    }
+    var lastPencilMarkStyle by remember {
+        mutableStateOf(
+            if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS) {
+                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
+            } else {
+                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+            }
+        )
     }
     var doubleMarksMode by remember {
         mutableStateOf(settingsRepository?.doubleMarksMode ?: DoubleMarksMode.SINGLE)
@@ -198,7 +305,7 @@ fun SettingsScreen(
         containerColor = colors.background,
         topBar = {
             OpenSudokuTopBar(
-                title = "Settings",
+                title = stringResource(Res.string.settings),
                 onNavigateBack = onNavigateBack
             )
         }
@@ -212,17 +319,17 @@ fun SettingsScreen(
         ) {
             // --- APPEARANCE & THEMES ---
             item {
-                SectionHeader("Appearance & Themes")
+                SectionHeader(stringResource(Res.string.appearance_themes))
             }
 
             // UI Mode: System / Light / Dark
             item {
                 SegmentedPickerRow(
-                    title = "Theme Mode",
+                    title = stringResource(Res.string.theme_mode),
                     options = listOf(
-                        UI_MODE_SYSTEM to "System",
-                        UI_MODE_LIGHT to "Light",
-                        UI_MODE_DARK to "Dark"
+                        UI_MODE_SYSTEM to stringResource(Res.string.system),
+                        UI_MODE_LIGHT to stringResource(Res.string.theme_light),
+                        UI_MODE_DARK to stringResource(Res.string.theme_default)
                     ),
                     selected = uiMode,
                     onSelectedChange = { newMode ->
@@ -238,7 +345,7 @@ fun SettingsScreen(
                 val isCustomLight = currentLightThemeDef.code == "custom_light"
                 item {
                     SettingThemePickerRow(
-                        title = "Light Theme Palette",
+                        title = stringResource(Res.string.light_theme_palette),
                         selectedThemeName = currentLightThemeDef.name,
                         colorsForTheme = currentLightThemeDef.colors,
                         onClick = { showLightThemePicker = true },
@@ -254,7 +361,7 @@ fun SettingsScreen(
                 val isCustomDark = currentDarkThemeDef.code == "custom_dark"
                 item {
                     SettingThemePickerRow(
-                        title = "Dark Theme Palette",
+                        title = stringResource(Res.string.dark_theme_palette),
                         selectedThemeName = currentDarkThemeDef.name,
                         colorsForTheme = currentDarkThemeDef.colors,
                         onClick = { showDarkThemePicker = true },
@@ -267,16 +374,16 @@ fun SettingsScreen(
 
             // --- GAMEPLAY RULES ---
             item {
-                SectionHeader("Gameplay & Highlighting")
+                SectionHeader(stringResource(Res.string.gameplay_highlighting))
             }
 
             item {
                 SegmentedPickerRow(
-                    title = "Highlight Incorrect Values",
+                    title = stringResource(Res.string.highlight_incorrect_values),
                     options = listOf(
-                        WrongValueHighlightMode.DIRECT to "Immediate",
-                        WrongValueHighlightMode.INDIRECT to "On Conflict",
-                        WrongValueHighlightMode.OFF to "Off"
+                        WrongValueHighlightMode.DIRECT to stringResource(Res.string.immediate),
+                        WrongValueHighlightMode.INDIRECT to stringResource(Res.string.on_conflict),
+                        WrongValueHighlightMode.OFF to stringResource(Res.string.secondary_marks_off)
                     ),
                     selected = highlightWrong,
                     onSelectedChange = { newMode ->
@@ -288,8 +395,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Highlight Touched Cell",
-                    subtitle = "Highlight row, column, and 3x3 block of active cell",
+                    title = stringResource(Res.string.highlight_touched_cell_2),
+                    subtitle = stringResource(Res.string.highlight_row_column_and_3x3_block_of_active_cell),
                     checked = highlightTouched,
                     onCheckedChange = { checked ->
                         highlightTouched = checked
@@ -299,56 +406,178 @@ fun SettingsScreen(
                 )
             }
 
-            item {
-                SettingSwitchRow(
-                    title = "Highlight Similar Numbers",
-                    subtitle = "Highlight all cells with the same number as selected",
-                    checked = highlightSimilar,
-                    onCheckedChange = { checked ->
-                        highlightSimilar = checked
-                        settingsRepository?.isHighlightSimilar = checked
-                        if (!checked) {
-                            similarMarksMode = SameValueHighlightMode.NONE
-                        } else if (similarMarksMode == SameValueHighlightMode.NONE) {
-                            similarMarksMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-                            settingsRepository?.sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-                        }
-                        onSettingsChanged()
-                    }
-                )
+            val mainOption = when (sameValueHighlightMode) {
+                SameValueHighlightMode.NONE -> SameValueHighlightOption.OFF
+                SameValueHighlightMode.NUMBERS -> SameValueHighlightOption.VALUES_ONLY
+                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
+                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS,
+                SameValueHighlightMode.HINTS_ONLY -> SameValueHighlightOption.VALUES_AND_PENCIL_MARKS
             }
 
-            if (highlightSimilar) {
-                item {
-                    SegmentedPickerRow(
-                        title = "Similar Pencil Marks Mode",
-                        subtitle = "Choose how matching pencil marks are highlighted",
-                        options = listOf(
-                            SameValueHighlightMode.NUMBERS_AND_MARK_VALUES to "Values Only",
-                            SameValueHighlightMode.NUMBERS_AND_MARK_CELLS to "Whole Cells",
-                            SameValueHighlightMode.NONE to "Off"
-                        ),
-                        selected = similarMarksMode,
-                        onSelectedChange = { newMode ->
-                            similarMarksMode = newMode
-                            settingsRepository?.sameValueHighlightMode = newMode
-                        }
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.keypadButtonBackground)
+                        .padding(14.dp)
+                ) {
+                    Text(
+                        text = stringResource(Res.string.highlight_same_values),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.textGivenValue
                     )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = when (mainOption) {
+                            SameValueHighlightOption.OFF -> stringResource(Res.string.same_value_highlighting_disabled)
+                            SameValueHighlightOption.VALUES_ONLY ->
+                                stringResource(Res.string.highlight_cells_containing_selected_cell_value)
+                            SameValueHighlightOption.VALUES_AND_PENCIL_MARKS ->
+                                stringResource(Res.string.highlight_cells_and_marks_matching_selected_cell_value)
+                        },
+                        fontSize = 12.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        for ((optionValue, optionLabel) in listOf(
+                            SameValueHighlightOption.OFF to stringResource(Res.string.secondary_marks_off),
+                            SameValueHighlightOption.VALUES_ONLY to stringResource(Res.string.values_only_2),
+                            SameValueHighlightOption.VALUES_AND_PENCIL_MARKS to stringResource(Res.string.values_and_pencil_marks)
+                        )) {
+                            val isSelected = mainOption == optionValue
+                            val selectedBg = colors.activeModeBackground
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(44.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (isSelected) selectedBg else colors.background)
+                                    .border(
+                                        1.dp,
+                                        if (isSelected) selectedBg else colors.gridLine,
+                                        RoundedCornerShape(8.dp)
+                                    )
+                                    .clickable {
+                                        val newMode = when (optionValue) {
+                                            SameValueHighlightOption.OFF -> SameValueHighlightMode.NONE
+                                            SameValueHighlightOption.VALUES_ONLY -> SameValueHighlightMode.NUMBERS
+                                            else -> lastPencilMarkStyle
+                                        }
+                                        sameValueHighlightMode = newMode
+                                        settingsRepository?.sameValueHighlightMode = newMode
+                                        onSettingsChanged()
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = optionLabel,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                                    fontSize = 12.sp,
+                                    lineHeight = 14.sp,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (isSelected) {
+                                        getContrastingContentColor(selectedBg)
+                                    } else {
+                                        colors.keypadButtonContent
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    if (mainOption == SameValueHighlightOption.VALUES_AND_PENCIL_MARKS) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(colors.gridLine.copy(alpha = 0.35f))
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = stringResource(Res.string.choose_how_matching_pencil_marks_are_highlighted),
+                            fontSize = 12.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        )
+
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            val selectedStyle = if (
+                                sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
+                            ) {
+                                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
+                            } else {
+                                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                            }
+                            for ((style, label) in listOf(
+                                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES to stringResource(Res.string.values_only_2),
+                                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS to stringResource(Res.string.whole_cells_2)
+                            )) {
+                                val isSelected = selectedStyle == style
+                                val selectedBg = colors.activeModeBackground
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(44.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(if (isSelected) selectedBg else colors.background)
+                                        .border(
+                                            1.dp,
+                                            if (isSelected) selectedBg else colors.gridLine,
+                                            RoundedCornerShape(8.dp)
+                                        )
+                                        .clickable {
+                                            lastPencilMarkStyle = style
+                                            sameValueHighlightMode = style
+                                            settingsRepository?.sameValueHighlightMode = style
+                                            onSettingsChanged()
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = label,
+                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                                        fontSize = 12.sp,
+                                        lineHeight = 14.sp,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isSelected) {
+                                            getContrastingContentColor(selectedBg)
+                                        } else {
+                                            colors.keypadButtonContent
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
             item {
                 SegmentedPickerRow(
-                    title = "Secondary Pencil Marks",
+                    title = stringResource(Res.string.secondary_pencil_marks),
                     subtitle = when (doubleMarksMode) {
-                        DoubleMarksMode.SINGLE -> "Secondary pencil marks disabled (single marks only)"
-                        DoubleMarksMode.WITH_POSITIONAL -> "Predefined positions along top and bottom edges"
-                        DoubleMarksMode.WITH_CORNER -> "Fill corners first, then towards the center"
+                        DoubleMarksMode.SINGLE -> stringResource(Res.string.secondary_pencil_marks_disabled)
+                        DoubleMarksMode.WITH_POSITIONAL -> stringResource(Res.string.secondary_marks_positional_summary)
+                        DoubleMarksMode.WITH_CORNER -> stringResource(Res.string.secondary_marks_corners_first_summary)
                     },
                     options = listOf(
-                        DoubleMarksMode.SINGLE to "Off",
-                        DoubleMarksMode.WITH_POSITIONAL to "Positional",
-                        DoubleMarksMode.WITH_CORNER to "Corners First"
+                        DoubleMarksMode.SINGLE to stringResource(Res.string.secondary_marks_off),
+                        DoubleMarksMode.WITH_POSITIONAL to stringResource(Res.string.secondary_marks_positional),
+                        DoubleMarksMode.WITH_CORNER to stringResource(Res.string.secondary_marks_corners_first)
                     ),
                     selected = doubleMarksMode,
                     onSelectedChange = { newMode ->
@@ -360,11 +589,11 @@ fun SettingsScreen(
 
             item {
                 SegmentedPickerRow(
-                    title = "Board Symbols",
-                    subtitle = "Select symbol set used to represent digits 1 through 9",
+                    title = stringResource(Res.string.board_symbols_2),
+                    subtitle = stringResource(Res.string.select_symbol_set_used_to_represent_digits_1_through_9),
                     options = listOf(
                         "123456789" to "123",
-                        "ABCDEFGHI" to "ABC",
+                        "ABCDEFGHI" to stringResource(Res.string.abc),
                         "١٢٣٤٥٦٧٨٩" to "١٢٣",
                         "一二三四五六七八九" to "一二三",
                         "αβγδεζηθι" to "αβγ"
@@ -379,8 +608,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Validate Pencil Marks",
-                    subtitle = "Highlight conflicting pencil marks in row, column, or block",
+                    title = stringResource(Res.string.validate_pencil_marks),
+                    subtitle = stringResource(Res.string.highlight_conflicting_pencil_marks_in_row_column_or_block),
                     checked = validatePencilMarks,
                     onCheckedChange = { checked ->
                         validatePencilMarks = checked
@@ -392,8 +621,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Highlight Completed Numbers",
-                    subtitle = "Dim numbers on keypad once all 9 are placed",
+                    title = stringResource(Res.string.highlight_completed_numbers),
+                    subtitle = stringResource(Res.string.dim_numbers_on_keypad_once_all_9_are_placed),
                     checked = highlightCompleted,
                     onCheckedChange = { checked ->
                         highlightCompleted = checked
@@ -405,8 +634,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Auto-remove Pencil Marks",
-                    subtitle = "Erase pencil marks in row, column, and block when digit is placed",
+                    title = stringResource(Res.string.auto_remove_pencil_marks),
+                    subtitle = stringResource(Res.string.erase_pencil_marks_in_row_column_and_block_when_digit_is_placed),
                     checked = removeMarksOnInput,
                     onCheckedChange = { checked ->
                         removeMarksOnInput = checked
@@ -418,8 +647,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Cell Background Coloring",
-                    subtitle = "Enable 9-color pastel palette for cell marking and advanced solving techniques",
+                    title = stringResource(Res.string.cell_background_coloring),
+                    subtitle = stringResource(Res.string.enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques),
                     checked = isCellColoringEnabled,
                     onCheckedChange = { checked ->
                         isCellColoringEnabled = checked
@@ -431,16 +660,16 @@ fun SettingsScreen(
 
             // --- INPUT METHOD ---
             item {
-                SectionHeader("Input Method")
+                SectionHeader(stringResource(Res.string.input_method))
             }
 
             item {
                 SegmentedPickerRow(
-                    title = "Default Input Method",
+                    title = stringResource(Res.string.default_input_method),
                     options = listOf(
-                        InputMethodMode.CONTROL_PANEL to "Cell-First",
-                        InputMethodMode.INSERT_ON_TAP to "Digit-First",
-                        InputMethodMode.POPUP_DIAL to "Popup"
+                        InputMethodMode.CONTROL_PANEL to stringResource(Res.string.cell_first),
+                        InputMethodMode.INSERT_ON_TAP to stringResource(Res.string.digit_first),
+                        InputMethodMode.POPUP_DIAL to stringResource(Res.string.popup_2)
                     ),
                     selected = activeInputMethod,
                     isOptionEnabled = { mode ->
@@ -460,8 +689,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Cell-First (Select on cell tap)",
-                    subtitle = "Select cell first, then choose digit from keypad",
+                    title = stringResource(Res.string.cell_first_select_on_cell_tap),
+                    subtitle = stringResource(Res.string.select_cell_first_then_choose_digit_from_keypad),
                     checked = isControlPanelEnabled,
                     enabled = !isControlPanelEnabled || isInsertOnTapEnabled || isPopupEnabled,
                     onCheckedChange = { checked ->
@@ -481,8 +710,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Digit-First (Insert on tap)",
-                    subtitle = "Select digit first, then tap cells to fill",
+                    title = stringResource(Res.string.digit_first_insert_on_tap),
+                    subtitle = stringResource(Res.string.select_digit_first_then_tap_cells_to_fill),
                     checked = isInsertOnTapEnabled,
                     enabled = !isInsertOnTapEnabled || isControlPanelEnabled || isPopupEnabled,
                     onCheckedChange = { checked ->
@@ -502,8 +731,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Popup (Pop-up on cell tap)",
-                    subtitle = "Tap a cell to open radial/pop-up dial",
+                    title = stringResource(Res.string.popup_pop_up_on_cell_tap),
+                    subtitle = stringResource(Res.string.tap_a_cell_to_open_radial_pop_up_dial),
                     checked = isPopupEnabled,
                     enabled = !isPopupEnabled || isControlPanelEnabled || isInsertOnTapEnabled,
                     onCheckedChange = { checked ->
@@ -523,13 +752,13 @@ fun SettingsScreen(
 
             // --- DISPLAY & CONTROLS ---
             item {
-                SectionHeader("Display")
+                SectionHeader(stringResource(Res.string.display))
             }
 
             item {
                 SettingSwitchRow(
-                    title = "Show Playing Timer",
-                    subtitle = "Track and show elapsed time during gameplay",
+                    title = stringResource(Res.string.show_time),
+                    subtitle = stringResource(Res.string.track_and_show_elapsed_time_during_gameplay),
                     checked = showTime,
                     onCheckedChange = { checked ->
                         showTime = checked
@@ -541,8 +770,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Show Mistake Counter",
-                    subtitle = "Count and display number of incorrect inputs",
+                    title = stringResource(Res.string.show_mistake_counter_2),
+                    subtitle = stringResource(Res.string.count_and_display_number_of_incorrect_inputs),
                     checked = showMistakes,
                     onCheckedChange = { checked ->
                         showMistakes = checked
@@ -554,8 +783,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Show Number Totals",
-                    subtitle = "Show counts of remaining digits below keypad",
+                    title = stringResource(Res.string.show_number_totals),
+                    subtitle = stringResource(Res.string.show_counts_of_remaining_digits_below_keypad),
                     checked = showNumberTotals,
                     onCheckedChange = { checked ->
                         showNumberTotals = checked
@@ -567,8 +796,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Skip Title Screen",
-                    subtitle = "Open puzzle folders directly on application launch",
+                    title = stringResource(Res.string.skip_title_screen),
+                    subtitle = stringResource(Res.string.open_puzzle_folders_directly_on_application_launch),
                     checked = skipTitleScreen,
                     onCheckedChange = { checked ->
                         skipTitleScreen = checked
@@ -580,8 +809,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Keep Screen Awake",
-                    subtitle = "Prevent screen timeout while playing a puzzle",
+                    title = stringResource(Res.string.keep_screen_awake),
+                    subtitle = stringResource(Res.string.prevent_screen_timeout_while_playing_a_puzzle),
                     checked = keepScreenOn,
                     onCheckedChange = { checked ->
                         keepScreenOn = checked
@@ -593,11 +822,11 @@ fun SettingsScreen(
 
             item {
                 SegmentedPickerRow(
-                    title = "Screen Border Inset",
+                    title = stringResource(Res.string.screen_border_inset),
                     options = listOf(
-                        0 to "None (0 dp)",
-                        8 to "Standard (8 dp)",
-                        16 to "Wide (16 dp)"
+                        0 to stringResource(Res.string.none_0_dp),
+                        8 to stringResource(Res.string.standard_8_dp),
+                        16 to stringResource(Res.string.wide_16_dp)
                     ),
                     selected = screenBorderSize,
                     onSelectedChange = { newInset ->
@@ -610,13 +839,13 @@ fun SettingsScreen(
 
             // --- SOUND & HAPTICS ---
             item {
-                SectionHeader("Sound & Haptics")
+                SectionHeader(stringResource(Res.string.sound_haptics))
             }
 
             item {
                 SettingSwitchRow(
-                    title = "Haptic Feedback",
-                    subtitle = "Tactile feedback on button presses and puzzle completion",
+                    title = stringResource(Res.string.haptic_feedback),
+                    subtitle = stringResource(Res.string.tactile_feedback_on_button_presses_and_puzzle_completion),
                     checked = hapticFeedbackEnabled,
                     onCheckedChange = { checked ->
                         hapticFeedbackEnabled = checked
@@ -628,8 +857,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "Sound Effects",
-                    subtitle = "Play audio feedback for mistakes, completed digits, and puzzle completion",
+                    title = stringResource(Res.string.sound),
+                    subtitle = stringResource(Res.string.play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion),
                     checked = bellEnabled,
                     onCheckedChange = { checked ->
                         bellEnabled = checked
@@ -641,13 +870,13 @@ fun SettingsScreen(
 
             // --- HINTS & ASSISTANCE ---
             item {
-                SectionHeader("Hints & Assistance")
+                SectionHeader(stringResource(Res.string.hints_assistance))
             }
 
             item {
                 SettingSwitchRow(
-                    title = "Enable Hints",
-                    subtitle = "Show hint recommendations and solving guidance during gameplay",
+                    title = stringResource(Res.string.enable_hints),
+                    subtitle = stringResource(Res.string.show_hint_recommendations_and_solving_guidance_during_gameplay),
                     checked = showHints,
                     onCheckedChange = { checked ->
                         showHints = checked
@@ -660,12 +889,12 @@ fun SettingsScreen(
             if (showHints) {
                 item {
                     SegmentedPickerRow(
-                        title = "Default Hint Detail",
+                        title = stringResource(Res.string.default_hint_detail),
                         options = listOf(
-                            HintLevels.LEVEL1 to "1: Nudge",
-                            HintLevels.LEVEL2 to "2: Values",
-                            HintLevels.LEVEL3 to "3: Cells",
-                            HintLevels.LEVEL4 to "4: Full"
+                            HintLevels.LEVEL1 to stringResource(Res.string.text_1_nudge),
+                            HintLevels.LEVEL2 to stringResource(Res.string.text_2_values),
+                            HintLevels.LEVEL3 to stringResource(Res.string.text_3_cells),
+                            HintLevels.LEVEL4 to stringResource(Res.string.text_4_full)
                         ),
                         selected = defaultHintLevel,
                         onSelectedChange = { newLevel ->
@@ -679,13 +908,13 @@ fun SettingsScreen(
 
             // --- RANDOM PUZZLE FILTERS ---
             item {
-                SectionHeader("Random Puzzle Filters")
+                SectionHeader(stringResource(Res.string.random_puzzle_filters))
             }
 
             item {
                 SettingSwitchRow(
-                    title = "Only Unsolved Puzzles",
-                    subtitle = "Filter out completed puzzles when selecting random",
+                    title = stringResource(Res.string.only_unsolved_puzzles_2),
+                    subtitle = stringResource(Res.string.filter_out_completed_puzzles_when_selecting_random),
                     checked = randomOnlyUnsolved,
                     onCheckedChange = { checked ->
                         randomOnlyUnsolved = checked
@@ -697,8 +926,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "With Recorded Mistakes",
-                    subtitle = "Include only puzzles where mistakes were recorded",
+                    title = stringResource(Res.string.with_recorded_mistakes_2),
+                    subtitle = stringResource(Res.string.include_only_puzzles_where_mistakes_were_recorded),
                     checked = randomOnlyWithMistakes,
                     onCheckedChange = { checked ->
                         randomOnlyWithMistakes = checked
@@ -710,8 +939,8 @@ fun SettingsScreen(
 
             item {
                 SettingSwitchRow(
-                    title = "With Used Hints",
-                    subtitle = "Include only puzzles where hints were used",
+                    title = stringResource(Res.string.with_used_hints_2),
+                    subtitle = stringResource(Res.string.include_only_puzzles_where_hints_were_used),
                     checked = randomOnlyWithHints,
                     onCheckedChange = { checked ->
                         randomOnlyWithHints = checked
@@ -723,17 +952,17 @@ fun SettingsScreen(
 
             // --- IMPORT & EXPORT ---
             item {
-                SectionHeader("Import & Export")
+                SectionHeader(stringResource(Res.string.import_export))
             }
 
             item {
                 SegmentedPickerRow(
-                    title = "Default Import Strategy",
-                    subtitle = importStrategy.summary,
+                    title = stringResource(Res.string.default_import_strategy),
+                    subtitle = localizedImportStrategySummary(importStrategy),
                     options = listOf(
-                        ImportStrategy.NO_DUPLICATES to "No Duplicates",
-                        ImportStrategy.CLEAN to "Clean",
-                        ImportStrategy.SYNCHRONIZE to "Sync"
+                        ImportStrategy.NO_DUPLICATES to stringResource(Res.string.no_duplicates),
+                        ImportStrategy.CLEAN to stringResource(Res.string.import_strategy_clean_name),
+                        ImportStrategy.SYNCHRONIZE to stringResource(Res.string.sync)
                     ),
                     selected = importStrategy,
                     onSelectedChange = { newStrategy ->
@@ -969,7 +1198,7 @@ private fun SettingThemePickerRow(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "✎ Edit",
+                            text = "✎ " + stringResource(Res.string.edit),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.activeModeBackground

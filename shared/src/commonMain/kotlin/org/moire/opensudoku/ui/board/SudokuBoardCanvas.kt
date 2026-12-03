@@ -653,7 +653,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
             val isCandidate = candidateMarks?.contains(value) == true
             val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
-                    sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                    (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES ||
+                            sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS)
             val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                     cell.row?.contains(value) == true ||
                     cell.column?.contains(value) == true ||
@@ -729,7 +730,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 val isCandidate = candidateMarks?.contains(value) == true
                 val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
-                        sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                        (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES ||
+                                sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS)
                 val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                         cell.row?.contains(value) == true ||
                         cell.column?.contains(value) == true ||
@@ -764,7 +766,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 val isCandidate = candidateMarks?.contains(value) == true
                 val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
-                        sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                        (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES ||
+                                sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS)
                 val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                         cell.row?.contains(value) == true ||
                         cell.column?.contains(value) == true ||
@@ -815,7 +818,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 )
 
                 val isHighlighted = !isStrategyHighlightActive && value == highlightedValue &&
-                        sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                        (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_VALUES ||
+                                sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS)
                 val isInvalid = !isStrategyHighlightActive && highlightInvalidPencilMarks && (
                         cell.row?.contains(value) == true ||
                         cell.column?.contains(value) == true ||

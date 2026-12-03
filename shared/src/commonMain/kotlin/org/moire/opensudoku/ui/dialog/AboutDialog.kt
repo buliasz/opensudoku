@@ -26,6 +26,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.moire.opensudoku.ui.settings.AboutContent
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.ok
 
 @Composable
 fun AboutDialog(
@@ -47,7 +50,7 @@ fun AboutDialog(
         confirmButton = {
             TextButton(onClick = onDismiss) {
                 Text(
-                    text = "OK",
+                    text = stringResource(Res.string.ok),
                     fontWeight = FontWeight.Bold,
                     color = colors.activeModeBackground
                 )

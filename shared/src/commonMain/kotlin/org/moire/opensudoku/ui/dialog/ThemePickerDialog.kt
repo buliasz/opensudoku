@@ -51,6 +51,13 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
 import org.moire.opensudoku.ui.theme.ThemeDefinition
 import org.moire.opensudoku.ui.theme.getAvailableThemes
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.select_dark_theme
+import opensudoku.shared.generated.resources.select_light_theme
+import org.moire.opensudoku.ui.common.localizedThemeName
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.edit
 
 @Composable
 fun ThemeSwatchChip(
@@ -129,7 +136,7 @@ fun ThemePickerDialog(
 ) {
     val colors = LocalSudokuColors.current
     val themes: List<ThemeDefinition> = getAvailableThemes(isDark, settingsRepository)
-    val title = if (isDark) "Select Dark Theme" else "Select Light Theme"
+    val title = stringResource(if (isDark) Res.string.select_dark_theme else Res.string.select_light_theme)
 
     BasicAlertDialog(
         onDismissRequest = onDismiss
@@ -198,7 +205,7 @@ fun ThemePickerDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = theme.name,
+                                text = localizedThemeName(theme.code, theme.name),
                                 fontSize = 14.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = colors.textGivenValue
@@ -224,7 +231,7 @@ fun ThemePickerDialog(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "✎ Edit",
+                                        text = "✎ " + stringResource(Res.string.edit),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.activeModeBackground
@@ -245,7 +252,7 @@ fun ThemePickerDialog(
             ) {
                 TextButton(onClick = onDismiss) {
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.cancel),
                         color = colors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )

@@ -57,6 +57,17 @@ import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cell_tap
+import opensudoku.shared.generated.resources.input_mode_select_on
+import opensudoku.shared.generated.resources.input_mode_insert_on
+import opensudoku.shared.generated.resources.input_mode_pop_up_on
+import opensudoku.shared.generated.resources.value_mode
+import opensudoku.shared.generated.resources.erase
+import opensudoku.shared.generated.resources.primary_pencil_marks
+import opensudoku.shared.generated.resources.secondary_pencil_marks
+import opensudoku.shared.generated.resources.cell_coloring_mode
 
 private val LocalKeypadButtonHeight = compositionLocalOf { 58.dp }
 
@@ -273,7 +284,7 @@ fun SudokuKeypad(
                     )
                     ModeKeypadButton(
                         icon = SudokuIcons.EnterNumber,
-                        contentDescription = "Value Mode",
+                        contentDescription = stringResource(Res.string.value_mode),
                         isSelected = editMode == SudokuEditMode.VALUE,
                         isVisible = !isPopupMode,
                         modifier = Modifier.weight(1f),
@@ -281,7 +292,7 @@ fun SudokuKeypad(
                     )
                     ActionKeypadButton(
                         icon = SudokuIcons.Eraser,
-                        contentDescription = "Erase",
+                        contentDescription = stringResource(Res.string.erase),
                         isSelected = isEraseActive,
                         isVisible = !isPopupMode,
                         isEnabled = isEraseEnabled,
@@ -343,7 +354,7 @@ fun SudokuKeypad(
                     )
                     ModeKeypadButton(
                         icon = SudokuIcons.PrimaryMark,
-                        contentDescription = "Primary Pencil Marks",
+                        contentDescription = stringResource(Res.string.primary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                         isVisible = !isPopupMode,
                         isEnabled = arePencilMarksEnabled,
@@ -420,7 +431,7 @@ fun SudokuKeypad(
                     )
                     ModeKeypadButton(
                         icon = SudokuIcons.SecondaryMark,
-                        contentDescription = "Secondary Pencil Marks",
+                        contentDescription = stringResource(Res.string.secondary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                         isVisible = !isPopupMode && isDoubleMarksEnabled,
                         isEnabled = arePencilMarksEnabled,
@@ -642,7 +653,7 @@ private fun ColorModeKeypadButton(
     ) {
         Icon(
             painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
-            contentDescription = "Cell Color Mode",
+            contentDescription = stringResource(Res.string.cell_coloring_mode),
             tint = Color.Unspecified,
             modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp else 24.dp)
         )
@@ -724,9 +735,9 @@ private fun SwitchInputModeKeypadButton(
     val density = LocalDensity.current
 
     val (line1, line2) = when (inputMethod) {
-        InputMethodMode.CONTROL_PANEL -> "Select on" to "cell tap"
-        InputMethodMode.INSERT_ON_TAP -> "Insert on" to "cell tap"
-        InputMethodMode.POPUP_DIAL -> "Pop-up on" to "cell tap"
+        InputMethodMode.CONTROL_PANEL -> stringResource(Res.string.input_mode_select_on) to stringResource(Res.string.cell_tap)
+        InputMethodMode.INSERT_ON_TAP -> stringResource(Res.string.input_mode_insert_on) to stringResource(Res.string.cell_tap)
+        InputMethodMode.POPUP_DIAL -> stringResource(Res.string.input_mode_pop_up_on) to stringResource(Res.string.cell_tap)
     }
 
     val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier

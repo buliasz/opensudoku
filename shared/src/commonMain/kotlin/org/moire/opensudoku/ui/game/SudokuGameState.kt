@@ -22,6 +22,7 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.HintLevels
 import org.moire.opensudoku.game.nextstep.NextStep
+import org.moire.opensudoku.game.nextstep.StringResolver
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -33,6 +34,7 @@ import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.board.shouldHighlightAsInvalid
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -42,20 +44,29 @@ data class PendingOverwrite(
     val value: Int
 )
 
+enum class SolvabilityAlert {
+    NO_SOLUTION,
+    MULTIPLE_SOLUTIONS
+}
+
 class SudokuGameState(
     val game: SudokuGame,
     val title: String = "Sudoku",
     val folderName: String = "",
     initialInputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
     initialHighlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
+    initialSameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     initialHintLevel: HintLevels? = null,
     initialHintSignature: String? = null,
     initialHintBoardSnapshot: String? = null
 ) {
+    var hintStringResolver: StringResolver = DefaultStringResolver
+
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
     var editMode by mutableStateOf(SudokuEditMode.VALUE)
     var inputMethod by mutableStateOf(initialInputMethod)
+    var sameValueHighlightMode by mutableStateOf(initialSameValueHighlightMode)
     var selectedKeypadDigit by mutableStateOf(0)
     var highlightedKeypadDigit by mutableStateOf(0)
     var showPopupDial by mutableStateOf(false)
@@ -127,14 +138,14 @@ class SudokuGameState(
         pendingOverwrite = null
     }
 
-    var solvabilityAlertMessage by mutableStateOf<String?>(null)
+    var solvabilityAlert by mutableStateOf<SolvabilityAlert?>(null)
 
     init {
         val count = game.board.solutionCount
         if (count == 0) {
-            solvabilityAlertMessage = "This puzzle has no solution."
+            solvabilityAlert = SolvabilityAlert.NO_SOLUTION
         } else if (count > 1) {
-            solvabilityAlertMessage = "This puzzle has multiple solutions."
+            solvabilityAlert = SolvabilityAlert.MULTIPLE_SOLUTIONS
         }
 
         if (game.state == SudokuGame.GAME_STATE_NOT_STARTED) {
@@ -165,6 +176,7 @@ class SudokuGameState(
     val highlightedValue: Int
         get() {
             if (highlightedKeypadDigit > 0) return highlightedKeypadDigit
+            if (sameValueHighlightMode == SameValueHighlightMode.NONE) return 0
             return when (inputMethod) {
                 InputMethodMode.INSERT_ON_TAP -> selectedKeypadDigit
                 InputMethodMode.POPUP_DIAL -> selectedKeypadDigit
@@ -254,7 +266,7 @@ class SudokuGameState(
                     editMode = SudokuEditMode.VALUE
                 }
             }
-            if (cell.value != 0) {
+            if (cell.value != 0 && sameValueHighlightMode != SameValueHighlightMode.NONE) {
                 highlightedKeypadDigit = 0
                 if (inputMethod == InputMethodMode.CONTROL_PANEL) {
                     selectedKeypadDigit = 0
@@ -280,7 +292,9 @@ class SudokuGameState(
                     // Bidirectional selection: tapping a given selects that number for stamping (or deselects if already selected)
                     selectCell(row, col)
                     clearHintHighlights()
-                    selectedKeypadDigit = if (selectedKeypadDigit == cell.value) 0 else cell.value
+                    if (sameValueHighlightMode != SameValueHighlightMode.NONE) {
+                        selectedKeypadDigit = if (selectedKeypadDigit == cell.value) 0 else cell.value
+                    }
                 } else {
                     selectCell(row, col)
                     if (selectedKeypadDigit in 1..9) {
@@ -324,7 +338,9 @@ class SudokuGameState(
                     showPopupDial = true
                 } else if (cell.value != 0) {
                     clearHintHighlights()
-                    selectedKeypadDigit = if (selectedKeypadDigit == cell.value) 0 else cell.value
+                    if (sameValueHighlightMode != SameValueHighlightMode.NONE) {
+                        selectedKeypadDigit = if (selectedKeypadDigit == cell.value) 0 else cell.value
+                    }
                 }
             }
         }
@@ -462,7 +478,7 @@ class SudokuGameState(
     }
 
     fun findNextStepHint(hintLevel: HintLevels = HintLevels.LEVEL1): NextStep {
-        val nextStep = NextStepHint(DefaultStringResolver, game.board, hintLevel).getNextStepHint()
+        val nextStep = NextStepHint(hintStringResolver, game.board, hintLevel).getNextStepHint()
         if (nextStep.nextStepState == NextStepStates.STEP_FOUND) {
             val signature = nextStep.getNextStepSignature()
             var currentUsage = game.hintUsage ?: 0

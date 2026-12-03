@@ -59,6 +59,12 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.create_new_folder_2
+import opensudoku.shared.generated.resources.create_new_folder_option
+import opensudoku.shared.generated.resources.target_folder
+import opensudoku.shared.generated.resources.folder_number
+import opensudoku.shared.generated.resources.new_folder
+import opensudoku.shared.generated.resources.import_button_count
 
 private const val CREATE_NEW_FOLDER_ID = -1L
 private const val FOLDER_DEFINED_IN_FILE_ID = -2L
@@ -74,6 +80,7 @@ fun SelectTargetFolderDialog(
     onConfirm: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, strategy: ImportStrategy) -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val folderDefinedInFileLabel = stringResource(Res.string.target_folder_defined_in_file)
 
     val hasFolderNames = remember(puzzles) { SudokuImportExport.hasExplicitFolderNames(puzzles) }
     var selectedStrategy by remember(currentStrategy) { mutableStateOf(currentStrategy) }
@@ -122,8 +129,8 @@ fun SelectTargetFolderDialog(
     val selectedFolder = folders.firstOrNull { it.id == selectedFolderId }
     val selectedFolderName = when {
         isFolderDefinedInFile -> stringResource(Res.string.target_folder_defined_in_file)
-        isCreatingNewFolder -> if (trimmedNewName.isNotEmpty()) trimmedNewName else "New Folder"
-        else -> selectedFolder?.name ?: "Folder #$selectedFolderId"
+        isCreatingNewFolder -> if (trimmedNewName.isNotEmpty()) trimmedNewName else stringResource(Res.string.new_folder)
+        else -> selectedFolder?.name ?: stringResource(Res.string.folder_number, selectedFolderId)
     }
 
     val titleText = stringResource(Res.string.select_target_folder)
@@ -153,7 +160,7 @@ fun SelectTargetFolderDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "Target Folder",
+                    text = stringResource(Res.string.target_folder),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.keypadButtonContent
@@ -174,7 +181,7 @@ fun SelectTargetFolderDialog(
                         Text(
                             text = when {
                                 isFolderDefinedInFile -> "<${stringResource(Res.string.target_folder_defined_in_file)}>"
-                                isCreatingNewFolder -> "<Create New Folder>"
+                                isCreatingNewFolder -> "<${stringResource(Res.string.create_new_folder_option)}>"
                                 else -> selectedFolderName
                             },
                             fontSize = 14.sp,
@@ -207,7 +214,7 @@ fun SelectTargetFolderDialog(
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "<Create New Folder>",
+                                    text = "<" + stringResource(Res.string.create_new_folder_2),
                                     fontWeight = FontWeight.Bold,
                                     color = colors.activeModeBackground
                                 )
@@ -274,7 +281,7 @@ fun SelectTargetFolderDialog(
                 onClick = {
                     if (canConfirm) {
                         if (isFolderDefinedInFile) {
-                            onConfirm(null, null, "Defined in file", selectedStrategy)
+                            onConfirm(null, null, folderDefinedInFileLabel, selectedStrategy)
                         } else if (isCreatingNewFolder) {
                             onConfirm(null, trimmedNewName, trimmedNewName, selectedStrategy)
                         } else {
@@ -288,7 +295,7 @@ fun SelectTargetFolderDialog(
                     contentColor = getContrastingContentColor(colors.activeModeBackground)
                 )
             ) {
-                Text("Import ($puzzleCount)")
+                Text(stringResource(Res.string.import_button_count, puzzleCount))
             }
         },
         dismissButton = {

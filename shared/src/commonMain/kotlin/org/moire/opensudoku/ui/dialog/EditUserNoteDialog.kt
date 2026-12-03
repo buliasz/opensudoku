@@ -38,6 +38,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.clear
+import opensudoku.shared.generated.resources.edit_user_note
+import opensudoku.shared.generated.resources.input_your_note_here
+import opensudoku.shared.generated.resources.save
 
 @Composable
 fun EditUserNoteDialog(
@@ -55,7 +63,7 @@ fun EditUserNoteDialog(
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(text = "📝 ", fontSize = 20.sp)
-                    Text(text = "Edit User Note", fontWeight = FontWeight.Bold)
+                    Text(text = stringResource(Res.string.edit_user_note), fontWeight = FontWeight.Bold)
                 }
                 if (!puzzleTitle.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
@@ -70,7 +78,7 @@ fun EditUserNoteDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "Add custom hints, personal strategy memos, or remarks for this puzzle:",
+                    text = stringResource(Res.string.add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle),
                     fontSize = 13.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.8f)
                 )
@@ -82,7 +90,7 @@ fun EditUserNoteDialog(
                     onValueChange = { noteText = it },
                     placeholder = {
                         Text(
-                            text = "Input your note here...",
+                            text = stringResource(Res.string.input_your_note_here),
                             color = colors.keypadButtonContent.copy(alpha = 0.4f)
                         )
                     },
@@ -109,7 +117,7 @@ fun EditUserNoteDialog(
                 ),
                 shape = RoundedCornerShape(8.dp)
             ) {
-                Text("Save", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.save), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -119,11 +127,11 @@ fun EditUserNoteDialog(
             ) {
                 if (noteText.isNotBlank()) {
                     TextButton(onClick = { noteText = "" }) {
-                        Text("Clear", color = Color(0xFFD32F2F))
+                        Text(stringResource(Res.string.clear), color = Color(0xFFD32F2F))
                     }
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Cancel")
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         }

@@ -93,6 +93,17 @@ import org.moire.opensudoku.ui.theme.CustomThemeScreen
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.OpenSudokuTheme
 import org.moire.opensudoku.ui.title.TitleScreen
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.puzzle_number_title
+import opensudoku.shared.generated.resources.puzzle_generic_title
+import opensudoku.shared.generated.resources.sudoku
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.change_filters
+import opensudoku.shared.generated.resources.could_not_find_any_puzzle_matching_your_random_criteria_would_you_like_to_adjust_your_filters
+import opensudoku.shared.generated.resources.dismiss
+import opensudoku.shared.generated.resources.exporting_puzzles
+import opensudoku.shared.generated.resources.no_matching_puzzle
+import opensudoku.shared.generated.resources.preparing_export_file_please_wait
 
 private const val DEFAULT_PUZZLE = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
 
@@ -216,7 +227,11 @@ fun OpenSudokuApp(
 
                 TitleScreen(
                     hasResumePuzzle = hasResumePuzzle,
-                    resumePuzzleTitle = if (hasResumePuzzle) "Puzzle #$lastPuzzleId" else null,
+                    resumePuzzleTitle = if (hasResumePuzzle) {
+                        stringResource(Res.string.puzzle_number_title, lastPuzzleId)
+                    } else {
+                        null
+                    },
                     onContinueClicked = {
                         val puzzleId = if (lastPuzzleId > 0L) lastPuzzleId else 1L
                         navController.navigateTo(Screen.Play(puzzleId))
@@ -858,9 +873,9 @@ fun OpenSudokuApp(
         if (showNoRandomPuzzleDialog) {
             AlertDialog(
                 onDismissRequest = { showNoRandomPuzzleDialog = false },
-                title = { Text("No Matching Puzzle") },
+                title = { Text(stringResource(Res.string.no_matching_puzzle)) },
                 text = {
-                    Text("Could not find any puzzle matching your random criteria. Would you like to adjust your filters?")
+                    Text(stringResource(Res.string.could_not_find_any_puzzle_matching_your_random_criteria_would_you_like_to_adjust_your_filters))
                 },
                 confirmButton = {
                     TextButton(
@@ -869,12 +884,12 @@ fun OpenSudokuApp(
                             showRandomFilterDialog = true
                         }
                     ) {
-                        Text("Change Filters")
+                        Text(stringResource(Res.string.change_filters))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showNoRandomPuzzleDialog = false }) {
-                        Text("Dismiss")
+                        Text(stringResource(Res.string.dismiss))
                     }
                 }
             )
@@ -906,7 +921,7 @@ fun OpenSudokuApp(
                 onDismissRequest = {},
                 title = {
                     Text(
-                        text = "Exporting Puzzles",
+                        text = stringResource(Res.string.exporting_puzzles),
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
                         color = colors.textGivenValue
@@ -926,7 +941,7 @@ fun OpenSudokuApp(
                             strokeWidth = 3.dp
                         )
                         Text(
-                            text = "Preparing export file, please wait…",
+                            text = stringResource(Res.string.preparing_export_file_please_wait),
                             fontSize = 14.sp,
                             color = colors.textGivenValue
                         )
@@ -954,7 +969,13 @@ private fun PlayScreenContainer(
 ) {
     @Suppress("UNUSED_EXPRESSION")
     settingsVersion // read to trigger recomposition when settings change
-    val gameState = remember(puzzleId, repository) {
+    val localizedPuzzleTitle = if (puzzleId > 0) {
+        stringResource(Res.string.puzzle_number_title, puzzleId)
+    } else {
+        stringResource(Res.string.puzzle_generic_title)
+    }
+    val defaultFolderName = stringResource(Res.string.sudoku)
+    val gameState = remember(puzzleId, repository, localizedPuzzleTitle) {
         if (activeGameState != null && activePuzzleId == puzzleId) {
             activeGameState
         } else {
@@ -982,12 +1003,14 @@ private fun PlayScreenContainer(
             val persistedHintLevel = settingsRepository?.getLastHintLevel(game.id)
             val persistedHintSignature = settingsRepository?.getLastHintSignature(game.id)
             val persistedHintSnapshot = settingsRepository?.getLastHintBoardSnapshot(game.id)
+            val initialSameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
             val newState = SudokuGameState(
                 game = game,
-                title = if (game.id > 0) "Puzzle #${game.id}" else "Puzzle",
+                title = localizedPuzzleTitle,
                 folderName = folderName,
                 initialInputMethod = initialInputMethod,
                 initialHighlightWrongValues = initialHighlightWrongValues,
+                initialSameValueHighlightMode = initialSameValueHighlightMode,
                 initialHintLevel = persistedHintLevel,
                 initialHintSignature = persistedHintSignature,
                 initialHintBoardSnapshot = persistedHintSnapshot
@@ -1131,6 +1154,7 @@ private fun PlayScreenContainer(
     val selectedFont = settingsRepository?.selectedFont ?: "123456789"
     val doubleMarksMode = settingsRepository?.doubleMarksMode ?: org.moire.opensudoku.gui.settings.DoubleMarksMode.SINGLE
     val sameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+    gameState.sameValueHighlightMode = sameValueHighlightMode
     val highlightInvalidPencilMarks = settingsRepository?.isValidatePencilMarks ?: false
     val highlightTouchedCell = settingsRepository?.highlightTouchedCell ?: true
     val enabledInputMethods = settingsRepository?.getEnabledInputMethods() ?: org.moire.opensudoku.gui.settings.InputMethodMode.entries
@@ -1176,7 +1200,7 @@ private fun PlayScreenContainer(
         },
         onExportPuzzle = { game ->
             coroutineScope.launch(Dispatchers.Default) {
-                val folderName = gameState.folderName.ifEmpty { "Sudoku" }
+                val folderName = gameState.folderName.ifEmpty { defaultFolderName }
                 val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
                 val timestamp = getTimestamp()
                 val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"

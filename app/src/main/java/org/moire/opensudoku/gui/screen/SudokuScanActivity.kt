@@ -114,7 +114,7 @@ class SudokuScanActivity : CameraActivity(), CvCameraViewListener2 {
 					this.setResult(RESULT_OK, Intent().putExtra(Tag.CELL_COLLECTION, boardToSave.serialize()))
 					finish()
 				} else {
-					Toast.makeText(this, "No Sudoku recognized yet", Toast.LENGTH_SHORT).show()
+					Toast.makeText(this, R.string.no_sudoku_recognized_yet, Toast.LENGTH_SHORT).show()
 				}
 			}
 		}

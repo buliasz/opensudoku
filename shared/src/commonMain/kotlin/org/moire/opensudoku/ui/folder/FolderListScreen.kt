@@ -78,6 +78,24 @@ import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.classic_archives_and_advanced_solving_techniques
+import opensudoku.shared.generated.resources.community_puzzle_sources
+import opensudoku.shared.generated.resources.download_puzzles_or_generate_custom_boards
+import opensudoku.shared.generated.resources.e_g_expert
+import opensudoku.shared.generated.resources.enter_a_name_for_this_puzzle_collection
+import opensudoku.shared.generated.resources.loading_folders
+import opensudoku.shared.generated.resources.no_puzzle_folders_available
+import opensudoku.shared.generated.resources.opensudoku_official_website
+import opensudoku.shared.generated.resources.sudocue_daily_practice_collections
+import opensudoku.shared.generated.resources.sudoku_exchange_puzzle_bank_2
+import opensudoku.shared.generated.resources.thousands_of_rated_puzzles_easy_to_evil
+import opensudoku.shared.generated.resources.total_puzzles
+import opensudoku.shared.generated.resources.enter_new_folder_name
+import opensudoku.shared.generated.resources.folder_progress_count
+import opensudoku.shared.generated.resources.puzzles_in_progress_count
+import opensudoku.shared.generated.resources.reset_folder_puzzles_confirmation
+import opensudoku.shared.generated.resources.sort_folders_name_ascending
+import opensudoku.shared.generated.resources.sort_folders_name_descending
 
 @Composable
 fun FolderListScreen(
@@ -151,7 +169,7 @@ fun FolderListScreen(
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
-                                text = { Text("${stringResource(Res.string.sort_folders_by_name)} (A-Z)") },
+                                text = { Text(stringResource(Res.string.sort_folders_name_ascending)) },
                                 onClick = {
                                     sortOption = FolderSortOption.NAME_ASC
                                     onSortOptionChanged(FolderSortOption.NAME_ASC)
@@ -159,7 +177,7 @@ fun FolderListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("${stringResource(Res.string.sort_folders_by_name)} (Z-A)") },
+                                text = { Text(stringResource(Res.string.sort_folders_name_descending)) },
                                 onClick = {
                                     sortOption = FolderSortOption.NAME_DESC
                                     onSortOptionChanged(FolderSortOption.NAME_DESC)
@@ -175,7 +193,7 @@ fun FolderListScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Total Puzzles") },
+                                text = { Text(stringResource(Res.string.total_puzzles)) },
                                 onClick = {
                                     sortOption = FolderSortOption.PUZZLES_COUNT_DESC
                                     onSortOptionChanged(FolderSortOption.PUZZLES_COUNT_DESC)
@@ -292,7 +310,7 @@ fun FolderListScreen(
                         color = colors.activeModeBackground
                     )
                     Text(
-                        text = "Loading folders...",
+                        text = stringResource(Res.string.loading_folders),
                         fontSize = 14.sp,
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
@@ -307,7 +325,7 @@ fun FolderListScreen(
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "No puzzle folders available.",
+                        text = stringResource(Res.string.no_puzzle_folders_available),
                         color = colors.keypadButtonContent.copy(alpha = 0.6f),
                         fontSize = 16.sp
                     )
@@ -351,7 +369,7 @@ fun FolderListScreen(
                 item {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "🌐  Community Puzzle Sources",
+                        text = "🌐  " + stringResource(Res.string.community_puzzle_sources),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = colors.activeModeBackground,
@@ -364,8 +382,8 @@ fun FolderListScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         CommunitySourceCard(
                             icon = "🌐",
-                            title = "OpenSudoku Official Website",
-                            subtitle = "Download puzzles or generate custom boards",
+                            title = stringResource(Res.string.opensudoku_official_website),
+                            subtitle = stringResource(Res.string.download_puzzles_or_generate_custom_boards),
                             onClick = {
                                 try {
                                     uriHandler.openUri("https://opensudoku.moire.org/")
@@ -375,8 +393,8 @@ fun FolderListScreen(
 
                         CommunitySourceCard(
                             icon = "📦",
-                            title = "Sudoku Exchange Puzzle Bank",
-                            subtitle = "Thousands of rated puzzles (Easy to Evil)",
+                            title = stringResource(Res.string.sudoku_exchange_puzzle_bank_2),
+                            subtitle = stringResource(Res.string.thousands_of_rated_puzzles_easy_to_evil),
                             onClick = {
                                 try {
                                     uriHandler.openUri("https://github.com/grantm/sudoku-exchange-puzzle-bank")
@@ -386,8 +404,8 @@ fun FolderListScreen(
 
                         CommunitySourceCard(
                             icon = "🧩",
-                            title = "SudoCue Daily & Practice Collections",
-                            subtitle = "Classic archives and advanced solving techniques",
+                            title = stringResource(Res.string.sudocue_daily_practice_collections),
+                            subtitle = stringResource(Res.string.classic_archives_and_advanced_solving_techniques),
                             onClick = {
                                 try {
                                     uriHandler.openUri("https://www.sudocue.net/download.php")
@@ -410,13 +428,13 @@ fun FolderListScreen(
             title = { Text(stringResource(Res.string.add_folder)) },
             text = {
                 Column {
-                    Text("Enter a name for this puzzle collection:")
+                    Text(stringResource(Res.string.enter_a_name_for_this_puzzle_collection))
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = folderNameInput,
                         onValueChange = { folderNameInput = it },
                         singleLine = true,
-                        placeholder = { Text("e.g. Expert") },
+                        placeholder = { Text(stringResource(Res.string.e_g_expert)) },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -451,7 +469,7 @@ fun FolderListScreen(
             title = { Text(stringResource(Res.string.rename_folder)) },
             text = {
                 Column {
-                    Text("Enter a new name for '${folder.name}':")
+                    Text(stringResource(Res.string.enter_new_folder_name, folder.name))
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = renameInput,
@@ -489,7 +507,7 @@ fun FolderListScreen(
             onDismissRequest = { resettingFolder = null },
             title = { Text(stringResource(Res.string.reset_all_puzzles)) },
             text = {
-                Text("Are you sure you want to reset all puzzles in '${folder.name}'? All completion records and ongoing timers will be cleared.")
+                Text(stringResource(Res.string.reset_folder_puzzles_confirmation, folder.name))
             },
             confirmButton = {
                 TextButton(
@@ -583,7 +601,7 @@ private fun FolderCard(
                         modifier = Modifier.padding(top = 2.dp)
                     ) {
                         Text(
-                            text = "$solved / $total solved ($percentText)",
+                            text = stringResource(Res.string.folder_progress_count, solved, total, percentText),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.activeModeBackground
@@ -591,7 +609,7 @@ private fun FolderCard(
 
                         if (playing > 0) {
                             Text(
-                                text = "•  ⏱ $playing in progress",
+                                text = "•  ⏱ $playing ${stringResource(Res.string.puzzles_in_progress_count)}",
                                 fontSize = 12.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )

@@ -51,12 +51,24 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.game.rating.PuzzleRating
 import org.moire.opensudoku.game.rating.RatingResultState
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import org.moire.opensudoku.ui.common.localizedStrategyLevelName
+import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
+import opensudoku.shared.generated.resources.analyzing_solving_strategies
+import opensudoku.shared.generated.resources.close
+import opensudoku.shared.generated.resources.difficulty_level
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.puzzle_difficulty_rating
+import opensudoku.shared.generated.resources.rating_score
+import opensudoku.shared.generated.resources.unable_to_rate_puzzle
+import opensudoku.shared.generated.resources.no_valid_solution_resolved
+import opensudoku.shared.generated.resources.strategies_required_steps
 
 @Composable
 fun PuzzleRatingDialog(
@@ -65,6 +77,7 @@ fun PuzzleRatingDialog(
     onApplyRating: ((level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
+    val stringResolver = rememberLocalizedSolverStringResolver()
     var isCalculating by remember { mutableStateOf(true) }
     var ratingResultState by remember { mutableStateOf(RatingResultState.NONE) }
     var ratingLevel by remember { mutableStateOf(StrategyLevelIds.BASIC) }
@@ -72,11 +85,11 @@ fun PuzzleRatingDialog(
     var strategyMap by remember { mutableStateOf<Map<StrategyIds, Int>>(emptyMap()) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(game) {
+    LaunchedEffect(game, stringResolver) {
         withContext(Dispatchers.Default) {
             val (boardCopy, _) = SudokuBoard.deserialize(game.board.originalValues, false)
             val testGame = SudokuGame(boardCopy)
-            val rating = PuzzleRating(testGame, DefaultStringResolver)
+            val rating = PuzzleRating(testGame, stringResolver)
             val state = rating.startRatingOriginal()
 
             ratingResultState = state
@@ -104,7 +117,7 @@ fun PuzzleRatingDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = "⭐ ", fontSize = 20.sp)
-                Text(text = "Puzzle Difficulty Rating", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(Res.string.puzzle_difficulty_rating), fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -124,7 +137,7 @@ fun PuzzleRatingDialog(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "Analyzing solving strategies...",
+                            text = stringResource(Res.string.analyzing_solving_strategies),
                             fontSize = 13.sp,
                             color = colors.keypadButtonContent.copy(alpha = 0.8f)
                         )
@@ -135,13 +148,13 @@ fun PuzzleRatingDialog(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "⚠️ Unable to rate puzzle",
+                            text = "⚠️ " + stringResource(Res.string.unable_to_rate_puzzle),
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFD32F2F)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = errorMessage ?: "No valid solution could be resolved.",
+                            text = errorMessage ?: stringResource(Res.string.no_valid_solution_resolved),
                             fontSize = 13.sp,
                             color = colors.keypadButtonContent.copy(alpha = 0.8f)
                         )
@@ -159,12 +172,12 @@ fun PuzzleRatingDialog(
                     ) {
                         Column {
                             Text(
-                                text = "Difficulty Level",
+                                text = stringResource(Res.string.difficulty_level),
                                 fontSize = 11.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
                             Text(
-                                text = ratingLevel.getStrategyLevelName(DefaultStringResolver),
+                                text = localizedStrategyLevelName(ratingLevel),
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = levelColor
@@ -173,7 +186,7 @@ fun PuzzleRatingDialog(
 
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = "Rating Score",
+                                text = stringResource(Res.string.rating_score),
                                 fontSize = 11.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
@@ -191,7 +204,7 @@ fun PuzzleRatingDialog(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Strategies Required (${strategyMap.values.sum()} steps):",
+                        text = stringResource(Res.string.strategies_required_steps, strategyMap.values.sum()),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.keypadButtonContent.copy(alpha = 0.8f),
@@ -217,7 +230,7 @@ fun PuzzleRatingDialog(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = strategyId.getStrategyName(DefaultStringResolver),
+                                    text = strategyId.getStrategyName(stringResolver),
                                     fontSize = 13.sp,
                                     color = colors.textGivenValue,
                                     modifier = Modifier.weight(1f)
@@ -250,11 +263,11 @@ fun PuzzleRatingDialog(
                         onDismiss()
                     }
                 ) {
-                    Text("OK", fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.ok), fontWeight = FontWeight.Bold)
                 }
             } else {
                 TextButton(onClick = onDismiss) {
-                    Text("Close", fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.close), fontWeight = FontWeight.Bold)
                 }
             }
         }

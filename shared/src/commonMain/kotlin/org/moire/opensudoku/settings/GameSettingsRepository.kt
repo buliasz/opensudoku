@@ -324,8 +324,18 @@ class GameSettingsRepository(val settings: Settings) {
         set(value) = settings.putBoolean(BIDIRECTIONAL_SELECTION, value)
 
     var isHighlightSimilar: Boolean
-        get() = settings.getBoolean(HIGHLIGHT_SIMILAR, true)
-        set(value) = settings.putBoolean(HIGHLIGHT_SIMILAR, value)
+        get() = sameValueHighlightMode != SameValueHighlightMode.NONE
+        set(value) {
+            sameValueHighlightMode = if (value) {
+                if (sameValueHighlightMode == SameValueHighlightMode.NONE) {
+                    SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                } else {
+                    sameValueHighlightMode
+                }
+            } else {
+                SameValueHighlightMode.NONE
+            }
+        }
 
     var isShowNumberTotals: Boolean
         get() = settings.getBoolean(SHOW_NUMBER_TOTALS, false)
@@ -401,7 +411,8 @@ class GameSettingsRepository(val settings: Settings) {
 
     var sameValueHighlightMode: SameValueHighlightMode
         get() {
-            return if (settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)) {
+            val enabled = settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true) && settings.getBoolean(HIGHLIGHT_SIMILAR, true)
+            return if (enabled) {
                 SameValueHighlightMode.fromString(settings.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values"))
             } else {
                 SameValueHighlightMode.NONE
@@ -411,18 +422,22 @@ class GameSettingsRepository(val settings: Settings) {
             when (value) {
                 SameValueHighlightMode.NONE -> {
                     settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, false)
+                    settings.putBoolean(HIGHLIGHT_SIMILAR, false)
                     settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "off")
                 }
                 SameValueHighlightMode.NUMBERS_AND_MARK_VALUES -> {
                     settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+                    settings.putBoolean(HIGHLIGHT_SIMILAR, true)
                     settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")
                 }
                 SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
                     settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+                    settings.putBoolean(HIGHLIGHT_SIMILAR, true)
                     settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "cells")
                 }
                 else -> {
                     settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+                    settings.putBoolean(HIGHLIGHT_SIMILAR, true)
                     settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")
                 }
             }

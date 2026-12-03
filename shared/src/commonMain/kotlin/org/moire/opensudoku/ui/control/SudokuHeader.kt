@@ -36,11 +36,16 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.solver_used
+import opensudoku.shared.generated.resources.mistakes_counter
+import opensudoku.shared.generated.resources.hints_counter
+import opensudoku.shared.generated.resources.paused_status
+import opensudoku.shared.generated.resources.undo
+import opensudoku.shared.generated.resources.sudoku_title
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 @Composable
 fun SudokuHeader(
-    title: String = "Sudoku",
+    title: String? = null,
     elapsedSeconds: Long = 0L,
     mistakesCount: Int? = null,
     hintsCount: Int? = null,
@@ -57,6 +62,7 @@ fun SudokuHeader(
     onPauseToggleClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
+    val displayTitle = title ?: stringResource(Res.string.sudoku_title)
 
     Row(
         modifier = modifier
@@ -93,7 +99,7 @@ fun SudokuHeader(
                 modifier = Modifier.weight(1f, fill = false)
             ) {
                 Text(
-                    text = title,
+                    text = displayTitle,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue,
@@ -108,7 +114,7 @@ fun SudokuHeader(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Mistakes: $count",
+                            text = stringResource(Res.string.mistakes_counter, count),
                             fontSize = 11.sp,
                             color = if (count > 0) colors.textInvalid else colors.textGivenValue.copy(alpha = 0.7f),
                             fontWeight = FontWeight.Medium,
@@ -120,7 +126,7 @@ fun SudokuHeader(
                             color = colors.textGivenValue.copy(alpha = 0.5f)
                         )
                         Text(
-                            text = "Hints: $hints",
+                            text = stringResource(Res.string.hints_counter, hints),
                             fontSize = 11.sp,
                             color = colors.textGivenValue.copy(alpha = 0.7f),
                             fontWeight = FontWeight.Medium,
@@ -170,7 +176,7 @@ fun SudokuHeader(
                     }
 
                     Text(
-                        text = if (isPaused) "⏸ Paused" else "⏱ $timeText",
+                        text = if (isPaused) "⏸ " + stringResource(Res.string.paused_status) else "⏱ $timeText",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.keypadButtonContent
@@ -205,7 +211,7 @@ fun SudokuHeader(
                 ) {
                     Icon(
                         imageVector = SudokuIcons.Undo,
-                        contentDescription = "Undo",
+                        contentDescription = stringResource(Res.string.undo),
                         tint = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.3f),
                         modifier = Modifier.size(18.dp)
                     )

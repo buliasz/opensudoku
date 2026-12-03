@@ -40,9 +40,16 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.moire.opensudoku.game.nextstep.DefaultStringResolver
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.hint_strategies_menue_item
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.implemented_strategies_summary
+import opensudoku.shared.generated.resources.copy
+import opensudoku.shared.generated.resources.copied
+import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
 
 @Composable
 fun HintStrategiesDialog(
@@ -52,12 +59,16 @@ fun HintStrategiesDialog(
     val clipboardManager = LocalClipboardManager.current
     var isCopied by remember { mutableStateOf(false) }
 
-    val rawItems = remember { StrategyIds.getStrategyNameListGroupByLevel(DefaultStringResolver) }
+    val stringResolver = rememberLocalizedSolverStringResolver()
+    val rawItems = remember(stringResolver) {
+        StrategyIds.getStrategyNameListGroupByLevel(stringResolver)
+    }
     val strategyCount = remember { StrategyIds.entries.count { it.isStrategy() } }
+    val strategiesSummary = stringResource(Res.string.implemented_strategies_summary, strategyCount)
 
-    val fullText = remember(rawItems) {
+    val fullText = remember(rawItems, strategiesSummary) {
         buildString {
-            appendLine("List of $strategyCount implemented strategies used for rating and to find a next step:")
+            appendLine(strategiesSummary)
             appendLine()
             rawItems.forEach { item ->
                 appendLine(item.trim())
@@ -78,7 +89,7 @@ fun HintStrategiesDialog(
                     fontSize = 22.sp
                 )
                 Text(
-                    text = "Hint - Strategies",
+                    text = stringResource(Res.string.hint_strategies_menue_item),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.textGivenValue
@@ -92,7 +103,7 @@ fun HintStrategiesDialog(
                     .heightIn(max = 440.dp)
             ) {
                 Text(
-                    text = "List of $strategyCount implemented strategies used for rating and to find a next step:",
+                    text = strategiesSummary,
                     fontSize = 13.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.8f),
                     lineHeight = 18.sp
@@ -153,7 +164,7 @@ fun HintStrategiesDialog(
                     }
                 ) {
                     Text(
-                        text = if (isCopied) "Copied!" else "Copy",
+                        text = if (isCopied) stringResource(Res.string.copied) else stringResource(Res.string.copy),
                         fontWeight = FontWeight.SemiBold,
                         color = colors.activeModeBackground
                     )
@@ -161,7 +172,7 @@ fun HintStrategiesDialog(
 
                 TextButton(onClick = onDismiss) {
                     Text(
-                        text = "OK",
+                        text = stringResource(Res.string.ok),
                         fontWeight = FontWeight.Bold,
                         color = colors.activeModeBackground
                     )

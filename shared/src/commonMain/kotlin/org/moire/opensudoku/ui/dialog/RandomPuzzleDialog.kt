@@ -40,6 +40,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.only_unsolved_puzzles
+import opensudoku.shared.generated.resources.play
+import opensudoku.shared.generated.resources.play_random_puzzle_2
+import opensudoku.shared.generated.resources.select_puzzle_selection_criteria
+import opensudoku.shared.generated.resources.with_recorded_mistakes
+import opensudoku.shared.generated.resources.with_used_hints
+import opensudoku.shared.generated.resources.exclude_solved_puzzles
+import opensudoku.shared.generated.resources.puzzles_with_mistakes
+import opensudoku.shared.generated.resources.puzzles_with_hints
 
 @Composable
 fun RandomPuzzleDialog(
@@ -60,7 +72,7 @@ fun RandomPuzzleDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = "🎲 ", fontSize = 20.sp)
-                Text(text = "Play Random Puzzle", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(Res.string.play_random_puzzle_2), fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -69,7 +81,7 @@ fun RandomPuzzleDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Select puzzle selection criteria:",
+                    text = stringResource(Res.string.select_puzzle_selection_criteria),
                     fontSize = 13.sp,
                     color = colors.keypadButtonContent.copy(alpha = 0.8f)
                 )
@@ -78,24 +90,24 @@ fun RandomPuzzleDialog(
 
                 // Option 1: Unsolved only
                 FilterCheckboxRow(
-                    label = "Only unsolved puzzles",
-                    description = "Exclude already solved puzzles",
+                    label = stringResource(Res.string.only_unsolved_puzzles),
+                    description = stringResource(Res.string.exclude_solved_puzzles),
                     checked = unsolved,
                     onCheckedChange = { unsolved = it }
                 )
 
                 // Option 2: With mistakes
                 FilterCheckboxRow(
-                    label = "With recorded mistakes",
-                    description = "Puzzles where mistakes were made",
+                    label = stringResource(Res.string.with_recorded_mistakes),
+                    description = stringResource(Res.string.puzzles_with_mistakes),
                     checked = withMistakes,
                     onCheckedChange = { withMistakes = it }
                 )
 
                 // Option 3: With hints
                 FilterCheckboxRow(
-                    label = "With used hints",
-                    description = "Puzzles where hints were used",
+                    label = stringResource(Res.string.with_used_hints),
+                    description = stringResource(Res.string.puzzles_with_hints),
                     checked = withHints,
                     onCheckedChange = { withHints = it }
                 )
@@ -110,12 +122,12 @@ fun RandomPuzzleDialog(
                 ),
                 shape = RoundedCornerShape(8.dp)
             ) {
-                Text("Play", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.play), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(Res.string.cancel))
             }
         }
     )

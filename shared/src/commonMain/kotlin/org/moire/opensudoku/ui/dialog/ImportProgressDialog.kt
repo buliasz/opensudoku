@@ -27,9 +27,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.gui.settings.ImportStrategy
+import org.moire.opensudoku.ui.common.localizedImportStrategyTitle
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import kotlin.math.max
+import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.importing_puzzles
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.import_folder_label
+import opensudoku.shared.generated.resources.import_processed_progress
+import opensudoku.shared.generated.resources.import_imported_count
+import opensudoku.shared.generated.resources.import_duplicates_count
+import opensudoku.shared.generated.resources.import_updated_count
+import opensudoku.shared.generated.resources.import_summary_header
+import opensudoku.shared.generated.resources.import_was_cancelled
+import opensudoku.shared.generated.resources.import_summary_new_puzzles
+import opensudoku.shared.generated.resources.import_summary_duplicates
+import opensudoku.shared.generated.resources.import_summary_updated
+import opensudoku.shared.generated.resources.import_cancelled
+import opensudoku.shared.generated.resources.import_complete
+import opensudoku.shared.generated.resources.import_strategy_label
+import org.jetbrains.compose.resources.pluralStringResource
 
 data class ImportProgressState(
     val targetFolderName: String,
@@ -62,12 +82,12 @@ fun ImportProgressDialog(
         AlertDialog(
             onDismissRequest = { /* Prevent dismiss on outside touch during import */ },
             title = {
-                Text("Importing Puzzles", fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.importing_puzzles), fontWeight = FontWeight.Bold)
             },
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Folder: ${state.targetFolderName}",
+                        text = stringResource(Res.string.import_folder_label, state.targetFolderName),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = colors.keypadButtonContent
@@ -87,7 +107,12 @@ fun ImportProgressDialog(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Processed ${state.current} of ${state.total} ($percentage%)",
+                        text = stringResource(
+                            Res.string.import_processed_progress,
+                            state.current,
+                            state.total,
+                            percentage
+                        ),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.keypadButtonContent
@@ -96,9 +121,13 @@ fun ImportProgressDialog(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     val progressDetails = buildList {
-                        add("Imported: ${state.importedCount}")
-                        if (state.duplicatesCount > 0) add("Duplicates: ${state.duplicatesCount}")
-                        if (state.updatedCount > 0) add("Updated: ${state.updatedCount}")
+                        add(stringResource(Res.string.import_imported_count, state.importedCount))
+                        if (state.duplicatesCount > 0) {
+                            add(stringResource(Res.string.import_duplicates_count, state.duplicatesCount))
+                        }
+                        if (state.updatedCount > 0) {
+                            add(stringResource(Res.string.import_updated_count, state.updatedCount))
+                        }
                     }.joinToString("  •  ")
 
                     Text(
@@ -111,7 +140,7 @@ fun ImportProgressDialog(
             confirmButton = {},
             dismissButton = {
                 TextButton(onClick = onCancel) {
-                    Text("Cancel", color = colors.textInvalid)
+                    Text(stringResource(Res.string.cancel), color = colors.textInvalid)
                 }
             }
         )
@@ -120,29 +149,49 @@ fun ImportProgressDialog(
             onDismissRequest = onDone,
             title = {
                 Text(
-                    text = if (state.isCancelled) "Import Cancelled" else "Import Complete",
+                    text = stringResource(
+                        if (state.isCancelled) Res.string.import_cancelled else Res.string.import_complete
+                    ),
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    val summary = buildString {
+                    val summary = buildList {
                         if (state.isCancelled) {
-                            appendLine("Import was cancelled.")
+                            add(stringResource(Res.string.import_was_cancelled))
                         } else {
-                            appendLine("Puzzles processed for \"${state.targetFolderName}\":")
+                            add(stringResource(Res.string.import_summary_header, state.targetFolderName))
                         }
-                        appendLine()
-                        appendLine("• ${state.importedCount} new puzzle${if (state.importedCount == 1) "" else "s"} imported.")
+                        add("")
+                        add(
+                            "• " + pluralStringResource(
+                                Res.plurals.import_summary_new_puzzles,
+                                state.importedCount,
+                                state.importedCount
+                            )
+                        )
                         if (state.duplicatesCount > 0) {
-                            appendLine("• ${state.duplicatesCount} duplicate${if (state.duplicatesCount == 1) "" else "s"} skipped.")
+                            add(
+                                "• " + pluralStringResource(
+                                    Res.plurals.import_summary_duplicates,
+                                    state.duplicatesCount,
+                                    state.duplicatesCount
+                                )
+                            )
                         }
                         if (state.updatedCount > 0) {
-                            appendLine("• ${state.updatedCount} puzzle${if (state.updatedCount == 1) "" else "s"} updated.")
+                            add(
+                                "• " + pluralStringResource(
+                                    Res.plurals.import_summary_updated,
+                                    state.updatedCount,
+                                    state.updatedCount
+                                )
+                            )
                         }
-                        appendLine()
-                        append("Import strategy: ${state.strategy.title}")
-                    }
+                        add("")
+                        add(stringResource(Res.string.import_strategy_label, localizedImportStrategyTitle(state.strategy)))
+                    }.joinToString("\n")
                     Text(
                         text = summary,
                         fontSize = 14.sp,
@@ -158,7 +207,7 @@ fun ImportProgressDialog(
                         contentColor = getContrastingContentColor(colors.activeModeBackground)
                     )
                 ) {
-                    Text("OK")
+                    Text(stringResource(Res.string.ok))
                 }
             }
         )
