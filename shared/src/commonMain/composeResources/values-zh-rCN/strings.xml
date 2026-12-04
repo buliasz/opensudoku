@@ -183,7 +183,7 @@
     <string name="app_color_accent_summary">开关和其他小部件。</string>
     <string name="app_color_accent_title">强调色</string>
     <string name="highlight_similar_marks">高亮数值相同的铅笔记号</string>
-    <string name="highlight_similar_marks_summary">将值相等的铅笔记号高亮显示为选中的单元格</string>
+    <string name="highlight_similar_marks_summary">高亮显示匹配所选格子中值的铅笔记号</string>
     <string name="resume">恢复</string>
     <string name="puzzle_lists">谜题列表</string>
     <string name="undo_to_before_mistake">撤销到错误之前</string>
@@ -606,11 +606,10 @@
     <string name="ok">好</string>
     <string name="changes_in_v5_0_1">- 降低了浏览大谜题列表和导出大文件夹时的内存使用 [Bart Uliasz]\n- 改进了老式数据库迁移、谜题导入兼容性和游戏设定状态恢复 [Bart Uliasz]\n- 改进提示链选择、铅笔记号展示和横屏操控 [Bart Uliasz]</string>
     <string name="changes_in_v5_0_2">- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 带链接可视化的新的动态强制链回退提示策略 [Bart Uliasz]\n- 增强谜题导入和导出功能，每次导入可进行策略选择和难度评级[Bart Uliasz, Rainer Popella]\n- UI/UX 改进 : 方形键盘布局、横向标题布局和返回堆栈游戏玩法保留 [Bart Uliasz]\n- 改进提示链选择 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 翻译更新[Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-<string name="long_tap_tutorial_title">长按一个数</string>
+    <string name="long_tap_tutorial_title">长按一个数</string>
     <string name="long_tap_tutorial_message">新功能：按住键盘上的一个数突出显示游戏板上匹配的值。此输入模式下正常的轻按动作仍和往常一样工作。</string>
     <string name="got_it">知道了</string>
-
-  <string name="board_symbols_2">盘面字符</string>
+    <string name="board_symbols_2">盘面字符</string>
     <string name="cell_border_2">单元格边框</string>
     <string name="cell_coordinates">⊞ 单元格 ➠ %1$d ➠ %2$d</string>
     <string name="clear_all_pencil_marks">清除所有铅笔记号</string>
@@ -626,7 +625,7 @@
     <string name="import_strategy_no_duplicates_title">无重复</string>
     <string name="import_strategy_synchronize_title">同步</string>
     <string name="input_mode_popup_dial_short">弹框：点击单元格，弹框选择数字</string>
-    <string name="input_your_note_here">在此输入备注</string>
+    <string name="input_your_note_here">在此输入备注…</string>
     <string name="last_played">上次游玩</string>
     <string name="no_duplicates">无重复</string>
     <string name="no_solution_alert">此谜题无解。</string>
