@@ -231,4 +231,17 @@
     <string name="import_folder_label">Folder: %1$s</string>
     <string name="create_puzzle_title">Buat Puzzle</string>
     <string name="edit_puzzle_number_title">Sunting Puzzle #%1$d</string>
+    <string name="sudoku_title">Sudoku</string>
+    <string name="no_solution_alert">Puzzle ini tidak memiliki solusi.</string>
+    <string name="multiple_solutions_alert">Puzzle ini memiliki lebih dari satu solusi.</string>
+    <string name="puzzle_generic_title">Puzzle</string>
+    <string name="sort_folders_name_ascending">Urut folder berdasarkan nama (A-Z)</string>
+    <string name="sort_folders_name_descending">Urut folder berdasarkan nama (Z-A)</string>
+    <string name="about_feature_no_ads">Tanpa iklan</string>
+    <string name="about_feature_file_import_export">Impor dan ekspor dari fail</string>
+    <string name="select_light_theme">Pilih Tema Terang</string>
+    <string name="select_dark_theme">Pilih Tema Gelap</string>
+    <string name="theme_classic_opensudoku">Klasik (OpenSudoku)</string>
+    <string name="theme_amoled_pure_black">AMOLED</string>
+    <string name="theme_paper_dark">Kertas Gelap</string>
 </resources>
