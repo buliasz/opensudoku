@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="whats_new">Apa yang Baru?</string>
-    <string name="exporting">Dari folder '%s'…</string>
+    <string name="whats_new">Apa yang Baru</string>
+    <string name="exporting">Dari folder \'%1$s\'…</string>
     <string name="import_title">Impor</string>
     <plurals name="found_n_puzzles">
         <item quantity="one">Found 1 puzzle…</item>
@@ -11,7 +11,7 @@
     <string name="checking_duplicates">Memeriksa puzzle Sudoku yang ada…</string>
     <plurals name="target_folders">
         <item quantity="one">Target folder: %s.</item>
-        <item quantity="other">Folder tujuan: %s.</item>
+        <item quantity="other">Folder tujuan: %1$s.</item>
     </plurals>
     <string name="invalid_format">Format invalid; impor dibatalkan</string>
     <string name="no_puzzles_found">Puzzle tidak ditemukan</string>
@@ -69,7 +69,7 @@
     <string name="solve_puzzle_confirm">Anda yakin ingin melihat solusi?</string>
     <string name="puzzle_has_no_solution">Puzzle ini tidak memiliki solusi.</string>
     <string name="puzzle_has_multiple_solutions">Puzzle ini invalid karena memiliki lebih dari satu solusi.</string>
-    <string name="puzzle_already_exists">Puzzle ini sudah ada di folder %s.</string>
+    <string name="puzzle_already_exists">Puzzle ini sudah ada di folder %1$s.</string>
     <string name="do_you_want_to_save">Ingin menyimpan perubahan?</string>
     <string name="puzzle_solvable">Puzzle ini valid (hanya memiliki satu solusi).</string>
     <string name="copy_from_existing_theme">Salin dari tema yang ada</string>
@@ -103,11 +103,11 @@
     <string name="hint_strategy_level_master">Ahli</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Imported one new puzzle.</item>
-        <item quantity="other">Mengimpor %d puzzle baru.</item>
+        <item quantity="other">Mengimpor %1$d puzzle baru.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Skipped one already existing puzzle.</item>
-        <item quantity="other">Melewati %d puzzle yang ada.</item>
+        <item quantity="other">Melewati %1$d puzzle yang ada.</item>
     </plurals>
     <string name="highlight_wrong_values">Sorot sel dengan nilai yang salah</string>
     <string name="play_random_puzzle">Mainkan puzzle acak</string>
@@ -135,7 +135,7 @@
     <string name="edit_puzzle">Sunting puzzle</string>
     <string name="edit_note">Sunting catatan</string>
     <string name="editable_cells">Sel yang dapat disunting</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="close">Tutup</string>
     <string name="save">Simpan</string>
     <string name="discard">Buang</string>
@@ -146,12 +146,12 @@
     <string name="error">Galat</string>
     <string name="rename_folder">Ubah nama folder</string>
     <string name="delete_folder">Hapus folder</string>
-    <string name="rename_folder_title">Ubah nama %s</string>
-    <string name="delete_folder_title">Hapus %s</string>
+    <string name="rename_folder_title">Ubah nama %1$s</string>
+    <string name="delete_folder_title">Hapus %1$s</string>
     <string name="delete_folder_confirm">Anda yakin ingin menghapus folder ini?</string>
     <plurals name="n_puzzles">
         <item quantity="one">One puzzle</item>
-        <item quantity="other">%d puzzle</item>
+        <item quantity="other">%1$d puzzle</item>
     </plurals>
     <string name="add_puzzle">Tambah puzzle</string>
     <string name="filter">Filter</string>
@@ -171,7 +171,7 @@
     <string name="puzzle_info">Detail puzzle</string>
     <plurals name="puzzle_processed_status">
         <item quantity="one">Processed %s puzzle.</item>
-        <item quantity="other">Memproses %s puzzle.</item>
+        <item quantity="other">Memproses %1$s puzzle.</item>
     </plurals>
     <string name="localization_contributors_label">Kontributor Pelokalan</string>
     <string name="restart_confirm">Anda yakin ingin memulai ulang permainan ini?</string>
@@ -206,4 +206,29 @@
     <string name="choose_existing_folder">Pilih folder yang ada</string>
     <string name="clear">Hapus</string>
     <string name="long_tap_tutorial_message">Fitur baru: Tekan dan tahan angka di keypad untuk menyorot nilai yang sama di papan. Ketukan biasa tetap berfungsi seperti biasa dalam moda masukan ini.</string>
+    <string name="current_developers_label">Pengembang Open Sudoku (sejak v.4)</string>
+    <string name="old_developers_label">Pengembang Sebelumnya</string>
+    <string name="clear_secondary_pencil_marks_confirm">Hapus semua tanda pensil sekunder di papan?</string>
+    <string name="clear_cell_colors_title">Hapus Warna Sel</string>
+    <string name="clear_cell_colors_confirm">Hapus semua warna sel di papan?</string>
+    <string name="cell_border">Batas sel</string>
+    <string name="box_border">Batas kotak</string>
+    <string name="check_validity">Periksa kevalidan</string>
+    <string name="do_you_want_to_save_anyway">Ingin tetap menyimpannya?</string>
+    <string name="app_color_accent_title">Warna Aksen</string>
+    <string name="invalid_mime_type">Jenis MIME invalid, silakan periksa isi papan klip Anda</string>
+    <string name="user_note_value">Tulis catatan Anda di sini</string>
+    <string name="edit_user_note">Sunting Catatan Pengguna</string>
+    <string name="game_paused">Permainan Dijeda</string>
+    <plurals name="import_summary_duplicates">
+        <item quantity="one">%1$d duplicate puzzle skipped.</item>
+        <item quantity="other">%1$d puzzle duplikat dilewati.</item>
+    </plurals>
+    <plurals name="import_summary_updated">
+        <item quantity="one">%1$d puzzle updated.</item>
+        <item quantity="other">%1$d puzzle diperbarui.</item>
+    </plurals>
+    <string name="import_folder_label">Folder: %1$s</string>
+    <string name="create_puzzle_title">Buat Puzzle</string>
+    <string name="edit_puzzle_number_title">Sunting Puzzle #%1$d</string>
 </resources>
