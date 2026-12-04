@@ -936,12 +936,6 @@
     <string name="enable_hints">Enable Hints</string>
     <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Show hint recommendations and solving guidance during gameplay</string>
     <string name="default_hint_detail">Default Hint Detail</string>
-    <string name="only_unsolved_puzzles_2">Only Unsolved Puzzles</string>
-    <string name="filter_out_completed_puzzles_when_selecting_random">Filter out completed puzzles when selecting random</string>
-    <string name="with_recorded_mistakes_2">With Recorded Mistakes</string>
-    <string name="include_only_puzzles_where_mistakes_were_recorded">Include only puzzles where mistakes were recorded</string>
-    <string name="with_used_hints_2">With Used Hints</string>
-    <string name="include_only_puzzles_where_hints_were_used">Include only puzzles where hints were used</string>
     <string name="default_import_strategy">Default Import Strategy</string>
     <string name="system">System</string>
     <string name="immediate">Immediate</string>
@@ -967,7 +961,6 @@
     <string name="display">Display</string>
     <string name="sound_haptics">Sound &amp; Haptics</string>
     <string name="hints_assistance">Hints &amp; Assistance</string>
-    <string name="random_puzzle_filters">Random Puzzle Filters</string>
     <string name="import_export">Import &amp; Export</string>
     <string name="reset_to_default_colors">Reset to default colors</string>
     <string name="reset_custom_theme">Reset Custom Theme</string>

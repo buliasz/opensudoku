@@ -19,6 +19,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -43,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -95,7 +97,6 @@ import opensudoku.shared.generated.resources.edit
 import opensudoku.shared.generated.resources.enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques
 import opensudoku.shared.generated.resources.enable_hints
 import opensudoku.shared.generated.resources.erase_pencil_marks_in_row_column_and_block_when_digit_is_placed
-import opensudoku.shared.generated.resources.filter_out_completed_puzzles_when_selecting_random
 import opensudoku.shared.generated.resources.gameplay_highlighting
 import opensudoku.shared.generated.resources.haptic_feedback
 import opensudoku.shared.generated.resources.highlight_completed_numbers
@@ -108,21 +109,17 @@ import opensudoku.shared.generated.resources.hints_assistance
 import opensudoku.shared.generated.resources.immediate
 import opensudoku.shared.generated.resources.import_export
 import opensudoku.shared.generated.resources.import_strategy_clean_name
-import opensudoku.shared.generated.resources.include_only_puzzles_where_hints_were_used
-import opensudoku.shared.generated.resources.include_only_puzzles_where_mistakes_were_recorded
 import opensudoku.shared.generated.resources.input_method
 import opensudoku.shared.generated.resources.keep_screen_awake
 import opensudoku.shared.generated.resources.light_theme_palette
 import opensudoku.shared.generated.resources.no_duplicates
 import opensudoku.shared.generated.resources.none_0_dp
 import opensudoku.shared.generated.resources.on_conflict
-import opensudoku.shared.generated.resources.only_unsolved_puzzles_2
 import opensudoku.shared.generated.resources.open_puzzle_folders_directly_on_application_launch
 import opensudoku.shared.generated.resources.play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion
 import opensudoku.shared.generated.resources.popup_2
 import opensudoku.shared.generated.resources.popup_pop_up_on_cell_tap
 import opensudoku.shared.generated.resources.prevent_screen_timeout_while_playing_a_puzzle
-import opensudoku.shared.generated.resources.random_puzzle_filters
 import opensudoku.shared.generated.resources.screen_border_inset
 import opensudoku.shared.generated.resources.secondary_marks_corners_first
 import opensudoku.shared.generated.resources.secondary_marks_off
@@ -164,8 +161,6 @@ import opensudoku.shared.generated.resources.highlight_cells_and_marks_matching_
 import opensudoku.shared.generated.resources.values_only_2
 import opensudoku.shared.generated.resources.whole_cells_2
 import opensudoku.shared.generated.resources.wide_16_dp
-import opensudoku.shared.generated.resources.with_recorded_mistakes_2
-import opensudoku.shared.generated.resources.with_used_hints_2
 
 private enum class SameValueHighlightOption {
     OFF,
@@ -288,15 +283,6 @@ fun SettingsScreen(
     var defaultHintLevel by remember {
         mutableStateOf(settingsRepository?.defaultHintLevel ?: HintLevels.LEVEL1)
     }
-    var randomOnlyUnsolved by remember {
-        mutableStateOf(settingsRepository?.randomOnlyUnsolved ?: true)
-    }
-    var randomOnlyWithMistakes by remember {
-        mutableStateOf(settingsRepository?.randomOnlyWithMistakes ?: false)
-    }
-    var randomOnlyWithHints by remember {
-        mutableStateOf(settingsRepository?.randomOnlyWithHints ?: false)
-    }
     var isCellColoringEnabled by remember {
         mutableStateOf(settingsRepository?.isBackgroundColorEnabled ?: true)
     }
@@ -326,53 +312,54 @@ fun SettingsScreen(
                 SectionHeader(stringResource(Res.string.appearance_themes))
             }
 
-            // UI Mode: System / Light / Dark
+            // Theme mode with its light and dark palettes
             item {
-                SegmentedPickerRow(
-                    title = stringResource(Res.string.theme_mode),
-                    options = listOf(
-                        UI_MODE_SYSTEM to stringResource(Res.string.system),
-                        UI_MODE_LIGHT to stringResource(Res.string.theme_light),
-                        UI_MODE_DARK to stringResource(Res.string.theme_default)
-                    ),
-                    selected = uiMode,
-                    onSelectedChange = { newMode ->
-                        uiMode = newMode
-                        settingsRepository?.uiMode = newMode
-                        onSettingsChanged()
+                SettingsGroup {
+                    SegmentedPickerRow(
+                        grouped = true,
+                        title = stringResource(Res.string.theme_mode),
+                        options = listOf(
+                            UI_MODE_SYSTEM to stringResource(Res.string.system),
+                            UI_MODE_LIGHT to stringResource(Res.string.theme_light),
+                            UI_MODE_DARK to stringResource(Res.string.theme_default)
+                        ),
+                        selected = uiMode,
+                        onSelectedChange = { newMode ->
+                            uiMode = newMode
+                            settingsRepository?.uiMode = newMode
+                            onSettingsChanged()
+                        }
+                    )
+
+                    // Light Theme Variant
+                    if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_LIGHT) {
+                        val isCustomLight = currentLightThemeDef.code == "custom_light"
+                        SettingsDivider()
+                        SettingThemePickerRow(
+                            title = stringResource(Res.string.light_theme_palette),
+                            selectedThemeName = currentLightThemeDef.name,
+                            colorsForTheme = currentLightThemeDef.colors,
+                            onClick = { showLightThemePicker = true },
+                            onEditClick = if (isCustomLight && onNavigateToCustomTheme != null) {
+                                { onNavigateToCustomTheme(false) }
+                            } else null
+                        )
                     }
-                )
-            }
 
-            // Light Theme Variant
-            if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_LIGHT) {
-                val isCustomLight = currentLightThemeDef.code == "custom_light"
-                item {
-                    SettingThemePickerRow(
-                        title = stringResource(Res.string.light_theme_palette),
-                        selectedThemeName = currentLightThemeDef.name,
-                        colorsForTheme = currentLightThemeDef.colors,
-                        onClick = { showLightThemePicker = true },
-                        onEditClick = if (isCustomLight && onNavigateToCustomTheme != null) {
-                            { onNavigateToCustomTheme(false) }
-                        } else null
-                    )
-                }
-            }
-
-            // Dark Theme Variant
-            if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_DARK) {
-                val isCustomDark = currentDarkThemeDef.code == "custom_dark"
-                item {
-                    SettingThemePickerRow(
-                        title = stringResource(Res.string.dark_theme_palette),
-                        selectedThemeName = currentDarkThemeDef.name,
-                        colorsForTheme = currentDarkThemeDef.colors,
-                        onClick = { showDarkThemePicker = true },
-                        onEditClick = if (isCustomDark && onNavigateToCustomTheme != null) {
-                            { onNavigateToCustomTheme(true) }
-                        } else null
-                    )
+                    // Dark Theme Variant
+                    if (uiMode == UI_MODE_SYSTEM || uiMode == UI_MODE_DARK) {
+                        val isCustomDark = currentDarkThemeDef.code == "custom_dark"
+                        SettingsDivider()
+                        SettingThemePickerRow(
+                            title = stringResource(Res.string.dark_theme_palette),
+                            selectedThemeName = currentDarkThemeDef.name,
+                            colorsForTheme = currentDarkThemeDef.colors,
+                            onClick = { showDarkThemePicker = true },
+                            onEditClick = if (isCustomDark && onNavigateToCustomTheme != null) {
+                                { onNavigateToCustomTheme(true) }
+                            } else null
+                        )
+                    }
                 }
             }
 
@@ -501,12 +488,7 @@ fun SettingsScreen(
 
                     if (mainOption == SameValueHighlightOption.VALUES_AND_PENCIL_MARKS) {
                         Spacer(modifier = Modifier.height(14.dp))
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(1.dp)
-                                .background(colors.gridLine.copy(alpha = 0.35f))
-                        )
+                        SettingsDivider(horizontalInset = 0.dp)
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             text = stringResource(Res.string.choose_how_matching_pencil_marks_are_highlighted),
@@ -670,90 +652,93 @@ fun SettingsScreen(
             }
 
             item {
-                SegmentedPickerRow(
-                    title = stringResource(Res.string.default_input_method),
-                    options = listOf(
-                        InputMethodMode.CONTROL_PANEL to stringResource(Res.string.cell_first),
-                        InputMethodMode.INSERT_ON_TAP to stringResource(Res.string.digit_first),
-                        InputMethodMode.POPUP_DIAL to stringResource(Res.string.popup_2)
-                    ),
-                    selected = activeInputMethod,
-                    isOptionEnabled = { mode ->
-                        when (mode) {
-                            InputMethodMode.CONTROL_PANEL -> isControlPanelEnabled
-                            InputMethodMode.INSERT_ON_TAP -> isInsertOnTapEnabled
-                            InputMethodMode.POPUP_DIAL -> isPopupEnabled
-                        }
-                    },
-                    onSelectedChange = { newMode ->
-                        activeInputMethod = newMode
-                        settingsRepository?.activeInputMethod = newMode
-                        onSettingsChanged()
-                    }
-                )
-            }
-
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.cell_first_select_on_cell_tap),
-                    subtitle = stringResource(Res.string.select_cell_first_then_choose_digit_from_keypad),
-                    checked = isControlPanelEnabled,
-                    enabled = !isControlPanelEnabled || isInsertOnTapEnabled || isPopupEnabled,
-                    onCheckedChange = { checked ->
-                        if (checked || isInsertOnTapEnabled || isPopupEnabled) {
-                            isControlPanelEnabled = checked
-                            settingsRepository?.isControlPanelEnabled = checked
-                            if (!checked && activeInputMethod == InputMethodMode.CONTROL_PANEL) {
-                                val fallback = if (isInsertOnTapEnabled) InputMethodMode.INSERT_ON_TAP else InputMethodMode.POPUP_DIAL
-                                activeInputMethod = fallback
-                                settingsRepository?.activeInputMethod = fallback
+                SettingsGroup {
+                    SegmentedPickerRow(
+                        grouped = true,
+                        title = stringResource(Res.string.default_input_method),
+                        options = listOf(
+                            InputMethodMode.CONTROL_PANEL to stringResource(Res.string.cell_first),
+                            InputMethodMode.INSERT_ON_TAP to stringResource(Res.string.digit_first),
+                            InputMethodMode.POPUP_DIAL to stringResource(Res.string.popup_2)
+                        ),
+                        selected = activeInputMethod,
+                        isOptionEnabled = { mode ->
+                            when (mode) {
+                                InputMethodMode.CONTROL_PANEL -> isControlPanelEnabled
+                                InputMethodMode.INSERT_ON_TAP -> isInsertOnTapEnabled
+                                InputMethodMode.POPUP_DIAL -> isPopupEnabled
                             }
+                        },
+                        onSelectedChange = { newMode ->
+                            activeInputMethod = newMode
+                            settingsRepository?.activeInputMethod = newMode
                             onSettingsChanged()
                         }
-                    }
-                )
-            }
+                    )
 
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.digit_first_insert_on_tap),
-                    subtitle = stringResource(Res.string.select_digit_first_then_tap_cells_to_fill),
-                    checked = isInsertOnTapEnabled,
-                    enabled = !isInsertOnTapEnabled || isControlPanelEnabled || isPopupEnabled,
-                    onCheckedChange = { checked ->
-                        if (checked || isControlPanelEnabled || isPopupEnabled) {
-                            isInsertOnTapEnabled = checked
-                            settingsRepository?.isInsertOnTapEnabled = checked
-                            if (!checked && activeInputMethod == InputMethodMode.INSERT_ON_TAP) {
-                                val fallback = if (isControlPanelEnabled) InputMethodMode.CONTROL_PANEL else InputMethodMode.POPUP_DIAL
-                                activeInputMethod = fallback
-                                settingsRepository?.activeInputMethod = fallback
+                    SettingsDivider()
+                    SettingSwitchRow(
+                        grouped = true,
+                        title = stringResource(Res.string.cell_first_select_on_cell_tap),
+                        subtitle = stringResource(Res.string.select_cell_first_then_choose_digit_from_keypad),
+                        checked = isControlPanelEnabled,
+                        enabled = !isControlPanelEnabled || isInsertOnTapEnabled || isPopupEnabled,
+                        onCheckedChange = { checked ->
+                            if (checked || isInsertOnTapEnabled || isPopupEnabled) {
+                                isControlPanelEnabled = checked
+                                settingsRepository?.isControlPanelEnabled = checked
+                                if (!checked && activeInputMethod == InputMethodMode.CONTROL_PANEL) {
+                                    val fallback = if (isInsertOnTapEnabled) InputMethodMode.INSERT_ON_TAP else InputMethodMode.POPUP_DIAL
+                                    activeInputMethod = fallback
+                                    settingsRepository?.activeInputMethod = fallback
+                                }
+                                onSettingsChanged()
                             }
-                            onSettingsChanged()
                         }
-                    }
-                )
-            }
+                    )
 
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.popup_pop_up_on_cell_tap),
-                    subtitle = stringResource(Res.string.tap_a_cell_to_open_radial_pop_up_dial),
-                    checked = isPopupEnabled,
-                    enabled = !isPopupEnabled || isControlPanelEnabled || isInsertOnTapEnabled,
-                    onCheckedChange = { checked ->
-                        if (checked || isControlPanelEnabled || isInsertOnTapEnabled) {
-                            isPopupEnabled = checked
-                            settingsRepository?.isPopupEnabled = checked
-                            if (!checked && activeInputMethod == InputMethodMode.POPUP_DIAL) {
-                                val fallback = if (isControlPanelEnabled) InputMethodMode.CONTROL_PANEL else InputMethodMode.INSERT_ON_TAP
-                                activeInputMethod = fallback
-                                settingsRepository?.activeInputMethod = fallback
+                    SettingsDivider()
+                    SettingSwitchRow(
+                        grouped = true,
+                        title = stringResource(Res.string.digit_first_insert_on_tap),
+                        subtitle = stringResource(Res.string.select_digit_first_then_tap_cells_to_fill),
+                        checked = isInsertOnTapEnabled,
+                        enabled = !isInsertOnTapEnabled || isControlPanelEnabled || isPopupEnabled,
+                        onCheckedChange = { checked ->
+                            if (checked || isControlPanelEnabled || isPopupEnabled) {
+                                isInsertOnTapEnabled = checked
+                                settingsRepository?.isInsertOnTapEnabled = checked
+                                if (!checked && activeInputMethod == InputMethodMode.INSERT_ON_TAP) {
+                                    val fallback = if (isControlPanelEnabled) InputMethodMode.CONTROL_PANEL else InputMethodMode.POPUP_DIAL
+                                    activeInputMethod = fallback
+                                    settingsRepository?.activeInputMethod = fallback
+                                }
+                                onSettingsChanged()
                             }
-                            onSettingsChanged()
                         }
-                    }
-                )
+                    )
+
+                    SettingsDivider()
+                    SettingSwitchRow(
+                        grouped = true,
+                        title = stringResource(Res.string.popup_pop_up_on_cell_tap),
+                        subtitle = stringResource(Res.string.tap_a_cell_to_open_radial_pop_up_dial),
+                        checked = isPopupEnabled,
+                        enabled = !isPopupEnabled || isControlPanelEnabled || isInsertOnTapEnabled,
+                        onCheckedChange = { checked ->
+                            if (checked || isControlPanelEnabled || isInsertOnTapEnabled) {
+                                isPopupEnabled = checked
+                                settingsRepository?.isPopupEnabled = checked
+                                if (!checked && activeInputMethod == InputMethodMode.POPUP_DIAL) {
+                                    val fallback = if (isControlPanelEnabled) InputMethodMode.CONTROL_PANEL else InputMethodMode.INSERT_ON_TAP
+                                    activeInputMethod = fallback
+                                    settingsRepository?.activeInputMethod = fallback
+                                }
+                                onSettingsChanged()
+                            }
+                        }
+                    )
+                }
             }
 
             // --- DISPLAY & CONTROLS ---
@@ -912,50 +897,6 @@ fun SettingsScreen(
                 }
             }
 
-            // --- RANDOM PUZZLE FILTERS ---
-            item {
-                SectionHeader(stringResource(Res.string.random_puzzle_filters))
-            }
-
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.only_unsolved_puzzles_2),
-                    subtitle = stringResource(Res.string.filter_out_completed_puzzles_when_selecting_random),
-                    checked = randomOnlyUnsolved,
-                    onCheckedChange = { checked ->
-                        randomOnlyUnsolved = checked
-                        settingsRepository?.randomOnlyUnsolved = checked
-                        onSettingsChanged()
-                    }
-                )
-            }
-
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.with_recorded_mistakes_2),
-                    subtitle = stringResource(Res.string.include_only_puzzles_where_mistakes_were_recorded),
-                    checked = randomOnlyWithMistakes,
-                    onCheckedChange = { checked ->
-                        randomOnlyWithMistakes = checked
-                        settingsRepository?.randomOnlyWithMistakes = checked
-                        onSettingsChanged()
-                    }
-                )
-            }
-
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.with_used_hints_2),
-                    subtitle = stringResource(Res.string.include_only_puzzles_where_hints_were_used),
-                    checked = randomOnlyWithHints,
-                    onCheckedChange = { checked ->
-                        randomOnlyWithHints = checked
-                        settingsRepository?.randomOnlyWithHints = checked
-                        onSettingsChanged()
-                    }
-                )
-            }
-
             // --- IMPORT & EXPORT ---
             item {
                 SectionHeader(stringResource(Res.string.import_export))
@@ -1028,6 +969,32 @@ private fun SectionHeader(title: String) {
     )
 }
 
+/** Single card holding several related settings, separated by [SettingsDivider]. */
+@Composable
+private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier.settingCard(grouped = false).fillMaxWidth(),
+        content = content
+    )
+}
+
+@Composable
+private fun SettingsDivider(horizontalInset: Dp = 14.dp) {
+    val colors = LocalSudokuColors.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = horizontalInset)
+            .height(1.dp)
+            .background(colors.gridLine.copy(alpha = 0.35f))
+    )
+}
+
+/** Card background of a setting; omitted when the enclosing [SettingsGroup] already draws it. */
+@Composable
+private fun Modifier.settingCard(grouped: Boolean): Modifier =
+    if (grouped) this else clip(RoundedCornerShape(12.dp)).background(LocalSudokuColors.current.keypadButtonBackground)
+
 @Composable
 private fun <T> SegmentedPickerRow(
     title: String,
@@ -1035,6 +1002,7 @@ private fun <T> SegmentedPickerRow(
     options: List<Pair<T, String>>,
     selected: T,
     isOptionEnabled: (T) -> Boolean = { true },
+    grouped: Boolean = false,
     onSelectedChange: (T) -> Unit
 ) {
     val colors = LocalSudokuColors.current
@@ -1042,8 +1010,7 @@ private fun <T> SegmentedPickerRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(colors.keypadButtonBackground)
+            .settingCard(grouped)
             .padding(14.dp)
     ) {
         Text(
@@ -1112,6 +1079,7 @@ private fun SettingSwitchRow(
     subtitle: String,
     checked: Boolean,
     enabled: Boolean = true,
+    grouped: Boolean = false,
     onCheckedChange: (Boolean) -> Unit
 ) {
     val colors = LocalSudokuColors.current
@@ -1120,8 +1088,7 @@ private fun SettingSwitchRow(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(colors.keypadButtonBackground)
+            .settingCard(grouped)
             .then(clickModifier)
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .alpha(if (enabled) 1f else 0.5f)
@@ -1168,8 +1135,6 @@ private fun SettingThemePickerRow(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(colors.keypadButtonBackground)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
