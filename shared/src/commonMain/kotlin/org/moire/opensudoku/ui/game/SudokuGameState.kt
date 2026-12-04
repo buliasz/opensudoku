@@ -141,6 +141,7 @@ class SudokuGameState(
         val overwrite = pendingOverwrite ?: return
         pendingOverwrite = null
         game.setCellValue(overwrite.cell, overwrite.value, isManual = true)
+        syncPopupHighlightToCellValue(overwrite.cell)
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()
@@ -148,6 +149,13 @@ class SudokuGameState(
 
     fun cancelOverwrite() {
         pendingOverwrite = null
+    }
+
+    // In pop-up mode the board highlight follows selectedKeypadDigit, so keep it on the value just placed or cleared.
+    private fun syncPopupHighlightToCellValue(cell: Cell) {
+        if (inputMethod != InputMethodMode.POPUP_DIAL || sameValueHighlightMode == SameValueHighlightMode.NONE) return
+        highlightedKeypadDigit = 0
+        selectedKeypadDigit = cell.value
     }
 
     var solvabilityAlert by mutableStateOf<SolvabilityAlert?>(null)
@@ -429,6 +437,7 @@ class SudokuGameState(
                     return
                 }
                 game.setCellValue(cell, newVal, isManual = true)
+                syncPopupHighlightToCellValue(cell)
             }
             SudokuEditMode.CORNER_NOTE -> {
                 val newMarks = cell.primaryMarks.toggleNumber(digit)
@@ -459,6 +468,7 @@ class SudokuGameState(
             SudokuEditMode.VALUE -> {
                 if (cell.value != 0) {
                     game.setCellValue(cell, 0, isManual = true)
+                    syncPopupHighlightToCellValue(cell)
                 }
             }
             SudokuEditMode.CORNER_NOTE -> {
