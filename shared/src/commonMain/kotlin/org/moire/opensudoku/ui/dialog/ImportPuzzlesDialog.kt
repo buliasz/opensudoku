@@ -58,7 +58,10 @@ import opensudoku.shared.generated.resources.target_folder_defined_in_file
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.moire.opensudoku.game.FolderInfo
-import org.moire.opensudoku.game.io.ParsedPuzzle
+import org.moire.opensudoku.game.io.FilePuzzleImportSource
+import org.moire.opensudoku.game.io.ImportFile
+import org.moire.opensudoku.game.io.ListPuzzleImportSource
+import org.moire.opensudoku.game.io.PuzzleImportSource
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.platform.rememberDocumentPicker
@@ -97,7 +100,7 @@ fun ImportPuzzlesDialog(
     initialFolderId: Long? = null,
     currentStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     onDismiss: () -> Unit,
-    onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: List<ParsedPuzzle>, strategy: ImportStrategy) -> Unit
+    onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: PuzzleImportSource, strategy: ImportStrategy) -> Unit
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
@@ -116,34 +119,39 @@ fun ImportPuzzlesDialog(
     var showFolderDropdown by remember { mutableStateOf(false) }
 
     var inputText by remember { mutableStateOf("") }
-    var selectedFileName by remember { mutableStateOf<String?>(null) }
-    var selectedFileContent by remember { mutableStateOf<String?>(null) }
+    var selectedFile by remember { mutableStateOf<ImportFile?>(null) }
+    var isCopyingFile by remember { mutableStateOf(false) }
 
-    val activeContent = if (activeTab == ImportSourceTab.FROM_FILE) {
-        selectedFileContent.orEmpty()
-    } else {
-        inputText
-    }
+    var isScanning by remember { mutableStateOf(false) }
+    var puzzleSource by remember { mutableStateOf<PuzzleImportSource?>(null) }
 
-    var isParsing by remember { mutableStateOf(false) }
-    var parsedPuzzles by remember { mutableStateOf<List<ParsedPuzzle>>(emptyList()) }
-
-    LaunchedEffect(activeContent) {
-        val content = activeContent.trim()
-        if (content.isEmpty()) {
-            parsedPuzzles = emptyList()
-            isParsing = false
+    // Files are scanned in a streaming pass for the count only; their puzzles are read again while importing.
+    LaunchedEffect(activeTab, inputText, selectedFile) {
+        val file = selectedFile
+        val text = inputText.trim()
+        if (activeTab == ImportSourceTab.FROM_FILE && file == null || activeTab == ImportSourceTab.FROM_CLIPBOARD && text.isEmpty()) {
+            puzzleSource = null
+            isScanning = false
             return@LaunchedEffect
         }
-        isParsing = true
-        val result = withContext(Dispatchers.Default) {
-            SudokuImportExport.parse(content)
+        isScanning = true
+        puzzleSource = withContext(Dispatchers.Default) {
+            try {
+                if (activeTab == ImportSourceTab.FROM_FILE && file != null) {
+                    FilePuzzleImportSource.scan(file)
+                } else {
+                    ListPuzzleImportSource(SudokuImportExport.parse(text))
+                }
+            } catch (_: Exception) {
+                null
+            }
         }
-        parsedPuzzles = result
-        isParsing = false
+        isScanning = false
     }
 
-    val hasFolderNames = activeTab == ImportSourceTab.FROM_FILE && SudokuImportExport.hasExplicitFolderNames(parsedPuzzles)
+    val isParsing = isScanning || isCopyingFile
+    val puzzleCount = puzzleSource?.puzzleCount ?: 0
+    val hasFolderNames = activeTab == ImportSourceTab.FROM_FILE && puzzleSource?.hasFolderNames == true
 
     LaunchedEffect(hasFolderNames) {
         if (hasFolderNames) {
@@ -172,13 +180,14 @@ fun ImportPuzzlesDialog(
         else -> folders.any { it.id == selectedFolderId }
     }
 
-    val canConfirm = parsedPuzzles.isNotEmpty() && !isParsing && isTargetFolderValid
+    val canConfirm = puzzleCount > 0 && !isParsing && isTargetFolderValid
 
     fun pickFile() {
-        documentPicker.pickDocument { fileName, content ->
-            if (content.isNotBlank()) {
-                selectedFileName = fileName
-                selectedFileContent = content
+        documentPicker.pickDocument(onCopying = { isCopyingFile = true }) { file ->
+            isCopyingFile = false
+            if (file != null && file.sizeBytes > 0L) {
+                selectedFile = file
+                val fileName = file.fileName
 
                 val suggestedName = SudokuImportExport.suggestFolderNameFromFileName(fileName)
                 val matching = folders.firstOrNull { it.name.equals(suggestedName, ignoreCase = true) }
@@ -238,7 +247,7 @@ fun ImportPuzzlesDialog(
                             .background(if (isFile) colors.activeModeBackground else colors.keypadButtonBackground)
                             .clickable {
                                 activeTab = ImportSourceTab.FROM_FILE
-                                if (selectedFileContent == null) {
+                                if (selectedFile == null) {
                                     pickFile()
                                 }
                             }
@@ -394,7 +403,7 @@ fun ImportPuzzlesDialog(
                     }
                 } else {
                     // File Tab Content
-                    if (selectedFileContent != null) {
+                    if (selectedFile != null) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -409,12 +418,12 @@ fun ImportPuzzlesDialog(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "📄 ${selectedFileName ?: stringResource(Res.string.selected_file)}",
+                                        text = "📄 ${selectedFile?.fileName ?: stringResource(Res.string.selected_file)}",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.keypadButtonContent
                                     )
-                                    val sizeKb = (selectedFileContent?.length ?: 0) / 1024
+                                    val sizeKb = ((selectedFile?.sizeBytes ?: 0L) / 1024).toInt()
                                     val sizeStr = if (sizeKb > 1024) {
                                         stringResource(Res.string.file_size_megabytes, sizeKb / 1024)
                                     } else {
@@ -577,13 +586,13 @@ fun ImportPuzzlesDialog(
                         fontSize = 12.sp,
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
-                } else if (parsedPuzzles.isNotEmpty()) {
+                } else if (puzzleCount > 0) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = pluralStringResource(
                             Res.plurals.found_puzzles_count,
-                            parsedPuzzles.size,
-                            parsedPuzzles.size
+                            puzzleCount,
+                            puzzleCount
                         ),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
@@ -595,13 +604,14 @@ fun ImportPuzzlesDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (canConfirm) {
+                    val source = puzzleSource
+                    if (canConfirm && source != null) {
                         if (isFolderDefinedInFile) {
-                            onImport(null, null, folderDefinedInFileLabel, parsedPuzzles, selectedStrategy)
+                            onImport(null, null, folderDefinedInFileLabel, source, selectedStrategy)
                         } else if (isCreatingNewFolder) {
-                            onImport(null, trimmedNewName, trimmedNewName, parsedPuzzles, selectedStrategy)
+                            onImport(null, trimmedNewName, trimmedNewName, source, selectedStrategy)
                         } else {
-                            onImport(selectedFolderId, null, effectiveDisplayName, parsedPuzzles, selectedStrategy)
+                            onImport(selectedFolderId, null, effectiveDisplayName, source, selectedStrategy)
                         }
                     }
                 },
@@ -613,7 +623,7 @@ fun ImportPuzzlesDialog(
             ) {
                 Text(
                     if (isParsing) stringResource(Res.string.analyzing_puzzles)
-                    else stringResource(Res.string.import_button_count, parsedPuzzles.size)
+                    else stringResource(Res.string.import_button_count, puzzleCount)
                 )
             }
         },

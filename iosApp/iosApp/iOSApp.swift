@@ -19,12 +19,7 @@ struct iOSApp: App {
                 url.stopAccessingSecurityScopedResource()
             }
         }
-        do {
-            let content = try String(contentsOf: url, encoding: .utf8)
-            let fileName = url.lastPathComponent
-            MainViewControllerKt.handleIncomingFile(content: content, fileName: fileName)
-        } catch {
-            print("Failed to read file from URL \(url): \(error)")
-        }
+        // Copied into app storage (not read into memory) so large backups can be imported in streaming passes.
+        MainViewControllerKt.handleIncomingFileUrl(url: url, fileName: url.lastPathComponent)
     }
 }

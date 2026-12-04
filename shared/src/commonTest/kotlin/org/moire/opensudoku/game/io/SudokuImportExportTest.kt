@@ -14,6 +14,7 @@ package org.moire.opensudoku.game.io
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.StrategyIds
@@ -212,6 +213,45 @@ class SudokuImportExportTest {
         parsed[0].userNote shouldBe "Note 1"
         parsed[1].folderName shouldBe "Folder B"
         parsed[1].userNote shouldBe "Note 2"
+    }
+
+    @Test
+    fun streamedParsingMatchesWholeTextParsing() {
+        val (board1, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val (board2, _) = SudokuBoard.deserialize(sampleSdm2, false)
+        val xml = SudokuImportExport.exportAllToXml(
+            listOf(
+                org.moire.opensudoku.game.FolderInfo(id = 1L, name = "Łatwe – żółć", created = 1000L) to
+                    listOf(SudokuGame(board1).apply { userNote = "Zażółć 🧩 \"gęślą\"\njaźń" }),
+                org.moire.opensudoku.game.FolderInfo(id = 2L, name = "数独", created = 2000L) to
+                    listOf(SudokuGame(board2).apply { userNote = "Ünïcödé" })
+            )
+        )
+        val sdm = "$sampleSdm1\r\n\r\n12 $sampleSdm2 3.5\n"
+
+        for (text in listOf(xml, sdm)) {
+            val expected = SudokuImportExport.parse(text)
+            expected.isNotEmpty() shouldBe true
+            // Bytes in 5-byte reads split tags, attribute values and multi-byte UTF-8 characters across chunks.
+            val bytes = text.encodeToByteArray()
+            val source = object : org.moire.opensudoku.platform.ByteSource {
+                var position = 0
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                    if (position >= bytes.size) return -1
+                    val count = minOf(length, 5, bytes.size - position)
+                    bytes.copyInto(buffer, offset, position, position + count)
+                    position += count
+                    return count
+                }
+
+                override fun close() {}
+            }
+            val streamed = Utf8TextChunkReader(source, bufferSize = 8).use { reader ->
+                SudokuImportExport.parseSequence(reader).toList()
+            }
+            streamed.map { listOf(it.folderName, it.originalValues, it.userNote, it.cellsData, it.ratingValue) } shouldBe
+                expected.map { listOf(it.folderName, it.originalValues, it.userNote, it.cellsData, it.ratingValue) }
+        }
     }
 
     @Test
@@ -430,6 +470,36 @@ class SudokuImportExportTest {
     }
 
     @Test
+    fun lazyGameExportKeepsCommandStackWithoutLoadingBoard() {
+        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
+        val played = SudokuGame(board).apply {
+            setCellValue(this.board.getCell(0, 0), 4, true)
+        }
+        val cellsData = played.board.serialize()
+        val commandStackData = played.commandStack.serialize()
+
+        var boardLoads = 0
+        val lazyGame = SudokuGame(
+            boardProvider = {
+                boardLoads++
+                SudokuBoard.deserialize(cellsData, false)
+            },
+            serializedCommandStack = commandStackData,
+            rawCellsData = cellsData,
+            rawOriginalValues = sampleSdm1
+        )
+
+        val xml = SudokuImportExport.exportToXml("Lazy", listOf(lazyGame))
+        boardLoads shouldBe 0
+
+        val restoredGame = SudokuImportExport.parse(xml)[0].toSudokuGame(targetFolderId = 1L)
+        restoredGame.board.getCell(0, 0).value shouldBe 4
+        restoredGame.hasSomethingToUndo() shouldBe true
+        restoredGame.undo()
+        restoredGame.board.getCell(0, 0).value shouldBe 0
+    }
+
+    @Test
     fun parseXmlWithNumericEntitiesInAttributesTest() {
         val xml = """
             <opensudoku>
@@ -442,5 +512,58 @@ class SudokuImportExportTest {
         val parsed = SudokuImportExport.parse(xml)
         parsed shouldHaveSize 1
         parsed[0].board.getCell(0, 0).value shouldBe 6
+    }
+
+    @Test
+    fun fastOriginalValuesMatchFullDeserialization() {
+        val board = SudokuBoard.deserialize(sampleSdm1, false).first
+        board.getCell(0, 0).apply {
+            value = 4
+            primaryMarks = CellMarks.fromIntArray(arrayOf(1, 4, 9))
+            secondaryMarks = CellMarks.fromIntArray(arrayOf(2, 7))
+            color = 3
+        }
+        board.getCell(8, 8).primaryMarks = CellMarks.fromIntArray(arrayOf(5))
+        val expected = SudokuBoard.deserialize(board.serialize(), false).first.originalValues
+        expected shouldBe sampleSdm1
+
+        for (version in listOf(SudokuBoard.DATA_VERSION_4, SudokuBoard.DATA_VERSION_5)) {
+            val data = board.serialize(version)
+            SudokuImportExport.originalValuesFromCellsData(data) shouldBe expected
+            SudokuImportExport.originalValuesFromCellsData("$data\n") shouldBe expected
+        }
+
+        // Other formats and damaged data are left to the full deserialization.
+        SudokuImportExport.originalValuesFromCellsData(board.serialize(SudokuBoard.DATA_VERSION_3)) shouldBe null
+        SudokuImportExport.originalValuesFromCellsData(sampleSdm1) shouldBe null
+        val v5 = board.serialize(SudokuBoard.DATA_VERSION_5)
+        SudokuImportExport.originalValuesFromCellsData(v5.substring(0, v5.length - 10)) shouldBe null
+        SudokuImportExport.originalValuesFromCellsData(v5.replace("\n", "\r\n")) shouldBe expected
+
+        val xml = """<opensudoku version="3"><folder name="F"><game cells_data="${v5.replace("\n", "&#10;")}"/></folder></opensudoku>"""
+        SudokuImportExport.parse(xml).single().originalValues shouldBe expected
+    }
+
+    @Test
+    fun xmlEntitiesInAttributesAreDecodedOnce() {
+        val note = "a &amp;lt; b &lt;c&gt; &quot;q&quot; &apos;s&apos; line&#10;two&#x0A;three &#128512; &#x1F9E9; &unknown; & alone"
+        val xml = """<opensudoku version="3"><folder name="F"><game data="$sampleSdm1" user_note="$note"/></folder></opensudoku>"""
+        SudokuImportExport.parse(xml).single().userNote shouldBe
+            "a &lt; b <c> \"q\" 's' line\ntwo\nthree 😀 🧩 &unknown; & alone"
+    }
+
+    @Test
+    fun attributesAreParsedWithoutRegex() {
+        SudokuImportExport.parseAttributes(
+            """ name="Folder &quot;A&quot;" created = '1000' x:ns-attr="it's" empty="" junk noValue= other="b='c'" """
+        ) shouldBe mapOf(
+            "name" to "Folder \"A\"",
+            "created" to "1000",
+            "x:ns-attr" to "it's",
+            "empty" to "",
+            "other" to "b='c'"
+        )
+        SudokuImportExport.parseAttributes("a=\"1\" b=\"never closed") shouldBe mapOf("a" to "1")
+        SudokuImportExport.parseAttributes("") shouldBe emptyMap()
     }
 }

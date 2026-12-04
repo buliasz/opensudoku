@@ -125,11 +125,10 @@ data class ParsedPuzzle(
 
 object SudokuImportExport {
 
-    private val attributeRegex = Regex("""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
-    private val folderTagRegex = Regex("""(?s)<folder\s+([^>]*?)>(.*?)</folder>""")
-    private val standaloneGameTagRegex = Regex("""(?s)<game\s+([^>]*?)(?:/>|>(.*?)</game>)""")
-    private val nameTagRegex = Regex("""(?s)<name\s*>(.*?)</name\s*>""")
-    private val createdTagRegex = Regex("""(?s)<created\s*>(.*?)</created\s*>""")
+    private val dataTagRegex = Regex("""(?s)<data\s*>(.*?)</data\s*>""")
+
+    /** How much text is looked at to tell XML from plain text / SDM input. */
+    private const val FORMAT_DETECTION_WINDOW = 64 * 1024
 
     /**
      * Parses puzzles from input text.
@@ -141,114 +140,267 @@ object SudokuImportExport {
     fun parse(text: String): List<ParsedPuzzle> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()
-
-        if (trimmed.contains("<opensudoku") || trimmed.contains("<game")) {
-            return parseXml(trimmed)
-        }
-
-        if (!trimmed.contains('\n') && trimmed.startsWith("SUID:", ignoreCase = true)) {
-            val decoded = parseSuid(trimmed.substring(5).trim())
-            return if (decoded != null) listOf(decoded) else emptyList()
-        }
-
-        if (trimmed.length in 20..40 && !trimmed.contains('\n') && trimmed.all { it.isLetterOrDigit() }) {
-            val decoded = parseSuid(trimmed)
-            if (decoded != null) return listOf(decoded)
-        }
-
-        return parsePlainTextOrSdm(trimmed)
+        return StringChunkReader(trimmed).use { reader -> parseSequence(reader).toList() }
     }
 
-    private fun parseXml(xml: String): List<ParsedPuzzle> {
-        val results = mutableListOf<ParsedPuzzle>()
+    /**
+     * Parses puzzles lazily from [reader], in the same formats as [parse], holding only a small window of the
+     * input in memory. The sequence can be iterated once, while [reader] is open.
+     */
+    fun parseSequence(reader: TextChunkReader): Sequence<ParsedPuzzle> = sequence {
+        val head = StringBuilder()
+        while (head.length < FORMAT_DETECTION_WINDOW) {
+            head.append(reader.next() ?: break)
+        }
+        val isXml = head.contains("<opensudoku") || head.contains("<game")
+        val cursor = TextCursor(reader, head)
+        if (isXml) yieldXmlPuzzles(cursor) else yieldPlainTextPuzzles(cursor)
+    }
 
-        val folderMatches = folderTagRegex.findAll(xml).toList()
-        if (folderMatches.isNotEmpty()) {
-            for (match in folderMatches) {
-                val folderAttrsRaw = match.groupValues[1]
-                val folderContent = match.groupValues[2]
-                val folderAttrs = parseAttributes(folderAttrsRaw)
-                val folderName = folderAttrs["name"]
+    /** A read position in streamed text; text before [pos] is dropped from time to time to bound memory. */
+    private class TextCursor(private val reader: TextChunkReader, val buf: StringBuilder) {
+        var pos = 0
+        private var isEnd = false
 
-                val gameMatches = standaloneGameTagRegex.findAll(folderContent)
-                for (gameMatch in gameMatches) {
-                    val gameAttrs = parseAttributes(gameMatch.groupValues[1]).toMutableMap()
-                    val childContent = gameMatch.groupValues[2].trim()
-                    if (childContent.isNotEmpty() && !gameAttrs.containsKey("cells_data") && !gameAttrs.containsKey("data")) {
-                        val dataTagMatch = Regex("""(?s)<data\s*>(.*?)</data\s*>""").find(childContent)
-                        val extractedData = dataTagMatch?.groupValues?.get(1)?.trim() ?: childContent
-                        if (extractedData.isNotBlank()) {
-                            gameAttrs["data"] = unescapeXml(extractedData)
-                        }
-                    }
-                    val parsed = createParsedPuzzleFromAttributes(gameAttrs, folderName)
-                    if (parsed != null) {
-                        results.add(parsed)
-                    }
-                }
+        private fun fill(): Boolean {
+            if (isEnd) return false
+            val chunk = reader.next()
+            if (chunk == null) {
+                isEnd = true
+                return false
             }
-        } else {
-            // Standalone game elements or legacy OpenSudoku v1 XML without enclosing <folder> tags
-            val legacyFolderName = nameTagRegex.find(xml)?.groupValues?.get(1)?.trim()?.let { unescapeXml(it) }?.ifBlank { null }
-            val legacyCreatedRaw = createdTagRegex.find(xml)?.groupValues?.get(1)?.trim()
-            val legacyCreated = legacyCreatedRaw?.let { parseCreatedTimestamp(it) }
+            buf.append(chunk)
+            return true
+        }
 
-            val gameMatches = standaloneGameTagRegex.findAll(xml)
-            for (gameMatch in gameMatches) {
-                val gameAttrs = parseAttributes(gameMatch.groupValues[1]).toMutableMap()
-                val childContent = gameMatch.groupValues[2].trim()
-                if (childContent.isNotEmpty() && !gameAttrs.containsKey("cells_data") && !gameAttrs.containsKey("data")) {
-                    val dataTagMatch = Regex("""(?s)<data\s*>(.*?)</data\s*>""").find(childContent)
-                    val extractedData = dataTagMatch?.groupValues?.get(1)?.trim() ?: childContent
-                    if (extractedData.isNotBlank()) {
-                        gameAttrs["data"] = unescapeXml(extractedData)
-                    }
-                }
-                val parsed = createParsedPuzzleFromAttributes(gameAttrs, legacyFolderName, legacyCreated)
-                if (parsed != null) {
-                    results.add(parsed)
-                }
+        /** Drops consumed text. Indices into [buf] taken before this call are no longer valid. */
+        fun compact() {
+            if (pos >= FORMAT_DETECTION_WINDOW) {
+                buf.deleteRange(0, pos)
+                pos = 0
             }
         }
 
-        return results
+        /** Index of [target] at or after [from], reading more input as needed; -1 when the input ends first. */
+        fun find(target: String, from: Int): Int {
+            var searchFrom = from
+            while (true) {
+                val index = buf.indexOf(target, searchFrom)
+                if (index >= 0) return index
+                searchFrom = maxOf(from, buf.length - target.length + 1)
+                if (!fill()) return -1
+            }
+        }
+
+        /** Index of the next '\n' or '\r' at or after [from], reading more input as needed; -1 at the end. */
+        fun findLineEnd(from: Int): Int {
+            var searchFrom = from
+            while (true) {
+                for (i in searchFrom until buf.length) {
+                    val ch = buf[i]
+                    if (ch == '\n' || ch == '\r') return i
+                }
+                searchFrom = buf.length
+                if (!fill()) return -1
+            }
+        }
     }
 
-    private fun parseAttributes(raw: String): Map<String, String> {
+    private suspend fun SequenceScope<ParsedPuzzle>.yieldPlainTextPuzzles(cursor: TextCursor) {
+        val lineParser = PlainTextLineParser()
+        while (true) {
+            cursor.compact()
+            val end = cursor.findLineEnd(cursor.pos)
+            val line = if (end >= 0) {
+                cursor.buf.substring(cursor.pos, end)
+            } else {
+                if (cursor.pos >= cursor.buf.length) return
+                cursor.buf.substring(cursor.pos)
+            }
+            lineParser.parseLine(line)?.let { yield(it) }
+            if (end < 0) return
+            cursor.pos = end + 1
+        }
+    }
+
+    /**
+     * Streams `<game>` elements. Games inside `<folder>` take that folder's name; games outside of folders
+     * (standalone games or legacy OpenSudoku v1 XML) take the document's leading `<name>` and `<created>`.
+     */
+    private suspend fun SequenceScope<ParsedPuzzle>.yieldXmlPuzzles(cursor: TextCursor) {
+        var inFolder = false
+        var folderName: String? = null
+        var isLegacyNameRead = false
+        var legacyName: String? = null
+        var isLegacyCreatedRead = false
+        var legacyCreated: Long? = null
+
+        while (true) {
+            cursor.compact()
+            val lt = cursor.find("<", cursor.pos)
+            if (lt < 0) return
+            val gt = cursor.find(">", lt + 1)
+            if (gt < 0) return
+            val tag = cursor.buf.substring(lt + 1, gt)
+            cursor.pos = gt + 1
+
+            when {
+                isStartTag(tag, "game") -> {
+                    val isSelfClosing = tag.endsWith("/")
+                    val attributesRaw = if (isSelfClosing) tag.substring(5, tag.length - 1) else tag.substring(5)
+                    var childContent = ""
+                    if (!isSelfClosing) {
+                        val end = cursor.find("</game>", cursor.pos)
+                        if (end < 0) return
+                        childContent = cursor.buf.substring(cursor.pos, end)
+                        cursor.pos = end + "</game>".length
+                    }
+                    val parsed = if (inFolder) {
+                        parseGameElement(attributesRaw, childContent, folderName, null)
+                    } else {
+                        parseGameElement(attributesRaw, childContent, legacyName, legacyCreated)
+                    }
+                    if (parsed != null) yield(parsed)
+                }
+
+                isStartTag(tag, "folder") -> {
+                    inFolder = true
+                    folderName = parseAttributes(tag.substring(7))["name"]
+                }
+
+                tag.trim() == "/folder" -> {
+                    inFolder = false
+                    folderName = null
+                }
+
+                !isLegacyNameRead && tag.trim() == "name" -> {
+                    val end = cursor.find("</name", cursor.pos)
+                    if (end < 0) return
+                    isLegacyNameRead = true
+                    legacyName = unescapeXml(cursor.buf.substring(cursor.pos, end).trim()).ifBlank { null }
+                    cursor.pos = end
+                }
+
+                !isLegacyCreatedRead && tag.trim() == "created" -> {
+                    val end = cursor.find("</created", cursor.pos)
+                    if (end < 0) return
+                    isLegacyCreatedRead = true
+                    legacyCreated = parseCreatedTimestamp(cursor.buf.substring(cursor.pos, end).trim())
+                    cursor.pos = end
+                }
+            }
+        }
+    }
+
+    /** True for a start tag `<name attr...>`; the name must be followed by whitespace. */
+    private fun isStartTag(tag: String, name: String): Boolean =
+        tag.length > name.length && tag.startsWith(name) && tag[name.length].isWhitespace()
+
+    private fun parseGameElement(
+        attributesRaw: String,
+        childContentRaw: String,
+        folderName: String?,
+        defaultCreated: Long?
+    ): ParsedPuzzle? {
+        val gameAttrs = parseAttributes(attributesRaw).toMutableMap()
+        val childContent = childContentRaw.trim()
+        if (childContent.isNotEmpty() && !gameAttrs.containsKey("cells_data") && !gameAttrs.containsKey("data")) {
+            val dataTagMatch = dataTagRegex.find(childContent)
+            val extractedData = dataTagMatch?.groupValues?.get(1)?.trim() ?: childContent
+            if (extractedData.isNotBlank()) {
+                gameAttrs["data"] = unescapeXml(extractedData)
+            }
+        }
+        return createParsedPuzzleFromAttributes(gameAttrs, folderName, defaultCreated)
+    }
+
+    /**
+     * Reads `name="value"` / `name='value'` attributes (whitespace allowed around `=`), skipping anything else.
+     * Hand-written rather than a regex: it runs for every game of an import, and regex matching is slow on iOS.
+     */
+    internal fun parseAttributes(raw: String): Map<String, String> {
         val map = mutableMapOf<String, String>()
-        for (match in attributeRegex.findAll(raw)) {
-            val key = match.groupValues[1]
-            val valDouble = match.groupValues[2]
-            val valSingle = match.groupValues[3]
-            val value = if (valDouble.isNotEmpty()) valDouble else valSingle
-            map[key] = unescapeXml(value)
+        var i = 0
+        val length = raw.length
+        while (i < length) {
+            if (!isAttributeNameChar(raw[i])) {
+                i++
+                continue
+            }
+            val nameStart = i
+            while (i < length && isAttributeNameChar(raw[i])) i++
+            val nameEnd = i
+            var j = i
+            while (j < length && raw[j].isWhitespace()) j++
+            if (j >= length || raw[j] != '=') continue
+            j++
+            while (j < length && raw[j].isWhitespace()) j++
+            if (j >= length) break
+            val quote = raw[j]
+            if (quote != '"' && quote != '\'') {
+                i = j
+                continue
+            }
+            val valueEnd = raw.indexOf(quote, j + 1)
+            if (valueEnd < 0) {
+                // Unterminated value: nothing after it can be read reliably.
+                break
+            }
+            map[raw.substring(nameStart, nameEnd)] = unescapeXml(raw.substring(j + 1, valueEnd))
+            i = valueEnd + 1
         }
         return map
     }
 
-    private val numericXmlEntityRegex = Regex("""&#(x[0-9a-fA-F]+|\d+);""")
+    private fun isAttributeNameChar(ch: Char): Boolean =
+        ch in 'a'..'z' || ch in 'A'..'Z' || ch in '0'..'9' || ch == '_' || ch == ':' || ch == '-'
 
+    /** Decodes the named and numeric (`&#10;`, `&#x0A;`) XML entities in one pass; unknown entities are kept as they are. */
     private fun unescapeXml(str: String): String {
-        val named = str.replace("&quot;", "\"")
-            .replace("&apos;", "'")
-            .replace("&lt;", "<")
-            .replace("&gt;", ">")
-            .replace("&amp;", "&")
+        var amp = str.indexOf('&')
+        if (amp < 0) return str
+        val sb = StringBuilder(str.length)
+        var copied = 0
+        while (amp >= 0) {
+            val semicolon = str.indexOf(';', amp + 1)
+            if (semicolon < 0) break
+            val decoded = decodeXmlEntity(str.substring(amp + 1, semicolon))
+            if (decoded != null) {
+                sb.append(str, copied, amp).append(decoded)
+                copied = semicolon + 1
+                amp = str.indexOf('&', copied)
+            } else {
+                amp = str.indexOf('&', amp + 1)
+            }
+        }
+        sb.append(str, copied, str.length)
+        return sb.toString()
+    }
 
-        return numericXmlEntityRegex.replace(named) { matchResult ->
-            val rawValue = matchResult.groupValues[1]
-            try {
-                val codePoint = if (rawValue.startsWith("x", ignoreCase = true)) {
-                    rawValue.substring(1).toInt(16)
-                } else {
-                    rawValue.toInt(10)
+    private fun decodeXmlEntity(name: String): String? = when (name) {
+        "quot" -> "\""
+        "apos" -> "'"
+        "lt" -> "<"
+        "gt" -> ">"
+        "amp" -> "&"
+        else -> {
+            val codePoint = when {
+                name.length > 2 && name[0] == '#' && (name[1] == 'x' || name[1] == 'X') -> name.substring(2).toIntOrNull(16)
+                name.length > 1 && name[0] == '#' && name.substring(1).all { it in '0'..'9' } -> name.substring(1).toIntOrNull()
+                else -> null
+            }
+            when {
+                codePoint == null || codePoint < 0 || codePoint > 0x10FFFF -> null
+                codePoint < 0x10000 -> codePoint.toChar().toString()
+                else -> {
+                    val offset = codePoint - 0x10000
+                    charArrayOf((0xD800 + (offset shr 10)).toChar(), (0xDC00 + (offset and 0x3FF)).toChar()).concatToString()
                 }
-                codePoint.toChar().toString()
-            } catch (_: Exception) {
-                matchResult.value
             }
         }
     }
+
+    private val isoDateRegex = Regex("""^(\d{4})-(\d{2})-(\d{2})""")
 
     fun parseCreatedTimestamp(raw: String): Long? {
         val clean = raw.trim()
@@ -258,8 +410,7 @@ object SudokuImportExport {
             return if (num < 10_000_000_000L) num * 1000L else num
         }
 
-        val isoRegex = Regex("""^(\d{4})-(\d{2})-(\d{2})""")
-        val match = isoRegex.find(clean)
+        val match = isoDateRegex.find(clean)
         if (match != null) {
             val year = match.groupValues[1].toIntOrNull() ?: return null
             val month = match.groupValues[2].toIntOrNull() ?: return null
@@ -299,7 +450,7 @@ object SudokuImportExport {
         val orig = if (!originalValues.isNullOrBlank() && originalValues.length >= 81) {
             originalValues
         } else {
-            try {
+            originalValuesFromCellsData(cellsData) ?: try {
                 val (deserializedBoard, _) = SudokuBoard.deserialize(cellsData, false)
                 deserializedBoard.originalValues
             } catch (_: Exception) {
@@ -334,6 +485,48 @@ object SudokuImportExport {
             ratingStrategies = attrs["rating_strategies"],
             ratingVersion = attrs["rating_version"]?.toIntOrNull() ?: 0
         )
+    }
+
+    /**
+     * Reads the starting clues straight from version 4 or 5 cell data (the formats the app exports), without
+     * building a [SudokuBoard]: large imports parse every game once to count it and once to import it.
+     * Gives the same result as `SudokuBoard.deserialize(cellsData, false).first.originalValues`, or null for
+     * any other format or anything unexpected, so the caller can fall back to the full deserialization.
+     */
+    internal fun originalValuesFromCellsData(cellsData: String): String? {
+        val header = "version: "
+        if (!cellsData.startsWith(header)) return null
+        val headerEnd = cellsData.indexOf('\n')
+        if (headerEnd < 0) return null
+        val fieldsPerCell = when (cellsData.substring(header.length, headerEnd).trim()) {
+            "4" -> 4 // value|primary marks|secondary marks|editable|
+            "5" -> 5 // value|primary marks|secondary marks|color|editable|
+            else -> return null
+        }
+        val result = StringBuilder(81)
+        var pos = headerEnd + 1
+        repeat(81) {
+            val value = cellsData.getOrNull(pos) ?: return null
+            if (value !in '0'..'9' || cellsData.getOrNull(pos + 1) != '|') return null
+            pos += 2
+            repeat(fieldsPerCell - 2) {
+                val end = cellsData.indexOf('|', pos)
+                if (end < 0) return null
+                for (i in pos until end) if (cellsData[i] == '\n') return null
+                pos = end + 1
+            }
+            val editable = cellsData.getOrNull(pos) ?: return null
+            if (editable != '0' && editable != '1') return null
+            pos++
+            if (pos < cellsData.length) {
+                if (cellsData[pos] != '|') return null
+                pos++
+            }
+            result.append(if (editable == '1') '0' else value)
+        }
+        // Anything after the 81st cell is ignored by the full deserialization only when it is on a later line.
+        if (pos < cellsData.length && cellsData[pos] != '\n') return null
+        return result.toString()
     }
 
     internal fun parseSuid(encoded: String): ParsedPuzzle? {
@@ -377,21 +570,20 @@ object SudokuImportExport {
         return null
     }
 
-    private fun parsePlainTextOrSdm(text: String): List<ParsedPuzzle> {
-        val results = mutableListOf<ParsedPuzzle>()
-        var lineIndex = 0
+    /** Parses plain text / SDM input line by line, numbering the puzzles found across all lines. */
+    private class PlainTextLineParser {
+        private var lineIndex = 0
 
-        text.lineSequence().forEach { line ->
+        fun parseLine(line: String): ParsedPuzzle? {
             val clean = line.trim()
-            if (clean.isEmpty()) return@forEach
+            if (clean.isEmpty()) return null
 
             if (clean.startsWith("SUID:", ignoreCase = true)) {
                 val encoded = clean.substring(5).trim()
                 val decoded = parseSuid(encoded)
                 if (decoded != null) {
                     lineIndex++
-                    results.add(decoded)
-                    return@forEach
+                    return decoded
                 }
             }
 
@@ -399,23 +591,19 @@ object SudokuImportExport {
                 val decoded = parseSuid(clean)
                 if (decoded != null) {
                     lineIndex++
-                    results.add(decoded)
-                    return@forEach
+                    return decoded
                 }
             }
 
-            if (clean.length < 81) return@forEach
+            if (clean.length < 81) return null
 
             // 1. Direct 81-char SDM check (fast path)
             if (clean.length == 81 && isValid81(clean)) {
                 lineIndex++
-                results.add(
-                    ParsedPuzzle(
-                        originalValues = clean.replace('.', '0'),
-                        userNote = "#$lineIndex"
-                    )
+                return ParsedPuzzle(
+                    originalValues = clean.replace('.', '0'),
+                    userNote = "#$lineIndex"
                 )
-                return@forEach
             }
 
             // 2. Whitespace-separated tokens (SEPB: "<hash> <81-digits> <rating>", or SDM with index)
@@ -443,28 +631,21 @@ object SudokuImportExport {
 
             if (puzzleStr != null) {
                 lineIndex++
-                results.add(
-                    ParsedPuzzle(
-                        originalValues = puzzleStr,
-                        userNote = note ?: "#$lineIndex",
-                        ratingValue = ratingVal
-                    )
+                return ParsedPuzzle(
+                    originalValues = puzzleStr,
+                    userNote = note ?: "#$lineIndex",
+                    ratingValue = ratingVal
                 )
-            } else {
-                // 3. Fallback: search for 81 contiguous puzzle characters
-                val extracted = findContiguous81(clean)
-                if (extracted != null) {
-                    lineIndex++
-                    results.add(
-                        ParsedPuzzle(
-                            originalValues = extracted.replace('.', '0'),
-                            userNote = "#$lineIndex"
-                        )
-                    )
-                }
             }
+
+            // 3. Fallback: search for 81 contiguous puzzle characters
+            val extracted = findContiguous81(clean) ?: return null
+            lineIndex++
+            return ParsedPuzzle(
+                originalValues = extracted.replace('.', '0'),
+                userNote = "#$lineIndex"
+            )
         }
-        return results
     }
 
     /**
@@ -544,7 +725,7 @@ object SudokuImportExport {
             .append("""" cells_data="""")
         appendXmlEscaped(out, game.serializeBoardForExport())
         out.append("""" command_stack="""")
-        appendXmlEscaped(out, game.commandStack.serialize())
+        appendXmlEscaped(out, game.serializeCommandStackForExport())
         out.append("""" user_note="""")
         appendXmlEscaped(out, game.userNote)
         out.append("""" rating_version="""").append(game.ratingVersion.toString())

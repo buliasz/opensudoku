@@ -221,8 +221,15 @@ class SudokuGame {
 				}
 				return
 			}
-			out.append(SudokuBoard.deserialize(data, false).first.serialize())
-			return
+			val converted = try {
+				SudokuBoard.deserialize(data, false).first.serialize()
+			} catch (_: Exception) {
+				null
+			}
+			if (converted != null) {
+				out.append(converted)
+				return
+			}
 		}
 		val tempBoard = boardProvider?.invoke()?.first ?: SudokuBoard.createEmpty(false)
 		out.append(tempBoard.serialize())
@@ -242,6 +249,27 @@ class SudokuGame {
 		}
 		return buildString(10 + 81 * 10) {
 			appendSerializedBoardForExport(this)
+		}
+	}
+
+	/**
+	 * Returns the serialized command stack for XML export without materializing a full
+	 * [SudokuBoard] and [CommandStack] when the stored data is already in the current format.
+	 * A stack that cannot be read is exported empty, like when the puzzle is opened.
+	 */
+	fun serializeCommandStackForExport(): String {
+		_commandStack?.let { return it.serialize() }
+		val raw = serializedCommandStack
+		if (raw.isNullOrEmpty()) return ""
+		// The stack format follows the board data version, so it may be copied verbatim
+		// only when the board data is exported verbatim too.
+		if (rawCellsData?.startsWith("version: ${SudokuBoard.CURRENT_DATA_VERSION}\n") == true) {
+			return raw
+		}
+		return try {
+			commandStack.serialize()
+		} catch (_: Exception) {
+			""
 		}
 	}
 

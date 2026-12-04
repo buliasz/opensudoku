@@ -82,6 +82,23 @@ interface SudokuRepository {
         importStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
         onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)? = null,
         isCancelled: () -> Boolean = { false }
+    ): ImportResult = importPuzzles(
+        source = org.moire.opensudoku.game.io.ListPuzzleImportSource(puzzles),
+        targetFolderId = targetFolderId,
+        targetFolderName = targetFolderName,
+        importStrategy = importStrategy,
+        onProgress = onProgress,
+        isCancelled = isCancelled
+    )
+
+    /** Imports the puzzles of [source] in chunks, so a large file never has to be held in memory as a whole. */
+    fun importPuzzles(
+        source: org.moire.opensudoku.game.io.PuzzleImportSource,
+        targetFolderId: Long = 0L,
+        targetFolderName: String? = null,
+        importStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
+        onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)? = null,
+        isCancelled: () -> Boolean = { false }
     ): ImportResult
 }
 

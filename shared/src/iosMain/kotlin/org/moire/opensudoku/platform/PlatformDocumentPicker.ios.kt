@@ -13,14 +13,13 @@ package org.moire.opensudoku.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import kotlinx.cinterop.BetaInteropApi
-import kotlinx.cinterop.ExperimentalForeignApi
-import platform.Foundation.NSData
-import platform.Foundation.NSString
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.moire.opensudoku.game.io.ImportFile
 import platform.Foundation.NSURL
-import platform.Foundation.NSUTF8StringEncoding
-import platform.Foundation.dataWithContentsOfURL
-import platform.Foundation.create
 import platform.UIKit.UIApplication
 import platform.UIKit.UIDocumentPickerDelegateProtocol
 import platform.UIKit.UIDocumentPickerViewController
@@ -30,34 +29,34 @@ import platform.UniformTypeIdentifiers.UTType
 import platform.darwin.NSObject
 
 private class DocumentPickerDelegate(
-    private val onFileRead: (String?, String) -> Unit
+    private val onCopying: () -> Unit,
+    private val onFilePicked: (ImportFile?) -> Unit
 ) : NSObject(), UIDocumentPickerDelegateProtocol {
 
     override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) {
         val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL ?: return
-        readFileFromUrl(url)
+        copyFileFromUrl(url)
     }
 
     override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentAtURL: NSURL) {
-        readFileFromUrl(didPickDocumentAtURL)
+        copyFileFromUrl(didPickDocumentAtURL)
     }
 
-    @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-    private fun readFileFromUrl(url: NSURL) {
-        val hasAccess = url.startAccessingSecurityScopedResource()
-        try {
-            val fileName = url.lastPathComponent
-            val data = NSData.dataWithContentsOfURL(url)
-            if (data != null) {
-                val nsString = NSString.create(data = data, encoding = NSUTF8StringEncoding)
-                if (nsString != null) {
-                    onFileRead(fileName, nsString.toString())
+    private fun copyFileFromUrl(url: NSURL) {
+        onCopying()
+        @OptIn(DelicateCoroutinesApi::class)
+        GlobalScope.launch(Dispatchers.Main) {
+            val file = withContext(Dispatchers.Default) {
+                val hasAccess = url.startAccessingSecurityScopedResource()
+                try {
+                    copyUrlToImportCache(url, PICKED_IMPORT_CACHE_NAME, url.lastPathComponent)
+                } finally {
+                    if (hasAccess) {
+                        url.stopAccessingSecurityScopedResource()
+                    }
                 }
             }
-        } finally {
-            if (hasAccess) {
-                url.stopAccessingSecurityScopedResource()
-            }
+            onFilePicked(file)
         }
     }
 }
@@ -65,8 +64,8 @@ private class DocumentPickerDelegate(
 class IosPlatformDocumentPicker : PlatformDocumentPicker {
     private var activeDelegate: DocumentPickerDelegate? = null
 
-    override fun pickDocument(onFileRead: (fileName: String?, content: String) -> Unit) {
-        val delegate = DocumentPickerDelegate(onFileRead)
+    override fun pickDocument(onCopying: () -> Unit, onFilePicked: (ImportFile?) -> Unit) {
+        val delegate = DocumentPickerDelegate(onCopying, onFilePicked)
         activeDelegate = delegate
 
         val supportedTypes = buildList {
