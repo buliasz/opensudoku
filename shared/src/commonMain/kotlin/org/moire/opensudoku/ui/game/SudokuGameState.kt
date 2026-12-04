@@ -341,6 +341,10 @@ class SudokuGameState(
                     if (cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
                         editMode = SudokuEditMode.VALUE
                     }
+                    if (cell.value != 0 && sameValueHighlightMode != SameValueHighlightMode.NONE) {
+                        clearHintHighlights()
+                        selectedKeypadDigit = cell.value
+                    }
                     showPopupDial = true
                 } else if (cell.value != 0) {
                     clearHintHighlights()
