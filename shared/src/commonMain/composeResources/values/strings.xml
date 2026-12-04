@@ -720,9 +720,6 @@
     <string name="secondary_pencil_marks_disabled">Secondary pencil marks disabled (single marks only)</string>
     <string name="secondary_marks_positional_summary">Place secondary pencil marks in predefined positions along the cell edges</string>
     <string name="secondary_marks_corners_first_summary">Fill the corners first, then move toward the center</string>
-    <string name="input_mode_select_on">Select on</string>
-    <string name="input_mode_insert_on">Insert on</string>
-    <string name="input_mode_pop_up_on">Pop-up on</string>
     <string name="gameplay_highlighting">Gameplay &amp; Highlighting</string>
     <string name="difficulty_rating_details">Difficulty Rating Details</string>
     <string name="rating_score">Rating Score</string>
@@ -751,7 +748,6 @@
     <string name="dismiss">Dismiss</string>
     <string name="exporting_puzzles">Exporting Puzzles</string>
     <string name="preparing_export_file_please_wait">Preparing export file, please wait…</string>
-    <string name="cell_tap">cell tap</string>
     <string name="select_primary_base_theme">Select Primary Base Theme</string>
     <string name="provides_fallback_colors_and_overall_styling_for_unspecified_elements">Provides fallback colors and overall styling for unspecified elements.</string>
     <string name="cell_background_colors">Cell Background Colors</string>
@@ -890,10 +886,10 @@
     <string name="delete_puzzle_2">Delete Puzzle</string>
     <string name="with_mistakes_2">With Mistakes</string>
     <string name="with_hints_2">With Hints</string>
-    <string name="bart_uliasz">Bart Uliasz</string>
-    <string name="oscar_garcia_amor_roman_masek">Óscar García Amor&#10;Roman Mašek</string>
-    <string name="rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel">Rainer Popella&#10;Nik Clayton&#10;Sergey Pimanov&#10;TacoTheDank&#10;steve3424&#10;Chris Lane&#10;Justin Nordin&#10;Jesus Fuentes&#10;Daniel&#10;Роман</string>
-    <string name="andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t">Andreas Pettersson&#10;AndyRn.t.me&#10;anenasa&#10;Bart Uliasz&#10;bebehei&#10;bittin&#10;ceskyDJ&#10;Christian Weiske (cweiske)&#10;Claudio Strizzolo&#10;cyclingcat&#10;Diego Pierotto&#10;Dragos Miron&#10;Dream X&#10;E2EEAES256&#10;Erik Dorner&#10;Ettore Atalan&#10;fabpolli&#10;gallegonovato&#10;Gokay Can Kayki&#10;guy-teube&#10;hamburger2048&#10;Jens Persson&#10;Joan Montané&#10;Joaquim Pedroto Costa&#10;Joonas Reinholm&#10;José M.&#10;kaajjo&#10;kevinshq&#10;Laur&#10;Libor Rejč&#10;Luan M. D. Lima&#10;Lula Bye&#10;madcrow&#10;Maksim_220 Кабанов&#10;Manuel Tassi&#10;Martin Helff&#10;Martin Sobola&#10;Michalis&#10;michte&#10;Muha Aliss&#10;Nico&#10;ONE (LonelyChinaDay)&#10;Oğuz Ersen&#10;Paulo Schopf&#10;Poesty Li&#10;Porrumentzio&#10;Rainer Popella&#10;RainSlide&#10;ssantos&#10;Stankendesokies&#10;Stunkymonkey&#10;tetify&#10;Tubix&#10;Vit Hnilica&#10;Xavier FORESTIER&#10;Yurt Page&#10;zatrit&#10;Óscar García Amor&#10;Ștefan Zaharia&#10;தமிழ்நேரம் (anishprabu.t)&#10;大王叫我来巡山</string>
+    <string name="bart_uliasz" translatable="false">Bart Uliasz</string>
+    <string name="oscar_garcia_amor_roman_masek" translatable="false">Óscar García Amor&#10;Roman Mašek</string>
+    <string name="rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel" translatable="false">Rainer Popella&#10;Nik Clayton&#10;Sergey Pimanov&#10;TacoTheDank&#10;steve3424&#10;Chris Lane&#10;Justin Nordin&#10;Jesus Fuentes&#10;Daniel&#10;Роман</string>
+    <string name="andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t" translatable="false">Andreas Pettersson&#10;AndyRn.t.me&#10;anenasa&#10;Bart Uliasz&#10;bebehei&#10;bittin&#10;ceskyDJ&#10;Christian Weiske (cweiske)&#10;Claudio Strizzolo&#10;cyclingcat&#10;Diego Pierotto&#10;Dragos Miron&#10;Dream X&#10;E2EEAES256&#10;Erik Dorner&#10;Ettore Atalan&#10;fabpolli&#10;gallegonovato&#10;Gokay Can Kayki&#10;guy-teube&#10;hamburger2048&#10;Jens Persson&#10;Joan Montané&#10;Joaquim Pedroto Costa&#10;Joonas Reinholm&#10;José M.&#10;kaajjo&#10;kevinshq&#10;Laur&#10;Libor Rejč&#10;Luan M. D. Lima&#10;Lula Bye&#10;madcrow&#10;Maksim_220 Кабанов&#10;Manuel Tassi&#10;Martin Helff&#10;Martin Sobola&#10;Michalis&#10;michte&#10;Muha Aliss&#10;Nico&#10;ONE (LonelyChinaDay)&#10;Oğuz Ersen&#10;Paulo Schopf&#10;Poesty Li&#10;Porrumentzio&#10;Rainer Popella&#10;RainSlide&#10;ssantos&#10;Stankendesokies&#10;Stunkymonkey&#10;tetify&#10;Tubix&#10;Vit Hnilica&#10;Xavier FORESTIER&#10;Yurt Page&#10;zatrit&#10;Óscar García Amor&#10;Ștefan Zaharia&#10;தமிழ்நேரம் (anishprabu.t)&#10;大王叫我来巡山</string>
     <string name="licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0">Licensed under the GNU General Public License v3.0 (GPL-3.0).</string>
     <string name="features">Features</string>
     <string name="contributors_2">Contributors</string>
@@ -946,7 +942,7 @@
     <string name="values_only_2">Values Only</string>
     <string name="values_and_pencil_marks">Values and&#10;Pencil Marks</string>
     <string name="whole_cells_2">Whole Cells</string>
-    <string name="abc">ABC</string>
+    <string name="abc" translatable="false">ABC</string>
     <string name="cell_first">Cell-First</string>
     <string name="digit_first">Digit-First</string>
     <string name="popup_2">Popup</string>
@@ -1092,15 +1088,15 @@
     <string name="puzzle_in_progress_solver">In Progress (Solver) ⚡</string>
     <string name="puzzle_paused_status">Paused ⏸</string>
     <string name="puzzle_in_progress_status">In Progress</string>
-    <string name="rating_level_value">%1$s (%2$d)</string>
+    <string name="rating_level_value" translatable="false">%1$s (%2$d)</string>
     <string name="strategies_required_steps">Strategies Required (%1$d steps):</string>
     <string name="no_valid_solution_resolved">No valid solution could be resolved.</string>
     <string name="new_folder">New Folder</string>
     <string name="folder_number">Folder #%1$d</string>
     <string name="selected_file">Selected file</string>
     <string name="file_size_label">Size: %1$s</string>
-    <string name="file_size_megabytes">%1$d MB</string>
-    <string name="file_size_kilobytes">%1$d KB</string>
+    <string name="file_size_megabytes" translatable="false">%1$d MB</string>
+    <string name="file_size_kilobytes" translatable="false">%1$d KB</string>
     <plurals name="found_puzzles_count">
         <item quantity="one">Found: 1 puzzle</item>
         <item quantity="other">Found: %1$d puzzles</item>
