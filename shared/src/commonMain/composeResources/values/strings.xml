@@ -245,8 +245,6 @@
     <string name="ok">OK</string>
     <string name="show_number_totals">Show Number Totals</string>
     <string name="show_number_totals_summary">Displays count of each number placed on the keyboard.</string>
-    <string name="enable_double_marks">Double Pencil Marks</string>
-    <string name="enable_double_marks_summary">Enables two types of pencil marks: Central (as primary) and a secondary (Corner or Positional).</string>
     <string name="fill_in_valid_marks_summary">“Fill in valid primary marks” menu item will fill only the valid values into the primary pencil marks.</string>
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
@@ -628,7 +626,6 @@
     <string name="error_could_not_find_puzzle_in_database">Error: Could not find puzzle in the database.</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
-    <string name="app_features">Features:\n\t- Without ads\n\t- Puzzles can be downloaded from web, entered by hand or generated on the project's homepage\n\t- Game stats (time spent, mistakes)\n\t- Next step hints with multiple strategies suggestions\n\t- Import to and export from a file\n\t- Visual themes including custom theme editor\n\t- Several input modes (finger-friendly numpad, popup, keyboard etc.)\n\t- Double pencil marks\n…and much more.</string>
     <string name="changes_in_v4_3">- New "Empty Rectangle" "Hint" strategy [Rainer Popella]\n- New translation to Finnish! [Joonas Reinholm]\n- New translation to Tamil! [தமிழ்நேரம் (anishprabu.t)]\n- New alert when player starts playing an unsolvable puzzle [Bart Uliasz]\n- Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n- Puzzle Editor fixes [Bart Uliasz]:\n\t- Fixed multiple puzzles crated on a new puzzle Save option usage\n\t- Fixed custom theme not being used in editor (Issue #107)\n\t- Fixed inconsistency in Save dialogs (Issue #127)\n- Fixed behaviour when user inputs current cell value (Issue #125) [Bart Uliasz]\n- Fixed physical keyboard value input did not enable highlighting of similar values [Bart Uliasz]\n- Fixed error on some devices that don't support ToneGenerator correctly [Bart Uliasz]\n- Solver fixes [Bart Uliasz]\n- Application responsiveness improved [Bart Uliasz]\n- Updated "About" and "What's new" dialogs [Bart Uliasz]\n- Settings UI improvements [Bart Uliasz]\n- Code refactors [Bart Uliasz, Rainer Popella]\n- Translations updates [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- New "Hint" strategies: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 1-, 2, 3, 4, 5, 6 and 7, Chute Remote Pair [Rainer Popella]\n- Existing "Hint" strategies improvements [Rainer Popella] \n- New "Play random unsolved puzzle" button if there's no resume [ReisMiner]\n- New SUID (Sudoku Unique ID) to identify any valid puzzle. You can copy it to clipboard (long-press puzzle to copy from list) and paste (within a folder or in the built-in puzzle editor) [Bart Uliasz]\n- New translation to Romanian! [Dragos Miron]\n- UI updates [Bart Uliasz]\n- Removed unnecessary cell deselection on digit press in Insert On Tap mode [Bart Uliasz]\n- New title screen menu option to save debug Logs [Bart Uliasz]\n- Bugfixes and improvements [Bart Uliasz, ILikeYourHat]\n- Translations updates [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Puzzle difficulty rating function introduced [Rainer Popella]\n- Themes functionality reimplemented [Bart Uliasz]\n- Reworked pencil marks look and behaviour [Bart Uliasz]\n- New "Hint" strategies (Simple Coloring Type 1 and 2, X-Chain, XY-Chain) [Rainer Popella]\n- Existing "Hint" strategies improvements [Rainer Popella]\n- Hint usage added to puzzle stats [Bart Uliasz, Rainer Popella]\n- Added option to choose filters when random puzzle button is clicked [Bart Uliasz]\n- Visual keyboard improvements and fixes [Bart Uliasz]\n- Lots of bugfixes and improvements [Bart Uliasz, Rainer Popella]\n- New translation to Arabic! [E2EEAES256]\n- New translation to Galician! [José M.]\n- Translations updates [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -662,8 +659,6 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="single_pencil_marks">Single pencil marks</string>
-    <string name="double_pencil_marks_with_corner">Double marks, secondary in corners</string>
-    <string name="double_pencil_marks_with_positional">Double marks, secondary positional</string>
     <string name="font_latin_numbers" translatable="false">123456789</string>
     <string name="font_alphabet" translatable="false">ABCDEFGHI</string>
     <string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
@@ -756,7 +751,6 @@
     <string name="paste_puzzle_data_here">Paste puzzle data here...</string>
     <string name="paste">Paste</string>
     <string name="target_folder">Target Folder</string>
-    <string name="create_new_folder_2">Create New Folder&gt;</string>
     <string name="change_file">Change File</string>
     <string name="select_file">Select File</string>
     <string name="analyzing_puzzles">Analyzing puzzles...</string>

@@ -58,7 +58,6 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
-import opensudoku.shared.generated.resources.create_new_folder_2
 import opensudoku.shared.generated.resources.create_new_folder_option
 import opensudoku.shared.generated.resources.target_folder
 import opensudoku.shared.generated.resources.folder_number
@@ -212,7 +211,7 @@ fun SelectTargetFolderDialog(
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "<" + stringResource(Res.string.create_new_folder_2),
+                                    text = "<${stringResource(Res.string.create_new_folder_option)}>",
                                     fontWeight = FontWeight.Bold,
                                     color = colors.activeModeBackground
                                 )

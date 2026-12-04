@@ -175,8 +175,6 @@
     <string name="ok">Aceptar</string>
     <string name="show_number_totals">Mostrar o reconto de números</string>
     <string name="show_number_totals_summary">Mostra no teclado cantas veces se colocou cada número.</string>
-    <string name="enable_double_marks">Marcas do lapis secundarias</string>
-    <string name="enable_double_marks_summary">Activa dous tipos de marcas do lapis: centrais (primarias) e secundarias (nas esquinas ou posicionais).</string>
     <string name="fill_in_valid_marks_summary">A opción do menú "Encher as marcas primarias válidas" enche as marcas do lapis primarias só cos valores válidos.</string>
     <string name="set_checkpoint">Fixar punto de control</string>
     <string name="undo_to_checkpoint">Desfacer ata o punto de control</string>
@@ -526,7 +524,6 @@
     <string name="error_could_not_find_puzzle_in_database">Erro: non se atopou a partida na base de datos.</string>
     <string name="home_page_label">Páxina web</string>
     <string name="short_app_description">Open Sudoku é un xogo de Sudoku de código aberto.</string>
-    <string name="app_features">Características:\n\t- Sen anuncios\n\t- As partidas pódense descargar da web, introducir a man ou xerar na páxina web do proxecto\n\t- Estatísticas de xogo (tempo empregado, erros)\n\t- Axudas para o seguinte paso con suxestións de varias estratexias\n\t- Importación e exportación a ficheiro\n\t- Temas visuais, incluído un editor de temas personalizados\n\t- Varios modos de entrada (teclado numérico cómodo para os dedos, emerxente, teclado, etc.)\n\t- Marcas do lapis primarias e secundarias\n…e moito máis.</string>
     <string name="changes_in_v4_3">- Nova estratexia de "Axuda": "Rectángulo baleiro" [Rainer Popella]\n- Nova tradución ao finés! [Joonas Reinholm]\n- Nova tradución ao támil! [தமிழ்நேரம் (anishprabu.t)]\n- Novo aviso cando se comeza a xogar unha partida sen solución [Bart Uliasz]\n- Corrixidos problemas coa rotación da pantalla de importación/exportación e coa cancelación co botón de volver [Bart Uliasz]\n- Correccións no editor de partidas [Bart Uliasz]:\n\t- Corrixida a creación de varias partidas ao usar a opción Gardar nunha partida nova\n\t- Corrixido o tema personalizado que non se usaba no editor (Issue #107)\n\t- Corrixida a inconsistencia nos diálogos de Gardar (Issue #127)\n- Corrixido o comportamento cando se introduce o valor actual da cela (Issue #125) [Bart Uliasz]\n- Corrixido que a introdución de valores co teclado físico non activaba o destacado dos valores iguais [Bart Uliasz]\n- Corrixido un erro nalgúns dispositivos que non admiten correctamente ToneGenerator [Bart Uliasz]\n- Correccións no solucionador [Bart Uliasz]\n- Mellorada a capacidade de resposta da aplicación [Bart Uliasz]\n- Actualizados os diálogos "Sobre" e "Novidades" [Bart Uliasz]\n- Melloras na interface da configuración [Bart Uliasz]\n- Refactorizacións do código [Bart Uliasz, Rainer Popella]\n- Actualizacións das traducións [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Novas estratexias de "Axuda": Parella remota, B.U.G. (Bi-value Universal Grave), Rectángulo único tipos 1, 1-, 2, 3, 4, 5, 6 e 7, Parella remota na banda [Rainer Popella]\n- Melloras nas estratexias de "Axuda" existentes [Rainer Popella] \n- Novo botón "Xogar unha partida sen resolver ao chou" se non hai ningunha para continuar [ReisMiner]\n- Novo SUID (identificador único do Sudoku) para identificar calquera partida válida. Podes copialo no portapapeis (mantén premida a partida na lista para copiala) e pegalo (nun cartafol ou no editor de partidas integrado) [Bart Uliasz]\n- Nova tradución ao romanés! [Dragos Miron]\n- Actualizacións da interface [Bart Uliasz]\n- Eliminada a deselección innecesaria da cela ao premer un díxito no modo Inserir ao tocar [Bart Uliasz]\n- Nova opción no menú da pantalla de título para gardar os rexistros de depuración [Bart Uliasz]\n- Correccións e melloras [Bart Uliasz, ILikeYourHat]\n- Actualizacións das traducións [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Introducida a función de cualificación da dificultade das partidas [Rainer Popella]\n- Reimplementada a función dos temas [Bart Uliasz]\n- Renovados o aspecto e o comportamento das marcas do lapis [Bart Uliasz]\n- Novas estratexias de "Axuda" (Coloración simple tipos 1 e 2, Cadea X, Cadea XY) [Rainer Popella]\n- Melloras nas estratexias de "Axuda" existentes [Rainer Popella]\n- Engadido o uso de axudas ás estatísticas da partida [Bart Uliasz, Rainer Popella]\n- Engadida a opción de escoller filtros ao premer o botón de partida ao chou [Bart Uliasz]\n- Melloras e correccións no teclado visual [Bart Uliasz]\n- Moitas correccións e melloras [Bart Uliasz, Rainer Popella]\n- Nova tradución ao árabe! [E2EEAES256]\n- Nova tradución ao galego! [José M.]\n- Actualizacións das traducións [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -559,8 +556,6 @@
     <string name="yes">Si</string>
     <string name="no">Non</string>
     <string name="single_pencil_marks">Marcas do lapis simples</string>
-    <string name="double_pencil_marks_with_corner">Marcas secundarias nas esquinas</string>
-    <string name="double_pencil_marks_with_positional">Marcas secundarias posicionais</string>
     <string name="cell_coloring">Coloración de celas</string>
     <string name="background_colors_title">Modificar as cores para colorear celas</string>
     <string name="enable_background_colors">Activar a coloración de celas</string>
@@ -645,7 +640,6 @@
     <string name="paste_puzzle_data_here">Pega aquí os datos da partida...</string>
     <string name="paste">Pegar</string>
     <string name="target_folder">Cartafol de destino</string>
-    <string name="create_new_folder_2">Crear un cartafol novo&gt;</string>
     <string name="change_file">Cambiar ficheiro</string>
     <string name="select_file">Seleccionar ficheiro</string>
     <string name="analyzing_puzzles">Analizando as partidas...</string>

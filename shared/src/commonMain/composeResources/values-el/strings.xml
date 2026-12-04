@@ -125,8 +125,6 @@
     <string name="what_is_new">Τελευταίες αλλαγές</string>
     <string name="show_number_totals">Εμφάνιση συνόλων</string>
     <string name="show_number_totals_summary">Δείχνει πόσες φορές έχει πληκτρολογηθεί κάθε αριθμός στο πληκτρολόγιο.</string>
-    <string name="enable_double_marks">Διπλά σημάδια μολυβιού</string>
-    <string name="enable_double_marks_summary">Επιτρέπει δύο τύπους σήμανσης με μολύβι: Κεντρική (ως κύρια) και δευτερεύουσα (Γωνιακή ή Θέσης).</string>
     <string name="set_checkpoint">Ορισμός σημείου ελέγχου</string>
     <string name="undo_to_checkpoint">Επιστροφή στο σημείο ελέγχου</string>
     <string name="undo_to_checkpoint_confirm">Είστε σίγουροι ότι θέλετε να αναιρέσετε όλες τις ενέργειες από το τελευταίο σημείο ελέγχου;</string>
@@ -252,7 +250,6 @@
     <string name="get_more_puzzles_online">Αποκτήστε περισσότερα παζλ στο διαδίκτυο</string>
     <string name="name">Όνομα:</string>
     <string name="highlight_completed_values_summary">Επισημαίνει τα κουμπιά για τους αριθμούς που έχουν ήδη εισαχθεί εννέα φορές. Οι αριθμοί στον πίνακα αναβοσβήνουν επίσης.</string>
-    <string name="double_pencil_marks_with_corner">Διπλές σημειώσεις, δευτερεύουσες στις γωνίες</string>
     <string name="single_pencil_marks">Μονές σημειώσεις μολυβιού</string>
     <string name="ask_me_later">Ρώτα με αργότερα</string>
     <string name="yes">Ναι</string>
@@ -573,7 +570,6 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Αναγκαστική κίνηση ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Αναγκαστικές κινήσεις ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Αδύνατο κελί ➠ το %1$s δεν έχει έγκυρους υποψηφίους</string>
-    <string name="app_features">Χαρακτηριστικά:\n\t- Χωρίς διαφημίσεις\n\t- Τα παζλ μπορούν να ληφθούν από το διαδίκτυο, να εισαχθούν με το χέρι ή να δημιουργηθούν στην αρχική σελίδα του έργου\n\t- Στατιστικά παιχνιδιού (χρόνος, λάθη)\n\t- Υποδείξεις επόμενου βήματος με προτάσεις από πολλές στρατηγικές\n\t- Εισαγωγή από αρχείο και εξαγωγή σε αρχείο\n\t- Οπτικά θέματα, με επεξεργαστή προσαρμοσμένου θέματος\n\t- Διάφοροι τρόποι εισαγωγής (αριθμητικό πληκτρολόγιο φιλικό στην αφή, αναδυόμενο παράθυρο, πληκτρολόγιο κ.λπ.)\n\t- Πρωτεύοντα και δευτερεύοντα σημάδια μολυβιού\n…και πολλά ακόμα.</string>
     <string name="changes_in_v4_3">- Νέα στρατηγική «Υπόδειξης»: Κενό ορθογώνιο [Rainer Popella]\n- Νέα μετάφραση στα φινλανδικά! [Joonas Reinholm]\n- Νέα μετάφραση στα ταμίλ! [தமிழ்நேரம் (anishprabu.t)]\n- Νέα ειδοποίηση όταν ο παίκτης ξεκινά ένα παζλ χωρίς λύση [Bart Uliasz]\n- Διόρθωση προβλημάτων εισαγωγής/εξαγωγής κατά την περιστροφή της οθόνης και την ακύρωση με το κουμπί επιστροφής [Bart Uliasz]\n- Διορθώσεις στον επεξεργαστή παζλ [Bart Uliasz]:\n\t- Διορθώθηκε η δημιουργία πολλαπλών παζλ κατά την αποθήκευση νέου παζλ\n\t- Διορθώθηκε η μη χρήση του προσαρμοσμένου θέματος στον επεξεργαστή (Issue #107)\n\t- Διορθώθηκε η ασυνέπεια στους διαλόγους αποθήκευσης (Issue #127)\n- Διορθώθηκε η συμπεριφορά όταν ο χρήστης εισάγει την τρέχουσα τιμή του κελιού (Issue #125) [Bart Uliasz]\n- Διορθώθηκε η μη ενεργοποίηση της επισήμανσης ίδιων τιμών κατά την εισαγωγή από φυσικό πληκτρολόγιο [Bart Uliasz]\n- Διορθώθηκε σφάλμα σε ορισμένες συσκευές που δεν υποστηρίζουν σωστά το ToneGenerator [Bart Uliasz]\n- Διορθώσεις στον επιλυτή [Bart Uliasz]\n- Βελτιωμένη απόκριση της εφαρμογής [Bart Uliasz]\n- Ενημερωμένοι διάλογοι «Σχετικά» και «Τι νέο υπάρχει» [Bart Uliasz]\n- Βελτιώσεις στη διεπαφή των ρυθμίσεων [Bart Uliasz]\n- Αναδιαμόρφωση κώδικα [Bart Uliasz, Rainer Popella]\n- Ενημερώσεις μεταφράσεων [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Νέες στρατηγικές «Υπόδειξης»: Απομακρυσμένο ζευγάρι, B.U.G. (Bi-value Universal Grave), Μοναδικό ορθογώνιο τύπων 1, 1-, 2, 3, 4, 5, 6 και 7, Απομακρυσμένο ζευγάρι ζώνης [Rainer Popella]\n- Βελτιώσεις στις υπάρχουσες στρατηγικές «Υπόδειξης» [Rainer Popella] \n- Νέο κουμπί «Παιχνίδι με τυχαίο άλυτο παζλ» όταν δεν υπάρχει παζλ για συνέχιση [ReisMiner]\n- Νέο SUID (Μοναδικό Αναγνωριστικό Sudoku) για την αναγνώριση κάθε έγκυρου παζλ. Μπορείτε να το αντιγράψετε στο πρόχειρο (παρατεταμένο πάτημα σε παζλ της λίστας) και να το επικολλήσετε (μέσα σε φάκελο ή στον ενσωματωμένο επεξεργαστή παζλ) [Bart Uliasz]\n- Νέα μετάφραση στα ρουμανικά! [Dragos Miron]\n- Ενημερώσεις διεπαφής [Bart Uliasz]\n- Καταργήθηκε η περιττή αποεπιλογή κελιού κατά το πάτημα ψηφίου στη λειτουργία «Εισαγωγή με πάτημα» [Bart Uliasz]\n- Νέα επιλογή στο μενού της αρχικής οθόνης για αποθήκευση αρχείων καταγραφής σφαλμάτων [Bart Uliasz]\n- Διορθώσεις σφαλμάτων και βελτιώσεις [Bart Uliasz, ILikeYourHat]\n- Ενημερώσεις μεταφράσεων [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Νέα λειτουργία αξιολόγησης δυσκολίας παζλ [Rainer Popella]\n- Νέα υλοποίηση της λειτουργίας θεμάτων [Bart Uliasz]\n- Νέα εμφάνιση και συμπεριφορά των σημαδιών μολυβιού [Bart Uliasz]\n- Νέες στρατηγικές «Υπόδειξης» (Απλός χρωματισμός τύπου 1 και 2, Αλυσίδα X, Αλυσίδα XY) [Rainer Popella]\n- Βελτιώσεις στις υπάρχουσες στρατηγικές «Υπόδειξης» [Rainer Popella]\n- Προστέθηκε η χρήση υποδείξεων στα στατιστικά του παζλ [Bart Uliasz, Rainer Popella]\n- Προστέθηκε επιλογή φίλτρων όταν πατάτε το κουμπί τυχαίου παζλ [Bart Uliasz]\n- Βελτιώσεις και διορθώσεις στο οπτικό πληκτρολόγιο [Bart Uliasz]\n- Πολλές διορθώσεις σφαλμάτων και βελτιώσεις [Bart Uliasz, Rainer Popella]\n- Νέα μετάφραση στα αραβικά! [E2EEAES256]\n- Νέα μετάφραση στα γαλικιανά! [José M.]\n- Ενημερώσεις μεταφράσεων [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -591,7 +587,6 @@
     <string name="in_order_to_create_your_own_puzzle">Για να δημιουργήσετε το δικό σας παζλ, επιλέξτε αυτήν την επιλογή μέσα στον φάκελο στον οποίο θέλετε να αποθηκευτεί το νέο παζλ.</string>
     <string name="given_value_digits">Ψηφία αρχικών τιμών</string>
     <string name="do_you_want_to_restore_the_old_colors">Φαίνεται ότι έχετε αποθηκευμένα παλιά προσαρμοσμένα χρώματα, αλλά δημιουργήσατε και νέα. Θέλετε να αντικαταστήσετε τα νέα με τα χρώματα που είχαν αποθηκευτεί πριν από την έκδοση 4.5.0;</string>
-    <string name="double_pencil_marks_with_positional">Διπλά σημάδια, δευτερεύοντα κατά θέση</string>
     <string name="cell_coloring">Χρωματισμός κελιών</string>
     <string name="background_colors_title">Τροποποίηση χρωμάτων χρωματισμού κελιών</string>
     <string name="enable_background_colors">Ενεργοποίηση χρωματισμού κελιών</string>
@@ -674,7 +669,6 @@
     <string name="paste_puzzle_data_here">Επικολλήστε εδώ τα δεδομένα του παζλ...</string>
     <string name="paste">Επικόλληση</string>
     <string name="target_folder">Φάκελος προορισμού</string>
-    <string name="create_new_folder_2">Δημιουργία νέου φακέλου&gt;</string>
     <string name="change_file">Αλλαγή αρχείου</string>
     <string name="select_file">Επιλογή αρχείου</string>
     <string name="analyzing_puzzles">Ανάλυση παζλ...</string>

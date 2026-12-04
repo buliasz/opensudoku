@@ -133,8 +133,6 @@
     <string name="show_number_totals">Pokaż ilość wprowadzonych</string>
     <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości na klawiaturze ekranowej.</string>
     <string name="what_is_new">Ostatnie zmiany</string>
-    <string name="enable_double_marks">Podwójny zapis ołówka</string>
-    <string name="enable_double_marks_summary">Włącza dwa rodzaje adnotacji: Środkowe (jako główne) i dodatkowe (Narożne lub Pozycyjne).</string>
     <string name="fill_in_valid_marks_summary">Włącza pozycję "Wypełnij poprawnie główne adnotacje" w menu gry która wstawia tylko poprawne wartości do głównych adnotacji.</string>
     <string name="set_checkpoint">Zapisz punkt kontrolny</string>
     <string name="undo_to_checkpoint">Cofnij do punktu kontrolnego</string>
@@ -324,7 +322,6 @@
     <string name="error_could_not_find_puzzle_in_database">Błąd: Nie można znaleźć łamigłówki w bazie danych.</string>
     <string name="hint_strategy_turbot_crane">Turbot - Żuraw</string>
     <string name="homepage_introduction">Więcej informacji (w tym jak zgłosić nowe pomysły lub znaleziony błąd) można znaleźć na stronie domowej projektu:</string>
-    <string name="app_features">Cechy:\n\t- Bez reklam\n\t- Łamigłówki mogą być ściągnięte z internetu, wprowadzone ręcznie lub wygenerowane na stronie projektu\n\t- Statystyki (czas spędzony, liczba pomyłek)\n\t- Podpowiedź następnego kroku (różnorodne strategie)\n\t- Import z i eksport do pliku\n\t- Motywy kolorów (w tym możliwość edycji własnego)\n\t- Różne tryby wprowadzania (łatwe prowadzanie klawiaturą numeryczną, popup, klawiatura fizyczna)\n\t- Podwójne adnotacje\n…i wiele więcej.</string>
     <string name="home_page_label">Strona domowa</string>
     <string name="short_app_description">Open Sudoku jest otwartoźródłową grą Sudoku.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Blok ➠ %1$s ➠ %2$s</string>
@@ -503,8 +500,6 @@
     <string name="yes">Tak</string>
     <string name="no">Nie</string>
     <string name="single_pencil_marks">Pojedyncze adnotacje</string>
-    <string name="double_pencil_marks_with_corner">Podwójne adnotacje, dodatkowe w narożnikach</string>
-    <string name="double_pencil_marks_with_positional">Podwójne adnotacje, dodatkowe pozycyjne</string>
     <string name="hint_strategy_xy_chain">Łańcuch-XY</string>
     <string name="hint_strategy_xy_chain_loop">Zamknięty-Łańcuch-XY</string>
     <string name="hint_strategy_xy_chain_start">⊞ Start ➠ %1$s</string>
@@ -715,7 +710,6 @@
     <string name="paste_puzzle_data_here">Wklej tutaj dane łamigłówki...</string>
     <string name="paste">Wklej</string>
     <string name="target_folder">Katalog docelowy</string>
-    <string name="create_new_folder_2">Utwórz nowy katalog&gt;</string>
     <string name="change_file">Zmień plik</string>
     <string name="select_file">Wybierz plik</string>
     <string name="analyzing_puzzles">Analizowanie łamigłówek...</string>

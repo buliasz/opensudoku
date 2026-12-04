@@ -132,8 +132,6 @@
     <string name="show_number_totals">Mostrar totales</string>
     <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número en el teclado.</string>
     <string name="what_is_new">Últimos cambios</string>
-    <string name="enable_double_marks">Anotaciones dobles</string>
-    <string name="enable_double_marks_summary">Habilita dos tipos de anotaciones: centrales (como anotaciones primarias) y secundarias (esquina o posicional).</string>
     <string name="fill_in_valid_marks_summary">Habilitar el elemento del menú “Autorellenar anotaciones primarias” que permite que las anotaciones primarias se cubran de forma automática solamente con valores válidos.</string>
     <string name="set_checkpoint">Crear punto de control</string>
     <string name="undo_to_checkpoint">Deshacer al punto de control</string>
@@ -322,7 +320,6 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Columna ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_crane">Pez Turbot - Grúa</string>
     <string name="homepage_introduction">Encontrarás más información (incluido cómo comunicar ideas y problemas) en la página de inicio del proyecto:</string>
-    <string name="app_features">Características:\n\t- Sin anuncios\n\t- Los puzles pueden descargarse de la web, introducirse a mano o generarse en la página de inicio del proyecto\n\t- Estadísticas del juego (tiempo empleado, errores)\n\t- Sugerencias para el siguiente paso con múltiples estrategias\n\t- Importación y exportación desde un archivo\n\t- Temas visuales, incluido un editor de temas personalizado\n\t- Varios modos de entrada (teclado numérico, emergente, teclado, etc.)\n\t- Marcas de lápiz dobles\n…y mucho más.</string>
     <string name="home_page_label">Página principal</string>
     <string name="short_app_description">Open Sudoku es un juego de Sudoku de código abierto.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Casilla ➠ %1$s ➠ %2$s</string>
@@ -508,8 +505,6 @@
     <string name="yes">Sí</string>
     <string name="no">No</string>
     <string name="single_pencil_marks">Anotaciones simples</string>
-    <string name="double_pencil_marks_with_corner">Anotaciones dobles, secundarias en las esquinas</string>
-    <string name="double_pencil_marks_with_positional">Anotaciones dobles, posición secundaria</string>
     <string name="rating_puzzle_level">Nivel ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">Puntuación ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Estrategias usadas ➠</string>
@@ -702,7 +697,6 @@
     <string name="paste_puzzle_data_here">Pega aquí los datos del puzle...</string>
     <string name="paste">Pegar</string>
     <string name="target_folder">Carpeta de destino</string>
-    <string name="create_new_folder_2">Crear nueva carpeta&gt;</string>
     <string name="change_file">Cambiar archivo</string>
     <string name="select_file">Seleccionar archivo</string>
     <string name="analyzing_puzzles">Analizando puzles...</string>

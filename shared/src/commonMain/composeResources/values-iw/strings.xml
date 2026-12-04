@@ -171,8 +171,6 @@
     <string name="ok">אישור</string>
     <string name="show_number_totals">הצגת ספירת מספרים</string>
     <string name="show_number_totals_summary">מציג על המקלדת כמה פעמים הוצב כל מספר.</string>
-    <string name="enable_double_marks">סימוני עיפרון משניים</string>
-    <string name="enable_double_marks_summary">מפעיל שני סוגי סימוני עיפרון: מרכזיים (ראשיים) ומשניים (בפינות או לפי מיקום).</string>
     <string name="fill_in_valid_marks_summary">פריט התפריט "מילוי סימונים ראשיים תקינים" ימלא רק ערכים תקינים בסימוני העיפרון הראשיים.</string>
     <string name="set_checkpoint">קביעת נקודת ביקורת</string>
     <string name="undo_to_checkpoint">חזרה לנקודת הביקורת</string>
@@ -535,7 +533,6 @@
     <string name="error_could_not_find_puzzle_in_database">שגיאה: החידה לא נמצאה במסד הנתונים.</string>
     <string name="home_page_label">דף הבית</string>
     <string name="short_app_description">Open Sudoku הוא משחק סודוקו בקוד פתוח.</string>
-    <string name="app_features">תכונות:\n\t- ללא פרסומות\n\t- אפשר להוריד חידות מהרשת, להזין אותן ידנית או ליצור אותן בדף הבית של הפרויקט\n\t- סטטיסטיקות משחק (זמן, טעויות)\n\t- רמזים לצעד הבא עם הצעות ממגוון אסטרטגיות\n\t- ייבוא מקובץ וייצוא לקובץ\n\t- ערכות נושא, כולל עורך ערכת נושא מותאמת אישית\n\t- כמה מצבי קלט (לוח מספרים נוח לאצבעות, חלון קופץ, מקלדת ועוד)\n\t- סימוני עיפרון ראשיים ומשניים\n…ועוד הרבה.</string>
     <string name="changes_in_v4_3">- אסטרטגיית "רמז" חדשה: "מלבן ריק" [Rainer Popella]\n- תרגום חדש לפינית! [Joonas Reinholm]\n- תרגום חדש לטמילית! [தமிழ்நேரம் (anishprabu.t)]\n- התראה חדשה כשהשחקן מתחיל לשחק בחידה שאין לה פתרון [Bart Uliasz]\n- תיקון בעיות סיבוב מסך בייבוא/ייצוא וביטול בכפתור חזרה [Bart Uliasz]\n- תיקונים בעורך החידות [Bart Uliasz]:\n\t- תוקנה יצירת כמה חידות בשימוש באפשרות השמירה של חידה חדשה\n\t- תוקן מצב שבו ערכת הנושא המותאמת אישית לא שימשה בעורך (תקלה #107)\n\t- תוקן חוסר עקביות בחלונות השמירה (תקלה #127)\n- תוקנה ההתנהגות כשהמשתמש מזין את הערך הנוכחי של המשבצת (תקלה #125) [Bart Uliasz]\n- תוקן מצב שבו הזנת ערך ממקלדת פיזית לא הפעילה הדגשה של ערכים זהים [Bart Uliasz]\n- תוקנה שגיאה במכשירים שאינם תומכים כראוי ב־ToneGenerator [Bart Uliasz]\n- תיקונים בפותר [Bart Uliasz]\n- שיפור בתגובתיות האפליקציה [Bart Uliasz]\n- עדכון החלונות "אודות" ו"מה חדש" [Bart Uliasz]\n- שיפורים בממשק ההגדרות [Bart Uliasz]\n- ארגון מחדש של הקוד [Bart Uliasz, Rainer Popella]\n- עדכוני תרגומים [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- אסטרטגיות "רמז" חדשות: זוג מרוחק, B.U.G. (Bi-value Universal Grave), מלבן ייחודי מסוגים 1, 1-, 2, 3, 4, 5, 6 ו־7, זוג מרוחק ברצועה [Rainer Popella]\n- שיפורים באסטרטגיות "רמז" קיימות [Rainer Popella] \n- כפתור חדש "שחק בחידה אקראית שלא נפתרה" כשאין משחק להמשך [ReisMiner]\n- חדש: SUID (מזהה סודוקו ייחודי) לזיהוי כל חידה תקינה. אפשר להעתיק אותו ללוח העריכה (לחיצה ארוכה על חידה ברשימה) ולהדביק אותו (בתוך תיקייה או בעורך החידות המובנה) [Bart Uliasz]\n- תרגום חדש לרומנית! [Dragos Miron]\n- עדכוני ממשק [Bart Uliasz]\n- הוסר ביטול הבחירה המיותר של משבצת בלחיצה על ספרה במצב הכנסה בהקשה [Bart Uliasz]\n- אפשרות חדשה בתפריט מסך הפתיחה לשמירת יומני ניפוי באגים [Bart Uliasz]\n- תיקוני באגים ושיפורים [Bart Uliasz, ILikeYourHat]\n- עדכוני תרגומים [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- נוספה פונקציית דירוג קושי של חידות [Rainer Popella]\n- מימוש מחדש של ערכות הנושא [Bart Uliasz]\n- עיצוב והתנהגות חדשים לסימוני העיפרון [Bart Uliasz]\n- אסטרטגיות "רמז" חדשות (צביעה פשוטה סוג 1 ו־2, שרשרת X, שרשרת XY) [Rainer Popella]\n- שיפורים באסטרטגיות "רמז" קיימות [Rainer Popella]\n- השימוש ברמזים נוסף לסטטיסטיקות החידה [Bart Uliasz, Rainer Popella]\n- נוספה אפשרות לבחור מסננים בלחיצה על כפתור החידה האקראית [Bart Uliasz]\n- שיפורים ותיקונים במקלדת הוויזואלית [Bart Uliasz]\n- המון תיקוני באגים ושיפורים [Bart Uliasz, Rainer Popella]\n- תרגום חדש לערבית! [E2EEAES256]\n- תרגום חדש לגליסית! [José M.]\n- עדכוני תרגומים [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -568,8 +565,6 @@
     <string name="yes">כן</string>
     <string name="no">לא</string>
     <string name="single_pencil_marks">סימוני עיפרון יחידים</string>
-    <string name="double_pencil_marks_with_corner">ראשיים ומשניים, משניים בפינות</string>
-    <string name="double_pencil_marks_with_positional">ראשיים ומשניים, משניים לפי מיקום</string>
     <string name="cell_coloring">צביעת משבצות</string>
     <string name="background_colors_title">שינוי צבעי צביעת המשבצות</string>
     <string name="enable_background_colors">הפעלת צביעת משבצות</string>
@@ -657,7 +652,6 @@
     <string name="paste_puzzle_data_here">כאן מדביקים את נתוני החידה...</string>
     <string name="paste">הדבקה</string>
     <string name="target_folder">תיקיית יעד</string>
-    <string name="create_new_folder_2">יצירת תיקייה חדשה&gt;</string>
     <string name="change_file">החלפת קובץ</string>
     <string name="select_file">בחירת קובץ</string>
     <string name="analyzing_puzzles">מנתח חידות...</string>

@@ -317,8 +317,6 @@
     <string name="view_full_changelog_online">Lihat Catatan Perubahan Lengkap Secara Daring</string>
     <string name="show_number_totals">Tampilkan Jumlah Angka</string>
     <string name="show_number_totals_summary">Menampilkan jumlah setiap angka yang sudah ditempatkan pada keyboard.</string>
-    <string name="enable_double_marks">Tanda Pensil Sekunder</string>
-    <string name="enable_double_marks_summary">Mengaktifkan dua jenis tanda pensil: tengah (primer) dan sekunder (di sudut atau posisional).</string>
     <string name="fill_in_valid_marks_summary">Item menu "Isi tanda primer yang valid" hanya akan mengisi nilai yang valid ke tanda pensil primer.</string>
     <string name="set_checkpoint">Tetapkan titik simpan</string>
     <string name="undo_to_checkpoint">Urungkan ke titik simpan</string>
@@ -586,7 +584,6 @@
     <string name="error_could_not_find_puzzle_in_database">Galat: Puzzle tidak ditemukan di basis data.</string>
     <string name="home_page_label">Halaman beranda</string>
     <string name="short_app_description">Open Sudoku adalah gim Sudoku sumber terbuka.</string>
-    <string name="app_features">Fitur:\n\t- Tanpa iklan\n\t- Puzzle dapat diunduh dari web, dimasukkan secara manual, atau dibuat di halaman beranda proyek\n\t- Statistik permainan (waktu bermain, kesalahan)\n\t- Petunjuk langkah berikutnya dengan saran berbagai strategi\n\t- Impor dan ekspor dari fail\n\t- Tema visual termasuk penyunting tema kustom\n\t- Beberapa mode masukan (keypad angka yang mudah disentuh, pop-up, keyboard, dll.)\n\t- Tanda pensil primer dan sekunder\n…dan masih banyak lagi.</string>
     <string name="changes_in_v4_3">- Strategi "Petunjuk" baru: "Empty Rectangle" [Rainer Popella]\n- Terjemahan baru ke bahasa Finlandia! [Joonas Reinholm]\n- Terjemahan baru ke bahasa Tamil! [தமிழ்நேரம் (anishprabu.t)]\n- Peringatan baru saat pemain mulai memainkan puzzle yang tidak dapat dipecahkan [Bart Uliasz]\n- Perbaikan masalah rotasi layar impor/ekspor dan pembatalan dengan tombol kembali [Bart Uliasz]\n- Perbaikan Penyunting Puzzle [Bart Uliasz]:\n\t- Memperbaiki banyak puzzle yang terbuat saat menggunakan opsi Simpan pada puzzle baru\n\t- Memperbaiki tema kustom yang tidak digunakan di penyunting (Issue #107)\n\t- Memperbaiki ketidakkonsistenan dialog Simpan (Issue #127)\n- Memperbaiki perilaku saat pengguna memasukkan nilai sel saat ini (Issue #125) [Bart Uliasz]\n- Memperbaiki masukan nilai dari keyboard fisik yang tidak mengaktifkan sorotan nilai yang sama [Bart Uliasz]\n- Memperbaiki galat pada beberapa perangkat yang tidak mendukung ToneGenerator dengan benar [Bart Uliasz]\n- Perbaikan pemecah [Bart Uliasz]\n- Responsivitas aplikasi ditingkatkan [Bart Uliasz]\n- Pembaruan dialog "Tentang" dan "Apa yang Baru" [Bart Uliasz]\n- Peningkatan antarmuka Pengaturan [Bart Uliasz]\n- Refaktor kode [Bart Uliasz, Rainer Popella]\n- Pembaruan terjemahan [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Strategi "Petunjuk" baru: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle tipe 1, 1-, 2, 3, 4, 5, 6 dan 7, Chute Remote Pair [Rainer Popella]\n- Peningkatan strategi "Petunjuk" yang ada [Rainer Popella] \n- Tombol baru "Mainkan puzzle acak yang belum terpecahkan" jika tidak ada permainan untuk dilanjutkan [ReisMiner]\n- SUID (Sudoku Unique ID) baru untuk mengidentifikasi puzzle valid apa pun. Anda dapat menyalinnya ke papan klip (tekan lama puzzle untuk menyalin dari daftar) dan menempelkannya (di dalam folder atau di penyunting puzzle bawaan) [Bart Uliasz]\n- Terjemahan baru ke bahasa Rumania! [Dragos Miron]\n- Pembaruan antarmuka [Bart Uliasz]\n- Menghapus pembatalan pilihan sel yang tidak perlu saat menekan angka dalam mode Masukkan saat sel diketuk [Bart Uliasz]\n- Opsi menu baru di layar judul untuk menyimpan log debug [Bart Uliasz]\n- Perbaikan bug dan peningkatan [Bart Uliasz, ILikeYourHat]\n- Pembaruan terjemahan [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Fungsi penilaian kesulitan puzzle diperkenalkan [Rainer Popella]\n- Fungsi tema diimplementasikan ulang [Bart Uliasz]\n- Tampilan dan perilaku tanda pensil dirombak [Bart Uliasz]\n- Strategi "Petunjuk" baru (Simple Coloring Tipe 1 dan 2, X-Chain, XY-Chain) [Rainer Popella]\n- Peningkatan strategi "Petunjuk" yang ada [Rainer Popella]\n- Penggunaan petunjuk ditambahkan ke statistik puzzle [Bart Uliasz, Rainer Popella]\n- Opsi untuk memilih filter saat tombol puzzle acak diklik [Bart Uliasz]\n- Peningkatan dan perbaikan keyboard visual [Bart Uliasz]\n- Banyak perbaikan bug dan peningkatan [Bart Uliasz, Rainer Popella]\n- Terjemahan baru ke bahasa Arab! [E2EEAES256]\n- Terjemahan baru ke bahasa Galisia! [José M.]\n- Pembaruan terjemahan [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -612,8 +609,6 @@
     <string name="given_value_digits">Angka nilai sel angka awal</string>
     <string name="do_you_want_to_restore_the_old_colors">Tampaknya Anda memiliki Warna Kustom lama yang tersimpan, tetapi juga telah membuat yang baru. Ingin mengganti warna baru dengan warna yang disimpan sebelum versi 4.5.0?</string>
     <string name="single_pencil_marks">Tanda pensil tunggal</string>
-    <string name="double_pencil_marks_with_corner">Tanda primer dan sekunder, sekunder di sudut</string>
-    <string name="double_pencil_marks_with_positional">Tanda primer dan sekunder, sekunder posisional</string>
     <string name="cell_coloring">Pewarnaan Sel</string>
     <string name="background_colors_title">Ubah Warna Pewarnaan Sel</string>
     <string name="enable_background_colors">Aktifkan pewarnaan sel</string>
@@ -667,7 +662,6 @@
     <string name="paste_puzzle_data_here">Tempel data puzzle di sini...</string>
     <string name="paste">Tempel</string>
     <string name="target_folder">Folder Tujuan</string>
-    <string name="create_new_folder_2">Buat Folder Baru&gt;</string>
     <string name="change_file">Ganti Fail</string>
     <string name="select_file">Pilih Fail</string>
     <string name="analyzing_puzzles">Menganalisis puzzle...</string>

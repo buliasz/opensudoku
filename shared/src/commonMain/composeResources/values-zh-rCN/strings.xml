@@ -124,8 +124,6 @@
     <string name="show_number_totals">显示数字总数</string>
     <string name="show_number_totals_summary">显示每个置于键盘上数字的计数。</string>
     <string name="what_is_new">最新消息</string>
-    <string name="enable_double_marks">双重铅笔标记</string>
-    <string name="enable_double_marks_summary">启用两种铅笔记号：中间（主要的）和次要（角落或位置）。</string>
     <string name="fill_in_valid_marks_summary">“填写有效的主记号”菜单项只会将有效值填入主铅笔记号中。</string>
     <string name="set_checkpoint">设置检查点</string>
     <string name="undo_to_checkpoint">撤销到检查点</string>
@@ -462,7 +460,6 @@
     <string name="hint_strategy_x_chain_cells">⊞ 单元格 ➠ %1$s</string>
     <string name="home_page_label">主页</string>
     <string name="short_app_description">Open Sudoku 是一款开源数独游戏。</string>
-    <string name="app_features">功能：\n\t- 无广告\n\t- 可上网下载、手动输入或在项目主页上生成谜题\n\t- 游戏统计（耗时、错误）\n\t- 下一步提示，提供多种解题策略建议\n\t- 导入和导出文件\n\t- 视觉主题，包括自定义主题编辑器\n\t- 多种输入模式（手指友好的数字键盘、弹出框、物理键盘等）\n\t- 双铅笔标记\n…以及更多。</string>
     <string name="changes_in_v4_3">- 新增“空矩形”提示策略 [Rainer Popella]\n- 新增芬兰语翻译！[Joonas Reinholm]\n- 新增泰米尔语翻译！[தமிழ்நேரம் (anishprabu.t)]\n- 玩家开始玩无解谜题时新增警告 [Bart Uliasz]\n- 修复导入/导出屏幕旋转问题及返回按钮取消操作 [Bart Uliasz]\n- 谜题编辑器修复 [Bart Uliasz]：\n\t- 修复了使用新谜题保存选项时创建多个谜题的问题\n\t- 修复了编辑器中未使用自定义主题的问题（问题 #107）\n\t- 修复了保存对话框不一致的问题（问题 #127）\n- 修复用户输入当前单元格值时的行为（问题 #125）[Bart Uliasz]\n- 修复物理键盘输入值未启用相似值高亮显示的问题 [Bart Uliasz]\n- 修复某些设备不支持 ToneGenerator 导致的错误 [Bart Uliasz]\n- 求解器修复 [Bart Uliasz]\n- 应用程序响应性改进 [Bart Uliasz]\n- 更新“关于”和“新功能”对话框 [Bart Uliasz]\n- 设置界面改进 [Bart Uliasz]\n- 代码重构 [Bart Uliasz, Rainer Popella]\n- 翻译更新 [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- 新“提示”策略：远程数对, B.U.G. （全双值格致死解法）, 唯一矩形类型 1, 1-, 2, 3, 4, 5, 6 和 7, Chute 远程数对 [Rainer Popella]\n- 改进现有“提示”策略 [Rainer Popella] \n- 新增“随机玩未解谜题”按钮（当没有可继续的谜题时） [ReisMiner]\n- 新增 SUID（数独唯一标识符）用于识别任何有效谜题。您可以将其复制到剪贴板（长按列表中的谜题以复制）并粘贴（在文件夹内或内置谜题编辑器中）[Bart Uliasz]\n- 新罗马尼亚语翻译！[Dragos Miron]\n- 用户界面更新 [Bart Uliasz]\n- 删除了 “轻按插入”模式下按下数字时不必要的单元格取消选中操作 [Bart Uliasz]\n- 新增标题屏幕菜单选项以保存日志 [Bart Uliasz]\n- Bug 修复和改进 [Bart Uliasz, ILikeYourHat]\n- 翻译更新 [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- 引入谜题难度评级功能 [Rainer Popella]\n- 重新实现主题功能 [Bart Uliasz]\n- 重新设计并改进了候选数标记的外观和行为 [Bart Uliasz]\n- 新增“提示”策略（简单着色类型 1 和 2、X 链 XY-链）[Rainer Popella]\n- 现有“提示”策略改进 [Rainer Popella]\n- 在谜题统计中添加了提示使用情况 [Bart Uliasz, Rainer Popella]\n- 添加了点击随机谜题按钮时选择筛选器的选项 [Bart Uliasz]\n- 虚拟键盘改进和修复 [Bart Uliasz]\n- 大量错误修复和改进 [Bart Uliasz, Rainer Popella]\n- 新增阿拉伯语翻译！[E2EEAES256]\n- 新增加利西亚语翻译！[José M.]\n- 翻译更新 [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -484,8 +481,6 @@
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="single_pencil_marks">单层候选数</string>
-    <string name="double_pencil_marks_with_corner">双层候选数，次要标记在角落</string>
-    <string name="double_pencil_marks_with_positional">双层候选数，次要标记为位置标记</string>
     <string name="sort_folders_by_name">名称</string>
     <string name="sort_folders_by_folder_date">日期</string>
     <string name="rating_puzzle_level">等级 ➠ %1$s</string>
@@ -676,7 +671,6 @@
     <string name="paste_puzzle_data_here">在此粘贴谜题数据…</string>
     <string name="paste">粘贴</string>
     <string name="target_folder">目标文件夹</string>
-    <string name="create_new_folder_2">创建新文件夹&gt;</string>
     <string name="change_file">更换文件</string>
     <string name="select_file">选择文件</string>
     <string name="analyzing_puzzles">正在分析谜题…</string>

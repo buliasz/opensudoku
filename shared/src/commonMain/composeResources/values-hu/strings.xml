@@ -130,8 +130,6 @@
     <string name="show_number_totals">Darabszámok kijelzése</string>
     <string name="show_number_totals_summary">Megmutatja, mely számokból mennyi lett elhelyezve.</string>
     <string name="what_is_new">Újdonságok</string>
-    <string name="enable_double_marks">A középső jegyzetek engedélyezése</string>
-    <string name="enable_double_marks_summary">A Jegyzetek középső beállítása második típusú jegyzetként. Ha engedélyezve van, az összes sarokjegyzet megjelenik a cella tetején és alján, a középső jegyzetek pedig középen.</string>
     <string name="fill_in_valid_marks_summary">"Megjegyzések generálása" menüpont engedélyezése.</string>
     <string name="set_checkpoint">Állapot mentése</string>
     <string name="undo_to_checkpoint">Mentett állapot visszaállítása</string>
@@ -583,7 +581,6 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Kényszerlépés ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Kényszerlépések ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Lehetetlen cella ➠ %1$s cellának nincs érvényes jelöltje</string>
-    <string name="app_features">Funkciók:\n\t- Reklámok nélkül\n\t- A feladványok letölthetők a webről, kézzel beírhatók vagy a projekt weboldalán generálhatók\n\t- Játékstatisztika (eltöltött idő, hibák)\n\t- Következő lépés segítség többféle stratégiával\n\t- Importálás fájlból és exportálás fájlba\n\t- Vizuális témák, egyéni témaszerkesztővel\n\t- Többféle beviteli mód (ujjbarát számbillentyűzet, felugró ablak, billentyűzet stb.)\n\t- Elsődleges és másodlagos ceruzajelek\n…és még sok más.</string>
     <string name="changes_in_v4_3">- Új „Üres téglalap” stratégia a „Segítség” funkcióban [Rainer Popella]\n- Új finn fordítás! [Joonas Reinholm]\n- Új tamil fordítás! [தமிழ்நேரம் (anishprabu.t)]\n- Új figyelmeztetés, ha a játékos megoldhatatlan feladványt kezd el [Bart Uliasz]\n- Javítva az importálás/exportálás képernyőforgatási problémái és a vissza gombbal történő megszakítás [Bart Uliasz]\n- Feladványszerkesztő javításai [Bart Uliasz]:\n\t- Javítva, hogy új feladvány mentésekor több feladvány jött létre\n\t- Javítva, hogy a szerkesztő nem használta az egyéni témát (Issue #107)\n\t- Javítva a mentési párbeszédablakok következetlensége (Issue #127)\n- Javítva a működés, amikor a felhasználó a cella aktuális értékét írja be (Issue #125) [Bart Uliasz]\n- Javítva, hogy a fizikai billentyűzetről beírt érték nem kapcsolta be az azonos értékek kiemelését [Bart Uliasz]\n- Javítva a hiba egyes eszközökön, amelyek nem támogatják megfelelően a ToneGenerator-t [Bart Uliasz]\n- Megoldó javításai [Bart Uliasz]\n- Gyorsabb alkalmazás [Bart Uliasz]\n- Frissített „Névjegy” és „Újdonságok” ablakok [Bart Uliasz]\n- A beállítások felületének fejlesztései [Bart Uliasz]\n- Kódátalakítások [Bart Uliasz, Rainer Popella]\n- Fordítások frissítése [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Új „Segítség” stratégiák: Távoli pár, B.U.G. (Bi-value Universal Grave), Egyedi téglalap 1., 1-., 2., 3., 4., 5., 6. és 7. típus, Sávos távoli pár [Rainer Popella]\n- A meglévő „Segítség” stratégiák fejlesztései [Rainer Popella] \n- Új „Véletlenszerű megoldatlan feladvány” gomb, ha nincs folytatható játék [ReisMiner]\n- Új SUID (Sudoku egyedi azonosító) bármely érvényes feladvány azonosítására. Kimásolhatod a vágólapra (a listában hosszan nyomva a feladványt) és beillesztheted (egy mappában vagy a beépített feladványszerkesztőben) [Bart Uliasz]\n- Új román fordítás! [Dragos Miron]\n- Felhasználói felület frissítései [Bart Uliasz]\n- Megszűnt a felesleges cellakijelölés-megszüntetés számgomb megnyomásakor a Szám először módban [Bart Uliasz]\n- Új menüpont a kezdőképernyőn a hibanaplók mentéséhez [Bart Uliasz]\n- Hibajavítások és fejlesztések [Bart Uliasz, ILikeYourHat]\n- Fordítások frissítése [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Bevezetésre került a feladványok nehézségi értékelése [Rainer Popella]\n- Újraírt témák [Bart Uliasz]\n- Átdolgozott ceruzajel-megjelenés és -működés [Bart Uliasz]\n- Új „Segítség” stratégiák (Egyszerű színezés 1. és 2. típus, X-lánc, XY-lánc) [Rainer Popella]\n- A meglévő „Segítség” stratégiák fejlesztései [Rainer Popella]\n- A felhasznált segítség bekerült a feladvány statisztikáiba [Bart Uliasz, Rainer Popella]\n- Szűrők választhatók a véletlenszerű feladvány gomb megnyomásakor [Bart Uliasz]\n- A képernyő-billentyűzet fejlesztései és javításai [Bart Uliasz]\n- Rengeteg hibajavítás és fejlesztés [Bart Uliasz, Rainer Popella]\n- Új arab fordítás! [E2EEAES256]\n- Új galíciai fordítás! [José M.]\n- Fordítások frissítése [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -607,8 +604,6 @@
     <string name="yes">Igen</string>
     <string name="no">Nem</string>
     <string name="single_pencil_marks">Egyszeres ceruzajelek</string>
-    <string name="double_pencil_marks_with_corner">Elsődleges és másodlagos jelek, másodlagosak a sarkokban</string>
-    <string name="double_pencil_marks_with_positional">Elsődleges és másodlagos jelek, másodlagosak pozíció szerint</string>
     <string name="cell_coloring">Cellaszínezés</string>
     <string name="background_colors_title">Cellaszínezés színeinek módosítása</string>
     <string name="enable_background_colors">Cellaszínezés engedélyezése</string>
@@ -691,7 +686,6 @@
     <string name="paste_puzzle_data_here">Illeszd be ide a feladvány adatait...</string>
     <string name="paste">Beillesztés</string>
     <string name="target_folder">Célmappa</string>
-    <string name="create_new_folder_2">Új mappa létrehozása&gt;</string>
     <string name="change_file">Másik fájl</string>
     <string name="select_file">Fájl kiválasztása</string>
     <string name="analyzing_puzzles">Feladványok elemzése...</string>

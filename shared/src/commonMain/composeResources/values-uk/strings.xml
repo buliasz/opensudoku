@@ -179,8 +179,6 @@
     <string name="ok">OK</string>
     <string name="show_number_totals">Показувати кількість цифр</string>
     <string name="show_number_totals_summary">Показує на клавіатурі, скільки разів розміщено кожну цифру.</string>
-    <string name="enable_double_marks">Додаткові позначки</string>
-    <string name="enable_double_marks_summary">Вмикає два типи позначок: центральні (основні) і додаткові (у кутах або позиційні).</string>
     <string name="fill_in_valid_marks_summary">Пункт меню «Заповнити правильні основні позначки» вписує в основні позначки лише допустимі значення.</string>
     <string name="set_checkpoint">Встановити контрольну точку</string>
     <string name="undo_to_checkpoint">Скасувати до контрольної точки</string>
@@ -538,7 +536,6 @@
     <string name="error_could_not_find_puzzle_in_database">Помилка: не вдалося знайти пазл у базі даних.</string>
     <string name="home_page_label">Домашня сторінка</string>
     <string name="short_app_description">Open Sudoku – це гра судоку з відкритим кодом.</string>
-    <string name="app_features">Можливості:\n\t- Без реклами\n\t- Пазли можна завантажити з інтернету, ввести вручну або згенерувати на домашній сторінці проєкту\n\t- Статистика гри (витрачений час, помилки)\n\t- Підказки наступного кроку з пропозиціями кількох стратегій\n\t- Імпорт із файлу та експорт у файл\n\t- Візуальні теми, зокрема редактор власної теми\n\t- Кілька режимів введення (зручна для пальців цифрова клавіатура, спливне вікно, клавіатура тощо)\n\t- Основні та додаткові позначки\n…та багато іншого.</string>
     <string name="changes_in_v4_3">- Нова стратегія «Підказки»: «Порожній прямокутник» [Rainer Popella]\n- Новий переклад фінською! [Joonas Reinholm]\n- Новий переклад тамільською! [தமிழ்நேரம் (anishprabu.t)]\n- Нове попередження, коли гравець починає пазл, що не має розв'язку [Bart Uliasz]\n- Виправлено проблеми з поворотом екрана під час імпорту/експорту та скасування кнопкою «Назад» [Bart Uliasz]\n- Виправлення в редакторі пазлів [Bart Uliasz]:\n\t- Виправлено створення кількох пазлів під час збереження нового пазла\n\t- Виправлено невикористання власної теми в редакторі (Issue #107)\n\t- Виправлено непослідовність діалогів збереження (Issue #127)\n- Виправлено поведінку, коли користувач вводить поточне значення клітинки (Issue #125) [Bart Uliasz]\n- Виправлено: введення значення з фізичної клавіатури не вмикало підсвічування однакових значень [Bart Uliasz]\n- Виправлено помилку на деяких пристроях, що неправильно підтримують ToneGenerator [Bart Uliasz]\n- Виправлення в автоматичному розв'язанні [Bart Uliasz]\n- Покращено швидкість реагування програми [Bart Uliasz]\n- Оновлено діалоги «Про програму» та «Що нового» [Bart Uliasz]\n- Покращення інтерфейсу налаштувань [Bart Uliasz]\n- Рефакторинг коду [Bart Uliasz, Rainer Popella]\n- Оновлення перекладів [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Нові стратегії «Підказки»: віддалена пара, B.U.G. (Bi-value Universal Grave), унікальний прямокутник типів 1, 1-, 2, 3, 4, 5, 6 і 7, віддалена пара в смузі [Rainer Popella]\n- Покращення наявних стратегій «Підказки» [Rainer Popella] \n- Нова кнопка «Грати випадковий нерозв'язаний пазл», якщо немає гри для продовження [ReisMiner]\n- Новий SUID (унікальний ідентифікатор судоку) для ідентифікації будь-якого коректного пазла. Його можна скопіювати до буфера обміну (довге натискання на пазл у списку) і вставити (у папці або у вбудованому редакторі пазлів) [Bart Uliasz]\n- Новий переклад румунською! [Dragos Miron]\n- Оновлення інтерфейсу [Bart Uliasz]\n- Прибрано зайве зняття виділення клітинки після натискання цифри в режимі «Вставлення дотиком» [Bart Uliasz]\n- Новий пункт меню титульного екрана для збереження журналів налагодження [Bart Uliasz]\n- Виправлення помилок і покращення [Bart Uliasz, ILikeYourHat]\n- Оновлення перекладів [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Додано функцію оцінювання складності пазлів [Rainer Popella]\n- Наново реалізовано теми [Bart Uliasz]\n- Перероблено вигляд і поведінку позначок [Bart Uliasz]\n- Нові стратегії «Підказки» (просте розфарбовування типів 1 і 2, X-ланцюжок, XY-ланцюжок) [Rainer Popella]\n- Покращення наявних стратегій «Підказки» [Rainer Popella]\n- Використання підказок додано до статистики пазла [Bart Uliasz, Rainer Popella]\n- Додано можливість вибрати фільтри після натискання кнопки випадкового пазла [Bart Uliasz]\n- Покращення та виправлення візуальної клавіатури [Bart Uliasz]\n- Багато виправлень помилок і покращень [Bart Uliasz, Rainer Popella]\n- Новий переклад арабською! [E2EEAES256]\n- Новий переклад галісійською! [José M.]\n- Оновлення перекладів [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -571,8 +568,6 @@
     <string name="yes">Так</string>
     <string name="no">Ні</string>
     <string name="single_pencil_marks">Лише основні позначки</string>
-    <string name="double_pencil_marks_with_corner">Основні й додаткові позначки, додаткові в кутах</string>
-    <string name="double_pencil_marks_with_positional">Основні й додаткові позначки, додаткові позиційні</string>
     <string name="cell_coloring">Розфарбовування клітинок</string>
     <string name="background_colors_title">Змінити кольори розфарбовування клітинок</string>
     <string name="enable_background_colors">Увімкнути розфарбовування клітинок</string>
@@ -663,7 +658,6 @@
     <string name="paste_puzzle_data_here">Вставте дані пазла сюди…</string>
     <string name="paste">Вставити</string>
     <string name="target_folder">Цільова папка</string>
-    <string name="create_new_folder_2">Створити нову папку&gt;</string>
     <string name="change_file">Змінити файл</string>
     <string name="select_file">Вибрати файл</string>
     <string name="analyzing_puzzles">Аналіз пазлів…</string>

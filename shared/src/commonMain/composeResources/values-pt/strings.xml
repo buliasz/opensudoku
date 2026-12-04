@@ -127,8 +127,6 @@
     <string name="show_number_totals">Mostrar totais dos números</string>
     <string name="show_number_totals_summary">Exibe a quantidade de cada número digitado no teclado..</string>
     <string name="what_is_new">Novidades</string>
-    <string name="enable_double_marks">Marcas duplas de lápis</string>
-    <string name="enable_double_marks_summary">Permite dois tipos de marcas de lápis: Central (como primária) e secundária (de canto ou posicional).</string>
     <string name="fill_in_valid_marks_summary">Ativa o item de menu "Preencher nas observações".</string>
     <string name="set_checkpoint">Definir checkpoint</string>
     <string name="undo_to_checkpoint">Desfaz até o checkpoint</string>
@@ -573,7 +571,6 @@
     <string name="error_could_not_find_puzzle_in_database">Erro: não foi possível encontrar o puzzle na base de dados.</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">O Open Sudoku é um jogo de Sudoku de código aberto.</string>
-    <string name="app_features">Funcionalidades:\n\t- Sem anúncios\n\t- Os puzzles podem ser transferidos da Internet, introduzidos à mão ou gerados na página do projeto\n\t- Estatísticas do jogo (tempo gasto, erros)\n\t- Dicas do passo seguinte com sugestões de várias estratégias\n\t- Importação e exportação de ficheiros\n\t- Temas visuais, incluindo um editor de temas personalizados\n\t- Vários modos de entrada (teclado numérico fácil de usar com o dedo, popup, teclado físico, etc.)\n\t- Marcas de lápis duplas\n…e muito mais.</string>
     <string name="changes_in_v4_3">- Nova estratégia de "Dica": "Retângulo vazio" [Rainer Popella]\n- Nova tradução para finlandês! [Joonas Reinholm]\n- Nova tradução para tâmil! [தமிழ்நேரம் (anishprabu.t)]\n- Novo aviso quando o jogador começa um puzzle sem solução [Bart Uliasz]\n- Correção de problemas de rotação do ecrã na importação/exportação e do cancelamento com o botão Voltar [Bart Uliasz]\n- Correções no editor de puzzles [Bart Uliasz]:\n\t- Corrigida a criação de vários puzzles ao usar a opção Salvar num puzzle novo\n\t- Corrigido o tema personalizado não usado no editor (Issue #107)\n\t- Corrigida a inconsistência nas caixas de diálogo de Salvar (Issue #127)\n- Corrigido o comportamento quando o utilizador insere o valor atual da célula (Issue #125) [Bart Uliasz]\n- Corrigida a entrada de valores pelo teclado físico, que não ativava o destaque de valores semelhantes [Bart Uliasz]\n- Corrigido um erro em alguns dispositivos que não suportam corretamente o ToneGenerator [Bart Uliasz]\n- Correções no solucionador [Bart Uliasz]\n- Melhor capacidade de resposta da aplicação [Bart Uliasz]\n- Caixas de diálogo "Sobre" e "Novidades" atualizadas [Bart Uliasz]\n- Melhorias na interface das Configurações [Bart Uliasz]\n- Refatorização de código [Bart Uliasz, Rainer Popella]\n- Atualizações de traduções [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Novas estratégias de "Dica": Par remoto, B.U.G. (Bi-value Universal Grave), Retângulo único tipos 1, 1-, 2, 3, 4, 5, 6 e 7, Par remoto de faixa [Rainer Popella]\n- Melhorias nas estratégias de "Dica" existentes [Rainer Popella] \n- Novo botão "Jogar puzzle aleatório não resolvido" quando não há nada para retomar [ReisMiner]\n- Novo SUID (ID único do Sudoku) para identificar qualquer puzzle válido. Pode copiá-lo para a área de transferência (prima longamente um puzzle na lista para o copiar) e colá-lo (numa pasta ou no editor de puzzles integrado) [Bart Uliasz]\n- Nova tradução para romeno! [Dragos Miron]\n- Atualizações da interface [Bart Uliasz]\n- Removida a desseleção desnecessária da célula ao premir um dígito no modo Inserir ao tocar [Bart Uliasz]\n- Nova opção no menu do ecrã inicial para guardar registos de depuração [Bart Uliasz]\n- Correções de erros e melhorias [Bart Uliasz, ILikeYourHat]\n- Atualizações de traduções [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Introduzida a função de classificação da dificuldade dos puzzles [Rainer Popella]\n- Funcionalidade de temas reimplementada [Bart Uliasz]\n- Novo aspeto e comportamento das marcas de lápis [Bart Uliasz]\n- Novas estratégias de "Dica" (Coloração simples tipo 1 e 2, Cadeia X, Cadeia XY) [Rainer Popella]\n- Melhorias nas estratégias de "Dica" existentes [Rainer Popella]\n- Utilização de dicas adicionada às estatísticas do puzzle [Bart Uliasz, Rainer Popella]\n- Adicionada a opção de escolher filtros ao clicar no botão de puzzle aleatório [Bart Uliasz]\n- Melhorias e correções no teclado visual [Bart Uliasz]\n- Muitas correções de erros e melhorias [Bart Uliasz, Rainer Popella]\n- Nova tradução para árabe! [E2EEAES256]\n- Nova tradução para galego! [José M.]\n- Atualizações de traduções [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -606,8 +603,6 @@
     <string name="yes">Sim</string>
     <string name="no">Não</string>
     <string name="single_pencil_marks">Marcas de lápis simples</string>
-    <string name="double_pencil_marks_with_corner">Marcas primárias e secundárias, secundárias nos cantos</string>
-    <string name="double_pencil_marks_with_positional">Marcas primárias e secundárias, secundárias posicionais</string>
     <string name="cell_coloring">Coloração de células</string>
     <string name="background_colors_title">Alterar cores da coloração de células</string>
     <string name="enable_background_colors">Ativar coloração de células</string>
@@ -693,7 +688,6 @@
     <string name="paste_puzzle_data_here">Cole aqui os dados do puzzle...</string>
     <string name="paste">Colar</string>
     <string name="target_folder">Pasta de destino</string>
-    <string name="create_new_folder_2">Criar nova pasta&gt;</string>
     <string name="change_file">Alterar ficheiro</string>
     <string name="select_file">Selecionar ficheiro</string>
     <string name="analyzing_puzzles">A analisar puzzles...</string>

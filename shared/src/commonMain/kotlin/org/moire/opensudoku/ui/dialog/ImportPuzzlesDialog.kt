@@ -72,7 +72,6 @@ import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.analyzing_puzzles
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.change_file
-import opensudoku.shared.generated.resources.create_new_folder_2
 import opensudoku.shared.generated.resources.create_new_folder_option
 import opensudoku.shared.generated.resources.from_clipboard
 import opensudoku.shared.generated.resources.from_file
@@ -349,7 +348,7 @@ fun ImportPuzzlesDialog(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = "<" + stringResource(Res.string.create_new_folder_2),
+                                        text = "<${stringResource(Res.string.create_new_folder_option)}>",
                                         fontWeight = FontWeight.Bold,
                                         color = colors.activeModeBackground
                                     )
@@ -499,7 +498,7 @@ fun ImportPuzzlesDialog(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = "<" + stringResource(Res.string.create_new_folder_2),
+                                            text = "<${stringResource(Res.string.create_new_folder_option)}>",
                                             fontWeight = FontWeight.Bold,
                                             color = colors.activeModeBackground
                                         )
