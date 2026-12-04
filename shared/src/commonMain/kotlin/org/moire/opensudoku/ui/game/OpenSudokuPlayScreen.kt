@@ -80,6 +80,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -340,9 +343,14 @@ fun OpenSudokuPlayScreen(
         }
     }
 
+    // The clock only runs while the app is in the foreground and active: on Android the activity is
+    // resumed, on iOS the app is active (leaving it, e.g. to answer a message, stops the clock).
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val isAppActive = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+
     // Active timer loop
-    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed) {
-        if (!gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
+    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed, isAppActive) {
+        if (isAppActive && !gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
             gameState.resume()
             while (true) {
                 // Wake up right after the next whole second of playing time, so the header never lags

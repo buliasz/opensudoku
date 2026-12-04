@@ -40,10 +40,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -128,21 +130,34 @@ fun PuzzleEditScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
+    // Unsaved edits (81 digits) and folder choice survive Android rebuilding the screen or closing
+    // the app in the background.
+    var unsavedValues by rememberSaveable(puzzleId) { mutableStateOf<String?>(null) }
+    var pickedFolderId by rememberSaveable(puzzleId) { mutableStateOf<Long?>(null) }
+    var isModified by rememberSaveable(puzzleId) { mutableStateOf(false) }
+
     val game = remember(puzzleId, initialGame) {
-        initialGame ?: SudokuGame.createEmptyGame(isEditMode = true).apply {
+        (initialGame ?: SudokuGame.createEmptyGame(isEditMode = true).apply {
             if (initialFolderId != null) folderId = initialFolderId
+        }).apply {
+            unsavedValues?.let { board.setCells(SudokuBoard.fromString(it, isEditMode = true).cells) }
         }
     }
 
     var selectedFolderId by remember(availableFolders, initialFolderId) {
-        val defaultId = initialFolderId ?: initialGame?.folderId ?: availableFolders.firstOrNull()?.id ?: 1L
+        val defaultId = pickedFolderId ?: initialFolderId ?: initialGame?.folderId ?: availableFolders.firstOrNull()?.id ?: 1L
         mutableStateOf(defaultId)
     }
 
-    var selectedRow by remember { mutableStateOf(-1) }
-    var selectedCol by remember { mutableStateOf(-1) }
+    var selectedRow by rememberSaveable(puzzleId) { mutableStateOf(-1) }
+    var selectedCol by rememberSaveable(puzzleId) { mutableStateOf(-1) }
     var boardVersion by remember { mutableStateOf(0) }
-    var isModified by remember { mutableStateOf(false) }
+
+    LaunchedEffect(boardVersion, isModified) {
+        if (isModified) {
+            unsavedValues = game.board.cells.joinToString("") { row -> row.joinToString("") { it.value.toString() } }
+        }
+    }
 
     // Dialog & menu states
     var showOptionsMenu by remember { mutableStateOf(false) }
@@ -352,6 +367,7 @@ fun PuzzleEditScreen(
                                 },
                                 onClick = {
                                     selectedFolderId = folder.id
+                                    pickedFolderId = folder.id
                                     showFolderMenu = false
                                     isModified = true
                                 }
