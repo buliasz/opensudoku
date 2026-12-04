@@ -72,7 +72,19 @@ class SudokuGameState(
     var showPopupDial by mutableStateOf(false)
     var isPaused by mutableStateOf(false)
     var boardVersion by mutableStateOf(0)
-    var isCompleted by mutableStateOf(game.board.isSolved)
+    private var _isCompleted by mutableStateOf(game.board.isSolved)
+
+    /**
+     * Completing the puzzle freezes the game clock, so the displayed time is synced to the final
+     * duration in the same snapshot that shows the completion dialog. The header timer and the
+     * "Well done!" summary then always show the same value.
+     */
+    var isCompleted: Boolean
+        get() = _isCompleted
+        set(value) {
+            if (value) elapsedSeconds = game.playingDuration / 1000L
+            _isCompleted = value
+        }
     var highlightWrongValues by mutableStateOf(initialHighlightWrongValues)
     var pendingOverwrite by mutableStateOf<PendingOverwrite?>(null)
     var activeHintCandidates by mutableStateOf<Map<Pair<Int, Int>, Set<Int>>>(emptyMap())
