@@ -113,6 +113,7 @@ const val UI_MODE_LIGHT = "light"
 const val UI_MODE_DARK = "dark"
 const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
 const val HAS_SEEN_LONG_TAP_TUTORIAL = "has_seen_long_tap_tutorial"
+const val KEYPAD_HIGHLIGHTING_ENABLED = "keypad_highlighting_enabled"
 const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
 const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
 const val INPUT_METHOD_SELECTED_NUMBER = "input_method_selected_number"
@@ -292,6 +293,10 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getBoolean(HAS_SEEN_LONG_TAP_TUTORIAL, false)
         set(value) = settings.putBoolean(HAS_SEEN_LONG_TAP_TUTORIAL, value)
 
+    var isKeypadHighlightingEnabled: Boolean
+        get() = settings.getBoolean(KEYPAD_HIGHLIGHTING_ENABLED, true)
+        set(value) = settings.putBoolean(KEYPAD_HIGHLIGHTING_ENABLED, value)
+
     var isMoveCellSelectionOnPress: Boolean
         get() = settings.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
         set(value) = settings.putBoolean(IM_MOVE_RIGHT_ON_INSERT, value)
@@ -323,18 +328,31 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getBoolean(BIDIRECTIONAL_SELECTION, true)
         set(value) = settings.putBoolean(BIDIRECTIONAL_SELECTION, value)
 
+    /** "Board Value Selected Highlighting": selecting a value on the board highlights matching values. */
     var isHighlightSimilar: Boolean
-        get() = sameValueHighlightMode != SameValueHighlightMode.NONE
+        get() = settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true) && settings.getBoolean(HIGHLIGHT_SIMILAR, true)
         set(value) {
-            sameValueHighlightMode = if (value) {
-                if (sameValueHighlightMode == SameValueHighlightMode.NONE) {
-                    SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
-                } else {
-                    sameValueHighlightMode
-                }
-            } else {
-                SameValueHighlightMode.NONE
+            settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, value)
+            settings.putBoolean(HIGHLIGHT_SIMILAR, value)
+        }
+
+    /**
+     * How highlighted values are shown, independent of what triggers highlighting. Never [SameValueHighlightMode.NONE].
+     * Stored in the v4 key, where "off" means pencil marks are not highlighted (values only).
+     */
+    var sameValueHighlightStyle: SameValueHighlightMode
+        get() = when (settings.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")) {
+            "values" -> SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+            "cells" -> SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
+            else -> SameValueHighlightMode.NUMBERS
+        }
+        set(value) {
+            val marksMode = when (value) {
+                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> "cells"
+                SameValueHighlightMode.NUMBERS -> "off"
+                else -> "values"
             }
+            settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, marksMode)
         }
 
     var isShowNumberTotals: Boolean
@@ -409,37 +427,15 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getString(FONT_SELECTOR, "123456789")
         set(value) = settings.putString(FONT_SELECTOR, value)
 
+    /** Board value highlighting combined with its style: [SameValueHighlightMode.NONE] when board highlighting is off. */
     var sameValueHighlightMode: SameValueHighlightMode
-        get() {
-            val enabled = settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true) && settings.getBoolean(HIGHLIGHT_SIMILAR, true)
-            return if (enabled) {
-                SameValueHighlightMode.fromString(settings.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values"))
-            } else {
-                SameValueHighlightMode.NONE
-            }
-        }
+        get() = if (isHighlightSimilar) sameValueHighlightStyle else SameValueHighlightMode.NONE
         set(value) {
-            when (value) {
-                SameValueHighlightMode.NONE -> {
-                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, false)
-                    settings.putBoolean(HIGHLIGHT_SIMILAR, false)
-                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "off")
-                }
-                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES -> {
-                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
-                    settings.putBoolean(HIGHLIGHT_SIMILAR, true)
-                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")
-                }
-                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS -> {
-                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
-                    settings.putBoolean(HIGHLIGHT_SIMILAR, true)
-                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "cells")
-                }
-                else -> {
-                    settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
-                    settings.putBoolean(HIGHLIGHT_SIMILAR, true)
-                    settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")
-                }
+            if (value == SameValueHighlightMode.NONE) {
+                isHighlightSimilar = false
+            } else {
+                isHighlightSimilar = true
+                sameValueHighlightStyle = value
             }
         }
 

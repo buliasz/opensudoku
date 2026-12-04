@@ -103,7 +103,8 @@ import opensudoku.shared.generated.resources.highlight_completed_numbers
 import opensudoku.shared.generated.resources.highlight_conflicting_pencil_marks_in_row_column_or_block
 import opensudoku.shared.generated.resources.highlight_incorrect_values
 import opensudoku.shared.generated.resources.highlight_row_column_and_3x3_block_of_active_cell
-import opensudoku.shared.generated.resources.highlight_same_values
+import opensudoku.shared.generated.resources.same_value_highlighting
+import opensudoku.shared.generated.resources.board_value_selected_highlighting_summary
 import opensudoku.shared.generated.resources.highlight_touched_cell_2
 import opensudoku.shared.generated.resources.hints_assistance
 import opensudoku.shared.generated.resources.immediate
@@ -111,6 +112,7 @@ import opensudoku.shared.generated.resources.import_export
 import opensudoku.shared.generated.resources.import_strategy_clean_name
 import opensudoku.shared.generated.resources.input_method
 import opensudoku.shared.generated.resources.keep_screen_awake
+import opensudoku.shared.generated.resources.keypad_highlighting_summary
 import opensudoku.shared.generated.resources.light_theme_palette
 import opensudoku.shared.generated.resources.no_duplicates
 import opensudoku.shared.generated.resources.none_0_dp
@@ -155,18 +157,11 @@ import opensudoku.shared.generated.resources.theme_mode
 import opensudoku.shared.generated.resources.track_and_show_elapsed_time_during_gameplay
 import opensudoku.shared.generated.resources.validate_pencil_marks
 import opensudoku.shared.generated.resources.values_and_pencil_marks
-import opensudoku.shared.generated.resources.same_value_highlighting_disabled
 import opensudoku.shared.generated.resources.highlight_cells_containing_selected_cell_value
 import opensudoku.shared.generated.resources.highlight_cells_and_marks_matching_selected_cell_value
 import opensudoku.shared.generated.resources.values_only_2
 import opensudoku.shared.generated.resources.whole_cells_2
 import opensudoku.shared.generated.resources.wide_16_dp
-
-private enum class SameValueHighlightOption {
-    OFF,
-    VALUES_ONLY,
-    VALUES_AND_PENCIL_MARKS
-}
 
 @Composable
 fun SettingsScreen(
@@ -231,12 +226,18 @@ fun SettingsScreen(
     var highlightTouched by remember {
         mutableStateOf(settingsRepository?.highlightTouchedCell ?: true)
     }
-    var sameValueHighlightMode by remember {
-        mutableStateOf(settingsRepository?.sameValueHighlightMode ?: SameValueHighlightMode.NUMBERS_AND_MARK_VALUES)
+    var boardValueHighlightingEnabled by remember {
+        mutableStateOf(settingsRepository?.isHighlightSimilar ?: true)
+    }
+    var highlightStyle by remember {
+        mutableStateOf(settingsRepository?.sameValueHighlightStyle ?: SameValueHighlightMode.NUMBERS_AND_MARK_VALUES)
+    }
+    var keypadHighlightingEnabled by remember {
+        mutableStateOf(settingsRepository?.isKeypadHighlightingEnabled ?: true)
     }
     var lastPencilMarkStyle by remember {
         mutableStateOf(
-            if (sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS) {
+            if (highlightStyle == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS) {
                 SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
             } else {
                 SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
@@ -397,14 +398,6 @@ fun SettingsScreen(
                 )
             }
 
-            val mainOption = when (sameValueHighlightMode) {
-                SameValueHighlightMode.NONE -> SameValueHighlightOption.OFF
-                SameValueHighlightMode.NUMBERS -> SameValueHighlightOption.VALUES_ONLY
-                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
-                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS,
-                SameValueHighlightMode.HINTS_ONLY -> SameValueHighlightOption.VALUES_AND_PENCIL_MARKS
-            }
-
             item {
                 Column(
                     modifier = Modifier
@@ -414,141 +407,86 @@ fun SettingsScreen(
                         .padding(14.dp)
                 ) {
                     Text(
-                        text = stringResource(Res.string.highlight_same_values),
+                        text = stringResource(Res.string.same_value_highlighting),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.textGivenValue
                     )
 
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = when (mainOption) {
-                            SameValueHighlightOption.OFF -> stringResource(Res.string.same_value_highlighting_disabled)
-                            SameValueHighlightOption.VALUES_ONLY ->
-                                stringResource(Res.string.highlight_cells_containing_selected_cell_value)
-                            SameValueHighlightOption.VALUES_AND_PENCIL_MARKS ->
-                                stringResource(Res.string.highlight_cells_and_marks_matching_selected_cell_value)
-                        },
-                        fontSize = 12.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    HighlightCardDivider()
+
+                    HighlightToggleRow(
+                        text = stringResource(Res.string.keypad_highlighting_summary),
+                        checked = keypadHighlightingEnabled,
+                        onToggle = {
+                            keypadHighlightingEnabled = !keypadHighlightingEnabled
+                            settingsRepository?.isKeypadHighlightingEnabled = keypadHighlightingEnabled
+                            onSettingsChanged()
+                        }
                     )
 
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        for ((optionValue, optionLabel) in listOf(
-                            SameValueHighlightOption.OFF to stringResource(Res.string.secondary_marks_off),
-                            SameValueHighlightOption.VALUES_ONLY to stringResource(Res.string.values_only_2),
-                            SameValueHighlightOption.VALUES_AND_PENCIL_MARKS to stringResource(Res.string.values_and_pencil_marks)
-                        )) {
-                            val isSelected = mainOption == optionValue
-                            val selectedBg = colors.activeModeBackground
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .heightIn(min = 52.dp)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isSelected) selectedBg else colors.background)
-                                    .border(
-                                        1.dp,
-                                        if (isSelected) selectedBg else colors.gridLine,
-                                        RoundedCornerShape(8.dp)
-                                    )
-                                    .clickable {
-                                        val newMode = when (optionValue) {
-                                            SameValueHighlightOption.OFF -> SameValueHighlightMode.NONE
-                                            SameValueHighlightOption.VALUES_ONLY -> SameValueHighlightMode.NUMBERS
-                                            else -> lastPencilMarkStyle
-                                        }
-                                        sameValueHighlightMode = newMode
-                                        settingsRepository?.sameValueHighlightMode = newMode
-                                        onSettingsChanged()
-                                    },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = optionLabel,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
-                                    fontSize = 12.sp,
-                                    lineHeight = 14.sp,
-                                    textAlign = TextAlign.Center,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isSelected) {
-                                        getContrastingContentColor(selectedBg)
-                                    } else {
-                                        colors.keypadButtonContent
-                                    }
-                                )
-                            }
-                        }
-                    }
+                    HighlightCardDivider()
 
-                    if (mainOption == SameValueHighlightOption.VALUES_AND_PENCIL_MARKS) {
-                        Spacer(modifier = Modifier.height(14.dp))
-                        SettingsDivider(horizontalInset = 0.dp)
-                        Spacer(modifier = Modifier.height(12.dp))
+                    HighlightToggleRow(
+                        text = stringResource(Res.string.board_value_selected_highlighting_summary),
+                        checked = boardValueHighlightingEnabled,
+                        onToggle = {
+                            boardValueHighlightingEnabled = !boardValueHighlightingEnabled
+                            settingsRepository?.isHighlightSimilar = boardValueHighlightingEnabled
+                            onSettingsChanged()
+                        }
+                    )
+
+                    if (keypadHighlightingEnabled || boardValueHighlightingEnabled) {
+                        val isPencilMarksStyle = highlightStyle != SameValueHighlightMode.NUMBERS
+
+                        HighlightCardDivider()
+
                         Text(
-                            text = stringResource(Res.string.choose_how_matching_pencil_marks_are_highlighted),
+                            text = if (isPencilMarksStyle) {
+                                stringResource(Res.string.highlight_cells_and_marks_matching_selected_cell_value)
+                            } else {
+                                stringResource(Res.string.highlight_cells_containing_selected_cell_value)
+                            },
                             fontSize = 12.sp,
                             color = colors.keypadButtonContent.copy(alpha = 0.7f)
                         )
-
                         Spacer(modifier = Modifier.height(10.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            val selectedStyle = if (
-                                sameValueHighlightMode == SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
-                            ) {
-                                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
-                            } else {
-                                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+                        HighlightOptionRow(
+                            options = listOf(
+                                false to stringResource(Res.string.values_only_2),
+                                true to stringResource(Res.string.values_and_pencil_marks)
+                            ),
+                            selected = isPencilMarksStyle,
+                            onSelect = { pencilMarks ->
+                                val newStyle = if (pencilMarks) lastPencilMarkStyle else SameValueHighlightMode.NUMBERS
+                                highlightStyle = newStyle
+                                settingsRepository?.sameValueHighlightStyle = newStyle
+                                onSettingsChanged()
                             }
-                            for ((style, label) in listOf(
-                                SameValueHighlightMode.NUMBERS_AND_MARK_VALUES to stringResource(Res.string.values_only_2),
-                                SameValueHighlightMode.NUMBERS_AND_MARK_CELLS to stringResource(Res.string.whole_cells_2)
-                            )) {
-                                val isSelected = selectedStyle == style
-                                val selectedBg = colors.activeModeBackground
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxHeight()
-                                        .heightIn(min = 52.dp)
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .background(if (isSelected) selectedBg else colors.background)
-                                        .border(
-                                            1.dp,
-                                            if (isSelected) selectedBg else colors.gridLine,
-                                            RoundedCornerShape(8.dp)
-                                        )
-                                        .clickable {
-                                            lastPencilMarkStyle = style
-                                            sameValueHighlightMode = style
-                                            settingsRepository?.sameValueHighlightMode = style
-                                            onSettingsChanged()
-                                        },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = label,
-                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
-                                        fontSize = 12.sp,
-                                        lineHeight = 14.sp,
-                                        textAlign = TextAlign.Center,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isSelected) {
-                                            getContrastingContentColor(selectedBg)
-                                        } else {
-                                            colors.keypadButtonContent
-                                        }
-                                    )
+                        )
+
+                        if (isPencilMarksStyle) {
+                            HighlightCardDivider()
+                            Text(
+                                text = stringResource(Res.string.choose_how_matching_pencil_marks_are_highlighted),
+                                fontSize = 12.sp,
+                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            HighlightOptionRow(
+                                options = listOf(
+                                    SameValueHighlightMode.NUMBERS_AND_MARK_VALUES to stringResource(Res.string.values_only_2),
+                                    SameValueHighlightMode.NUMBERS_AND_MARK_CELLS to stringResource(Res.string.whole_cells_2)
+                                ),
+                                selected = highlightStyle,
+                                onSelect = { style ->
+                                    lastPencilMarkStyle = style
+                                    highlightStyle = style
+                                    settingsRepository?.sameValueHighlightStyle = style
+                                    onSettingsChanged()
                                 }
-                            }
+                            )
                         }
                     }
                 }
@@ -1068,6 +1006,87 @@ private fun <T> SegmentedPickerRow(
                         color = if (isSelected) selectedText else colors.keypadButtonContent
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HighlightToggleRow(
+    text: String,
+    checked: Boolean,
+    onToggle: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onToggle),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.weight(1f).padding(end = 16.dp),
+            fontSize = 13.sp,
+            color = colors.keypadButtonContent
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = null
+        )
+    }
+}
+
+@Composable
+private fun HighlightCardDivider() {
+    Spacer(modifier = Modifier.height(12.dp))
+    SettingsDivider(horizontalInset = 0.dp)
+    Spacer(modifier = Modifier.height(12.dp))
+}
+
+@Composable
+private fun <T> HighlightOptionRow(
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit
+) {
+    val colors = LocalSudokuColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        for ((value, label) in options) {
+            val isSelected = selected == value
+            val selectedBg = colors.activeModeBackground
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .heightIn(min = 52.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(if (isSelected) selectedBg else colors.background)
+                    .border(
+                        1.dp,
+                        if (isSelected) selectedBg else colors.gridLine,
+                        RoundedCornerShape(8.dp)
+                    )
+                    .clickable { onSelect(value) },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = label,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
+                    fontSize = 12.sp,
+                    lineHeight = 14.sp,
+                    textAlign = TextAlign.Center,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    color = if (isSelected) {
+                        getContrastingContentColor(selectedBg)
+                    } else {
+                        colors.keypadButtonContent
+                    }
+                )
             }
         }
     }

@@ -170,6 +170,26 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
+    fun testBoardHighlightingToggleKeepsHighlightStyle() {
+        repository.sameValueHighlightStyle = SameValueHighlightMode.NUMBERS
+        repository.sameValueHighlightStyle shouldBe SameValueHighlightMode.NUMBERS
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS
+
+        repository.isHighlightSimilar = false
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NONE
+        repository.sameValueHighlightStyle shouldBe SameValueHighlightMode.NUMBERS
+
+        repository.isHighlightSimilar = true
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS
+    }
+
+    @Test
+    fun testLegacyMarksModeOffMeansValuesOnly() {
+        mapSettings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "off")
+        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS
+    }
+
+    @Test
     fun testMigrateLegacySettings() {
         val uiModeSettings = MapSettings()
         uiModeSettings.putString("ui_mode", "dark")

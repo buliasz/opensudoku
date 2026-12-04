@@ -69,6 +69,15 @@ class SudokuGameState(
     var sameValueHighlightMode by mutableStateOf(initialSameValueHighlightMode)
     var selectedKeypadDigit by mutableStateOf(0)
     var highlightedKeypadDigit by mutableStateOf(0)
+
+    // Keypad highlighting: long-press highlighting of a digit and its frame on the keypad.
+    private var _isKeypadHighlightingEnabled by mutableStateOf(true)
+    var isKeypadHighlightingEnabled: Boolean
+        get() = _isKeypadHighlightingEnabled
+        set(value) {
+            if (!value) highlightedKeypadDigit = 0
+            _isKeypadHighlightingEnabled = value
+        }
     var showPopupDial by mutableStateOf(false)
     var isPaused by mutableStateOf(false)
     var boardVersion by mutableStateOf(0)
@@ -195,8 +204,11 @@ class SudokuGameState(
 
     val highlightedValue: Int
         get() {
-            if (highlightedKeypadDigit > 0) return highlightedKeypadDigit
-            if (sameValueHighlightMode == SameValueHighlightMode.NONE) return 0
+            if (isKeypadHighlightingEnabled && highlightedKeypadDigit > 0) return highlightedKeypadDigit
+            if (sameValueHighlightMode == SameValueHighlightMode.NONE) {
+                // Board highlighting is off: in pop-up mode only the bottom keypad sets selectedKeypadDigit.
+                return if (inputMethod == InputMethodMode.POPUP_DIAL && isKeypadHighlightingEnabled) selectedKeypadDigit else 0
+            }
             return when (inputMethod) {
                 InputMethodMode.INSERT_ON_TAP -> selectedKeypadDigit
                 InputMethodMode.POPUP_DIAL -> selectedKeypadDigit
@@ -372,17 +384,19 @@ class SudokuGameState(
                 inputDigit(digit)
             }
             InputMethodMode.INSERT_ON_TAP -> {
-                highlightedKeypadDigit = 0
+                // The armed digit replaces a long-press highlight only when it highlights the board itself.
+                if (sameValueHighlightMode != SameValueHighlightMode.NONE) highlightedKeypadDigit = 0
                 selectedKeypadDigit = if (selectedKeypadDigit == digit) 0 else digit
             }
             InputMethodMode.POPUP_DIAL -> {
+                // The bottom keypad is shown only when a highlighting toggle is on; a tap works like a long-press.
                 togglePopupDialHighlightedDigit(digit)
             }
         }
     }
 
     fun onKeypadDigitLongClicked(digit: Int) {
-        if (isPaused) return
+        if (isPaused || !isKeypadHighlightingEnabled) return
         clearHintHighlights()
         if (inputMethod == InputMethodMode.POPUP_DIAL) {
             togglePopupDialHighlightedDigit(digit)
