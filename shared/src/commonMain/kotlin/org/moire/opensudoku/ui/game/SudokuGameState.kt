@@ -260,12 +260,6 @@ class SudokuGameState(
         selectedCol = col
         if (row in 0..8 && col in 0..8) {
             val cell = game.board.getCell(row, col)
-            val isModifiable = cell.isEditable || game.board.isEditMode
-            if (isModifiable && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
-                if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
-                    editMode = SudokuEditMode.VALUE
-                }
-            }
             if (cell.value != 0 && sameValueHighlightMode != SameValueHighlightMode.NONE) {
                 highlightedKeypadDigit = 0
                 if (inputMethod == InputMethodMode.CONTROL_PANEL) {
@@ -387,7 +381,7 @@ class SudokuGameState(
         selectedKeypadDigit = 0
         highlightedKeypadDigit = 0
         showPopupDial = false
-        if (inputMethod == InputMethodMode.CONTROL_PANEL || inputMethod == InputMethodMode.POPUP_DIAL) {
+        if (inputMethod == InputMethodMode.POPUP_DIAL) {
             val cell = selectedCell
             val isModifiable = cell != null && (cell.isEditable || game.board.isEditMode)
             if (isModifiable && cell.value != 0 && (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)) {
@@ -398,10 +392,17 @@ class SudokuGameState(
         return inputMethod
     }
 
+    private val isPencilMarksMode: Boolean
+        get() = editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE
+
+    // Pencil marks can't be edited in a cell that has a value; the edit mode is kept and the input is ignored.
+    private fun isPencilMarksModeOnFilledCell(cell: Cell): Boolean = isPencilMarksMode && cell.value != 0
+
     fun inputDigit(digit: Int) {
         clearHintHighlights()
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
+        if (isPencilMarksModeOnFilledCell(cell)) return
 
         when (editMode) {
             SudokuEditMode.VALUE -> {
@@ -436,6 +437,7 @@ class SudokuGameState(
         clearHintHighlights()
         val cell = selectedCell ?: return
         if (!cell.isEditable && !game.board.isEditMode) return
+        if (isPencilMarksModeOnFilledCell(cell)) return
 
         when (editMode) {
             SudokuEditMode.VALUE -> {

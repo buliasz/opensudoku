@@ -175,19 +175,20 @@ fun SudokuKeypad(
 ) {
     val colors = LocalSudokuColors.current
 
-    val arePencilMarksEnabled = when (inputMethod) {
-        InputMethodMode.CONTROL_PANEL -> selectedCell == null || !selectedCell.isEditable || selectedCell.value == 0
-        InputMethodMode.INSERT_ON_TAP,
-        InputMethodMode.POPUP_DIAL -> true
-    }
-
     val isNonModifiableCell = !isEditMode &&
         inputMethod == InputMethodMode.CONTROL_PANEL &&
         selectedCell != null &&
         !selectedCell.isEditable
 
-    val isValueKeysDimmed = isNonModifiableCell && editMode != SudokuEditMode.COLOR
-    val isEraseEnabled = !isNonModifiableCell || editMode == SudokuEditMode.COLOR
+    // Pencil marks mode stays active on a cell with a value, but there is nothing to input there.
+    val isPencilMarksModeOnFilledCell = !isEditMode &&
+        inputMethod == InputMethodMode.CONTROL_PANEL &&
+        selectedCell != null &&
+        selectedCell.value != 0 &&
+        (editMode == SudokuEditMode.CORNER_NOTE || editMode == SudokuEditMode.CENTER_NOTE)
+
+    val isValueKeysDimmed = (isNonModifiableCell && editMode != SudokuEditMode.COLOR) || isPencilMarksModeOnFilledCell
+    val isEraseEnabled = (!isNonModifiableCell || editMode == SudokuEditMode.COLOR) && !isPencilMarksModeOnFilledCell
 
     BoxWithConstraints(
         modifier = modifier
@@ -357,7 +358,6 @@ fun SudokuKeypad(
                         contentDescription = stringResource(Res.string.primary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                         isVisible = !isPopupMode,
-                        isEnabled = arePencilMarksEnabled,
                         modifier = Modifier.weight(1f),
                         onClick = {
                             onEditModeChanged(
@@ -434,7 +434,6 @@ fun SudokuKeypad(
                         contentDescription = stringResource(Res.string.secondary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                         isVisible = !isPopupMode && isDoubleMarksEnabled,
-                        isEnabled = arePencilMarksEnabled,
                         modifier = Modifier.weight(1f),
                         onClick = {
                             onEditModeChanged(

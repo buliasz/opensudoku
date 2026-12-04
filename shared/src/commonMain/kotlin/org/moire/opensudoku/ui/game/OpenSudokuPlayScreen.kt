@@ -746,13 +746,6 @@ fun OpenSudokuPlayScreen(
                         },
                         onEditModeChanged = { newMode ->
                             if (!gameState.isPaused) {
-                                if (gameState.inputMethod == InputMethodMode.CONTROL_PANEL &&
-                                    (newMode == SudokuEditMode.CORNER_NOTE || newMode == SudokuEditMode.CENTER_NOTE) &&
-                                    gameState.selectedCell?.isEditable == true &&
-                                    gameState.selectedCell?.value != 0
-                                ) {
-                                    return@SudokuKeypad
-                                }
                                 if (isHapticFeedbackEnabled) {
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                 }
