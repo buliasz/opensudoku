@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -732,6 +733,11 @@ private fun SwitchInputModeKeypadButton(
     val buttonHeight = LocalKeypadButtonHeight.current
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
+    // Measure with the exact style Text renders with: LocalTextStyle carries the theme font and
+    // letter spacing, so measuring a bare TextStyle under-estimates width and clips the last letter.
+    val baseTextStyle = LocalTextStyle.current.merge(
+        TextStyle(fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+    )
 
     val (line1, line2) = when (inputMethod) {
         InputMethodMode.CONTROL_PANEL -> stringResource(Res.string.input_mode_select_on) to stringResource(Res.string.cell_tap)
@@ -751,23 +757,25 @@ private fun SwitchInputModeKeypadButton(
     ) {
         val buttonMaxWidth = maxWidth
         val buttonMaxHeight = maxHeight
-        val availableWidthPx = with(density) { (buttonMaxWidth - 4.dp).toPx().coerceAtLeast(1f) }
+        // Text padding is 2.dp per side; keep 1.dp extra per side for glyph overhang and rounding.
+        val availableWidthPx = with(density) { (buttonMaxWidth - 6.dp).toPx().coerceAtLeast(1f) }
         val availableHeightPx = with(density) { (buttonMaxHeight - 4.dp).toPx().coerceAtLeast(1f) }
 
-        val optimalFontSize = remember(line1, line2, buttonMaxWidth, buttonMaxHeight, density) {
+        val optimalFontSize = remember(line1, line2, buttonMaxWidth, buttonMaxHeight, density, baseTextStyle) {
             val candidateSizes = listOf(
                 11f, 10.5f, 10f, 9.5f, 9f, 8.5f, 8f, 7.5f, 7f, 6.5f, 6f
             )
             candidateSizes.firstOrNull { sizeSp ->
+                val style = baseTextStyle.copy(fontSize = sizeSp.sp, lineHeight = (sizeSp * 1.15f).sp)
                 val layout1 = textMeasurer.measure(
                     text = line1,
-                    style = TextStyle(fontSize = sizeSp.sp, fontWeight = FontWeight.SemiBold),
+                    style = style,
                     maxLines = 1,
                     softWrap = false
                 )
                 val layout2 = textMeasurer.measure(
                     text = line2,
-                    style = TextStyle(fontSize = sizeSp.sp, fontWeight = FontWeight.SemiBold),
+                    style = style,
                     maxLines = 1,
                     softWrap = false
                 )
@@ -788,22 +796,16 @@ private fun SwitchInputModeKeypadButton(
         ) {
             Text(
                 text = line1,
-                fontSize = optimalFontSize,
-                lineHeight = calculatedLineHeight,
-                fontWeight = FontWeight.SemiBold,
+                style = baseTextStyle.copy(fontSize = optimalFontSize, lineHeight = calculatedLineHeight),
                 color = colors.keypadButtonContent,
-                textAlign = TextAlign.Center,
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Clip
             )
             Text(
                 text = line2,
-                fontSize = optimalFontSize,
-                lineHeight = calculatedLineHeight,
-                fontWeight = FontWeight.SemiBold,
+                style = baseTextStyle.copy(fontSize = optimalFontSize, lineHeight = calculatedLineHeight),
                 color = colors.keypadButtonContent,
-                textAlign = TextAlign.Center,
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Clip
