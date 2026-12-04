@@ -40,10 +40,6 @@ captures/
 # MacOS files
 .DS_Store
 
-# AI Agent artifacts
-.artifacts/
-run-ios.sh
-
 # Local release protocol folder
 release_protocol/
 
