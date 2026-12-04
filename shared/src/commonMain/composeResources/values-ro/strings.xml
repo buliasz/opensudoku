@@ -16,7 +16,7 @@
     <string name="first_run_hint">Sunt câteva moduri de inserare care pot fi folosite pentru a insera numere in puzzle. Ca să va puteți familiariza cu aceste moduri, vor fi câteva sugestii afișate. Puteți anula aceste sugestii în setările jocului.</string>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editeaza puzzle</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="localization_contributors_label">Contributori Traduceri</string>
     <string name="current_developers_label">Autor Open Sudoku (since v.4)</string>
     <string name="close">Inchide</string>
@@ -32,25 +32,25 @@
     <string name="error">Eroare</string>
     <string name="rename_folder">Redenumeste folder</string>
     <string name="delete_folder">Sterge folder</string>
-    <string name="rename_folder_title">Redenumeste %s</string>
-    <string name="delete_folder_title">Sterge %s</string>
+    <string name="rename_folder_title">Redenumeste %1$s</string>
+    <string name="delete_folder_title">Sterge %1$s</string>
     <string name="delete_folder_confirm">Esti sigur ca vrei sa stergi acest folder?</string>
     <string name="all_solved">toate rezolvate</string>
-    <string name="n_unsolved">%d nerezolvate</string>
+    <string name="n_unsolved">%1$d nerezolvate</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzzle</item>
-        <item quantity="few">%d puzzle-uri</item>
-        <item quantity="other">%d puzzle-uri</item>
+        <item quantity="few">%1$d puzzle-uri</item>
+        <item quantity="other">%1$d puzzle-uri</item>
     </plurals>
     <string name="solved">Rezolvate</string>
-    <string name="n_playing">%d incepute</string>
+    <string name="n_playing">%1$d incepute</string>
     <string name="playing">Incepute</string>
     <string name="not_started">Neincepute</string>
-    <string name="last_played_at">Jucat ultima oara %s</string>
-    <string name="created_at">Creat %s</string>
-    <string name="today_at_time">azi la %s</string>
-    <string name="yesterday_at_time">ieri la %s</string>
-    <string name="on_date">pe %s</string>
+    <string name="last_played_at">Jucat ultima oara %1$s</string>
+    <string name="created_at">Creat %1$s</string>
+    <string name="today_at_time">azi la %1$s</string>
+    <string name="yesterday_at_time">ieri la %1$s</string>
+    <string name="on_date">pe %1$s</string>
     <string name="add_puzzle">Adauga puzzle</string>
     <string name="filter">Filtrare</string>
     <string name="filter_by_game_state">Filtrare dupa stadiul jocului</string>
@@ -59,7 +59,7 @@
     <string name="reset_puzzle_confirm">Esti sigur ca vrei sa resetezi puzzle-ul selectat?</string>
     <string name="reset_puzzle">Reseteaza puzzle</string>
     <string name="delete_puzzle">Sterge puzzle</string>
-    <string name="filter_active">Se arata doar: %s</string>
+    <string name="filter_active">Se arata doar: %1$s</string>
     <string name="undo">Inapoi</string>
     <string name="clear_all_marks">Sterge toate notitele</string>
     <string name="fill_in_valid_marks">Introdu toate notitele valide</string>
@@ -103,9 +103,9 @@
     <string name="puzzle_created">Noul puzzle a fost salvat</string>
     <string name="puzzle_updated">Puzzle-ul a fost salvat</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">S-a procesat %s puzzle.</item>
-        <item quantity="few">S-au procesat %s puzzle-uri.</item>
-        <item quantity="other">S-au procesat %s puzzle-uri.</item>
+        <item quantity="one">S-a procesat %1$s puzzle.</item>
+        <item quantity="few">S-au procesat %1$s puzzle-uri.</item>
+        <item quantity="other">S-au procesat %1$s puzzle-uri.</item>
     </plurals>
     <string name="import_title">Importare</string>
     <plurals name="found_n_puzzles">
@@ -120,7 +120,7 @@
     <string name="experimental_features_summary">Pornește funcții experimentale care nu sunt testate complet și sunt încă în creare</string>
     <string name="scan_puzzle_with_camera">Scanează Puzzle cu camera</string>
     <string name="puzzle_info">Informații despre puzzle</string>
-    <string name="playing_random_puzzle_toast">Se joacă puzzle-ul din folderul %s. Uită-te în 'Informați despre puzzle' pentru detalii.</string>
+    <string name="playing_random_puzzle_toast">Se joacă puzzle-ul din folderul %1$s. Uită-te în 'Informați despre puzzle' pentru detalii.</string>
     <string name="invalid_format">Format invalid; importarea a fost anulată</string>
     <string name="no_puzzles_found">Niciun puzzle găsit</string>
     <string name="resume_puzzle">Continue Game</string>

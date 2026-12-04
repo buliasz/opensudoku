@@ -13,7 +13,7 @@
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">سودوكو مفتوح</string>
     <string name="edit_puzzle">تحليل اللغز</string>
-    <string name="version">سودوكو مفتوح الإصدار %s</string>
+    <string name="version">سودوكو مفتوح الإصدار %1$s</string>
     <string name="homepage_introduction">يمكن العثور على مزيد من المعلومات (بما في ذلك كيفية الإبلاغ عن الأفكار والمشكلات) على الصفحة الرئيسية للمشروع:</string>
     <string name="current_developers_label">مطور سودوكو المفتوح (منذ الإصدار 4)</string>
     <string name="old_developers_label">المطورون السابقون</string>
@@ -31,27 +31,27 @@
     <string name="error">خطأ</string>
     <string name="rename_folder">إعادة تسمية المجلد</string>
     <string name="delete_folder">حذف المجلد</string>
-    <string name="rename_folder_title">إعادة تسمية %s</string>
-    <string name="delete_folder_title">حذف %s</string>
+    <string name="rename_folder_title">إعادة تسمية %1$s</string>
+    <string name="delete_folder_title">حذف %1$s</string>
     <string name="delete_folder_confirm">هل أنت متأكد من أنك تريد حذف هذا المجلد؟</string>
     <plurals name="n_puzzles">
         <item quantity="one">لغز واحد</item>
-        <item quantity="other">%d ألغاز</item>
+        <item quantity="other">%1$d ألغاز</item>
     </plurals>
     <string name="all_solved">كلها محلولة</string>
-    <string name="n_unsolved">%d غير محلولة</string>
-    <string name="n_playing">%d قيد اللعب</string>
+    <string name="n_unsolved">%1$d غير محلولة</string>
+    <string name="n_playing">%1$d قيد اللعب</string>
     <string name="solved">تم الحل</string>
     <string name="playing">قيد اللعب</string>
     <string name="with_mistakes">بأخطاء</string>
     <string name="with_hints">بمساعدات</string>
     <string name="unsolved">غير محلولة</string>
     <string name="not_started">لم تبدأ بعد</string>
-    <string name="last_played_at">آخر مرة لُعبت %s</string>
-    <string name="created_at">تم الإنشاء %s</string>
-    <string name="today_at_time">اليوم على الساعة %s</string>
-    <string name="yesterday_at_time">أمس على الساعة %s</string>
-    <string name="on_date">في %s</string>
+    <string name="last_played_at">آخر مرة لُعبت %1$s</string>
+    <string name="created_at">تم الإنشاء %1$s</string>
+    <string name="today_at_time">اليوم على الساعة %1$s</string>
+    <string name="yesterday_at_time">أمس على الساعة %1$s</string>
+    <string name="on_date">في %1$s</string>
     <string name="add_puzzle">إضافة لغز</string>
     <string name="filter">تصفية</string>
     <string name="filter_by_game_state">تصفية حسب حالة اللعبة</string>
@@ -60,7 +60,7 @@
     <string name="reset_puzzle_confirm">هل أنت متأكد من أنك تريد إعادة تعيين اللغز المحدد؟</string>
     <string name="reset_puzzle">إعادة تعيين اللغز</string>
     <string name="delete_puzzle">حذف اللغز</string>
-    <string name="filter_active">عرض فقط: %s</string>
+    <string name="filter_active">عرض فقط: %1$s</string>
     <string name="undo">تراجع</string>
     <string name="clear_all_marks">مسح كل علامات القلم الرصاص</string>
     <string name="fill_in_valid_marks">ملء العلامات الأولية الصالحة</string>
@@ -125,8 +125,8 @@
     <string name="puzzle_created">تم حفظ اللغز الجديد</string>
     <string name="puzzle_updated">تم تحديث اللغز</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">تمت معالجة %s لغز.</item>
-        <item quantity="other">تمت معالجة %s ألغاز.</item>
+        <item quantity="one">تمت معالجة %1$s لغز.</item>
+        <item quantity="other">تمت معالجة %1$s ألغاز.</item>
     </plurals>
     <string name="import_title">استيراد</string>
     <plurals name="found_n_puzzles">
@@ -139,8 +139,8 @@
     </plurals>
     <string name="checking_duplicates">التحقق من ألغاز السودوكو الموجودة…</string>
     <plurals name="target_folders">
-        <item quantity="one">المجلد الهدف: %s.</item>
-        <item quantity="other">المجلدات الهدف: %s.</item>
+        <item quantity="one">المجلد الهدف: %1$s.</item>
+        <item quantity="other">المجلدات الهدف: %1$s.</item>
     </plurals>
     <string name="invalid_format">تنسيق غير صالح؛ تم إلغاء الاستيراد</string>
     <string name="no_puzzles_found">لم يتم العثور على ألغاز</string>
@@ -152,7 +152,7 @@
     <string name="export">تصدير</string>
     <string name="export_folder">تصدير المجلد</string>
     <string name="export_all_folders">تصدير جميع المجلدات</string>
-    <string name="exporting">من المجلد '%s'…</string>
+    <string name="exporting">من المجلد '%1$s'…</string>
     <string name="exported_num">تم تصدير %1$d/%2$d ألغاز…</string>
     <string name="unknown_export_error">حدث خطأ غير معروف أثناء تصدير الألغاز</string>
     <string name="highlight_completed_values">تمييز الأرقام المكتملة</string>
@@ -219,7 +219,7 @@
     <string name="used_solver">لقد استخدمت أداة الحل لرؤية الحل!</string>
     <string name="puzzle_has_no_solution">هذا اللغز ليس له حل.</string>
     <string name="puzzle_has_multiple_solutions">هذا لغز غير صالح لأنه يحتوي على حلول متعددة.</string>
-    <string name="puzzle_already_exists">هذا اللغز موجود بالفعل في مجلد %s.</string>
+    <string name="puzzle_already_exists">هذا اللغز موجود بالفعل في مجلد %1$s.</string>
     <string name="do_you_want_to_save_anyway">هل تريد حفظه على أي حال؟</string>
     <string name="do_you_want_to_save">هل تريد حفظ التغييرات؟</string>
     <string name="hint_confirm">سيؤدي هذا إلى ملء القيمة الصحيحة للخلية المحددة. هل تريد المتابعة؟</string>
@@ -296,7 +296,7 @@
     <string name="sudoku_board_widget">أداة لوحة السودوكو</string>
     <string name="folder_name">اسم المجلد</string>
     <string name="secondary_mark">علامة قلم رصاص زاوية</string>
-    <string name="puzzle_selection_position">موضع تحديد اللغز %d</string>
+    <string name="puzzle_selection_position">موضع تحديد اللغز %1$d</string>
     <string name="primary_marks">علامات قلم رصاص مركزية</string>
     <string name="cell_value">قيمة الخلية</string>
     <string name="user_note_value">أدخل ملاحظتك هنا</string>
@@ -450,15 +450,15 @@
     <string name="privacy_policy">سياسة الخصوصية</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">تم استيراد لغز جديد واحد.</item>
-        <item quantity="other">تم استيراد %d ألغاز جديدة.</item>
+        <item quantity="other">تم استيراد %1$d ألغاز جديدة.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">تم تخطي لغز موجود مسبقًا.</item>
-        <item quantity="other">تم تخطي %d ألغاز موجودة مسبقًا.</item>
+        <item quantity="other">تم تخطي %1$d ألغاز موجودة مسبقًا.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">تم تحديث لغز موجود واحد مع لعبة قيد التقدم محفوظة.</item>
-        <item quantity="other">تم تحديث %d ألغاز موجودة مع ألعاب قيد التقدم محفوظة.</item>
+        <item quantity="other">تم تحديث %1$d ألغاز موجودة مع ألعاب قيد التقدم محفوظة.</item>
     </plurals>
     <string name="import_strategy_title">إستراتيجية الاستيراد</string>
     <string name="import_strategy_summary">تحديد إستراتيجية الاستيراد</string>

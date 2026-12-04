@@ -12,18 +12,18 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">Редактировать пазл</string>
-    <string name="version">Открыть Судоку v. %s</string>
+    <string name="version">Открыть Судоку v. %1$s</string>
     <string name="localization_contributors_label">Переводчики</string>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_note">Редактировать заметку</string>
     <string name="add_folder">Добавить папку</string>
     <string name="error">Ошибка</string>
     <string name="rename_folder">Переименовать папку</string>
-    <string name="delete_folder_title">Удалить %s</string>
+    <string name="delete_folder_title">Удалить %1$s</string>
     <string name="all_solved">все решены</string>
-    <string name="n_unsolved">%d не решено</string>
-    <string name="created_at">Создано %s</string>
-    <string name="yesterday_at_time">вчера в %s</string>
+    <string name="n_unsolved">%1$d не решено</string>
+    <string name="created_at">Создано %1$s</string>
+    <string name="yesterday_at_time">вчера в %1$s</string>
     <string name="add_puzzle">Добавить пазл</string>
     <string name="filter">Фильтр</string>
     <string name="folders">Папки</string>
@@ -35,7 +35,7 @@
     <string name="discard">Отмена</string>
     <string name="get_more_puzzles_online">Найти больше пазлов онлайн</string>
     <string name="delete_folder">Удалить папку</string>
-    <string name="rename_folder_title">Переименовать %s</string>
+    <string name="rename_folder_title">Переименовать %1$s</string>
     <string name="delete_folder_confirm">Вы уверены, что хотите удалить эту папку?</string>
     <string name="delete_puzzle_confirm">Вы уверены, что хотите удалить выбранный пазл?</string>
     <string name="delete_puzzle">Удалить пазл</string>
@@ -46,7 +46,7 @@
     <string name="game_settings">Настройки игры</string>
     <string name="input_methods">Настройки ввода</string>
     <string name="settings">Настройки</string>
-    <string name="today_at_time">сегодня в %s</string>
+    <string name="today_at_time">сегодня в %1$s</string>
     <string name="values_only">Подсвечивать только одинаковые значения</string>
     <string name="whole_cells">Подсвечивать целые ячейки</string>
     <string name="off">Отключено</string>
@@ -90,7 +90,7 @@
     <string name="export">Экспорт</string>
     <string name="export_folder">Экспортировать папку</string>
     <string name="export_all_folders">Экспортировать все папки</string>
-    <string name="exporting">Из папки %s…</string>
+    <string name="exporting">Из папки %1$s…</string>
     <string name="exported_num">Экспортировано %1$d из %2$d пазлов…</string>
     <string name="unknown_export_error">Произошла неизвестная ошибка во время экспортирования пазлов</string>
     <string name="highlight_completed_values">Подсвечивать завершенные числа</string>
@@ -166,7 +166,7 @@
     <string name="solve_puzzle">Решить пазл</string>
     <string name="undo_to_checkpoint">Вернуться к чекпоинту</string>
     <string name="background">Фон</string>
-    <string name="puzzle_already_exists">Пазл уже существует в папке %s.</string>
+    <string name="puzzle_already_exists">Пазл уже существует в папке %1$s.</string>
     <string name="show_puzzle_lists_on_startup_summary">Показывать список пазлов при запуске и пропускать главный экран.</string>
     <string name="dark_mode_dark">Темный режим</string>
     <string name="dark_mode_system">Использовать системную тему</string>
@@ -185,16 +185,16 @@
     <string name="fill_in_valid_marks">Укажите допустимые основные отметки</string>
     <string name="clear_all_marks">Очистить все пометки</string>
     <plurals name="n_puzzles">
-        <item quantity="one">%d пазл</item>
-        <item quantity="few">%d пазла</item>
-        <item quantity="many">%d пазлов</item>
-        <item quantity="other">%d пазлов</item>
+        <item quantity="one">%1$d пазл</item>
+        <item quantity="few">%1$d пазла</item>
+        <item quantity="many">%1$d пазлов</item>
+        <item quantity="other">%1$d пазлов</item>
     </plurals>
     <string name="playing">В процессе</string>
-    <string name="last_played_at">Последний раз сыграно %s</string>
-    <string name="on_date">в %s</string>
+    <string name="last_played_at">Последний раз сыграно %1$s</string>
+    <string name="on_date">в %1$s</string>
     <string name="filter_by_game_state">Фильтр по состоянию игры</string>
-    <string name="filter_active">Показываются только: %s</string>
+    <string name="filter_active">Показываются только: %1$s</string>
     <string name="clear_all_marks_confirm">Вы точно хотите очистить все пометки?</string>
     <string name="board_view_settings">Помощники игры</string>
     <string name="insert_on_tap">Вставлять при нажатии на ячейку</string>
@@ -215,10 +215,10 @@
     <string name="im_insert_on_tap_hint">Вы в режиме <i>Вставка по нажатию на ячейку</i>. Сначала выберите нужную кнопку-ключ, нажав на неё. Затем просто нажимайте по ячейкам, куда хотите вставить выбранный ключ. Нажмите кнопку пометок, чтобы перейти в режим их редактирования.</string>
     <string name="im_disable_modes_hint">Помните, что вам не обязательно использовать все режимы ввода. Любой из них можно отключить в настройках игры. Вы также можете управлять игрой с помощью клавиатуры и трекбола. Чтобы вводить пометки с клавиатуры, нажимайте цифры с Alt (основные) или Shift (второстепенные, если включены).</string>
     <plurals name="target_folders">
-        <item quantity="one">Выбранная папка: %s.</item>
-        <item quantity="few">Выбранные папки: %s.</item>
-        <item quantity="many">Выбранные папки: %s.</item>
-        <item quantity="other">Выбранные папки: %s.</item>
+        <item quantity="one">Выбранная папка: %1$s.</item>
+        <item quantity="few">Выбранные папки: %1$s.</item>
+        <item quantity="many">Выбранные папки: %1$s.</item>
+        <item quantity="other">Выбранные папки: %1$s.</item>
     </plurals>
     <string name="hint_strategy_hidden_triple">Скрытые тройки</string>
     <string name="hint_strategy_xy_wing">Крыло XY</string>
@@ -226,16 +226,16 @@
     <string name="hint_strategy_wxyz_wing">Крыло WXYZ (простое)</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Не получилось запустить Web активность. Пожалуйста, откройте сайт вручную: %1$s</string>
     <plurals name="imported_new_puzzles_count">
-        <item quantity="one">Импортирован %d новый пазл.</item>
-        <item quantity="few">Импортировано %d новых пазла.</item>
-        <item quantity="many">Импортировано %d новых пазлов.</item>
-        <item quantity="other">Импортировано %d новых пазлов.</item>
+        <item quantity="one">Импортирован %1$d новый пазл.</item>
+        <item quantity="few">Импортировано %1$d новых пазла.</item>
+        <item quantity="many">Импортировано %1$d новых пазлов.</item>
+        <item quantity="other">Импортировано %1$d новых пазлов.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
-        <item quantity="one">Обновлено %d существующий пазл с сохраненым прогрессом.</item>
-        <item quantity="few">Обновлено %d существующих пазла с сохраненым прогрессом.</item>
-        <item quantity="many">Обновлено %d существующих пазлов с сохраненым прогрессом.</item>
-        <item quantity="other">Обновлено %d существующих пазлов с сохраненым прогрессом.</item>
+        <item quantity="one">Обновлено %1$d существующий пазл с сохраненым прогрессом.</item>
+        <item quantity="few">Обновлено %1$d существующих пазла с сохраненым прогрессом.</item>
+        <item quantity="many">Обновлено %1$d существующих пазлов с сохраненым прогрессом.</item>
+        <item quantity="other">Обновлено %1$d существующих пазлов с сохраненым прогрессом.</item>
     </plurals>
     <string name="import_strategy_no_duplicates">Без дубликатов: если пазл уже существуют в какой-либо из парок, он не будет импортирован</string>
     <string name="import_strategy_clean">Чистая: импортировать пазл без прогресса и истории</string>
@@ -256,7 +256,7 @@
     <string name="copy_to_clp">Скопировать в буфер обмена</string>
     <string name="user_note_value">Введите свою заметку</string>
     <string name="note">Заметка:</string>
-    <string name="n_playing">%d в процессе</string>
+    <string name="n_playing">%1$d в процессе</string>
     <string name="checking_duplicates">Проверяем, если такие пазлы уже существуют…</string>
     <string name="no_mistakes_found">Пазл все еще можно решить, ошибок не найдено.</string>
     <string name="hint_level_3_title">стратегия, значения и ячейки</string>
@@ -294,20 +294,20 @@
     <string name="import_strategy_used">Использованная стратегия импорта: %1$s</string>
     <string name="show_mistake_counter_summary">Показывать количество неверных вводов сделанных во время решения пазла.</string>
     <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">Пропущено %d существующий пазл.</item>
-        <item quantity="few">Пропущено %d существующих пазла.</item>
-        <item quantity="many">Пропущено %d существующих пазлов.</item>
-        <item quantity="other">Пропущено %d существующих пазлов.</item>
+        <item quantity="one">Пропущено %1$d существующий пазл.</item>
+        <item quantity="few">Пропущено %1$d существующих пазла.</item>
+        <item quantity="many">Пропущено %1$d существующих пазлов.</item>
+        <item quantity="other">Пропущено %1$d существующих пазлов.</item>
     </plurals>
     <string name="theme_graph_paper">Миллиметровая бумага</string>
     <string name="theme_graph_paper_light">Свет из миллиметровой бумаги</string>
     <string name="homepage_introduction">Более подробную информацию (в том числе о том, как сообщать об идеях и проблемах) можно найти на домашней странице проекта:</string>
     <string name="im_select_on_tap_hint">Вы в режиме <i>Выбор по нажатию на ячейку</i>. Кнопки работают как стандартная клавиатура. Сначала выберите ячейку, нажав на неё, затем нажмите кнопку для изменения выбранной ячейки. Нажмите кнопку пометок, чтобы перейти в режим их редактирования.</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Обработана %s головоломка.</item>
-        <item quantity="few">Обработано %s головоломки.</item>
-        <item quantity="many">Обработано %s головоломок.</item>
-        <item quantity="other">Обработано %s головоломок.</item>
+        <item quantity="one">Обработана %1$s головоломка.</item>
+        <item quantity="few">Обработано %1$s головоломки.</item>
+        <item quantity="many">Обработано %1$s головоломок.</item>
+        <item quantity="other">Обработано %1$s головоломок.</item>
     </plurals>
     <string name="highlight_indirectly_wrong_values">Значения, не соответствующие окончательному решению</string>
     <string name="enable_double_marks">Двойные пометки</string>
@@ -391,7 +391,7 @@
     <string name="short_app_description">Свободная игра в судоку — головоломка с числами.</string>
     <string name="play_random_puzzle">Случайная нерешённая головоломка</string>
     <string name="hint_strategy_turbot_crane_col">⊞ Колонка ➠ %1$s ➠ %2$s</string>
-    <string name="puzzle_selection_position">Позиция выбора судоку %d</string>
+    <string name="puzzle_selection_position">Позиция выбора судоку %1$d</string>
     <string name="hint_strategy_obsolete_candidate">Неактуальный кандидат</string>
     <string name="hint_add_candidate_into">✎ добавить кандидата %1$s в %2$s</string>
     <string name="hint_remove_candidate_from">✎ удалить кандидата %1$s из %2$s</string>

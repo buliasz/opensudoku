@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edytuj łamigłówkę</string>
-    <string name="version">Open Sudoku wersja %s</string>
+    <string name="version">Open Sudoku wersja %1$s</string>
     <string name="current_developers_label">Autor Open Sudoku (od wersji 4)</string>
     <string name="old_developers_label">Poprzedni autorzy</string>
     <string name="localization_contributors_label">Autorzy tłumaczeń</string>
@@ -30,20 +30,20 @@
     <string name="error">Błąd</string>
     <string name="rename_folder">Zmień nazwę katalogu</string>
     <string name="delete_folder">Usuń katalog</string>
-    <string name="rename_folder_title">Zmień nazwę %s</string>
-    <string name="delete_folder_title">Usuń %s</string>
+    <string name="rename_folder_title">Zmień nazwę %1$s</string>
+    <string name="delete_folder_title">Usuń %1$s</string>
     <string name="delete_folder_confirm">Czy na pewno chcesz usunąć ten katalog?</string>
     <string name="all_solved">wszystkie rozwiązane</string>
-    <string name="n_unsolved">%d nierozwiązanych</string>
-    <string name="n_playing">%d w trakcie</string>
+    <string name="n_unsolved">%1$d nierozwiązanych</string>
+    <string name="n_playing">%1$d w trakcie</string>
     <string name="solved">Rozwiązane</string>
     <string name="playing">W trakcie</string>
     <string name="not_started">Nie rozpoczęte</string>
-    <string name="last_played_at">Ostatnio grane %s</string>
-    <string name="created_at">Utworzone %s</string>
-    <string name="today_at_time">dziś o %s</string>
-    <string name="yesterday_at_time">wczoraj o %s</string>
-    <string name="on_date">%s</string>
+    <string name="last_played_at">Ostatnio grane %1$s</string>
+    <string name="created_at">Utworzone %1$s</string>
+    <string name="today_at_time">dziś o %1$s</string>
+    <string name="yesterday_at_time">wczoraj o %1$s</string>
+    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Dodaj łamigłówkę</string>
     <string name="filter">Filtruj</string>
     <string name="filter_by_game_state">Pokaż tylko</string>
@@ -52,7 +52,7 @@
     <string name="reset_puzzle_confirm">Czy na pewno chcesz zresetować wybraną łamigłówkę?</string>
     <string name="reset_puzzle">Zresetuj łamigłówkę</string>
     <string name="delete_puzzle">Usuń łamigłówkę</string>
-    <string name="filter_active">Filtr widoku: %s</string>
+    <string name="filter_active">Filtr widoku: %1$s</string>
     <string name="undo">Cofnij</string>
     <string name="clear_all_marks">Wyczyść wszystkie adnotacje</string>
     <string name="fill_in_valid_marks">Wypełnij poprawnie główne adnotacje</string>
@@ -104,9 +104,10 @@
     </plurals>
     <string name="checking_duplicates">Sprawdzam istniejące łamigłówki Sudoku…</string>
     <plurals name="target_folders">
-        <item quantity="one">Katalog docelowy: %s.</item>
-        <item quantity="few">Katalogi docelowe: %s.</item>
-        <item quantity="many">Katalogi docelowe: %s.</item>
+        <item quantity="one">Katalog docelowy: %1$s.</item>
+        <item quantity="few">Katalogi docelowe: %1$s.</item>
+        <item quantity="many">Katalogi docelowe: %1$s.</item>
+        <item quantity="other">Katalogi docelowe: %1$s.</item>
     </plurals>
     <string name="invalid_format">Niewłaściwy format pliku, anulowano import</string>
     <string name="no_puzzles_found">Nie znaleziono żadnych łamigłówek</string>
@@ -118,7 +119,7 @@
     <string name="export">Eksportuj</string>
     <string name="export_folder">Eksportuj katalog</string>
     <string name="export_all_folders">Eksportuj wszystkie katalogi</string>
-    <string name="exporting">Z katalogu '%s'…</string>
+    <string name="exporting">Z katalogu '%1$s'…</string>
     <string name="exported_num">Wyeksportowano %1$d/%2$d łamigłówek…</string>
     <string name="unknown_export_error">Wystąpił nieznany błąd w trakcie eksportu łamigłówek</string>
     <string name="highlight_completed_values">Podświetl kompletne cyfry</string>
@@ -169,7 +170,7 @@
     <string name="used_solver">Użyłeś automatycznego rozwiązania łamigłówki!</string>
     <string name="puzzle_has_no_solution">Ta łamigłówka nie ma rozwiązania.</string>
     <string name="puzzle_has_multiple_solutions">To jest niepoprawna łamigłówka ponieważ ma więcej niż jedno rozwiązanie.</string>
-    <string name="puzzle_already_exists">Ta łamigłówka jest poprawna, ale już istnieje w katalogu %s.</string>
+    <string name="puzzle_already_exists">Ta łamigłówka jest poprawna, ale już istnieje w katalogu %1$s.</string>
     <string name="do_you_want_to_save_anyway">Czy chcesz mimo wszystko zapisać?</string>
     <string name="do_you_want_to_save">Czy chcesz zapisać zmiany?</string>
     <string name="hint_confirm">Ta opcja wypełni wybrane pole poprawną cyfrą. Czy chcesz kontynuować?</string>
@@ -237,7 +238,7 @@
     <string name="sudoku_board_widget">Widżet tablicy Sudoku</string>
     <string name="folder_name">Nazwa katalogu</string>
     <string name="secondary_mark">adnotacja narożna</string>
-    <string name="puzzle_selection_position">Pozycja wyboru sudoku %d</string>
+    <string name="puzzle_selection_position">Pozycja wyboru sudoku %1$d</string>
     <string name="primary_marks">adnotacja środkowa</string>
     <string name="cell_value">wartość komórki</string>
     <string name="user_note_value">Notatka użytkownika</string>
@@ -255,21 +256,21 @@
     <string name="permission_denied">Odmowa dostępu</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Zaimportowano jedną łamigłówkę.</item>
-        <item quantity="few">Zaimportowano %d łamigłówki.</item>
-        <item quantity="many">Zaimportowano %d łamigłówek.</item>
-        <item quantity="other">Zaimportowano %d łamigłówek.</item>
+        <item quantity="few">Zaimportowano %1$d łamigłówki.</item>
+        <item quantity="many">Zaimportowano %1$d łamigłówek.</item>
+        <item quantity="other">Zaimportowano %1$d łamigłówek.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Pominięto jedną wcześniej istniejącą łamigłówkę.</item>
-        <item quantity="few">Pominięto %d wcześniej istniejące łamigłówki.</item>
-        <item quantity="many">Pominięto %d wcześniej istniejących łamigłówek.</item>
-        <item quantity="other">Pominięto %d wcześniej istniejących łamigłówek.</item>
+        <item quantity="few">Pominięto %1$d wcześniej istniejące łamigłówki.</item>
+        <item quantity="many">Pominięto %1$d wcześniej istniejących łamigłówek.</item>
+        <item quantity="other">Pominięto %1$d wcześniej istniejących łamigłówek.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Zaktualizowano jedną łamigłówkę z zapisanym stanem gry.</item>
-        <item quantity="few">Zaktualizowano %d łamigłówki z zapisanym stanem gry.</item>
-        <item quantity="many">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
-        <item quantity="other">Zaktualizowano %d łamigłówek z zapisanym stanem gry.</item>
+        <item quantity="few">Zaktualizowano %1$d łamigłówki z zapisanym stanem gry.</item>
+        <item quantity="many">Zaktualizowano %1$d łamigłówek z zapisanym stanem gry.</item>
+        <item quantity="other">Zaktualizowano %1$d łamigłówek z zapisanym stanem gry.</item>
     </plurals>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="import_strategy_clean">Czysty: importuje łamigłówki pomijając stan i historię rozwiązywania każdej łamigłówki</string>
@@ -280,9 +281,9 @@
     <string name="import_strategy_no_duplicates">Bez duplikatów - jeśli łamigłówka już istnieje w którymkolwiek katalogu nie zostanie zaimportowana</string>
     <plurals name="n_puzzles">
         <item quantity="one">Jedna łamigłówka</item>
-        <item quantity="few">%d łamigłówki</item>
-        <item quantity="many">%d łamigłówek</item>
-        <item quantity="other">%d łamigłówek</item>
+        <item quantity="few">%1$d łamigłówki</item>
+        <item quantity="many">%1$d łamigłówek</item>
+        <item quantity="other">%1$d łamigłówek</item>
     </plurals>
     <string name="import_strategy_no_duplicates_name">Bez duplikatów</string>
     <string name="import_strategy_clean_name">Czysty</string>
@@ -348,10 +349,10 @@
     <string name="hint_strategy_empty_rectangle_box">⊞ Blok ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Komórka ➠ %1$s ➠ %2$s</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Przetworzono %s łamigłówkę.</item>
-        <item quantity="few">Przetworzono %s łamigłówki.</item>
-        <item quantity="many">Przetworzono %s łamigłówek.</item>
-        <item quantity="other">Przetworzono %s łamigłówek.</item>
+        <item quantity="one">Przetworzono %1$s łamigłówkę.</item>
+        <item quantity="few">Przetworzono %1$s łamigłówki.</item>
+        <item quantity="many">Przetworzono %1$s łamigłówek.</item>
+        <item quantity="other">Przetworzono %1$s łamigłówek.</item>
     </plurals>
     <string name="puzzle_already_saved">Łamigłówka już zapisana</string>
     <string name="in_order_to_create_your_own_puzzle">Aby stworzyć nową łamigłówkę wybierz tę opcję z katalogu w którym chcesz aby łamigłówka została zapisana.</string>

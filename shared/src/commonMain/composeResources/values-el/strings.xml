@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">Επεξεργασία παζλ</string>
-    <string name="version">Open Sudoku έκδοση %s</string>
+    <string name="version">Open Sudoku έκδοση %1$s</string>
     <string name="note">Σημείωση:</string>
     <string name="edit_note">Επεξεργασία σημείωσης</string>
     <string name="add_folder">Προσθήκη φακέλου</string>
@@ -9,26 +9,26 @@
     <string name="error">Λάθος</string>
     <string name="rename_folder">Μετονομασία φακέλου</string>
     <string name="delete_folder">Διαγραφή φακέλου</string>
-    <string name="rename_folder_title">Μετονομασία %s</string>
-    <string name="delete_folder_title">Διαγραφή %s</string>
+    <string name="rename_folder_title">Μετονομασία %1$s</string>
+    <string name="delete_folder_title">Διαγραφή %1$s</string>
     <string name="delete_folder_confirm">Είστε σίγουροι ότι θέλετε να διαγράψετε αυτόν τον φάκελο;</string>
     <plurals name="n_puzzles">
         <item quantity="one">Ένα παζλ</item>
-        <item quantity="other">%d παζλ</item>
+        <item quantity="other">%1$d παζλ</item>
     </plurals>
     <string name="all_solved">όλα λυμένα</string>
-    <string name="n_unsolved">%d άλυτα</string>
-    <string name="n_playing">%d παίζονται</string>
+    <string name="n_unsolved">%1$d άλυτα</string>
+    <string name="n_playing">%1$d παίζονται</string>
     <string name="solved">Λυμένα</string>
     <string name="with_mistakes">Με λάθη</string>
     <string name="with_hints">Με υποδείξεις</string>
     <string name="unsolved">Άλυτα</string>
     <string name="not_started">Δεν έχει ξεκινήσει</string>
-    <string name="last_played_at">Τελευταίο παιχνίδι %s</string>
-    <string name="created_at">Δημιουργήθηκε %s</string>
-    <string name="today_at_time">σήμερα στις %s</string>
-    <string name="yesterday_at_time">χθες στις %s</string>
-    <string name="on_date">στις %s</string>
+    <string name="last_played_at">Τελευταίο παιχνίδι %1$s</string>
+    <string name="created_at">Δημιουργήθηκε %1$s</string>
+    <string name="today_at_time">σήμερα στις %1$s</string>
+    <string name="yesterday_at_time">χθες στις %1$s</string>
+    <string name="on_date">στις %1$s</string>
     <string name="add_puzzle">Προσθήκη παζλ</string>
     <string name="filter">Φιλτράρισμα</string>
     <string name="filter_by_game_state">Φιλτράρισμα κατά κατάσταση παιχνιδιού</string>
@@ -37,7 +37,7 @@
     <string name="reset_puzzle_confirm">Είστε σίγουροι ότι θέλετε να επαναφέρετε το επιλεγμένο παζλ;</string>
     <string name="reset_puzzle">Επαναφορά παζλ</string>
     <string name="delete_puzzle">Διαγραφή παζλ</string>
-    <string name="filter_active">Εμφανίζονται μόνο: %s</string>
+    <string name="filter_active">Εμφανίζονται μόνο: %1$s</string>
     <string name="undo">Αναίρεση</string>
     <string name="clear_all_marks">Διαγραφή όλων των σημαδιών μολυβιού</string>
     <string name="fill_in_valid_marks">Συμπλήρωση έγκυρων σημειώσεων</string>
@@ -82,8 +82,8 @@
     <string name="puzzle_created">Το νέο παζλ έχει αποθηκευτεί</string>
     <string name="puzzle_updated">Το παζλ έχει ενημερωθεί</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Επεξεργάστηκε %s παζλ.</item>
-        <item quantity="other">Επεξεργάστηκαν %s παζλ.</item>
+        <item quantity="one">Επεξεργάστηκε %1$s παζλ.</item>
+        <item quantity="other">Επεξεργάστηκαν %1$s παζλ.</item>
     </plurals>
     <string name="import_title">Εισαγωγή</string>
     <plurals name="found_n_puzzles">
@@ -92,8 +92,8 @@
     </plurals>
     <string name="checking_duplicates">Έλεγχος υπαρχόντων παζλ Sudoku…</string>
     <plurals name="target_folders">
-        <item quantity="one">Φάκελος προορισμού: %s.</item>
-        <item quantity="other">Φάκελοι προορισμού: %s.</item>
+        <item quantity="one">Φάκελος προορισμού: %1$s.</item>
+        <item quantity="other">Φάκελοι προορισμού: %1$s.</item>
     </plurals>
     <string name="invalid_format">Μη έγκυρη μορφή· η εισαγωγή ακυρώθηκε</string>
     <string name="no_puzzles_found">Δεν βρέθηκαν παζλ</string>
@@ -105,7 +105,7 @@
     <string name="export">Εξαγωγή</string>
     <string name="export_folder">Φάκελος εξαγωγής</string>
     <string name="export_all_folders">Εξαγωγή όλων των φακέλων</string>
-    <string name="exporting">Από το φάκελο %s…</string>
+    <string name="exporting">Από το φάκελο %1$s…</string>
     <string name="exported_num">Εξήχθησαν %1$d/%2$d παζλ…</string>
     <string name="unknown_export_error">Ένα άγνωστο λάθος συνέβη κατά την εξαγωγή των παζλ</string>
     <string name="highlight_completed_values">Επισήμανση συμπληρωμένων αριθμών</string>
@@ -158,7 +158,7 @@
     <string name="used_solver">Χρησιμοποιήσατε τον επιλυτή για να δείτε τη λύση!</string>
     <string name="puzzle_has_no_solution">Αυτό το παζλ δεν έχει λύση.</string>
     <string name="puzzle_has_multiple_solutions">Αυτό το παζλ δεν είναι έγκυρο, καθώς έχει πολλές λύσεις.</string>
-    <string name="puzzle_already_exists">Αυτό το παζλ υπάρχει ήδη στο φάκελο %s.</string>
+    <string name="puzzle_already_exists">Αυτό το παζλ υπάρχει ήδη στο φάκελο %1$s.</string>
     <string name="do_you_want_to_save_anyway">Θέλετε να το αποθηκεύσετε ούτως ή άλλως;</string>
     <string name="do_you_want_to_save">Θέλετε να αποθηκεύσετε τις αλλαγές;</string>
     <string name="hint_confirm">Αυτό θα συμπληρώσει τη σωστή τιμή για το επιλεγμένο κελί. Θέλετε να συνεχίσετε;</string>
@@ -414,15 +414,15 @@
     <string name="hint_strategy_x_chain_cells">⊞ Κελιά ➠ %1$s</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Εισήχθη ένα νέο παζλ.</item>
-        <item quantity="other">Εισήχθησαν %d νέα παζλ.</item>
+        <item quantity="other">Εισήχθησαν %1$d νέα παζλ.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Παραλείφθηκε ένα ήδη υπάρχον παζλ.</item>
-        <item quantity="other">Παραλείφθηκαν %d ήδη υπάρχον παζλ.</item>
+        <item quantity="other">Παραλείφθηκαν %1$d ήδη υπάρχον παζλ.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Ενημερώθηκε ένα υπάρχον παζλ με αποθηκευμένο σε εξέλιξη παιχνίδι.</item>
-        <item quantity="other">Ενημερώθηκαν %d υπάρχοντα παζλ με τα αποθηκευμένα σε εξέλιξη παιχνίδια.</item>
+        <item quantity="other">Ενημερώθηκαν %1$d υπάρχοντα παζλ με τα αποθηκευμένα σε εξέλιξη παιχνίδια.</item>
     </plurals>
     <string name="import_strategy_title">Στρατηγική εισαγωγών</string>
     <string name="import_strategy_summary">Καθορίζει τη στρατηγική εισαγωγών</string>
