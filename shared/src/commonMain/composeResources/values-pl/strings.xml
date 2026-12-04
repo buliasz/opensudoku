@@ -644,7 +644,6 @@
     <string name="view_full_changelog_online">Zobacz pełną listę zmian w internecie</string>
     <string name="ok">OK</string>
     <string name="changes_in_v5_0_1">- Zmniejszone zużycie pamięci podczas przeglądania dużych list łamigłówek i eksportowania dużych folderów [Bart Uliasz]\n- Ulepszone migracje starszych baz danych, kompatybilność importu łamigłówek i przywracanie stanu rozgrywki [Bart Uliasz]\n- Udoskonalony wybór łańcucha podpowiedzi, wyświetlanie śladów ołówka i sterowanie w trybie poziomym [Bart Uliasz]</string>
-
     <string name="board_symbols_2">Symbole do gry</string>
     <string name="cell_border_2">Brzegi pól</string>
     <string name="cell_coordinates">⊞ Komórka ➠ %1$d ➠ %2$d</string>
@@ -688,4 +687,16 @@
     <string name="whole_cells_2">Wyróżnij całe komórki</string>
     <string name="with_hints_2">Z podpowiedziami</string>
     <string name="with_mistakes_2">Z pomyłkami</string>
+    <string name="clear_inputted_values_title">Wyczyść wprowadzone wartości</string>
+    <string name="clear_inputted_values_confirm">Wyczyścić wszystkie wprowadzone wartości na planszy?</string>
+    <string name="clear_primary_pencil_marks_title">Wyczyść adnotacje główne</string>
+    <string name="clear_primary_pencil_marks_confirm">Wyczyścić wszystkie adnotacje główne na planszy?</string>
+    <string name="clear_secondary_pencil_marks_title">Wyczyść adnotacje dodatkowe</string>
+    <string name="clear_secondary_pencil_marks_confirm">Wyczyścić wszystkie adnotacje dodatkowe na planszy?</string>
+    <string name="clear_cell_colors_title">Wyczyść kolory komórek</string>
+    <string name="clear_cell_colors_confirm">Wyczyścić wszystkie kolory komórek na planszy?</string>
+    <string name="long_tap_tutorial_title">Przytrzymaj cyfrę</string>
+    <string name="long_tap_tutorial_message">Nowa funkcjonalność: Przytrzymaj cyfrę na klawiaturze aby wyróżnić takie same wartości na planszy. Zwykłe dotknięcie działa tak jak dotychczas w tym trybie.</string>
+    <string name="got_it">Rozumiem</string>
+    <string name="changes_in_v5_0_2">- Migracja architektury systemów Android i iOS do współdzielonego rdzenia Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Pełne natywne wsparcie dla platformy iOS dzięki Compose Multiplatform [Bart Uliasz]\n- Nowa strategia awaryjnych podpowiedzi Dynamic Forcing Chain z wizualizacją linków [Bart Uliasz]\n- Ulepszony import i eksport łamigłówek z wyborem strategii dla każdego importu i oceną trudności [Bart Uliasz, Rainer Popella]\n- Udoskonalenia interfejsu użytkownika/doświadczenia użytkownika: kwadratowy układ klawiatury, poziomy układ i zapis rozgrywki [Bart Uliasz]\n- Udoskonalony wybór podpowiedzi [Bart Uliasz]\n- Zunifikowany silnik bazy danych SQLite wykorzystujący SQLDelight z automatyczną migracją schematów [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
 </resources>
