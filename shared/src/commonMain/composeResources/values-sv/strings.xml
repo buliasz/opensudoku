@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Redigera sudoku</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="close">Stäng</string>
     <string name="clear">Töm</string>
     <string name="save">Spara</string>
@@ -27,20 +27,20 @@
     <string name="error">Fel</string>
     <string name="rename_folder">Döp om mapp</string>
     <string name="delete_folder">Ta bort mapp</string>
-    <string name="rename_folder_title">Döp om %s</string>
-    <string name="delete_folder_title">Ta bort %s</string>
+    <string name="rename_folder_title">Döp om %1$s</string>
+    <string name="delete_folder_title">Ta bort %1$s</string>
     <string name="delete_folder_confirm">Är du säker på att du vill ta bort den här mappen?</string>
     <string name="all_solved">alla lösta</string>
-    <string name="n_unsolved">%d ej lösta</string>
-    <string name="n_playing">%d påbörjade</string>
+    <string name="n_unsolved">%1$d ej lösta</string>
+    <string name="n_playing">%1$d påbörjade</string>
     <string name="solved">Löst</string>
     <string name="playing">Påbörjad</string>
     <string name="not_started">Ej påbörjad</string>
-    <string name="last_played_at">Senast spelad %s</string>
-    <string name="created_at">Skapad %s</string>
-    <string name="today_at_time">idag klockan %s</string>
-    <string name="yesterday_at_time">igår klockan %s</string>
-    <string name="on_date">%s</string>
+    <string name="last_played_at">Senast spelad %1$s</string>
+    <string name="created_at">Skapad %1$s</string>
+    <string name="today_at_time">idag klockan %1$s</string>
+    <string name="yesterday_at_time">igår klockan %1$s</string>
+    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Lägg till pussel</string>
     <string name="filter">Filtrera</string>
     <string name="filter_by_game_state">Visa endast någon av</string>
@@ -49,7 +49,7 @@
     <string name="reset_puzzle_confirm">Är du säker på att du vill återställa det markerade pusslet?</string>
     <string name="reset_puzzle">Återställ pussel</string>
     <string name="delete_puzzle">Ta bort pussel</string>
-    <string name="filter_active">Visar endast: %s</string>
+    <string name="filter_active">Visar endast: %1$s</string>
     <string name="undo">Ångra</string>
     <string name="clear_all_marks">Ta bort alla blyertsmarkeringar</string>
     <string name="fill_in_valid_marks">Fyll i giltiga primära markeringar</string>
@@ -94,8 +94,8 @@
     <string name="puzzle_updated">Pusslet har uppdaterats</string>
     <string name="checking_duplicates">Kollar befintliga Sudoku-pussel…</string>
     <plurals name="target_folders">
-        <item quantity="one">Målmapp: %s.</item>
-        <item quantity="other">Målmappar: %s.</item>
+        <item quantity="one">Målmapp: %1$s.</item>
+        <item quantity="other">Målmappar: %1$s.</item>
     </plurals>
     <string name="no_puzzles_found">Inga pussel hittades</string>
     <string name="unknown_import_error">Ett okänt fel inträffade under inläsningen av pussel, inläsningen avbröts.
@@ -109,7 +109,7 @@
     <string name="export">Exportera</string>
     <string name="export_folder">Exportera mapp</string>
     <string name="export_all_folders">Exportera alla mappar</string>
-    <string name="exporting">Från mappen '%s'…</string>
+    <string name="exporting">Från mappen '%1$s'…</string>
     <string name="exported_num">Exporterade %1$d/%2$d pussel…</string>
     <string name="unknown_export_error">Ett okänt fel inträffade när du exporterade pussel</string>
     <string name="highlight_completed_values">Markera färdiga nummer</string>
@@ -162,7 +162,7 @@
     <string name="used_solver">Du har använt problemlösaren för att se lösningen!</string>
     <string name="puzzle_has_no_solution">Det här pusslet har ingen lösning.</string>
     <string name="puzzle_has_multiple_solutions">Detta är ett ogiltigt pussel eftersom det har flera lösningar.</string>
-    <string name="puzzle_already_exists">Detta pussel finns redan i mappen %s.</string>
+    <string name="puzzle_already_exists">Detta pussel finns redan i mappen %1$s.</string>
     <string name="hint_confirm">Detta kommer att fylla i rätt värde för den valda cellen. Vill du fortsätta?</string>
     <string name="you_cant_modify_this_cell">Du kan inte ändra den här cellen. Det är det ursprungliga pusselvärdet.</string>
     <string name="check_validity">Kontrollera giltigheten</string>
@@ -233,7 +233,7 @@
     <string name="sudoku_board_widget">Widget för Sudoku-bräda</string>
     <string name="folder_name">Mappnamn</string>
     <string name="secondary_mark">sekundär blyertsmarkering</string>
-    <string name="puzzle_selection_position">Pusselvalsposition %d</string>
+    <string name="puzzle_selection_position">Pusselvalsposition %1$d</string>
     <string name="primary_marks">primär blyertsmarkering</string>
     <string name="cell_value">cellvärde</string>
     <string name="user_note_value">Skriv in din anteckning här</string>
@@ -241,7 +241,7 @@
     <string name="solve_cell">Lös aktuell cell</string>
     <plurals name="n_puzzles">
         <item quantity="one">Ett pussel</item>
-        <item quantity="other">%d pussel</item>
+        <item quantity="other">%1$d pussel</item>
     </plurals>
     <string name="hint_strategy_naked_triple">Naken trippel</string>
     <string name="hint_strategy_locked_pair">Låst par</string>
@@ -273,7 +273,7 @@
     <string name="import_strategy_used">Använd importstrategi: %1$s</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Importerade ett nytt pussel.</item>
-        <item quantity="other">Importerade %d nya pussel.</item>
+        <item quantity="other">Importerade %1$d nya pussel.</item>
     </plurals>
     <string name="hint_strategy_turbot_skyscraper">Skyskrapa</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Bas ➠ %1$s ➠ %2$s</string>
@@ -308,7 +308,7 @@
     <string name="import_strategy_no_duplicates">Inga dubbletter: om pusslet redan finns i någon mapp kommer det inte att importeras</string>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Skippade ett redan befintligt pussel.</item>
-        <item quantity="other">Skippade %d redan befintliga pussel.</item>
+        <item quantity="other">Skippade %1$d redan befintliga pussel.</item>
     </plurals>
     <string name="hint_strategy_turbot_2_string_kite">2-strängad drake</string>
     <string name="hint_strategy_turbot_2_string_kite_row">⊞ Rad ➠ %1$s ➠ %2$s</string>
@@ -317,7 +317,7 @@
     <string name="permission_denied">Tillstånd NEKAT</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Uppdaterat ett befintligt pussel med sparat pågående spel.</item>
-        <item quantity="other">Uppdaterade %d befintliga pussel med sparade pågående spel.</item>
+        <item quantity="other">Uppdaterade %1$d befintliga pussel med sparade pågående spel.</item>
     </plurals>
     <string name="no_mistakes_found">Pusslet kan fortfarande lösas, inga misstag hittades.</string>
     <string name="puzzle_value_current">Nuvarande värden</string>
@@ -356,8 +356,8 @@
     <string name="fill_in_valid_marks_option">Menyalternativet "Fyll i giltiga primära markeringar"</string>
     <string name="congrats_hints">\nTipsanvändning: %1$d poäng</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Bearbetade %s pussel.</item>
-        <item quantity="other">Bearbetade %s pussel.</item>
+        <item quantity="one">Bearbetade %1$s pussel.</item>
+        <item quantity="other">Bearbetade %1$s pussel.</item>
     </plurals>
     <string name="dark_theme">Mörkt tema</string>
     <plurals name="puzzles_have_been_exported_with_corrupted">
@@ -531,7 +531,7 @@
     <string name="experimental_features_summary">Aktivera experimentella funktioner som inte är helt testade eller fortfarande är under utveckling</string>
     <string name="scan_puzzle_with_camera">Skanna pussel med kamera</string>
     <string name="puzzle_info">Pusselinformation</string>
-    <string name="playing_random_puzzle_toast">Spelar pussel från mappen %s. Kontrollera alternativet "Pusselinformation" för mer information.</string>
+    <string name="playing_random_puzzle_toast">Spelar pussel från mappen %1$s. Kontrollera alternativet "Pusselinformation" för mer information.</string>
     <string name="whats_new">Vad är nytt</string>
     <string name="overwrite_confirmation">Den här cellen har redan ett värde. Vill du skriva över det?</string>
     <string name="hint_apply_nextstep">Tillämpa</string>

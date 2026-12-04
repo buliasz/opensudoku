@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Edita el sudoku</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="homepage_introduction">Trobareu més informació (incloent-hi com reportar idees i problemes) en la pàgina del projecte:</string>
     <string name="current_developers_label">Autoria de l'Open Sudoku (des de la versió 4)</string>
     <string name="old_developers_label">Autors anteriors</string>
@@ -20,28 +20,28 @@
     <string name="error">Error</string>
     <string name="rename_folder">Canvia de nom la carpeta</string>
     <string name="delete_folder">Suprimeix la carpeta</string>
-    <string name="rename_folder_title">Canvia de nom %s</string>
-    <string name="delete_folder_title">Suprimeix %s</string>
+    <string name="rename_folder_title">Canvia de nom %1$s</string>
+    <string name="delete_folder_title">Suprimeix %1$s</string>
     <string name="delete_folder_confirm">Esteu segur de voler suprimir aquesta carpeta?</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzle</item>
-        <item quantity="many">%d puzles</item>
-        <item quantity="other">%d puzles</item>
+        <item quantity="many">%1$d puzles</item>
+        <item quantity="other">%1$d puzles</item>
     </plurals>
     <string name="all_solved">tots solucionats</string>
-    <string name="n_unsolved">%d sense resoldre</string>
-    <string name="n_playing">%d en joc</string>
+    <string name="n_unsolved">%1$d sense resoldre</string>
+    <string name="n_playing">%1$d en joc</string>
     <string name="solved">Resolt</string>
     <string name="playing">En joc</string>
     <string name="with_mistakes">Amb errors</string>
     <string name="with_hints">Amb pistes</string>
     <string name="unsolved">Sense resoldre</string>
     <string name="not_started">Sense començar</string>
-    <string name="last_played_at">Jugat per última vegada %s</string>
-    <string name="created_at">Creat %s</string>
-    <string name="today_at_time">avui a les %s</string>
-    <string name="yesterday_at_time">ahir a les %s</string>
-    <string name="on_date">en %s</string>
+    <string name="last_played_at">Jugat per última vegada %1$s</string>
+    <string name="created_at">Creat %1$s</string>
+    <string name="today_at_time">avui a les %1$s</string>
+    <string name="yesterday_at_time">ahir a les %1$s</string>
+    <string name="on_date">en %1$s</string>
     <string name="add_puzzle">Afegeix un puzle</string>
     <string name="filter">Filtre</string>
     <string name="filter_by_game_state">Filtra per estat del joc</string>
@@ -50,7 +50,7 @@
     <string name="reset_puzzle_confirm">Esteu segur de voler reiniciar el puzle seleccionat?</string>
     <string name="reset_puzzle">Reinicia el puzle</string>
     <string name="delete_puzzle">Suprimeix el puzle</string>
-    <string name="filter_active">Mostra només: %s</string>
+    <string name="filter_active">Mostra només: %1$s</string>
     <string name="undo">Desfés</string>
     <string name="clear_all_marks">Neteja totes les anotacions de llapis</string>
     <string name="fill_in_valid_marks">Omple les marques principals vàlides</string>
@@ -90,9 +90,9 @@
     <string name="puzzle_updated">S'ha actualitzat el puze</string>
     <string name="first_run_hint">Hi ha diversos modes d'entrada que podeu usar per a omplir el trencaclosques. Per tal d'ajudar-vos a familiaritzar-vos amb aquests modes, hi haurà diverses pistes que es mostraran a mesura que hi passeu. Podeu desactivar aquests consells a la configuració del joc.</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">%s puzle processat.</item>
-        <item quantity="many">%s de puzles processats.</item>
-        <item quantity="other">%s puzles processats.</item>
+        <item quantity="one">%1$s puzle processat.</item>
+        <item quantity="many">%1$s de puzles processats.</item>
+        <item quantity="other">%1$s puzles processats.</item>
     </plurals>
     <string name="import_title">Importa</string>
     <plurals name="found_n_puzzles">
@@ -101,9 +101,9 @@
     </plurals>
     <string name="checking_duplicates">S'estan comprovant els puzles de Sudoku existents…</string>
     <plurals name="target_folders">
-        <item quantity="one">Carpeta destí: %s.</item>
-        <item quantity="many">Carpetes destí: %s.</item>
-        <item quantity="other">Carpetes destí: %s.</item>
+        <item quantity="one">Carpeta destí: %1$s.</item>
+        <item quantity="many">Carpetes destí: %1$s.</item>
+        <item quantity="other">Carpetes destí: %1$s.</item>
     </plurals>
     <string name="invalid_format">El format no és vàlid; s'ha cancel·lat la importació</string>
     <string name="no_puzzles_found">No s'ha trobat cap puzle</string>
@@ -112,7 +112,7 @@
     <string name="export">Exporta</string>
     <string name="export_folder">Exporta la carpeta</string>
     <string name="export_all_folders">Exporta totes les carpetes</string>
-    <string name="exporting">Des de la carpeta %s…</string>
+    <string name="exporting">Des de la carpeta %1$s…</string>
     <string name="exported_num">S'han exportat %1$d/%2$d puzles…</string>
     <string name="light_theme">Tema clar</string>
     <string name="dark_theme">Tema fosc</string>
@@ -144,7 +144,7 @@
     <string name="used_solver">Heu emprat el solucionador per a mostrar la solució!</string>
     <string name="puzzle_has_no_solution">Aquest puzle no té solució.</string>
     <string name="puzzle_has_multiple_solutions">Això és un puzle no vàlid perquè té múltiples solucions.</string>
-    <string name="puzzle_already_exists">Aquest puzle ja existeix a la carpeta %s.</string>
+    <string name="puzzle_already_exists">Aquest puzle ja existeix a la carpeta %1$s.</string>
     <string name="do_you_want_to_save_anyway">Voleu desar-lo igualment?</string>
     <string name="do_you_want_to_save">Voleu desar els canvis?</string>
     <string name="check_validity">Comprova'n la validesa</string>
@@ -314,7 +314,7 @@
     <string name="folder_already_exists">Ja existeix una carpeta amb aquest nom. Useu un nom de carpeta únic.</string>
     <string name="sudoku_board_widget">Giny de tauler de Sudoku</string>
     <string name="secondary_mark">anotació secundària</string>
-    <string name="puzzle_selection_position">Posició de la selecció del puzle %d</string>
+    <string name="puzzle_selection_position">Posició de la selecció del puzle %1$d</string>
     <string name="primary_marks">anotació primària</string>
     <string name="user_note_value">Introduïu la nota aquí</string>
     <string name="copy_to_clp">Copia al porta-retalls</string>
@@ -344,13 +344,13 @@
     <string name="hint_strategy_simple_coloring_type_2_candidate">⊞ Candidat ➠ %1$s</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">S'ha importat un puzle nou.</item>
-        <item quantity="many">S'han importat %d puzles nous.</item>
-        <item quantity="other">S'han importat %d puzles nous.</item>
+        <item quantity="many">S'han importat %1$d puzles nous.</item>
+        <item quantity="other">S'han importat %1$d puzles nous.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">S'ha omès un puzle que ja existeix.</item>
-        <item quantity="many">S'han omès %d puzles que ja existeixen.</item>
-        <item quantity="other">S'han omès %d puzles que ja existeixen.</item>
+        <item quantity="many">S'han omès %1$d puzles que ja existeixen.</item>
+        <item quantity="other">S'han omès %1$d puzles que ja existeixen.</item>
     </plurals>
     <string name="import_strategy_title">Estratègia d'importació</string>
     <string name="import_strategy_summary">Definiu l'estratègia d'importació</string>

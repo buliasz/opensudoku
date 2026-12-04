@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editatu sudokua</string>
-    <string name="version">%s bertsioa</string>
+    <string name="version">%1$s bertsioa</string>
     <string name="current_developers_label">Gaur egungo garatzailea</string>
     <string name="old_developers_label">Garatzaile zaharrak</string>
     <string name="localization_contributors_label">Itzulpenerako kolaboratzaileak</string>
@@ -31,20 +31,20 @@
     <string name="error">Errorea</string>
     <string name="rename_folder">Berrizendatu karpeta</string>
     <string name="delete_folder">Ezabatu karpeta</string>
-    <string name="rename_folder_title">Berrizendatu %s</string>
-    <string name="delete_folder_title">Ezabatu %s</string>
+    <string name="rename_folder_title">Berrizendatu %1$s</string>
+    <string name="delete_folder_title">Ezabatu %1$s</string>
     <string name="delete_folder_confirm">Ziur karpeta hau ezabatu nahi duzula?</string>
     <string name="all_solved">guztiak ebatzita</string>
-    <string name="n_unsolved">%d ebatzi gabe</string>
-    <string name="n_playing">%d jolasten</string>
+    <string name="n_unsolved">%1$d ebatzi gabe</string>
+    <string name="n_playing">%1$d jolasten</string>
     <string name="solved">Ebatzita</string>
     <string name="playing">Jolasten</string>
     <string name="not_started">Hasi gabe</string>
-    <string name="last_played_at">Azkenengoz %s jolastuta</string>
-    <string name="created_at">%s(e)an sortua</string>
-    <string name="today_at_time">%s(e)tan</string>
-    <string name="yesterday_at_time">atzo %s(e)tan</string>
-    <string name="on_date">%s(e)an</string>
+    <string name="last_played_at">Azkenengoz %1$s jolastuta</string>
+    <string name="created_at">%1$s(e)an sortua</string>
+    <string name="today_at_time">%1$s(e)tan</string>
+    <string name="yesterday_at_time">atzo %1$s(e)tan</string>
+    <string name="on_date">%1$s(e)an</string>
     <string name="add_puzzle">Gehitu sudokua</string>
     <string name="filter">Iragazi</string>
     <string name="filter_by_game_state">Iragazi egoeraren arabera</string>
@@ -53,7 +53,7 @@
     <string name="reset_puzzle_confirm">Ziur hautatutako sudokua berrezarri nahi duzula?</string>
     <string name="reset_puzzle">Berrezarri sudokua</string>
     <string name="delete_puzzle">Ezabatu sudokua</string>
-    <string name="filter_active">Iragazita: %s</string>
+    <string name="filter_active">Iragazita: %1$s</string>
     <string name="undo">Desegin</string>
     <string name="clear_all_marks">Ezabatu ohar guztiak</string>
     <string name="fill_in_valid_marks">Osatu oharrak</string>
@@ -101,8 +101,8 @@
     <string name="puzzle_updated">Sudokua eguneratu da</string>
     <string name="checking_duplicates">Sudokuren buru-hausgarriak aztertuz…</string>
     <plurals name="target_folders">
-        <item quantity="one">Sudokuak %s karpetan gorde dira</item>
-        <item quantity="other">Sudokuak %s karpetan gorde dira</item>
+        <item quantity="one">Sudokuak %1$s karpetan gorde dira</item>
+        <item quantity="other">Sudokuak %1$s karpetan gorde dira</item>
     </plurals>
     <string name="no_puzzles_found">Ez da sudokurik aukitu</string>
     <string name="unknown_import_error">Errore ezezagun bat gertatu da sudokuak inportatzean; inportazioa bertan behera utzi da</string>
@@ -117,7 +117,7 @@
     <string name="export">Esportatu</string>
     <string name="export_folder">Esportatu karpeta</string>
     <string name="export_all_folders">Esportatu karpeta guztiak</string>
-    <string name="exporting">Karpetatik '%s'…</string>
+    <string name="exporting">Karpetatik '%1$s'…</string>
     <string name="exported_num">Esportatutako buru-hausturak %1$d/%2$d…</string>
     <string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>
     <string name="highlight_completed_values">Nabarmendu osatutako balioak</string>
@@ -169,7 +169,7 @@
     <string name="used_solver">Ebaztailea erabili duzu soluzioa ikusteko!</string>
     <string name="puzzle_has_no_solution">Sudoku honek ez du soluziorik.</string>
     <string name="puzzle_has_multiple_solutions">Hau buru-hausgarriak ez dira baliozkoak, irtenbide ugari dituelako.</string>
-    <string name="puzzle_already_exists">Buru-hausgarriak baliozkoak dira, baina dagoeneko %s karpetan.</string>
+    <string name="puzzle_already_exists">Buru-hausgarriak baliozkoak dira, baina dagoeneko %1$s karpetan.</string>
     <string name="hint_confirm">Honek hautatutako gelaxka balio zuzenarekin osatuko du. Jarraitu nahi al duzu?</string>
     <string name="you_cant_modify_this_cell">Ezin duzu gelaxka horrentzat pistarik lortu.</string>
     <string name="check_validity">Egiaztatu ebazgarritasuna</string>
@@ -241,7 +241,7 @@
     <string name="sudoku_board_widget">Sudoku taulako Widgeta</string>
     <string name="folder_name">Karpetaren izena</string>
     <string name="secondary_mark">kantoiko oharrean</string>
-    <string name="puzzle_selection_position">Buru-hautespenaren aukeraketa-posizioa %d</string>
+    <string name="puzzle_selection_position">Buru-hautespenaren aukeraketa-posizioa %1$d</string>
     <string name="primary_marks">erdiko oharrean</string>
     <string name="cell_value">Ziega-balioa</string>
     <string name="user_note_value">Erabiltzaile-oharraren balioa</string>

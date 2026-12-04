@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Sudoku szerkesztése</string>
-    <string name="version">Verzió: %s</string>
+    <string name="version">Verzió: %1$s</string>
     <string name="current_developers_label">Jelenlegi fejlesztő</string>
     <string name="old_developers_label">Korábbi fejlesztők</string>
     <string name="localization_contributors_label">A lokalizációban közreműködtek</string>
@@ -31,20 +31,20 @@
     <string name="error">Hiba</string>
     <string name="rename_folder">Mappa átnevezése</string>
     <string name="delete_folder">Mappa törlése</string>
-    <string name="rename_folder_title">"%s" átnevezése</string>
-    <string name="delete_folder_title">"%s" törlése</string>
+    <string name="rename_folder_title">"%1$s" átnevezése</string>
+    <string name="delete_folder_title">"%1$s" törlése</string>
     <string name="delete_folder_confirm">Biztosan törölni akarod a kiválaszott mappát?</string>
     <string name="all_solved">mind megoldott</string>
-    <string name="n_unsolved">%d megoldatlan</string>
-    <string name="n_playing">%d folyamatban</string>
+    <string name="n_unsolved">%1$d megoldatlan</string>
+    <string name="n_playing">%1$d folyamatban</string>
     <string name="solved">Megoldott</string>
     <string name="playing">Folyamatban</string>
     <string name="not_started">Nem elkezdett</string>
-    <string name="last_played_at">Utoljára teljesítve: %s</string>
-    <string name="created_at">Létrehozva: %s</string>
-    <string name="today_at_time">időpont: %s</string>
-    <string name="yesterday_at_time">tegnap %s</string>
-    <string name="on_date">%s</string>
+    <string name="last_played_at">Utoljára teljesítve: %1$s</string>
+    <string name="created_at">Létrehozva: %1$s</string>
+    <string name="today_at_time">időpont: %1$s</string>
+    <string name="yesterday_at_time">tegnap %1$s</string>
+    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Új feladvány</string>
     <string name="filter">Szűrő</string>
     <string name="filter_by_game_state">Állapot szerinti szűrés</string>
@@ -53,7 +53,7 @@
     <string name="reset_puzzle_confirm">Biztosan alaphelyzetbe szeretnéd állítani a feladványt?</string>
     <string name="reset_puzzle">Visszaállítás</string>
     <string name="delete_puzzle">Feladvány törlése</string>
-    <string name="filter_active">Aktív szűrő(k): %s</string>
+    <string name="filter_active">Aktív szűrő(k): %1$s</string>
     <string name="undo">Visszavonás</string>
     <string name="clear_all_marks">Minden megjegyzés törlése</string>
     <string name="fill_in_valid_marks">Megjegyzések generálása</string>
@@ -101,8 +101,8 @@
     <string name="puzzle_updated">Új feladvány frissítve</string>
     <string name="checking_duplicates">A meglévő Sudoku rejtvények ellenőrzése…</string>
     <plurals name="target_folders">
-        <item quantity="one">Feladványok a(z) %s mappába mentve</item>
-        <item quantity="other">Feladványok a(z) %s mappába mentve</item>
+        <item quantity="one">Feladványok a(z) %1$s mappába mentve</item>
+        <item quantity="other">Feladványok a(z) %1$s mappába mentve</item>
     </plurals>
     <string name="no_puzzles_found">Nem találhatóak feladványok</string>
     <string name="unknown_import_error">Ismeretlen hiba importálás közben; az importálás megszakadt.</string>
@@ -117,7 +117,7 @@
     <string name="export">Exportálás</string>
     <string name="export_folder">Mappa exportálása</string>
     <string name="export_all_folders">Minden mappa exportálása</string>
-    <string name="exporting">A mappából '%s'…</string>
+    <string name="exporting">A mappából '%1$s'…</string>
     <string name="exported_num">Exportált %1$d/%2$d rejtvények…</string>
     <string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>
     <string name="highlight_completed_values">Elfogyott számok jelzése</string>
@@ -170,7 +170,7 @@
     <string name="used_solver">Feladvány megfejtve</string>
     <string name="puzzle_has_no_solution">A feladvány nem oldható meg!</string>
     <string name="puzzle_has_multiple_solutions">Ez érvénytelen rejtvény, mert több megoldása van.</string>
-    <string name="puzzle_already_exists">Ez a rejtvény érvényes, de már létezik az %s mappában.</string>
+    <string name="puzzle_already_exists">Ez a rejtvény érvényes, de már létezik az %1$s mappában.</string>
     <string name="hint_confirm">A kiválasztott cellában megjelenik a helyes érték. Biztosan ezt szeretnéd?</string>
     <string name="you_cant_modify_this_cell">A kiválasztott cellához nem adható segítség.</string>
     <string name="check_validity">Megoldhatóság tesztelése</string>
@@ -242,7 +242,7 @@
     <string name="sudoku_board_widget">Sudoku tábla widget</string>
     <string name="folder_name">Mappa neve</string>
     <string name="secondary_mark">Megjegyzés a sarokban</string>
-    <string name="puzzle_selection_position">Puzzle kiválasztási pozíció %d</string>
+    <string name="puzzle_selection_position">Puzzle kiválasztási pozíció %1$d</string>
     <string name="primary_marks">Megjegyzés középen</string>
     <string name="cell_value">cellaérték</string>
     <string name="user_note_value">Felhasználói megjegyzés értéke</string>
@@ -264,13 +264,13 @@
     <string name="import_strategy_title">Importálási stratégia</string>
     <plurals name="n_puzzles">
         <item quantity="one">Egy feladvány</item>
-        <item quantity="other">%d feladvány</item>
+        <item quantity="other">%1$d feladvány</item>
     </plurals>
     <string name="values_only">Kizárólag azonos értékek kiemelése</string>
     <string name="privacy_policy">Adatvédelmi szabályzat</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">1 db puzzle frissítve a mentett játék-állapottal.</item>
-        <item quantity="other">%d db puzzle frissítve a mentett játék-állapottal.</item>
+        <item quantity="other">%1$d db puzzle frissítve a mentett játék-állapottal.</item>
     </plurals>
     <string name="import_strategy_summary">Importálási stratégia definiálása</string>
     <string name="import_strategy_clean_name">Tiszta</string>
@@ -301,12 +301,12 @@
     <string name="import_strategy_no_duplicates_name">Duplikátumok kihagyása</string>
     <string name="import_strategy_clean">Tiszta: feladvány importálása játék-állapot és előzmények nélkül</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">%s feladvány feldolgozva.</item>
-        <item quantity="other">%s feladvány feldolgozva.</item>
+        <item quantity="one">%1$s feladvány feldolgozva.</item>
+        <item quantity="other">%1$s feladvány feldolgozva.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">1 db már létező feladvány kihagyva.</item>
-        <item quantity="other">%d db már létező feladvány kihagyva.</item>
+        <item quantity="other">%1$d db már létező feladvány kihagyva.</item>
     </plurals>
     <string name="save_logs">Hibanapló mentése</string>
     <string name="logs_saved">Hibanapló elmentve</string>
@@ -333,7 +333,7 @@
     <string name="hint_enter_value_into">✎ írd a %2$s cellába a %1$s értéket</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Egy db új feladvány importálva.</item>
-        <item quantity="other">%d db új feladvány importálva.</item>
+        <item quantity="other">%1$d db új feladvány importálva.</item>
     </plurals>
     <string name="sound_effects">Hang</string>
     <string name="resume_puzzle">Folytatás</string>

@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Rätsel bearbeiten</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="close">Schließen</string>
     <string name="clear">Löschen</string>
     <string name="save">Speichern</string>
@@ -27,20 +27,20 @@
     <string name="error">Fehler</string>
     <string name="rename_folder">Ordner umbenennen</string>
     <string name="delete_folder">Ordner löschen</string>
-    <string name="rename_folder_title">%s umbenennen</string>
-    <string name="delete_folder_title">%s löschen</string>
+    <string name="rename_folder_title">%1$s umbenennen</string>
+    <string name="delete_folder_title">%1$s löschen</string>
     <string name="delete_folder_confirm">Möchten Sie diesen Ordner wirklich löschen?</string>
     <string name="all_solved">alles gelöst</string>
-    <string name="n_unsolved">%d neu</string>
-    <string name="n_playing">%d in Bearbeitung</string>
+    <string name="n_unsolved">%1$d neu</string>
+    <string name="n_playing">%1$d in Bearbeitung</string>
     <string name="solved">Gelöst</string>
     <string name="playing">In Bearbeitung</string>
     <string name="not_started">Nicht begonnen</string>
-    <string name="last_played_at">Zuletzt gespielt %s</string>
-    <string name="created_at">Erstellt %s</string>
-    <string name="today_at_time">um %s</string>
-    <string name="yesterday_at_time">gestern um %s</string>
-    <string name="on_date">am %s</string>
+    <string name="last_played_at">Zuletzt gespielt %1$s</string>
+    <string name="created_at">Erstellt %1$s</string>
+    <string name="today_at_time">um %1$s</string>
+    <string name="yesterday_at_time">gestern um %1$s</string>
+    <string name="on_date">am %1$s</string>
     <string name="add_puzzle">Rätsel hinzufügen</string>
     <string name="filter">Filtern</string>
     <string name="filter_by_game_state">Zeige nur</string>
@@ -49,7 +49,7 @@
     <string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Rätsel wirklich zurücksetzen?</string>
     <string name="reset_puzzle">Rätsel zurücksetzen</string>
     <string name="delete_puzzle">Rätsel löschen</string>
-    <string name="filter_active">Zeige nur: %s</string>
+    <string name="filter_active">Zeige nur: %1$s</string>
     <string name="undo">Rückgängig</string>
     <string name="clear_all_marks">Alle Kandidaten löschen</string>
     <string name="fill_in_valid_marks">Gültige Haupt-Kandidaten eintragen</string>
@@ -94,8 +94,8 @@
     <string name="puzzle_updated">Das Rätsel wurde aktualisiert</string>
     <string name="checking_duplicates">Überprüfung bestehender Sudoku-Rätsel…</string>
     <plurals name="target_folders">
-        <item quantity="one">Zielverzeichnis: %s .</item>
-        <item quantity="other">Zielverzeichnisse: %s .</item>
+        <item quantity="one">Zielverzeichnis: %1$s .</item>
+        <item quantity="other">Zielverzeichnisse: %1$s .</item>
     </plurals>
     <string name="no_puzzles_found">Keine Rätsel gefunden</string>
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
@@ -107,7 +107,7 @@
     <string name="export">Export</string>
     <string name="export_folder">Exportiere Ordner</string>
     <string name="export_all_folders">Exportiere alle Ordner</string>
-    <string name="exporting">Aus dem Ordner '%s'…</string>
+    <string name="exporting">Aus dem Ordner '%1$s'…</string>
     <string name="exported_num">%1$d/%2$d Rätsel exportiert…</string>
     <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
     <string name="highlight_completed_values">Markiere vollständige Zahlen</string>
@@ -189,7 +189,7 @@
     <string name="highlight_similar_marks">Gleiche Kandidaten hervorheben</string>
     <string name="highlight_similar_marks_summary">Hebt Zellen mit gleichen Kandidaten wie die ausgewählte Zelle hervor</string>
     <string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
-    <string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %s.</string>
+    <string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %1$s.</string>
     <string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
     <string name="puzzle_has_no_solution">Dieses Rätsel hat KEINE Lösung.</string>
     <string name="puzzle_solvable">Dieses Rätsel hat nur EINE Lösung.</string>
@@ -233,7 +233,7 @@
     <string name="sudoku_board_widget">Sudoku-Board-Widget</string>
     <string name="folder_name">Name des Ordners</string>
     <string name="secondary_mark">Zusatz-Kandidatenliste</string>
-    <string name="puzzle_selection_position">Position der Rätselauswahl %d</string>
+    <string name="puzzle_selection_position">Position der Rätselauswahl %1$d</string>
     <string name="primary_marks">Haupt-Kandidatenliste</string>
     <string name="cell_value">Zellenwert</string>
     <string name="user_note_value">Eingabe ihrer Notizen hier</string>
@@ -251,15 +251,15 @@
     <string name="sudoku_puzzle">Sudoku Rätsel</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Ein neues Rätsel importiert.</item>
-        <item quantity="other">%d neue Rätsel importiert.</item>
+        <item quantity="other">%1$d neue Rätsel importiert.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Ein vorhandenes Rätsel übersprungen.</item>
-        <item quantity="other">%d vorhandene Rätsel übersprungen.</item>
+        <item quantity="other">%1$d vorhandene Rätsel übersprungen.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Ein vorhandenes Rätsel aktualisiert.</item>
-        <item quantity="other">%d vorhandene Rätsel aktualisiert.</item>
+        <item quantity="other">%1$d vorhandene Rätsel aktualisiert.</item>
     </plurals>
     <string name="import_strategy_title">Import Strategie</string>
     <string name="import_strategy_summary">Import Strategie festlegen</string>
@@ -273,7 +273,7 @@
     <string name="import_strategy_no_duplicates_name">keine Duplikate</string>
     <plurals name="n_puzzles">
         <item quantity="one">Ein Rätsel</item>
-        <item quantity="other">%d Rätsel</item>
+        <item quantity="other">%1$d Rätsel</item>
     </plurals>
     <string name="hint_level_4_title">Strategie, Werte, Zellen und Aktionen</string>
     <string name="hint_enter_value_into">✎ trage Wert %1$s in %2$s ein</string>
@@ -325,8 +325,8 @@
     <string name="hint_strategy_turbot_crane">Turbot - Crane (Kranich)</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Box ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">%s verarbeitetes Rätsel.</item>
-        <item quantity="other">%s verarbeitete Rätsel.</item>
+        <item quantity="one">%1$s verarbeitetes Rätsel.</item>
+        <item quantity="other">%1$s verarbeitete Rätsel.</item>
     </plurals>
     <string name="hint_strategy_turbot_crane_row">⊞ Zeile ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle">Empty Rectangle (Leeres Rechteck)</string>

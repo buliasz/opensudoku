@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar sudoku</string>
-    <string name="version">Open Sudoku versión %s</string>
+    <string name="version">Open Sudoku versión %1$s</string>
     <string name="current_developers_label">Desarrollador principal (desde la versión 4)</string>
     <string name="old_developers_label">Antiguos desarrolladores</string>
     <string name="localization_contributors_label">Traducciones</string>
@@ -31,25 +31,25 @@
     <string name="error">Error</string>
     <string name="rename_folder">Renombrar carpeta</string>
     <string name="delete_folder">Borrar carpeta</string>
-    <string name="rename_folder_title">Renombrar %s</string>
-    <string name="delete_folder_title">Borrar %s</string>
+    <string name="rename_folder_title">Renombrar %1$s</string>
+    <string name="delete_folder_title">Borrar %1$s</string>
     <string name="delete_folder_confirm">¿Estás completamente seguro de que quieres borrar esta carpeta?</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzle</item>
-        <item quantity="many">%d de puzles</item>
-        <item quantity="other">%d puzles</item>
+        <item quantity="many">%1$d de puzles</item>
+        <item quantity="other">%1$d puzles</item>
     </plurals>
     <string name="all_solved">todos resueltos</string>
-    <string name="n_unsolved">%d sin resolver</string>
-    <string name="n_playing">%d jugando</string>
+    <string name="n_unsolved">%1$d sin resolver</string>
+    <string name="n_playing">%1$d jugando</string>
     <string name="solved">Resuelto</string>
     <string name="playing">Jugando</string>
     <string name="not_started">Sin comenzar</string>
-    <string name="last_played_at">Jugado por útima vez %s</string>
-    <string name="created_at">Creado %s</string>
-    <string name="today_at_time">a las %s</string>
-    <string name="yesterday_at_time">ayer a las %s</string>
-    <string name="on_date">en %s</string>
+    <string name="last_played_at">Jugado por útima vez %1$s</string>
+    <string name="created_at">Creado %1$s</string>
+    <string name="today_at_time">a las %1$s</string>
+    <string name="yesterday_at_time">ayer a las %1$s</string>
+    <string name="on_date">en %1$s</string>
     <string name="add_puzzle">Añadir sudoku</string>
     <string name="filter">Filtrar</string>
     <string name="filter_by_game_state">Filtrar por estado</string>
@@ -58,7 +58,7 @@
     <string name="reset_puzzle_confirm">¿Estás seguro de que quieres reiniciar este puzle?</string>
     <string name="reset_puzzle">Reiniciar puzle</string>
     <string name="delete_puzzle">Eliminar puzle</string>
-    <string name="filter_active">Mostrar sólo: %s</string>
+    <string name="filter_active">Mostrar sólo: %1$s</string>
     <string name="undo">Deshacer</string>
     <string name="clear_all_marks">Eliminar todas las anotaciones</string>
     <string name="fill_in_valid_marks">Autorellenar anotaciones primarias</string>
@@ -103,9 +103,9 @@
     <string name="puzzle_updated">El puzle ha sido actualizado</string>
     <string name="checking_duplicates">Revisando los puzles de Sudoku existentes…</string>
     <plurals name="target_folders">
-        <item quantity="one">Carpeta de destino: %s.</item>
-        <item quantity="many">Carpetas de destino: %s.</item>
-        <item quantity="other">Carpetas de destino: %s.</item>
+        <item quantity="one">Carpeta de destino: %1$s.</item>
+        <item quantity="many">Carpetas de destino: %1$s.</item>
+        <item quantity="other">Carpetas de destino: %1$s.</item>
     </plurals>
     <string name="no_puzzles_found">No se han encontrado puzles</string>
     <string name="unknown_import_error">Error desconocido importando puzles, la importación se ha cancelado.</string>
@@ -119,7 +119,7 @@
     <string name="export">Exportar</string>
     <string name="export_folder">Exportar carpeta</string>
     <string name="export_all_folders">Exportar todas las carpetas</string>
-    <string name="exporting">Desde la carpeta '%s'…</string>
+    <string name="exporting">Desde la carpeta '%1$s'…</string>
     <string name="exported_num">Puzles exportados %1$d/%2$d…</string>
     <string name="unknown_export_error">Error desconocido exportando puzles</string>
     <string name="highlight_completed_values">Resaltar completados</string>
@@ -172,7 +172,7 @@
     <string name="used_solver">¡Has usado el solucionador para resolver el puzle!</string>
     <string name="puzzle_has_no_solution">Este puzle no tiene solución.</string>
     <string name="puzzle_has_multiple_solutions">Este es un puzle no válido porque tiene múltiples soluciones.</string>
-    <string name="puzzle_already_exists">Este puzle es válido pero ya existe en la carpeta %s.</string>
+    <string name="puzzle_already_exists">Este puzle es válido pero ya existe en la carpeta %1$s.</string>
     <string name="hint_confirm">Esto introducirá el valor correcto en la celda seleccionada. ¿Quieres continuar?</string>
     <string name="you_cant_modify_this_cell">No puedes obtener una pista para esa celda.</string>
     <string name="check_validity">Comprobar si tiene solución</string>
@@ -244,7 +244,7 @@
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
     <string name="folder_name">Nombre de la carpeta</string>
     <string name="secondary_mark">Nota en la esquina</string>
-    <string name="puzzle_selection_position">Posición de selección del puzle %d</string>
+    <string name="puzzle_selection_position">Posición de selección del puzle %1$d</string>
     <string name="primary_marks">Nota en el centro</string>
     <string name="cell_value">Valor de celda</string>
     <string name="user_note_value">Valor de nota de usuario</string>
@@ -263,18 +263,18 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">No puede iniciar la actividad web. Por favor, abre la página web manualmente: %1$s</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Importado un nuevo puzle.</item>
-        <item quantity="many">Importados %d de nuevos puzles.</item>
-        <item quantity="other">Importados %d nuevos puzles.</item>
+        <item quantity="many">Importados %1$d de nuevos puzles.</item>
+        <item quantity="other">Importados %1$d nuevos puzles.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Omitido un puzle ya existente.</item>
-        <item quantity="many">Omitidos %d de puzles ya existentes.</item>
-        <item quantity="other">Omitidos %d puzles ya existentes.</item>
+        <item quantity="many">Omitidos %1$d de puzles ya existentes.</item>
+        <item quantity="other">Omitidos %1$d puzles ya existentes.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Actualizado un puzle existente con una partida guardada en curso.</item>
-        <item quantity="many">Actualizados %d de puzles existentes con partidas guardadas en curso.</item>
-        <item quantity="other">Actualizados %d puzles existentes con partidas guardadas en curso.</item>
+        <item quantity="many">Actualizados %1$d de puzles existentes con partidas guardadas en curso.</item>
+        <item quantity="other">Actualizados %1$d puzles existentes con partidas guardadas en curso.</item>
     </plurals>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="import_strategy_title">Estrategia de importación</string>
@@ -344,9 +344,9 @@
     <string name="hint_strategy_empty_rectangle_pair">⊞ Par ➠ %1$s ➠ %2$s</string>
     <string name="full_change_log">La versión completa del registro de cambios de las versiones anteriores está disponible en el archivo CHANGELOG.md en línea:</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Procesado %s puzle.</item>
-        <item quantity="many">Procesados %s de puzles.</item>
-        <item quantity="other">Procesados %s puzles.</item>
+        <item quantity="one">Procesado %1$s puzle.</item>
+        <item quantity="many">Procesados %1$s de puzles.</item>
+        <item quantity="other">Procesados %1$s puzles.</item>
     </plurals>
     <string name="hint_strategy_empty_rectangle_box">⊞ Casilla ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle">Rectángulo vacío</string>

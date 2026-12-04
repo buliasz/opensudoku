@@ -12,29 +12,29 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="edit_puzzle">編輯謎題</string>
-    <string name="version">版本 %s</string>
+    <string name="version">版本 %1$s</string>
     <string name="old_developers_label">開源數獨作者</string>
     <string name="discard">丟棄</string>
     <string name="name">名稱：</string>
     <string name="about">關於</string>
     <string name="delete_folder">刪除資料夾</string>
-    <string name="rename_folder_title">重新命名 %s</string>
-    <string name="delete_folder_title">刪除 %s</string>
+    <string name="rename_folder_title">重新命名 %1$s</string>
+    <string name="delete_folder_title">刪除 %1$s</string>
     <string name="delete_folder_confirm">你確定要刪除這個資料夾嗎？</string>
     <plurals name="n_puzzles">
-        <item quantity="other">%d 個謎題</item>
+        <item quantity="other">%1$d 個謎題</item>
     </plurals>
     <string name="all_solved">全部解決</string>
-    <string name="n_unsolved">%d 個未解決</string>
-    <string name="n_playing">%d 個遊玩中</string>
+    <string name="n_unsolved">%1$d 個未解決</string>
+    <string name="n_playing">%1$d 個遊玩中</string>
     <string name="solved">已解決</string>
     <string name="playing">遊玩中</string>
     <string name="not_started">未開始</string>
-    <string name="last_played_at">上次遊玩於 %s</string>
-    <string name="created_at">建立於 %s</string>
-    <string name="today_at_time">今天 %s</string>
-    <string name="yesterday_at_time">昨天 %s</string>
-    <string name="on_date">於 %s</string>
+    <string name="last_played_at">上次遊玩於 %1$s</string>
+    <string name="created_at">建立於 %1$s</string>
+    <string name="today_at_time">今天 %1$s</string>
+    <string name="yesterday_at_time">昨天 %1$s</string>
+    <string name="on_date">於 %1$s</string>
     <string name="add_puzzle">加入謎題</string>
     <string name="filter">過濾</string>
     <string name="filter_by_game_state">依照遊戲狀態過濾</string>
@@ -121,7 +121,7 @@
     <string name="add_folder">加入資料夾</string>
     <string name="delete_puzzle">刪除謎題</string>
     <string name="congrats">恭喜你，你已經解決了這個謎題！</string>
-    <string name="filter_active">只顯示：%s</string>
+    <string name="filter_active">只顯示：%1$s</string>
     <string name="restart">重新開始</string>
     <string name="settings">設定</string>
     <string name="board_view_settings">遊戲幫助</string>
@@ -134,13 +134,13 @@
     </plurals>
     <string name="checking_duplicates">正在檢查已存在的數獨謎題…</string>
     <plurals name="target_folders">
-        <item quantity="other">目標資料夾：%s。</item>
+        <item quantity="other">目標資料夾：%1$s。</item>
     </plurals>
     <string name="show_time">顯示時間</string>
     <string name="unknown_import_error">匯入謎題時發生未知錯誤。匯入取消。</string>
     <string name="screen_border_size">螢幕邊框大小</string>
     <string name="export">匯出</string>
-    <string name="exporting">從資料夾 %s…</string>
+    <string name="exporting">從資料夾 %1$s…</string>
     <string name="export_folder">匯出資料夾</string>
     <string name="export_all_folders">匯出所有資料夾</string>
     <plurals name="puzzles_have_been_exported">
@@ -158,7 +158,7 @@
     <string name="solve_puzzle">解決謎題</string>
     <string name="used_solver">你使用了求解器看解法！</string>
     <string name="cell_value">格子的值</string>
-    <string name="puzzle_already_exists">此謎題已存在於 %s 資料夾。</string>
+    <string name="puzzle_already_exists">此謎題已存在於 %1$s 資料夾。</string>
     <string name="do_you_want_to_save_anyway">如果你仍然想要儲存，請按確定。</string>
     <string name="check_validity">檢查是否有效</string>
     <string name="puzzle_lists">謎題清單</string>
@@ -179,7 +179,7 @@
     <string name="pref_selected_title">選取的格子</string>
     <string name="pref_highlighted_title">突顯</string>
     <string name="pref_even_title">偶數格子</string>
-    <string name="puzzle_selection_position">謎題選擇位置 %d</string>
+    <string name="puzzle_selection_position">謎題選擇位置 %1$d</string>
     <string name="folder_already_exists">具有此名稱的資料夾已存在。請使用唯一的資料夾名稱。</string>
     <string name="copy_to_clp">複製到剪貼簿</string>
     <string name="puzzle_value_current">目前的值</string>
@@ -189,10 +189,10 @@
     <string name="privacy_policy">隱私策略</string>
     <string name="permission_denied">權限被拒</string>
     <plurals name="imported_new_puzzles_count">
-        <item quantity="other">已匯入 %d 個新的謎題。</item>
+        <item quantity="other">已匯入 %1$d 個新的謎題。</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="other">跳過 %d 個已存在的謎題。</item>
+        <item quantity="other">跳過 %1$d 個已存在的謎題。</item>
     </plurals>
     <string name="clear_all_marks">清除所有鉛筆標記</string>
     <string name="fill_in_valid_marks">填寫鉛筆標記</string>
@@ -275,7 +275,7 @@
     <string name="hint_strategy_pointing_triple">宮區塊摒除三鏈數</string>
     <string name="hint_strategy_claiming_pair">行列區塊摒除數對</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
-        <item quantity="other">已更新 %d 個具有儲存進度的已存在謎題。</item>
+        <item quantity="other">已更新 %1$d 個具有儲存進度的已存在謎題。</item>
     </plurals>
     <string name="app_color_primary_summary">狀態列、按鈕、著色</string>
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">無法啟動網路活動。請手動開啟網頁：%1$s</string>

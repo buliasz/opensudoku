@@ -12,8 +12,8 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="homepage_introduction">Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löytyy projektin kotisivuilta:</string>
-    <string name="today_at_time">tänään %s</string>
-    <string name="yesterday_at_time">eilen %s</string>
+    <string name="today_at_time">tänään %1$s</string>
+    <string name="yesterday_at_time">eilen %1$s</string>
     <string name="settings">Asetukset</string>
     <string name="solved">Ratkaistu</string>
     <string name="move_right_on_insert_summary">Liikkuttaa soluvalitsijaa yhden oikealle numeron syöttämisen jälkeen.</string>
@@ -25,7 +25,7 @@
     <string name="all_solved">Kaikki ratkaistu</string>
     <string name="name">Nimi:</string>
     <string name="edit_puzzle">Muokkaa pulmaa</string>
-    <string name="version">Avoin Sudoku v.%s</string>
+    <string name="version">Avoin Sudoku v.%1$s</string>
     <string name="current_developers_label">Avoimen Sudokun tekijä (alkaen v.4)</string>
     <string name="old_developers_label">Aiemmat tekijät</string>
     <string name="close">Sulje</string>
@@ -37,21 +37,21 @@
     <string name="error">Virhe</string>
     <string name="rename_folder">Uudelleennimeä kansio</string>
     <string name="delete_folder">Poista kansio</string>
-    <string name="rename_folder_title">Uudelleennimeä %s</string>
-    <string name="delete_folder_title">Poista %s</string>
+    <string name="rename_folder_title">Uudelleennimeä %1$s</string>
+    <string name="delete_folder_title">Poista %1$s</string>
     <string name="delete_folder_confirm">Haluatko varmasti poistaa tämän kansion?</string>
     <plurals name="n_puzzles">
         <item quantity="one">Yksi pulma</item>
-        <item quantity="other">%d pulmaa</item>
+        <item quantity="other">%1$d pulmaa</item>
     </plurals>
-    <string name="n_unsolved">%d ratkaisematta</string>
+    <string name="n_unsolved">%1$d ratkaisematta</string>
     <string name="not_started">Aloittamatta</string>
-    <string name="last_played_at">Viimeksi pelattu %s</string>
-    <string name="on_date">päivänä %s</string>
+    <string name="last_played_at">Viimeksi pelattu %1$s</string>
+    <string name="on_date">päivänä %1$s</string>
     <string name="filter_by_game_state">Suodata pelin tilan perusteella</string>
     <string name="delete_puzzle_confirm">Haluatko varmasti poistaa valitun pulman?</string>
     <string name="reset_puzzle_confirm">Haluatko varmasti nollata valitun pulman?</string>
-    <string name="filter_active">Näytetään vain: %s</string>
+    <string name="filter_active">Näytetään vain: %1$s</string>
     <string name="undo">Kumoa</string>
     <string name="clear_all_marks">Poista kaikki apumerkinnät</string>
     <string name="fill_in_valid_marks">Täytä ensisijaiset apumerkinnät</string>
@@ -87,8 +87,8 @@
     </plurals>
     <string name="checking_duplicates">Tarkistetaan olemassaolevia Sudokuja…</string>
     <plurals name="target_folders">
-        <item quantity="one">Kohdekansio: %s.</item>
-        <item quantity="other">Kohdekansiot: %s.</item>
+        <item quantity="one">Kohdekansio: %1$s.</item>
+        <item quantity="other">Kohdekansiot: %1$s.</item>
     </plurals>
     <string name="no_puzzles_found">Ei löydettyjä pulmia</string>
     <string name="screen_border_size">Näytön reunan koko</string>
@@ -97,7 +97,7 @@
     <string name="export">Vie</string>
     <string name="export_folder">Vie kansio</string>
     <string name="export_all_folders">Vie kaikki kansiot</string>
-    <string name="exporting">Kansiosta %s…</string>
+    <string name="exporting">Kansiosta %1$s…</string>
     <string name="exported_num">Vietiin %1$d/%2$d pulmaa…</string>
     <string name="highlight_touched_cell_summary">Korostaa kosketetun solun rivin ja pylvään.</string>
     <string name="highlight_completed_values">Korosta täydet numerot</string>
@@ -161,7 +161,7 @@
     <string name="sudoku_board_widget">Sudokulautavimpain</string>
     <string name="folder_name">Kansion nimi</string>
     <string name="secondary_mark">kulma-apumerkintä</string>
-    <string name="puzzle_selection_position">Pulman valitsemiskohta %d</string>
+    <string name="puzzle_selection_position">Pulman valitsemiskohta %1$d</string>
     <string name="primary_marks">keskusta-apumerkintä</string>
     <string name="cell_value">solun numero</string>
     <string name="user_note_value">Lisää muistiinpanosi tähän</string>
@@ -173,7 +173,7 @@
     <string name="import_strategy_no_duplicates_name">Ei kopioita</string>
     <string name="challenge">Haaste</string>
     <string name="home_page_label">Kotisivu</string>
-    <string name="created_at">Luotu %s</string>
+    <string name="created_at">Luotu %1$s</string>
     <string name="puzzle_created">Uusi pulma on tallennettu</string>
     <string name="what_is_new">Viimeisimmät muutokset</string>
     <string name="restart">Aloita alusta</string>
@@ -219,7 +219,7 @@
     <string name="import_strategy_summary">Määritä tuontistrategia</string>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Päivitettiin yksi olemassaoleva pulma tallennetun edistyksen kanssa.</item>
-        <item quantity="other">Päivitettiin %d olemassaolevaa pulmaa tallennetujen edistysten kanssa.</item>
+        <item quantity="other">Päivitettiin %1$d olemassaolevaa pulmaa tallennetujen edistysten kanssa.</item>
     </plurals>
     <string name="xmas_challenge">🎄🎅Jouluhaaste🎅🎄</string>
     <string name="app_features">Ominaisuudet:\n\t- Ei mainoksia\n\t- Pulmia voi ladata internetistä, syöttää käsin tai generoida projektin kotisivulta\n\t- Pelitilastot (käytetty aika, virheet)\n\t- Vinkit seuraaviin askeliin monilla eri strategioilla\n\t- Vie tiedostoihin ja tuo tiedostoista\n\t- Erinäköisiä teemoja, mukaan lukien oman teeman luomismahdollisuus\n\t- Monia numeroiden eri syöttömetodeja (sormiystävällinen lehtiö, ikkuna, näppäimistö, yms.)\n\t- Kahdenlaisia apumerkintöjä\n…ja paljon muuta.</string>
@@ -249,13 +249,13 @@
     <string name="hint_level_4_title">strategia, numerot, solut ja toimenpiteet</string>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Ohitettiin yksi jo olemassaoleva pulma.</item>
-        <item quantity="other">Ohitettiin %d jo olemassaolevaa pulmaa.</item>
+        <item quantity="other">Ohitettiin %1$d jo olemassaolevaa pulmaa.</item>
     </plurals>
     <string name="puzzle_value_initial">Lähtöarvot</string>
     <string name="import_strategy_sync">Synkronisoi: käytä kopioidaksesi pulmia, edistystä ja historiaa</string>
     <string name="show_mistake_counter">Näytä virhe- ja vinkkilaskurit</string>
     <string name="puzzle_has_multiple_solutions">Pulma on epäkelpo, koska sillä on monta ratkaisua.</string>
-    <string name="puzzle_already_exists">Pulma löytyy jo kansiosta %s.</string>
+    <string name="puzzle_already_exists">Pulma löytyy jo kansiosta %1$s.</string>
     <string name="check_validity">Tarkista kelpoisuus</string>
     <string name="theme_default">Tumma</string>
     <string name="do_you_want_to_save_anyway">Haluatko tallentaa siitä huolimatta?</string>
@@ -319,21 +319,21 @@
     <string name="hint_strategy_fish_basic_base_set">⊞ PerusSetti ➠ %1$s</string>
     <string name="hint_strategy_turbot_crane_row">⊞ Rivi ➠ %1$s ➠ %2$s</string>
     <string name="invalid_format">Virheellinen formaatti; tuonti keskeytettiin</string>
-    <string name="n_playing">%d kesken</string>
+    <string name="n_playing">%1$d kesken</string>
     <string name="show_number_totals_summary">Näyttää syötettyjen numeroiden määrän näppäimistössä.</string>
     <string name="solve_puzzle_confirm">Haluatko varmasti nähdä ratkaisun?</string>
     <string name="app_color_accent_title">Korostusväri</string>
     <string name="hint_strategy_turbot_skyscraper">Turbot - Pilvenpiirtäjä</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Tuotiin yksi uusi pulma.</item>
-        <item quantity="other">Tuotiin %d uutta pulmaa.</item>
+        <item quantity="other">Tuotiin %1$d uutta pulmaa.</item>
     </plurals>
     <string name="help_text"><b>Näppäimistöohje</b> Käytä hiirtä navigoidaksesi haluttuun soluun ja paina sitten numeroa näppäimistöllä syöttääksesi arvon. Jos haluat tehdä apumerkinnän, paina numeron kanssa Alt-näppäintä (ensisijaiselle merkinnälle) tai Shift-näppäintä (toissijaiselle merkinnälle, jos käytössä).\n<b>Syöttötilat</b> Voit vaihtaa useiden syöttötilojen välillä käyttäen näytön oikeassa alakulmassa olevaa painiketta. Voit myös poistaa minkä tahansa syöttötilan käytöstä pelin asetuksista, ja se piilotetaan pelin ajaksi.\n<b>Ikkuna-syöttötila</b> Ikkuna avautuu joka kerta, kun napautat solua. Voit muokata solun sisältöä käyttäen ilmestyvää dialogia.\n<b>Sijoita solun napautuksella -syöttötila</b> Valitse ensin numero painamalla ja sijoita se sitten kohdesoluun napauttamalla sitä.\n<b>Valitse solu ja syötä -syöttötila</b> Painikkeet toimivat kuten normaalissa näppäimistössä.\nPaina kynäpainikkeita missä tahansa syöttötilassa käyttääksesi tai poistaaksesi käytöstä apumerkintöjen muokkaustilan.</string>
     <string name="full_change_log">Muutoslokin koko version edellisille versioille saatavilla CHANGELOG.md -tiedostossa internetissä:</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Laatikko ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Prosessoitiin %s pulma.</item>
-        <item quantity="other">Prosessoitiin %s pulmaa.</item>
+        <item quantity="one">Prosessoitiin %1$s pulma.</item>
+        <item quantity="other">Prosessoitiin %1$s pulmaa.</item>
     </plurals>
     <string name="hint_strategy_empty_rectangle">Tyhjä Suorakulmio</string>
     <string name="puzzle_already_saved">Pulma on jo tallennettu</string>

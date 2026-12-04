@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Éditer sudoku</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="current_developers_label">Développeurs actuels de Open Sudoku (depuis la v.4)</string>
     <string name="old_developers_label">Anciens développeurs</string>
     <string name="localization_contributors_label">Contributeurs localisation</string>
@@ -31,20 +31,20 @@
     <string name="error">Erreur</string>
     <string name="rename_folder">Renommer le dossier</string>
     <string name="delete_folder">Supprimer le dossier</string>
-    <string name="rename_folder_title">Renommer %s</string>
-    <string name="delete_folder_title">Supprimer %s</string>
+    <string name="rename_folder_title">Renommer %1$s</string>
+    <string name="delete_folder_title">Supprimer %1$s</string>
     <string name="delete_folder_confirm">Voulez-vous vraiment supprimer ce dossier ?</string>
     <string name="all_solved">Entièrement résolue</string>
-    <string name="n_unsolved">%d non résolues</string>
-    <string name="n_playing">%d en cours</string>
+    <string name="n_unsolved">%1$d non résolues</string>
+    <string name="n_playing">%1$d en cours</string>
     <string name="solved">Résolu</string>
     <string name="playing">En cours</string>
     <string name="not_started">Non démarré</string>
-    <string name="last_played_at">Dernière partie %s</string>
-    <string name="created_at">Créé %s</string>
-    <string name="today_at_time">à %s</string>
-    <string name="yesterday_at_time">hier à %s</string>
-    <string name="on_date">le %s</string>
+    <string name="last_played_at">Dernière partie %1$s</string>
+    <string name="created_at">Créé %1$s</string>
+    <string name="today_at_time">à %1$s</string>
+    <string name="yesterday_at_time">hier à %1$s</string>
+    <string name="on_date">le %1$s</string>
     <string name="add_puzzle">Ajouter sudoku</string>
     <string name="filter">Filtre</string>
     <string name="filter_by_game_state">Filtrer par statut</string>
@@ -53,7 +53,7 @@
     <string name="reset_puzzle_confirm">Voulez-vous vraiment réinitialiser la grille sélectionnée ?</string>
     <string name="reset_puzzle">Réinitialiser la grille</string>
     <string name="delete_puzzle">Supprimer la grille</string>
-    <string name="filter_active">Montrer seulement : %s</string>
+    <string name="filter_active">Montrer seulement : %1$s</string>
     <string name="undo">Annuler</string>
     <string name="clear_all_marks">Effacer toutes les notes</string>
     <string name="fill_in_valid_marks">Remplir les notes principales correctes</string>
@@ -98,9 +98,9 @@
     <string name="puzzle_updated">Grille mise à jour</string>
     <string name="checking_duplicates">Vérification des grilles de Sudoku existantes…</string>
     <plurals name="target_folders">
-        <item quantity="one">Dossier cible : %s.</item>
-        <item quantity="many">Dossiers cible : %s.</item>
-        <item quantity="other">Dossiers cible : %s.</item>
+        <item quantity="one">Dossier cible : %1$s.</item>
+        <item quantity="many">Dossiers cible : %1$s.</item>
+        <item quantity="other">Dossiers cible : %1$s.</item>
     </plurals>
     <string name="no_puzzles_found">Aucune grille trouvée</string>
     <string name="unknown_import_error">Erreur inconnue lors de l'importation des grilles. Importation annulée.</string>
@@ -112,7 +112,7 @@
     <string name="export">Exporter</string>
     <string name="export_folder">Exporter le dossier</string>
     <string name="export_all_folders">Exporter tous les dossiers</string>
-    <string name="exporting">À partir du dossier '%s'…</string>
+    <string name="exporting">À partir du dossier '%1$s'…</string>
     <string name="exported_num">Puzzles %1$d/%2$d exportés…</string>
     <string name="unknown_export_error">Erreur inconnue lors de l'exportation des grilles</string>
     <string name="highlight_completed_values">Surligner les nombres complétés</string>
@@ -162,7 +162,7 @@
     <string name="used_solver">Vous avez utilisé le solveur pour voir la solution !</string>
     <string name="puzzle_has_no_solution">Aucune solution pour cette grille.</string>
     <string name="puzzle_has_multiple_solutions">Il s’agit d’un casse-tête invalide car il a plusieurs solutions.</string>
-    <string name="puzzle_already_exists">Cette énigme est valide mais elle existe déjà dans le dossier %s.</string>
+    <string name="puzzle_already_exists">Cette énigme est valide mais elle existe déjà dans le dossier %1$s.</string>
     <string name="hint_confirm">La valeur correcte de le cellule sélectionnée va être complétée. Voulez-vous continuer ?</string>
     <string name="you_cant_modify_this_cell">Vous ne pouvez pas obtenir d'indice pour cette cellule.</string>
     <string name="check_validity">Vérifier résolution</string>
@@ -236,7 +236,7 @@
     <string name="sudoku_board_widget">Widget Tableau Sudoku</string>
     <string name="folder_name">Nom du dossier</string>
     <string name="secondary_mark">notes dans les coins</string>
-    <string name="puzzle_selection_position">Position de sélection du puzzle %d</string>
+    <string name="puzzle_selection_position">Position de sélection du puzzle %1$d</string>
     <string name="primary_marks">notes centrales</string>
     <string name="cell_value">valeur de cellule</string>
     <string name="user_note_value">Valeur de la note de l’utilisateur</string>
@@ -251,8 +251,8 @@
     <string name="hint_no_step_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzzle</item>
-        <item quantity="many">%d puzzles</item>
-        <item quantity="other">%d puzzles</item>
+        <item quantity="many">%1$d puzzles</item>
+        <item quantity="other">%1$d puzzles</item>
     </plurals>
     <string name="homepage_introduction">Plus d'informations sont trouvables sur la page d'accueil du projet (y compris la manière de signaler des idées et des problèmes) :</string>
     <string name="fill_in_valid_marks_option">Option de menu "Remplir les notes principales correctes"</string>
@@ -319,9 +319,9 @@
     <string name="permission_denied">Permis REFUSÉ</string>
     <string name="import_strategy_summary">Définir la stratégie d'importation</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Traité %s puzzle.</item>
-        <item quantity="many">Traité %s puzzles.</item>
-        <item quantity="other">Traité %s puzzles.</item>
+        <item quantity="one">Traité %1$s puzzle.</item>
+        <item quantity="many">Traité %1$s puzzles.</item>
+        <item quantity="other">Traité %1$s puzzles.</item>
     </plurals>
     <plurals name="puzzles_have_been_exported_with_corrupted">
         <item quantity="one">Exportation terminée mais malheureusement 1 puzzle était corrompu et a été ignoré</item>
@@ -414,19 +414,19 @@
     <string name="cannot_start_web_activity_please_open_the_webpage_manually">Impossible de démarrer l'activité Web. Veuillez ouvrir la page web manuellement : %1$s</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <plurals name="imported_new_puzzles_count">
-        <item quantity="one">%d nouveau puzzle importé.</item>
-        <item quantity="many">%d nouveaux puzzles importés.</item>
-        <item quantity="other">%d nouveaux puzzles importés.</item>
+        <item quantity="one">%1$d nouveau puzzle importé.</item>
+        <item quantity="many">%1$d nouveaux puzzles importés.</item>
+        <item quantity="other">%1$d nouveaux puzzles importés.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">%d puzzle existant ignoré.</item>
-        <item quantity="many">%d puzzles existant ignorés.</item>
-        <item quantity="other">%d puzzles existant ignorés.</item>
+        <item quantity="one">%1$d puzzle existant ignoré.</item>
+        <item quantity="many">%1$d puzzles existant ignorés.</item>
+        <item quantity="other">%1$d puzzles existant ignorés.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Mise à jour d'un puzzle existant avec un jeu sauvegardé en cours.</item>
-        <item quantity="many">Mise à jour de %d puzzles existants avec un jeu sauvegardé en cours.</item>
-        <item quantity="other">Mise à jour de %d puzzles existants avec un jeu sauvegardé en cours.</item>
+        <item quantity="many">Mise à jour de %1$d puzzles existants avec un jeu sauvegardé en cours.</item>
+        <item quantity="other">Mise à jour de %1$d puzzles existants avec un jeu sauvegardé en cours.</item>
     </plurals>
     <string name="import_strategy_title">Stratégie d'import</string>
     <string name="import_strategy_no_duplicates">Pas de doublons : si le puzzle existe déjà dans un dossier, il ne sera pas importé</string>

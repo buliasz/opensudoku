@@ -13,7 +13,7 @@
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Puzzel wijzigen</string>
-    <string name="version">Open Sudoku v.%s</string>
+    <string name="version">Open Sudoku v.%1$s</string>
     <string name="homepage_introduction">Meer informatie (inclusief hoe je ideeën en problemen kunt melden) kun je vinden op de startpagina van het project:</string>
     <string name="current_developers_label">Open Sudoku Auteur (vanaf v.4)</string>
     <string name="old_developers_label">Vorige auteurs</string>
@@ -31,24 +31,24 @@
     <string name="error">Fout</string>
     <string name="rename_folder">Map hernoemen</string>
     <string name="delete_folder">Map verwijderen</string>
-    <string name="rename_folder_title">Hernoem %s</string>
-    <string name="delete_folder_title">Verwijder %s</string>
+    <string name="rename_folder_title">Hernoem %1$s</string>
+    <string name="delete_folder_title">Verwijder %1$s</string>
     <string name="delete_folder_confirm">Weet je zeker dat je deze map wilt verwijderen ?</string>
     <plurals name="n_puzzles">
         <item quantity="one">Een puzzel</item>
-        <item quantity="other">%d puzzels</item>
+        <item quantity="other">%1$d puzzels</item>
     </plurals>
     <string name="all_solved">alles opgelost</string>
-    <string name="n_unsolved">%d onopgelost</string>
-    <string name="n_playing">%d aan het spelen</string>
+    <string name="n_unsolved">%1$d onopgelost</string>
+    <string name="n_playing">%1$d aan het spelen</string>
     <string name="solved">Opgelost</string>
     <string name="playing">Aan het spelen</string>
     <string name="not_started">Niet begonnen</string>
-    <string name="last_played_at">Laatst gespeeld %s</string>
-    <string name="created_at">Gemaakt %s</string>
-    <string name="today_at_time">vandaag om %s</string>
-    <string name="yesterday_at_time">gisteren om %s</string>
-    <string name="on_date">op %s</string>
+    <string name="last_played_at">Laatst gespeeld %1$s</string>
+    <string name="created_at">Gemaakt %1$s</string>
+    <string name="today_at_time">vandaag om %1$s</string>
+    <string name="yesterday_at_time">gisteren om %1$s</string>
+    <string name="on_date">op %1$s</string>
     <string name="add_puzzle">Puzzel toevoegen</string>
     <string name="filter">Filteren</string>
     <string name="filter_by_game_state">Filteren op spelstatus</string>
@@ -57,7 +57,7 @@
     <string name="reset_puzzle_confirm">Weet je zeker dat je de geselecteerde puzzel wilt resetten ?</string>
     <string name="reset_puzzle">Puzzel resetten</string>
     <string name="delete_puzzle">Puzzel verwijderen</string>
-    <string name="filter_active">Toont slechts: %s</string>
+    <string name="filter_active">Toont slechts: %1$s</string>
     <string name="undo">Annuleren</string>
     <string name="clear_all_marks">Alle kandidaten wissen</string>
     <string name="fill_in_valid_marks">Vul geldige nummers in</string>
@@ -102,8 +102,8 @@
     <string name="puzzle_created">De nieuwe puzzel is opgeslagen</string>
     <string name="puzzle_updated">De puzzel is geupdated</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">%s puzzel verwerkt.</item>
-        <item quantity="other">%s puzzels verwerkt.</item>
+        <item quantity="one">%1$s puzzel verwerkt.</item>
+        <item quantity="other">%1$s puzzels verwerkt.</item>
     </plurals>
     <string name="import_title">Importeren</string>
     <plurals name="found_n_puzzles">
@@ -112,8 +112,8 @@
     </plurals>
     <string name="checking_duplicates">Bestaande Sudoku puzzels controleren…</string>
     <plurals name="target_folders">
-        <item quantity="one">Doelmap: %s.</item>
-        <item quantity="other">Doelmappen: %s.</item>
+        <item quantity="one">Doelmap: %1$s.</item>
+        <item quantity="other">Doelmappen: %1$s.</item>
     </plurals>
     <string name="invalid_format">Ongeldig formaat; import is geannuleerd</string>
     <string name="no_puzzles_found">Geen puzzels gevonden</string>
@@ -125,7 +125,7 @@
     <string name="export">Exporteren</string>
     <string name="export_folder">Exporteer map</string>
     <string name="export_all_folders">Exporteer alle mappen</string>
-    <string name="exporting">Vanuit map %s…</string>
+    <string name="exporting">Vanuit map %1$s…</string>
     <string name="exported_num">%1$d/%2$d puzzels geëxporteerd…</string>
     <string name="unknown_export_error">Er is een onbekende fout opgetreden tijdens het exporteren van puzzels</string>
     <string name="highlight_completed_values">Voltooide nummers accentueren</string>
@@ -182,7 +182,7 @@
     <string name="used_solver">Je hebt de oplosser gebruikt om de oplossing te zien !</string>
     <string name="puzzle_has_no_solution">Deze puzzel heeft geen oplossing.</string>
     <string name="puzzle_has_multiple_solutions">Dit is een ongeldige puzzel omdat er meerdere oplossingen zijn.</string>
-    <string name="puzzle_already_exists">Deze puzzel bestaat al in de map %s.</string>
+    <string name="puzzle_already_exists">Deze puzzel bestaat al in de map %1$s.</string>
     <string name="do_you_want_to_save_anyway">Wil je hem toch opslaan?</string>
     <string name="do_you_want_to_save">Wil je de wijzigingen opslaan?</string>
     <string name="hint_confirm">Dit vult het juiste nummer voor het geselecteerde vakje ingevuld. Wil je doorgaan?</string>
@@ -254,7 +254,7 @@
     <string name="sudoku_board_widget">Sudoku bord widget</string>
     <string name="folder_name">Map naam</string>
     <string name="secondary_mark">hoek kandidaat</string>
-    <string name="puzzle_selection_position">Puzzel selectie positie %d</string>
+    <string name="puzzle_selection_position">Puzzel selectie positie %1$d</string>
     <string name="primary_marks">centrale kandidaten</string>
     <string name="cell_value">vakje nummer</string>
     <string name="user_note_value">Voer hier je opmerking in</string>
@@ -406,15 +406,15 @@
     <string name="privacy_policy">Privacybeleid</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">Een nieuwe puzzel geïmporteerd.</item>
-        <item quantity="other">%d nieuwe puzzels geïmporteerd.</item>
+        <item quantity="other">%1$d nieuwe puzzels geïmporteerd.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Een bestaande puzzel overgeslagen.</item>
-        <item quantity="other">%d bestaande puzzels overgeslagen.</item>
+        <item quantity="other">%1$d bestaande puzzels overgeslagen.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">Een bestaande puzzel bijgewerkt met opgeslagen spel in uitvoering.</item>
-        <item quantity="other">%d bestaande puzzels bijgewerkt met opgeslagen spel in uitvoering.</item>
+        <item quantity="other">%1$d bestaande puzzels bijgewerkt met opgeslagen spel in uitvoering.</item>
     </plurals>
     <string name="import_strategy_title">Importstrategie</string>
     <string name="import_strategy_summary">Importstrategie bepalen</string>

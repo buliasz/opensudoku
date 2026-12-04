@@ -13,7 +13,7 @@
   --><resources>
     <string name="app_name">Open Sudoku</string>
     <string name="edit_puzzle">Editar Sudoku</string>
-    <string name="version">Versão %s</string>
+    <string name="version">Versão %1$s</string>
     <string name="current_developers_label">Autor do Open Sudoku (desde a versão 4)</string>
     <string name="old_developers_label">Autores anteriores</string>
     <string name="localization_contributors_label">Colaboradores das Traduções</string>
@@ -31,20 +31,20 @@
     <string name="error">Erro</string>
     <string name="rename_folder">Renomear pasta</string>
     <string name="delete_folder">Excluir pasta</string>
-    <string name="rename_folder_title">Renomear %s</string>
-    <string name="delete_folder_title">Excluir %s</string>
+    <string name="rename_folder_title">Renomear %1$s</string>
+    <string name="delete_folder_title">Excluir %1$s</string>
     <string name="delete_folder_confirm">Quer realmente excluir esta pasta?</string>
     <string name="all_solved">todos Concluídos</string>
-    <string name="n_unsolved">%d não Concluídos</string>
-    <string name="n_playing">jogando %d</string>
+    <string name="n_unsolved">%1$d não Concluídos</string>
+    <string name="n_playing">jogando %1$d</string>
     <string name="solved">Concluído</string>
     <string name="playing">Jogando</string>
     <string name="not_started">Não Inicializados</string>
-    <string name="last_played_at">Último jogo: %s</string>
-    <string name="created_at">Criado %s</string>
-    <string name="today_at_time">às %s</string>
-    <string name="yesterday_at_time">ontem às %s</string>
-    <string name="on_date">em %s</string>
+    <string name="last_played_at">Último jogo: %1$s</string>
+    <string name="created_at">Criado %1$s</string>
+    <string name="today_at_time">às %1$s</string>
+    <string name="yesterday_at_time">ontem às %1$s</string>
+    <string name="on_date">em %1$s</string>
     <string name="add_puzzle">Adicionar sudoku</string>
     <string name="filter">Filtros</string>
     <string name="filter_by_game_state">Filtrar pelo status do jogo</string>
@@ -53,7 +53,7 @@
     <string name="reset_puzzle_confirm">Quer realmente resetar o jogo selecionado?</string>
     <string name="reset_puzzle">Resetar jogo</string>
     <string name="delete_puzzle">Excluir jogo</string>
-    <string name="filter_active">A mostrar apenas: %s</string>
+    <string name="filter_active">A mostrar apenas: %1$s</string>
     <string name="undo">Desfazer</string>
     <string name="clear_all_marks">Limpar todas as anotações</string>
     <string name="fill_in_valid_marks">Preencher anotação</string>
@@ -98,8 +98,9 @@
     <string name="puzzle_updated">Jogos foram atualizados</string>
     <string name="checking_duplicates">Verificando quebra-cabeças de Sudoku existentes…</string>
     <plurals name="target_folders">
-        <item quantity="one">Jogos foram salvos na pasta %s.</item>
-        <item quantity="many">Jogos foram salvos na pasta %s.</item>
+        <item quantity="one">Jogos foram salvos na pasta %1$s.</item>
+        <item quantity="many">Jogos foram salvos na pasta %1$s.</item>
+        <item quantity="other">Jogos foram salvos na pasta %1$s.</item>
     </plurals>
     <string name="no_puzzles_found">Nenhum jogo encontrado.</string>
     <string name="unknown_import_error">Erro desconhecido ao importar jogos. A importação foi cancelada.</string>
@@ -113,7 +114,7 @@
     <string name="export">Exportação</string>
     <string name="export_folder">Exportar pasta</string>
     <string name="export_all_folders">Exportar todas as pastas</string>
-    <string name="exporting">Da pasta '%s'…</string>
+    <string name="exporting">Da pasta '%1$s'…</string>
     <string name="exported_num">Quebra-cabeças %1$d/%2$d exportados…</string>
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
     <string name="highlight_completed_values">Destacar números finalizados</string>
@@ -164,7 +165,7 @@
     <string name="used_solver">Você usou o solucionador para ver a solução!</string>
     <string name="puzzle_has_no_solution">Este quebra-cabeça não tem solução.</string>
     <string name="puzzle_has_multiple_solutions">Este é um quebra-cabeça inválido porque tem várias soluções.</string>
-    <string name="puzzle_already_exists">Este puzzle é válido, mas já existe na pasta %s.</string>
+    <string name="puzzle_already_exists">Este puzzle é válido, mas já existe na pasta %1$s.</string>
     <string name="hint_confirm">Isso preencherá o valor correto para a célula selecionada. Você quer continuar?</string>
     <string name="you_cant_modify_this_cell">Você não pode obter uma dica para essa célula.</string>
     <string name="check_validity">Verifique a solubilidade</string>
@@ -236,15 +237,15 @@
     <string name="sudoku_board_widget">Widget da placa Sudoku</string>
     <string name="folder_name">Nome da pasta</string>
     <string name="secondary_mark">nota no canto</string>
-    <string name="puzzle_selection_position">Posição de seleção do quebra-cabeça %d</string>
+    <string name="puzzle_selection_position">Posição de seleção do quebra-cabeça %1$d</string>
     <string name="primary_marks">nota no centro</string>
     <string name="cell_value">valor da célula</string>
     <string name="user_note_value">valor da nota do usuário</string>
     <string name="scan_puzzle">Puzzle de varredura</string>
     <plurals name="n_puzzles">
-        <item quantity="one">%d quebra-cabeça</item>
-        <item quantity="many">%d de quebra-cabeças</item>
-        <item quantity="other">%d quebra cabeças</item>
+        <item quantity="one">%1$d quebra-cabeça</item>
+        <item quantity="many">%1$d de quebra-cabeças</item>
+        <item quantity="other">%1$d quebra cabeças</item>
     </plurals>
     <string name="homepage_introduction">Mais informações (incluindo como reportar ideias e problemas) encontram-se na página inicial do projeto:</string>
     <string name="with_mistakes">Com erros</string>
@@ -282,19 +283,19 @@
     <string name="sudoku_puzzle">Puzzle do Sudoku</string>
     <string name="privacy_policy">Política de Privacidade</string>
     <plurals name="imported_new_puzzles_count">
-        <item quantity="one">%d novo quebra-cabeça foi importado.</item>
-        <item quantity="many">Mais de %d quebra-cabeças foram importados.</item>
-        <item quantity="other">%d novos quebra-cabeças foram importados.</item>
+        <item quantity="one">%1$d novo quebra-cabeça foi importado.</item>
+        <item quantity="many">Mais de %1$d quebra-cabeças foram importados.</item>
+        <item quantity="other">%1$d novos quebra-cabeças foram importados.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">A pular %d quebra-cabeça já existente.</item>
-        <item quantity="many">A pular mais de %d quebra-cabeças já existentes.</item>
-        <item quantity="other">A pular %d quebra-cabeças ja existentes.</item>
+        <item quantity="one">A pular %1$d quebra-cabeça já existente.</item>
+        <item quantity="many">A pular mais de %1$d quebra-cabeças já existentes.</item>
+        <item quantity="other">A pular %1$d quebra-cabeças ja existentes.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
-        <item quantity="one">Atualizado %d quebra-cabeça já existente com um jogo em andamento gravado.</item>
-        <item quantity="many">Atualizado mais que %d quebra-cabeças já existentes com um jogo em andamento gravado.</item>
-        <item quantity="other">Atualizado %d quebra-cabeças já existentes com um jogo em andamento gravado.</item>
+        <item quantity="one">Atualizado %1$d quebra-cabeça já existente com um jogo em andamento gravado.</item>
+        <item quantity="many">Atualizado mais que %1$d quebra-cabeças já existentes com um jogo em andamento gravado.</item>
+        <item quantity="other">Atualizado %1$d quebra-cabeças já existentes com um jogo em andamento gravado.</item>
     </plurals>
     <string name="import_strategy_title">Importar estratégia</string>
     <string name="import_strategy_summary">Definir estratégia de importação</string>

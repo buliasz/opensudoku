@@ -11,16 +11,16 @@
   ~
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="created_at">உருவாக்கப்பட்டது %s</string>
-    <string name="yesterday_at_time">நேற்று %s</string>
-    <string name="on_date">%s அன்று</string>
+    <string name="created_at">உருவாக்கப்பட்டது %1$s</string>
+    <string name="yesterday_at_time">நேற்று %1$s</string>
+    <string name="on_date">%1$s அன்று</string>
     <string name="add_puzzle">புதிர் சேர்</string>
     <string name="filter_by_game_state">விளையாட்டு நிலைமூலம் வடிகட்டு</string>
     <string name="folders">கோப்புறைகள்</string>
     <string name="delete_puzzle_confirm">தேர்ந்தெடுக்கப்பட்ட புதிரை நீக்க விரும்புகிறீர்களா?</string>
     <string name="reset_puzzle">புதிரை மீட்டமை</string>
     <string name="delete_puzzle">புதிரை நீக்கு</string>
-    <string name="filter_active">மட்டுமே காட்டுகிறது: %s</string>
+    <string name="filter_active">மட்டுமே காட்டுகிறது: %1$s</string>
     <string name="clear_all_marks">அனைத்து எழுதுகோல் குறிப்புகளையும் அழி</string>
     <string name="fill_in_valid_marks">செல்லுபடியாகும் முதன்மை குறிப்புகளை நிரப்பு</string>
     <string name="congrats">வாழ்த்துக்கள், நீங்கள் புதிரைத் தீர்த்துள்ளீர்கள்!</string>
@@ -64,7 +64,7 @@
     <string name="solve_puzzle">புதிரைத் தீர்</string>
     <string name="solve_puzzle_confirm">நீங்கள் நிச்சயமாக தீர்வைக் காண விரும்புகிறீர்களா?</string>
     <string name="used_solver">தீர்வைக் காண நீங்கள் தீர்வைப் பயன்படுத்தினீர்கள்!</string>
-    <string name="puzzle_already_exists">இந்த புதிர் ஏற்கனவே %s கோப்புறையில் உள்ளது.</string>
+    <string name="puzzle_already_exists">இந்த புதிர் ஏற்கனவே %1$s கோப்புறையில் உள்ளது.</string>
     <string name="do_you_want_to_save_anyway">எப்படியும் அதை சேமிக்க விரும்புகிறீர்களா?</string>
     <string name="do_you_want_to_save">மாற்றங்களைச் சேமிக்க விரும்புகிறீர்களா?</string>
     <string name="puzzle_solvable">இந்த புதிர் செல்லுபடியாகும் (ஒரே ஒரு தீர்வு மட்டுமே உள்ளது).</string>
@@ -123,7 +123,7 @@
     <string name="sudoku_board_widget">சுடோகு அட்டை நிரல்பலகை</string>
     <string name="folder_name">கோப்புறை பெயர்</string>
     <string name="secondary_mark">மூலை எழுதுகோல் குறி</string>
-    <string name="puzzle_selection_position">புதிர் தேர்வு நிலை %d</string>
+    <string name="puzzle_selection_position">புதிர் தேர்வு நிலை %1$d</string>
     <string name="primary_marks">நடு எழுதுகோல் குறிப்புகள்</string>
     <string name="cell_value">அறை மதிப்பு</string>
     <string name="user_note_value">உங்கள் குறிப்பை இங்கே உள்ளிடு</string>
@@ -157,15 +157,15 @@
     <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
     <plurals name="imported_new_puzzles_count">
         <item quantity="one">ஒரு புதிய புதிரை இறக்குமதி செய்தது.</item>
-        <item quantity="other">இறக்குமதி செய்யப்பட்ட %d புதிய புதிர்கள்.</item>
+        <item quantity="other">இறக்குமதி செய்யப்பட்ட %1$d புதிய புதிர்கள்.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">ஏற்கனவே இருக்கும் புதிரைத் தவிர்த்தது.</item>
-        <item quantity="other">ஏற்கனவே இருக்கும் %d புதிர்களைத் தவிர்த்தது.</item>
+        <item quantity="other">ஏற்கனவே இருக்கும் %1$d புதிர்களைத் தவிர்த்தது.</item>
     </plurals>
     <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
         <item quantity="one">சேமிக்கப்பட்ட முன்னேற்ற விளையாட்டுடன் ஏற்கனவே உள்ள ஒரு புதிரைப் புதுப்பித்தது.</item>
-        <item quantity="other">முன்னேற்றம் கொண்ட விளையாட்டுகளுடன் தற்போதுள்ள %d புதிர்கள் புதுப்பிக்கப்பட்டன.</item>
+        <item quantity="other">முன்னேற்றம் கொண்ட விளையாட்டுகளுடன் தற்போதுள்ள %1$d புதிர்கள் புதுப்பிக்கப்பட்டன.</item>
     </plurals>
     <string name="import_strategy_title">இறக்குமதி உத்தி</string>
     <string name="import_strategy_summary">இறக்குமதி மூலோபாயத்தை வரையறு</string>
@@ -183,12 +183,12 @@
     <string name="localization_contributors_label">மொழிபெயர்ப்பாளர்கள்</string>
     <plurals name="n_puzzles">
         <item quantity="one">ஒரு புதிர்</item>
-        <item quantity="other">%d புதிர்கள்</item>
+        <item quantity="other">%1$d புதிர்கள்</item>
     </plurals>
     <string name="all_solved">அனைத்தும் தீர்க்கப்பட்டன</string>
-    <string name="n_unsolved">%d தீர்க்கப்படாதது</string>
-    <string name="last_played_at">கடைசியாக விளையாடியது %s</string>
-    <string name="today_at_time">இன்று %s</string>
+    <string name="n_unsolved">%1$d தீர்க்கப்படாதது</string>
+    <string name="last_played_at">கடைசியாக விளையாடியது %1$s</string>
+    <string name="today_at_time">இன்று %1$s</string>
     <string name="filter">வடிப்பி</string>
     <string name="reset_puzzle_confirm">தேர்ந்தெடுக்கப்பட்ட புதிரை மீட்டமைக்க விரும்புகிறீர்களா?</string>
     <string name="undo">செயல்தவிர்</string>
@@ -254,13 +254,13 @@
     <string name="home_page_label">முகப்பு பக்கம்</string>
     <string name="homepage_introduction">மேலும் தகவல்களை (சிந்தனைகள் மற்றும் சிக்கல்களை எவ்வாறு புகாரளிப்பது என்பது உட்பட) திட்டத்தின் முகப்பு பக்கத்தில் காணலாம்:</string>
     <string name="current_developers_label">திறந்த சுடோகு ஆசிரியர் (ப.4 முதல்)</string>
-    <string name="n_playing">%d விளையாடும்</string>
+    <string name="n_playing">%1$d விளையாடும்</string>
     <string name="solved">தீர்க்கப்பட்டது</string>
     <string name="playing">விளையாடுவது</string>
     <string name="not_started">தொடங்கப்படவில்லை</string>
     <string name="app_name">திறந்த சுடோகு</string>
     <string name="edit_puzzle">புதிர் திருத்து</string>
-    <string name="version">திறந்த சுடோகு ப.%s</string>
+    <string name="version">திறந்த சுடோகு ப.%1$s</string>
     <string name="close">மூடு</string>
     <string name="clear">அழி</string>
     <string name="save">சேமி</string>
@@ -274,8 +274,8 @@
     <string name="error">பிழை</string>
     <string name="rename_folder">கோப்புறை மறுபெயரிடு</string>
     <string name="delete_folder">கோப்புறையை நீக்கு</string>
-    <string name="rename_folder_title">மறுபெயரிடு %s</string>
-    <string name="delete_folder_title">%s நீக்கு</string>
+    <string name="rename_folder_title">மறுபெயரிடு %1$s</string>
+    <string name="delete_folder_title">%1$s நீக்கு</string>
     <string name="delete_folder_confirm">இந்தக் கோப்புறையை நீக்க விரும்புகிறீர்களா?</string>
     <string name="fill_in_valid_marks_summary">"செல்லுபடியாகும் முதன்மை குறிப்புகளை நிரப்பவும்" பட்டியல் உருப்படியை செயல்படுத்துகிறது, இது சரியான மதிப்புகளை மட்டுமே முதன்மை எழுதுகோல் குறிப்புகளில் நிரப்புகிறது.</string>
     <string name="set_checkpoint">சோதனைச் சாவடியை அமை</string>
@@ -288,8 +288,8 @@
     </plurals>
     <string name="checking_duplicates">தற்போதுள்ள சுடோகு புதிர்களைச் சரிபார்க்கிறது…</string>
     <plurals name="target_folders">
-        <item quantity="one">இலக்கு கோப்புறை: %s.</item>
-        <item quantity="other">இலக்கு கோப்புறைகள்: %s.</item>
+        <item quantity="one">இலக்கு கோப்புறை: %1$s.</item>
+        <item quantity="other">இலக்கு கோப்புறைகள்: %1$s.</item>
     </plurals>
     <string name="invalid_format">தவறான வடிவம்; இறக்குமதி கைவிடப்பட்டது</string>
     <string name="no_puzzles_found">புதிர்கள் எதுவும் கிடைக்கவில்லை</string>
@@ -300,7 +300,7 @@
     <string name="export">ஏற்றுமதி</string>
     <string name="export_folder">ஏற்றுமதி கோப்புறை</string>
     <string name="export_all_folders">அனைத்து கோப்புறைகளையும் ஏற்றுமதி செய்</string>
-    <string name="exporting">கோப்புறையிலிருந்து %s…</string>
+    <string name="exporting">கோப்புறையிலிருந்து %1$s…</string>
     <string name="exported_num">ஏற்றுமதி %1$d/ %2$d புதிர்கள்…</string>
     <string name="unknown_export_error">புதிர்களை ஏற்றுமதி செய்யும் போது அறியப்படாத பிழை ஏற்பட்டது</string>
     <string name="highlight_completed_values">நிறைவு செய்யப்பட்ட எண்களை முன்னிலைப்படுத்து</string>
@@ -398,8 +398,8 @@
     <string name="hint_strategy_unique_rectangle_type_6_extra_text">⊞ தடைசெய்யப்பட்ட வேட்பாளர் ➠ %1$s</string>
     <string name="changes_in_v4_5">- புதிர் சிரம மதிப்பீடு செயல்பாடு அறிமுகப்படுத்தப்பட்டது [ரெய்னர் போபெல்லா] \n- தீம்கள் செயல்பாடு மீண்டும் செயல்படுத்தப்பட்டது [பார்ட் உலியாச்] \n- மறுவேலை செய்யப்பட்ட பென்சில் தோற்றம் மற்றும் நடத்தையை குறிக்கிறது [பார்ட் உலியாச்] \n- புதிய "குறிப்பு" உத்திகள் (எளிய வண்ணமயமாக்கல் வகை 1 மற்றும் 2, எக்ச்-செயின், XY-செயின்) [ரெய்னர் போபெல்லா] \n- தற்போதுள்ள "குறிப்பு" உத்திகள் மேம்பாடுகள் [ரெய்னர் போபெல்லா] \n- புதிர் புள்ளிவிவரங்களில் குறிப்பு பயன்பாடு சேர்க்கப்பட்டது [பார்ட் உலியாச், ரெய்னர் போபெல்லா] \n- சீரற்ற புதிர் பொத்தானைக் சொடுக்கு செய்யும் போது வடிப்பான்களைத் தேர்ந்தெடுக்க விருப்பம் சேர்க்கப்பட்டது [பார்ட் உலியாச்] \n- காட்சி விசைப்பலகை மேம்பாடுகள் மற்றும் திருத்தங்கள் [பார்ட் உலியாச்] \n- நிறைய பிழைத்திருத்தங்கள் மற்றும் மேம்பாடுகள் [பார்ட் உலியாச், ரெய்னர் போபெல்லா] \n- அரபிக்கு புதிய மொழிபெயர்ப்பு! [E2EEAES256] \n- காலிசியனுக்கு புதிய மொழிபெயர்ப்பு! [சோச் எம்.] \n- தற்போதுள்ள மொழிபெயர்ப்பு புதுப்பிப்புகள் [பார்ட் உலியாச், கிளாடியோ ச்டிரிசோலோ, எட்டோர் அட்டலன், சூனாச் ரெய்ன்ஓம், மானுவல் டாச்சி, நிகோ, ரெய்னர் போபெல்லா, ச்டான்கெண்டோகிச், யூர்ட் பேச், சாட்ரிட்]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [AndyRn.t.me, Bart Uliasz, Lula Bye, Manuel Tassi, poesty, Rainer Popella]</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">செயலாக்கப்பட்ட %s புதிர்.</item>
-        <item quantity="other">செயலாக்கப்பட்ட %s புதிர்கள்.</item>
+        <item quantity="one">செயலாக்கப்பட்ட %1$s புதிர்.</item>
+        <item quantity="other">செயலாக்கப்பட்ட %1$s புதிர்கள்.</item>
     </plurals>
     <string name="hint_strategy_hidden_group_candidates">⊞ வேட்பாளர்கள் ➠ %1$s</string>
     <string name="hint_strategy_hidden_group_house">⊞ வீடு ➠ %1$s</string>
