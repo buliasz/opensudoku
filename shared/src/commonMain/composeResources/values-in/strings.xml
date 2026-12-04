@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Open Sudoku</string>
     <string name="whats_new">Apa yang Baru?</string>
-    <string name="exporting">Dari folder \'%s\'…</string>
+    <string name="exporting">Dari folder '%s'…</string>
     <string name="import_title">Impor</string>
     <plurals name="found_n_puzzles">
         <item quantity="one">Found 1 puzzle…</item>
@@ -27,7 +27,7 @@
     <string name="select_theme">Pilih tema</string>
     <plurals name="puzzles_have_been_exported">
         <item quantity="one">Puzzle has been successfully exported to '%1$s'</item>
-        <item quantity="other">Puzzle berhasil diekspor ke \'%1$s\'</item>
+        <item quantity="other">Puzzle berhasil diekspor ke '%1$s'</item>
     </plurals>
     <plurals name="puzzles_have_been_exported_with_corrupted">
         <item quantity="one">Export task finished but unfortunately 1 puzzle was corrupted and skipped</item>
@@ -119,10 +119,10 @@
     <string name="colors">Warna</string>
     <plurals name="delete_folder_confirm_detailed">
         <item quantity="one">Are you sure you want to delete '%1$s' and the 1 puzzle inside it? This cannot be undone.</item>
-        <item quantity="other">Anda yakin ingin menghapus \'%1$s\' dan %2$d puzzle di dalamnya? Tindakan ini tidak dapat dibatalkan.</item>
+        <item quantity="other">Anda yakin ingin menghapus '%1$s' dan %2$d puzzle di dalamnya? Tindakan ini tidak dapat dibatalkan.</item>
     </plurals>
-    <string name="reset_folder_confirm_detailed">Anda yakin ingin mereset semua puzzle di \'%1$s\'? Semua catatan penyelesaian dan waktu yang sedang berjalan akan dihapus.</string>
-    <string name="delete_puzzle_confirm_detailed">Anda yakin ingin menghapus puzzle ini dari \'%1$s\'? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="reset_folder_confirm_detailed">Anda yakin ingin mereset semua puzzle di '%1$s'? Semua catatan penyelesaian dan waktu yang sedang berjalan akan dihapus.</string>
+    <string name="delete_puzzle_confirm_detailed">Anda yakin ingin menghapus puzzle ini dari '%1$s'? Tindakan ini tidak dapat dibatalkan.</string>
     <plurals name="import_puzzles_from_file">
         <item quantity="one">Importing 1 puzzle from %2$s</item>
         <item quantity="other">Mengimpor %1$d puzzle dari %2$s</item>
