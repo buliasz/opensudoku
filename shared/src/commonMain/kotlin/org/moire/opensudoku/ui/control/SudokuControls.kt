@@ -38,11 +38,16 @@ import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.hint
 
-enum class SudokuEditMode {
-    VALUE,
-    CORNER_NOTE,
-    CENTER_NOTE,
-    COLOR
+/** [id] is persisted (last used keypad edit mode), so it must stay stable. */
+enum class SudokuEditMode(val id: Int) {
+    VALUE(0),
+    CORNER_NOTE(1),
+    CENTER_NOTE(2),
+    COLOR(3);
+
+    companion object {
+        fun fromId(id: Int): SudokuEditMode = entries.firstOrNull { it.id == id } ?: VALUE
+    }
 }
 
 @Composable

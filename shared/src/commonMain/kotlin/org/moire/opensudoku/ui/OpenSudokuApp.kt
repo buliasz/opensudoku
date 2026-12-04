@@ -957,6 +957,29 @@ fun OpenSudokuApp(
     }
 }
 
+/**
+ * When reopening the puzzle played last, restores its keypad edit mode and armed digit
+ * ("Insert on tap" / "Pop-up on cell tap"). Any other puzzle starts in value mode with no digit armed.
+ * Must run before [GameSettingsRepository.lastGamePuzzleId] is updated, which resets the saved state.
+ */
+private fun restoreKeypadState(gameState: SudokuGameState, puzzleId: Long, settingsRepository: GameSettingsRepository?) {
+    if (settingsRepository == null || settingsRepository.lastGamePuzzleId != puzzleId) return
+    val editMode = SudokuEditMode.fromId(settingsRepository.lastGameKeyboardEditMode)
+    gameState.editMode = when {
+        // Fall back if the saved mode has since been turned off in Settings
+        editMode == SudokuEditMode.COLOR && !settingsRepository.isBackgroundColorEnabled -> SudokuEditMode.VALUE
+        editMode == SudokuEditMode.CENTER_NOTE &&
+            settingsRepository.doubleMarksMode == org.moire.opensudoku.gui.settings.DoubleMarksMode.SINGLE -> SudokuEditMode.CORNER_NOTE
+        else -> editMode
+    }
+    val digit = settingsRepository.lastGameKeyboardSelectedNumber
+    if (digit in 1..9 &&
+        (gameState.inputMethod == InputMethodMode.INSERT_ON_TAP || gameState.inputMethod == InputMethodMode.POPUP_DIAL)
+    ) {
+        gameState.selectedKeypadDigit = digit
+    }
+}
+
 @Composable
 private fun PlayScreenContainer(
     puzzleId: Long,
@@ -1018,6 +1041,7 @@ private fun PlayScreenContainer(
                 initialHintSignature = persistedHintSignature,
                 initialHintBoardSnapshot = persistedHintSnapshot
             ).apply {
+                restoreKeypadState(this, puzzleId, settingsRepository)
                 onStateChanged = {
                     repository?.updatePuzzle(game)
                 }
@@ -1125,6 +1149,14 @@ private fun PlayScreenContainer(
     // Persist input method changes
     LaunchedEffect(gameState.inputMethod) {
         settingsRepository?.activeInputMethod = gameState.inputMethod
+    }
+
+    // Persist the keypad edit mode and armed digit, restored when this puzzle is opened again
+    LaunchedEffect(gameState.editMode) {
+        settingsRepository?.lastGameKeyboardEditMode = gameState.editMode.id
+    }
+    LaunchedEffect(gameState.selectedKeypadDigit) {
+        settingsRepository?.lastGameKeyboardSelectedNumber = gameState.selectedKeypadDigit
     }
 
     // Persist as last played
