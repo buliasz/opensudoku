@@ -130,8 +130,6 @@
     <string name="show_number_totals">Erakutsi guztizko zenbakiak</string>
     <string name="show_number_totals_summary">Zenbaki bakoitza zenbat aldiz jarri den erakusten du</string>
     <string name="what_is_new">Zer berri?</string>
-    <string name="enable_double_marks">Habilitar Center Notes</string>
-    <string name="enable_double_marks_summary">Bigarren nota mota bat bezalako notak zentratzeko gaitzen du. Gaituta badago, izkinetako nota guztiak ziega baten goiko eta behealdean erakutsiko dira, eta erdiko notak erdian.</string>
     <string name="fill_in_valid_marks_summary">Gaitu "Osatu oharrak" menu-aukera.</string>
     <string name="set_checkpoint">Ezarri kontrol-puntua</string>
     <string name="undo_to_checkpoint">Desegin kontrol-puntura</string>
@@ -562,7 +560,6 @@
     <string name="error_could_not_find_puzzle_in_database">Errorea: ezin izan da sudokua datu-basean aurkitu.</string>
     <string name="home_page_label">Webgunea</string>
     <string name="short_app_description">Open Sudoku kode irekiko Sudoku jolas bat da.</string>
-    <string name="app_features">Ezaugarriak:\n\t- Iragarkirik gabe\n\t- Sudokuak webetik deskargatu, eskuz sartu edo proiektuaren webgunean sor daitezke\n\t- Jolasaren estatistikak (emandako denbora, akatsak)\n\t- Hurrengo urratserako pistak hainbat estrategiaren iradokizunekin\n\t- Fitxategi batera esportatu eta fitxategi batetik inportatu\n\t- Itxura bisualak, itxura pertsonalizatuen editorea barne\n\t- Hainbat sarrera-modu (behatzetarako zenbaki-teklatua, leihotxoa, teklatua etab.)\n\t- Arkatz-marka bikoitzak\n…eta askoz gehiago.</string>
     <string name="changes_in_v4_3">- "Pista" estrategia berria: "Laukizuzen hutsa" [Rainer Popella]\n- Finlandierarako itzulpen berria! [Joonas Reinholm]\n- Tamilerako itzulpen berria! [தமிழ்நேரம் (anishprabu.t)]\n- Abisu berria jokalariak ebatzi ezin den sudoku bat jolasten hasten denean [Bart Uliasz]\n- Inportatzean/esportatzean pantaila biratzearen arazoak eta atzera botoiarekin bertan behera uztea konpondu dira [Bart Uliasz]\n- Sudoku-editorearen konponketak [Bart Uliasz]:\n\t- Sudoku berri bat gordetzean hainbat sudoku sortzen ziren arazoa konpondu da\n\t- Editorean itxura pertsonalizatua erabiltzen ez zen arazoa konpondu da (#107 arazoa)\n\t- Gordetzeko elkarrizketa-koadroen arteko inkoherentzia konpondu da (#127 arazoa)\n- Erabiltzaileak gelaxkaren uneko balioa sartzean gertatzen zen portaera konpondu da (#125 arazoa) [Bart Uliasz]\n- Teklatu fisikoarekin balioa sartzean balio antzekoak nabarmentzen ez ziren arazoa konpondu da [Bart Uliasz]\n- ToneGenerator behar bezala onartzen ez duten gailu batzuetako errorea konpondu da [Bart Uliasz]\n- Ebaztailearen konponketak [Bart Uliasz]\n- Aplikazioaren erantzunkortasuna hobetu da [Bart Uliasz]\n- "Honi buruz" eta "Zer berri?" elkarrizketa-koadroak eguneratu dira [Bart Uliasz]\n- Ezarpenen interfazearen hobekuntzak [Bart Uliasz]\n- Kodearen berrantolaketak [Bart Uliasz, Rainer Popella]\n- Itzulpenen eguneraketak [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- "Pista" estrategia berriak: Urruneko bikotea, B.U.G. (Bi balioko hilobi unibertsala), Laukizuzen bakarra 1, 1-, 2, 3, 4, 5, 6 eta 7 motak, Bandako urruneko bikotea [Rainer Popella]\n- Lehendik zeuden "Pista" estrategien hobekuntzak [Rainer Popella] \n- "Jolastu ebatzi gabeko ausazko sudokua" botoi berria berrekiteko ezer ez dagoenean [ReisMiner]\n- SUID (Sudokuaren identifikatzaile bakarra) berria, edozein sudoku baliodun identifikatzeko. Arbelean kopiatu dezakezu (sakatu luze sudokua zerrendatik kopiatzeko) eta itsatsi (karpeta batean edo sudoku-editorean) [Bart Uliasz]\n- Errumanierarako itzulpen berria! [Dragos Miron]\n- Interfazearen eguneraketak [Bart Uliasz]\n- "Txertatu ukitzean" moduan zifra sakatzean gelaxkaren hautapena alferrik kentzea ezabatu da [Bart Uliasz]\n- Arazketa-erregistroak gordetzeko aukera berria hasierako pantailako menuan [Bart Uliasz]\n- Akatsen konponketak eta hobekuntzak [Bart Uliasz, ILikeYourHat]\n- Itzulpenen eguneraketak [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Sudokuen zailtasun-balorazioa gehitu da [Rainer Popella]\n- Itxuren funtzionalitatea berriro inplementatu da [Bart Uliasz]\n- Arkatz-marken itxura eta portaera berregin dira [Bart Uliasz]\n- "Pista" estrategia berriak (Koloreztatze sinplea 1. eta 2. motak, X-katea, XY-katea) [Rainer Popella]\n- Lehendik zeuden "Pista" estrategien hobekuntzak [Rainer Popella]\n- Pisten erabilera sudokuaren estatistiketan gehitu da [Bart Uliasz, Rainer Popella]\n- Ausazko sudokuaren botoia sakatzean iragazkiak aukeratzeko aukera gehitu da [Bart Uliasz]\n- Teklatu bisualaren hobekuntzak eta konponketak [Bart Uliasz]\n- Akatsen konponketa eta hobekuntza ugari [Bart Uliasz, Rainer Popella]\n- Arabierarako itzulpen berria! [E2EEAES256]\n- Galizierarako itzulpen berria! [José M.]\n- Itzulpenen eguneraketak [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -595,8 +592,6 @@
     <string name="yes">Bai</string>
     <string name="no">Ez</string>
     <string name="single_pencil_marks">Arkatz-marka bakunak</string>
-    <string name="double_pencil_marks_with_corner">Arkatz-marka nagusiak eta bigarren mailakoak izkinetan</string>
-    <string name="double_pencil_marks_with_positional">Arkatz-marka nagusiak eta bigarren mailakoak posizionalak</string>
     <string name="cell_coloring">Gelaxken koloreztatzea</string>
     <string name="background_colors_title">Aldatu gelaxkak koloreztatzeko koloreak</string>
     <string name="enable_background_colors">Gaitu gelaxken koloreztatzea</string>
@@ -680,7 +675,6 @@
     <string name="paste_puzzle_data_here">Itsatsi sudokuaren datuak hemen...</string>
     <string name="paste">Itsatsi</string>
     <string name="target_folder">Helburuko karpeta</string>
-    <string name="create_new_folder_2">Sortu karpeta berria&gt;</string>
     <string name="change_file">Aldatu fitxategia</string>
     <string name="select_file">Hautatu fitxategia</string>
     <string name="analyzing_puzzles">Sudokuak aztertzen...</string>

@@ -118,8 +118,6 @@
     <string name="difficulty_medium">Mittel</string>
     <string name="difficulty_easy">Leicht</string>
     <string name="current_developers_label">Open Sudoku Autoren (seit v.4)</string>
-    <string name="enable_double_marks">Zwei Kandidatenlisten je Zelle</string>
-    <string name="enable_double_marks_summary">Diese Option aktiviert zwei Kandidatenlisten, die Haupt-und die Zusatz-Kandidatenliste.</string>
     <string name="fill_in_valid_marks_summary">Menüpunkt "Gültige Haupt-Kandidaten eintragen" im Spielmenü aktivieren.</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
@@ -335,7 +333,6 @@
     <string name="homepage_introduction">Weitere Informationen, ein kleines HOW-TOs, eine Möglichkeit zum Melden von Ideen und Problemen, finden Sie auf der Projekt Homepage:</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku ist ein Open Source Sudoku Spiel.</string>
-    <string name="app_features">Funktionen:\n\t• Ohne Werbung\n\t• Rätsel können aus dem Internet heruntergeladen, manuell eingegeben oder auf der Homepage des Projekts generiert werden\n\t• Spielstatistiken (Zeitaufwand, Fehler, Hinweise)\n\t• Hinweise zum nächsten Schritt mit mehreren Strategievorschlägen\n\t• Importieren und Exportieren in eine Datei\n\t• Visuelle Designs, einschließlich benutzerdefiniertem Designeditor\n\t• Mehrere Eingabemodi (Nummernblock, Popup, Tastatur usw.)\n\t• Zwei Kandidatenlisten\n… und vieles mehr.</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Box ➠ %1$s ➠ %2$s</string>
     <string name="fill_in_valid_marks_option">"Gültige Haupt-Kandidaten eintragen" Menü-Option</string>
     <string name="hint_strategy_remote_pair">Remote Pair (Virtuelles Paar)</string>
@@ -486,8 +483,6 @@
     <string name="hint_strategy_xy_chain_candidates">⊞ Kandidaten ➠ %1$s</string>
     <string name="do_you_want_to_restore_the_old_colors">Es scheint, dass Sie sowohl alte als auch neue benutzerdefinierte Farben gespeichert haben. Möchten Sie die neuen Farben durch die alten Farben ersetzen, die vor Version 4.5.0 gespeichert wurden?</string>
     <string name="single_pencil_marks">nur eine Kandidatenliste</string>
-    <string name="double_pencil_marks_with_corner">zwei Kandidatenlisten (die zweite Liste in den Ecken)</string>
-    <string name="double_pencil_marks_with_positional">zwei Kandidatenlisten (die erste Liste in den Ecken)</string>
     <string name="hint_strategy_x_chain">X-Chain (X-Kette)</string>
     <string name="hint_strategy_x_chain_loop">X-Chain-Loop (X-Kette-Schleife)</string>
     <string name="hint_strategy_x_chain_one_endpoint">X-Chain-One-Endpoint (X-Kette mit einem Endpunkt)</string>
@@ -688,7 +683,6 @@
     <string name="paste_puzzle_data_here">Rätseldaten hier einfügen...</string>
     <string name="paste">Einfügen</string>
     <string name="target_folder">Zielordner</string>
-    <string name="create_new_folder_2">Neuen Ordner erstellen&gt;</string>
     <string name="change_file">Datei ändern</string>
     <string name="select_file">Datei auswählen</string>
     <string name="analyzing_puzzles">Rätsel werden analysiert...</string>

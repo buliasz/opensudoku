@@ -124,8 +124,6 @@
     <string name="difficulty_medium">Medio</string>
     <string name="difficulty_easy">Facile</string>
     <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
-    <string name="enable_double_marks">Doppi segni</string>
-    <string name="enable_double_marks_summary">Abilita due tipi di note: centrali (come primarie) e secondarie (angolo o posizionale).</string>
     <string name="fill_in_valid_marks_summary">Abilita la voce di menu "Inserisci i valori primari validi", che inserirà solo i valori validi nei segni primari delle note.</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
@@ -272,7 +270,6 @@
     <string name="copy_to_clp">Copia negli appunti</string>
     <string name="puzzle_value_initial">Valori iniziali</string>
     <string name="no_mistakes_found">Il puzzle è ancora risolvibile, non ci sono errori.</string>
-    <string name="app_features">Caratteristiche:\n\t- Senza pubblicità\n\t- I puzzle possono essere scaricati dal web, inseriti a mano o generati sulla homepage del progetto\n\t- Statistiche di gioco (tempo impiegato, errori)\n\t- Suggerimenti per i passaggi successivi con suggerimenti di strategie multiple\n\t- Importazione ed esportazione da un file\n\t- Temi visivi tra cui editor di temi personalizzati\n\t- Diverse modalità di input (tastierino numerico intuitivo, popup, tastiera ecc.)\n\t- Doppi segni di matita\n...e molto altro.</string>
     <string name="import_strategy_clean_name">Pulisci</string>
     <string name="privacy_policy">Privacy Policy</string>
     <plurals name="imported_new_puzzles_count">
@@ -614,8 +611,6 @@
     <string name="yes">Sì</string>
     <string name="no">No</string>
     <string name="single_pencil_marks">Segni a matita singoli</string>
-    <string name="double_pencil_marks_with_corner">Segni primari e secondari, secondari negli angoli</string>
-    <string name="double_pencil_marks_with_positional">Segni primari e secondari, secondari posizionali</string>
     <string name="cell_coloring">Colorazione celle</string>
     <string name="background_colors_title">Modifica colori per la colorazione celle</string>
     <string name="enable_background_colors">Abilita colorazione celle</string>
@@ -701,7 +696,6 @@
     <string name="paste_puzzle_data_here">Incolla qui i dati del puzzle...</string>
     <string name="paste">Incolla</string>
     <string name="target_folder">Cartella di destinazione</string>
-    <string name="create_new_folder_2">Crea nuova cartella&gt;</string>
     <string name="change_file">Cambia file</string>
     <string name="select_file">Seleziona file</string>
     <string name="analyzing_puzzles">Analisi dei puzzle...</string>

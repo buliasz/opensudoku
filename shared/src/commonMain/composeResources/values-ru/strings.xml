@@ -233,7 +233,6 @@
     <string name="import_strategy_no_duplicates">Без дубликатов: если пазл уже существуют в какой-либо из парок, он не будет импортирован</string>
     <string name="import_strategy_clean">Чистая: импортировать пазл без прогресса и истории</string>
     <string name="show_mistake_counter">Показывать счетчик ошибок</string>
-    <string name="enable_double_marks_summary">Позволяет создавать два типа пометок: центральную (как основную) и угловую (как второстепенную).</string>
     <string name="fill_in_valid_marks_summary">Включает пункт меню “Заполнить допустимые первичные пометки”, который позволяет вводить только допустимые значения в первичные пометки.</string>
     <string name="solve_cell">Решить текущую ячейку</string>
     <string name="sound">Звук</string>
@@ -297,7 +296,6 @@
         <item quantity="other">Обработано %1$s головоломок.</item>
     </plurals>
     <string name="highlight_indirectly_wrong_values">Значения, не соответствующие окончательному решению</string>
-    <string name="enable_double_marks">Двойные пометки</string>
     <string name="fill_in_valid_marks_option">Пункт меню "Заполнить действительные первичные отметки"</string>
     <plurals name="puzzles_have_been_exported_with_corrupted">
         <item quantity="one">Экспорт завершён, но, к сожалению, %1$d пазл повреждён и пропущен.</item>
@@ -362,7 +360,6 @@
     <string name="hint_strategy_unique_rectangle_type_2">Уникальный Прямоугольник Тип 2 (уникальный берег)</string>
     <string name="hint_strategy_obsolete_candidate_cell">⊞ Ячейка ➠ %1$s</string>
     <string name="pref_touched_summary">Ячейки в «выборном перекрестии».</string>
-    <string name="app_features">Возможности:\n\t• Без рекламы\n\t• Головоломки могут быть скачаны из интернета, введены вручную или сгенерированы на домашней странице проекта\n\t• Статистика игр (потраченное время, ошибки)\n\t• Подсказки следующего шага с несколькими предложениями по стратегиям\n\t• Импорт в файл и экспорт из него\n\t• Различные темы оформления, включая пользовательский редактор темы\n\t• Несколько режимов ввода (удобная для пальцев цифровая клавиатура, всплывашка, клавиатура и т.д.)\n\t• Двойные пометки\n...и многое другое.</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Угловая-Ячейка ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1">Уникальный Прямоугольник Тип 1 (уникальный уголок)</string>
     <string name="home_page_label">Домашняя страница</string>
@@ -624,8 +621,6 @@
     <string name="do_you_want_to_restore_the_old_colors">Похоже, у Вас сохранены старые пользовательские цвета, но Вы также создали новые. Заменить новые цвета цветами, сохранёнными до версии 4.5.0?</string>
     <string name="ask_me_later">Спросить позже</string>
     <string name="single_pencil_marks">Одинарные пометки</string>
-    <string name="double_pencil_marks_with_corner">Основные и дополнительные пометки, дополнительные в углах</string>
-    <string name="double_pencil_marks_with_positional">Основные и дополнительные пометки, дополнительные по позициям</string>
     <string name="cell_coloring">Раскраска ячеек</string>
     <string name="background_colors_title">Изменить цвета раскраски ячеек</string>
     <string name="enable_background_colors">Включить раскраску ячеек</string>
@@ -711,7 +706,6 @@
     <string name="paste_puzzle_data_here">Вставьте данные пазла сюда...</string>
     <string name="paste">Вставить</string>
     <string name="target_folder">Папка назначения</string>
-    <string name="create_new_folder_2">Создать новую папку&gt;</string>
     <string name="change_file">Изменить файл</string>
     <string name="select_file">Выбрать файл</string>
     <string name="analyzing_puzzles">Анализ пазлов...</string>

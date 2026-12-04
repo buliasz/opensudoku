@@ -128,8 +128,6 @@
     <string name="show_number_totals">Zobrazit počet zadaných čísel</string>
     <string name="show_number_totals_summary">Zobrazuje, kolikrát bylo které číslo zadáno.</string>
     <string name="what_is_new">Co je nového?</string>
-    <string name="enable_double_marks">Povolit středové poznámky</string>
-    <string name="enable_double_marks_summary">Povolí volbu Vystředit poznámky jako druhý typ poznámek. Pokud je tato možnost povolena, všechny rohové poznámky budou zobrazeny v horní a dolní části buňky a středové poznámky uprostřed.</string>
     <string name="fill_in_valid_marks_summary">Povolit zobrazení položku "Vyplnit poznámky" v menu.</string>
     <string name="set_checkpoint">Nastavit záchytný bod</string>
     <string name="undo_to_checkpoint">Obnovit do záchytného bodu</string>
@@ -576,7 +574,6 @@
     <string name="error_could_not_find_puzzle_in_database">Chyba: Sudoku nebylo v databázi nalezeno.</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
-    <string name="app_features">Funkce:\n\t- Bez reklam\n\t- Sudoku lze stáhnout z webu, zadat ručně nebo vygenerovat na domovské stránce projektu\n\t- Herní statistiky (strávený čas, chyby)\n\t- Tipy na další krok s návrhy podle mnoha strategií\n\t- Import ze souboru a export do souboru\n\t- Vzhledové motivy včetně editoru vlastního motivu\n\t- Několik režimů zadávání (numerická klávesnice vhodná pro prsty, pop-up, klávesnice atd.)\n\t- Hlavní a vedlejší značky\n…a mnohem víc.</string>
     <string name="changes_in_v4_3">- Nová strategie tipů "Prázdný obdélník" [Rainer Popella]\n- Nový překlad do finštiny! [Joonas Reinholm]\n- Nový překlad do tamilštiny! [தமிழ்நேரம் (anishprabu.t)]\n- Nové upozornění, když hráč začne hrát neřešitelné sudoku [Bart Uliasz]\n- Opravy problémů s otáčením obrazovky při importu/exportu a se zrušením tlačítkem Zpět [Bart Uliasz]\n- Opravy editoru sudoku [Bart Uliasz]:\n\t- Opraveno vytváření více sudoku při použití možnosti Uložit u nového sudoku\n\t- Opraveno nepoužívání vlastního motivu v editoru (Issue #107)\n\t- Opravena nekonzistence v dialozích ukládání (Issue #127)\n- Opraveno chování, když uživatel zadá aktuální hodnotu buňky (Issue #125) [Bart Uliasz]\n- Opraveno, že zadání hodnoty z fyzické klávesnice nezapnulo zvýraznění stejných hodnot [Bart Uliasz]\n- Opravena chyba na některých zařízeních, která správně nepodporují ToneGenerator [Bart Uliasz]\n- Opravy řešitele [Bart Uliasz]\n- Zlepšena odezva aplikace [Bart Uliasz]\n- Aktualizované dialogy "O aplikaci" a "Co je nového" [Bart Uliasz]\n- Vylepšení rozhraní nastavení [Bart Uliasz]\n- Refaktoring kódu [Bart Uliasz, Rainer Popella]\n- Aktualizace překladů [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Nové strategie tipů: Vzdálená dvojice, B.U.G. (Bi-value Universal Grave), Unikátní obdélník typů 1, 1-, 2, 3, 4, 5, 6 a 7, Vzdálená dvojice v pásu [Rainer Popella]\n- Vylepšení stávajících strategií tipů [Rainer Popella] \n- Nové tlačítko "Hrát náhodné nevyřešené sudoku", pokud není co obnovit [ReisMiner]\n- Nové SUID (jedinečné ID sudoku) k identifikaci libovolného platného sudoku. Můžete ho zkopírovat do schránky (dlouhým stisknutím sudoku v seznamu) a vložit (ve složce nebo ve vestavěném editoru sudoku) [Bart Uliasz]\n- Nový překlad do rumunštiny! [Dragos Miron]\n- Aktualizace rozhraní [Bart Uliasz]\n- Odstraněno zbytečné zrušení výběru buňky po stisknutí číslice v režimu Vložit klepnutím na buňku [Bart Uliasz]\n- Nová možnost v nabídce úvodní obrazovky pro uložení ladicích logů [Bart Uliasz]\n- Opravy chyb a vylepšení [Bart Uliasz, ILikeYourHat]\n- Aktualizace překladů [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Zavedena funkce hodnocení obtížnosti sudoku [Rainer Popella]\n- Nově implementované motivy [Bart Uliasz]\n- Přepracovaný vzhled a chování značek [Bart Uliasz]\n- Nové strategie tipů (Jednoduché barvení typ 1 a 2, X-řetězec, XY-řetězec) [Rainer Popella]\n- Vylepšení stávajících strategií tipů [Rainer Popella]\n- Použití tipů přidáno do statistik sudoku [Bart Uliasz, Rainer Popella]\n- Přidána možnost zvolit filtry po klepnutí na tlačítko náhodného sudoku [Bart Uliasz]\n- Vylepšení a opravy vizuální klávesnice [Bart Uliasz]\n- Spousta oprav chyb a vylepšení [Bart Uliasz, Rainer Popella]\n- Nový překlad do arabštiny! [E2EEAES256]\n- Nový překlad do galicijštiny! [José M.]\n- Aktualizace překladů [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -609,8 +606,6 @@
     <string name="yes">Ano</string>
     <string name="no">Ne</string>
     <string name="single_pencil_marks">Jednoduché značky</string>
-    <string name="double_pencil_marks_with_corner">Hlavní a vedlejší značky, vedlejší v rozích</string>
-    <string name="double_pencil_marks_with_positional">Hlavní a vedlejší značky, vedlejší podle pozice</string>
     <string name="cell_coloring">Barvení buněk</string>
     <string name="background_colors_title">Upravit barvy pro barvení buněk</string>
     <string name="enable_background_colors">Povolit barvení buněk</string>
@@ -700,7 +695,6 @@
     <string name="paste_puzzle_data_here">Sem vložte data sudoku...</string>
     <string name="paste">Vložit</string>
     <string name="target_folder">Cílová složka</string>
-    <string name="create_new_folder_2">Vytvořit novou složku&gt;</string>
     <string name="change_file">Změnit soubor</string>
     <string name="select_file">Vybrat soubor</string>
     <string name="analyzing_puzzles">Analyzují se sudoku...</string>

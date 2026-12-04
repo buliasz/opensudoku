@@ -125,8 +125,6 @@
     <string name="show_number_totals">Afficher les totaux par nombre</string>
     <string name="show_number_totals_summary">Affiche le compte des chiffres placés sur le clavier.</string>
     <string name="what_is_new">Quoi de neuf ?</string>
-    <string name="enable_double_marks">Activer "Notes centrées"</string>
-    <string name="enable_double_marks_summary">Active deux types de notes : Centrées (principales) et Dans les coins (secondaires).</string>
     <string name="fill_in_valid_marks_summary">Activer l'élément de menu « Remplir les notes primaires valides » qui remplit uniquement les valeurs valides dans les notes primaires.</string>
     <string name="set_checkpoint">Établir un point de contrôle</string>
     <string name="undo_to_checkpoint">Annuler jusqu'au point de contrôle</string>
@@ -431,7 +429,6 @@
     <string name="error_could_not_find_puzzle_in_database">Erreur : Puzzle introuvable dans la base de données.</string>
     <string name="home_page_label">Page d'accueil</string>
     <string name="short_app_description">Open Sudoku est un jeu de Sudoku Open Source.</string>
-    <string name="app_features">Caractéristiques :\n\t- Sans publicité\n\t- Les puzzles peuvent être téléchargés depuis le web, saisis à la main ou générés sur la page d'accueil du projet.\n\t- Statistiques du jeu (temps passé, erreurs)\n\t- Conseils pour l'étape suivante avec suggestions de stratégies multiples\n\t- Importation et exportation à partir d'un fichier\n\t- Thèmes visuels avec éditeur de thèmes personnalisés\n\t- Plusieurs modes de saisie (pavé numérique adapté aux doigts, fenêtre contextuelle, clavier, etc.)\n\t- Double marque de crayon\n...et bien plus encore.</string>
     <string name="changes_in_v4_3">- Nouvelle stratégie « Rectangle vide » [Rainer Popella]\n- Nouvelle traduction en finnois ! [Joonas Reinholm]\n- Nouvelle traduction en tamoul ! [தமிழ்நேரம் (anishprabu.t)]\n- Nouvelle alerte lorsque le joueur commence à jouer un puzzle insoluble [Bart Uliasz]\n- Correction des problèmes de rotation de l'écran d'importation/exportation et de l'annulation sur le bouton Précédent [Bart Uliasz].\n- Correction de l'éditeur de puzzles [Bart Uliasz] :\n\t- Correction de la création de plusieurs puzzles sur un nouveau puzzle Utilisation de l'option d'enregistrement\n\t- Correction du thème personnalisé qui n'est pas utilisé dans l'éditeur (problème n°107)\n\t- Correction d'une incohérence dans les dialogues de sauvegarde (problème n°127)\n- Correction du comportement lorsque l'utilisateur saisit la valeur de la cellule courante (problème n°125) [Bart Uliasz].\n- Correction de la saisie d'une valeur au clavier physique qui ne permettait pas de mettre en évidence les valeurs similaires [Bart Uliasz].\n- Correction d'une erreur sur certains appareils qui ne prennent pas correctement en charge ToneGenerator [Bart Uliasz].\n- Correction du solveur [Bart Uliasz]\n- Amélioration de la réactivité de l'application [Bart Uliasz]\n- Mise à jour des boîtes de dialogue « À propos » et « Quoi de neuf » [Bart Uliasz]\n- Amélioration de l'interface utilisateur des paramètres [Bart Uliasz]\n- Refactorisation du code [Bart Uliasz, Rainer Popella]\n- Mises à jour des traductions [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Nouvelles stratégies « Hint » : Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 2, 4 et 5 [Rainer Popella].\n- Nouveau bouton « Jouer un puzzle aléatoire non résolu » s'il n'y a pas de résumé [ReisMiner]\n- Nouveau SUID (Sudoku Unique ID) pour identifier tout puzzle valide. Vous pouvez le copier dans le presse-papiers (appuyez longuement sur le puzzle pour le copier depuis la liste) et le coller (dans un dossier ou dans l'éditeur de puzzle intégré) [Bart Uliasz].\n- Corrections de bugs et améliorations [Bart Uliasz]\n- Mises à jour de l'interface utilisateur [Bart Uliasz]\n- Mises à jour des traductions [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- Nouvelles stratégies d'indices : Rectangle unique types 6 et 7 [Rainer Popella]\n- Nouvelle traduction en roumain ! [Dragos Miron]\n- Nouvelle option du menu de l'écran titre pour sauvegarder les journaux [Bart Uliasz]\n- Corrections de bugs [Bart Uliasz]\n- Mises à jour des traductions [AndyRn.t.me, Bart Uliasz, Ettore Atalan, Erik Dorner]\n- Nouvelle stratégie « Indice » (Rectangle unique de type 3) [Rainer Popella]\n- Améliorations des stratégies « Hint » existantes [Rainer Popella]\n- Correction de bugs et amélioration du code [ILikeYourHat]\n- Mises à jour des traductions [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="full_change_log">La version complète du journal des modifications pour les versions précédentes est disponible dans le fichier CHANGELOG.md en ligne :</string>
@@ -612,8 +609,6 @@
     <string name="yes">Oui</string>
     <string name="no">Non</string>
     <string name="single_pencil_marks">Notes simples</string>
-    <string name="double_pencil_marks_with_corner">Notes principales et secondaires, secondaires dans les coins</string>
-    <string name="double_pencil_marks_with_positional">Notes principales et secondaires, secondaires positionnelles</string>
     <string name="cell_coloring">Coloriage des cellules</string>
     <string name="background_colors_title">Modifier les couleurs du coloriage des cellules</string>
     <string name="enable_background_colors">Activer le coloriage des cellules</string>
@@ -699,7 +694,6 @@
     <string name="paste_puzzle_data_here">Collez les données de la grille ici...</string>
     <string name="paste">Coller</string>
     <string name="target_folder">Dossier cible</string>
-    <string name="create_new_folder_2">Créer un nouveau dossier&gt;</string>
     <string name="change_file">Changer de fichier</string>
     <string name="select_file">Choisir un fichier</string>
     <string name="analyzing_puzzles">Analyse des grilles...</string>

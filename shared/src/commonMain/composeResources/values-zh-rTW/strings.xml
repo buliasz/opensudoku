@@ -203,7 +203,6 @@
     <string name="im_select_on_tap_hint">現在是<i>點按格子選取</i>輸入模式。按鈕作為標準的鍵盤。你要先點按格子來選取，然後按下按鈕修改選取的格子。按<i>中間</i>或<i>角落</i>鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
     <string name="im_disable_modes_hint">請記住，你不需要使用所有的輸入模式。你可以在遊戲設定中停用任何模式。你也可以使用鍵盤和軌跡球控制遊戲。如果你想用鍵盤輸入鉛筆標記，按住 alt 或 shift 鍵，再同時按下數字鍵。</string>
     <string name="highlight_completed_values_summary">突顯已輸入 9 次數字的按鈕。也在數獨板中閃爍數字。</string>
-    <string name="enable_double_marks">雙重鉛筆標記</string>
     <string name="fill_in_valid_marks_summary">啟用「填寫鉛筆標記」選單項目。</string>
     <string name="bidirectional_selection_summary">在「點按格子輸入」輸入模式，點按不可編輯的格子會自動選取格子的值。</string>
     <string name="theme_inverted_high_contrast">反相高對比</string>
@@ -226,7 +225,6 @@
     <string name="popup">彈出視窗</string>
     <string name="im_popup_hint">現在是<i>彈出視窗</i>輸入模式。點按任何格子編輯內容。注意右下角的按鈕。你可以用這個按鈕切換到另一種輸入模式。</string>
     <string name="im_insert_on_tap_hint">現在是<i>點按格子輸入</i>輸入模式。首先按下任意數字按鈕，然後點按想要填入該數字的格子。按<i>中間</i>或<i>角落</i>鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
-    <string name="enable_double_marks_summary">啟用兩種鉛筆標記：中間（作為主要標記）和角落。</string>
     <string name="help_text"><b>鍵盤控制</b> 使用軌跡球導航到所需的格子，然後按鍵盤上的數字鍵填入值。 如果你想編輯格子的鉛筆標記，按住 alt 或 shift 鍵的同時按下數字鍵。\n<b>輸入模式</b> 你可以用螢幕右下角的按鈕在幾種輸入模式間切換。 你也可以在遊戲設定中停用任何輸入模式，它會在遊戲中隱藏。\n<b>彈出視窗輸入模式</b> 點按格子時會顯示彈出對話框。 你可以用這個對話框編輯格子的內容。\n<b>點按格子輸入模式</b> 按下任意數字按鈕， 然後點按你想用選擇的數字輸入的格子。\n<b>點按格子選取模式</b> 按鈕作為標準的數字鍵盤。\n在任何模式中，可按下<i>中間</i>或<i>角落</i>鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
     <string name="app_color_primary_title">應用程式主色</string>
     <string name="highlight_similar_marks">突顯相同的鉛筆標記</string>
@@ -551,7 +549,6 @@
     <string name="error_could_not_find_puzzle_in_database">錯誤：在資料庫中找不到謎題。</string>
     <string name="home_page_label">首頁</string>
     <string name="short_app_description">開源數獨（Open Sudoku）是一款開放原始碼的數獨遊戲。</string>
-    <string name="app_features">功能：\n\t- 沒有廣告\n\t- 謎題可從網路下載、手動輸入，或在專案首頁產生\n\t- 遊戲統計（花費時間、錯誤）\n\t- 提供多種策略建議的下一步提示\n\t- 從檔案匯入及匯出到檔案\n\t- 視覺佈景主題，包含自訂佈景主題編輯器\n\t- 多種輸入模式（適合手指操作的數字鍵盤、彈出視窗、實體鍵盤等）\n\t- 中央與邊角鉛筆標記\n…還有更多。</string>
     <string name="changes_in_v4_3">- 新的「提示」策略：空矩形 [Rainer Popella]\n- 新增芬蘭文翻譯！[Joonas Reinholm]\n- 新增泰米爾文翻譯！[தமிழ்நேரம் (anishprabu.t)]\n- 玩家開始遊玩無解謎題時顯示新警告 [Bart Uliasz]\n- 修正匯入/匯出畫面旋轉問題及按返回鍵取消的問題 [Bart Uliasz]\n- 謎題編輯器修正 [Bart Uliasz]：\n\t- 修正使用新謎題的儲存選項時建立多個謎題的問題\n\t- 修正編輯器未使用自訂佈景主題的問題（問題 #107）\n\t- 修正儲存對話框不一致的問題（問題 #127）\n- 修正使用者輸入格子目前的值時的行為（問題 #125）[Bart Uliasz]\n- 修正使用實體鍵盤輸入值時未突顯相同值的問題 [Bart Uliasz]\n- 修正部分裝置不正確支援 ToneGenerator 時的錯誤 [Bart Uliasz]\n- 求解器修正 [Bart Uliasz]\n- 改善應用程式回應速度 [Bart Uliasz]\n- 更新「關於」與「新功能」對話框 [Bart Uliasz]\n- 設定介面改善 [Bart Uliasz]\n- 程式碼重構 [Bart Uliasz, Rainer Popella]\n- 翻譯更新 [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- 新的「提示」策略：遠程數對、B.U.G.（全雙值墳墓）、唯一矩形類型 1、1-、2、3、4、5、6 和 7、三宮帶遠程數對 [Rainer Popella]\n- 改善現有的「提示」策略 [Rainer Popella]\n- 沒有可繼續的謎題時，新增「遊玩隨機未解決謎題」按鈕 [ReisMiner]\n- 新的 SUID（數獨唯一識別碼）可識別任何有效謎題。你可以將它複製到剪貼簿（在清單中長按謎題即可複製），並貼上（在資料夾中或內建的謎題編輯器中）[Bart Uliasz]\n- 新增羅馬尼亞文翻譯！[Dragos Miron]\n- 介面更新 [Bart Uliasz]\n- 移除「點按格子輸入」模式中按下數字時不必要的取消選取格子 [Bart Uliasz]\n- 標題畫面新增儲存偵錯記錄的選單選項 [Bart Uliasz]\n- 錯誤修正與改善 [Bart Uliasz, ILikeYourHat]\n- 翻譯更新 [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- 新增謎題難度評級功能 [Rainer Popella]\n- 重新實作佈景主題功能 [Bart Uliasz]\n- 重新設計鉛筆標記的外觀與行為 [Bart Uliasz]\n- 新的「提示」策略（簡單染色類型 1 和 2、X-Chain、XY-Chain）[Rainer Popella]\n- 改善現有的「提示」策略 [Rainer Popella]\n- 謎題統計新增提示使用情況 [Bart Uliasz, Rainer Popella]\n- 點按隨機謎題按鈕時可選擇過濾條件 [Bart Uliasz]\n- 螢幕鍵盤改善與修正 [Bart Uliasz]\n- 大量錯誤修正與改善 [Bart Uliasz, Rainer Popella]\n- 新增阿拉伯文翻譯！[E2EEAES256]\n- 新增加利西亞文翻譯！[José M.]\n- 翻譯更新 [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -584,8 +581,6 @@
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="single_pencil_marks">單一鉛筆標記</string>
-    <string name="double_pencil_marks_with_corner">中央與邊角標記，邊角標記在角落</string>
-    <string name="double_pencil_marks_with_positional">中央與邊角標記，邊角標記依位置</string>
     <string name="cell_coloring">格子著色</string>
     <string name="background_colors_title">修改格子著色顏色</string>
     <string name="enable_background_colors">啟用格子著色</string>
@@ -665,7 +660,6 @@
     <string name="paste_puzzle_data_here">在此貼上謎題資料…</string>
     <string name="paste">貼上</string>
     <string name="target_folder">目標資料夾</string>
-    <string name="create_new_folder_2">建立新資料夾&gt;</string>
     <string name="change_file">變更檔案</string>
     <string name="select_file">選擇檔案</string>
     <string name="analyzing_puzzles">正在分析謎題…</string>

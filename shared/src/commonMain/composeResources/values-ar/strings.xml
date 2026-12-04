@@ -183,8 +183,6 @@
     <string name="what_is_new">أحدث التغييرات</string>
     <string name="show_number_totals">إظهار المجاميع الرقمية</string>
     <string name="show_number_totals_summary">يعرض عدد كل رقم موضوعة على لوحة المفاتيح.</string>
-    <string name="enable_double_marks">علامات قلم رصاص مزدوجة</string>
-    <string name="enable_double_marks_summary">يُمكّن نوعين من علامات قلم الرصاص: المركزية (كأولية) والزاوية (كثانوية).</string>
     <string name="fill_in_valid_marks_summary">عنصر القائمة "ملء العلامات الأولية الصالحة" سيملأ فقط القيم الصالحة في علامات قلم الرصاص الأولية.</string>
     <string name="set_checkpoint">تعيين نقطة فحص</string>
     <string name="undo_to_checkpoint">تراجع إلى نقطة الفحص</string>
@@ -464,10 +462,6 @@
     <string name="error_could_not_find_puzzle_in_database">خطأ: تعذر العثور على اللغز في قاعدة البيانات.</string>
     <string name="home_page_label">الصفحة الرئيسية</string>
     <string name="short_app_description">سودوكو مفتوح هو لعبة سودوكو مفتوحة المصدر.</string>
-    <string name="app_features">الميزات:\n\t- بدون إعلانات\n\t- يمكن تنزيل الألغاز من الويب، أو إدخالها يدويًا، أو إنشاؤها على الصفحة الرئيسية للمشروع\n\t-
-		إحصائيات اللعبة (الوقت المستغرق، الأخطاء)\n\t- تلميحات للخطوة التالية مع اقتراحات إستراتيجيات متعددة\n\t- استيراد من وتصدير إلى ملف\n\t- سمات بصرية بما
-		في ذلك محرر السمات المخصص\n\t- عدة أوضاع إدخال (لوحة أرقام ملائمة للمس، منبثقة، لوحة مفاتيح، إلخ)\n\t- علامات قلم رصاص مزدوجة\n…والمزيد.
-	</string>
     <string name="changes_in_v4_3">- إستراتيجية "تلميح" جديدة "مستطيل فارغ" [Rainer Popella]\n- ترجمة جديدة إلى الفنلندية! [Joonas Reinholm]\n- ترجمة جديدة
 		إلى التاميلية! [தமிழ்நேரம் (anishprabu.t)]\n- تنبيه جديد عندما يبدأ اللاعب بلعب لغز غير قابل للحل [Bart Uliasz]\n- إصلاح مشكلات دوران شاشة
 		الاستيراد/التصدير والإلغاء عند زر الرجوع [Bart Uliasz]\n- إصلاحات محرر الألغاز [Bart Uliasz]:\n\t- إصلاح إنشاء ألغاز متعددة عند استخدام خيار حفظ لغز
@@ -658,8 +652,6 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="single_pencil_marks">علامات قلم رصاص مفردة</string>
-    <string name="double_pencil_marks_with_corner">علامات أولية وثانوية، الثانوية في الزوايا</string>
-    <string name="double_pencil_marks_with_positional">علامات أولية وثانوية، الثانوية موضعية</string>
     <string name="cell_coloring">تلوين الخلايا</string>
     <string name="background_colors_title">تعديل ألوان تلوين الخلايا</string>
     <string name="enable_background_colors">تمكين تلوين الخلايا</string>
@@ -754,7 +746,6 @@
     <string name="paste_puzzle_data_here">الصق بيانات اللغز هنا...</string>
     <string name="paste">لصق</string>
     <string name="target_folder">المجلد الهدف</string>
-    <string name="create_new_folder_2">إنشاء مجلد جديد&gt;</string>
     <string name="change_file">تغيير الملف</string>
     <string name="select_file">اختيار ملف</string>
     <string name="analyzing_puzzles">جارٍ تحليل الألغاز...</string>

@@ -265,8 +265,6 @@
         <item quantity="other">S'han omès %1$d jocs malmesos</item>
     </plurals>
     <string name="show_number_totals_summary">Mostra el total de vegades que s'ha col·locat cada nombre en el teclat.</string>
-    <string name="enable_double_marks">Anotacions dobles</string>
-    <string name="enable_double_marks_summary">Habilitat dues menes d'anotacions: central (com a primària) i una secundària (cantonada o posicional).</string>
     <string name="undo_to_checkpoint_confirm">Esteu segur de voler desfer totes les accions des de l'últim punt de control?</string>
     <string name="highlight_similar_cells">Ressalta les cel·les amb el mateix valor</string>
     <string name="highlight_similar_cells_summary">Ressalta les cel3les amb el mateix valor que la cel·la seleccionada.</string>
@@ -569,7 +567,6 @@
         <item quantity="other">S'han actualitzat %1$d puzles existents amb partides en curs desades.</item>
     </plurals>
     <string name="show_mistake_counter_summary">Mostra el nombre d'entrades incorrectes i de pistes mostrades durant la resolució del puzle.</string>
-    <string name="app_features">Característiques:\n\t- Sense anuncis\n\t- Els puzles es poden baixar del web, introduir a mà o generar a la pàgina del projecte\n\t- Estadístiques del joc (temps emprat, errors)\n\t- Pistes del pas següent amb suggeriments de diverses estratègies\n\t- Importació i exportació a un fitxer\n\t- Temes visuals, inclòs un editor de temes personalitzats\n\t- Diversos modes d'entrada (teclat numèric còmode per als dits, finestra emergent, teclat físic, etc.)\n\t- Anotacions primàries i secundàries\n…i molt més.</string>
     <string name="changes_in_v4_3">- Nova estratègia de «Pista»: «Rectangle buit» [Rainer Popella]\n- Nova traducció al finès! [Joonas Reinholm]\n- Nova traducció al tàmil! [தமிழ்நேரம் (anishprabu.t)]\n- Nou avís quan el jugador comença a jugar un puzle que no es pot resoldre [Bart Uliasz]\n- Correcció de problemes amb la rotació de pantalla en importar/exportar i de la cancel·lació amb el botó Enrere [Bart Uliasz]\n- Correccions de l'editor de puzles [Bart Uliasz]:\n\t- Corregida la creació de diversos puzles en usar l'opció Desa d'un puzle nou\n\t- Corregit el tema personalitzat que no s'usava a l'editor (Issue #107)\n\t- Corregida la inconsistència als diàlegs de desar (Issue #127)\n- Corregit el comportament quan l'usuari introdueix el valor actual de la cel·la (Issue #125) [Bart Uliasz]\n- Corregit que l'entrada de valors amb el teclat físic no activava el ressaltat de valors iguals [Bart Uliasz]\n- Corregit un error en alguns dispositius que no admeten correctament ToneGenerator [Bart Uliasz]\n- Correccions del solucionador [Bart Uliasz]\n- Millora de la capacitat de resposta de l'aplicació [Bart Uliasz]\n- Actualitzats els diàlegs «Quant a» i «Novetats» [Bart Uliasz]\n- Millores en la interfície de la configuració [Bart Uliasz]\n- Refactoritzacions del codi [Bart Uliasz, Rainer Popella]\n- Actualitzacions de traduccions [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Noves estratègies de «Pista»: Parella remota, B.U.G. (tomba universal bivalor), Rectangle únic tipus 1, 1-, 2, 3, 4, 5, 6 i 7, Parella remota de franja [Rainer Popella]\n- Millores de les estratègies de «Pista» existents [Rainer Popella] \n- Nou botó «Juga un puzle aleatori sense resoldre» si no hi ha res per reprendre [ReisMiner]\n- Nou SUID (identificador únic de sudoku) per a identificar qualsevol puzle vàlid. Podeu copiar-lo al porta-retalls (manteniu premut un puzle de la llista per a copiar-lo) i enganxar-lo (dins d'una carpeta o a l'editor de puzles integrat) [Bart Uliasz]\n- Nova traducció al romanès! [Dragos Miron]\n- Actualitzacions de la interfície [Bart Uliasz]\n- Eliminada la desselecció innecessària de la cel·la en prémer una xifra en el mode Insereix en tocar la cel·la [Bart Uliasz]\n- Nova opció al menú de la pantalla de títol per a desar els registres de depuració [Bart Uliasz]\n- Correccions d'errors i millores [Bart Uliasz, ILikeYourHat]\n- Actualitzacions de traduccions [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Nova funció de valoració de la dificultat dels puzles [Rainer Popella]\n- Funcionalitat de temes reimplementada [Bart Uliasz]\n- Aspecte i comportament de les anotacions renovats [Bart Uliasz]\n- Noves estratègies de «Pista» (Acoloriment simple tipus 1 i 2, Cadena X, Cadena XY) [Rainer Popella]\n- Millores de les estratègies de «Pista» existents [Rainer Popella]\n- Ús de pistes afegit a les estadístiques del puzle [Bart Uliasz, Rainer Popella]\n- Afegida l'opció de triar filtres en fer clic al botó de puzle aleatori [Bart Uliasz]\n- Millores i correccions del teclat visual [Bart Uliasz]\n- Moltes correccions d'errors i millores [Bart Uliasz, Rainer Popella]\n- Nova traducció a l'àrab! [E2EEAES256]\n- Nova traducció al gallec! [José M.]\n- Actualitzacions de traduccions [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -595,8 +592,6 @@
     <string name="given_value_digits">Xifres dels valors inicials</string>
     <string name="do_you_want_to_restore_the_old_colors">Sembla que teniu desats colors personalitzats antics, però també n'heu creat de nous. Voleu substituir els nous pels colors desats abans de la versió 4.5.0?</string>
     <string name="single_pencil_marks">Anotacions simples</string>
-    <string name="double_pencil_marks_with_corner">Anotacions primàries i secundàries a les cantonades</string>
-    <string name="double_pencil_marks_with_positional">Anotacions primàries i secundàries posicionals</string>
     <string name="cell_coloring">Acoloriment de cel·les</string>
     <string name="background_colors_title">Modifica els colors de l'acoloriment de cel·les</string>
     <string name="enable_background_colors">Habilita l'acoloriment de cel·les</string>
@@ -682,7 +677,6 @@
     <string name="paste_puzzle_data_here">Enganxeu aquí les dades del puzle...</string>
     <string name="paste">Enganxa</string>
     <string name="target_folder">Carpeta de destinació</string>
-    <string name="create_new_folder_2">Crea una carpeta nova&gt;</string>
     <string name="change_file">Canvia el fitxer</string>
     <string name="select_file">Selecciona un fitxer</string>
     <string name="analyzing_puzzles">S'estan analitzant els puzles...</string>

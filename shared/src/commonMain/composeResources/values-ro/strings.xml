@@ -195,8 +195,6 @@
     <string name="ok">OK</string>
     <string name="show_number_totals">Afișează totalurile cifrelor</string>
     <string name="show_number_totals_summary">Afișează pe tastatură de câte ori a fost plasată fiecare cifră.</string>
-    <string name="enable_double_marks">Notițe principale și secundare</string>
-    <string name="enable_double_marks_summary">Activează două tipuri de notițe: centrale (principale) și secundare (în colțuri sau poziționale).</string>
     <string name="fill_in_valid_marks_summary">Opțiunea de meniu „Completează notițele principale valide” introduce în notițele principale doar valorile valide.</string>
     <string name="set_checkpoint">Setează punct de control</string>
     <string name="undo_to_checkpoint">Revino la punctul de control</string>
@@ -550,7 +548,6 @@
     <string name="error_could_not_find_puzzle_in_database">Eroare: puzzle-ul nu a fost găsit în baza de date.</string>
     <string name="home_page_label">Pagina principală</string>
     <string name="short_app_description">Open Sudoku este un joc Sudoku open source.</string>
-    <string name="app_features">Funcții:\n\t- Fără reclame\n\t- Puzzle-urile pot fi descărcate de pe web, introduse manual sau generate pe pagina proiectului\n\t- Statistici de joc (timp petrecut, greșeli)\n\t- Indicii pentru pasul următor, cu sugestii din mai multe strategii\n\t- Importare din fișier și exportare în fișier\n\t- Teme vizuale, inclusiv editor de teme personalizate\n\t- Mai multe moduri de introducere (tastatură numerică ușor de folosit, popup, tastatură fizică etc.)\n\t- Notițe principale și secundare\n…și multe altele.</string>
     <string name="changes_in_v4_3">- Nouă strategie de „Indiciu”: „Dreptunghi gol” [Rainer Popella]\n- Traducere nouă în finlandeză! [Joonas Reinholm]\n- Traducere nouă în tamilă! [தமிழ்நேரம் (anishprabu.t)]\n- Avertizare nouă când jucătorul începe un puzzle fără soluție [Bart Uliasz]\n- Remedierea problemelor de importare/exportare la rotirea ecranului și a anulării cu butonul Înapoi [Bart Uliasz]\n- Remedieri în editorul de puzzle-uri [Bart Uliasz]:\n\t- Remediată crearea mai multor puzzle-uri la folosirea opțiunii Salvează pentru un puzzle nou\n\t- Remediată nefolosirea temei personalizate în editor (Issue #107)\n\t- Remediată inconsecvența dialogurilor de salvare (Issue #127)\n- Remediat comportamentul când utilizatorul introduce valoarea curentă a celulei (Issue #125) [Bart Uliasz]\n- Remediat: introducerea unei valori de la tastatura fizică nu activa evidențierea valorilor identice [Bart Uliasz]\n- Remediată o eroare pe unele dispozitive care nu suportă corect ToneGenerator [Bart Uliasz]\n- Remedieri ale rezolvării automate [Bart Uliasz]\n- Reactivitate îmbunătățită a aplicației [Bart Uliasz]\n- Dialogurile „Despre” și „Noutăți” actualizate [Bart Uliasz]\n- Îmbunătățiri ale interfeței de setări [Bart Uliasz]\n- Refactorizări de cod [Bart Uliasz, Rainer Popella]\n- Actualizări ale traducerilor [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
     <string name="changes_in_v4_4">- Noi strategii de „Indiciu”: Pereche la distanță, B.U.G. (Bi-value Universal Grave), Dreptunghi unic tipurile 1, 1-, 2, 3, 4, 5, 6 și 7, Pereche la distanță în bandă [Rainer Popella]\n- Îmbunătățiri ale strategiilor de „Indiciu” existente [Rainer Popella] \n- Buton nou „Joacă un puzzle nerezolvat aleatoriu” când nu există joc de continuat [ReisMiner]\n- Nou SUID (ID unic Sudoku) pentru identificarea oricărui puzzle valid. Îl poți copia în clipboard (apasă lung un puzzle din listă pentru a-l copia) și îl poți lipi (într-un folder sau în editorul de puzzle-uri integrat) [Bart Uliasz]\n- Traducere nouă în română! [Dragos Miron]\n- Actualizări ale interfeței [Bart Uliasz]\n- Eliminată deselectarea inutilă a celulei la apăsarea unei cifre în modul Inserare prin atingere celulă [Bart Uliasz]\n- Opțiune nouă în meniul ecranului de titlu pentru salvarea jurnalelor de depanare [Bart Uliasz]\n- Remedieri și îmbunătățiri [Bart Uliasz, ILikeYourHat]\n- Actualizări ale traducerilor [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
     <string name="changes_in_v4_5">- Introdusă funcția de evaluare a dificultății puzzle-urilor [Rainer Popella]\n- Funcționalitatea temelor reimplementată [Bart Uliasz]\n- Aspectul și comportamentul notițelor refăcute [Bart Uliasz]\n- Noi strategii de „Indiciu” (Colorare simplă tip 1 și 2, Lanț X, Lanț XY) [Rainer Popella]\n- Îmbunătățiri ale strategiilor de „Indiciu” existente [Rainer Popella]\n- Utilizarea indiciilor adăugată în statisticile puzzle-ului [Bart Uliasz, Rainer Popella]\n- Adăugată opțiunea de a alege filtre la apăsarea butonului de puzzle aleatoriu [Bart Uliasz]\n- Îmbunătățiri și remedieri ale tastaturii vizuale [Bart Uliasz]\n- Multe remedieri și îmbunătățiri [Bart Uliasz, Rainer Popella]\n- Traducere nouă în arabă! [E2EEAES256]\n- Traducere nouă în galiciană! [José M.]\n- Actualizări ale traducerilor [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
@@ -583,8 +580,6 @@
     <string name="yes">Da</string>
     <string name="no">Nu</string>
     <string name="single_pencil_marks">Notițe simple</string>
-    <string name="double_pencil_marks_with_corner">Notițe principale și secundare, secundare în colțuri</string>
-    <string name="double_pencil_marks_with_positional">Notițe principale și secundare, secundare poziționale</string>
     <string name="cell_coloring">Colorarea celulelor</string>
     <string name="background_colors_title">Modifică culorile pentru colorarea celulelor</string>
     <string name="enable_background_colors">Activează colorarea celulelor</string>
@@ -672,7 +667,6 @@
     <string name="paste_puzzle_data_here">Lipește aici datele puzzle-ului...</string>
     <string name="paste">Lipește</string>
     <string name="target_folder">Folder destinație</string>
-    <string name="create_new_folder_2">Creează folder nou&gt;</string>
     <string name="change_file">Schimbă fișierul</string>
     <string name="select_file">Alege fișierul</string>
     <string name="analyzing_puzzles">Se analizează puzzle-urile...</string>
