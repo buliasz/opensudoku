@@ -38,6 +38,10 @@ SELECT * FROM puzzles WHERE folder_id = :folderId AND original_values = :origina
 selectByFolderId:
 SELECT * FROM puzzles WHERE folder_id = :folderId ORDER BY _id ASC;
 
+-- Keyset pagination for streaming exports: served by puzzles_folder_id_idx without sorting the folder per page.
+selectByFolderIdAfterId:
+SELECT * FROM puzzles WHERE folder_id = :folderId AND _id > :afterId ORDER BY _id ASC LIMIT :limit;
+
 selectByFolderIdFiltered:
 SELECT * FROM puzzles
 WHERE folder_id = :folderId

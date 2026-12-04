@@ -508,7 +508,7 @@ private fun IosExportOptionRow(
 }
 
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-private fun writeStreamedFile(filePath: String, writer: (Appendable) -> Unit): Long {
+internal fun writeStreamedFile(filePath: String, writer: (Appendable) -> Unit): Long {
     val fileManager = NSFileManager.defaultManager
     if (fileManager.fileExistsAtPath(filePath)) {
         fileManager.removeItemAtPath(filePath, error = null)

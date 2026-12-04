@@ -730,6 +730,8 @@ class SudokuRepositoryTest {
 
         val sequencePuzzles = repository.getPuzzlesForFolderSequence(folder.id, chunkSize = 10).toList()
         sequencePuzzles.size shouldBe 25
+        sequencePuzzles.map { it.id } shouldBe page1.map { it.id } + page2.map { it.id } + page3.map { it.id }
+        repository.getPuzzlesForFolderSequence(folder.id, chunkSize = 5).toList().size shouldBe 25
 
         val randomId = repository.getRandomPuzzleId(folderId = folder.id)
         randomId.shouldNotBeNull()

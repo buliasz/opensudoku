@@ -18,7 +18,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,13 +30,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import org.moire.opensudoku.db.AndroidDatabaseDriverFactory
 import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.game.io.ImportFile
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.screen.SudokuScanActivity
+import org.moire.opensudoku.platform.EXTERNAL_IMPORT_CACHE_NAME
+import org.moire.opensudoku.platform.copyToImportCache
+import org.moire.opensudoku.platform.copyUriToImportCache
+import org.moire.opensudoku.platform.queryDisplayName
 import org.moire.opensudoku.repository.DatabaseSeeder
 import org.moire.opensudoku.repository.SqlDelightSudokuRepository
 import org.moire.opensudoku.settings.AndroidSettingsFactory
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.ui.OpenSudokuApp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -75,14 +81,10 @@ class MainActivity : ComponentActivity() {
 				GameSettingsRepository(settings)
 			}
 
-			var externalFileContent by remember { mutableStateOf<String?>(null) }
-			var externalFileName by remember { mutableStateOf<String?>(null) }
+			var externalFile by remember { mutableStateOf<ImportFile?>(null) }
 
 			LaunchedEffect(intent) {
-				handleImportIntent(intent) { content, name ->
-					externalFileContent = content
-					externalFileName = name
-				}
+				externalFile = withContext(Dispatchers.IO) { copyImportIntentToCache(intent) }
 			}
 
 			OpenSudokuApp(
@@ -95,11 +97,9 @@ class MainActivity : ComponentActivity() {
 					}
 					scanLauncher.launch(scanIntent)
 				},
-				externalFileContent = externalFileContent,
-				externalFileName = externalFileName,
+				externalFile = externalFile,
 				onExternalFileImported = {
-					externalFileContent = null
-					externalFileName = null
+					externalFile = null
 				}
 			)
 		}
@@ -110,15 +110,16 @@ class MainActivity : ComponentActivity() {
 		setIntent(intent)
 	}
 
-	private fun handleImportIntent(
-		incomingIntent: Intent?,
-		onContent: (content: String, fileName: String?) -> Unit
-	) {
-		if (incomingIntent == null) return
+	/**
+	 * Copies a file (or shared text) opened with the app into the app cache, so the import can stream it
+	 * instead of loading it into memory. Returns null when the intent carries nothing to import.
+	 */
+	private fun copyImportIntentToCache(incomingIntent: Intent?): ImportFile? {
+		if (incomingIntent == null) return null
 		val action = incomingIntent.action
 		val isView = action == Intent.ACTION_VIEW
 		val isSend = action == Intent.ACTION_SEND
-		if (!isView && !isSend) return
+		if (!isView && !isSend) return null
 
 		val uri: Uri? = incomingIntent.data
 			?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -128,31 +129,18 @@ class MainActivity : ComponentActivity() {
 				incomingIntent.getParcelableExtra(Intent.EXTRA_STREAM)
 			}
 
-		var fileName: String? = null
-		val textContent = if (uri != null) {
-			try {
-				val cursor = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-				cursor?.use {
-					if (it.moveToFirst()) {
-						val index = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-						if (index >= 0) {
-							fileName = it.getString(index)
-						}
-					}
-				}
-				if (fileName == null) {
-					fileName = uri.lastPathSegment
-				}
-				contentResolver.openInputStream(uri)?.use { it.reader().readText() }
-			} catch (_: Exception) {
-				null
+		val file = try {
+			if (uri != null) {
+				val fileName = queryDisplayName(this, uri) ?: uri.lastPathSegment
+				copyUriToImportCache(this, uri, EXTERNAL_IMPORT_CACHE_NAME, fileName)
+			} else {
+				val text = incomingIntent.getStringExtra(Intent.EXTRA_TEXT)
+				if (text.isNullOrBlank()) return null
+				copyToImportCache(this, text.byteInputStream(Charsets.UTF_8), EXTERNAL_IMPORT_CACHE_NAME, null)
 			}
-		} else {
-			incomingIntent.getStringExtra(Intent.EXTRA_TEXT)
+		} catch (_: Exception) {
+			null
 		}
-
-		if (!textContent.isNullOrBlank()) {
-			onContent(textContent, fileName)
-		}
+		return file?.takeIf { it.sizeBytes > 0L }
 	}
 }

@@ -57,9 +57,14 @@ import org.moire.opensudoku.settings.UI_MODE_DARK
 import org.moire.opensudoku.settings.UI_MODE_LIGHT
 import org.moire.opensudoku.settings.UI_MODE_SYSTEM
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.moire.opensudoku.game.io.FilePuzzleImportSource
+import org.moire.opensudoku.game.io.ImportFile
+import org.moire.opensudoku.game.io.PuzzleImportSource
 import org.moire.opensudoku.ui.dialog.ImportProgressDialog
 import org.moire.opensudoku.ui.dialog.ImportProgressState
 import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
@@ -97,11 +102,16 @@ import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.puzzle_number_title
 import opensudoku.shared.generated.resources.puzzle_generic_title
 import opensudoku.shared.generated.resources.sudoku
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.change_filters
 import opensudoku.shared.generated.resources.could_not_find_any_puzzle_matching_your_random_criteria_would_you_like_to_adjust_your_filters
 import opensudoku.shared.generated.resources.dismiss
 import opensudoku.shared.generated.resources.exporting_puzzles
+import opensudoku.shared.generated.resources.error
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.unknown_export_error
+import opensudoku.shared.generated.resources.unknown_import_error
 import opensudoku.shared.generated.resources.no_matching_puzzle
 import opensudoku.shared.generated.resources.preparing_export_file_please_wait
 
@@ -119,8 +129,7 @@ fun OpenSudokuApp(
     initialScreen: Screen = Screen.Title,
     darkTheme: Boolean = false,
     onScanPuzzle: ((folderId: Long, onScanned: (String) -> Unit) -> Unit)? = null,
-    externalFileContent: String? = null,
-    externalFileName: String? = null,
+    externalFile: ImportFile? = null,
     onExternalFileImported: (() -> Unit)? = null
 ) {
     val resolvedInitialScreen = remember(initialScreen, settingsRepository?.isShowPuzzleListOnStartup) {
@@ -143,7 +152,9 @@ fun OpenSudokuApp(
     var importProgressState by remember { mutableStateOf<ImportProgressState?>(null) }
     var isImportCancelled by remember { mutableStateOf(false) }
     var isExporting by remember { mutableStateOf(false) }
-    var pendingExternalImport by remember { mutableStateOf<Pair<List<org.moire.opensudoku.game.io.ParsedPuzzle>, String?>?>(null) }
+    // Failed export or import: the message resource and the error details.
+    var operationError by remember { mutableStateOf<Pair<StringResource, String>?>(null) }
+    var pendingExternalImport by remember { mutableStateOf<Pair<PuzzleImportSource, String?>?>(null) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
     var showWhatsNewDialog by remember { mutableStateOf(false) }
@@ -161,16 +172,22 @@ fun OpenSudokuApp(
     }
 
     // Handle externally provided puzzle files (e.g. from system URL / AirDrop / Send intent)
-    LaunchedEffect(externalFileContent, externalFileName) {
-        val content = externalFileContent
-        val fileName = externalFileName
-        if (!content.isNullOrBlank()) {
-            val parsed = SudokuImportExport.parse(content)
-            if (parsed.isNotEmpty()) {
-                pendingExternalImport = Pair(parsed, fileName)
+    // The file is only scanned for its puzzle count here; its puzzles are streamed again during the import.
+    LaunchedEffect(externalFile) {
+        val file = externalFile ?: return@LaunchedEffect
+        val source = withContext(Dispatchers.Default) {
+            try {
+                FilePuzzleImportSource.scan(file)
+            } catch (_: Exception) {
+                null
             }
-            onExternalFileImported?.invoke()
         }
+        if (source != null && source.puzzleCount > 0) {
+            pendingExternalImport = Pair(source, file.fileName)
+        } else {
+            file.delete()
+        }
+        onExternalFileImported?.invoke()
     }
 
     // Automatically show What's New on first run of a new app version
@@ -218,6 +235,95 @@ fun OpenSudokuApp(
         settingsVersion = settingsVersion
     ) {
         val shareService = rememberShareService()
+
+        // Runs an export in the background. Any failure is reported in a dialog: an uncaught
+        // exception in this coroutine would otherwise terminate the app.
+        fun runExport(block: suspend () -> Unit) {
+            isExporting = true
+            coroutineScope.launch(Dispatchers.Default) {
+                try {
+                    block()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    withContext(Dispatchers.Main) {
+                        operationError = Res.string.unknown_export_error to e.message.orEmpty()
+                    }
+                } finally {
+                    withContext(NonCancellable + Dispatchers.Main) {
+                        isExporting = false
+                    }
+                }
+            }
+        }
+
+        // Imports [source] in the background, showing progress. Puzzles are streamed into the database in
+        // chunks; a failure is reported in a dialog instead of terminating the app.
+        fun runImport(
+            source: PuzzleImportSource,
+            targetFolderId: Long?,
+            newFolderName: String?,
+            folderDisplayName: String,
+            strategy: ImportStrategy
+        ) {
+            isImportCancelled = false
+            importProgressState = ImportProgressState(
+                targetFolderName = folderDisplayName,
+                total = source.puzzleCount,
+                current = 0,
+                importedCount = 0,
+                duplicatesCount = 0,
+                updatedCount = 0,
+                strategy = strategy,
+                isComplete = false,
+                isCancelled = false
+            )
+
+            coroutineScope.launch(Dispatchers.Default) {
+                try {
+                    val result = repository?.importPuzzles(
+                        source = source,
+                        targetFolderId = targetFolderId ?: 0L,
+                        targetFolderName = newFolderName,
+                        importStrategy = strategy,
+                        onProgress = { current, _, imported, duplicates ->
+                            importProgressState = importProgressState?.copy(
+                                current = current,
+                                importedCount = imported,
+                                duplicatesCount = duplicates
+                            )
+                        },
+                        isCancelled = { isImportCancelled }
+                    )
+
+                    if (result != null) {
+                        importProgressState = importProgressState?.copy(
+                            current = result.totalProcessed,
+                            importedCount = result.importedCount,
+                            duplicatesCount = result.duplicatesCount,
+                            updatedCount = result.updatedCount,
+                            isComplete = true,
+                            isCancelled = result.isCancelled
+                        )
+                    } else {
+                        importProgressState = importProgressState?.copy(
+                            isComplete = true,
+                            isCancelled = isImportCancelled
+                        )
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    withContext(Dispatchers.Main) {
+                        importProgressState = null
+                        operationError = Res.string.unknown_import_error to e.message.orEmpty()
+                    }
+                } finally {
+                    source.dispose()
+                    refreshTrigger++
+                }
+            }
+        }
 
         when (val screen = navController.currentScreen) {
             is Screen.Title -> {
@@ -317,39 +423,25 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = { folderId, folderName ->
-                        isExporting = true
-                        coroutineScope.launch(Dispatchers.Default) {
-                            try {
-                                val folderPuzzles = repository?.getPuzzlesForFolderSequence(folderId)?.asIterable() ?: emptyList()
-                                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                                val timestamp = getTimestamp()
-                                shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
-                                    SudokuImportExport.exportToXmlTo(folderName, folderPuzzles, out)
-                                }
-                            } finally {
-                                withContext(Dispatchers.Main) {
-                                    isExporting = false
-                                }
+                        runExport {
+                            val folderPuzzles = repository?.getPuzzlesForFolderSequence(folderId)?.asIterable() ?: emptyList()
+                            val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
+                            val timestamp = getTimestamp()
+                            shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
+                                SudokuImportExport.exportToXmlTo(folderName, folderPuzzles, out)
                             }
                         }
                     },
                     onExportAllFolders = {
-                        isExporting = true
-                        coroutineScope.launch(Dispatchers.Default) {
-                            try {
-                                val allFolders = repository?.getFolderList() ?: emptyList()
-                                val foldersWithGames = allFolders.asSequence().map { folder ->
-                                    val games = repository?.getPuzzlesForFolderSequence(folder.id)?.asIterable() ?: emptyList()
-                                    folder to games
-                                }
-                                val timestamp = getTimestamp()
-                                shareService.shareStreamedFile("all-folders-$timestamp.opensudoku") { out ->
-                                    SudokuImportExport.exportAllToXmlTo(foldersWithGames, out)
-                                }
-                            } finally {
-                                withContext(Dispatchers.Main) {
-                                    isExporting = false
-                                }
+                        runExport {
+                            val allFolders = repository?.getFolderList() ?: emptyList()
+                            val foldersWithGames = allFolders.asSequence().map { folder ->
+                                val games = repository?.getPuzzlesForFolderSequence(folder.id)?.asIterable() ?: emptyList()
+                                folder to games
+                            }
+                            val timestamp = getTimestamp()
+                            shareService.shareStreamedFile("all-folders-$timestamp.opensudoku") { out ->
+                                SudokuImportExport.exportAllToXmlTo(foldersWithGames, out)
                             }
                         }
                     },
@@ -512,37 +604,23 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = {
-                        isExporting = true
-                        coroutineScope.launch(Dispatchers.Default) {
-                            try {
-                                val folderPuzzles = repository?.getPuzzlesForFolderSequence(screen.folderId)?.asIterable() ?: emptyList()
-                                val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                                val timestamp = getTimestamp()
-                                shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
-                                    SudokuImportExport.exportToXmlTo(screen.folderName, folderPuzzles, out)
-                                }
-                            } finally {
-                                withContext(Dispatchers.Main) {
-                                    isExporting = false
-                                }
+                        runExport {
+                            val folderPuzzles = repository?.getPuzzlesForFolderSequence(screen.folderId)?.asIterable() ?: emptyList()
+                            val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
+                            val timestamp = getTimestamp()
+                            shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
+                                SudokuImportExport.exportToXmlTo(screen.folderName, folderPuzzles, out)
                             }
                         }
                     },
                     onExportPuzzle = { game ->
-                        isExporting = true
-                        coroutineScope.launch(Dispatchers.Default) {
-                            try {
-                                val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                                val timestamp = getTimestamp()
-                                val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"
-                                val xml = SudokuImportExport.exportToXml(screen.folderName, game)
-                                withContext(Dispatchers.Main) {
-                                    shareService.shareFile(fileName, xml)
-                                }
-                            } finally {
-                                withContext(Dispatchers.Main) {
-                                    isExporting = false
-                                }
+                        runExport {
+                            val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                            val timestamp = getTimestamp()
+                            val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"
+                            val xml = SudokuImportExport.exportToXml(screen.folderName, game)
+                            withContext(Dispatchers.Main) {
+                                shareService.shareFile(fileName, xml)
                             }
                         }
                     },
@@ -709,66 +787,21 @@ fun OpenSudokuApp(
         }
 
         pendingExternalImport?.let { pending ->
-            val puzzles = pending.first
+            val source = pending.first
             val fileName = pending.second
             SelectTargetFolderDialog(
                 folders = allFolders,
                 fileName = fileName,
-                puzzleCount = puzzles.size,
-                puzzles = puzzles,
+                puzzleCount = source.puzzleCount,
+                hasFolderNames = source.hasFolderNames,
                 currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
                 onDismiss = {
                     pendingExternalImport = null
+                    source.dispose()
                 },
                 onConfirm = { targetFolderId, newFolderName, folderDisplayName, selectedStrategy ->
                     pendingExternalImport = null
-                    isImportCancelled = false
-
-                    importProgressState = ImportProgressState(
-                        targetFolderName = folderDisplayName,
-                        total = puzzles.size,
-                        current = 0,
-                        importedCount = 0,
-                        duplicatesCount = 0,
-                        updatedCount = 0,
-                        strategy = selectedStrategy,
-                        isComplete = false,
-                        isCancelled = false
-                    )
-
-                    coroutineScope.launch(Dispatchers.Default) {
-                        val result = repository?.batchInsertPuzzles(
-                            targetFolderId = targetFolderId ?: 0L,
-                            puzzles = puzzles,
-                            targetFolderName = newFolderName,
-                            importStrategy = selectedStrategy,
-                            onProgress = { current, _, imported, duplicates ->
-                                importProgressState = importProgressState?.copy(
-                                    current = current,
-                                    importedCount = imported,
-                                    duplicatesCount = duplicates
-                                )
-                            },
-                            isCancelled = { isImportCancelled }
-                        )
-
-                        if (result != null) {
-                            importProgressState = importProgressState?.copy(
-                                current = result.totalProcessed,
-                                importedCount = result.importedCount,
-                                duplicatesCount = result.duplicatesCount,
-                                updatedCount = result.updatedCount,
-                                isComplete = true,
-                                isCancelled = result.isCancelled
-                            )
-                        } else {
-                            importProgressState = importProgressState?.copy(
-                                isComplete = true,
-                                isCancelled = isImportCancelled
-                            )
-                        }
-                        refreshTrigger++
-                    }
+                    runImport(source, targetFolderId, newFolderName, folderDisplayName, selectedStrategy)
                 }
             )
         }
@@ -779,55 +812,9 @@ fun OpenSudokuApp(
                 initialFolderId = importTargetFolderId,
                 currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
                 onDismiss = { showImportDialog = false },
-                onImport = { targetFolderId, newFolderName, folderDisplayName, parsedPuzzles, selectedStrategy ->
+                onImport = { targetFolderId, newFolderName, folderDisplayName, source, selectedStrategy ->
                     showImportDialog = false
-                    isImportCancelled = false
-
-                    importProgressState = ImportProgressState(
-                        targetFolderName = folderDisplayName,
-                        total = parsedPuzzles.size,
-                        current = 0,
-                        importedCount = 0,
-                        duplicatesCount = 0,
-                        updatedCount = 0,
-                        strategy = selectedStrategy,
-                        isComplete = false,
-                        isCancelled = false
-                    )
-
-                    coroutineScope.launch(Dispatchers.Default) {
-                        val result = repository?.batchInsertPuzzles(
-                            targetFolderId = targetFolderId ?: 0L,
-                            puzzles = parsedPuzzles,
-                            targetFolderName = newFolderName,
-                            importStrategy = selectedStrategy,
-                            onProgress = { current, total, imported, duplicates ->
-                                importProgressState = importProgressState?.copy(
-                                    current = current,
-                                    importedCount = imported,
-                                    duplicatesCount = duplicates
-                                )
-                            },
-                            isCancelled = { isImportCancelled }
-                        )
-
-                        if (result != null) {
-                            importProgressState = importProgressState?.copy(
-                                current = result.totalProcessed,
-                                importedCount = result.importedCount,
-                                duplicatesCount = result.duplicatesCount,
-                                updatedCount = result.updatedCount,
-                                isComplete = true,
-                                isCancelled = result.isCancelled
-                            )
-                        } else {
-                            importProgressState = importProgressState?.copy(
-                                isComplete = true,
-                                isCancelled = isImportCancelled
-                            )
-                        }
-                        refreshTrigger++
-                    }
+                    runImport(source, targetFolderId, newFolderName, folderDisplayName, selectedStrategy)
                 }
             )
         }
@@ -912,6 +899,22 @@ fun OpenSudokuApp(
                 repository = repository,
                 settingsRepository = settingsRepository,
                 onDismiss = { showSaveLogsDialog = false }
+            )
+        }
+
+        operationError?.let { (messageResource, details) ->
+            AlertDialog(
+                onDismissRequest = { operationError = null },
+                title = { Text(stringResource(Res.string.error)) },
+                text = {
+                    val baseText = stringResource(messageResource)
+                    Text(if (details.isBlank()) baseText else "$baseText\n\n$details")
+                },
+                confirmButton = {
+                    TextButton(onClick = { operationError = null }) {
+                        Text(stringResource(Res.string.ok))
+                    }
+                }
             )
         }
 

@@ -19,30 +19,31 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.window.ComposeUIViewController
 import org.moire.opensudoku.db.IosDatabaseDriverFactory
+import org.moire.opensudoku.game.io.ImportFile
+import org.moire.opensudoku.platform.EXTERNAL_IMPORT_CACHE_NAME
+import org.moire.opensudoku.platform.copyUrlToImportCache
 import org.moire.opensudoku.db.OpenSudokuDatabase
 import org.moire.opensudoku.repository.DatabaseSeeder
 import org.moire.opensudoku.repository.SqlDelightSudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.IosSettingsFactory
 import org.moire.opensudoku.ui.OpenSudokuApp
+import platform.Foundation.NSURL
 import platform.UIKit.UIViewController
 
 object IosFileImporter {
-    var incomingContent by mutableStateOf<String?>(null)
-    var incomingFileName by mutableStateOf<String?>(null)
+    var incomingFile by mutableStateOf<ImportFile?>(null)
+}
 
-    fun handleOpenFile(content: String, fileName: String? = null) {
-        incomingContent = content
-        incomingFileName = fileName
+/**
+ * Called from Swift for a file opened with the app. Copies it into app storage while the caller holds the
+ * security-scoped access, so the import can stream it later without loading it into memory.
+ */
+fun handleIncomingFileUrl(url: NSURL, fileName: String?) {
+    val file = copyUrlToImportCache(url, EXTERNAL_IMPORT_CACHE_NAME, fileName)
+    if (file != null && file.sizeBytes > 0L) {
+        IosFileImporter.incomingFile = file
     }
-}
-
-fun handleIncomingFile(content: String) {
-    IosFileImporter.handleOpenFile(content, null)
-}
-
-fun handleIncomingFile(content: String, fileName: String?) {
-    IosFileImporter.handleOpenFile(content, fileName)
 }
 
 fun MainViewController(): UIViewController = ComposeUIViewController(
@@ -64,17 +65,12 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
         GameSettingsRepository(settings)
     }
 
-    val incomingContent = IosFileImporter.incomingContent
-    val incomingFileName = IosFileImporter.incomingFileName
-
     OpenSudokuApp(
         repository = repository,
         settingsRepository = settingsRepository,
-        externalFileContent = incomingContent,
-        externalFileName = incomingFileName,
+        externalFile = IosFileImporter.incomingFile,
         onExternalFileImported = {
-            IosFileImporter.incomingContent = null
-            IosFileImporter.incomingFileName = null
+            IosFileImporter.incomingFile = null
         }
     )
 }

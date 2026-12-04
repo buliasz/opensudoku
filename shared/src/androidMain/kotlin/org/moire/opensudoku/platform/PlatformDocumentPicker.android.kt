@@ -11,6 +11,7 @@
 
 package org.moire.opensudoku.platform
 
+import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -19,38 +20,57 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.moire.opensudoku.game.io.ImportFile
+
+/** Display name of the document at [uri], or null if the provider does not report one. */
+fun queryDisplayName(context: Context, uri: Uri): String? {
+    return try {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (cursor.moveToFirst() && nameIndex >= 0) cursor.getString(nameIndex) else null
+        }
+    } catch (_: Exception) {
+        null
+    }
+}
+
+private class PickerCallbacks(val onCopying: () -> Unit, val onFilePicked: (ImportFile?) -> Unit)
 
 @Composable
 actual fun rememberDocumentPicker(): PlatformDocumentPicker {
     val context = LocalContext.current
-    var activeCallback by remember { mutableStateOf<((String?, String) -> Unit)?>(null) }
+    val coroutineScope = rememberCoroutineScope()
+    var activeCallbacks by remember { mutableStateOf<PickerCallbacks?>(null) }
 
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
-        if (uri != null) {
-            var fileName: String? = null
-            try {
-                context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-                    val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (cursor.moveToFirst() && nameIndex >= 0) {
-                        fileName = cursor.getString(nameIndex)
+        val callbacks = activeCallbacks
+        if (uri != null && callbacks != null) {
+            callbacks.onCopying()
+            coroutineScope.launch {
+                val file = withContext(Dispatchers.IO) {
+                    try {
+                        copyUriToImportCache(context, uri, PICKED_IMPORT_CACHE_NAME, queryDisplayName(context, uri))
+                    } catch (_: Throwable) {
+                        null
                     }
                 }
-                val content = context.contentResolver.openInputStream(uri)?.use { stream ->
-                    stream.bufferedReader(Charsets.UTF_8).readText()
-                } ?: ""
-                activeCallback?.invoke(fileName, content)
-            } catch (_: Throwable) {}
+                callbacks.onFilePicked(file)
+            }
         }
     }
 
     return remember {
         object : PlatformDocumentPicker {
-            override fun pickDocument(onFileRead: (fileName: String?, content: String) -> Unit) {
-                activeCallback = onFileRead
+            override fun pickDocument(onCopying: () -> Unit, onFilePicked: (ImportFile?) -> Unit) {
+                activeCallbacks = PickerCallbacks(onCopying, onFilePicked)
                 launcher.launch(arrayOf("*/*"))
             }
         }

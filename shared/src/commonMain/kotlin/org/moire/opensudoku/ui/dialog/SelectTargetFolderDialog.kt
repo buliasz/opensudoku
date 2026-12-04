@@ -54,7 +54,6 @@ import opensudoku.shared.generated.resources.target_folder_defined_in_file
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.game.FolderInfo
-import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -74,7 +73,7 @@ fun SelectTargetFolderDialog(
     folders: List<FolderInfo>,
     fileName: String?,
     puzzleCount: Int,
-    puzzles: List<ParsedPuzzle> = emptyList(),
+    hasFolderNames: Boolean = false,
     currentStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     onDismiss: () -> Unit,
     onConfirm: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, strategy: ImportStrategy) -> Unit
@@ -82,7 +81,6 @@ fun SelectTargetFolderDialog(
     val colors = LocalSudokuColors.current
     val folderDefinedInFileLabel = stringResource(Res.string.target_folder_defined_in_file)
 
-    val hasFolderNames = remember(puzzles) { SudokuImportExport.hasExplicitFolderNames(puzzles) }
     var selectedStrategy by remember(currentStrategy) { mutableStateOf(currentStrategy) }
 
     val defaultSuggestedName = remember(fileName) {
