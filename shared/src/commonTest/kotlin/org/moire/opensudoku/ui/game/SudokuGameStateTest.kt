@@ -802,7 +802,7 @@ class SudokuGameStateTest {
     }
 
     @Test
-    fun testSelectCellWithValueRevertsPencilMarksModeInControlPanel() {
+    fun testSelectCellWithValueKeepsPencilMarksModeInControlPanel() {
         // (0, 0) is empty cell
         gameState.selectCell(0, 0)
         gameState.editMode = SudokuEditMode.CORNER_NOTE
@@ -827,8 +827,8 @@ class SudokuGameStateTest {
         gameState.selectCell(0, 3) // another empty cell
         gameState.editMode = SudokuEditMode.CORNER_NOTE
         gameState.selectCell(0, 0) // cell with user-entered value 3
-        // User-entered value cell SHOULD revert edit mode to VALUE
-        gameState.editMode shouldBe SudokuEditMode.VALUE
+        // User-entered value cell keeps the pencil marks mode too
+        gameState.editMode shouldBe SudokuEditMode.CORNER_NOTE
     }
 
     @Test
@@ -1289,8 +1289,31 @@ class SudokuGameStateTest {
         gameState.editMode = SudokuEditMode.CORNER_NOTE
         gameState.onCellClicked(0, 0)
 
-        // Tapping a solved editable cell SHOULD revert to VALUE mode
-        gameState.editMode shouldBe SudokuEditMode.VALUE
+        // Tapping a solved editable cell keeps the pencil marks mode
+        gameState.editMode shouldBe SudokuEditMode.CORNER_NOTE
+    }
+
+    @Test
+    fun testPencilMarksInputIgnoredOnFilledCellInControlPanel() {
+        gameState.inputMethod = InputMethodMode.CONTROL_PANEL
+        gameState.selectCell(0, 0)
+        gameState.editMode = SudokuEditMode.VALUE
+        gameState.inputDigit(3)
+        val cell = game.board.getCell(0, 0)
+        cell.value shouldBe 3
+
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        gameState.inputDigit(7)
+        cell.primaryMarks.hasNumber(7) shouldBe false
+        gameState.eraseSelectedCell()
+        cell.value shouldBe 3
+
+        gameState.editMode = SudokuEditMode.CENTER_NOTE
+        gameState.inputDigit(7)
+        cell.secondaryMarks.hasNumber(7) shouldBe false
+        gameState.eraseSelectedCell()
+        cell.value shouldBe 3
+        gameState.editMode shouldBe SudokuEditMode.CENTER_NOTE
     }
 
     @Test
