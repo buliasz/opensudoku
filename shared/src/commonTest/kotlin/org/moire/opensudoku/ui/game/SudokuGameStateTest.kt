@@ -105,6 +105,59 @@ class SudokuGameStateTest {
     }
 
     @Test
+    fun testKeypadHighlightingDisabled() {
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.highlightedValue shouldBe 7
+
+        // Turning keypad highlighting off drops the long-press highlight and ignores further long-presses.
+        gameState.isKeypadHighlightingEnabled = false
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.onKeypadDigitLongClicked(3)
+        gameState.highlightedKeypadDigit shouldBe 0
+        gameState.highlightedValue shouldBe 0
+
+        // Selecting a cell still highlights its value.
+        gameState.selectCell(0, 1) // Given cell with value 5
+        gameState.highlightedValue shouldBe 5
+
+        // The armed "Insert on tap" digit still highlights the board (governed by Highlight Same Values).
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        gameState.onKeypadDigitClicked(4)
+        gameState.selectedKeypadDigit shouldBe 4
+        gameState.highlightedValue shouldBe 4
+    }
+
+    @Test
+    fun testKeypadHighlightingWithBoardHighlightingDisabled() {
+        gameState.sameValueHighlightMode = org.moire.opensudoku.gui.settings.SameValueHighlightMode.NONE
+
+        // Long-press still highlights the board.
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.highlightedValue shouldBe 7
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.highlightedValue shouldBe 0
+
+        // A short tap in Insert on tap only arms the digit; nothing is highlighted.
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        gameState.onKeypadDigitClicked(4)
+        gameState.selectedKeypadDigit shouldBe 4
+        gameState.highlightedValue shouldBe 0
+
+        // Arming a digit keeps a long-press highlight made before.
+        gameState.onKeypadDigitLongClicked(7)
+        gameState.onKeypadDigitClicked(5)
+        gameState.selectedKeypadDigit shouldBe 5
+        gameState.highlightedValue shouldBe 7
+
+        // In pop-up mode a short tap on the bottom keypad works like a long-press.
+        gameState.cycleInputMethod(listOf(InputMethodMode.INSERT_ON_TAP, InputMethodMode.POPUP_DIAL))
+        gameState.onKeypadDigitClicked(6)
+        gameState.highlightedValue shouldBe 6
+        gameState.onKeypadDigitLongClicked(6)
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
     fun testInputDigitInValueMode() {
         // (0, 0) is editable
         gameState.selectCell(0, 0)

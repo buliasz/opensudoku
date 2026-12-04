@@ -1180,11 +1180,13 @@ private fun PlayScreenContainer(
         selectedFont = selectedFont,
         doubleMarksMode = doubleMarksMode,
         sameValueHighlightMode = sameValueHighlightMode,
+        sameValueHighlightStyle = settingsRepository?.sameValueHighlightStyle ?: org.moire.opensudoku.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
         highlightWrongValues = highlightWrongValues,
         showHints = showHints,
         enabledInputMethods = enabledInputMethods,
         highlightTouchedCell = highlightTouchedCell,
+        keypadHighlightingEnabled = settingsRepository?.isKeypadHighlightingEnabled ?: true,
         hasSeenLongTapTutorial = settingsRepository?.hasSeenLongTapTutorial ?: true,
         onLongTapTutorialSeen = {
             settingsRepository?.hasSeenLongTapTutorial = true

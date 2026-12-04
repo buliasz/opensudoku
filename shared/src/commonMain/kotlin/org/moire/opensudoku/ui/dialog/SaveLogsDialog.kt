@@ -211,6 +211,7 @@ private fun generateDebugLogs(
             appendLine("Highlight Wrong Values: ${settingsRepository.highlightWrongValues}")
             appendLine("Highlight Touched Cell: ${settingsRepository.highlightTouchedCell}")
             appendLine("Highlight Similar: ${settingsRepository.isHighlightSimilar}")
+            appendLine("Keypad Highlighting: ${settingsRepository.isKeypadHighlightingEnabled}")
             appendLine("Validate Pencil Marks: ${settingsRepository.isValidatePencilMarks}")
             appendLine("Double Marks Mode: ${settingsRepository.doubleMarksMode}")
             appendLine("Random Only Unsolved: ${settingsRepository.randomOnlyUnsolved}")

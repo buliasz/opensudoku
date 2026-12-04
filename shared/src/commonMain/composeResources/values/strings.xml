@@ -185,6 +185,7 @@
     <string name="im_select_on_tap_hint">You're now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell. Press pencil marks button to enable the cell's pencil marks editing.</string>
     <string name="long_tap_tutorial_title">Long-press a digit</string>
     <string name="long_tap_tutorial_message">New feature: Press and hold a digit on the keypad to highlight matching values on the board. A regular tap still works as usual in this input mode.</string>
+    <string name="long_tap_tutorial_settings_hint">You can turn this off in Settings → Same Value Highlighting.</string>
     <string name="got_it">Got it</string>
     <string name="im_disable_modes_hint">Please remember that you don't have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
     <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell's pencil mark, press number with Alt (primary marks) or Shift (secondary, if enabled). \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell's content using the dialog. \n<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap on a cell in which you want to have the selected number inserted. \n<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard. \nIn any mode press pencil marks button to toggle the cell's pencil marks editing.</string>
@@ -896,7 +897,9 @@
     <string name="licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0">Licensed under the GNU General Public License v3.0 (GPL-3.0).</string>
     <string name="features">Features</string>
     <string name="contributors_2">Contributors</string>
-    <string name="highlight_same_values">Highlight Same Values</string>
+    <string name="same_value_highlighting">Same Value Highlighting</string>
+    <string name="keypad_highlighting_summary">Long-press a digit on the keypad to highlight matching values</string>
+    <string name="board_value_selected_highlighting_summary">Selecting a cell with value or a digit on keypad highlights matching values on the board</string>
     <string name="choose_how_matching_pencil_marks_are_highlighted">Choose how matching pencil marks are highlighted</string>
     <string name="theme_mode">Theme Mode</string>
     <string name="light_theme_palette">Light Theme Palette</string>
@@ -1002,9 +1005,8 @@
     <string name="even_box_background">Even Box Background</string>
     <string name="even_box_clue_text">Even Box Clue Text</string>
     <string name="even_box_clue_background">Even Box Clue Background</string>
-    <string name="same_value_highlighting_disabled">Same-value highlighting is disabled</string>
-    <string name="highlight_cells_containing_selected_cell_value">Highlight cells matching the value in the currently selected cell</string>
-    <string name="highlight_cells_and_marks_matching_selected_cell_value">Highlight cells and pencil marks matching the value in the currently selected cell</string>
+    <string name="highlight_cells_containing_selected_cell_value">Highlight cells matching the highlighted value</string>
+    <string name="highlight_cells_and_marks_matching_selected_cell_value">Highlight cells and pencil marks matching the highlighted value</string>
     <string name="hue_value">Hue: %1$d°</string>
     <string name="saturation_percent">Saturation: %1$d%</string>
     <string name="lightness_percent">Lightness: %1$d%</string>

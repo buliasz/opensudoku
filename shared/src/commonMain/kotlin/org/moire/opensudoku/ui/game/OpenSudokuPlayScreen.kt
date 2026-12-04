@@ -125,6 +125,7 @@ import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.used_solver
 import opensudoku.shared.generated.resources.long_tap_tutorial_title
 import opensudoku.shared.generated.resources.long_tap_tutorial_message
+import opensudoku.shared.generated.resources.long_tap_tutorial_settings_hint
 import opensudoku.shared.generated.resources.got_it
 import opensudoku.shared.generated.resources.new_badge
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -233,11 +234,13 @@ fun OpenSudokuPlayScreen(
     selectedFont: String = "123456789",
     doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
+    sameValueHighlightStyle: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     highlightInvalidPencilMarks: Boolean = false,
     highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
     showHints: Boolean = true,
     enabledInputMethods: List<InputMethodMode> = InputMethodMode.entries,
     highlightTouchedCell: Boolean = true,
+    keypadHighlightingEnabled: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
     onExportPuzzle: ((SudokuGame) -> Unit)? = null,
@@ -247,6 +250,7 @@ fun OpenSudokuPlayScreen(
     onLongTapTutorialSeen: (() -> Unit)? = null
 ) {
     gameState.sameValueHighlightMode = sameValueHighlightMode
+    gameState.isKeypadHighlightingEnabled = keypadHighlightingEnabled
     val colors = LocalSudokuColors.current
     val defaultFolderName = stringResource(Res.string.sudoku)
     val localizedPuzzleTitle = if (gameState.game.id > 0) {
@@ -275,8 +279,8 @@ fun OpenSudokuPlayScreen(
     var tutorialOverlayPositionInRoot by remember { mutableStateOf(Offset.Zero) }
     var digitGridBoundsInRoot by remember { mutableStateOf<Rect?>(null) }
 
-    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen) {
-        if (!longTapTutorialSeen &&
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled) {
+        if (!longTapTutorialSeen && keypadHighlightingEnabled &&
             (gameState.inputMethod == InputMethodMode.CONTROL_PANEL ||
                 gameState.inputMethod == InputMethodMode.INSERT_ON_TAP)
         ) {
@@ -722,6 +726,12 @@ fun OpenSudokuPlayScreen(
                         editMode = gameState.editMode,
                         selectedCellColor = gameState.selectedCell?.color ?: 0,
                         isPopupMode = gameState.inputMethod == InputMethodMode.POPUP_DIAL,
+                        isHighlightingEnabled = keypadHighlightingEnabled,
+                        // In pop-up mode the frame is the only keypad sign of a short-tap highlight.
+                        showHighlightFrame = keypadHighlightingEnabled ||
+                            (gameState.inputMethod == InputMethodMode.POPUP_DIAL && sameValueHighlightMode != SameValueHighlightMode.NONE),
+                        showOnlyInputModeButton = gameState.inputMethod == InputMethodMode.POPUP_DIAL &&
+                            !keypadHighlightingEnabled && sameValueHighlightMode == SameValueHighlightMode.NONE,
                         isColoringEnabled = isCellColoringEnabled,
                         isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
                         isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
@@ -826,7 +836,7 @@ fun OpenSudokuPlayScreen(
                             platformFeedback = platformFeedback,
                             selectedFont = selectedFont,
                             doubleMarksMode = doubleMarksMode,
-                            sameValueHighlightMode = sameValueHighlightMode,
+                            sameValueHighlightMode = sameValueHighlightStyle,
                             highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                             highlightWrongValues = highlightWrongValues,
                             highlightTouchedCell = highlightTouchedCell,
@@ -877,7 +887,7 @@ fun OpenSudokuPlayScreen(
                         platformFeedback = platformFeedback,
                         selectedFont = selectedFont,
                         doubleMarksMode = doubleMarksMode,
-                        sameValueHighlightMode = sameValueHighlightMode,
+                        sameValueHighlightMode = sameValueHighlightStyle,
                         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                         highlightWrongValues = highlightWrongValues,
                         highlightTouchedCell = highlightTouchedCell,
@@ -980,6 +990,7 @@ fun OpenSudokuPlayScreen(
                         }
 
                         Text(stringResource(Res.string.long_tap_tutorial_message))
+                        Text(stringResource(Res.string.long_tap_tutorial_settings_hint))
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
