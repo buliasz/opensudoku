@@ -2,15 +2,15 @@
 <resources>
     <string name="app_name">Open Sudoku</string>
     <string name="whats_new">Apa yang Baru</string>
-    <string name="exporting">Dari folder \'%1$s\'…</string>
+    <string name="exporting">Dari folder '%1$s'…</string>
     <string name="import_title">Impor</string>
     <plurals name="found_n_puzzles">
-        <item quantity="one">Found 1 puzzle…</item>
+        <item quantity="one">Menemukan 1 puzzle…</item>
         <item quantity="other">Menemukan %1$d puzzle…</item>
     </plurals>
     <string name="checking_duplicates">Memeriksa puzzle Sudoku yang ada…</string>
     <plurals name="target_folders">
-        <item quantity="one">Target folder: %s.</item>
+        <item quantity="one">Folder tujuan: %1$s.</item>
         <item quantity="other">Folder tujuan: %1$s.</item>
     </plurals>
     <string name="invalid_format">Format invalid; impor dibatalkan</string>
@@ -26,15 +26,15 @@
     <string name="dark_theme">Tema Gelap</string>
     <string name="select_theme">Pilih tema</string>
     <plurals name="puzzles_have_been_exported">
-        <item quantity="one">Puzzle has been successfully exported to '%1$s'</item>
+        <item quantity="one">Puzzle berhasil diekspor ke '%1$s'</item>
         <item quantity="other">Puzzle berhasil diekspor ke '%1$s'</item>
     </plurals>
     <plurals name="puzzles_have_been_exported_with_corrupted">
-        <item quantity="one">Export task finished but unfortunately 1 puzzle was corrupted and skipped</item>
+        <item quantity="one">Tugas ekspor selesai, tapi sayangnya 1 puzzle rusak dan dilewati</item>
         <item quantity="other">Tugas ekspor selesai, tapi sayangnya %1$d puzzle rusak dan dilewati</item>
     </plurals>
     <plurals name="corrupted_count">
-        <item quantity="one">Skipped 1 corrupted puzzle</item>
+        <item quantity="one">Melewati 1 puzzle rusak</item>
         <item quantity="other">Melewati %1$d puzzle rusak</item>
     </plurals>
     <string name="difficulty_hard">Sulit</string>
@@ -102,11 +102,11 @@
     <string name="hint_strategy_level_advanced">Lanjutan</string>
     <string name="hint_strategy_level_master">Ahli</string>
     <plurals name="imported_new_puzzles_count">
-        <item quantity="one">Imported one new puzzle.</item>
+        <item quantity="one">Mengimpor satu puzzle baru.</item>
         <item quantity="other">Mengimpor %1$d puzzle baru.</item>
     </plurals>
     <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">Skipped one already existing puzzle.</item>
+        <item quantity="one">Melewati satu puzzle yang ada.</item>
         <item quantity="other">Melewati %1$d puzzle yang ada.</item>
     </plurals>
     <string name="highlight_wrong_values">Sorot sel dengan nilai yang salah</string>
@@ -118,17 +118,17 @@
     <string name="reset">Reset</string>
     <string name="colors">Warna</string>
     <plurals name="delete_folder_confirm_detailed">
-        <item quantity="one">Are you sure you want to delete '%1$s' and the 1 puzzle inside it? This cannot be undone.</item>
+        <item quantity="one">Anda yakin ingin menghapus '%1$s' dan 1 puzzle di dalamnya? Tindakan ini tidak dapat dibatalkan.</item>
         <item quantity="other">Anda yakin ingin menghapus '%1$s' dan %2$d puzzle di dalamnya? Tindakan ini tidak dapat dibatalkan.</item>
     </plurals>
     <string name="reset_folder_confirm_detailed">Anda yakin ingin mereset semua puzzle di '%1$s'? Semua catatan penyelesaian dan waktu yang sedang berjalan akan dihapus.</string>
     <string name="delete_puzzle_confirm_detailed">Anda yakin ingin menghapus puzzle ini dari '%1$s'? Tindakan ini tidak dapat dibatalkan.</string>
     <plurals name="import_puzzles_from_file">
-        <item quantity="one">Importing 1 puzzle from %2$s</item>
+        <item quantity="one">Mengimpor 1 puzzle dari %2$s</item>
         <item quantity="other">Mengimpor %1$d puzzle dari %2$s</item>
     </plurals>
     <plurals name="import_puzzles_count">
-        <item quantity="one">Importing 1 puzzle</item>
+        <item quantity="one">Mengimpor 1 puzzle</item>
         <item quantity="other">Mengimpor %1$d puzzle</item>
     </plurals>
     <string name="edit">Sunting</string>
@@ -150,7 +150,7 @@
     <string name="delete_folder_title">Hapus %1$s</string>
     <string name="delete_folder_confirm">Anda yakin ingin menghapus folder ini?</string>
     <plurals name="n_puzzles">
-        <item quantity="one">One puzzle</item>
+        <item quantity="one">Satu puzzle</item>
         <item quantity="other">%1$d puzzle</item>
     </plurals>
     <string name="add_puzzle">Tambah puzzle</string>
@@ -170,7 +170,7 @@
     <string name="hint">Petunjuk</string>
     <string name="puzzle_info">Detail puzzle</string>
     <plurals name="puzzle_processed_status">
-        <item quantity="one">Processed %s puzzle.</item>
+        <item quantity="one">Memproses %1$s puzzle.</item>
         <item quantity="other">Memproses %1$s puzzle.</item>
     </plurals>
     <string name="localization_contributors_label">Kontributor Pelokalan</string>
@@ -221,11 +221,11 @@
     <string name="edit_user_note">Sunting Catatan Pengguna</string>
     <string name="game_paused">Permainan Dijeda</string>
     <plurals name="import_summary_duplicates">
-        <item quantity="one">%1$d duplicate puzzle skipped.</item>
+        <item quantity="one">%1$d puzzle duplikat dilewati.</item>
         <item quantity="other">%1$d puzzle duplikat dilewati.</item>
     </plurals>
     <plurals name="import_summary_updated">
-        <item quantity="one">%1$d puzzle updated.</item>
+        <item quantity="one">%1$d puzzle diperbarui.</item>
         <item quantity="other">%1$d puzzle diperbarui.</item>
     </plurals>
     <string name="import_folder_label">Folder: %1$s</string>
