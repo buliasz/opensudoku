@@ -134,8 +134,31 @@ class AndroidDatabaseDriverFactory(
                     schemaModified = true
                 }
 
-                // In legacy OpenSudoku and initial 5.0.0 release, NULL states or corrupted state = 0 (PLAYING)
-                // for unplayed puzzles could exist. Automatically repair state and non-null primitive invariants on open.
+                repairLegacyDataOnce(db)
+
+                // Ensure indexes exist
+                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")
+                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_original_values_idx ON puzzles(original_values);")
+            }
+        }
+
+        /**
+         * In legacy OpenSudoku and the initial 5.0.0 release, NULL values in columns SQLDelight maps to non-null
+         * primitives, and corrupted state = 0 (PLAYING) for unplayed puzzles, could exist. Each repair statement
+         * scans the whole puzzles table, which took ~2 s per statement on the main thread (~17 s cold start) for
+         * large databases, so the repair runs once per database and is recorded in [MAINTENANCE_TABLE].
+         * Bump [LEGACY_DATA_REPAIR_VERSION] when adding a new repair so existing databases run it again.
+         */
+        private fun repairLegacyDataOnce(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS $MAINTENANCE_TABLE (key TEXT PRIMARY KEY NOT NULL, value INTEGER NOT NULL);")
+            val doneVersion = db.query(
+                "SELECT value FROM $MAINTENANCE_TABLE WHERE key = ?",
+                arrayOf<Any?>(LEGACY_DATA_REPAIR_KEY)
+            ).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else 0 }
+            if (doneVersion >= LEGACY_DATA_REPAIR_VERSION) return
+
+            db.beginTransaction()
+            try {
                 db.execSQL("UPDATE puzzles SET last_played = 0 WHERE last_played IS NULL;")
                 db.execSQL("UPDATE puzzles SET created = 0 WHERE created IS NULL;")
                 db.execSQL("UPDATE puzzles SET state = 1 WHERE state IS NULL;")
@@ -146,11 +169,20 @@ class AndroidDatabaseDriverFactory(
                 db.execSQL("UPDATE puzzles SET rating_version = 0 WHERE rating_version IS NULL;")
                 db.execSQL("UPDATE puzzles SET is_solver_used = 0 WHERE is_solver_used IS NULL;")
                 db.execSQL("UPDATE folders SET created = 0 WHERE created IS NULL;")
-
-                // Ensure indexes exist
-                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_folder_id_idx ON puzzles(folder_id);")
-                db.execSQL("CREATE INDEX IF NOT EXISTS puzzles_original_values_idx ON puzzles(original_values);")
+                db.execSQL(
+                    "INSERT OR REPLACE INTO $MAINTENANCE_TABLE (key, value) VALUES (?, ?);",
+                    arrayOf<Any?>(LEGACY_DATA_REPAIR_KEY, LEGACY_DATA_REPAIR_VERSION)
+                )
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
             }
+        }
+
+        private companion object {
+            const val MAINTENANCE_TABLE = "android_db_maintenance"
+            const val LEGACY_DATA_REPAIR_KEY = "legacy_data_repair"
+            const val LEGACY_DATA_REPAIR_VERSION = 1
         }
     }
 }
