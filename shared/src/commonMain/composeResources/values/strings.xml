@@ -933,8 +933,8 @@
     <string name="haptic_feedback">Haptic Feedback</string>
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Tactile feedback on button presses and puzzle completion</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Play audio feedback for mistakes, completed digits, and puzzle completion</string>
-    <string name="enable_hints">Enable Hints</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Show hint recommendations and solving guidance during gameplay</string>
+    <string name="enable_hints">Enable Hint Button</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Show hint button under the board for guidance during gameplay. Disabling the button still allows using this feature through the top three-dots menu.</string>
     <string name="default_hint_detail">Default Hint Detail</string>
     <string name="default_import_strategy">Default Import Strategy</string>
     <string name="system">System</string>
