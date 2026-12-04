@@ -35,7 +35,6 @@
     <string name="rename_folder_title">Redenumeste %1$s</string>
     <string name="delete_folder_title">Sterge %1$s</string>
     <string name="delete_folder_confirm">Esti sigur ca vrei sa stergi acest folder?</string>
-    <string name="all_solved">toate rezolvate</string>
     <string name="n_unsolved">%1$d nerezolvate</string>
     <plurals name="n_puzzles">
         <item quantity="one">Un puzzle</item>
@@ -48,12 +47,8 @@
     <string name="not_started">Neincepute</string>
     <string name="last_played_at">Jucat ultima oara %1$s</string>
     <string name="created_at">Creat %1$s</string>
-    <string name="today_at_time">azi la %1$s</string>
-    <string name="yesterday_at_time">ieri la %1$s</string>
-    <string name="on_date">pe %1$s</string>
     <string name="add_puzzle">Adauga puzzle</string>
     <string name="filter">Filtrare</string>
-    <string name="filter_by_game_state">Filtrare dupa stadiul jocului</string>
     <string name="folders">Foldere</string>
     <string name="delete_puzzle_confirm">Esti zigur ca vrei sa stergi puzzle-ul selectat?</string>
     <string name="reset_puzzle_confirm">Esti sigur ca vrei sa resetezi puzzle-ul selectat?</string>

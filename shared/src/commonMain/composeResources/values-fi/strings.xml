@@ -12,8 +12,6 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="homepage_introduction">Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löytyy projektin kotisivuilta:</string>
-    <string name="today_at_time">tänään %1$s</string>
-    <string name="yesterday_at_time">eilen %1$s</string>
     <string name="settings">Asetukset</string>
     <string name="solved">Ratkaistu</string>
     <string name="move_right_on_insert_summary">Liikkuttaa soluvalitsijaa yhden oikealle numeron syöttämisen jälkeen.</string>
@@ -22,7 +20,6 @@
     <string name="add_puzzle">Lisää pulma</string>
     <string name="unknown_import_error">Tuntematon virhe pulmia tuodessa. Tuonti keskeytettiin.</string>
     <string name="undo_to_checkpoint_confirm">Haluatko varmasti kumota kaikki viimeisimmän paluupisteen jälkeiset toimet?</string>
-    <string name="all_solved">Kaikki ratkaistu</string>
     <string name="name">Nimi:</string>
     <string name="edit_puzzle">Muokkaa pulmaa</string>
     <string name="version">Avoin Sudoku v.%1$s</string>
@@ -47,8 +44,6 @@
     <string name="n_unsolved">%1$d ratkaisematta</string>
     <string name="not_started">Aloittamatta</string>
     <string name="last_played_at">Viimeksi pelattu %1$s</string>
-    <string name="on_date">päivänä %1$s</string>
-    <string name="filter_by_game_state">Suodata pelin tilan perusteella</string>
     <string name="delete_puzzle_confirm">Haluatko varmasti poistaa valitun pulman?</string>
     <string name="reset_puzzle_confirm">Haluatko varmasti nollata valitun pulman?</string>
     <string name="filter_active">Näytetään vain: %1$s</string>
@@ -160,13 +155,9 @@
     <string name="folder_already_exists">Saman niminen kansio on jo olemassa. Ole hyvä ja käyty uniikkia kansionimeä.</string>
     <string name="sudoku_board_widget">Sudokulautavimpain</string>
     <string name="folder_name">Kansion nimi</string>
-    <string name="secondary_mark">kulma-apumerkintä</string>
     <string name="puzzle_selection_position">Pulman valitsemiskohta %1$d</string>
-    <string name="primary_marks">keskusta-apumerkintä</string>
-    <string name="cell_value">solun numero</string>
     <string name="user_note_value">Lisää muistiinpanosi tähän</string>
     <string name="copy_to_clp">Kopio leikepöydälle</string>
-    <string name="hint_level_1_title">pelkkä strategia</string>
     <string name="hint_enter_value_into">✎ lisää numero %1$s kohtaan %2$s</string>
     <string name="sudoku_puzzle">Sudokupulma</string>
     <string name="import_strategy_title">Tuontistrategia</string>
@@ -205,7 +196,6 @@
     <string name="invalid_mime_type">Virheellinen MIME-tyyppi, ole hyvä ja tarkista leikepöydän sisältö</string>
     <string name="sort">Lajittele</string>
     <string name="sort_last_played">Viimeksi pelattu</string>
-    <string name="hint_level_3_title">strategia, numerot ja solut</string>
     <string name="hint_strategy_hidden_pair">Piilotettu pari</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Laatikko ➠ %1$s ➠ %2$s</string>
     <string name="fill_all_marks">Täytä ensisijaiset apumerkinnät numeroilla 1..9</string>
@@ -231,7 +221,6 @@
     <string name="dark_mode_dark">Tumma tila</string>
     <string name="ui_mode_title">Käyttöliittymätila</string>
     <string name="remove_marks_title">Poista apumerkinnät numeron syötön jälkeen</string>
-    <string name="sort_puzzles_by">Lajittele pulmat</string>
     <string name="undo_to_before_mistake">Kumoa takaisin virheeseen asti</string>
     <string name="import_strategy_clean">Puhdas: tuo pulma ilman edistystä tai historiaa</string>
     <string name="highlight_similar_marks_summary">Korosta solut, joissa on saman numeron apumerkintä kuin valitussa solussa</string>
@@ -246,7 +235,6 @@
     <string name="no_mistakes_found">Ei havaittuja virheitä, pulma on edelleen ratkaistavissa.</string>
     <string name="hint_strategy_turbot_2_string_kite_box">⊞ Laatikko ➠ %1$s ➠ %2$s</string>
     <string name="pref_selected_summary">Valittujen solujen kohdennusosoitin.</string>
-    <string name="hint_level_4_title">strategia, numerot, solut ja toimenpiteet</string>
     <plurals name="skipped_already_existing_puzzles_count">
         <item quantity="one">Ohitettiin yksi jo olemassaoleva pulma.</item>
         <item quantity="other">Ohitettiin %1$d jo olemassaolevaa pulmaa.</item>
@@ -266,7 +254,6 @@
     <string name="undo_to_before_mistake_confirm">Haluatko varmasti kumota kaikki toiminnot viimeisimmästä ratkaistavasta tilasta lähtien?</string>
     <string name="hint_level_dialog_title">Valitse vinkkien taso</string>
     <string name="dark_mode_system">Käytä järjestelmän vaalea/tumma -tilaa</string>
-    <string name="hint_level_2_title">strategia ja numerot</string>
     <string name="hint_strategy_naked_single">Alaston yksinäinen</string>
     <string name="remove_marks_summary">Automaattisesti poistaa saman numeron apumerkinnät muista rivin, pylvään ja laatikon soluista.</string>
     <string name="dark_mode_light">Vaalea tila</string>

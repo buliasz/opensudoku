@@ -34,7 +34,6 @@
     <string name="rename_folder_title">Yeni isim %1$s</string>
     <string name="delete_folder_title">Sil %1$s</string>
     <string name="delete_folder_confirm">Bu klasörü silmek istediğinizden emin misiniz?</string>
-    <string name="all_solved">Hepsi çözüldü</string>
     <string name="n_unsolved">%1$d çözülmemiş</string>
     <string name="n_playing">%1$d oynanıyor</string>
     <string name="solved">Çözüldü</string>
@@ -42,12 +41,8 @@
     <string name="not_started">Başlatılmadı</string>
     <string name="last_played_at">Son oynanma: %1$s</string>
     <string name="created_at">Oluşturuldu %1$s</string>
-    <string name="today_at_time">bugün %1$s</string>
-    <string name="yesterday_at_time">Dün %1$s</string>
-    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Sudoku ekle</string>
     <string name="filter">Filtre</string>
-    <string name="filter_by_game_state">Seçeneklere göre filtrele</string>
     <string name="folders">Klasörler</string>
     <string name="delete_puzzle_confirm">Seçili bulmacayı silmek istediğinizden emin misiniz?</string>
     <string name="reset_puzzle_confirm">Seçili bulmacayı sıfırlamak istediğinizden emin misiniz?</string>
@@ -192,7 +187,6 @@
     <string name="show_puzzle_lists_on_startup_title">Başlangıçta bulmaca listelerini göster</string>
     <string name="show_puzzle_lists_on_startup_summary">Başlangıçta bulmaca listelerini göster ve başlık ekranını atla.</string>
     <string name="sort">Sıralama</string>
-    <string name="sort_puzzles_by">Bulmacaları sırala</string>
     <string name="sort_creation_date">Oluşturulma tarihi</string>
     <string name="sort_play_time">Oyun zamanı</string>
     <string name="sort_last_played">Son oynanan</string>
@@ -228,10 +222,7 @@
     <string name="folder_already_exists">Bu isimde bir klasör zaten mevcut. Lütfen benzersiz bir klasör adı kullanın.</string>
     <string name="sudoku_board_widget">Sudoku tahta bileşeni</string>
     <string name="folder_name">Klasör adı</string>
-    <string name="secondary_mark">ikincil not</string>
     <string name="puzzle_selection_position">Bulmaca seçim konumu %1$d</string>
-    <string name="primary_marks">birincil not</string>
-    <string name="cell_value">hücre değeri</string>
     <string name="user_note_value">Notu buraya yazın</string>
     <string name="puzzle_value_current">Mevcut değerler</string>
     <string name="copy_to_clp">Panoya kopyala</string>
@@ -308,10 +299,8 @@
     <string name="no_mistakes_found">Bulmaca hâlâ çözülebilir, hiçbir hata bulunmadı.</string>
     <string name="show_mistake_counter_summary">Bulmacayı çözerken yapılan yanlış girişlerin ve gösterilen ipuçlarının sayısını gösterir.</string>
     <string name="sort_rating">Değerlendirme</string>
-    <string name="sort_folders_by">Klasörleri sırala</string>
     <string name="sort_folders_by_name">İsim</string>
     <string name="sort_folders_by_folder_date">Tarih</string>
-    <string name="sort_folders_by_id">dahili kimlik</string>
     <string name="custom">Özel</string>
     <string name="pencil_marks_background">Not arka planı</string>
     <string name="app_features">Özellikler:\n- Reklamsız\n- Bulmacalar internetten indirilebilir, elle girilebilir veya projenin ana sayfasında oluşturulabilir\n- Oyun istatistikleri (harcanan süre, hatalar)\n- Çoklu strateji önerileriyle sonraki adım ipuçları\n- Dosyaya içe ve dışa aktarma\n- Özel tema düzenleyici dahil görsel temalar\n- Çeşitli giriş kipleri (parmak dostu sayısal tuş takımı, açılır pencere, klavye vb.)\n- Çift kalem işaretleri\n…ve çok daha fazlası.</string>
@@ -335,10 +324,6 @@
     <string name="hint_strategies_menue_item">İpucu - Stratejiler</string>
     <string name="hint_strategies_dialog_title">İpucu - Stratejiler</string>
     <string name="hint_level_dialog_title">İpucu seviyesini seçin</string>
-    <string name="hint_level_1_title">yalnızca strateji</string>
-    <string name="hint_level_2_title">strateji ve değerler</string>
-    <string name="hint_level_3_title">strateji, değerler ve hücreler</string>
-    <string name="hint_level_4_title">strateji, değerler, hücreler ve eylemler</string>
     <string name="hint_apply_nextstep">Uygula</string>
     <string name="hint_strategy_no_step_found">Sonraki adım bulunamadı</string>
     <string name="hint_strategy_wrong_value">Yanlış değer</string>

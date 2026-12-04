@@ -38,7 +38,6 @@
         <item quantity="one">لغز واحد</item>
         <item quantity="other">%1$d ألغاز</item>
     </plurals>
-    <string name="all_solved">كلها محلولة</string>
     <string name="n_unsolved">%1$d غير محلولة</string>
     <string name="n_playing">%1$d قيد اللعب</string>
     <string name="solved">تم الحل</string>
@@ -49,12 +48,8 @@
     <string name="not_started">لم تبدأ بعد</string>
     <string name="last_played_at">آخر مرة لُعبت %1$s</string>
     <string name="created_at">تم الإنشاء %1$s</string>
-    <string name="today_at_time">اليوم على الساعة %1$s</string>
-    <string name="yesterday_at_time">أمس على الساعة %1$s</string>
-    <string name="on_date">في %1$s</string>
     <string name="add_puzzle">إضافة لغز</string>
     <string name="filter">تصفية</string>
-    <string name="filter_by_game_state">تصفية حسب حالة اللعبة</string>
     <string name="folders">المجلدات</string>
     <string name="delete_puzzle_confirm">هل أنت متأكد من أنك تريد حذف اللغز المحدد؟</string>
     <string name="reset_puzzle_confirm">هل أنت متأكد من أنك تريد إعادة تعيين اللغز المحدد؟</string>
@@ -255,7 +250,6 @@
     <string name="show_puzzle_lists_on_startup_title">إظهار قوائم الألغاز عند البدء</string>
     <string name="show_puzzle_lists_on_startup_summary">إظهار قوائم الألغاز عند البدء وتخطي شاشة العنوان.</string>
     <string name="sort">فرز</string>
-    <string name="sort_puzzles_by">فرز الألغاز حسب</string>
     <string name="sort_creation_date">تاريخ الإنشاء</string>
     <string name="sort_play_time">وقت اللعب</string>
     <string name="sort_last_played">آخر مرة لُعبت</string>
@@ -295,10 +289,7 @@
     <string name="folder_already_exists">مجلد بهذا الاسم موجود بالفعل. يرجى استخدام اسم مجلد فريد.</string>
     <string name="sudoku_board_widget">أداة لوحة السودوكو</string>
     <string name="folder_name">اسم المجلد</string>
-    <string name="secondary_mark">علامة قلم رصاص زاوية</string>
     <string name="puzzle_selection_position">موضع تحديد اللغز %1$d</string>
-    <string name="primary_marks">علامات قلم رصاص مركزية</string>
-    <string name="cell_value">قيمة الخلية</string>
     <string name="user_note_value">أدخل ملاحظتك هنا</string>
     <string name="copy_to_clp">نسخ إلى الحافظة</string>
     <string name="puzzle_value_initial">القيم الأولية</string>
@@ -308,10 +299,6 @@
     <string name="scan_puzzle">مسح اللغز</string>
     <!-- Start of resources for hint / next step -->
     <string name="hint_level_dialog_title">اختر مستوى التلميح</string>
-    <string name="hint_level_1_title">الإستراتيجية فقط</string>
-    <string name="hint_level_2_title">الإستراتيجية والقيم</string>
-    <string name="hint_level_3_title">الإستراتيجية والقيم والخلايا</string>
-    <string name="hint_level_4_title">الإستراتيجية والقيم والخلايا والإجراءات</string>
     <string name="hint_no_step_found">لم يتم العثور على خطوة باستخدام الإستراتيجيات المطبقة :-(</string>
     <string name="hint_strategy_wrong_value">قيمة خاطئة</string>
     <string name="hint_strategy_wrong_value_cell">⊞ خلية ➠ %1$s</string>

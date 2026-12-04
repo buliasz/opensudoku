@@ -87,7 +87,7 @@ import opensudoku.shared.generated.resources.file_size_megabytes
 import opensudoku.shared.generated.resources.found_puzzles_count
 import opensudoku.shared.generated.resources.import_button_count
 import opensudoku.shared.generated.resources.selected_file
-import opensudoku.shared.generated.resources.import_strategy_title
+import opensudoku.shared.generated.resources.import_strategy_label
 
 enum class ImportSourceTab { FROM_CLIPBOARD, FROM_FILE }
 
@@ -659,7 +659,7 @@ fun ImportStrategySelector(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${stringResource(Res.string.import_strategy_title)}: ${localizedImportStrategyTitle(selectedStrategy)}",
+                    text = stringResource(Res.string.import_strategy_label, localizedImportStrategyTitle(selectedStrategy)),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.keypadButtonContent

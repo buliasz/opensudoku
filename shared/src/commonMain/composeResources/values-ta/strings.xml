@@ -12,10 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="created_at">உருவாக்கப்பட்டது %1$s</string>
-    <string name="yesterday_at_time">நேற்று %1$s</string>
-    <string name="on_date">%1$s அன்று</string>
     <string name="add_puzzle">புதிர் சேர்</string>
-    <string name="filter_by_game_state">விளையாட்டு நிலைமூலம் வடிகட்டு</string>
     <string name="folders">கோப்புறைகள்</string>
     <string name="delete_puzzle_confirm">தேர்ந்தெடுக்கப்பட்ட புதிரை நீக்க விரும்புகிறீர்களா?</string>
     <string name="reset_puzzle">புதிரை மீட்டமை</string>
@@ -88,7 +85,6 @@
     <string name="show_puzzle_lists_on_startup_title">தொடக்கத்தில் புதிர் பட்டியல்களைக் காட்டு</string>
     <string name="show_puzzle_lists_on_startup_summary">தொடக்கத்தில் புதிர் பட்டியல்களைக் காண்பி, தலைப்புத் திரையைத் தவிர்.</string>
     <string name="sort">வரிசைப்படுத்து</string>
-    <string name="sort_puzzles_by">மூலம் புதிர்களை வரிசைப்படுத்து</string>
     <string name="sort_creation_date">உருவாக்கும் தேதி</string>
     <string name="sort_play_time">விளையாடும் நேரம்</string>
     <string name="pasted_from_clipboard">இடைநிலைப்பலகையில் இருந்து ஒட்டப்பட்டது</string>
@@ -122,17 +118,11 @@
     <string name="folder_already_exists">இந்த பெயருடன் கோப்புறை ஏற்கனவே உள்ளது. தனிப்பட்ட கோப்புறை பெயரைப் பயன்படுத்து.</string>
     <string name="sudoku_board_widget">சுடோகு அட்டை நிரல்பலகை</string>
     <string name="folder_name">கோப்புறை பெயர்</string>
-    <string name="secondary_mark">மூலை எழுதுகோல் குறி</string>
     <string name="puzzle_selection_position">புதிர் தேர்வு நிலை %1$d</string>
-    <string name="primary_marks">நடு எழுதுகோல் குறிப்புகள்</string>
-    <string name="cell_value">அறை மதிப்பு</string>
     <string name="user_note_value">உங்கள் குறிப்பை இங்கே உள்ளிடு</string>
     <string name="puzzle_value_current">தற்போதைய மதிப்புகள்</string>
     <string name="sound">ஒலி</string>
     <string name="scan_puzzle">புதிர் வருடு</string>
-    <string name="hint_level_2_title">மூலோபாயம் மற்றும் மதிப்புகள்</string>
-    <string name="hint_level_3_title">மூலோபாயம், மதிப்புகள் மற்றும் அறைகள்</string>
-    <string name="hint_level_4_title">மூலோபாயம், மதிப்புகள், அறைகள் மற்றும் செயல்கள்</string>
     <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி அடுத்த படி எதுவும் இல்லை 😞</string>
     <string name="hint_strategy_locked_triple">பூட்டப்பட்ட மூன்று</string>
     <string name="hint_strategy_hidden_pair">மறைக்கப்பட்ட இணை</string>
@@ -185,10 +175,8 @@
         <item quantity="one">ஒரு புதிர்</item>
         <item quantity="other">%1$d புதிர்கள்</item>
     </plurals>
-    <string name="all_solved">அனைத்தும் தீர்க்கப்பட்டன</string>
     <string name="n_unsolved">%1$d தீர்க்கப்படாதது</string>
     <string name="last_played_at">கடைசியாக விளையாடியது %1$s</string>
-    <string name="today_at_time">இன்று %1$s</string>
     <string name="filter">வடிப்பி</string>
     <string name="reset_puzzle_confirm">தேர்ந்தெடுக்கப்பட்ட புதிரை மீட்டமைக்க விரும்புகிறீர்களா?</string>
     <string name="undo">செயல்தவிர்</string>
@@ -224,7 +212,6 @@
     <string name="copy_to_clp">இடைநிலைப்பலகைக்கு நகலெடு</string>
     <string name="puzzle_value_initial">தொடக்க மதிப்புகள்</string>
     <string name="hint_level_dialog_title">குறிப்பு நிலையைத் தேர்வுசெய்க</string>
-    <string name="hint_level_1_title">மூலோபாயம் மட்டுமே</string>
     <string name="hint_enter_value_into">✎ மதிப்பு %1$s %2$s இல் உள்ளிடவும்</string>
     <string name="hint_strategy_last_digit">கடைசி இலக்க</string>
     <string name="hint_strategy_naked_single">நிர்வாண ஒற்றை</string>
@@ -453,10 +440,8 @@
     <string name="even_box_given_cell_value">கூட பெட்டியில் செல் மதிப்பு கொடுக்கப்பட்டுள்ளது</string>
     <string name="even_box_given_cell_background">கூட பெட்டியில் செல் பின்னணி கொடுக்கப்பட்டுள்ளது</string>
     <string name="pencil_marks_background">பென்சில் குறி பின்னணி</string>
-    <string name="sort_folders_by">கோப்புறைகளை வரிசைப்படுத்தவும்</string>
     <string name="sort_folders_by_name">பெயர்</string>
     <string name="sort_folders_by_folder_date">திகதி</string>
-    <string name="sort_folders_by_id">உள் அடையாளம்</string>
     <string name="custom">தனிப்பயன்</string>
     <string name="rating">செயல்வரம்பு</string>
     <string name="rating_puzzle">புதிரின் மதிப்பீடு</string>

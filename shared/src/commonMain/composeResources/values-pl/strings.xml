@@ -33,7 +33,6 @@
     <string name="rename_folder_title">Zmień nazwę %1$s</string>
     <string name="delete_folder_title">Usuń %1$s</string>
     <string name="delete_folder_confirm">Czy na pewno chcesz usunąć ten katalog?</string>
-    <string name="all_solved">wszystkie rozwiązane</string>
     <string name="n_unsolved">%1$d nierozwiązanych</string>
     <string name="n_playing">%1$d w trakcie</string>
     <string name="solved">Rozwiązane</string>
@@ -41,12 +40,8 @@
     <string name="not_started">Nie rozpoczęte</string>
     <string name="last_played_at">Ostatnio grane %1$s</string>
     <string name="created_at">Utworzone %1$s</string>
-    <string name="today_at_time">dziś o %1$s</string>
-    <string name="yesterday_at_time">wczoraj o %1$s</string>
-    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Dodaj łamigłówkę</string>
     <string name="filter">Filtruj</string>
-    <string name="filter_by_game_state">Pokaż tylko</string>
     <string name="folders">Katalogi</string>
     <string name="delete_puzzle_confirm">Czy na pewno chcesz usunąć wybraną łamigłówkę?</string>
     <string name="reset_puzzle_confirm">Czy na pewno chcesz zresetować wybraną łamigłówkę?</string>
@@ -204,7 +199,6 @@
     <string name="show_puzzle_lists_on_startup_title">Pokaż listę łamigłówek po uruchomieniu</string>
     <string name="show_puzzle_lists_on_startup_summary">Pomija ekran tytułowy i przechodzi bezpośrednio do listy łamigłówek po uruchomieniu aplikacji.</string>
     <string name="sort">Sortuj</string>
-    <string name="sort_puzzles_by">Posortuj według</string>
     <string name="sort_creation_date">Data utworzenia</string>
     <string name="sort_play_time">Czas grania</string>
     <string name="sort_last_played">Ostatnio grana</string>
@@ -237,10 +231,7 @@
     <string name="folder_already_exists">Katalog o tej nazwie już istnieje. Użyj unikalnej nazwy folderu.</string>
     <string name="sudoku_board_widget">Widżet tablicy Sudoku</string>
     <string name="folder_name">Nazwa katalogu</string>
-    <string name="secondary_mark">adnotacja narożna</string>
     <string name="puzzle_selection_position">Pozycja wyboru sudoku %1$d</string>
-    <string name="primary_marks">adnotacja środkowa</string>
-    <string name="cell_value">wartość komórki</string>
     <string name="user_note_value">Notatka użytkownika</string>
     <string name="copy_to_clp">Kopiuj do schowka</string>
     <string name="puzzle_value_initial">Początkowe wartości</string>
@@ -288,10 +279,7 @@
     <string name="import_strategy_no_duplicates_name">Bez duplikatów</string>
     <string name="import_strategy_clean_name">Czysty</string>
     <string name="import_strategy_sync_name">Synchronizuj</string>
-    <string name="hint_level_1_title">tylko strategia</string>
-    <string name="hint_level_2_title">strategia i wartości</string>
     <string name="hint_level_dialog_title">Wybierz poziom podpowiedzi</string>
-    <string name="hint_level_3_title">strategia, wartości i pola</string>
     <string name="hint_enter_value_into">✎ wprowadź wartość %1$s do %2$s</string>
     <string name="hint_strategy_naked_single">Jeden Goły</string>
     <string name="hint_strategy_hidden_single">Jeden Ukryty</string>
@@ -302,7 +290,6 @@
     <string name="hint_strategy_locked_pair">Dwie Zblokowane</string>
     <string name="hint_strategy_locked_triple">Trzy Zblokowane</string>
     <string name="no_mistakes_found">Łamigłówka jest wciąż możliwa do rozwiązania, nie znaleziono pomyłek.</string>
-    <string name="hint_level_4_title">strategia, wartości, pola i czynności</string>
     <string name="show_mistake_counter">Pokaż licznik pomyłek i podpowiedzi</string>
     <string name="show_mistake_counter_summary">Pokaż ilość pomyłek i podpowiedzi pokazanych przy rozwiązywaniu łamigłówki.</string>
     <string name="hint_strategy_hidden_pair">Ukryta Para</string>
@@ -529,10 +516,8 @@
     <string name="hint_strategy_x_chain_candidate">⊞ Kandydat ➠ %1$s</string>
     <string name="hint_strategy_x_chain_start">⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells">⊞ Komórki ➠ %1$s</string>
-    <string name="sort_folders_by">Sortuj foldery wg</string>
     <string name="sort_folders_by_name">Nazwa</string>
     <string name="sort_folders_by_folder_date">Data</string>
-    <string name="sort_folders_by_id">ID w bazie</string>
     <string name="rating_puzzle_level">Poziom ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">Klasyfikacja ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Użyte strategie ➠</string>
@@ -872,7 +857,7 @@
     <string name="system">Systemowy</string>
     <string name="immediate">Natychmiast</string>
     <string name="on_conflict">Przy konflikcie</string>
-    <string name="values_and_pencil_marks">Wartości i&#10;adnotacje</string>
+    <string name="values_and_pencil_marks">Wartości i adnotacje</string>
     <string name="cell_first">Najpierw komórka</string>
     <string name="digit_first">Najpierw cyfra</string>
     <string name="none_0_dp">Brak (0 dp)</string>
@@ -1081,7 +1066,12 @@
     <string name="sort_folders_name_ascending">Sortuj katalogi wg nazwy (A–Z)</string>
     <string name="sort_folders_name_descending">Sortuj katalogi wg nazwy (Z–A)</string>
     <string name="folder_progress_count">Rozwiązane: %1$d / %2$d (%3$s)</string>
-    <string name="puzzles_in_progress_count">w trakcie</string>
+    <plurals name="puzzles_in_progress_count">
+        <item quantity="one">%1$d w trakcie</item>
+        <item quantity="few">%1$d w trakcie</item>
+        <item quantity="many">%1$d w trakcie</item>
+        <item quantity="other">%1$d w trakcie</item>
+    </plurals>
     <string name="about_feature_no_ads">Bez reklam</string>
     <string name="about_feature_puzzle_sources">Łamigłówki można pobrać z internetu, wprowadzić ręcznie lub wygenerować na stronie projektu</string>
     <string name="about_feature_game_stats">Statystyki gry (czas gry, pomyłki)</string>
