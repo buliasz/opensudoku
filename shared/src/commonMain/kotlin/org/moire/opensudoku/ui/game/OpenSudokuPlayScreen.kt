@@ -341,7 +341,9 @@ fun OpenSudokuPlayScreen(
         if (!gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
             gameState.resume()
             while (true) {
-                delay(1000L)
+                // Wake up right after the next whole second of playing time, so the header never lags
+                // behind the real duration (which the completion dialog shows) by up to a second.
+                delay(1000L - gameState.game.playingDuration % 1000L)
                 gameState.tick()
             }
         } else {
