@@ -20,10 +20,8 @@
     <string name="error">Ошибка</string>
     <string name="rename_folder">Переименовать папку</string>
     <string name="delete_folder_title">Удалить %1$s</string>
-    <string name="all_solved">все решены</string>
     <string name="n_unsolved">%1$d не решено</string>
     <string name="created_at">Создано %1$s</string>
-    <string name="yesterday_at_time">вчера в %1$s</string>
     <string name="add_puzzle">Добавить пазл</string>
     <string name="filter">Фильтр</string>
     <string name="folders">Папки</string>
@@ -46,7 +44,6 @@
     <string name="game_settings">Настройки игры</string>
     <string name="input_methods">Настройки ввода</string>
     <string name="settings">Настройки</string>
-    <string name="today_at_time">сегодня в %1$s</string>
     <string name="values_only">Подсвечивать только одинаковые значения</string>
     <string name="whole_cells">Подсвечивать целые ячейки</string>
     <string name="off">Отключено</string>
@@ -139,7 +136,6 @@
     <string name="create_from_single_color">Создать из одного цвета</string>
     <string name="show_puzzle_lists_on_startup_title">Показывать список пазлов при запуске</string>
     <string name="sort">Сортировка</string>
-    <string name="sort_puzzles_by">Сортировать пазлы по</string>
     <string name="sort_creation_date">Дате создания</string>
     <string name="sort_play_time">Времени игры</string>
     <string name="sort_last_played">Дате последней игры</string>
@@ -192,8 +188,6 @@
     </plurals>
     <string name="playing">В процессе</string>
     <string name="last_played_at">Последний раз сыграно %1$s</string>
-    <string name="on_date">в %1$s</string>
-    <string name="filter_by_game_state">Фильтр по состоянию игры</string>
     <string name="filter_active">Показываются только: %1$s</string>
     <string name="clear_all_marks_confirm">Вы точно хотите очистить все пометки?</string>
     <string name="board_view_settings">Помощники игры</string>
@@ -202,7 +196,6 @@
     <string name="move_right_on_insert">Передвигаться вправо при изменении значения</string>
     <string name="move_right_on_insert_summary">Передвигать выделение на одну ячейку вправо, когда применяется новое значение.</string>
     <string name="hint_level_dialog_title">Выберите уровень подсказок</string>
-    <string name="hint_level_1_title">только стратегия</string>
     <string name="hint_strategy_hidden_single">Скрытые одиночки</string>
     <string name="hint_strategy_naked_pair">Голые пары</string>
     <string name="hint_strategy_naked_triple">Голые тройные</string>
@@ -243,7 +236,6 @@
     <string name="enable_double_marks_summary">Позволяет создавать два типа пометок: центральную (как основную) и угловую (как второстепенную).</string>
     <string name="fill_in_valid_marks_summary">Включает пункт меню “Заполнить допустимые первичные пометки”, который позволяет вводить только допустимые значения в первичные пометки.</string>
     <string name="solve_cell">Решить текущую ячейку</string>
-    <string name="primary_marks">центральные пометки</string>
     <string name="sound">Звук</string>
     <string name="hint_strategy_last_digit">Последняя цифра</string>
     <string name="im_popup_hint">Сейчас вы в режиме <i>всплывающего окна</i>. Чтобы редактировать ячейку, выберите ее нажав на нее. Обратите внимание на кнопку в правом нижнем углу. Используйте ее, чтобы переключаться между режимами.</string>
@@ -259,8 +251,6 @@
     <string name="n_playing">%1$d в процессе</string>
     <string name="checking_duplicates">Проверяем, если такие пазлы уже существуют…</string>
     <string name="no_mistakes_found">Пазл все еще можно решить, ошибок не найдено.</string>
-    <string name="hint_level_3_title">стратегия, значения и ячейки</string>
-    <string name="hint_level_4_title">стратегия, значения, ячейки действия</string>
     <string name="hint_enter_value_into">✎ введите значение %1$s в %2$s</string>
     <string name="hint_strategy_naked_single">Голые одиночки</string>
     <string name="hint_strategy_locked_pair">Заблокированные пары</string>
@@ -280,11 +270,8 @@
     <string name="you_cant_modify_this_cell">Вы не можете получить подсказку для этой ячейки.</string>
     <string name="pref_touched_title">Нажатые ячейки</string>
     <string name="sudoku_board_widget">Компонент поля судоку</string>
-    <string name="secondary_mark">угловые пометки</string>
-    <string name="cell_value">значение ячейки</string>
     <string name="puzzle_value_initial">Изначальные значения</string>
     <string name="puzzle_value_current">Текущие значения</string>
-    <string name="hint_level_2_title">стратегия и значения</string>
     <string name="hint_no_step_found">Не найдено следующего шага используя разработанные стратегии :(</string>
     <string name="import_strategy_no_duplicates_name">Без дубликоватов</string>
     <string name="hint_strategy_hidden_pair">Скрытые пары</string>
@@ -475,7 +462,6 @@
     <string name="primary_color_summary">Выбрать основной цвет для меню, кнопок и т. д.</string>
     <string name="pencil_marks_background">Фон пометок</string>
     <string name="sort_rating">Рейтингу</string>
-    <string name="sort_folders_by">Сортировать папки по</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
     <string name="cancel">Отмена</string>

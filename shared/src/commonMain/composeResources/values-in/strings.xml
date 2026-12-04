@@ -84,7 +84,6 @@
     <string name="theme_latte">Late Karamel</string>
     <string name="puzzle_lists">Daftar Puzzle</string>
     <string name="sort_folders_by_name">Nama</string>
-    <string name="sort_folders_by_id">ID internal</string>
     <string name="pasted_from_clipboard">Ditempel dari papan klip</string>
     <string name="copied_to_clipboard">Disalin ke papan klip</string>
     <string name="invalid_puzzle_format">Format puzzle invalid</string>

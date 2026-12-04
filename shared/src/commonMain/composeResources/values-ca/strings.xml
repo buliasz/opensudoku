@@ -28,7 +28,6 @@
         <item quantity="many">%1$d puzles</item>
         <item quantity="other">%1$d puzles</item>
     </plurals>
-    <string name="all_solved">tots solucionats</string>
     <string name="n_unsolved">%1$d sense resoldre</string>
     <string name="n_playing">%1$d en joc</string>
     <string name="solved">Resolt</string>
@@ -39,12 +38,8 @@
     <string name="not_started">Sense començar</string>
     <string name="last_played_at">Jugat per última vegada %1$s</string>
     <string name="created_at">Creat %1$s</string>
-    <string name="today_at_time">avui a les %1$s</string>
-    <string name="yesterday_at_time">ahir a les %1$s</string>
-    <string name="on_date">en %1$s</string>
     <string name="add_puzzle">Afegeix un puzle</string>
     <string name="filter">Filtre</string>
-    <string name="filter_by_game_state">Filtra per estat del joc</string>
     <string name="folders">Carpetes</string>
     <string name="delete_puzzle_confirm">Esteu segur de voler suprimir el puzle seleccionat?</string>
     <string name="reset_puzzle_confirm">Esteu segur de voler reiniciar el puzle seleccionat?</string>
@@ -166,14 +161,11 @@
     <string name="create_from_single_color">Crea a partir d'un únic color</string>
     <string name="show_puzzle_lists_on_startup_title">Mostra a l'inici les llistes de puzles</string>
     <string name="sort">Ordena</string>
-    <string name="sort_puzzles_by">Ordena els puzles per</string>
     <string name="sort_creation_date">Data de creació</string>
     <string name="sort_play_time">Temps de joc</string>
     <string name="sort_last_played">Últim jugat</string>
-    <string name="sort_folders_by">Ordena les carpetes per</string>
     <string name="sort_folders_by_name">Nom</string>
     <string name="sort_folders_by_folder_date">Data</string>
-    <string name="sort_folders_by_id">ID intern</string>
     <string name="pasted_from_clipboard">Enganxat des del porta-retalls</string>
     <string name="copied_to_clipboard">Copiat al porta-retalls</string>
     <string name="invalid_puzzle_format">Format de puzle no vàlid</string>
@@ -189,7 +181,6 @@
     <string name="pref_selected_title">Cel·la seleccionada</string>
     <string name="pref_error_title">Valors no vàlids</string>
     <string name="folder_name">Nom de la carpeta</string>
-    <string name="cell_value">valor de la cel·la</string>
     <string name="puzzle_value_initial">Valors inicials</string>
     <string name="puzzle_value_current">Valors actuals</string>
     <string name="puzzle_value_suid">SUID (identificador únic de sudoku)</string>
@@ -199,9 +190,6 @@
     <string name="sound">So</string>
     <string name="scan_puzzle">Escaneja un puzle</string>
     <string name="hint_strategies_menue_item">Pistes - Estratègies</string>
-    <string name="hint_level_2_title">estratègia i valors</string>
-    <string name="hint_level_3_title">estratègia, valors i cel·les</string>
-    <string name="hint_level_4_title">estratègia, valors, cel·les i accions</string>
     <string name="hint_strategy_wrong_value">Valor incorrecte</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Cel·la ➠ %1$s</string>
     <string name="hint_strategy_obsolete_candidate">Candidat obsolet</string>
@@ -313,9 +301,7 @@
     <string name="theme_emerald">Maragda</string>
     <string name="folder_already_exists">Ja existeix una carpeta amb aquest nom. Useu un nom de carpeta únic.</string>
     <string name="sudoku_board_widget">Giny de tauler de Sudoku</string>
-    <string name="secondary_mark">anotació secundària</string>
     <string name="puzzle_selection_position">Posició de la selecció del puzle %1$d</string>
-    <string name="primary_marks">anotació primària</string>
     <string name="user_note_value">Introduïu la nota aquí</string>
     <string name="copy_to_clp">Copia al porta-retalls</string>
     <string name="rating_puzzle_name">Valoració del puzle ➠ %1$s</string>

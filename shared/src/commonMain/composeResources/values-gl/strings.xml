@@ -27,7 +27,6 @@
         <item quantity="one">Unha partida</item>
         <item quantity="other">%1$d partidas</item>
     </plurals>
-    <string name="all_solved">todas solucionadas</string>
     <string name="n_unsolved">%1$d sen resolver</string>
     <string name="n_playing">xogando en %1$d</string>
     <string name="solved">Solucionada</string>
@@ -38,12 +37,8 @@
     <string name="not_started">Sen comezar</string>
     <string name="last_played_at">Última xogada %1$s</string>
     <string name="created_at">Creada %1$s</string>
-    <string name="today_at_time">hoxe ás %1$s</string>
-    <string name="yesterday_at_time">onte ás %1$s</string>
-    <string name="on_date">o %1$s</string>
     <string name="add_puzzle">Engadir partida</string>
     <string name="filter">Filtrar</string>
-    <string name="filter_by_game_state">Filtrar por estado da partida</string>
     <string name="folders">Cartafoles</string>
     <string name="delete_puzzle_confirm">Tes certeza de querer eliminar a partida seleccionada?</string>
     <string name="reset_puzzle_confirm">Tes certeza de querer restablecer a partida seleccionada?</string>

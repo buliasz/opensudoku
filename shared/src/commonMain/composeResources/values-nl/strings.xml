@@ -38,7 +38,6 @@
         <item quantity="one">Een puzzel</item>
         <item quantity="other">%1$d puzzels</item>
     </plurals>
-    <string name="all_solved">alles opgelost</string>
     <string name="n_unsolved">%1$d onopgelost</string>
     <string name="n_playing">%1$d aan het spelen</string>
     <string name="solved">Opgelost</string>
@@ -46,12 +45,8 @@
     <string name="not_started">Niet begonnen</string>
     <string name="last_played_at">Laatst gespeeld %1$s</string>
     <string name="created_at">Gemaakt %1$s</string>
-    <string name="today_at_time">vandaag om %1$s</string>
-    <string name="yesterday_at_time">gisteren om %1$s</string>
-    <string name="on_date">op %1$s</string>
     <string name="add_puzzle">Puzzel toevoegen</string>
     <string name="filter">Filteren</string>
-    <string name="filter_by_game_state">Filteren op spelstatus</string>
     <string name="folders">Mappen</string>
     <string name="delete_puzzle_confirm">Weet je zeker dat je de geselecteerde puzzel wilt verwijderen ?</string>
     <string name="reset_puzzle_confirm">Weet je zeker dat je de geselecteerde puzzel wilt resetten ?</string>
@@ -217,7 +212,6 @@
     <string name="show_puzzle_lists_on_startup_title">Puzzellijsten tonen bij opstarten</string>
     <string name="show_puzzle_lists_on_startup_summary">Toon puzzellijsten bij het opstarten en sla het titelscherm over.</string>
     <string name="sort">Sorteren</string>
-    <string name="sort_puzzles_by">Sorteer puzzels op</string>
     <string name="sort_creation_date">Aanmaakdatum</string>
     <string name="sort_play_time">Speeltijd</string>
     <string name="sort_last_played">Laatst gespeeld</string>
@@ -253,10 +247,7 @@
     <string name="folder_already_exists">Map met deze naam bestaat al. Kies aub een unieke map naam.</string>
     <string name="sudoku_board_widget">Sudoku bord widget</string>
     <string name="folder_name">Map naam</string>
-    <string name="secondary_mark">hoek kandidaat</string>
     <string name="puzzle_selection_position">Puzzel selectie positie %1$d</string>
-    <string name="primary_marks">centrale kandidaten</string>
-    <string name="cell_value">vakje nummer</string>
     <string name="user_note_value">Voer hier je opmerking in</string>
     <string name="copy_to_clp">Kopieër naar klembord</string>
     <string name="puzzle_value_initial">Begin nummers</string>
@@ -265,10 +256,6 @@
     <string name="sound">Geluid</string>
     <string name="scan_puzzle">Scan puzzel</string>
     <string name="hint_level_dialog_title">Kies hint level</string>
-    <string name="hint_level_1_title">alleen strategie</string>
-    <string name="hint_level_2_title">strategie en nummers</string>
-    <string name="hint_level_3_title">strategie, nummers en vakjes</string>
-    <string name="hint_level_4_title">strategie, nummers, vakjes en akties</string>
     <string name="hint_no_step_found">Geen stap gevonden met de gekozen strategieën :-(</string>
     <string name="hint_strategy_wrong_value">Fout nummer</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Vakje ➠ %1$s</string>

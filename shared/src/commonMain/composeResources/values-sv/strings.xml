@@ -30,7 +30,6 @@
     <string name="rename_folder_title">Döp om %1$s</string>
     <string name="delete_folder_title">Ta bort %1$s</string>
     <string name="delete_folder_confirm">Är du säker på att du vill ta bort den här mappen?</string>
-    <string name="all_solved">alla lösta</string>
     <string name="n_unsolved">%1$d ej lösta</string>
     <string name="n_playing">%1$d påbörjade</string>
     <string name="solved">Löst</string>
@@ -38,12 +37,8 @@
     <string name="not_started">Ej påbörjad</string>
     <string name="last_played_at">Senast spelad %1$s</string>
     <string name="created_at">Skapad %1$s</string>
-    <string name="today_at_time">idag klockan %1$s</string>
-    <string name="yesterday_at_time">igår klockan %1$s</string>
-    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Lägg till pussel</string>
     <string name="filter">Filtrera</string>
-    <string name="filter_by_game_state">Visa endast någon av</string>
     <string name="folders">Mappar</string>
     <string name="delete_puzzle_confirm">Är du säker på att du vill ta bort det markerade pusslet?</string>
     <string name="reset_puzzle_confirm">Är du säker på att du vill återställa det markerade pusslet?</string>
@@ -195,7 +190,6 @@
     <string name="show_puzzle_lists_on_startup_title">Visa pussellistor vid start</string>
     <string name="show_puzzle_lists_on_startup_summary">Visa pussellistor vid start och hoppa över titelskärmen.</string>
     <string name="sort">Sortera</string>
-    <string name="sort_puzzles_by">Sortera pussel efter</string>
     <string name="sort_creation_date">Skapandedatum</string>
     <string name="sort_play_time">Speltid</string>
     <string name="sort_last_played">Senast spelade</string>
@@ -232,10 +226,7 @@
     <string name="folder_already_exists">Mapp med detta namn finns redan. Använd ett unikt mappnamn.</string>
     <string name="sudoku_board_widget">Widget för Sudoku-bräda</string>
     <string name="folder_name">Mappnamn</string>
-    <string name="secondary_mark">sekundär blyertsmarkering</string>
     <string name="puzzle_selection_position">Pusselvalsposition %1$d</string>
-    <string name="primary_marks">primär blyertsmarkering</string>
-    <string name="cell_value">cellvärde</string>
     <string name="user_note_value">Skriv in din anteckning här</string>
     <string name="scan_puzzle">Skanna pussel</string>
     <string name="solve_cell">Lös aktuell cell</string>
@@ -259,7 +250,6 @@
     <string name="challenge">Utmaning</string>
     <string name="error_could_not_find_puzzle_in_database">Fel: Kunde inte hitta pusslet i databasen.</string>
     <string name="hint_level_dialog_title">Välj tipsnivå</string>
-    <string name="hint_level_2_title">strategi och värden</string>
     <string name="hint_enter_value_into">✎ ange värde %1$s i %2$s</string>
     <string name="hint_strategy_last_digit">Sista siffran</string>
     <string name="hint_strategy_naked_single">Naken singel</string>
@@ -289,9 +279,6 @@
     <string name="copy_to_clp">Kopiera till urklipp</string>
     <string name="puzzle_value_initial">Startvärden</string>
     <string name="sound">Ljud</string>
-    <string name="hint_level_1_title">endast strategi</string>
-    <string name="hint_level_3_title">strategi, värden och celler</string>
-    <string name="hint_level_4_title">strategi, värden, celler och handlingar</string>
     <string name="hint_strategy_naked_pair">Naket par</string>
     <string name="hint_strategy_naked_quad">Naken fyrling</string>
     <string name="sudoku_puzzle">Sudoku Pussel</string>
@@ -369,10 +356,8 @@
         <item quantity="other">%1$d skadade pussel hoppades över</item>
     </plurals>
     <string name="pencil_marks_background">Bakgrund för anteckning</string>
-    <string name="sort_folders_by">Sortera mappar efter</string>
     <string name="sort_folders_by_name">Namn</string>
     <string name="sort_folders_by_folder_date">Datum</string>
-    <string name="sort_folders_by_id">internt ID</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unikt ID)</string>
     <string name="hint_strategies_menue_item">Tips - Strategier</string>
     <string name="hint_strategies_dialog_title">Tips - Strategier</string>

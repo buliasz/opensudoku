@@ -34,7 +34,6 @@
     <string name="rename_folder_title">Přejmenovat %1$s</string>
     <string name="delete_folder_title">Smazat %1$s</string>
     <string name="delete_folder_confirm">Opravdu chcete smazat tuto složku?</string>
-    <string name="all_solved">vše vyřešeno</string>
     <string name="n_unsolved">%1$d nevyřešeno</string>
     <string name="n_playing">%1$d rozehráno</string>
     <string name="solved">Vyřešeno</string>
@@ -42,12 +41,8 @@
     <string name="not_started">Nehrané</string>
     <string name="last_played_at">Naposledy hráno %1$s</string>
     <string name="created_at">Vytvořeno %1$s</string>
-    <string name="today_at_time">dnes v %1$s</string>
-    <string name="yesterday_at_time">včera v %1$s</string>
-    <string name="on_date">%1$s</string>
     <string name="add_puzzle">Přidat sudoku</string>
     <string name="filter">Filtr</string>
-    <string name="filter_by_game_state">Filtruj podle stavu hry</string>
     <string name="folders">Složky</string>
     <string name="delete_puzzle_confirm">Opravdu chcete smazat vybrané sudoku?</string>
     <string name="reset_puzzle_confirm">Opravdu chcete vybrané sudoku vrátit do stavu před hrou?</string>
@@ -195,7 +190,6 @@
     <string name="show_puzzle_lists_on_startup_title">Po zapnutí zobrazit seznam sudoku</string>
     <string name="show_puzzle_lists_on_startup_summary">Po zapnutí přeskočí titulní obrazovku a rovnou zobrazí seznam sudoku.</string>
     <string name="sort">Třídění</string>
-    <string name="sort_puzzles_by">Setřídit sudoku podle</string>
     <string name="sort_creation_date">Data vytvoření</string>
     <string name="sort_play_time">Odehraného času</string>
     <string name="sort_last_played">Poslední hry</string>
@@ -233,10 +227,7 @@
     <string name="folder_already_exists">Složka s tímto názvem již existuje. Použijte prosím jedinečný název složky.</string>
     <string name="sudoku_board_widget">Widget desky sudoku</string>
     <string name="folder_name">Název složky</string>
-    <string name="secondary_mark">rohová poznámka</string>
     <string name="puzzle_selection_position">Pozice výběru křížovky %1$d</string>
-    <string name="primary_marks">Středová poznámka</string>
-    <string name="cell_value">Hodnota buňky</string>
     <string name="user_note_value">Hodnota poznámky uživatele</string>
     <string name="scan_puzzle">Skenovat puzzle</string>
     <string name="homepage_introduction">Více informací (včetně toho, jak hlásit potíže nebo náměty) naleznete na domovské stránce projektu:</string>

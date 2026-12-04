@@ -24,7 +24,6 @@
     <plurals name="n_puzzles">
         <item quantity="other">%1$d 個謎題</item>
     </plurals>
-    <string name="all_solved">全部解決</string>
     <string name="n_unsolved">%1$d 個未解決</string>
     <string name="n_playing">%1$d 個遊玩中</string>
     <string name="solved">已解決</string>
@@ -32,12 +31,8 @@
     <string name="not_started">未開始</string>
     <string name="last_played_at">上次遊玩於 %1$s</string>
     <string name="created_at">建立於 %1$s</string>
-    <string name="today_at_time">今天 %1$s</string>
-    <string name="yesterday_at_time">昨天 %1$s</string>
-    <string name="on_date">於 %1$s</string>
     <string name="add_puzzle">加入謎題</string>
     <string name="filter">過濾</string>
-    <string name="filter_by_game_state">依照遊戲狀態過濾</string>
     <string name="folders">資料夾</string>
     <string name="delete_puzzle_confirm">你確定要刪除選取的謎題嗎？</string>
     <string name="reset_puzzle_confirm">你確定要重置選取的謎題嗎？</string>
@@ -86,7 +81,6 @@
     <string name="puzzle_solvable">此謎題有效（只有一種解法）。</string>
     <string name="create_from_single_color">從單色建立</string>
     <string name="show_puzzle_lists_on_startup_summary">啟動時顯示謎題清單並跳過標題畫面。</string>
-    <string name="sort_puzzles_by">排序謎題依照</string>
     <string name="sort_last_played">上次遊玩</string>
     <string name="pasted_from_clipboard">從剪貼簿貼上</string>
     <string name="copied_to_clipboard">複製到剪貼簿</string>
@@ -157,7 +151,6 @@
     <string name="solve_puzzle_confirm">你確定要看解法嗎？</string>
     <string name="solve_puzzle">解決謎題</string>
     <string name="used_solver">你使用了求解器看解法！</string>
-    <string name="cell_value">格子的值</string>
     <string name="puzzle_already_exists">此謎題已存在於 %1$s 資料夾。</string>
     <string name="do_you_want_to_save_anyway">如果你仍然想要儲存，請按確定。</string>
     <string name="check_validity">檢查是否有效</string>
@@ -222,8 +215,6 @@
     <string name="remove_marks_title">輸入數字後移除鉛筆標記</string>
     <string name="remove_marks_summary">輸入數字後自動移除同一列、行、九宮格中相同值的鉛筆標記。</string>
     <string name="fill_all_marks">用所有值填寫鉛筆標記</string>
-    <string name="secondary_mark">角落鉛筆標記</string>
-    <string name="primary_marks">中央鉛筆標記</string>
     <string name="user_note_value">在這裡輸入筆記</string>
     <string name="import_strategy_title">匯入策略</string>
     <string name="import_strategy_summary">設定匯入策略</string>

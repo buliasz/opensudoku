@@ -16,7 +16,6 @@
         <item quantity="one">Ένα παζλ</item>
         <item quantity="other">%1$d παζλ</item>
     </plurals>
-    <string name="all_solved">όλα λυμένα</string>
     <string name="n_unsolved">%1$d άλυτα</string>
     <string name="n_playing">%1$d παίζονται</string>
     <string name="solved">Λυμένα</string>
@@ -26,12 +25,8 @@
     <string name="not_started">Δεν έχει ξεκινήσει</string>
     <string name="last_played_at">Τελευταίο παιχνίδι %1$s</string>
     <string name="created_at">Δημιουργήθηκε %1$s</string>
-    <string name="today_at_time">σήμερα στις %1$s</string>
-    <string name="yesterday_at_time">χθες στις %1$s</string>
-    <string name="on_date">στις %1$s</string>
     <string name="add_puzzle">Προσθήκη παζλ</string>
     <string name="filter">Φιλτράρισμα</string>
-    <string name="filter_by_game_state">Φιλτράρισμα κατά κατάσταση παιχνιδιού</string>
     <string name="folders">Φάκελοι</string>
     <string name="delete_puzzle_confirm">Είστε σίγουροι ότι θέλετε να διαγράψετε το επιλεγμένο παζλ;</string>
     <string name="reset_puzzle_confirm">Είστε σίγουροι ότι θέλετε να επαναφέρετε το επιλεγμένο παζλ;</string>
@@ -189,14 +184,11 @@
     <string name="show_puzzle_lists_on_startup_title">Εμφάνιση λιστών παζλ κατά την εκκίνηση</string>
     <string name="show_puzzle_lists_on_startup_summary">Εμφάνιση λιστών παζλ κατά την εκκίνηση και παράλειψη της οθόνης τίτλου.</string>
     <string name="sort">Ταξινόμηση</string>
-    <string name="sort_puzzles_by">Ταξινόμηση παζλ κατά</string>
     <string name="sort_creation_date">Ημερομηνία δημιουργίας</string>
     <string name="sort_play_time">Χρόνος παιξίματος</string>
     <string name="sort_last_played">Τελευταίο παιχνίδι</string>
-    <string name="sort_folders_by">Ταξινόμηση φακέλων κατά</string>
     <string name="sort_folders_by_name">Όνομα</string>
     <string name="sort_folders_by_folder_date">Ημερομηνία</string>
-    <string name="sort_folders_by_id">εσωτερικό αναγνωριστικό</string>
     <string name="pasted_from_clipboard">Αντιγραφή από το πρόχειρο</string>
     <string name="copied_to_clipboard">Αντιγραμμένο στο πρόχειρο</string>
     <string name="invalid_puzzle_format">Μη έγκυρη μορφή παζλ</string>
@@ -225,9 +217,6 @@
     <string name="folder_already_exists">Υπάρχει ήδη φάκελος με αυτό το όνομα. Παρακαλώ χρησιμοποιήστε ένα μοναδικό όνομα φακέλου.</string>
     <string name="sudoku_board_widget">Γραφικό στοιχείο πίνακα Sudoku</string>
     <string name="folder_name">Όνομα φακέλου</string>
-    <string name="secondary_mark">δευτερεύον σημείωση μολυβιού</string>
-    <string name="primary_marks">πρωτεύον σημείωση μολυβιού</string>
-    <string name="cell_value">τιμή κελιού</string>
     <string name="user_note_value">Εισάγετε τη σημείωσή σας εδώ</string>
     <string name="copy_to_clp">Αντιγραφή στο πρόχειρο</string>
     <string name="puzzle_value_initial">Αρχικές τιμές</string>
@@ -247,10 +236,6 @@
     <string name="hint_strategies_dialog_title">Υπόδειξη - Στρατηγικές</string>
     <string name="hint_strategies_dialog_header">Λίστα με %1$s υλοποιημένες στρατηγικές που χρησιμοποιήθηκαν για την αξιολόγηση και για την εύρεση ενός επόμενου βήματος:</string>
     <string name="hint_level_dialog_title">Επιλέξτε το επίπεδο υπόδειξης</string>
-    <string name="hint_level_1_title">μόνο στρατηγική</string>
-    <string name="hint_level_2_title">στρατηγική και τιμές</string>
-    <string name="hint_level_3_title">στρατηγική, τιμές και κελιά</string>
-    <string name="hint_level_4_title">στρατηγική, τιμές, κελιά και δράσεις</string>
     <string name="hint_no_step_found">Δεν βρέθηκε επόμενο βήμα χρησιμοποιώντας τις εφαρμοσμένες στρατηγικές 😞</string>
     <string name="hint_strategy_no_step_found">Δεν βρέθηκε επόμενο βήμα</string>
     <string name="hint_strategy_wrong_value">Λάθος τιμή</string>

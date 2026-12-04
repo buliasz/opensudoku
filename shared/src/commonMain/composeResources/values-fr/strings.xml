@@ -34,7 +34,6 @@
     <string name="rename_folder_title">Renommer %1$s</string>
     <string name="delete_folder_title">Supprimer %1$s</string>
     <string name="delete_folder_confirm">Voulez-vous vraiment supprimer ce dossier ?</string>
-    <string name="all_solved">Entièrement résolue</string>
     <string name="n_unsolved">%1$d non résolues</string>
     <string name="n_playing">%1$d en cours</string>
     <string name="solved">Résolu</string>
@@ -42,12 +41,8 @@
     <string name="not_started">Non démarré</string>
     <string name="last_played_at">Dernière partie %1$s</string>
     <string name="created_at">Créé %1$s</string>
-    <string name="today_at_time">à %1$s</string>
-    <string name="yesterday_at_time">hier à %1$s</string>
-    <string name="on_date">le %1$s</string>
     <string name="add_puzzle">Ajouter sudoku</string>
     <string name="filter">Filtre</string>
-    <string name="filter_by_game_state">Filtrer par statut</string>
     <string name="folders">Dossiers</string>
     <string name="delete_puzzle_confirm">Voulez-vous vraiment supprimer la grille sélectionnée ?</string>
     <string name="reset_puzzle_confirm">Voulez-vous vraiment réinitialiser la grille sélectionnée ?</string>
@@ -198,7 +193,6 @@
     <string name="show_puzzle_lists_on_startup_title">Afficher les listes de sudoku au démarrage</string>
     <string name="show_puzzle_lists_on_startup_summary">Affiche les listes de sudoku au démarrage et saute l'écran d'acceuil.</string>
     <string name="sort">Tri</string>
-    <string name="sort_puzzles_by">Trier les grilles par</string>
     <string name="sort_creation_date">Date de création</string>
     <string name="sort_play_time">Temps de jeu</string>
     <string name="sort_last_played">Dernière partie</string>
@@ -235,10 +229,7 @@
     <string name="folder_already_exists">Le dossier portant ce nom existe déjà. Veuillez utiliser un nom de dossier unique.</string>
     <string name="sudoku_board_widget">Widget Tableau Sudoku</string>
     <string name="folder_name">Nom du dossier</string>
-    <string name="secondary_mark">notes dans les coins</string>
     <string name="puzzle_selection_position">Position de sélection du puzzle %1$d</string>
-    <string name="primary_marks">notes centrales</string>
-    <string name="cell_value">valeur de cellule</string>
     <string name="user_note_value">Valeur de la note de l’utilisateur</string>
     <string name="scan_puzzle">Scanner une grille</string>
     <string name="copy_to_clp">Copier dans le presse-papiers</string>
@@ -260,12 +251,10 @@
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_3n">Swordfish (Espadon)</string>
     <string name="hint_strategy_fish_basic_4n">Jellyfish (Méduse)</string>
-    <string name="hint_level_1_title">stratégie uniquement</string>
     <string name="hint_strategy_naked_pair">Naked Pair</string>
     <string name="hint_strategy_locked_pair">Locked Pair</string>
     <string name="hint_enter_value_into">✎ introduire valeur %1$s dans %2$s</string>
     <string name="hint_strategy_last_digit">Last Digit (dernier chiffre)</string>
-    <string name="hint_level_4_title">stratégie, valeurs, cellules et actions</string>
     <string name="hint_strategy_naked_single">Naked Single</string>
     <string name="hint_strategy_hidden_single">Hidden Single</string>
     <string name="hint_strategy_xyz_wing">XYZ-Wing</string>
@@ -291,9 +280,7 @@
     <string name="hint_strategy_turbot_crane_box">⊞ Case ➠ %1$s ➠ %2$s</string>
     <string name="sudoku_puzzle">Sudoku</string>
     <string name="hint_strategy_wxyz_wing">WXYZ-Wing (basique)</string>
-    <string name="hint_level_2_title">stratégie et valeurs</string>
     <string name="hint_level_dialog_title">Choisir le niveau de la piste</string>
-    <string name="hint_level_3_title">stratégie, valeurs et cellules</string>
     <string name="hint_remove_candidate_from">✎ supprimer candidat %1$s de %2$s</string>
     <string name="hint_strategy_hidden_triple">Hidden Triple</string>
     <string name="hint_strategy_empty_rectangle_pair">⊞ Paire ➠ %1$s ➠ %2$s</string>

@@ -30,7 +30,6 @@
     <string name="rename_folder_title">%1$s umbenennen</string>
     <string name="delete_folder_title">%1$s löschen</string>
     <string name="delete_folder_confirm">Möchten Sie diesen Ordner wirklich löschen?</string>
-    <string name="all_solved">alles gelöst</string>
     <string name="n_unsolved">%1$d neu</string>
     <string name="n_playing">%1$d in Bearbeitung</string>
     <string name="solved">Gelöst</string>
@@ -38,12 +37,8 @@
     <string name="not_started">Nicht begonnen</string>
     <string name="last_played_at">Zuletzt gespielt %1$s</string>
     <string name="created_at">Erstellt %1$s</string>
-    <string name="today_at_time">um %1$s</string>
-    <string name="yesterday_at_time">gestern um %1$s</string>
-    <string name="on_date">am %1$s</string>
     <string name="add_puzzle">Rätsel hinzufügen</string>
     <string name="filter">Filtern</string>
-    <string name="filter_by_game_state">Zeige nur</string>
     <string name="folders">Ordner</string>
     <string name="delete_puzzle_confirm">Möchten Sie das ausgewählte Rätsel wirklich löschen?</string>
     <string name="reset_puzzle_confirm">Möchten Sie die ausgewählten Rätsel wirklich zurücksetzen?</string>
@@ -165,7 +160,6 @@
     <string name="sort_creation_date">Erstellungsdatum</string>
     <string name="sort_last_played">Zuletzt gespielt</string>
     <string name="sort_play_time">Spielzeit</string>
-    <string name="sort_puzzles_by">Rätsel sortieren nach</string>
     <string name="puzzle_lists">Ordner mit Rätseln</string>
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_crystal">Kristall</string>
@@ -232,10 +226,7 @@
     <string name="folder_already_exists">Der Ordner mit diesem Namen ist bereits vorhanden. Bitte verwenden Sie einen eindeutigen Ordnernamen.</string>
     <string name="sudoku_board_widget">Sudoku-Board-Widget</string>
     <string name="folder_name">Name des Ordners</string>
-    <string name="secondary_mark">Zusatz-Kandidatenliste</string>
     <string name="puzzle_selection_position">Position der Rätselauswahl %1$d</string>
-    <string name="primary_marks">Haupt-Kandidatenliste</string>
-    <string name="cell_value">Zellenwert</string>
     <string name="user_note_value">Eingabe ihrer Notizen hier</string>
     <string name="copy_to_clp">Kopiere in Zwischenablage</string>
     <string name="puzzle_value_initial">Initiale Werte</string>
@@ -275,15 +266,11 @@
         <item quantity="one">Ein Rätsel</item>
         <item quantity="other">%1$d Rätsel</item>
     </plurals>
-    <string name="hint_level_4_title">Strategie, Werte, Zellen und Aktionen</string>
     <string name="hint_enter_value_into">✎ trage Wert %1$s in %2$s ein</string>
     <string name="hint_strategy_hidden_single">Hidden Single (Versteckte Einzelzahl)</string>
     <string name="hint_strategy_naked_single">Naked Single (Nackte Einzelzahl)</string>
     <string name="hint_strategy_locked_pair">Locked Pair</string>
-    <string name="hint_level_1_title">nur Strategie</string>
-    <string name="hint_level_2_title">Strategie und Werte</string>
     <string name="hint_level_dialog_title">Auswahl der Hinweisstufe</string>
-    <string name="hint_level_3_title">Strategie, Werte und Zellen</string>
     <string name="hint_strategy_naked_pair">Naked Pair (Nacktes Paar)</string>
     <string name="hint_strategy_naked_triple">Naked Triple (Nackter Drilling)</string>
     <string name="hint_strategy_naked_quad">Naked Quad (Nackter Vierling)</string>
@@ -507,10 +494,8 @@
     <string name="hint_strategy_x_chain_candidate">⊞ Kandidat ➠ %1$s</string>
     <string name="hint_strategy_x_chain_start">⊞ Start ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells">⊞ Zellen ➠ %1$s</string>
-    <string name="sort_folders_by">Verzeichnissortierung</string>
     <string name="sort_folders_by_name">Name</string>
     <string name="sort_folders_by_folder_date">Datum</string>
-    <string name="sort_folders_by_id">interne ID</string>
     <string name="rating_puzzle_level">Niveau ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">Bewertung ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Benutzte Strategien ➠</string>

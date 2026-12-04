@@ -609,7 +609,7 @@ private fun FolderCard(
 
                         if (playing > 0) {
                             Text(
-                                text = "•  ⏱ $playing ${stringResource(Res.string.puzzles_in_progress_count)}",
+                                text = "•  ⏱ " + pluralStringResource(Res.plurals.puzzles_in_progress_count, playing, playing),
                                 fontSize = 12.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )

@@ -39,7 +39,6 @@
         <item quantity="many">%1$d de puzles</item>
         <item quantity="other">%1$d puzles</item>
     </plurals>
-    <string name="all_solved">todos resueltos</string>
     <string name="n_unsolved">%1$d sin resolver</string>
     <string name="n_playing">%1$d jugando</string>
     <string name="solved">Resuelto</string>
@@ -47,12 +46,8 @@
     <string name="not_started">Sin comenzar</string>
     <string name="last_played_at">Jugado por útima vez %1$s</string>
     <string name="created_at">Creado %1$s</string>
-    <string name="today_at_time">a las %1$s</string>
-    <string name="yesterday_at_time">ayer a las %1$s</string>
-    <string name="on_date">en %1$s</string>
     <string name="add_puzzle">Añadir sudoku</string>
     <string name="filter">Filtrar</string>
-    <string name="filter_by_game_state">Filtrar por estado</string>
     <string name="folders">Carpetas</string>
     <string name="delete_puzzle_confirm">¿Estás seguro de que quieres borrar este puzle?</string>
     <string name="reset_puzzle_confirm">¿Estás seguro de que quieres reiniciar este puzle?</string>
@@ -206,7 +201,6 @@
     <string name="show_puzzle_lists_on_startup_title">Mostrar la lista de Sudokus al inicio</string>
     <string name="show_puzzle_lists_on_startup_summary">Mostrar la lista de Sudokus al inicio y omitir la pantalla de título.</string>
     <string name="sort">Ordenar</string>
-    <string name="sort_puzzles_by">Ordenar puzles por</string>
     <string name="sort_creation_date">Fecha de creación</string>
     <string name="sort_play_time">Tiempo de juego</string>
     <string name="sort_last_played">Último jugado</string>
@@ -243,10 +237,7 @@
     <string name="folder_already_exists">La carpeta con este nombre ya existe. Utilice un nombre de carpeta único.</string>
     <string name="sudoku_board_widget">Widget de tablero de Sudoku</string>
     <string name="folder_name">Nombre de la carpeta</string>
-    <string name="secondary_mark">Nota en la esquina</string>
     <string name="puzzle_selection_position">Posición de selección del puzle %1$d</string>
-    <string name="primary_marks">Nota en el centro</string>
-    <string name="cell_value">Valor de celda</string>
     <string name="user_note_value">Valor de nota de usuario</string>
     <string name="puzzle_value_current">Valores actuales</string>
     <string name="copy_to_clp">Copiar al portapapeles</string>
@@ -286,7 +277,6 @@
     <string name="import_strategy_no_duplicates_name">Sin duplicados</string>
     <string name="import_strategy_clean_name">Limpio</string>
     <string name="import_strategy_sync_name">Sincronizado</string>
-    <string name="hint_level_2_title">estrategia y valores</string>
     <string name="hint_enter_value_into">✎ introducir valor %1$s en %2$s</string>
     <string name="hint_strategy_naked_single">Sencillo obvio</string>
     <string name="hint_strategy_hidden_single">Sencillo oculto</string>
@@ -296,9 +286,6 @@
     <string name="hint_strategy_last_digit">Último dígito</string>
     <string name="no_mistakes_found">El puzle aún se puede resolver, no se han encontrado errores.</string>
     <string name="hint_level_dialog_title">Elige el nivel de pistas</string>
-    <string name="hint_level_1_title">sólo estrategia</string>
-    <string name="hint_level_3_title">estrategia, valores y celdas</string>
-    <string name="hint_level_4_title">estrategia, valores, celdas y acciones</string>
     <string name="hint_strategy_naked_pair">Pareja obvia</string>
     <string name="hint_strategy_naked_triple">Trío obvio</string>
     <string name="show_mistake_counter_summary">Muestra el número de entradas incorrectas y sugerencias mostradas durante la resolución del puzle.</string>
@@ -458,10 +445,8 @@
     <string name="even_box_given_cell_value">Casilla par con el valor de la celda</string>
     <string name="even_box_given_cell_background">Casilla par con el fondo de la celda</string>
     <string name="pencil_marks_background">Fondo de las notas</string>
-    <string name="sort_folders_by">Ordenar carpetas por</string>
     <string name="sort_folders_by_name">Nombre</string>
     <string name="sort_folders_by_folder_date">Fecha</string>
-    <string name="sort_folders_by_id">Identificador interno</string>
     <string name="custom">Personalizado</string>
     <string name="rating">Puntuación</string>
     <string name="rating_puzzle">Puntuación del puzle</string>
