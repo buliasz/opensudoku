@@ -11,6 +11,7 @@
 
 package org.moire.opensudoku.ui.control
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,29 +28,35 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,13 +64,13 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.calculateContrastRatio
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
-import opensudoku.shared.generated.resources.cell_tap
-import opensudoku.shared.generated.resources.input_mode_select_on
-import opensudoku.shared.generated.resources.input_mode_insert_on
-import opensudoku.shared.generated.resources.input_mode_pop_up_on
+import opensudoku.shared.generated.resources.insert_on_tap_abbr
+import opensudoku.shared.generated.resources.popup_abbr
+import opensudoku.shared.generated.resources.select_on_tap_abbr
 import opensudoku.shared.generated.resources.value_mode
 import opensudoku.shared.generated.resources.erase
 import opensudoku.shared.generated.resources.primary_pencil_marks
@@ -742,6 +749,8 @@ private fun ActionKeypadButton(
 /**
  * Bottom-right button for cycling input modes, matching Android OpenSudoku (im_keypad.xml).
  * Always visible across all input methods (including Popup mode) to allow switching back.
+ * Shows a pictogram of the input order instead of text, so the label never has to fit a
+ * translated phrase; the phrase stays available as the accessibility description.
  */
 @Composable
 private fun SwitchInputModeKeypadButton(
@@ -752,85 +761,110 @@ private fun SwitchInputModeKeypadButton(
 ) {
     val colors = LocalSudokuColors.current
     val buttonHeight = LocalKeypadButtonHeight.current
-    val textMeasurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    // Measure with the exact style Text renders with: LocalTextStyle carries the theme font and
-    // letter spacing, so measuring a bare TextStyle under-estimates width and clips the last letter.
-    val baseTextStyle = LocalTextStyle.current.merge(
-        TextStyle(fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-    )
 
-    val (line1, line2) = when (inputMethod) {
-        InputMethodMode.CONTROL_PANEL -> stringResource(Res.string.input_mode_select_on) to stringResource(Res.string.cell_tap)
-        InputMethodMode.INSERT_ON_TAP -> stringResource(Res.string.input_mode_insert_on) to stringResource(Res.string.cell_tap)
-        InputMethodMode.POPUP_DIAL -> stringResource(Res.string.input_mode_pop_up_on) to stringResource(Res.string.cell_tap)
+    val description = when (inputMethod) {
+        InputMethodMode.CONTROL_PANEL -> stringResource(Res.string.select_on_tap_abbr)
+        InputMethodMode.INSERT_ON_TAP -> stringResource(Res.string.insert_on_tap_abbr)
+        InputMethodMode.POPUP_DIAL -> stringResource(Res.string.popup_abbr)
     }
+    val contentColor = colors.keypadButtonContent
+    // The highlighted part (selected cell or armed digit) uses the theme accent, unless it would
+    // be hard to see on the button background.
+    val accentColor = colors.activeModeBackground.takeIf {
+        calculateContrastRatio(it, colors.keypadButtonBackground) >= 2f
+    } ?: contentColor
 
     val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
 
-    BoxWithConstraints(
+    Box(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .background(if (isEnabled) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
-            .then(clickModifier),
+            .then(clickModifier)
+            .semantics {
+                contentDescription = description
+                role = Role.Button
+            },
         contentAlignment = Alignment.Center
     ) {
-        val buttonMaxWidth = maxWidth
-        val buttonMaxHeight = maxHeight
-        // Text padding is 2.dp per side; keep 1.dp extra per side for glyph overhang and rounding.
-        val availableWidthPx = with(density) { (buttonMaxWidth - 6.dp).toPx().coerceAtLeast(1f) }
-        val availableHeightPx = with(density) { (buttonMaxHeight - 4.dp).toPx().coerceAtLeast(1f) }
-
-        val optimalFontSize = remember(line1, line2, buttonMaxWidth, buttonMaxHeight, density, baseTextStyle) {
-            val candidateSizes = listOf(
-                11f, 10.5f, 10f, 9.5f, 9f, 8.5f, 8f, 7.5f, 7f, 6.5f, 6f
-            )
-            candidateSizes.firstOrNull { sizeSp ->
-                val style = baseTextStyle.copy(fontSize = sizeSp.sp, lineHeight = (sizeSp * 1.15f).sp)
-                val layout1 = textMeasurer.measure(
-                    text = line1,
-                    style = style,
-                    maxLines = 1,
-                    softWrap = false
-                )
-                val layout2 = textMeasurer.measure(
-                    text = line2,
-                    style = style,
-                    maxLines = 1,
-                    softWrap = false
-                )
-                val fitsWidth = layout1.size.width <= availableWidthPx && layout2.size.width <= availableWidthPx
-                val fitsHeight = (layout1.size.height + layout2.size.height) <= availableHeightPx
-                fitsWidth && fitsHeight
-            }?.sp ?: 6.sp
-        }
-
-        val calculatedLineHeight = optimalFontSize * 1.15f
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+        Canvas(
             modifier = Modifier
-                .padding(horizontal = 2.dp)
+                .size(buttonHeight * 0.62f)
                 .alpha(if (isEnabled) 1f else 0.4f)
         ) {
-            Text(
-                text = line1,
-                style = baseTextStyle.copy(fontSize = optimalFontSize, lineHeight = calculatedLineHeight),
-                color = colors.keypadButtonContent,
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Clip
-            )
-            Text(
-                text = line2,
-                style = baseTextStyle.copy(fontSize = optimalFontSize, lineHeight = calculatedLineHeight),
-                color = colors.keypadButtonContent,
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Clip
-            )
+            drawInputModeIcon(inputMethod, contentColor, accentColor)
+        }
+    }
+}
+
+/** Draws the input mode pictogram on a 32×32 grid scaled to the canvas size. */
+private fun DrawScope.drawInputModeIcon(inputMethod: InputMethodMode, contentColor: Color, accentColor: Color) {
+    val u = size.minDimension / 32f
+    fun stroke(width: Float) = Stroke(width = width * u, cap = StrokeCap.Round, join = StrokeJoin.Round)
+    fun box(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Color, width: Float) = drawRoundRect(
+        color = color,
+        topLeft = Offset(x * u, y * u),
+        size = Size(w * u, h * u),
+        cornerRadius = CornerRadius(radius * u),
+        style = stroke(width)
+    )
+    // Key cap with the digit 1, drawn as a path so it does not depend on the font.
+    fun digitKey(x: Float, color: Color, width: Float) {
+        box(x, 10f, 10f, 11f, 2.5f, color, width)
+        val cx = x + 5f
+        val one = Path().apply {
+            moveTo((cx - 1.6f) * u, 13.6f * u)
+            lineTo((cx + 0.4f) * u, 12.4f * u)
+            lineTo((cx + 0.4f) * u, 18.6f * u)
+        }
+        drawPath(one, color, style = stroke(1.6f))
+    }
+    fun arrow(x: Float) {
+        val path = Path().apply {
+            moveTo(x * u, 15.5f * u)
+            lineTo((x + 4f) * u, 15.5f * u)
+            moveTo((x + 2.5f) * u, 13.5f * u)
+            lineTo((x + 4.5f) * u, 15.5f * u)
+            lineTo((x + 2.5f) * u, 17.5f * u)
+        }
+        drawPath(path, contentColor, style = stroke(1.6f))
+    }
+
+    when (inputMethod) {
+        // Cell first: selected cell, then the digit.
+        InputMethodMode.CONTROL_PANEL -> {
+            box(2f, 10f, 11f, 11f, 1.5f, accentColor, 2.4f)
+            arrow(15f)
+            digitKey(21f, contentColor, 1.5f)
+        }
+        // Digit first: armed digit, then the cell.
+        InputMethodMode.INSERT_ON_TAP -> {
+            digitKey(1f, accentColor, 2.2f)
+            arrow(13f)
+            box(20f, 10f, 11f, 11f, 1.5f, contentColor, 1.5f)
+        }
+        // Pop-up: tapped cell with a keypad bubble above it.
+        InputMethodMode.POPUP_DIAL -> {
+            box(2f, 20f, 10f, 10f, 1.5f, accentColor, 2.4f)
+            val bubble = Path().apply {
+                moveTo(15f * u, 2f * u)
+                lineTo(28f * u, 2f * u)
+                quadraticTo(30.5f * u, 2f * u, 30.5f * u, 4.5f * u)
+                lineTo(30.5f * u, 16.5f * u)
+                quadraticTo(30.5f * u, 19f * u, 28f * u, 19f * u)
+                lineTo(18f * u, 19f * u)
+                lineTo(13f * u, 22.5f * u)
+                lineTo(15f * u, 19f * u)
+                quadraticTo(12.5f * u, 19f * u, 12.5f * u, 16.5f * u)
+                lineTo(12.5f * u, 4.5f * u)
+                quadraticTo(12.5f * u, 2f * u, 15f * u, 2f * u)
+                close()
+            }
+            drawPath(bubble, contentColor, style = stroke(1.5f))
+            for (row in 0..2) for (col in 0..2) {
+                drawCircle(contentColor, radius = 1.3f * u, center = Offset((16.8f + col * 4.7f) * u, (6f + row * 4.5f) * u))
+            }
         }
     }
 }
