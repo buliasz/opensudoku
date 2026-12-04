@@ -648,7 +648,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 cellWidth,
                 cellHeight,
                 edgeRowInset = cellHeight * 0.04f,
-                topEdgeRowInset = cellHeight * 0.05f
+                topEdgeRowInset = cellHeight * 0.035f
             )
 
             val isCandidate = candidateMarks?.contains(value) == true
