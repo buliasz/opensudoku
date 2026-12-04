@@ -24,7 +24,9 @@ plugins {
 kotlin {
     androidLibrary {
         namespace = "org.moire.opensudoku.shared"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 2 }
+        }
         minSdk = 26
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)

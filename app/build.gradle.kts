@@ -21,7 +21,9 @@ plugins {
 
 android {
 	namespace = "org.moire.opensudoku"
-	compileSdk = 37
+	compileSdk {
+		version = release(37) { minorApiLevel = 2 }
+	}
 
 	defaultConfig {
 		applicationId = "org.moire.opensudoku"
