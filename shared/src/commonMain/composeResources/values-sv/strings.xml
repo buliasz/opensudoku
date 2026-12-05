@@ -177,7 +177,7 @@
     <string name="app_color_primary_summary">Statusfält, knappar, toning.</string>
     <string name="app_color_accent_title">Accentfärg</string>
     <string name="highlight_similar_marks">Markera blyertsmarkeringar med samma värde</string>
-    <string name="highlight_similar_marks_summary">Markera blyertsmarkeringar med samma värde som den markerade cellen</string>
+    <string name="highlight_similar_marks_summary">Markera blyertstecken som stämmer överens med värdet i den markerade cellen</string>
     <string name="resume">Återuppta</string>
     <string name="puzzle_lists">Pussellistor</string>
     <string name="undo_to_before_mistake">Ångra till före misstag</string>
@@ -550,7 +550,6 @@
     <string name="changes_in_v4_11_0">- Nya strategier för tips: SDC (Sue de Coq) typ 1 och typ 2 [Rainer Popella]\n- Ny funktion för att sortera pussel efter svårighetsgrad [Rainer Popella]\n- Uppdaterade översättningar [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="sound_effects">Ljud</string>
     <string name="resume_puzzle">Återuppta</string>
-
     <string name="board_symbols_2">Brädsymboler</string>
     <string name="cell_border_2">Cellkant</string>
     <string name="cell_coordinates">⊞ Cell ➠ %1$d ➠ %2$d</string>
