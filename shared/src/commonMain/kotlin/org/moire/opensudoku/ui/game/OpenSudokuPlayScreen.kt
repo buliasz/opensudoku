@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -391,14 +393,14 @@ fun OpenSudokuPlayScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = colors.background
+        containerColor = colors.background,
+        // Includes the side insets: in landscape the navigation bar and display cutout are on the left or right.
+        contentWindowInsets = WindowInsets.safeDrawing
     ) { paddingValues ->
-        val topInset = paddingValues.calculateTopPadding()
-        val bottomInset = paddingValues.calculateBottomPadding()
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = topInset, bottom = bottomInset)
+                .padding(paddingValues)
                 .padding(horizontal = (8 + screenBorderSize).dp)
                 .focusRequester(focusRequester)
                 .focusable()
