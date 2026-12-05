@@ -34,10 +34,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -60,6 +60,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
@@ -670,32 +671,6 @@ fun OpenSudokuPlayScreen(
                 )
             }
 
-            val bannerContent = @Composable {
-                AnimatedVisibility(
-                    visible = bannerMessage != null,
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically()
-                ) {
-                    bannerMessage?.let { msg ->
-                        Box(
-                            modifier = Modifier
-                                .padding(vertical = 2.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(colors.activeModeBackground.copy(alpha = 0.15f))
-                                .padding(horizontal = 14.dp, vertical = 5.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = localizedUiMessageText(msg),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.activeModeBackground
-                            )
-                        }
-                    }
-                }
-            }
-
             val keypadSection = @Composable { buttonHeight: Dp ->
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -827,7 +802,6 @@ fun OpenSudokuPlayScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     headerContent()
-                    bannerContent()
 
                     Row(
                         modifier = Modifier
@@ -886,7 +860,6 @@ fun OpenSudokuPlayScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     headerContent()
-                    bannerContent()
 
                     PlayBoardView(
                         gameState = gameState,
@@ -917,6 +890,35 @@ fun OpenSudokuPlayScreen(
                         ) {
                             keypadSection(portraitButtonSize)
                         }
+                    }
+                }
+            }
+
+            // Drawn over the layout, so showing a notification never moves the board.
+            AnimatedVisibility(
+                visible = bannerMessage != null,
+                enter = fadeIn() + slideInVertically { -it },
+                exit = fadeOut() + slideOutVertically { -it },
+                modifier = Modifier.align(Alignment.TopCenter)
+            ) {
+                // Keeps the text on screen while the banner animates out.
+                var shownMessage by remember { mutableStateOf(bannerMessage) }
+                bannerMessage?.let { shownMessage = it }
+                shownMessage?.let { msg ->
+                    Box(
+                        modifier = Modifier
+                            .padding(top = 8.dp)
+                            .shadow(4.dp, RoundedCornerShape(16.dp))
+                            .background(colors.activeModeBackground, RoundedCornerShape(16.dp))
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = localizedUiMessageText(msg),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = getContrastingContentColor(colors.activeModeBackground)
+                        )
                     }
                 }
             }
