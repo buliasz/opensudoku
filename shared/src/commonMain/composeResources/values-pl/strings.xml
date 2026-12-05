@@ -640,7 +640,7 @@
     <string name="import_strategy_no_duplicates_title">Bez duplikatów</string>
     <string name="import_strategy_synchronize_title">Synchronizuj</string>
     <string name="input_mode_popup_dial_short">Pop-up</string>
-    <string name="input_your_note_here">Notatka użytkownika</string>
+    <string name="input_your_note_here">Wprowadź tutaj swoją notatkę...</string>
     <string name="last_played">Ostatnio grana</string>
     <string name="no_duplicates">Bez duplikatów</string>
     <string name="no_solution_alert">Ta łamigłówka nie ma rozwiązania.</string>
@@ -658,7 +658,7 @@
     <string name="reset_puzzle_2">Zresetuj łamigłówkę</string>
     <string name="scan_puzzle_2">Skanuj sudoku</string>
     <string name="set_checkpoint_2">Zapisz punkt kontrolny</string>
-    <string name="show_mistake_counter_2">Pokaż licznik pomyłek i podpowiedzi</string>
+    <string name="show_mistake_counter_2">Pokaż licznik pomyłek</string>
     <string name="solve_cell_2">Rozwiąż aktualną komórkę</string>
     <string name="solve_puzzle_2">Rozwiąż łamigłówkę</string>
     <string name="undo_to_before_mistake_2">Cofnij do sytuacji przed błędem</string>
@@ -1012,9 +1012,9 @@
     <string name="pasted_puzzle_from_clipboard">Wklejono łamigłówkę ze schowka!</string>
     <string name="invalid_puzzle_format_paste">Błędny format łamigłówki. Podaj tekst łamigłówki z 81 znaków lub SUID.</string>
     <plurals name="import_folder_processed">
-        <item quantity="one">Łamigłówki przetworzone dla "%1$s":</item>
-        <item quantity="few">Łamigłówki przetworzone dla "%1$s":</item>
-        <item quantity="many">Łamigłówki przetworzone dla "%1$s":</item>
+        <item quantity="one">Łamigłówka przetworzona dla %1$s:</item>
+        <item quantity="few">Łamigłówki przetworzone dla %1$s:</item>
+        <item quantity="many">Łamigłówki przetworzone dla %1$s:</item>
         <item quantity="other">Łamigłówki przetworzone dla "%1$s":</item>
     </plurals>
     <string name="import_was_cancelled">Import został anulowany.</string>
