@@ -1,3 +1,11 @@
+**5.0.3**
+- Improved keypad interactions, mode icons, active digit highlighting, and pop-up dial behavior \[Bart Uliasz\]
+- Streamed large folder imports and exports to optimize memory usage \[Bart Uliasz\]
+- Stopped game clock when running in background and restored gameplay state \[Bart Uliasz\]
+- Fixed header timer mismatch, system bar and cutout overlaps in landscape, and layout alignment \[Bart Uliasz\]
+- Restored and updated localized string resources across all supported languages \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, user 54392, Rainer Popella, Riezchy Amien\]
+
 **5.0.2**
 - Prevented inactivity timeout during gameplay \[Bart Uliasz\]
 - Fixed out-of-memory crashes when opening large folders and playing random puzzles \[Bart Uliasz\]
