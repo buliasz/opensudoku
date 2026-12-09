@@ -27,6 +27,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
 import org.moire.opensudoku.ui.theme.colorFromArgbInt
+import org.moire.opensudoku.ui.theme.closestBuiltInThemeCode
 import org.moire.opensudoku.ui.theme.generateThemeFromPrimaryColor
 import org.moire.opensudoku.ui.theme.resolveSudokuColors
 import org.moire.opensudoku.ui.theme.toArgbInt
@@ -626,6 +627,7 @@ class GameSettingsRepository(val settings: Settings) {
     }
 
     fun generateCustomThemeFromColor(isDark: Boolean, primaryColor: Color) {
+        setCustomBaseTheme(isDark, closestBuiltInThemeCode(primaryColor, isDark))
         val generated = generateThemeFromPrimaryColor(primaryColor, isDark)
         for ((suffix, color) in generated) {
             setCustomColor(isDark, suffix, color)
@@ -640,7 +642,7 @@ class GameSettingsRepository(val settings: Settings) {
         val selectedBorder = getCustomColor(isDark, "SelectedBackground", fallback.cellSelectedBorder)
 
         return SudokuColorScheme(
-            background = cellBg,
+            background = fallback.background,
             surface = fallback.surface,
             cellBackground = cellBg,
             cellEvenBoxBackground = getCustomColor(isDark, "EvenBackground", fallback.cellEvenBoxBackground),

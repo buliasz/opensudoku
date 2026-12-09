@@ -194,7 +194,7 @@ fun PuzzleRatingDialog(
                                 text = "$ratingValue",
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = colors.textGivenValue
+                                color = colors.uiText
                             )
                         }
                     }
@@ -232,7 +232,7 @@ fun PuzzleRatingDialog(
                                 Text(
                                     text = strategyId.getStrategyName(stringResolver),
                                     fontSize = 13.sp,
-                                    color = colors.textGivenValue,
+                                    color = colors.uiText,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))

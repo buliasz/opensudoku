@@ -208,7 +208,7 @@ actual fun rememberShareService(): PlatformShareService {
                     text = "Saving File",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             text = {
@@ -227,7 +227,7 @@ actual fun rememberShareService(): PlatformShareService {
                     Text(
                         text = "Saving export file, please wait…",
                         fontSize = 14.sp,
-                        color = colors.textGivenValue
+                        color = colors.uiText
                     )
                 }
             },
@@ -252,14 +252,14 @@ actual fun rememberShareService(): PlatformShareService {
                     text = "File already exists",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             text = {
                 Text(
                     text = "A file named \"${conflict.baseFileName}\" already exists.\n\nDo you want to overwrite it or save with a sequential suffix as \"${conflict.suffixedFileName}\"?",
                     fontSize = 14.sp,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             confirmButton = {
@@ -353,14 +353,14 @@ actual fun rememberShareService(): PlatformShareService {
                     text = "File already exists",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             text = {
                 Text(
                     text = "A file named \"${target.fileName}\" already exists in Downloads.\n\nDo you want to overwrite it or save with a sequential suffix?",
                     fontSize = 14.sp,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             confirmButton = {
@@ -420,7 +420,7 @@ actual fun rememberShareService(): PlatformShareService {
                     text = "Export: ${target.fileName}",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             text = {
@@ -546,7 +546,7 @@ private fun ExportOptionRow(
                 text = title,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
             Text(
                 text = subtitle,

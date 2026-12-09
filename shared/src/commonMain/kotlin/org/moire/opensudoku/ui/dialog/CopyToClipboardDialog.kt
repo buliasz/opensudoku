@@ -95,7 +95,7 @@ fun CopyToClipboardDialog(
                 Text(
                     text = stringResource(Res.string.cannot_generate_suid),
                     fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             },
             text = {
@@ -125,7 +125,7 @@ fun CopyToClipboardDialog(
             Text(
                 text = stringResource(Res.string.copy_to_clp),
                 fontWeight = FontWeight.Bold,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
         },
         text = {
@@ -255,12 +255,12 @@ private fun CopyFormatOption(
                 text = title,
                 fontSize = 15.sp,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
             Text(
                 text = subtitle,
                 fontSize = 12.sp,
-                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                color = colors.uiTextSecondary
             )
         }
     }

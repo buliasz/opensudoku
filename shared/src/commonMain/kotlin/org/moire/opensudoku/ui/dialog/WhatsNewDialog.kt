@@ -82,7 +82,7 @@ fun WhatsNewDialog(
                     text = stringResource(Res.string.whats_new),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
                 Box(
                     modifier = Modifier
@@ -222,7 +222,7 @@ private fun ReleaseNotesSection(
                 text = version,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (isLatest) colors.activeModeBackground else colors.textGivenValue
+                color = if (isLatest) colors.activeModeBackground else colors.uiText
             )
             if (isLatest) {
                 Box(

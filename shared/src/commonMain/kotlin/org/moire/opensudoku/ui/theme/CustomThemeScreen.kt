@@ -223,7 +223,7 @@ fun CustomThemeScreen(
                                     text = "⋮",
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = currentScheme.textGivenValue
+                                    color = currentScheme.uiText
                                 )
                             }
                             DropdownMenu(
@@ -533,15 +533,15 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                         text = stringResource(Res.string.primary_base_theme),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = currentScheme.textGivenValue
+                        color = currentScheme.uiText
                     )
                     Text(
                         text = localizedThemeName(currentBaseThemeCode, currentBaseThemeCode.replaceFirstChar { it.uppercase() }),
                         fontSize = 13.sp,
-                        color = currentScheme.textMark
+                        color = currentScheme.uiTextSecondary
                     )
                 }
-                ThemeSwatchChip(colors = currentScheme)
+                ThemeSwatchChip(colors = resolveSudokuColors(darkTheme = currentScheme.isDark, themeVariant = currentBaseThemeCode))
             }
         }
     }
@@ -690,12 +690,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                         text = stringResource(Res.string.alternating_boxes_shading),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = currentScheme.textGivenValue
+                        color = currentScheme.uiText
                     )
                     Text(
                         text = stringResource(Res.string.apply_custom_colors_to_alternating_3x3_boxes),
                         fontSize = 13.sp,
-                        color = currentScheme.textMark
+                        color = currentScheme.uiTextSecondary
                     )
                 }
                 Switch(
@@ -755,19 +755,19 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                         text = stringResource(Res.string.cell_background_colors),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = currentScheme.textGivenValue
+                        color = currentScheme.uiText
                     )
                     Text(
                         text = stringResource(Res.string.customize_colors_for_cell_coloring_digits_19),
                         fontSize = 13.sp,
-                        color = currentScheme.textMark
+                        color = currentScheme.uiTextSecondary
                     )
                 }
                 Text(
                     text = "›",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    color = currentScheme.textMark
+                    color = currentScheme.uiTextSecondary
                 )
             }
         }
@@ -820,7 +820,7 @@ private fun ColorSettingRow(
             text = title,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
-            color = colors.textGivenValue,
+            color = colors.uiText,
             modifier = Modifier.weight(1f)
         )
         Box(

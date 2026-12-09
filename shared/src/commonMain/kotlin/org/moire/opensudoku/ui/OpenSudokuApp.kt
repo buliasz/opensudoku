@@ -927,7 +927,7 @@ fun OpenSudokuApp(
                         text = stringResource(Res.string.exporting_puzzles),
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
-                        color = colors.textGivenValue
+                        color = colors.uiText
                     )
                 },
                 text = {
@@ -946,7 +946,7 @@ fun OpenSudokuApp(
                         Text(
                             text = stringResource(Res.string.preparing_export_file_please_wait),
                             fontSize = 14.sp,
-                            color = colors.textGivenValue
+                            color = colors.uiText
                         )
                     }
                 },

@@ -85,14 +85,14 @@ fun CellBackgroundColorsDialog(
                 text = stringResource(Res.string.cell_background_colors),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = sudokuColors.textGivenValue
+                color = sudokuColors.uiText
             )
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = stringResource(Res.string.customize_background_colors_for_cell_coloring_mode_19),
                 fontSize = 13.sp,
-                color = sudokuColors.textMark
+                color = sudokuColors.uiTextSecondary
             )
 
             Spacer(modifier = Modifier.height(16.dp))

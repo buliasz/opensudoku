@@ -92,7 +92,7 @@ fun HintStrategiesDialog(
                     text = stringResource(Res.string.hint_strategies_menue_item),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             }
         },

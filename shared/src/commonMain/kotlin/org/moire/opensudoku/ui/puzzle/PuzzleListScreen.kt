@@ -780,7 +780,7 @@ private fun StatusChip(
         },
         colors = FilterChipDefaults.filterChipColors(
             containerColor = colors.keypadButtonBackground,
-            labelColor = colors.textGivenValue,
+            labelColor = colors.uiText,
             selectedContainerColor = colors.activeModeBackground,
             selectedLabelColor = getContrastingContentColor(colors.activeModeBackground)
         ),
@@ -851,7 +851,7 @@ private fun PuzzleRow(
                     text = stringResource(Res.string.puzzle_number_title, game.id),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
 
                 if (game.ratingLevel > 0) {

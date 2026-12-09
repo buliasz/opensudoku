@@ -102,7 +102,7 @@ fun SudokuHeader(
                     text = displayTitle,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue,
+                    color = colors.uiText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -116,19 +116,19 @@ fun SudokuHeader(
                         Text(
                             text = stringResource(Res.string.mistakes_counter, count),
                             fontSize = 11.sp,
-                            color = if (count > 0) colors.textInvalid else colors.textGivenValue.copy(alpha = 0.7f),
+                            color = if (count > 0) colors.textInvalid else colors.uiTextSecondary,
                             fontWeight = FontWeight.Medium,
                             maxLines = 1
                         )
                         Text(
                             text = "•",
                             fontSize = 11.sp,
-                            color = colors.textGivenValue.copy(alpha = 0.5f)
+                            color = colors.uiTextSecondary.copy(alpha = 0.7f)
                         )
                         Text(
                             text = stringResource(Res.string.hints_counter, hints),
                             fontSize = 11.sp,
-                            color = colors.textGivenValue.copy(alpha = 0.7f),
+                            color = colors.uiTextSecondary,
                             fontWeight = FontWeight.Medium,
                             maxLines = 1
                         )

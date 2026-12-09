@@ -161,12 +161,12 @@ private fun FilterCheckboxRow(
                 text = label,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
             Text(
                 text = description,
                 fontSize = 12.sp,
-                color = colors.keypadButtonContent.copy(alpha = 0.6f)
+                color = colors.uiTextSecondary
             )
         }
     }

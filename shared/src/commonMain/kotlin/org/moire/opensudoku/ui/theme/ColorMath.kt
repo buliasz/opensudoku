@@ -250,3 +250,22 @@ fun generateThemeFromPrimaryColor(primaryColor: Color, isDark: Boolean): Map<Str
 
     return map
 }
+
+/**
+ * Returns the code of the built-in theme whose primary accent color ([SudokuColorScheme.activeModeBackground]) is closest to [primaryColor].
+ * Used as the base theme of a generated custom theme, so UI elements the generator does not cover (keypad, buttons) match its colors.
+ */
+fun closestBuiltInThemeCode(primaryColor: Color, isDark: Boolean): String {
+    val themes = if (isDark) BuiltInDarkThemes else BuiltInLightThemes
+    val target = primaryColor.toHsl()
+    return themes.minBy { theme ->
+        val accent = theme.colors.activeModeBackground.toHsl()
+        val rawHueDiff = kotlin.math.abs(target.hue - accent.hue)
+        val hueDiff = minOf(rawHueDiff, 360f - rawHueDiff) / 180f
+        // Hue matters only as much as both colors are saturated; grays are compared by saturation and lightness alone.
+        val hueWeight = minOf(target.saturation, accent.saturation)
+        hueDiff * hueWeight * 2f +
+            kotlin.math.abs(target.saturation - accent.saturation) * 0.5f +
+            kotlin.math.abs(target.lightness - accent.lightness) * 0.5f
+    }.code
+}

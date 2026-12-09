@@ -43,7 +43,10 @@ data class SudokuColorScheme(
     val activeModeBackground: Color,
     val pencilMarksBackground: Color = activeModeBackground,
     val isDark: Boolean
-)
+) {
+    val uiText: Color get() = keypadButtonContent
+    val uiTextSecondary: Color get() = keypadButtonContent.copy(alpha = 0.7f)
+}
 
 val LightSudokuColors = SudokuColorScheme(
     background = Color(0xFFF8F9FA),

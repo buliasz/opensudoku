@@ -112,7 +112,7 @@ fun SudokuPopupDial(
                         ),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.textGivenValue
+                        color = colors.uiText
                     )
 
                     Text(
@@ -122,7 +122,7 @@ fun SudokuPopupDial(
                             stringResource(Res.string.empty_cell)
                         },
                         fontSize = 12.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        color = colors.uiTextSecondary
                     )
                 }
 
