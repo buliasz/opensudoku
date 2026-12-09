@@ -26,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -71,6 +72,7 @@ import org.moire.opensudoku.ui.dialog.ImportPuzzlesDialog
 import org.moire.opensudoku.ui.dialog.RandomPuzzleDialog
 import org.moire.opensudoku.ui.dialog.SelectTargetFolderDialog
 import org.moire.opensudoku.ui.edit.PuzzleEditScreen
+import org.moire.opensudoku.ui.edit.PuzzleEditSession
 import org.moire.opensudoku.ui.folder.FolderListScreen
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.game.OpenSudokuPlayScreen
@@ -163,11 +165,15 @@ fun OpenSudokuApp(
     var showSaveLogsDialog by remember { mutableStateOf(false) }
     var activePlayGameState by remember { mutableStateOf<SudokuGameState?>(null) }
     var activePlayPuzzleId by remember { mutableStateOf<Long?>(null) }
+    var activeEditSession by remember { mutableStateOf<Pair<Screen.Edit, PuzzleEditSession>?>(null) }
 
     LaunchedEffect(navController.backStack.toList()) {
         if (navController.backStack.none { it is Screen.Play }) {
             activePlayGameState = null
             activePlayPuzzleId = null
+        }
+        if (navController.backStack.none { it is Screen.Edit }) {
+            activeEditSession = null
         }
     }
 
@@ -724,6 +730,11 @@ fun OpenSudokuApp(
                     }
                 }
 
+                val editSession = remember(screen) {
+                    activeEditSession?.takeIf { it.first == screen }?.second ?: PuzzleEditSession()
+                }
+                SideEffect { activeEditSession = screen to editSession }
+
                 PuzzleEditScreen(
                     puzzleId = screen.puzzleId,
                     initialFolderId = screen.folderId,
@@ -742,6 +753,10 @@ fun OpenSudokuApp(
                         navController.popBackStack()
                         refreshTrigger++
                     },
+                    onSettingsClicked = {
+                        navController.navigateTo(Screen.Settings)
+                    },
+                    editSession = editSession,
                     modifier = modifier
                 )
             }
