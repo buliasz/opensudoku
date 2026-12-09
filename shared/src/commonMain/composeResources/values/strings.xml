@@ -156,7 +156,12 @@
     <string name="board_view_settings">Sudoku Board View Settings</string>
     <string name="highlight_directly_wrong_values">Only values directly breaking the Sudoku rules</string>
     <string name="highlight_indirectly_wrong_values">Values not matching the final solution</string>
-    <string name="highlight_wrong_values_summary">Highlight cells with incorrect value entries (pencil marks are ignored)</string>
+    <string name="highlight_wrong_values_off_summary">Incorrect values are not highlighted</string>
+    <string name="highlight_wrong_values_conflicts">Conflicts</string>
+    <string name="highlight_wrong_values_conflicts_summary">Only values that repeat a digit in the same row, column or box</string>
+    <string name="highlight_wrong_values_mistakes_summary">Any value that doesn't match the puzzle's solution, even with no visible conflict</string>
+    <string name="secondary_pencil_marks_summary">Extra pencil marks along cell edges</string>
+    <string name="highlight_wrong_values_summary">Highlight cells with incorrect value entries</string>
     <string name="input_methods">Input Settings</string>
     <string name="popup">Pop-up</string>
     <string name="insert_on_tap">Insert on cell tap</string>
@@ -898,7 +903,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Highlight row, column, and 3x3 block of active cell</string>
     <string name="board_symbols_2">Board Symbols</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Select symbol set used to represent digits 1 through 9</string>
-    <string name="validate_pencil_marks">Validate Pencil Marks</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Highlight conflicting pencil marks in row, column, or block</string>
     <string name="highlight_completed_numbers">Highlight Completed Numbers</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Dim numbers on keypad once all 9 are placed</string>
@@ -930,8 +934,6 @@
     <string name="default_hint_detail">Default Hint Detail</string>
     <string name="default_import_strategy">Default Import Strategy</string>
     <string name="system">System</string>
-    <string name="immediate">Immediate</string>
-    <string name="on_conflict">On Conflict</string>
     <string name="values_only_2">Values Only</string>
     <string name="values_and_pencil_marks">Values and Pencil Marks</string>
     <string name="whole_cells_2">Whole Cells</string>

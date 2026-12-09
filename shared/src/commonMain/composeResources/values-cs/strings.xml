@@ -816,7 +816,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Zvýrazní řádek, sloupec a blok 3x3 aktivní buňky</string>
     <string name="board_symbols_2">Symboly na desce</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Vyberte sadu symbolů pro zobrazení číslic 1 až 9</string>
-    <string name="validate_pencil_marks">Kontrolovat značky</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Zvýrazní značky v rozporu s řádkem, sloupcem nebo blokem</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Ztlumí čísla na klávesnici, jakmile je umístěno všech 9</string>
     <string name="auto_remove_pencil_marks">Automaticky odstraňovat značky</string>
@@ -847,8 +846,6 @@
     <string name="default_hint_detail">Výchozí podrobnost tipu</string>
     <string name="default_import_strategy">Výchozí strategie importu</string>
     <string name="system">Systém</string>
-    <string name="immediate">Okamžitě</string>
-    <string name="on_conflict">Při konfliktu</string>
     <string name="values_only_2">Pouze hodnoty</string>
     <string name="values_and_pencil_marks">Hodnoty a značky</string>
     <string name="whole_cells_2">Celé buňky</string>

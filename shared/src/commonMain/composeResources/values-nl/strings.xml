@@ -794,7 +794,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Rij, kolom en 3x3-vierkant van het actieve vakje accentueren</string>
     <string name="board_symbols_2">Bordsymbolen</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Kies de symbolen die de cijfers 1 tot en met 9 weergeven</string>
-    <string name="validate_pencil_marks">Kandidaten controleren</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Tegenstrijdige kandidaten in rij, kolom of vierkant accentueren</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Nummers op het toetsenbord dimmen zodra ze alle 9 geplaatst zijn</string>
     <string name="auto_remove_pencil_marks">Kandidaten automatisch verwijderen</string>
@@ -824,8 +823,6 @@
     <string name="default_hint_detail">Standaard hintdetail</string>
     <string name="default_import_strategy">Standaard importstrategie</string>
     <string name="system">Systeem</string>
-    <string name="immediate">Direct</string>
-    <string name="on_conflict">Bij conflict</string>
     <string name="values_and_pencil_marks">Nummers en kandidaten</string>
     <string name="cell_first">Cel eerst</string>
     <string name="digit_first">Cijfer eerst</string>

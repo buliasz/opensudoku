@@ -802,7 +802,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Az aktív cella sorának, oszlopának és 3x3-as szektorának kiemelése</string>
     <string name="board_symbols_2">Tábla szimbólumai</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Válaszd ki az 1–9 számjegyeket jelölő szimbólumkészletet</string>
-    <string name="validate_pencil_marks">Ceruzajelek ellenőrzése</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Ütköző ceruzajelek kiemelése a sorban, oszlopban vagy szektorban</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">A billentyűzet számainak halványítása, ha mind a 9 el van helyezve</string>
     <string name="auto_remove_pencil_marks">Ceruzajelek automatikus eltávolítása</string>
@@ -832,8 +831,6 @@
     <string name="default_hint_detail">Segítség alapértelmezett részletessége</string>
     <string name="default_import_strategy">Alapértelmezett importálási stratégia</string>
     <string name="system">Rendszer</string>
-    <string name="immediate">Azonnal</string>
-    <string name="on_conflict">Ütközéskor</string>
     <string name="values_and_pencil_marks">Értékek és ceruzajelek</string>
     <string name="cell_first">Cella először</string>
     <string name="digit_first">Szám először</string>

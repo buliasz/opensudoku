@@ -782,7 +782,6 @@
     <string name="highlight_incorrect_values">高亮错误数值</string>
     <string name="highlight_row_column_and_3x3_block_of_active_cell">高亮当前单元格所在的行、列和 3x3 宫</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">选择用于表示数字 1 到 9 的字符集</string>
-    <string name="validate_pencil_marks">验证铅笔记号</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">高亮与行、列或宫冲突的铅笔记号</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">某个数字 9 个都填好后，在键盘上变暗显示</string>
     <string name="auto_remove_pencil_marks">自动移除铅笔记号</string>
@@ -812,8 +811,6 @@
     <string name="default_hint_detail">默认提示详细程度</string>
     <string name="default_import_strategy">默认导入策略</string>
     <string name="system">跟随系统</string>
-    <string name="immediate">立即</string>
-    <string name="on_conflict">冲突时</string>
     <string name="values_and_pencil_marks">数值和铅笔记号</string>
     <string name="cell_first">先选格</string>
     <string name="digit_first">先选数</string>

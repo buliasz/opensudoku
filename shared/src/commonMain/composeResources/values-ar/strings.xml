@@ -862,7 +862,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">تمييز الصف والعمود والمربع 3x3 للخلية النشطة</string>
     <string name="board_symbols_2">رموز اللوحة</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">اختر مجموعة الرموز المستخدمة لتمثيل الأرقام من 1 إلى 9</string>
-    <string name="validate_pencil_marks">التحقق من علامات القلم الرصاص</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">تمييز علامات القلم الرصاص المتعارضة في الصف أو العمود أو المربع</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">تعتيم الأرقام في لوحة المفاتيح بعد وضع جميع التسعة</string>
     <string name="auto_remove_pencil_marks">الإزالة التلقائية لعلامات القلم الرصاص</string>
@@ -892,8 +891,6 @@
     <string name="default_hint_detail">تفاصيل التلميح الافتراضية</string>
     <string name="default_import_strategy">إستراتيجية الاستيراد الافتراضية</string>
     <string name="system">النظام</string>
-    <string name="immediate">فوري</string>
-    <string name="on_conflict">عند التعارض</string>
     <string name="values_and_pencil_marks">القيم وعلامات القلم الرصاص</string>
     <string name="cell_first">الخلية أولاً</string>
     <string name="digit_first">الرقم أولاً</string>

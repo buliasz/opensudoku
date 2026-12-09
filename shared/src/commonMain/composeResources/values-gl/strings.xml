@@ -766,7 +766,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Destacar a fila, a columna e a caixa 3x3 da cela activa</string>
     <string name="board_symbols_2">Símbolos do taboleiro</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Selecciona o conxunto de símbolos que representa os díxitos do 1 ao 9</string>
-    <string name="validate_pencil_marks">Validar as marcas do lapis</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Destacar as marcas do lapis en conflito na fila, columna ou caixa</string>
     <string name="highlight_completed_numbers">Destacar os números completados</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Atenuar os números do teclado numérico cando xa se colocaron os 9</string>
@@ -798,8 +797,6 @@
     <string name="default_hint_detail">Detalle da axuda predeterminado</string>
     <string name="default_import_strategy">Estratexia de importación predeterminada</string>
     <string name="system">Sistema</string>
-    <string name="immediate">Inmediato</string>
-    <string name="on_conflict">En conflito</string>
     <string name="values_only_2">Só valores</string>
     <string name="values_and_pencil_marks">Valores e marcas do lapis</string>
     <string name="whole_cells_2">Celas enteiras</string>

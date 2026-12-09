@@ -803,7 +803,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Destacar a linha, a coluna e a caixa 3x3 da célula ativa</string>
     <string name="board_symbols_2">Símbolos do tabuleiro</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Selecione o conjunto de símbolos usado para representar os dígitos de 1 a 9</string>
-    <string name="validate_pencil_marks">Validar marcas de lápis</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Destacar marcas de lápis em conflito na linha, coluna ou caixa</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Escurecer números no teclado depois de colocados todos os 9</string>
     <string name="auto_remove_pencil_marks">Remover marcas de lápis automaticamente</string>
@@ -834,8 +833,6 @@
     <string name="default_hint_detail">Detalhe predefinido da dica</string>
     <string name="default_import_strategy">Estratégia de importação predefinida</string>
     <string name="system">Sistema</string>
-    <string name="immediate">Imediato</string>
-    <string name="on_conflict">Em conflito</string>
     <string name="values_only_2">Apenas valores</string>
     <string name="values_and_pencil_marks">Valores e marcas de lápis</string>
     <string name="whole_cells_2">Células inteiras</string>

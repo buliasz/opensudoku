@@ -790,7 +790,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Підсвічувати рядок, стовпець і блок 3x3 активної клітинки</string>
     <string name="board_symbols_2">Символи поля</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Виберіть набір символів для цифр від 1 до 9</string>
-    <string name="validate_pencil_marks">Перевіряти позначки</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Підсвічувати суперечливі позначки в рядку, стовпці або блоці</string>
     <string name="highlight_completed_numbers">Підсвічувати завершені цифри</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Притемнювати цифру на клавіатурі, коли розміщено всі 9</string>
@@ -822,8 +821,6 @@
     <string name="default_hint_detail">Типова детальність підказки</string>
     <string name="default_import_strategy">Типова стратегія імпорту</string>
     <string name="system">Системний</string>
-    <string name="immediate">Одразу</string>
-    <string name="on_conflict">При конфлікті</string>
     <string name="values_only_2">Лише значення</string>
     <string name="values_and_pencil_marks">Значення й позначки</string>
     <string name="whole_cells_2">Клітинки повністю</string>

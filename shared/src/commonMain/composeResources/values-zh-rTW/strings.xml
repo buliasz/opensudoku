@@ -773,7 +773,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">突顯目前格子所在的列、行與 3x3 九宮格</string>
     <string name="board_symbols_2">盤面符號</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">選擇用來表示數字 1 到 9 的符號集</string>
-    <string name="validate_pencil_marks">驗證鉛筆標記</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">突顯在列、行或九宮格中衝突的鉛筆標記</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">數字已全部填入 9 個後，在數字鍵盤上調暗該數字</string>
     <string name="auto_remove_pencil_marks">自動移除鉛筆標記</string>
@@ -803,8 +802,6 @@
     <string name="default_hint_detail">預設提示詳細程度</string>
     <string name="default_import_strategy">預設匯入策略</string>
     <string name="system">系統</string>
-    <string name="immediate">立即</string>
-    <string name="on_conflict">發生衝突時</string>
     <string name="values_and_pencil_marks">值與鉛筆標記</string>
     <string name="cell_first">先選格子</string>
     <string name="digit_first">先選數字</string>

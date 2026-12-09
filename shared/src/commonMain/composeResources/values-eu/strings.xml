@@ -796,7 +796,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Nabarmendu gelaxka aktiboaren errenkada, zutabea eta 3x3 blokea</string>
     <string name="board_symbols_2">Taulako ikurrak</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Hautatu 1etik 9rako zifrak adierazteko ikur-multzoa</string>
-    <string name="validate_pencil_marks">Egiaztatu arkatz-markak</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Nabarmendu errenkadan, zutabean edo blokean gatazkan dauden arkatz-markak</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Itzaldu zenbaki-teklatuko zenbakiak 9ak jarri ondoren</string>
     <string name="auto_remove_pencil_marks">Kendu arkatz-markak automatikoki</string>
@@ -827,8 +826,6 @@
     <string name="default_hint_detail">Pisten xehetasun-maila lehenetsia</string>
     <string name="default_import_strategy">Inportatzeko estrategia lehenetsia</string>
     <string name="system">Sistema</string>
-    <string name="immediate">Berehalakoa</string>
-    <string name="on_conflict">Gatazka dagoenean</string>
     <string name="values_only_2">Balioak soilik</string>
     <string name="values_and_pencil_marks">Balioak eta arkatz-markak</string>
     <string name="whole_cells_2">Gelaxka osoak</string>

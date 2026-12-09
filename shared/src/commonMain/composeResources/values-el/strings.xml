@@ -785,7 +785,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Επισήμανση σειράς, στήλης και κουτιού 3x3 του ενεργού κελιού</string>
     <string name="board_symbols_2">Σύμβολα πίνακα</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Επιλέξτε το σύνολο συμβόλων για την αναπαράσταση των ψηφίων 1 έως 9</string>
-    <string name="validate_pencil_marks">Επικύρωση σημαδιών μολυβιού</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Επισήμανση αντικρουόμενων σημαδιών μολυβιού σε σειρά, στήλη ή κουτί</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Σβήσιμο των αριθμών στο πληκτρολόγιο όταν έχουν τοποθετηθεί και οι 9</string>
     <string name="auto_remove_pencil_marks">Αυτόματη αφαίρεση σημαδιών μολυβιού</string>
@@ -815,8 +814,6 @@
     <string name="default_hint_detail">Προεπιλεγμένη λεπτομέρεια υπόδειξης</string>
     <string name="default_import_strategy">Προεπιλεγμένη στρατηγική εισαγωγής</string>
     <string name="system">Σύστημα</string>
-    <string name="immediate">Άμεσα</string>
-    <string name="on_conflict">Σε σύγκρουση</string>
     <string name="values_and_pencil_marks">Τιμές και σημάδια μολυβιού</string>
     <string name="cell_first">Πρώτα κελί</string>
     <string name="digit_first">Πρώτα ψηφίο</string>

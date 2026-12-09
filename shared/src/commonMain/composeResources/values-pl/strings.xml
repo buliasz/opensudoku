@@ -823,7 +823,6 @@
     <string name="highlight_incorrect_values">Podświetlaj błędne wartości</string>
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Podświetlaj wiersz, kolumnę i blok 3x3 aktywnej komórki</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Wybierz zestaw symboli zastępujących cyfry od 1 do 9</string>
-    <string name="validate_pencil_marks">Sprawdzaj adnotacje</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Podświetlaj adnotacje sprzeczne z wartościami w wierszu, kolumnie lub bloku</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Przyciemniaj cyfry na klawiaturze, gdy wszystkie 9 zostały wpisane</string>
     <string name="auto_remove_pencil_marks">Automatyczne usuwanie adnotacji</string>
@@ -853,8 +852,6 @@
     <string name="default_hint_detail">Domyślny poziom podpowiedzi</string>
     <string name="default_import_strategy">Domyślna strategia importu</string>
     <string name="system">Systemowy</string>
-    <string name="immediate">Natychmiast</string>
-    <string name="on_conflict">Przy konflikcie</string>
     <string name="values_and_pencil_marks">Wartości i adnotacje</string>
     <string name="cell_first">Najpierw komórka</string>
     <string name="digit_first">Najpierw cyfra</string>
