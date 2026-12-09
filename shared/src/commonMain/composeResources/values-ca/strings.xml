@@ -253,6 +253,11 @@
     <string name="im_popup_hint">Ara esteu en el mode d'entrada <i>Finestra emergent</i>. Trieu qualsevol cel·la amb un toc per a editar-ne el contingut. Noteu el botó a la cantonada inferior dreta. Podeu usar aquest botó per a canviar a un altre mode d'entrada.</string>
     <string name="im_insert_on_tap_hint">Ara esteu en el mode d'entrada <i>Insereix en tocar la cel·la</i>. Primer, trieu qualsevol botó de tecla prement-lo. A continuació, només heu de prémer les cel·les en les quals voleu que s'apliqui la tecla seleccionada. Premeu el botó d'anotacions per a habilitar l'edició de les anotacions de la cel·la.</string>
     <string name="im_select_on_tap_hint">Ara esteu en el mode d'entrada <i>Selecciona en tocar la cel·la</i>. Els botons actuen com un teclat estàndard. Primer heu de seleccionar la cel·la tocant-la i després premeu el botó per a modificar la cel·la seleccionada. Premeu el botó d'anotacions per a habilitar l'edició de les anotacions de la cel·la.</string>
+    <string name="im_select_on_tap_tutorial">Ara esteu en el mode d'entrada <i>Selecciona en tocar la cel·la</i>. Els botons actuen com un teclat estàndard. Primer heu de seleccionar la cel·la tocant-la i després premeu el botó per a modificar la cel·la seleccionada.</string>
+    <string name="im_insert_on_tap_tutorial">Ara esteu en el mode d'entrada <i>Insereix en tocar la cel·la</i>. Primer, trieu qualsevol botó de tecla prement-lo. A continuació, només heu de prémer les cel·les en les quals voleu que s'apliqui la tecla seleccionada.</string>
+    <string name="im_popup_tutorial">Ara esteu en el mode d'entrada <i>Finestra emergent</i>. Trieu qualsevol cel·la amb un toc per a editar-ne el contingut.</string>
+    <string name="tutorial_switch_input_method">Noteu el botó a la cantonada inferior dreta. Podeu usar aquest botó per a canviar a un altre mode d'entrada.</string>
+    <string name="tutorial_pencil_marks_button">Premeu el botó d'anotacions per a habilitar l'edició de les anotacions de la cel·la.</string>
     <string name="im_disable_modes_hint">Recordeu que no heu d'utilitzar tots els modes d'entrada. Podeu desactivar-ne qualsevol a la configuració del joc. També podeu usar el teclat i el ratolí de bola per a controlar el joc. Si voleu introduir anotacions amb el teclat, premeu el número amb Alt (primari) o Maj (secundari, si està activat).</string>
     <string name="screen_border_size_summary">Algunes pantalles no reaccionen als tocs en les vores de la pantalla. Això hauria d'ajudar en aquests casos.</string>
     <string name="highlight_touched_cell">Ressalta les cel·les en tocar-les</string>
@@ -411,6 +416,7 @@
     <string name="playing_random_puzzle_toast">S'està jugant un puzle de la carpeta %1$s. Consulteu l'opció «Detalls del puzle» per a més informació.</string>
     <string name="long_tap_tutorial_title">Manteniu premuda una xifra</string>
     <string name="long_tap_tutorial_message">Funció nova: manteniu premuda una xifra del teclat per a ressaltar els valors coincidents al tauler. Un toc normal continua funcionant com sempre en aquest mode d'entrada.</string>
+    <string name="long_tap_tutorial_intro">Manteniu premuda una xifra del teclat per a ressaltar els valors coincidents al tauler. Un toc normal continua funcionant com sempre en aquest mode d'entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Podeu desactivar-ho a Configuració → Ressaltat del mateix valor.</string>
     <string name="got_it">Entesos</string>
     <string name="whats_new">Novetats</string>

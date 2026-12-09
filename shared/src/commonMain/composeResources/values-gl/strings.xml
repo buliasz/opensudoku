@@ -108,8 +108,12 @@
     <string name="im_popup_hint">Estás no modo de entrada <i>Emerxente</i>. Toca calquera cela para editar o seu contido. Fíxate no botón da esquina inferior dereita: podes usalo para cambiar a outro modo de entrada.</string>
     <string name="im_insert_on_tap_hint">Estás no modo de entrada <i>Inserir ao tocar a cela</i>. Primeiro selecciona un botón premendo nel. Despois toca as celas nas que queiras aplicar o botón seleccionado. Preme o botón das marcas do lapis para editar as marcas do lapis da cela.</string>
     <string name="im_select_on_tap_hint">Estás no modo de entrada <i>Seleccionar ao tocar a cela</i>. Os botóns funcionan como un teclado normal. Primeiro selecciona unha cela tocándoa e despois preme un botón para modificar a cela seleccionada. Preme o botón das marcas do lapis para editar as marcas do lapis da cela.</string>
+    <string name="im_select_on_tap_tutorial">Estás no modo de entrada <i>Seleccionar ao tocar a cela</i>. Os botóns funcionan como un teclado normal. Primeiro selecciona unha cela tocándoa e despois preme un botón para modificar a cela seleccionada.</string>
+    <string name="im_insert_on_tap_tutorial">Estás no modo de entrada <i>Inserir ao tocar a cela</i>. Primeiro selecciona un botón premendo nel. Despois toca as celas nas que queiras aplicar o botón seleccionado.</string>
+    <string name="tutorial_pencil_marks_button">Preme o botón das marcas do lapis para editar as marcas do lapis da cela.</string>
     <string name="long_tap_tutorial_title">Mantén premido un díxito</string>
     <string name="long_tap_tutorial_message">Nova función: mantén premido un díxito do teclado numérico para destacar os valores coincidentes no taboleiro. Un toque normal segue funcionando como sempre neste modo de entrada.</string>
+    <string name="long_tap_tutorial_intro">Mantén premido un díxito do teclado numérico para destacar os valores coincidentes no taboleiro. Un toque normal segue funcionando como sempre neste modo de entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Podes desactivalo en Configuración → Destacar os mesmos valores.</string>
     <string name="got_it">Entendido</string>
     <string name="im_disable_modes_hint">Lembra que non tes que usar todos os modos de entrada. Podes desactivar calquera deles na configuración do xogo. Tamén podes usar o teclado e o trackball para controlar o xogo. Se queres introducir marcas do lapis co teclado, preme o número xunto con Alt (primarias) ou Maiús (secundarias, se están activadas).</string>

@@ -14,6 +14,7 @@
 package org.moire.opensudoku.settings
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.SharedPreferencesSettings
@@ -35,6 +36,37 @@ class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
             } catch (_: Exception) {
             }
         }
+        migrateLegacyTutorialProgress(sp)
         return SharedPreferencesSettings(sp)
+    }
+
+    // Moves tutorial progress stored in the separate "hints" preferences file into the main settings.
+    private fun migrateLegacyTutorialProgress(sp: SharedPreferences) {
+        val legacy = context.getSharedPreferences(LEGACY_HINTS_PREFS, Context.MODE_PRIVATE)
+        if (legacy.all.isEmpty()) return
+        val editor = sp.edit()
+        for ((legacyKey, step) in LEGACY_TUTORIAL_STEPS) {
+            if (legacy.getBoolean(legacyKey, false)) {
+                editor.putBoolean(TUTORIAL_STARTED, true)
+                editor.putBoolean(TUTORIAL_STEP_PREFIX + step, true)
+                if (legacyKey.startsWith("hint_IM")) {
+                    editor.putBoolean(TUTORIAL_STEP_PREFIX + "switch_input_method_note", true)
+                    editor.putBoolean(TUTORIAL_STEP_PREFIX + "pencil_marks_note", true)
+                }
+            }
+        }
+        editor.apply()
+        legacy.edit().clear().apply()
+    }
+
+    private companion object {
+        const val LEGACY_HINTS_PREFS = "hints"
+        val LEGACY_TUTORIAL_STEPS = mapOf(
+            "hint_welcome" to "welcome",
+            "hint_IMSelectOnTap" to "CONTROL_PANEL",
+            "hint_IMInsertOnTap" to "INSERT_ON_TAP",
+            "hint_IMPopup" to "POPUP_DIAL",
+            "hint_thatIsAll" to "that_is_all"
+        )
     }
 }

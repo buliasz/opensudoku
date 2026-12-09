@@ -98,11 +98,12 @@ fun SudokuControls(
 fun SudokuVerticalHintButton(
     width: Dp,
     height: Dp,
+    modifier: Modifier = Modifier,
     onHintClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
     Box(
-        modifier = Modifier
+        modifier = modifier
             .width(width)
             .height(height)
             .clip(RoundedCornerShape(8.dp))

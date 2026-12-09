@@ -136,6 +136,8 @@ import opensudoku.shared.generated.resources.select_symbol_set_used_to_represent
 import opensudoku.shared.generated.resources.settings
 import opensudoku.shared.generated.resources.show_counts_of_remaining_digits_below_keypad
 import opensudoku.shared.generated.resources.show_hint_recommendations_and_solving_guidance_during_gameplay
+import opensudoku.shared.generated.resources.show_hints
+import opensudoku.shared.generated.resources.show_hints_summary
 import opensudoku.shared.generated.resources.show_mistake_counter_2
 import opensudoku.shared.generated.resources.show_number_totals
 import opensudoku.shared.generated.resources.show_time
@@ -255,6 +257,9 @@ fun SettingsScreen(
     }
     var showHints by remember {
         mutableStateOf(settingsRepository?.isShowHints ?: true)
+    }
+    var showTutorial by remember {
+        mutableStateOf(settingsRepository?.isShowTutorial ?: true)
     }
     var highlightCompleted by remember {
         mutableStateOf(settingsRepository?.isHighlightCompletedValues ?: true)
@@ -802,6 +807,19 @@ fun SettingsScreen(
             // --- HINTS & ASSISTANCE ---
             item {
                 SectionHeader(stringResource(Res.string.hints_assistance))
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = stringResource(Res.string.show_hints),
+                    subtitle = stringResource(Res.string.show_hints_summary),
+                    checked = showTutorial,
+                    onCheckedChange = { checked ->
+                        showTutorial = checked
+                        settingsRepository?.isShowTutorial = checked
+                        onSettingsChanged()
+                    }
+                )
             }
 
             item {

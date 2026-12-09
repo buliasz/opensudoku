@@ -115,6 +115,9 @@ const val UI_MODE_LIGHT = "light"
 const val UI_MODE_DARK = "dark"
 const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
 const val HAS_SEEN_LONG_TAP_TUTORIAL = "has_seen_long_tap_tutorial"
+const val SHOW_TUTORIAL = "show_tutorial"
+const val TUTORIAL_STARTED = "tutorial_started"
+const val TUTORIAL_STEP_PREFIX = "tutorial_seen_"
 const val KEYPAD_HIGHLIGHTING_ENABLED = "keypad_highlighting_enabled"
 const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
 const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
@@ -299,6 +302,24 @@ class GameSettingsRepository(val settings: Settings) {
     var hasSeenLongTapTutorial: Boolean
         get() = settings.getBoolean(HAS_SEEN_LONG_TAP_TUTORIAL, false)
         set(value) = settings.putBoolean(HAS_SEEN_LONG_TAP_TUTORIAL, value)
+
+    var isShowTutorial: Boolean
+        get() = settings.getBoolean(SHOW_TUTORIAL, true)
+        set(value) = settings.putBoolean(SHOW_TUTORIAL, value)
+
+    /**
+     * Installs that already used the app before the introductory tutorial existed (long-press tutorial seen,
+     * tutorial never started) are treated as having finished it.
+     */
+    fun isTutorialStepSeen(step: String): Boolean {
+        val default = !settings.getBoolean(TUTORIAL_STARTED, false) && hasSeenLongTapTutorial
+        return settings.getBoolean(TUTORIAL_STEP_PREFIX + step, default)
+    }
+
+    fun markTutorialStepSeen(step: String) {
+        settings.putBoolean(TUTORIAL_STARTED, true)
+        settings.putBoolean(TUTORIAL_STEP_PREFIX + step, true)
+    }
 
     var isKeypadHighlightingEnabled: Boolean
         get() = settings.getBoolean(KEYPAD_HIGHLIGHTING_ENABLED, true)
