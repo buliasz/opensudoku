@@ -110,6 +110,7 @@ import org.moire.opensudoku.platform.getPlatformFeedback
 import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.control.SudokuControls
+import org.moire.opensudoku.ui.control.SudokuVerticalHintButton
 import org.moire.opensudoku.ui.control.SudokuEditMode
 import org.moire.opensudoku.ui.control.SudokuHeader
 import org.moire.opensudoku.ui.control.SudokuKeypad
@@ -673,12 +674,22 @@ fun OpenSudokuPlayScreen(
                 )
             }
 
-            val keypadSection = @Composable { buttonHeight: Dp ->
+            val onHintClicked: () -> Unit = {
+                if (!gameState.isPaused) {
+                    if (isHapticFeedbackEnabled) {
+                        platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                    }
+                    currentHintLevel = gameState.getActiveHintLevel(defaultHintLevel)
+                    activeHint = gameState.findNextStepHint(currentHintLevel)
+                }
+            }
+
+            val keypadSection = @Composable { buttonHeight: Dp, showHintAbove: Boolean ->
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    if (showHints) {
+                    if (showHints && showHintAbove) {
                         val hintButtonHeight = when {
                             buttonHeight < 45.dp -> 32.dp
                             buttonHeight >= 60.dp -> 44.dp
@@ -686,15 +697,7 @@ fun OpenSudokuPlayScreen(
                         }
                         SudokuControls(
                             buttonHeight = hintButtonHeight,
-                            onHintClicked = {
-                                if (!gameState.isPaused) {
-                                    if (isHapticFeedbackEnabled) {
-                                        platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                                    }
-                                    currentHintLevel = gameState.getActiveHintLevel(defaultHintLevel)
-                                    activeHint = gameState.findNextStepHint(currentHintLevel)
-                                }
-                            }
+                            onHintClicked = onHintClicked
                         )
 
                         Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 4.dp))
@@ -842,19 +845,24 @@ fun OpenSudokuPlayScreen(
                                     .width(landscapeKeypadWidth),
                                 contentAlignment = Alignment.Center
                             ) {
-                                keypadSection(landscapeButtonSize)
+                                keypadSection(landscapeButtonSize, true)
                             }
                         }
                     }
                 }
             } else {
                 val availablePortraitWidth = screenMaxWidth - (8 + screenBorderSize).dp * 2
-                val maxPortraitButtonWidth = ((availablePortraitWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
+                // The hint button takes a sixth column to the left of the keypad.
+                val portraitHintGap = 5.dp
+                val portraitColumns = if (showHints) 6 else 5
+                val hintGapReserve = if (showHints) portraitHintGap else 0.dp
+                val maxPortraitButtonWidth = ((availablePortraitWidth - 32.dp - hintGapReserve) / portraitColumns.toFloat()).coerceAtLeast(36.dp)
                 val headerAndSpacingReserve = 58.dp
-                val hintReserve = if (showHints) 48.dp else 0.dp
-                val maxPortraitButtonHeight = ((screenMaxHeight - screenMaxWidth - headerAndSpacingReserve - hintReserve - 16.dp) / 3f).coerceAtLeast(36.dp)
+                val maxPortraitButtonHeight = ((screenMaxHeight - screenMaxWidth - headerAndSpacingReserve - 16.dp) / 3f).coerceAtLeast(36.dp)
                 val portraitButtonSize = minOf(maxPortraitButtonWidth, maxPortraitButtonHeight, 72.dp).coerceAtLeast(36.dp)
                 val portraitKeypadWidth = portraitButtonSize * 5 + 32.dp
+                // Matches the keypad grid: three rows with 5.dp gaps inside 2.dp vertical padding.
+                val portraitHintHeight = portraitButtonSize * 3 + 10.dp
 
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -886,11 +894,21 @@ fun OpenSudokuPlayScreen(
                             .padding(bottom = 2.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(
-                            modifier = Modifier.width(portraitKeypadWidth),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            keypadSection(portraitButtonSize)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (showHints) {
+                                SudokuVerticalHintButton(
+                                    width = portraitButtonSize,
+                                    height = portraitHintHeight,
+                                    onHintClicked = onHintClicked
+                                )
+                                Spacer(modifier = Modifier.width(portraitHintGap))
+                            }
+                            Box(
+                                modifier = Modifier.width(portraitKeypadWidth),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                keypadSection(portraitButtonSize, false)
+                            }
                         }
                     }
                 }
