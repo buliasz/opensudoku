@@ -66,6 +66,7 @@ const val SCHEMA_VERSION = "schema_version"
 const val SCREEN_BORDER_SIZE = "screen_border_size"
 const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
 const val FILL_IN_VALID_MARKS_ENABLED = "fill_in_marks_enabled"
+const val EDITOR_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
 const val VALIDATE_PENCIL_MARKS = "validate_pencil_marks"
 const val BELL_ENABLED = "bell_enabled"
 const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
@@ -253,6 +254,11 @@ class GameSettingsRepository(val settings: Settings) {
                 lastGameKeyboardSelectedNumber = 0
             }
         }
+
+    // Same key as the v4 "Move right on value insert" setting, now used only by the puzzle editor.
+    var isEditorMoveRightOnInsert: Boolean
+        get() = settings.getBoolean(EDITOR_MOVE_RIGHT_ON_INSERT, false)
+        set(value) = settings.putBoolean(EDITOR_MOVE_RIGHT_ON_INSERT, value)
 
     var fillInMarksEnabled: Boolean
         get() = settings.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)

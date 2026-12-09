@@ -163,6 +163,8 @@
     <string name="select_on_tap">Select on cell tap</string>
     <string name="move_right_on_insert">Move right on value insert</string>
     <string name="move_right_on_insert_summary">Moves selection by one cell to the right when a value is applied.</string>
+    <string name="move_right_on_insert_on">Move right on value insert: On</string>
+    <string name="move_right_on_insert_off">Move right on value insert: Off</string>
     <string name="select_on_tap_abbr">Select on cell tap</string>
     <string name="popup_abbr">Pop-up on cell tap</string>
     <string name="insert_on_tap_abbr">Insert on cell tap</string>

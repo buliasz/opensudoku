@@ -13,11 +13,14 @@ package org.moire.opensudoku.ui.edit
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,8 +32,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -49,9 +54,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -64,9 +78,12 @@ import org.moire.opensudoku.game.SudokuSolver
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.platform.BackHandler
+import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.settings.LocalGameSettingsRepository
+import org.moire.opensudoku.ui.control.SudokuIcons
 import org.moire.opensudoku.ui.control.SudokuKeypad
 import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -83,19 +100,20 @@ import opensudoku.shared.generated.resources.copy_to_clipboard
 import opensudoku.shared.generated.resources.discard
 import opensudoku.shared.generated.resources.discard_changes
 import opensudoku.shared.generated.resources.hint_apply_nextstep
+import opensudoku.shared.generated.resources.move_right_on_insert
+import opensudoku.shared.generated.resources.move_right_on_insert_off
+import opensudoku.shared.generated.resources.move_right_on_insert_on
 import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.paste_puzzle
 import opensudoku.shared.generated.resources.paste_puzzle_string
 import opensudoku.shared.generated.resources.paste_puzzle_string_81_digits_dots_or_suid
 import opensudoku.shared.generated.resources.save
+import opensudoku.shared.generated.resources.settings
 import opensudoku.shared.generated.resources.save_anyway
 import opensudoku.shared.generated.resources.save_incomplete_puzzle
 import opensudoku.shared.generated.resources.save_to_folder
-import opensudoku.shared.generated.resources.tap_a_cell_then_pick_a_number_1_9
 import opensudoku.shared.generated.resources.undo
 import opensudoku.shared.generated.resources.you_have_unsaved_changes_to_this_puzzle_are_you_sure_you_want_to_discard_them
-import opensudoku.shared.generated.resources.create_puzzle_title
-import opensudoku.shared.generated.resources.edit_puzzle_number_title
 import opensudoku.shared.generated.resources.folder_number
 import opensudoku.shared.generated.resources.invalid_empty_puzzle
 import opensudoku.shared.generated.resources.pasted_puzzle_from_clipboard
@@ -123,6 +141,8 @@ fun PuzzleEditScreen(
     initialGame: SudokuGame? = null,
     onSavePuzzle: (SudokuGame, Long) -> Unit,
     onNavigateBack: () -> Unit,
+    onSettingsClicked: (() -> Unit)? = null,
+    editSession: PuzzleEditSession? = null,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -130,30 +150,40 @@ fun PuzzleEditScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    // Unsaved edits (81 digits) and folder choice survive Android rebuilding the screen or closing
+    // The session outlives the screen while it stays on the back stack (e.g. while Settings is open).
+    val session = editSession ?: remember(puzzleId) { PuzzleEditSession() }
+
+    // Unsaved edits (81 digits) and folder choice also survive Android rebuilding the screen or closing
     // the app in the background.
     var unsavedValues by rememberSaveable(puzzleId) { mutableStateOf<String?>(null) }
-    var pickedFolderId by rememberSaveable(puzzleId) { mutableStateOf<Long?>(null) }
-    var isModified by rememberSaveable(puzzleId) { mutableStateOf(false) }
+    var savedPickedFolderId by rememberSaveable(puzzleId) { mutableStateOf<Long?>(null) }
+    var savedIsModified by rememberSaveable(puzzleId) { mutableStateOf(false) }
 
-    val game = remember(puzzleId, initialGame) {
-        (initialGame ?: SudokuGame.createEmptyGame(isEditMode = true).apply {
+    val game = remember(session, initialGame) {
+        session.game ?: (initialGame ?: SudokuGame.createEmptyGame(isEditMode = true).apply {
             if (initialFolderId != null) folderId = initialFolderId
         }).apply {
             unsavedValues?.let { board.setCells(SudokuBoard.fromString(it, isEditMode = true).cells) }
+            session.isModified = savedIsModified
+            session.pickedFolderId = savedPickedFolderId
+            session.game = this
         }
     }
+    var isModified by session::isModified
+    var pickedFolderId by session::pickedFolderId
 
     var selectedFolderId by remember(availableFolders, initialFolderId) {
         val defaultId = pickedFolderId ?: initialFolderId ?: initialGame?.folderId ?: availableFolders.firstOrNull()?.id ?: 1L
         mutableStateOf(defaultId)
     }
 
-    var selectedRow by rememberSaveable(puzzleId) { mutableStateOf(-1) }
-    var selectedCol by rememberSaveable(puzzleId) { mutableStateOf(-1) }
+    var selectedRow by session::selectedRow
+    var selectedCol by session::selectedCol
     var boardVersion by remember { mutableStateOf(0) }
 
-    LaunchedEffect(boardVersion, isModified) {
+    LaunchedEffect(boardVersion, isModified, pickedFolderId) {
+        savedIsModified = isModified
+        savedPickedFolderId = pickedFolderId
         if (isModified) {
             unsavedValues = game.board.cells.joinToString("") { row -> row.joinToString("") { it.value.toString() } }
         }
@@ -162,6 +192,16 @@ fun PuzzleEditScreen(
     // Dialog & menu states
     var showOptionsMenu by remember { mutableStateOf(false) }
     var showFolderMenu by remember { mutableStateOf(false) }
+    var showFolderDialog by remember { mutableStateOf(false) }
+    val settingsRepository = LocalGameSettingsRepository.current
+    var isMoveRightOnInsert by remember { mutableStateOf(settingsRepository?.isEditorMoveRightOnInsert ?: false) }
+    val isBoardHighlighting = settingsRepository?.isHighlightSimilar ?: true
+    val isKeypadHighlighting = settingsRepository?.isKeypadHighlightingEnabled ?: true
+    val highlightStyle = settingsRepository?.sameValueHighlightStyle ?: SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+    val selectedFont = settingsRepository?.selectedFont ?: "123456789"
+    var highlightedValue by session::highlightedValue
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
     var showDiscardDialog by remember { mutableStateOf(false) }
     var showClearConfirmDialog by remember { mutableStateOf(false) }
     var showSolvabilityDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
@@ -171,11 +211,8 @@ fun PuzzleEditScreen(
     var pasteInputText by remember { mutableStateOf("") }
 
     val isCreatingNew = puzzleId == null || puzzleId <= 0L
-    val screenTitle = if (isCreatingNew) {
-        stringResource(Res.string.create_puzzle_title)
-    } else {
-        stringResource(Res.string.edit_puzzle_number_title, puzzleId)
-    }
+    val moveRightOnMessage = stringResource(Res.string.move_right_on_insert_on)
+    val moveRightOffMessage = stringResource(Res.string.move_right_on_insert_off)
     val emptyPuzzleMessage = stringResource(Res.string.invalid_empty_puzzle)
     val pastedPuzzleMessage = stringResource(Res.string.pasted_puzzle_from_clipboard)
     val invalidPuzzleFormatMessage = stringResource(Res.string.invalid_puzzle_format_paste)
@@ -210,7 +247,7 @@ fun PuzzleEditScreen(
         }
     }
 
-    fun executeSave() {
+    fun saveToFolder() {
         game.folderId = selectedFolderId
         game.board.cells.forEach { row ->
             row.forEach { cell ->
@@ -223,6 +260,71 @@ fun PuzzleEditScreen(
         game.ratingValue = 0
         onSavePuzzle(game, selectedFolderId)
         onNavigateBack()
+    }
+
+    // A puzzle saved for the first time asks for its folder; an existing one stays in its folder.
+    fun executeSave() {
+        if (isCreatingNew && availableFolders.isNotEmpty()) {
+            showFolderDialog = true
+        } else {
+            saveToFolder()
+        }
+    }
+
+    fun clearSelectedCell() {
+        if (selectedRow in 0..8 && selectedCol in 0..8) {
+            game.setCellValue(game.board.getCell(selectedRow, selectedCol), 0, isManual = true)
+            boardVersion++
+            isModified = true
+        }
+    }
+
+    // Selects the next cell to the right, continuing on the next row and wrapping to the first cell.
+    fun moveSelectionRight() {
+        val next = (selectedRow * 9 + selectedCol + 1) % 81
+        selectedRow = next / 9
+        selectedCol = next % 9
+    }
+
+    fun selectCell(row: Int, col: Int) {
+        selectedRow = row
+        selectedCol = col
+        if (isBoardHighlighting) highlightedValue = game.board.getCell(row, col).value
+    }
+
+    fun enterDigit(digit: Int) {
+        if (selectedRow !in 0..8 || selectedCol !in 0..8) return
+        val cell = game.board.getCell(selectedRow, selectedCol)
+        val newDigit = if (cell.value == digit) 0 else digit
+        game.setCellValue(cell, newDigit, isManual = true)
+        if (newDigit != 0 && isMoveRightOnInsert) moveSelectionRight()
+        // The highlight follows the selected cell, which auto-advance may have moved.
+        if (isBoardHighlighting) highlightedValue = game.board.getCell(selectedRow, selectedCol).value
+        boardVersion++
+        isModified = true
+    }
+
+    fun handleKeyEvent(event: KeyEvent): Boolean {
+        if (event.type != KeyEventType.KeyDown) return false
+        if (selectedRow !in 0..8 || selectedCol !in 0..8) {
+            if (event.key in arrowKeys) {
+                selectCell(0, 0)
+                return true
+            }
+            return false
+        }
+        when (event.key) {
+            Key.DirectionUp -> selectCell((selectedRow + 8) % 9, selectedCol)
+            Key.DirectionDown -> selectCell((selectedRow + 1) % 9, selectedCol)
+            Key.DirectionLeft -> selectCell(selectedRow, (selectedCol + 8) % 9)
+            Key.DirectionRight -> selectCell(selectedRow, (selectedCol + 1) % 9)
+            Key.Zero, Key.NumPad0, Key.Spacebar, Key.Backspace, Key.Delete -> clearSelectedCell()
+            else -> {
+                val digit = digitKeys[event.key] ?: return false
+                enterDigit(digit)
+            }
+        }
+        return true
     }
 
     fun onSaveClicked() {
@@ -246,38 +348,52 @@ fun PuzzleEditScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             OpenSudokuTopBar(
-                title = screenTitle,
+                title = "",
                 onNavigateBack = ::handleBack,
                 actions = {
-                    // Check solvability button
-                    TextButton(
+                    val canUndo = game.hasSomethingToUndo()
+                    IconButton(
+                        modifier = Modifier.size(40.dp),
                         onClick = {
-                            showSolvabilityDialog = checkSolvability()
-                        }
+                            val undone = game.undo()
+                            if (undone != null) {
+                                selectedRow = undone.rowIndex
+                                selectedCol = undone.columnIndex
+                            }
+                            boardVersion++
+                            isModified = true
+                        },
+                        enabled = canUndo
                     ) {
-                        Text(
-                            text = stringResource(Res.string.check),
-                            fontWeight = FontWeight.Bold,
-                            color = colors.keypadButtonContent
+                        Icon(
+                            imageVector = SudokuIcons.Undo,
+                            contentDescription = stringResource(Res.string.undo),
+                            tint = colors.keypadButtonContent.copy(alpha = if (canUndo) 1f else 0.3f)
                         )
                     }
 
-                    // Save button
-                    Button(
+                    IconButton(onClick = { showSolvabilityDialog = checkSolvability() }, modifier = Modifier.size(40.dp)) {
+                        Icon(
+                            imageVector = SudokuIcons.Check,
+                            contentDescription = stringResource(Res.string.check),
+                            tint = colors.keypadButtonContent
+                        )
+                    }
+
+                    IconButton(
                         onClick = ::onSaveClicked,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.activeModeBackground,
-                            contentColor = getContrastingContentColor(colors.activeModeBackground)
-                        ),
-                        shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier.padding(horizontal = 4.dp)
+                        modifier = Modifier.size(40.dp)
                     ) {
-                        Text(stringResource(Res.string.save), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Icon(
+                            imageVector = SudokuIcons.Save,
+                            contentDescription = stringResource(Res.string.save),
+                            tint = colors.keypadButtonContent
+                        )
                     }
 
                     // Overflow Menu
                     Box {
-                        IconButton(onClick = { showOptionsMenu = true }) {
+                        IconButton(onClick = { showOptionsMenu = true }, modifier = Modifier.size(40.dp)) {
                             Text("⋮", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = colors.keypadButtonContent)
                         }
 
@@ -286,6 +402,13 @@ fun PuzzleEditScreen(
                             onDismissRequest = { showOptionsMenu = false },
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.clear_board), color = Color(0xFFD32F2F)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    showClearConfirmDialog = true
+                                }
+                            )
                             DropdownMenuItem(
                                 text = { Text(stringResource(Res.string.copy_to_clipboard)) },
                                 onClick = {
@@ -302,29 +425,129 @@ fun PuzzleEditScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.clear_board), color = Color(0xFFD32F2F)) },
+                                text = { Text(stringResource(Res.string.move_right_on_insert)) },
+                                trailingIcon = { Checkbox(checked = isMoveRightOnInsert, onCheckedChange = null) },
                                 onClick = {
                                     showOptionsMenu = false
-                                    showClearConfirmDialog = true
+                                    val enabled = !isMoveRightOnInsert
+                                    isMoveRightOnInsert = enabled
+                                    settingsRepository?.isEditorMoveRightOnInsert = enabled
+                                    snackbarHostState.currentSnackbarData?.dismiss()
+                                    scope.launch { snackbarHostState.showSnackbar(if (enabled) moveRightOnMessage else moveRightOffMessage) }
                                 }
                             )
+                            if (onSettingsClicked != null) {
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                                DropdownMenuItem(
+                                    text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onSettingsClicked()
+                                    }
+                                )
+                            }
                         }
                     }
                 }
             )
         }
     ) { innerPadding ->
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(colors.background)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = 8.dp)
+                .focusRequester(focusRequester)
+                .focusable()
+                .onKeyEvent(::handleKeyEvent)
         ) {
-            // Target folder selector
-            if (availableFolders.isNotEmpty()) {
+            val screenMaxWidth = maxWidth
+            val screenMaxHeight = maxHeight
+            val isLandscape = screenMaxWidth > screenMaxHeight
+            val currentSelectedCell = if (selectedRow in 0..8 && selectedCol in 0..8) game.board.getCell(selectedRow, selectedCol) else null
+
+            val boardContent = @Composable { boardModifier: Modifier ->
+                BoxWithConstraints(modifier = boardModifier, contentAlignment = Alignment.Center) {
+                    val boardSize = minOf(maxWidth, maxHeight)
+                    SudokuBoardCanvas(
+                        board = game.board,
+                        boardVersion = boardVersion,
+                        selectedRow = selectedRow,
+                        selectedCol = selectedCol,
+                        highlightWrongValues = WrongValueHighlightMode.DIRECT,
+                        highlightedValue = highlightedValue,
+                        sameValueHighlightMode = highlightStyle,
+                        selectedFont = selectedFont,
+                        modifier = Modifier.size(boardSize),
+                        onCellClicked = ::selectCell
+                    )
+                }
+            }
+
+            val keypadSection = @Composable { buttonSize: Dp ->
+                    SudokuKeypad(
+                        digitsPlacedCount = digitsCount,
+                        showDigitCount = false,
+                        selectedCell = currentSelectedCell,
+                        boardVersion = boardVersion,
+                        isEditMode = true,
+                        buttonHeight = buttonSize,
+                        highlightedDigit = highlightedValue,
+                        selectedFont = selectedFont,
+                        isHighlightingEnabled = isKeypadHighlighting,
+                        onDigitClicked = ::enterDigit,
+                        onDigitLongClicked = { digit -> highlightedValue = if (highlightedValue == digit) 0 else digit },
+                        onEraseClicked = ::clearSelectedCell
+                    )
+            }
+
+            // Sized like the play screen: square keypad buttons, the board takes the rest.
+            if (isLandscape) {
+                val maxButtonHeight = ((screenMaxHeight - 24.dp) / 3f).coerceAtLeast(36.dp)
+                val maxButtonWidth = ((screenMaxWidth / 2f - 16.dp - 32.dp) / 5f).coerceAtLeast(36.dp)
+                val buttonSize = minOf(maxButtonHeight, maxButtonWidth, 68.dp)
+                Row(
+                    modifier = Modifier.fillMaxSize().padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    boardContent(Modifier.weight(1f).fillMaxHeight().padding(end = 6.dp))
+                    Box(
+                        modifier = Modifier.weight(1f).fillMaxHeight().padding(start = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Box(modifier = Modifier.width(buttonSize * 5 + 32.dp)) { keypadSection(buttonSize) }
+                    }
+                }
+            } else {
+                val maxButtonWidth = ((screenMaxWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
+                val maxButtonHeight = ((screenMaxHeight - screenMaxWidth - 24.dp) / 3f).coerceAtLeast(36.dp)
+                val buttonSize = minOf(maxButtonWidth, maxButtonHeight, 72.dp)
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    boardContent(Modifier.fillMaxWidth().weight(1f, fill = false).padding(vertical = 4.dp))
+                    Box(
+                        modifier = Modifier.width(buttonSize * 5 + 32.dp).padding(bottom = 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        keypadSection(buttonSize)
+                    }
+                }
+            }
+        }
+    }
+
+    // --- DIALOGS ---
+
+    // Folder choice when a new puzzle is saved for the first time
+    if (showFolderDialog) {
+        AlertDialog(
+            onDismissRequest = { showFolderDialog = false },
+            title = { Text(stringResource(Res.string.save_to_folder), fontWeight = FontWeight.Bold) },
+            text = {
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier
@@ -332,30 +555,24 @@ fun PuzzleEditScreen(
                             .clip(RoundedCornerShape(8.dp))
                             .background(colors.keypadButtonBackground)
                             .clickable { showFolderMenu = true }
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Column {
-                            Text(
-                                text = stringResource(Res.string.save_to_folder),
-                                fontSize = 11.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.6f)
-                            )
-                            Text(
-                                text = folderDisplayName,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.keypadButtonContent
-                            )
-                        }
+                        Text(
+                            text = folderDisplayName,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.keypadButtonContent,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
                         Text("▾", fontSize = 16.sp, color = colors.keypadButtonContent)
                     }
 
                     DropdownMenu(
                         expanded = showFolderMenu,
                         onDismissRequest = { showFolderMenu = false },
-                        modifier = Modifier.fillMaxWidth(0.9f).heightIn(max = 280.dp)
+                        modifier = Modifier.heightIn(max = 280.dp)
                     ) {
                         for (folder in availableFolders) {
                             DropdownMenuItem(
@@ -369,114 +586,33 @@ fun PuzzleEditScreen(
                                     selectedFolderId = folder.id
                                     pickedFolderId = folder.id
                                     showFolderMenu = false
-                                    isModified = true
                                 }
                             )
                         }
                     }
                 }
-            }
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // 9x9 Board Canvas
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f, fill = false),
-                contentAlignment = Alignment.Center
-            ) {
-                SudokuBoardCanvas(
-                    board = game.board,
-                    boardVersion = boardVersion,
-                    selectedRow = selectedRow,
-                    selectedCol = selectedCol,
-                    highlightWrongValues = WrongValueHighlightMode.DIRECT,
-                    modifier = Modifier.fillMaxWidth(),
-                    onCellClicked = { r, c ->
-                        selectedRow = r
-                        selectedCol = c
-                    }
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Action row: Undo & Erase
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TextButton(
+            },
+            confirmButton = {
+                Button(
                     onClick = {
-                        val undone = game.undo()
-                        if (undone != null) {
-                            selectedRow = undone.rowIndex
-                            selectedCol = undone.columnIndex
-                        }
-                        boardVersion++
-                        isModified = true
+                        showFolderDialog = false
+                        saveToFolder()
                     },
-                    enabled = game.hasSomethingToUndo()
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.activeModeBackground,
+                        contentColor = getContrastingContentColor(colors.activeModeBackground)
+                    )
                 ) {
-                    Text("↶ " + stringResource(Res.string.undo), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Text(stringResource(Res.string.save))
                 }
-
-                Text(
-                    text = stringResource(Res.string.tap_a_cell_then_pick_a_number_1_9),
-                    fontSize = 12.sp,
-                    color = colors.keypadButtonContent.copy(alpha = 0.6f)
-                )
-
-                TextButton(
-                    onClick = {
-                        if (selectedRow in 0..8 && selectedCol in 0..8) {
-                            val cell = game.board.getCell(selectedRow, selectedCol)
-                            game.setCellValue(cell, 0, isManual = true)
-                            boardVersion++
-                            isModified = true
-                        }
-                    }
-                ) {
-                    Text("⌫ " + stringResource(Res.string.clear), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            },
+            dismissButton = {
+                TextButton(onClick = { showFolderDialog = false }) {
+                    Text(stringResource(Res.string.cancel))
                 }
             }
-
-            // Keypad: 1 to 9
-            val currentSelectedCell = if (selectedRow in 0..8 && selectedCol in 0..8) game.board.getCell(selectedRow, selectedCol) else null
-            SudokuKeypad(
-                digitsPlacedCount = digitsCount,
-                showDigitCount = true,
-                selectedCell = currentSelectedCell,
-                boardVersion = boardVersion,
-                isEditMode = true,
-                onDigitClicked = { digit ->
-                    if (selectedRow in 0..8 && selectedCol in 0..8) {
-                        val cell = game.board.getCell(selectedRow, selectedCol)
-                        val newDigit = if (cell.value == digit) 0 else digit
-                        game.setCellValue(cell, newDigit, isManual = true)
-                        boardVersion++
-                        isModified = true
-                    }
-                },
-                onEraseClicked = {
-                    if (selectedRow in 0..8 && selectedCol in 0..8) {
-                        val cell = game.board.getCell(selectedRow, selectedCol)
-                        game.setCellValue(cell, 0, isManual = true)
-                        boardVersion++
-                        isModified = true
-                    }
-                }
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-        }
+        )
     }
-
-    // --- DIALOGS ---
 
     // Solvability Result Dialog
     showSolvabilityDialog?.let { status ->
@@ -701,3 +837,21 @@ fun PuzzleEditScreen(
         )
     }
 }
+
+/** Editor state kept by the app while the editor is on the back stack, so leaving for Settings loses nothing. */
+class PuzzleEditSession {
+    var game: SudokuGame? = null
+    var isModified by mutableStateOf(false)
+    var pickedFolderId by mutableStateOf<Long?>(null)
+    var selectedRow by mutableStateOf(-1)
+    var selectedCol by mutableStateOf(-1)
+    var highlightedValue by mutableStateOf(0)
+}
+
+private val arrowKeys = setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)
+
+private val digitKeys = mapOf(
+    Key.One to 1, Key.NumPad1 to 1, Key.Two to 2, Key.NumPad2 to 2, Key.Three to 3, Key.NumPad3 to 3,
+    Key.Four to 4, Key.NumPad4 to 4, Key.Five to 5, Key.NumPad5 to 5, Key.Six to 6, Key.NumPad6 to 6,
+    Key.Seven to 7, Key.NumPad7 to 7, Key.Eight to 8, Key.NumPad8 to 8, Key.Nine to 9, Key.NumPad9 to 9
+)

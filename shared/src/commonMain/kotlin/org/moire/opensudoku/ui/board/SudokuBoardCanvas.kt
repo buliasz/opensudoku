@@ -451,7 +451,8 @@ fun shouldHighlightAsInvalid(
     board: SudokuBoard,
     highlightWrongValues: WrongValueHighlightMode
 ): Boolean {
-    if (cell.value == 0 || !cell.isEditable) return false
+    // In the puzzle editor every value is a clue being entered, so clues are checked too.
+    if (cell.value == 0 || (!cell.isEditable && !board.isEditMode)) return false
     return when (highlightWrongValues) {
         WrongValueHighlightMode.OFF -> false
         WrongValueHighlightMode.DIRECT -> {

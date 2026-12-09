@@ -402,6 +402,8 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
 				cells[row][col] = from[row][col]
 			}
 		}
+		// The new cells must belong to this board's rows, columns and boxes, or validation checks the old ones.
+		initCollection()
 		onChange()
 	}
 
