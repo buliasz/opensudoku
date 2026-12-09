@@ -449,6 +449,7 @@ fun SettingsScreen(
                                 stringResource(Res.string.highlight_cells_containing_selected_cell_value)
                             },
                             fontSize = 12.sp,
+                            lineHeight = 15.sp,
                             color = colors.keypadButtonContent.copy(alpha = 0.7f)
                         )
                         Spacer(modifier = Modifier.height(10.dp))
@@ -471,6 +472,7 @@ fun SettingsScreen(
                             Text(
                                 text = stringResource(Res.string.choose_how_matching_pencil_marks_are_highlighted),
                                 fontSize = 12.sp,
+                                lineHeight = 15.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
                             Spacer(modifier = Modifier.height(10.dp))
@@ -963,6 +965,7 @@ private fun <T> SegmentedPickerRow(
             Text(
                 text = subtitle,
                 fontSize = 12.sp,
+                lineHeight = 15.sp,
                 color = colors.uiTextSecondary
             )
         }
@@ -1128,6 +1131,7 @@ private fun SettingSwitchRow(
                 Text(
                     text = subtitle,
                     fontSize = 12.sp,
+                    lineHeight = 15.sp,
                     color = colors.uiTextSecondary
                 )
             }
@@ -1195,6 +1199,7 @@ private fun SettingThemePickerRow(
                         Text(
                             text = "✎ " + stringResource(Res.string.edit),
                             fontSize = 12.sp,
+                            lineHeight = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.activeModeBackground
                         )
