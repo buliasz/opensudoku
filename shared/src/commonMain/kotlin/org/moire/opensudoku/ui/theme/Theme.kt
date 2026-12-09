@@ -15,6 +15,9 @@ package org.moire.opensudoku.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.em
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -122,7 +125,34 @@ fun OpenSudokuTheme(
         SystemBarsAppearance(isDarkBackground = sudokuColors.background.luminance() < 0.5f)
         MaterialTheme(
             colorScheme = materialColors,
+            typography = proportionalTypography,
             content = content
         )
     }
+}
+
+/**
+ * Material typography with line heights relative to the font size, so text that overrides
+ * `fontSize` (e.g. a 12sp description) gets matching line spacing instead of the style's
+ * fixed line height (24sp for bodyLarge).
+ */
+private val proportionalTypography: Typography = Typography().let { t ->
+    fun TextStyle.proportional() = copy(lineHeight = (minOf(lineHeight.value / fontSize.value, 1.3f)).em)
+    Typography(
+        displayLarge = t.displayLarge.proportional(),
+        displayMedium = t.displayMedium.proportional(),
+        displaySmall = t.displaySmall.proportional(),
+        headlineLarge = t.headlineLarge.proportional(),
+        headlineMedium = t.headlineMedium.proportional(),
+        headlineSmall = t.headlineSmall.proportional(),
+        titleLarge = t.titleLarge.proportional(),
+        titleMedium = t.titleMedium.proportional(),
+        titleSmall = t.titleSmall.proportional(),
+        bodyLarge = t.bodyLarge.proportional(),
+        bodyMedium = t.bodyMedium.proportional(),
+        bodySmall = t.bodySmall.proportional(),
+        labelLarge = t.labelLarge.proportional(),
+        labelMedium = t.labelMedium.proportional(),
+        labelSmall = t.labelSmall.proportional(),
+    )
 }
