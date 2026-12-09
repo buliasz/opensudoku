@@ -69,6 +69,11 @@
     <string name="help">Apu</string>
     <string name="that_is_all">Siinä kaikki</string>
     <string name="im_select_on_tap_hint">Käytät tällä hetkellä <i>Valitse solu ja syötä</i> syöttötilaa. Napit toimivat kuten normaalissa näppäimistössä. Valitse ensin solu napauttamalla sitä ja paina sitten numeroa muokataksesi sen sisältöä. Paina kynämerkkejä ottaaksesi käyttöön solun apumerkintöjen muokkauksen.</string>
+    <string name="im_select_on_tap_tutorial">Käytät tällä hetkellä <i>Valitse solu ja syötä</i> syöttötilaa. Napit toimivat kuten normaalissa näppäimistössä. Valitse ensin solu napauttamalla sitä ja paina sitten numeroa muokataksesi sen sisältöä.</string>
+    <string name="im_insert_on_tap_tutorial">Käytät tällä hetkellä <i>Sijoita solun napautuksella</i> syöttötilaa. Valitse ensin numero napauttamalla sitä. Napauta sitten soluja, joihin haluat syöttää valitun numeron.</string>
+    <string name="im_popup_tutorial">Käytät tällä hetkellä <i>Ikkuna</i> syöttötilaa. Valitse solu napauttamalla muokataksesi sen sisältöä.</string>
+    <string name="tutorial_switch_input_method">Huomaa nappula oikeassa alakulmassa. Voit käyttää sitä syöttötilan vaihtamiseen.</string>
+    <string name="tutorial_pencil_marks_button">Paina kynämerkkejä ottaaksesi käyttöön solun apumerkintöjen muokkauksen.</string>
     <string name="im_disable_modes_hint">Muista, että kaikkia syöttömetodeja ei tarvitse käyttää. Jokaisen voi halutessaan poistaa käytöstä pelin asetuksista. Myös näppäimistöä ja hiirtä voi käyttää pelin ohjaamiseen. Mikäli haluat syöttää apumerkintöjä näppäimistöä käytettäessä, paina haluttua numeroa yhdessä Alt-näppäimen (ensisijainen merkintä) tai Shift-näppäimen (toissijainen merkintä, jos käytössä) kanssa.</string>
     <string name="game">Muut peliasetukset</string>
     <string name="show_hints">Ensimmäisen käytön vinkit</string>
@@ -496,6 +501,7 @@
     <string name="playing_random_puzzle_toast">Pelataan pulmaa kansiosta %1$s. Lisätiedot löytyvät kohdasta 'Pulman tiedot'.</string>
     <string name="long_tap_tutorial_title">Paina numeroa pitkään</string>
     <string name="long_tap_tutorial_message">Uusi ominaisuus: Paina ja pidä näppäimistön numeroa korostaaksesi samat numerot laudalla. Tavallinen napautus toimii tässä syöttötilassa kuten ennenkin.</string>
+    <string name="long_tap_tutorial_intro">Paina ja pidä näppäimistön numeroa korostaaksesi samat numerot laudalla. Tavallinen napautus toimii tässä syöttötilassa kuten ennenkin.</string>
     <string name="long_tap_tutorial_settings_hint">Voit poistaa tämän käytöstä kohdassa Asetukset → Saman numeron korostus.</string>
     <string name="got_it">Selvä</string>
     <string name="whats_new">Mitä uutta</string>

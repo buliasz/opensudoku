@@ -143,8 +143,14 @@
     <string name="clear_cell_colors_confirm">Ștergi toate culorile celulelor de pe tablă?</string>
     <string name="im_insert_on_tap_hint">Acum ești în modul de introducere <i>Inserare prin atingere celulă</i>. Mai întâi alege un buton apăsându-l. Apoi atinge celulele în care vrei să aplici tasta aleasă. Apasă butonul de notițe pentru a edita notițele celulei.</string>
     <string name="im_select_on_tap_hint">Acum ești în modul de introducere <i>Selectare prin atingere celulă</i>. Butoanele funcționează ca o tastatură obișnuită. Mai întâi selectează o celulă atingând-o, apoi apasă un buton pentru a modifica celula selectată. Apasă butonul de notițe pentru a edita notițele celulei.</string>
+    <string name="im_select_on_tap_tutorial">Acum ești în modul de introducere <i>Selectare prin atingere celulă</i>. Butoanele funcționează ca o tastatură obișnuită. Mai întâi selectează o celulă atingând-o, apoi apasă un buton pentru a modifica celula selectată.</string>
+    <string name="im_insert_on_tap_tutorial">Acum ești în modul de introducere <i>Inserare prin atingere celulă</i>. Mai întâi alege un buton apăsându-l. Apoi atinge celulele în care vrei să aplici tasta aleasă.</string>
+    <string name="im_popup_tutorial">Acum ești în modul de introducere <i>Popup</i>. Alege orice celulă prin atingere pentru a edita conținutul ei.</string>
+    <string name="tutorial_switch_input_method">Observă butonul din colțul din dreapta de jos. Îl poți folosi pentru a schimba între modurile de introducere.</string>
+    <string name="tutorial_pencil_marks_button">Apasă butonul de notițe pentru a edita notițele celulei.</string>
     <string name="long_tap_tutorial_title">Apasă lung o cifră</string>
     <string name="long_tap_tutorial_message">Funcție nouă: ține apăsată o cifră pe tastatură pentru a evidenția valorile identice de pe tablă. O atingere obișnuită funcționează în continuare ca de obicei în acest mod de introducere.</string>
+    <string name="long_tap_tutorial_intro">Ține apăsată o cifră pe tastatură pentru a evidenția valorile identice de pe tablă. O atingere obișnuită funcționează în continuare ca de obicei în acest mod de introducere.</string>
     <string name="long_tap_tutorial_settings_hint">Poți dezactiva asta în Setări → Evidențierea valorilor identice.</string>
     <string name="got_it">Am înțeles</string>
     <string name="im_disable_modes_hint">Nu trebuie să folosești toate modurile de introducere. Le poți dezactiva pe oricare în setările jocului. Poți folosi și tastatura și trackball-ul pentru a controla jocul. Pentru a introduce notițe de la tastatură, apasă cifra împreună cu Alt (principale) sau Shift (secundare, dacă sunt activate).</string>

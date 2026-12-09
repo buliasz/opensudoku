@@ -13,7 +13,6 @@
 
 package org.moire.opensudoku.ui.game
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -55,6 +54,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -65,17 +66,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -130,11 +125,6 @@ import opensudoku.shared.generated.resources.congrats_mistakes
 import opensudoku.shared.generated.resources.congrats_hints
 import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.used_solver
-import opensudoku.shared.generated.resources.long_tap_tutorial_title
-import opensudoku.shared.generated.resources.long_tap_tutorial_message
-import opensudoku.shared.generated.resources.long_tap_tutorial_settings_hint
-import opensudoku.shared.generated.resources.got_it
-import opensudoku.shared.generated.resources.new_badge
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.apply_step
@@ -254,7 +244,10 @@ fun OpenSudokuPlayScreen(
     onToggleBell: ((Boolean) -> Unit)? = null,
     onInputMethodChanged: ((InputMethodMode) -> Unit)? = null,
     hasSeenLongTapTutorial: Boolean = true,
-    onLongTapTutorialSeen: (() -> Unit)? = null
+    onLongTapTutorialSeen: (() -> Unit)? = null,
+    showTutorial: Boolean = false,
+    isTutorialStepSeen: (String) -> Boolean = { true },
+    onTutorialStepSeen: (String) -> Unit = {}
 ) {
     gameState.sameValueHighlightMode = sameValueHighlightMode
     gameState.isKeypadHighlightingEnabled = keypadHighlightingEnabled
@@ -282,23 +275,60 @@ fun OpenSudokuPlayScreen(
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
     var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
-    var showLongTapTutorial by remember { mutableStateOf(false) }
-    var tutorialOverlayPositionInRoot by remember { mutableStateOf(Offset.Zero) }
-    var digitGridBoundsInRoot by remember { mutableStateOf<Rect?>(null) }
+    val tutorialQueue = remember { mutableStateListOf<TutorialStep>() }
+    val currentTutorialStep = tutorialQueue.firstOrNull()
+    val tutorialTargetBounds = remember { mutableStateMapOf<TutorialTarget, Rect>() }
 
-    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled) {
-        if (!longTapTutorialSeen && keypadHighlightingEnabled &&
-            (gameState.inputMethod == InputMethodMode.CONTROL_PANEL ||
-                gameState.inputMethod == InputMethodMode.INSERT_ON_TAP)
-        ) {
-            showLongTapTutorial = true
+    fun enqueueTutorialStep(step: TutorialStep) {
+        if (tutorialQueue.none { it.key == step.key }) tutorialQueue.add(step)
+    }
+
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints) {
+        val method = gameState.inputMethod
+        val longTapApplies = !longTapTutorialSeen && keypadHighlightingEnabled &&
+            (method == InputMethodMode.CONTROL_PANEL || method == InputMethodMode.INSERT_ON_TAP)
+        var longTapExplained = tutorialQueue.any { it is TutorialStep.InputMethod && it.withLongTap }
+        if (showTutorial) {
+            if (!isTutorialStepSeen(TutorialStep.Welcome.key)) enqueueTutorialStep(TutorialStep.Welcome)
+            if (!isTutorialStepSeen(method.name)) {
+                val withLongTap = longTapApplies && !longTapExplained
+                enqueueTutorialStep(TutorialStep.InputMethod(method, withLongTap))
+                longTapExplained = longTapExplained || withLongTap
+                if (method != InputMethodMode.POPUP_DIAL && !isTutorialStepSeen(TutorialStep.PencilMarks.key)) {
+                    enqueueTutorialStep(TutorialStep.PencilMarks)
+                }
+                if (enabledInputMethods.size > 1 && !isTutorialStepSeen(TutorialStep.SwitchInputMethod.key)) {
+                    enqueueTutorialStep(TutorialStep.SwitchInputMethod)
+                }
+            }
+        }
+        if (longTapApplies && !longTapExplained) enqueueTutorialStep(TutorialStep.LongTap)
+        if (showTutorial && !isTutorialStepSeen(TutorialStep.ThatIsAll.key)) {
+            val allMethodsCovered = enabledInputMethods.all { enabled ->
+                isTutorialStepSeen(enabled.name) || tutorialQueue.any { it is TutorialStep.InputMethod && it.method == enabled }
+            }
+            if (allMethodsCovered) {
+                if (showHints && !isTutorialStepSeen(TutorialStep.HintButton.key)) enqueueTutorialStep(TutorialStep.HintButton)
+                enqueueTutorialStep(TutorialStep.ThatIsAll)
+            }
         }
     }
 
-    val dismissLongTapTutorial: () -> Unit = {
-        showLongTapTutorial = false
-        longTapTutorialSeen = true
-        onLongTapTutorialSeen?.invoke()
+    val dismissTutorialStep: () -> Unit = {
+        when (val step = tutorialQueue.removeFirstOrNull()) {
+            null -> {}
+            TutorialStep.LongTap -> {
+                longTapTutorialSeen = true
+                onLongTapTutorialSeen?.invoke()
+            }
+            else -> {
+                onTutorialStepSeen(step.key)
+                if (step is TutorialStep.InputMethod && step.withLongTap) {
+                    longTapTutorialSeen = true
+                    onLongTapTutorialSeen?.invoke()
+                }
+            }
+        }
     }
 
     BackHandler(enabled = true) {
@@ -696,6 +726,7 @@ fun OpenSudokuPlayScreen(
                             else -> 38.dp
                         }
                         SudokuControls(
+                            modifier = Modifier.onGloballyPositioned { tutorialTargetBounds[TutorialTarget.HINT] = it.boundsInRoot() },
                             buttonHeight = hintButtonHeight,
                             onHintClicked = onHintClicked
                         )
@@ -723,7 +754,8 @@ fun OpenSudokuPlayScreen(
                         isColoringEnabled = isCellColoringEnabled,
                         isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
                         isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
-                        onDigitGridBoundsChanged = { digitGridBoundsInRoot = it },
+                        onDigitGridBoundsChanged = { tutorialTargetBounds[TutorialTarget.DIGITS] = it },
+                        onTutorialTargetBoundsChanged = { target, bounds -> tutorialTargetBounds[target] = bounds },
                         inputMethod = gameState.inputMethod,
                         selectedFont = selectedFont,
                         canCycleInputMode = enabledInputMethods.size > 1,
@@ -897,6 +929,7 @@ fun OpenSudokuPlayScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (showHints) {
                                 SudokuVerticalHintButton(
+                                    modifier = Modifier.onGloballyPositioned { tutorialTargetBounds[TutorialTarget.HINT] = it.boundsInRoot() },
                                     width = portraitButtonSize,
                                     height = portraitHintHeight,
                                     onHintClicked = onHintClicked
@@ -946,93 +979,13 @@ fun OpenSudokuPlayScreen(
 
         // --- DIALOGS ---
 
-        if (showLongTapTutorial) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clickable(onClick = dismissLongTapTutorial)
-            ) {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .onGloballyPositioned {
-                            tutorialOverlayPositionInRoot = it.positionInRoot()
-                        }
-                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                ) {
-                    drawRect(Color.Black.copy(alpha = 0.68f))
-                    digitGridBoundsInRoot?.let { bounds ->
-                        val inset = 8.dp.toPx()
-                        val topLeft = Offset(
-                            x = bounds.left - tutorialOverlayPositionInRoot.x - inset,
-                            y = bounds.top - tutorialOverlayPositionInRoot.y - inset
-                        )
-                        val spotlightSize = Size(
-                            width = bounds.width + inset * 2,
-                            height = bounds.height + inset * 2
-                        )
-                        drawRoundRect(
-                            color = Color.Transparent,
-                            topLeft = topLeft,
-                            size = spotlightSize,
-                            cornerRadius = CornerRadius(12.dp.toPx()),
-                            blendMode = BlendMode.Clear
-                        )
-                    }
-                }
-
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .fillMaxWidth()
-                        .widthIn(max = 560.dp)
-                        .padding(horizontal = 24.dp)
-                        .clickable {},
-                    shape = RoundedCornerShape(28.dp),
-                    color = colors.background,
-                    tonalElevation = 6.dp
-                ) {
-                    Column(
-                        modifier = Modifier.padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = stringResource(Res.string.long_tap_tutorial_title),
-                                fontWeight = FontWeight.Bold
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(colors.activeModeBackground.copy(alpha = 0.15f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(Res.string.new_badge),
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.activeModeBackground
-                                )
-                            }
-                        }
-
-                        Text(stringResource(Res.string.long_tap_tutorial_message))
-                        Text(stringResource(Res.string.long_tap_tutorial_settings_hint))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End
-                        ) {
-                            TextButton(onClick = dismissLongTapTutorial) {
-                                Text(stringResource(Res.string.got_it))
-                            }
-                        }
-                    }
-                }
+        currentTutorialStep?.let { step ->
+            val shownTargets = if (doubleMarksMode == DoubleMarksMode.SINGLE) {
+                tutorialTargetBounds - TutorialTarget.SECONDARY_MARKS
+            } else {
+                tutorialTargetBounds
             }
+            TutorialStepOverlay(step = step, targetBounds = shownTargets, onDismiss = dismissTutorialStep)
         }
 
         // Puzzle Solvability Alert Dialog

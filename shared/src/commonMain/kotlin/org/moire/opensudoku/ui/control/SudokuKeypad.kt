@@ -49,7 +49,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import org.moire.opensudoku.ui.game.TutorialTarget
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -165,6 +167,7 @@ fun SudokuKeypad(
     isDoubleMarksEnabled: Boolean = true,
     isEraseActive: Boolean = false,
     onDigitGridBoundsChanged: ((Rect) -> Unit)? = null,
+    onTutorialTargetBoundsChanged: ((TutorialTarget, Rect) -> Unit)? = null,
     inputMethod: InputMethodMode = InputMethodMode.CONTROL_PANEL,
     selectedFont: String = "123456789",
     modifier: Modifier = Modifier,
@@ -234,7 +237,7 @@ fun SudokuKeypad(
                             SwitchInputModeKeypadButton(
                                 inputMethod = inputMethod,
                                 isEnabled = true,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.INPUT_METHOD_SWITCH, true, onTutorialTargetBoundsChanged),
                                 onClick = onCycleInputMethod
                             )
                         }
@@ -387,7 +390,7 @@ fun SudokuKeypad(
                         contentDescription = stringResource(Res.string.primary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                         isVisible = !isPopupMode,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.PRIMARY_MARKS, !isPopupMode, onTutorialTargetBoundsChanged),
                         onClick = {
                             onEditModeChanged(
                                 if (editMode == SudokuEditMode.CORNER_NOTE) SudokuEditMode.VALUE
@@ -463,7 +466,7 @@ fun SudokuKeypad(
                         contentDescription = stringResource(Res.string.secondary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                         isVisible = !isPopupMode && isDoubleMarksEnabled,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.SECONDARY_MARKS, !isPopupMode && isDoubleMarksEnabled, onTutorialTargetBoundsChanged),
                         onClick = {
                             onEditModeChanged(
                                 if (editMode == SudokuEditMode.CENTER_NOTE) SudokuEditMode.VALUE
@@ -474,7 +477,7 @@ fun SudokuKeypad(
                     SwitchInputModeKeypadButton(
                         inputMethod = inputMethod,
                         isEnabled = canCycleInputMode,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.INPUT_METHOD_SWITCH, true, onTutorialTargetBoundsChanged),
                         onClick = onCycleInputMethod
                     )
                 }
@@ -484,6 +487,14 @@ fun SudokuKeypad(
 }
 
 
+
+private fun Modifier.reportTutorialBounds(
+    target: TutorialTarget,
+    isShown: Boolean,
+    onBoundsChanged: ((TutorialTarget, Rect) -> Unit)?
+): Modifier =
+    if (onBoundsChanged == null || !isShown) this
+    else onGloballyPositioned { onBoundsChanged(target, it.boundsInRoot()) }
 
 @Composable
 private fun DigitKeypadButton(
