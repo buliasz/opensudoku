@@ -15,6 +15,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -88,6 +89,38 @@ fun SudokuControls(
                     color = colors.keypadButtonContent
                 )
             }
+        }
+    }
+}
+
+/** Tall hint button shown to the left of the keypad in portrait. */
+@Composable
+fun SudokuVerticalHintButton(
+    width: Dp,
+    height: Dp,
+    onHintClicked: () -> Unit = {}
+) {
+    val colors = LocalSudokuColors.current
+    Box(
+        modifier = Modifier
+            .width(width)
+            .height(height)
+            .clip(RoundedCornerShape(8.dp))
+            .background(colors.keypadButtonBackground)
+            .clickable(onClick = onHintClicked),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(text = "💡", fontSize = if (width >= 42.dp) 20.sp else 16.sp)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(Res.string.hint),
+                fontSize = if (width >= 50.dp) 14.sp else 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.keypadButtonContent,
+                maxLines = 1,
+                softWrap = false
+            )
         }
     }
 }
