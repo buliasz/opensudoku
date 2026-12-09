@@ -137,7 +137,7 @@
     <string name="highlight_similar_cells_summary">Hebe Zellen mit gleicher Zahl wie die ausgewählte Zelle hervor.</string>
     <string name="contributors_label">Andere Mitwirkende</string>
     <string name="bidirectional_selection">Bidirektionale Auswahl</string>
-    <string name="bidirectional_selection_summary">Im EZ-Modus übernimmt die Auswahl einer festen Zahl die Zahl als nächste Eingabe.</string>
+    <string name="bidirectional_selection_summary">Im "Einfügen nach Tippen auf eine Zelle" EZ-Modus übernimmt die Auswahl einer nicht veränderbaren Zahl die Zahl als nächste Eingabe.</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_graph_paper">Karopapier</string>
     <string name="theme_light">Hell</string>
@@ -518,7 +518,7 @@
     <string name="validate_pencil_marks_summary">Hervorheben von Kandidaten, welche gegen die Regeln verstossen (Wert in Zeile, Spalte oder Block schon vorhanden).</string>
     <string name="primary_color_title">Grundfarbe</string>
     <string name="select_primary_color">Grundfarbe auswählen</string>
-    <string name="primary_color_summary">Grundfarbe für Menüs, Schalter usw. auswählen</string>
+    <string name="primary_color_summary">Auswählen der Grundfarbe für Menüs, Schalter, usw.</string>
     <string name="primary_color_explanation">Wegen Einschränkungen in Android kann die Farbe nur aus vordefinierten Farbthemen ausgewählt werden.</string>
     <string name="overwrite_confirmation">Diese Zelle hat schon einen Wert. Soll der überschrieben werden?</string>
     <string name="hint_apply_nextstep">Anwenden</string>
@@ -566,7 +566,7 @@
         <item quantity="one">Wollen sie wirklich den Ordner '%1$s' mit einem Rätsel löschen? Gelöscht ist gelöscht ...</item>
         <item quantity="other">Wollen sie den Ordner '%1$s' mit %2$d Rätseln löschen? Gelöscht ist gelöscht ...</item>
     </plurals>
-<string name="long_tap_tutorial_title">Langes Tippen auf eine Ziffer</string>
+    <string name="long_tap_tutorial_title">Langes Tippen auf eine Ziffer</string>
     <string name="long_tap_tutorial_message">Neue Funktion: Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="long_tap_tutorial_intro">Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="got_it">Alles klar</string>
@@ -586,8 +586,7 @@
     <string name="create_new_folder">Erstelle neuen Ordner</string>
     <string name="choose_existing_folder">Wähle vorhandenen Ordner</string>
     <string name="target_folder_defined_in_file">Ordner aus der Datei</string>
-
-  <string name="board_symbols_2">Spielsymbole</string>
+    <string name="board_symbols_2">Spielsymbole</string>
     <string name="cell_border_2">Zellrahmen</string>
     <string name="cell_coordinates">⊞ Zelle ➠ %1$d ➠ %2$d</string>
     <string name="clear_all_pencil_marks">Alle Kandidaten löschen</string>
@@ -603,7 +602,7 @@
     <string name="import_strategy_no_duplicates_title">keine Duplikate</string>
     <string name="import_strategy_synchronize_title">Synchronisieren</string>
     <string name="input_mode_popup_dial_short">Popup</string>
-    <string name="input_your_note_here">Eingabe ihrer Notizen hier</string>
+    <string name="input_your_note_here">Eingabe ihrer Notizen hier ...</string>
     <string name="last_played">Zuletzt gespielt</string>
     <string name="no_duplicates">keine Duplikate</string>
     <string name="no_solution_alert">Dieses Rätsel hat KEINE Lösung.</string>
@@ -809,7 +808,7 @@
     <string name="select_cell_first_then_choose_digit_from_keypad">Zuerst Zelle wählen, dann Zahl im Tastenfeld</string>
     <string name="digit_first_insert_on_tap">Zahl zuerst (Eintragen durch Tippen)</string>
     <string name="select_digit_first_then_tap_cells_to_fill">Zuerst Zahl wählen, dann auf Zellen tippen, um sie zu füllen</string>
-    <string name="popup_pop_up_on_cell_tap">Popup (Popup durch Tippen auf Zelle)</string>
+    <string name="popup_pop_up_on_cell_tap">Popup (Pop-up durch Tippen auf Zelle)</string>
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Tippen Sie auf eine Zelle, um das Popup-Wählfeld zu öffnen</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Spielzeit während des Spiels messen und anzeigen</string>
     <string name="count_and_display_number_of_incorrect_inputs">Anzahl falscher Eingaben zählen und anzeigen</string>
@@ -930,7 +929,7 @@
     <string name="exported_puzzle">Rätsel exportiert</string>
     <string name="input_mode_control_panel_title">Zelle zuerst (Auswahl durch Tippen)</string>
     <string name="input_mode_insert_on_tap_title">Zahl zuerst (Eintragen durch Tippen)</string>
-    <string name="input_mode_popup_dial_title">Popup (Popup durch Tippen)</string>
+    <string name="input_mode_popup_dial_title">Popup (Pop-up durch Tippen)</string>
     <string name="input_mode_control_panel_short">Zelle zuerst</string>
     <string name="input_mode_insert_on_tap_short">Zahl zuerst</string>
     <string name="import_strategy_no_duplicates_summary">Wenn das Rätsel bereits in einem Ordner existiert, wird es nicht importiert</string>
