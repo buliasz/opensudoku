@@ -794,7 +794,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Ressalta la fila, la columna i el requadre 3x3 de la cel·la activa</string>
     <string name="board_symbols_2">Símbols del tauler</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Trieu el conjunt de símbols per a representar les xifres de l'1 al 9</string>
-    <string name="validate_pencil_marks">Valida les anotacions</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Ressalta les anotacions en conflicte a la fila, la columna o el requadre</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Atenua els nombres del teclat quan s'han col·locat tots 9</string>
     <string name="auto_remove_pencil_marks">Suprimeix les anotacions automàticament</string>
@@ -824,8 +823,6 @@
     <string name="default_hint_detail">Detall de pista per defecte</string>
     <string name="default_import_strategy">Estratègia d'importació per defecte</string>
     <string name="system">Sistema</string>
-    <string name="immediate">Immediat</string>
-    <string name="on_conflict">En cas de conflicte</string>
     <string name="values_and_pencil_marks">Valors i anotacions</string>
     <string name="cell_first">Primer la cel·la</string>
     <string name="digit_first">Primer la xifra</string>

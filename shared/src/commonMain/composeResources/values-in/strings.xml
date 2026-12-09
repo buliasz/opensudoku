@@ -795,7 +795,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Sorot baris, kolom, dan kotak 3x3 dari sel aktif</string>
     <string name="board_symbols_2">Simbol Papan</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Pilih kumpulan simbol untuk menampilkan angka 1 sampai 9</string>
-    <string name="validate_pencil_marks">Validasi Tanda Pensil</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Sorot tanda pensil yang bertentangan di baris, kolom, atau kotak</string>
     <string name="highlight_completed_numbers">Sorot Angka yang Lengkap</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Redupkan angka di keypad setelah kesembilannya ditempatkan</string>
@@ -826,8 +825,6 @@
     <string name="default_hint_detail">Detail Petunjuk Bawaan</string>
     <string name="default_import_strategy">Strategi Impor Bawaan</string>
     <string name="system">Sistem</string>
-    <string name="immediate">Langsung</string>
-    <string name="on_conflict">Saat Bertentangan</string>
     <string name="values_only_2">Hanya Nilai</string>
     <string name="values_and_pencil_marks">Nilai dan Tanda Pensil</string>
     <string name="whole_cells_2">Seluruh Sel</string>

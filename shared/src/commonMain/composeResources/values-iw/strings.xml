@@ -785,7 +785,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">הדגשת השורה, העמודה והריבוע 3x3 של המשבצת הפעילה</string>
     <string name="board_symbols_2">סמלי הלוח</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">בחירת ערכת הסמלים שמייצגת את הספרות 1 עד 9</string>
-    <string name="validate_pencil_marks">אימות סימוני עיפרון</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">הדגשת סימוני עיפרון סותרים בשורה, בעמודה או בריבוע</string>
     <string name="highlight_completed_numbers">הדגשת מספרים שהושלמו</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">עמעום מספרים בלוח המקשים לאחר שכל 9 המופעים הוצבו</string>
@@ -817,8 +816,6 @@
     <string name="default_hint_detail">רמת פירוט ברירת מחדל לרמז</string>
     <string name="default_import_strategy">אסטרטגיית ייבוא ברירת מחדל</string>
     <string name="system">מערכת</string>
-    <string name="immediate">מיידי</string>
-    <string name="on_conflict">בהתנגשות</string>
     <string name="values_only_2">ערכים בלבד</string>
     <string name="values_and_pencil_marks">ערכים וסימוני עיפרון</string>
     <string name="whole_cells_2">משבצות שלמות</string>

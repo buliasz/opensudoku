@@ -813,7 +813,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Resalta la fila, la columna y el bloque 3x3 de la celda activa</string>
     <string name="board_symbols_2">Símbolos del tablero</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Selecciona el conjunto de símbolos que representa los dígitos del 1 al 9</string>
-    <string name="validate_pencil_marks">Validar anotaciones</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Resalta las anotaciones que entran en conflicto en la fila, la columna o el bloque</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Atenúa los números del teclado cuando ya se han colocado los 9</string>
     <string name="auto_remove_pencil_marks">Eliminar anotaciones automáticamente</string>
@@ -843,8 +842,6 @@
     <string name="default_hint_detail">Detalle de pista predeterminado</string>
     <string name="default_import_strategy">Estrategia de importación predeterminada</string>
     <string name="system">Sistema</string>
-    <string name="immediate">Inmediato</string>
-    <string name="on_conflict">Al haber conflicto</string>
     <string name="values_and_pencil_marks">Valores y anotaciones</string>
     <string name="cell_first">Celda primero</string>
     <string name="digit_first">Dígito primero</string>

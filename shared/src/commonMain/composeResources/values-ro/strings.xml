@@ -795,7 +795,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Evidențiază rândul, coloana și careul 3x3 al celulei active</string>
     <string name="board_symbols_2">Simbolurile tablei</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Alege setul de simboluri pentru cifrele de la 1 la 9</string>
-    <string name="validate_pencil_marks">Validează notițele</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Evidențiază notițele aflate în conflict în rând, coloană sau careu</string>
     <string name="highlight_completed_numbers">Evidențiază cifrele completate</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Estompează cifrele de pe tastatură după ce toate 9 sunt plasate</string>
@@ -827,8 +826,6 @@
     <string name="default_hint_detail">Nivelul implicit de detaliu al indiciului</string>
     <string name="default_import_strategy">Strategie implicită de importare</string>
     <string name="system">Sistem</string>
-    <string name="immediate">Imediat</string>
-    <string name="on_conflict">La conflict</string>
     <string name="values_only_2">Doar valori</string>
     <string name="values_and_pencil_marks">Valori și notițe</string>
     <string name="whole_cells_2">Celule întregi</string>

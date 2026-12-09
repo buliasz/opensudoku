@@ -799,7 +799,6 @@
     <string name="highlight_incorrect_values">Markera felaktiga värden</string>
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Markera rad, kolumn och 3x3-ruta för den aktiva cellen</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Välj symboluppsättning för siffrorna 1 till 9</string>
-    <string name="validate_pencil_marks">Validera blyertsmarkeringar</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Markera motstridiga blyertsmarkeringar i rad, kolumn eller ruta</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Tona ned siffror på knappsatsen när alla 9 har placerats</string>
     <string name="auto_remove_pencil_marks">Ta bort blyertsmarkeringar automatiskt</string>
@@ -829,8 +828,6 @@
     <string name="default_hint_detail">Standardnivå för tips</string>
     <string name="default_import_strategy">Standardimportstrategi</string>
     <string name="system">System</string>
-    <string name="immediate">Direkt</string>
-    <string name="on_conflict">Vid konflikt</string>
     <string name="values_and_pencil_marks">Värden och blyertsmarkeringar</string>
     <string name="cell_first">Cell först</string>
     <string name="digit_first">Siffra först</string>

@@ -102,12 +102,18 @@ import opensudoku.shared.generated.resources.haptic_feedback
 import opensudoku.shared.generated.resources.highlight_completed_numbers
 import opensudoku.shared.generated.resources.highlight_conflicting_pencil_marks_in_row_column_or_block
 import opensudoku.shared.generated.resources.highlight_incorrect_values
+import opensudoku.shared.generated.resources.highlight_wrong_values_conflicts
+import opensudoku.shared.generated.resources.highlight_wrong_values_conflicts_summary
+import opensudoku.shared.generated.resources.highlight_wrong_values_mistakes_summary
+import opensudoku.shared.generated.resources.highlight_wrong_values_summary
+import opensudoku.shared.generated.resources.mistakes
+import opensudoku.shared.generated.resources.secondary_pencil_marks_summary
+import opensudoku.shared.generated.resources.highlight_wrong_values_off_summary
 import opensudoku.shared.generated.resources.highlight_row_column_and_3x3_block_of_active_cell
 import opensudoku.shared.generated.resources.same_value_highlighting
 import opensudoku.shared.generated.resources.board_value_selected_highlighting_summary
 import opensudoku.shared.generated.resources.highlight_touched_cell_2
 import opensudoku.shared.generated.resources.hints_assistance
-import opensudoku.shared.generated.resources.immediate
 import opensudoku.shared.generated.resources.import_export
 import opensudoku.shared.generated.resources.import_strategy_clean_name
 import opensudoku.shared.generated.resources.input_method
@@ -116,7 +122,6 @@ import opensudoku.shared.generated.resources.keypad_highlighting_summary
 import opensudoku.shared.generated.resources.light_theme_palette
 import opensudoku.shared.generated.resources.no_duplicates
 import opensudoku.shared.generated.resources.none_0_dp
-import opensudoku.shared.generated.resources.on_conflict
 import opensudoku.shared.generated.resources.open_puzzle_folders_directly_on_application_launch
 import opensudoku.shared.generated.resources.play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion
 import opensudoku.shared.generated.resources.popup_2
@@ -157,7 +162,6 @@ import opensudoku.shared.generated.resources.theme_default
 import opensudoku.shared.generated.resources.theme_light
 import opensudoku.shared.generated.resources.theme_mode
 import opensudoku.shared.generated.resources.track_and_show_elapsed_time_during_gameplay
-import opensudoku.shared.generated.resources.validate_pencil_marks
 import opensudoku.shared.generated.resources.values_and_pencil_marks
 import opensudoku.shared.generated.resources.highlight_cells_containing_selected_cell_value
 import opensudoku.shared.generated.resources.highlight_cells_and_marks_matching_selected_cell_value
@@ -375,19 +379,65 @@ fun SettingsScreen(
             }
 
             item {
-                SegmentedPickerRow(
-                    title = stringResource(Res.string.highlight_incorrect_values),
-                    options = listOf(
-                        WrongValueHighlightMode.DIRECT to stringResource(Res.string.immediate),
-                        WrongValueHighlightMode.INDIRECT to stringResource(Res.string.on_conflict),
-                        WrongValueHighlightMode.OFF to stringResource(Res.string.secondary_marks_off)
-                    ),
-                    selected = highlightWrong,
-                    onSelectedChange = { newMode ->
-                        highlightWrong = newMode
-                        settingsRepository?.highlightWrongValues = newMode
-                    }
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.keypadButtonBackground)
+                        .padding(14.dp)
+                ) {
+                    Text(
+                        text = stringResource(Res.string.highlight_incorrect_values),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.uiText
+                    )
+
+                    HighlightCardDivider()
+
+                    Text(
+                        text = stringResource(Res.string.highlight_wrong_values_summary),
+                        fontSize = 12.sp,
+                        lineHeight = 15.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    HighlightOptionRow(
+                        options = listOf(
+                            WrongValueHighlightMode.OFF to stringResource(Res.string.secondary_marks_off),
+                            WrongValueHighlightMode.DIRECT to stringResource(Res.string.highlight_wrong_values_conflicts),
+                            WrongValueHighlightMode.INDIRECT to stringResource(Res.string.mistakes)
+                        ),
+                        selected = highlightWrong,
+                        onSelect = { newMode ->
+                            highlightWrong = newMode
+                            settingsRepository?.highlightWrongValues = newMode
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = when (highlightWrong) {
+                            WrongValueHighlightMode.OFF -> stringResource(Res.string.highlight_wrong_values_off_summary)
+                            WrongValueHighlightMode.DIRECT -> stringResource(Res.string.highlight_wrong_values_conflicts_summary)
+                            WrongValueHighlightMode.INDIRECT -> stringResource(Res.string.highlight_wrong_values_mistakes_summary)
+                        },
+                        fontSize = 12.sp,
+                        lineHeight = 15.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+
+                    HighlightCardDivider()
+
+                    HighlightToggleRow(
+                        text = stringResource(Res.string.highlight_conflicting_pencil_marks_in_row_column_or_block),
+                        checked = validatePencilMarks,
+                        onToggle = {
+                            validatePencilMarks = !validatePencilMarks
+                            settingsRepository?.isValidatePencilMarks = validatePencilMarks
+                            onSettingsChanged()
+                        }
+                    )
+                }
             }
 
             item {
@@ -502,7 +552,8 @@ fun SettingsScreen(
             item {
                 SegmentedPickerRow(
                     title = stringResource(Res.string.secondary_pencil_marks),
-                    subtitle = when (doubleMarksMode) {
+                    subtitle = stringResource(Res.string.secondary_pencil_marks_summary),
+                    selectedDescription = when (doubleMarksMode) {
                         DoubleMarksMode.SINGLE -> stringResource(Res.string.secondary_pencil_marks_disabled)
                         DoubleMarksMode.WITH_POSITIONAL -> stringResource(Res.string.secondary_marks_positional_summary)
                         DoubleMarksMode.WITH_CORNER -> stringResource(Res.string.secondary_marks_corners_first_summary)
@@ -535,19 +586,6 @@ fun SettingsScreen(
                     onSelectedChange = { newFont ->
                         selectedFont = newFont
                         settingsRepository?.selectedFont = newFont
-                    }
-                )
-            }
-
-            item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.validate_pencil_marks),
-                    subtitle = stringResource(Res.string.highlight_conflicting_pencil_marks_in_row_column_or_block),
-                    checked = validatePencilMarks,
-                    onCheckedChange = { checked ->
-                        validatePencilMarks = checked
-                        settingsRepository?.isValidatePencilMarks = checked
-                        onSettingsChanged()
                     }
                 )
             }
@@ -863,7 +901,7 @@ fun SettingsScreen(
             item {
                 SegmentedPickerRow(
                     title = stringResource(Res.string.default_import_strategy),
-                    subtitle = localizedImportStrategySummary(importStrategy),
+                    selectedDescription = localizedImportStrategySummary(importStrategy),
                     options = listOf(
                         ImportStrategy.NO_DUPLICATES to stringResource(Res.string.no_duplicates),
                         ImportStrategy.CLEAN to stringResource(Res.string.import_strategy_clean_name),
@@ -957,6 +995,7 @@ private fun Modifier.settingCard(grouped: Boolean): Modifier =
 private fun <T> SegmentedPickerRow(
     title: String,
     subtitle: String? = null,
+    selectedDescription: String? = null,
     options: List<Pair<T, String>>,
     selected: T,
     isOptionEnabled: (T) -> Boolean = { true },
@@ -1028,6 +1067,16 @@ private fun <T> SegmentedPickerRow(
                     )
                 }
             }
+        }
+
+        if (selectedDescription != null) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = selectedDescription,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
+                color = colors.uiTextSecondary
+            )
         }
     }
 }

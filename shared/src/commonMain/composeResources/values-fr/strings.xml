@@ -810,7 +810,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Surligner la ligne, la colonne et le bloc 3x3 de la cellule active</string>
     <string name="board_symbols_2">Symboles de la grille</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Choisir le jeu de symboles représentant les chiffres de 1 à 9</string>
-    <string name="validate_pencil_marks">Valider les notes</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Surligner les notes en conflit dans la ligne, la colonne ou le bloc</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Griser les chiffres du clavier une fois les 9 placés</string>
     <string name="auto_remove_pencil_marks">Suppression automatique des notes</string>
@@ -840,8 +839,6 @@
     <string name="default_hint_detail">Niveau de détail des indices par défaut</string>
     <string name="default_import_strategy">Stratégie d'import par défaut</string>
     <string name="system">Système</string>
-    <string name="immediate">Immédiat</string>
-    <string name="on_conflict">En cas de conflit</string>
     <string name="values_and_pencil_marks">Valeurs et notes</string>
     <string name="cell_first">Cellule d'abord</string>
     <string name="digit_first">Chiffre d'abord</string>

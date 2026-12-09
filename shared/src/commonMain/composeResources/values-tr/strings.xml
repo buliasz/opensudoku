@@ -796,7 +796,6 @@
     <string name="highlight_incorrect_values">Yanlış Değerleri Vurgula</string>
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Etkin hücrenin satırını, sütununu ve 3x3 kutusunu vurgula</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">1'den 9'a kadar rakamları göstermek için kullanılacak sembol setini seçin</string>
-    <string name="validate_pencil_marks">Kalem İşaretlerini Doğrula</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Satır, sütun veya kutuda çakışan kalem işaretlerini vurgula</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">9'u da yerleştirilen rakamları tuş takımında soluklaştır</string>
     <string name="auto_remove_pencil_marks">Kalem İşaretlerini Otomatik Kaldır</string>
@@ -826,8 +825,6 @@
     <string name="default_hint_detail">Varsayılan İpucu Ayrıntısı</string>
     <string name="default_import_strategy">Varsayılan İçe Aktarma Yöntemi</string>
     <string name="system">Sistem</string>
-    <string name="immediate">Hemen</string>
-    <string name="on_conflict">Çakışmada</string>
     <string name="values_and_pencil_marks">Değerler ve Kalem İşaretleri</string>
     <string name="cell_first">Önce Hücre</string>
     <string name="digit_first">Önce Rakam</string>

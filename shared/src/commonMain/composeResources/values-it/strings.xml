@@ -812,7 +812,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Evidenzia riga, colonna e riquadro 3x3 della cella attiva</string>
     <string name="board_symbols_2">Simboli della griglia</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Seleziona i simboli usati per rappresentare le cifre da 1 a 9</string>
-    <string name="validate_pencil_marks">Convalida segni a matita</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Evidenzia i segni a matita in conflitto nella riga, colonna o riquadro</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Attenua i numeri sul tastierino quando sono stati inseriti tutti e 9</string>
     <string name="auto_remove_pencil_marks">Rimozione automatica segni a matita</string>
@@ -842,8 +841,6 @@
     <string name="default_hint_detail">Dettaglio predefinito del suggerimento</string>
     <string name="default_import_strategy">Strategia di importazione predefinita</string>
     <string name="system">Sistema</string>
-    <string name="immediate">Immediata</string>
-    <string name="on_conflict">In caso di conflitto</string>
     <string name="values_and_pencil_marks">Valori e segni a matita</string>
     <string name="cell_first">Prima la cella</string>
     <string name="digit_first">Prima la cifra</string>

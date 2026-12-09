@@ -822,7 +822,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Подсвечивать строку, столбец и блок 3x3 активной ячейки</string>
     <string name="board_symbols_2">Символы на поле</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Выберите набор символов для отображения цифр от 1 до 9</string>
-    <string name="validate_pencil_marks">Проверка пометок</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Подсвечивать конфликтующие пометки в строке, столбце или блоке</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Затемнять число на клавиатуре, когда все 9 уже расставлены</string>
     <string name="auto_remove_pencil_marks">Автоудаление пометок</string>
@@ -852,8 +851,6 @@
     <string name="default_hint_detail">Подробность подсказки по умолчанию</string>
     <string name="default_import_strategy">Стратегия импорта по умолчанию</string>
     <string name="system">Системная</string>
-    <string name="immediate">Сразу</string>
-    <string name="on_conflict">При конфликте</string>
     <string name="values_and_pencil_marks">Значения и пометки</string>
     <string name="cell_first">Сначала ячейка</string>
     <string name="digit_first">Сначала цифра</string>

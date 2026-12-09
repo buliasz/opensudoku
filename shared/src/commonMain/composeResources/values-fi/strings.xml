@@ -794,7 +794,6 @@
     <string name="highlight_row_column_and_3x3_block_of_active_cell">Korosta aktiivisen solun rivi, pylväs ja 3x3-laatikko</string>
     <string name="board_symbols_2">Laudan symbolit</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Valitse symbolit, joilla numerot 1–9 esitetään</string>
-    <string name="validate_pencil_marks">Tarkista apumerkinnät</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Korosta ristiriitaiset apumerkinnät rivillä, pylväässä tai laatikossa</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Himmennä näppäimistön numero, kun kaikki 9 on sijoitettu</string>
     <string name="auto_remove_pencil_marks">Poista apumerkinnät automaattisesti</string>
@@ -824,8 +823,6 @@
     <string name="default_hint_detail">Vinkin oletustarkkuus</string>
     <string name="default_import_strategy">Oletustuontistrategia</string>
     <string name="system">Järjestelmä</string>
-    <string name="immediate">Heti</string>
-    <string name="on_conflict">Ristiriidoissa</string>
     <string name="values_and_pencil_marks">Numerot ja apumerkinnät</string>
     <string name="cell_first">Solu ensin</string>
     <string name="digit_first">Numero ensin</string>
