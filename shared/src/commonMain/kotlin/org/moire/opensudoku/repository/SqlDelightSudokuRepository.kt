@@ -320,8 +320,16 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         val id: Long,
         val folderId: Long,
         val state: Int,
-        val lastPlayed: Long
-    )
+        val lastPlayed: Long,
+        val created: Long
+    ) {
+        /** Keeps the earliest known creation date, so updating progress from an import never moves a puzzle in "Newest first" order. */
+        fun mergedCreated(importedCreated: Long): Long = when {
+            created <= 0L -> importedCreated
+            importedCreated <= 0L -> created
+            else -> minOf(created, importedCreated)
+        }
+    }
 
     override fun importPuzzles(
         source: org.moire.opensudoku.game.io.PuzzleImportSource,
@@ -389,7 +397,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
 
         fun getExistingSummaryInFolder(fId: Long, orig: String): ExistingPuzzleSummary? {
             val row = puzzleQueries.selectByFolderAndOriginalValues(fId, orig).executeAsOneOrNull() ?: return null
-            return ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt(), row.last_played)
+            return ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt(), row.last_played, row.created)
         }
 
         var processed = 0
@@ -470,7 +478,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     if (shouldUpdate && existingFId != null && existingSummary != null) {
                                         puzzleQueries.updatePuzzle(
                                             folder_id = existingFId,
-                                            created = puzzle.created,
+                                            created = existingSummary.mergedCreated(puzzle.created),
                                             state = puzzle.state.toLong(),
                                             time = puzzle.time,
                                             mistake_counter = puzzle.mistakeCounter?.toLong(),
@@ -528,7 +536,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     if (existingSummary.state == SudokuGame.GAME_STATE_NOT_STARTED) {
                                         puzzleQueries.updatePuzzle(
                                             folder_id = existingFId!!,
-                                            created = puzzle.created,
+                                            created = existingSummary.mergedCreated(puzzle.created),
                                             state = SudokuGame.GAME_STATE_NOT_STARTED.toLong(),
                                             time = 0L,
                                             mistake_counter = null,
@@ -585,7 +593,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                 } else {
                                     puzzleQueries.updatePuzzle(
                                         folder_id = existingFId!!,
-                                        created = puzzle.created,
+                                        created = existingSummary.mergedCreated(puzzle.created),
                                         state = puzzle.state.toLong(),
                                         time = puzzle.time,
                                         mistake_counter = puzzle.mistakeCounter?.toLong(),

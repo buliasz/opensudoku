@@ -445,7 +445,7 @@ class GameSettingsRepository(val settings: Settings) {
         set(value) = settings.putString(FOLDER_SORT_OPTION, value.name)
 
     var puzzleSortOption: PuzzleSortOption
-        get() = PuzzleSortOption.fromName(settings.getString(PUZZLE_SORT_OPTION, PuzzleSortOption.NUMBER_ASC.name))
+        get() = PuzzleSortOption.fromName(settings.getString(PUZZLE_SORT_OPTION, PuzzleSortOption.CREATED_DESC.name))
         set(value) = settings.putString(PUZZLE_SORT_OPTION, value.name)
 
     var puzzleStatusFilter: PuzzleStatusFilter

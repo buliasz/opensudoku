@@ -53,6 +53,8 @@ ORDER BY
   CASE WHEN :sortOption = 1 THEN _id END DESC,
   CASE WHEN :sortOption = 2 THEN created END ASC,
   CASE WHEN :sortOption = 3 THEN created END DESC,
+  CASE WHEN :sortOption = 2 THEN _id END ASC,
+  CASE WHEN :sortOption = 3 THEN _id END ASC,
   CASE WHEN :sortOption = 4 THEN time END ASC,
   CASE WHEN :sortOption = 5 THEN time END DESC,
   CASE WHEN :sortOption = 6 THEN (CASE WHEN state = 2 THEN 0 WHEN state = 1 THEN 1 ELSE 2 END) END ASC,

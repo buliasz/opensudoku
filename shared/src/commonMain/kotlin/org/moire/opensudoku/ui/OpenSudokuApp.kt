@@ -478,7 +478,7 @@ fun OpenSudokuApp(
                     mutableStateOf(settingsRepository?.isShowWithHints ?: false)
                 }
                 var sortOption by remember(screen.folderId, settingsRepository) {
-                    mutableStateOf(settingsRepository?.puzzleSortOption ?: PuzzleSortOption.NUMBER_ASC)
+                    mutableStateOf(settingsRepository?.puzzleSortOption ?: PuzzleSortOption.CREATED_DESC)
                 }
 
                 var loadedPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
