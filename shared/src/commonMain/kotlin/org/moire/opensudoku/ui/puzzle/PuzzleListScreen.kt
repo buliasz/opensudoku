@@ -98,6 +98,8 @@ import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.paste_puzzle
 import opensudoku.shared.generated.resources.playing_time_fastest
 import opensudoku.shared.generated.resources.playing_time_longest
+import opensudoku.shared.generated.resources.newest_first
+import opensudoku.shared.generated.resources.oldest_first
 import opensudoku.shared.generated.resources.puzzle_ascending
 import opensudoku.shared.generated.resources.puzzle_descending
 import opensudoku.shared.generated.resources.recently_played
@@ -148,7 +150,7 @@ fun PuzzleListScreen(
     isLoading: Boolean = false,
     hasMorePuzzles: Boolean = false,
     onLoadMore: () -> Unit = {},
-    initialSortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
+    initialSortOption: PuzzleSortOption = PuzzleSortOption.CREATED_DESC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
     initialStatusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
     onStatusFilterChanged: (PuzzleStatusFilter) -> Unit = {},
@@ -239,6 +241,22 @@ fun PuzzleListScreen(
                             expanded = showSortMenu,
                             onDismissRequest = { showSortMenu = false }
                         ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.newest_first)) },
+                                onClick = {
+                                    sortOption = PuzzleSortOption.CREATED_DESC
+                                    onSortOptionChanged(PuzzleSortOption.CREATED_DESC)
+                                    showSortMenu = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.oldest_first)) },
+                                onClick = {
+                                    sortOption = PuzzleSortOption.CREATED_ASC
+                                    onSortOptionChanged(PuzzleSortOption.CREATED_ASC)
+                                    showSortMenu = false
+                                }
+                            )
                             DropdownMenuItem(
                                 text = { Text(stringResource(Res.string.puzzle_ascending)) },
                                 onClick = {

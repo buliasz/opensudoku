@@ -845,6 +845,8 @@
     <string name="play_again">Play Again</string>
     <string name="game_paused">Game Paused</string>
     <string name="board_hidden_while_clock_is_stopped">Board hidden while clock is stopped.</string>
+    <string name="newest_first">Newest first</string>
+    <string name="oldest_first">Oldest first</string>
     <string name="puzzle_ascending">Puzzle # (Ascending)</string>
     <string name="puzzle_descending">Puzzle # (Descending)</string>
     <string name="playing_time_fastest">Playing Time (Fastest)</string>

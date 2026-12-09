@@ -737,5 +737,78 @@ class SudokuRepositoryTest {
         randomId.shouldNotBeNull()
         sequencePuzzles.any { it.id == randomId } shouldBe true
     }
-}
 
+    @Test
+    fun importKeepsCreationDateAndSortsNewestFirst() {
+        val older = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val newer = "000200000007000309100308204040000038000905000750000060401709003509000700000004000"
+        val xml = """
+            <opensudoku version="2">
+                <folder name="Dated" created="1000">
+                    <game created="1700000002000" state="0" data="$newer" />
+                    <game created="1700000001000" state="0" data="$older" />
+                </folder>
+            </opensudoku>
+        """.trimIndent()
+        val source = org.moire.opensudoku.game.io.ListPuzzleImportSource(
+            org.moire.opensudoku.game.io.SudokuImportExport.parse(xml)
+        )
+        repository.importPuzzles(source = source, importStrategy = ImportStrategy.NO_DUPLICATES)
+
+        val folder = repository.getFolderInfoByName("Dated").shouldNotBeNull()
+        val newestFirst = repository.getPuzzlesForFolder(folder.id, sortOption = org.moire.opensudoku.gui.settings.PuzzleSortOption.CREATED_DESC)
+        newestFirst.map { it.created } shouldBe listOf(1700000002000L, 1700000001000L)
+    }
+
+    @Test
+    fun syncImportOfProgressKeepsEarliestCreationDate() {
+        val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        repository.importPuzzles(
+            source = org.moire.opensudoku.game.io.ListPuzzleImportSource(
+                listOf(org.moire.opensudoku.game.io.ParsedPuzzle(folderName = "Sync", originalValues = puzzle, created = 1000L))
+            ),
+            importStrategy = ImportStrategy.SYNCHRONIZE
+        )
+        val folder = repository.getFolderInfoByName("Sync").shouldNotBeNull()
+
+        // Same puzzle with progress but no creation date in the file (parser falls back to the import time).
+        repository.importPuzzles(
+            source = org.moire.opensudoku.game.io.ListPuzzleImportSource(
+                listOf(
+                    org.moire.opensudoku.game.io.ParsedPuzzle(
+                        folderName = "Sync",
+                        originalValues = puzzle,
+                        created = 9_000_000L,
+                        state = SudokuGame.GAME_STATE_PLAYING,
+                        lastPlayed = 5000L
+                    )
+                )
+            ),
+            importStrategy = ImportStrategy.SYNCHRONIZE
+        )
+
+        val stored = repository.getPuzzlesForFolder(folder.id).single()
+        stored.state shouldBe SudokuGame.GAME_STATE_PLAYING
+        stored.created shouldBe 1000L
+    }
+
+    @Test
+    fun newestFirstListsSameDatePuzzlesByAscendingNumber() {
+        val folder = repository.insertFolder("Batch", 1700000000000L)
+        val puzzles = listOf(
+            "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+            "000200000007000309100308204040000038000905000750000060401709003509000700000004000",
+            "100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        )
+        repository.importPuzzles(
+            source = org.moire.opensudoku.game.io.ListPuzzleImportSource(
+                puzzles.map { org.moire.opensudoku.game.io.ParsedPuzzle(folderName = "Batch", originalValues = it, created = 1700000005000L) }
+            ),
+            targetFolderId = folder.id
+        )
+
+        val ids = repository.getPuzzlesForFolder(folder.id, sortOption = org.moire.opensudoku.gui.settings.PuzzleSortOption.CREATED_DESC).map { it.id }
+        ids shouldHaveSize 3
+        ids shouldBe ids.sorted()
+    }
+}

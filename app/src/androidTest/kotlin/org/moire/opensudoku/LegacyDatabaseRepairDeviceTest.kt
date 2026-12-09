@@ -65,6 +65,7 @@ class LegacyDatabaseRepairDeviceTest {
             assertEquals(1L, longValue(db, "SELECT state FROM puzzles WHERE _id = 2"))
             // A puzzle really in progress keeps PLAYING.
             assertEquals(0L, longValue(db, "SELECT state FROM puzzles WHERE _id = 3"))
+            assertEquals(1600000000000L, longValue(db, "SELECT created FROM puzzles WHERE _id = 4"))
             assertEquals(1L, repairVersion(db))
 
             // Put a NULL back: if a later open repaired it, the repair would still be running on every start.
@@ -125,6 +126,8 @@ class LegacyDatabaseRepairDeviceTest {
             db.execSQL("INSERT INTO puzzles (_id, folder_id, created, state, time, last_played, original_values) VALUES (1, 1, NULL, NULL, NULL, NULL, '$puzzle');")
             db.execSQL("INSERT INTO puzzles (_id, folder_id, created, state, time, last_played, original_values, cells_data, command_stack) VALUES (2, 1, 0, 0, 0, 0, '$puzzle', '', '');")
             db.execSQL("INSERT INTO puzzles (_id, folder_id, created, state, time, last_played, original_values, cells_data, command_stack) VALUES (3, 1, 0, 0, 42, 5, '$puzzle', 'version: 4\n', '');")
+            // 4: v4 puzzle with a real creation date, which must survive the upgrade.
+            db.execSQL("INSERT INTO puzzles (_id, folder_id, created, state, time, last_played, original_values) VALUES (4, 1, 1600000000000, 1, 0, 0, '$puzzle');")
             db.version = 19
         } finally {
             db.close()

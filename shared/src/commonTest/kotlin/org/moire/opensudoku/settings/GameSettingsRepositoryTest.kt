@@ -154,7 +154,7 @@ class GameSettingsRepositoryTest {
         repository.folderSortOption = FolderSortOption.PUZZLES_COUNT_DESC
         repository.folderSortOption shouldBe FolderSortOption.PUZZLES_COUNT_DESC
 
-        repository.puzzleSortOption shouldBe PuzzleSortOption.NUMBER_ASC
+        repository.puzzleSortOption shouldBe PuzzleSortOption.CREATED_DESC
         repository.puzzleSortOption = PuzzleSortOption.RATING_DESC
         repository.puzzleSortOption shouldBe PuzzleSortOption.RATING_DESC
 

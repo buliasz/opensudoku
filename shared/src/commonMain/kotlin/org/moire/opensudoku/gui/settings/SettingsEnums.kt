@@ -161,7 +161,7 @@ enum class PuzzleSortOption {
 
     companion object {
         fun fromName(name: String?): PuzzleSortOption {
-            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: NUMBER_ASC
+            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: CREATED_DESC
         }
     }
 }
