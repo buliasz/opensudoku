@@ -592,7 +592,7 @@ private fun FolderCard(
                         text = folder.name,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.textGivenValue
+                        color = colors.uiText
                     )
 
                     Row(
@@ -725,12 +725,12 @@ private fun CommunitySourceCard(
                         text = title,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
-                        color = colors.textGivenValue
+                        color = colors.uiText
                     )
                     Text(
                         text = subtitle,
                         fontSize = 12.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        color = colors.uiTextSecondary
                     )
                 }
             }

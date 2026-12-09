@@ -294,7 +294,7 @@ private fun TitleBrandSection(
             text = "OpenSudoku",
             fontSize = if (isCompact) 24.sp else 30.sp,
             fontWeight = FontWeight.Bold,
-            color = colors.textGivenValue
+            color = colors.uiText
         )
 
         Spacer(modifier = Modifier.height(if (isCompact) 2.dp else 0.dp))
@@ -302,7 +302,7 @@ private fun TitleBrandSection(
         Text(
             text = stringResource(Res.string.clean_open_source_sudoku),
             fontSize = if (isCompact) 12.sp else 14.sp,
-            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+            color = colors.uiTextSecondary
         )
     }
 }

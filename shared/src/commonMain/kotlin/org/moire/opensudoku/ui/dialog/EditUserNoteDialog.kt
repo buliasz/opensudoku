@@ -101,8 +101,8 @@ fun EditUserNoteDialog(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = colors.activeModeBackground,
                         unfocusedBorderColor = colors.keypadButtonContent.copy(alpha = 0.3f),
-                        focusedTextColor = colors.textGivenValue,
-                        unfocusedTextColor = colors.textGivenValue
+                        focusedTextColor = colors.uiText,
+                        unfocusedTextColor = colors.uiText
                     ),
                     maxLines = 6
                 )

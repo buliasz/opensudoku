@@ -202,4 +202,43 @@ class ThemeResolutionTest {
         val generated = repo.getCustomColorScheme(isDark = false)
         generated.cellHighlightedBackground shouldBe brandPurple
     }
+
+    @Test
+    fun testClosestBuiltInThemeMatchesOwnAccent() {
+        for (theme in BuiltInLightThemes + BuiltInDarkThemes) {
+            val match = closestBuiltInThemeCode(theme.colors.activeModeBackground, theme.isDark)
+            val matched = (BuiltInLightThemes + BuiltInDarkThemes).first { it.code == match }
+            matched.colors.activeModeBackground shouldBe theme.colors.activeModeBackground
+        }
+    }
+
+    @Test
+    fun testGeneratedThemeUsesClosestBaseTheme() {
+        val repo = org.moire.opensudoku.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        val magenta = Color(0xFFE91EB4)
+        repo.generateCustomThemeFromColor(isDark = false, primaryColor = magenta)
+        repo.getCustomBaseTheme(isDark = false) shouldBe closestBuiltInThemeCode(magenta, isDark = false)
+        repo.getCustomBaseTheme(isDark = false) shouldNotBe "opensudoku"
+    }
+
+    @Test
+    fun testCustomBoardColorsDoNotAffectAppColors() {
+        val repo = org.moire.opensudoku.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        repo.copyCustomThemeFrom(isDark = true, sourceThemeCode = "amoled")
+        val base = repo.getCustomColorScheme(isDark = true)
+
+        repo.setCustomColor(isDark = true, suffix = "GivenValueText", color = Color.Black)
+        repo.setCustomColor(isDark = true, suffix = "MarksText", color = Color.Black)
+        repo.setCustomColor(isDark = true, suffix = "Background", color = Color.White)
+        val custom = repo.getCustomColorScheme(isDark = true)
+
+        custom.textGivenValue shouldBe Color.Black
+        custom.cellBackground shouldBe Color.White
+        custom.background shouldBe base.background
+        custom.surface shouldBe base.surface
+        custom.uiText shouldBe base.uiText
+        val contrast = (maxOf(custom.uiText.luminance(), custom.background.luminance()) + 0.05f) /
+            (minOf(custom.uiText.luminance(), custom.background.luminance()) + 0.05f)
+        (contrast >= 4.5f) shouldBe true
+    }
 }

@@ -1593,13 +1593,13 @@ private fun PlayBoardView(
                             text = stringResource(Res.string.game_paused),
                             fontSize = if (boardSize < 260.dp) 18.sp else 22.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.textGivenValue
+                            color = colors.uiText
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = stringResource(Res.string.board_hidden_while_clock_is_stopped),
                             fontSize = 12.sp,
-                            color = colors.keypadButtonContent.copy(alpha = 0.7f),
+                            color = colors.uiTextSecondary,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(12.dp))

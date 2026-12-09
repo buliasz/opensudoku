@@ -101,7 +101,7 @@ fun SaveLogsDialog(
                     text = stringResource(Res.string.debug_logs),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
             }
         },

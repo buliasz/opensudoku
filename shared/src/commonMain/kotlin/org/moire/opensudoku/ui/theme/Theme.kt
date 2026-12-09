@@ -20,7 +20,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.luminance
 
+import org.moire.opensudoku.platform.SystemBarsAppearance
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.LocalGameSettingsRepository
 import org.moire.opensudoku.settings.THEME_CUSTOM_DARK
@@ -86,12 +88,17 @@ fun OpenSudokuTheme(
     val materialColors = remember(darkTheme, sudokuColors) {
         val primaryColor = sudokuColors.activeModeBackground
         val onPrimaryColor = getContrastingContentColor(primaryColor)
+        val contentColor = sudokuColors.uiText
+        val contentSecondary = sudokuColors.uiTextSecondary
         if (darkTheme) {
             darkColorScheme(
                 primary = primaryColor,
                 onPrimary = onPrimaryColor,
                 background = sudokuColors.background,
+                onBackground = contentColor,
                 surface = sudokuColors.surface,
+                onSurface = contentColor,
+                onSurfaceVariant = contentSecondary,
                 error = sudokuColors.textInvalid
             )
         } else {
@@ -99,7 +106,10 @@ fun OpenSudokuTheme(
                 primary = primaryColor,
                 onPrimary = onPrimaryColor,
                 background = sudokuColors.background,
+                onBackground = contentColor,
                 surface = sudokuColors.surface,
+                onSurface = contentColor,
+                onSurfaceVariant = contentSecondary,
                 error = sudokuColors.textInvalid
             )
         }
@@ -109,6 +119,7 @@ fun OpenSudokuTheme(
         LocalSudokuColors provides sudokuColors,
         LocalGameSettingsRepository provides settingsRepository
     ) {
+        SystemBarsAppearance(isDarkBackground = sudokuColors.background.luminance() < 0.5f)
         MaterialTheme(
             colorScheme = materialColors,
             content = content

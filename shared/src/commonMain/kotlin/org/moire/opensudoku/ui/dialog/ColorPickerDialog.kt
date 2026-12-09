@@ -135,7 +135,7 @@ fun ColorPickerDialog(
                 text = title ?: stringResource(Res.string.select_color),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = sudokuColors.textGivenValue
+                color = sudokuColors.uiText
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -209,8 +209,8 @@ fun ColorPickerDialog(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = sudokuColors.activeModeBackground,
                     unfocusedBorderColor = sudokuColors.gridLine,
-                    focusedTextColor = sudokuColors.textGivenValue,
-                    unfocusedTextColor = sudokuColors.textGivenValue
+                    focusedTextColor = sudokuColors.uiText,
+                    unfocusedTextColor = sudokuColors.uiText
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -299,7 +299,7 @@ fun ColorPickerDialog(
                 text = stringResource(Res.string.presets),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = sudokuColors.textMark
+                color = sudokuColors.uiTextSecondary
             )
             Spacer(modifier = Modifier.height(6.dp))
             Row(
@@ -383,7 +383,7 @@ private fun ColorSlider(
             text = label,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
-            color = sudokuColors.textGivenValue
+            color = sudokuColors.uiText
         )
         Box(
             modifier = Modifier

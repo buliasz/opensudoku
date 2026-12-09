@@ -410,7 +410,7 @@ fun SettingsScreen(
                         text = stringResource(Res.string.same_value_highlighting),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.textGivenValue
+                        color = colors.uiText
                     )
 
                     HighlightCardDivider()
@@ -955,7 +955,7 @@ private fun <T> SegmentedPickerRow(
             text = title,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = colors.textGivenValue
+            color = colors.uiText
         )
 
         if (subtitle != null) {
@@ -963,7 +963,7 @@ private fun <T> SegmentedPickerRow(
             Text(
                 text = subtitle,
                 fontSize = 12.sp,
-                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                color = colors.uiTextSecondary
             )
         }
 
@@ -1122,13 +1122,13 @@ private fun SettingSwitchRow(
                     text = title,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
                     fontSize = 12.sp,
-                    color = colors.keypadButtonContent.copy(alpha = 0.65f)
+                    color = colors.uiTextSecondary
                 )
             }
 
@@ -1167,7 +1167,7 @@ private fun SettingThemePickerRow(
                     text = title,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = colors.textGivenValue
+                    color = colors.uiText
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(

@@ -152,7 +152,7 @@ fun ThemePickerDialog(
                 text = title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -208,7 +208,7 @@ fun ThemePickerDialog(
                                 text = localizedThemeName(theme.code, theme.name),
                                 fontSize = 14.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = colors.textGivenValue
+                                color = colors.uiText
                             )
                         }
 

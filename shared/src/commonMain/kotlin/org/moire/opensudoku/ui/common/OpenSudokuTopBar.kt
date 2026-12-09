@@ -89,7 +89,7 @@ fun OpenSudokuTopBar(
                 modifier = Modifier.weight(1f, fill = false),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.textGivenValue,
+                color = colors.uiText,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 lineHeight = 22.sp

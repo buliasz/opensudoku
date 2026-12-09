@@ -75,14 +75,14 @@ fun BaseThemePickerDialog(
                 text = stringResource(Res.string.select_primary_base_theme),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = stringResource(Res.string.provides_fallback_colors_and_overall_styling_for_unspecified_elements),
                 fontSize = 13.sp,
-                color = colors.textMark
+                color = colors.uiTextSecondary
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -125,7 +125,7 @@ fun BaseThemePickerDialog(
                                 text = localizedThemeName(theme.code, theme.name),
                                 fontSize = 14.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = colors.textGivenValue,
+                                color = colors.uiText,
                                 modifier = Modifier.padding(start = 6.dp)
                             )
                         }

@@ -133,7 +133,7 @@ fun AboutContent(
             text = stringResource(Res.string.app_name),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            color = colors.textGivenValue
+            color = colors.uiText
         )
 
         Text(
@@ -148,7 +148,7 @@ fun AboutContent(
         Text(
             text = stringResource(Res.string.short_app_description),
             fontSize = 13.sp,
-            color = colors.textGivenValue,
+            color = colors.uiTextSecondary,
             textAlign = TextAlign.Center
         )
 
@@ -222,7 +222,7 @@ fun AboutContent(
                 text = stringResource(Res.string.bart_uliasz),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.textGivenValue
+                color = colors.uiText
             )
         }
 
@@ -232,7 +232,7 @@ fun AboutContent(
             Text(
                 text = stringResource(Res.string.oscar_garcia_amor_roman_masek),
                 fontSize = 12.sp,
-                color = colors.keypadButtonContent,
+                color = colors.uiTextSecondary,
                 lineHeight = 18.sp
             )
         }
@@ -243,7 +243,7 @@ fun AboutContent(
             Text(
                 text = stringResource(Res.string.rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel),
                 fontSize = 12.sp,
-                color = colors.keypadButtonContent,
+                color = colors.uiTextSecondary,
                 lineHeight = 18.sp
             )
         }
@@ -254,7 +254,7 @@ fun AboutContent(
             Text(
                 text = stringResource(Res.string.andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t),
                 fontSize = 12.sp,
-                color = colors.keypadButtonContent,
+                color = colors.uiTextSecondary,
                 lineHeight = 18.sp
             )
         }
@@ -264,7 +264,7 @@ fun AboutContent(
         Text(
             text = stringResource(Res.string.licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0),
             fontSize = 11.sp,
-            color = colors.keypadButtonContent.copy(alpha = 0.6f),
+            color = colors.uiTextSecondary.copy(alpha = 0.8f),
             textAlign = TextAlign.Center
         )
 
@@ -290,7 +290,7 @@ private fun AboutSectionCard(
             text = title,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
-            color = colors.textGivenValue
+            color = colors.uiText
         )
         Spacer(modifier = Modifier.height(6.dp))
         content()
