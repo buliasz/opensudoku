@@ -60,7 +60,7 @@
     <string name="board_view_settings">Aiuti di gioco</string>
     <string name="highlight_directly_wrong_values">Solo i valori che infrangono direttamente le regole del Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Valori non corrispondenti alla soluzione finale</string>
-    <string name="highlight_wrong_values_summary">Evidenzia i valori che non corrispondono alla soluzione finale (le note vengono ignorate)</string>
+    <string name="highlight_wrong_values_summary">Evidenzia le celle con valori errati</string>
     <string name="input_methods">Impostazioni di inserimento</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Inserimento al tocco</string>
@@ -837,7 +837,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibrazione alla pressione dei pulsanti e al completamento del puzzle</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Riproduci suoni per errori, cifre completate e completamento del puzzle</string>
     <string name="enable_hints">Abilita pulsante Suggerimento</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra il pulsante Suggerimento sotto la griglia come aiuto durante il gioco. Anche con il pulsante disabilitato, la funzione resta disponibile dal menu a tre puntini in alto.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra il pulsante Suggerimento sotto la griglia. Se nascosto, i suggerimenti restano disponibili nel menu ⋮.</string>
     <string name="default_hint_detail">Dettaglio predefinito del suggerimento</string>
     <string name="default_import_strategy">Strategia di importazione predefinita</string>
     <string name="system">Sistema</string>
@@ -1069,4 +1069,17 @@
     <string name="theme_paper_dark">Carta scura</string>
     <string name="theme_graph_paper_dark">Carta millimetrata scura</string>
     <string name="theme_high_contrast_dark">Alto contrasto scuro</string>
+    <string name="highlight_wrong_values_conflicts">Conflitti</string>
+    <string name="changes_in_v5_0_4">- Supporto nativo completo per iOS con Compose Multiplatform [Bart Uliasz]\n- Migrazione architetturale di Android e iOS a un nucleo condiviso Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motore di database SQLite unificato con SQLDelight e migrazione automatica dello schema [Bart Uliasz]\n- Nuova strategia di suggerimento di riserva "Catena forzante dinamica" con visualizzazione dei collegamenti [Bart Uliasz]\n- Importazione ed esportazione dei puzzle migliorate, con scelta della strategia per ogni importazione e valutazioni di difficoltà [Bart Uliasz, Rainer Popella]\n- Rifiniture dell'interfaccia: tastierino quadrato, schermata iniziale in orizzontale e mantenimento della partita nella cronologia di navigazione [Bart Uliasz]\n- Interazioni con il tastierino, esportazione in streaming di cartelle grandi, ottimizzazioni della memoria e correzioni di stabilità [Bart Uliasz]\n- Numerose correzioni di bug [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Solo i valori che ripetono una cifra nella stessa riga, colonna o riquadro</string>
+    <string name="tutorial_explore_features">Ci sono molte altre funzioni da scoprire e gran parte del gioco può essere regolata a tuo piacimento nelle Impostazioni. Buon divertimento!</string>
+    <string name="tutorial_hint_button">Bloccato? Tocca il pulsante Suggerimento per sapere quale tecnica risolutiva puoi usare per il passo successivo.</string>
+    <string name="move_right_on_insert_off">Sposta a destra dopo l'inserimento: Disattivo</string>
+    <string name="move_right_on_insert_on">Sposta a destra dopo l'inserimento: Attivo</string>
+    <string name="highlight_wrong_values_mistakes_summary">Qualsiasi valore che non corrisponde alla soluzione del puzzle, anche senza conflitti visibili</string>
+    <string name="newest_first">Prima i più recenti</string>
+    <string name="oldest_first">Prima i meno recenti</string>
+    <string name="highlight_wrong_values_off_summary">I valori errati non vengono evidenziati</string>
+    <string name="pencil_marks_title">Segni a matita</string>
+    <string name="secondary_pencil_marks_summary">Segni a matita aggiuntivi lungo i bordi della cella</string>
 </resources>

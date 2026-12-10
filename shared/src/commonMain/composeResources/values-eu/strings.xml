@@ -64,7 +64,7 @@
     <string name="board_view_settings">Laguntzak jolasean</string>
     <string name="highlight_directly_wrong_values">Nabarmendu balio okerrak</string>
     <string name="highlight_indirectly_wrong_values">Zeharkako balio okerrak nabarmentzea</string>
-    <string name="highlight_wrong_values_summary">Azpimarratu buru-hausletzaren azken konponbidearekin bat ez datozen balioak (ez dira ezagutzen notak).</string>
+    <string name="highlight_wrong_values_summary">Nabarmendu balio okerrak dituzten gelaxkak</string>
     <string name="input_methods">Sarrera moduak</string>
     <string name="popup">Leihotxoa</string>
     <string name="insert_on_tap">Txorrota txertatu</string>
@@ -819,7 +819,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Erantzun ukimenezkoa botoiak sakatzean eta sudokua osatzean</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Erreproduzitu soinuak akatsetan, osatutako zifretan eta sudokua osatzean</string>
     <string name="enable_hints">Gaitu pista-botoia</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Erakutsi pista-botoia taularen azpian jolasean zehar laguntzeko. Botoia desgaituta ere, funtzio hau goiko hiru puntuko menuaren bidez erabil daiteke.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Erakutsi pista-botoia taularen azpian. Ezkutatuta dagoenean, pistak ⋮ menuan daude eskuragarri.</string>
     <string name="default_hint_detail">Pisten xehetasun-maila lehenetsia</string>
     <string name="default_import_strategy">Inportatzeko estrategia lehenetsia</string>
     <string name="system">Sistema</string>
@@ -1052,4 +1052,17 @@
     <string name="theme_paper_dark">Paper iluna</string>
     <string name="theme_graph_paper_dark">Paper grafiko iluna</string>
     <string name="theme_high_contrast_dark">Kontraste handi iluna</string>
+    <string name="highlight_wrong_values_conflicts">Gatazkak</string>
+    <string name="changes_in_v5_0_4">- iOS plataformarako euskarri natibo osoa Compose Multiplatform-ekin [Bart Uliasz]\n- Android eta iOS partekatutako Kotlin Multiplatform (KMP) nukleo batera migratu dira [Bart Uliasz]\n- SQLite datu-base motor bateratua SQLDelight erabiliz, eskemaren migrazio automatikoarekin [Bart Uliasz]\n- "Behartze-kate dinamikoa" pista-estrategia berria, loturen bistaratzearekin [Bart Uliasz]\n- Sudokuen inportazio eta esportazio hobetua, inportazio bakoitzeko estrategia hautatzeko aukerarekin eta zailtasun-balorazioekin [Bart Uliasz, Rainer Popella]\n- Interfazearen fintzeak: zenbaki-teklatu karratua, hasierako pantaila horizontalean eta partidaren egoera mantentzea nabigatzean [Bart Uliasz]\n- Teklatuaren interakzioak, karpeta handien esportazio jarraitua, memoria-optimizazioak eta egonkortasun-zuzenketak [Bart Uliasz]\n- Akats-zuzenketa ugari [Bart Uliasz]\n- Itzulpenen eguneraketak [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Errenkada, zutabe edo bloke berean zifra bat errepikatzen duten balioak soilik</string>
+    <string name="tutorial_explore_features">Ezaugarri asko daude oraindik aurkitzeko, eta jokoaren zati handi bat zure gustura doi dezakezu Ezarpenetan. Ondo pasa arakatzen!</string>
+    <string name="tutorial_hint_button">Trabatuta? Ukitu Pista botoia hurrengo urratsa egiteko zein ebazpen-teknika erabil daitekeen jakiteko.</string>
+    <string name="move_right_on_insert_off">Mugitu eskuinera balioa txertatzean: Desgaituta</string>
+    <string name="move_right_on_insert_on">Mugitu eskuinera balioa txertatzean: Gaituta</string>
+    <string name="highlight_wrong_values_mistakes_summary">Buru-hausgarriaren soluzioarekin bat ez datorren edozein balio, gatazka ikusgarririk ez badago ere</string>
+    <string name="newest_first">Berrienak lehenik</string>
+    <string name="oldest_first">Zaharrenak lehenik</string>
+    <string name="highlight_wrong_values_off_summary">Balio okerrak ez dira nabarmentzen</string>
+    <string name="pencil_marks_title">Arkatz-markak</string>
+    <string name="secondary_pencil_marks_summary">Arkatz-marka gehigarriak gelaxkaren ertzetan</string>
 </resources>

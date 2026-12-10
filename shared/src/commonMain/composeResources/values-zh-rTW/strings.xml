@@ -190,7 +190,7 @@
     <string name="clear_all_marks">清除所有鉛筆標記</string>
     <string name="fill_in_valid_marks">填寫鉛筆標記</string>
     <string name="clear_all_marks_confirm">你確定要清除所有鉛筆標記嗎？</string>
-    <string name="highlight_wrong_values_summary">突顯不符合最終謎題解法的值（忽略鉛筆標記）。</string>
+    <string name="highlight_wrong_values_summary">突顯輸入錯誤值的格子</string>
     <string name="insert_on_tap">點按格子輸入</string>
     <string name="select_on_tap">點按格子選取</string>
     <string name="move_right_on_insert">輸入值後向右移動</string>
@@ -798,7 +798,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">按下按鈕及完成謎題時提供觸覺回饋</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">在出錯、完成數字及完成謎題時播放音效</string>
     <string name="enable_hints">啟用提示按鈕</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">在盤面下方顯示提示按鈕，於遊戲中提供指引。停用此按鈕後，仍可透過上方的三點選單使用此功能。</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">在盤面下方顯示提示按鈕。隱藏後，仍可透過 ⋮ 選單使用提示。</string>
     <string name="default_hint_detail">預設提示詳細程度</string>
     <string name="default_import_strategy">預設匯入策略</string>
     <string name="system">系統</string>
@@ -1019,4 +1019,23 @@
     <string name="theme_paper_dark">深色紙</string>
     <string name="theme_graph_paper_dark">深色方格紙</string>
     <string name="theme_high_contrast_dark">深色高對比</string>
+    <string name="highlight_wrong_values_conflicts">衝突</string>
+    <string name="changes_in_v5_0_4">- 透過 Compose Multiplatform 完整原生支援 iOS 平台 [Bart Uliasz]\n- Android 與 iOS 架構遷移至共用的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用 SQLDelight 統一 SQLite 資料庫引擎，並自動遷移資料結構 [Bart Uliasz]\n- 新的「動態強制鏈」備用提示策略，附連結視覺化 [Bart Uliasz]\n- 強化謎題匯入與匯出，可為每次匯入選擇策略並支援難度評級 [Bart Uliasz, Rainer Popella]\n- 使用者介面/體驗改進：正方形數字鍵盤版面、橫向標題畫面版面，以及在返回堆疊中保留遊戲進度 [Bart Uliasz]\n- 鍵盤互動、大型資料夾串流匯出、記憶體最佳化與穩定性修正 [Bart Uliasz]\n- 大量錯誤修正 [Bart Uliasz]\n- 翻譯更新 [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">僅限在同一列、行或九宮格中重複數字的值</string>
+    <string name="tutorial_explore_features">還有更多功能等你探索，遊戲的許多部分都能在設定中依你的喜好調整。祝你玩得開心！</string>
+    <string name="tutorial_hint_button">卡關了嗎？點按提示按鈕，取得下一步可使用哪種解題技巧的建議。</string>
+    <string name="im_insert_on_tap_tutorial">你現在處於<i>點按輸入</i>輸入模式。先按下任一按鈕將其選取，然後點按要套用所選按鈕的格子。</string>
+    <string name="im_popup_tutorial">你現在處於<i>彈出視窗</i>輸入模式。點按任一格子即可編輯其內容。</string>
+    <string name="im_select_on_tap_tutorial">你現在處於<i>點按選取</i>輸入模式。按鈕就像一般鍵盤。先點按格子將其選取，再按按鈕修改所選格子。</string>
+    <string name="long_tap_tutorial_intro">在數字鍵盤上長按數字，可突顯盤面上相同的值。在此輸入模式下，一般點按仍照常運作。</string>
+    <string name="move_right_on_insert_off">輸入數值後向右移動：關閉</string>
+    <string name="move_right_on_insert_on">輸入數值後向右移動：開啟</string>
+    <string name="highlight_wrong_values_mistakes_summary">任何與謎題解答不符的值，即使沒有明顯衝突</string>
+    <string name="newest_first">最新的優先</string>
+    <string name="oldest_first">最舊的優先</string>
+    <string name="highlight_wrong_values_off_summary">不突顯錯誤的值</string>
+    <string name="tutorial_pencil_marks_button">按下鉛筆標記按鈕，即可編輯格子的鉛筆標記。</string>
+    <string name="pencil_marks_title">鉛筆標記</string>
+    <string name="secondary_pencil_marks_summary">沿著格子邊緣的額外鉛筆標記</string>
+    <string name="tutorial_switch_input_method">請注意右下角的按鈕。你可以用它切換到其他輸入模式。</string>
 </resources>

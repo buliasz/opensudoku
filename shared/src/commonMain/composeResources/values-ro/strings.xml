@@ -81,7 +81,7 @@
     <string name="hint">Sugestie</string>
     <string name="help">Ajutor</string>
     <string name="that_is_all">Asta e tot</string>
-    <string name="highlight_wrong_values_summary">Evidențiază celule cu valori incorecte (notițele sunt ignorate)</string>
+    <string name="highlight_wrong_values_summary">Evidențiază celule cu valori incorecte</string>
     <string name="move_right_on_insert_summary">Mută selecția cu o celulă la dreapta când se aplică o valoare.</string>
     <string name="homepage_introduction">Mai multe informații (inclusiv cum să raportezi idei și probleme) pot fi găsite pe pagina acasă a proiectului:</string>
     <string name="old_developers_label">Autori precedenți</string>
@@ -822,7 +822,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibrație la apăsarea butoanelor și la terminarea puzzle-ului</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Redă sunete pentru greșeli, cifre completate și terminarea puzzle-ului</string>
     <string name="enable_hints">Activează butonul de indiciu</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Afișează sub tablă butonul de indiciu pentru ajutor în timpul jocului. Chiar dacă butonul este dezactivat, funcția rămâne disponibilă din meniul cu trei puncte de sus.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Afișează sub tablă butonul de indiciu. Când este ascuns, indiciile rămân disponibile în meniul ⋮.</string>
     <string name="default_hint_detail">Nivelul implicit de detaliu al indiciului</string>
     <string name="default_import_strategy">Strategie implicită de importare</string>
     <string name="system">Sistem</string>
@@ -1065,4 +1065,17 @@
     <string name="theme_paper_dark">Hârtie întunecată</string>
     <string name="theme_graph_paper_dark">Hârtie milimetrică întunecată</string>
     <string name="theme_high_contrast_dark">Contrast ridicat întunecat</string>
+    <string name="highlight_wrong_values_conflicts">Conflicte</string>
+    <string name="changes_in_v5_0_4">- Suport nativ complet pentru platforma iOS cu Compose Multiplatform [Bart Uliasz]\n- Migrarea arhitecturii Android și iOS la un nucleu comun Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor unificat de bază de date SQLite cu SQLDelight și migrare automată a schemei [Bart Uliasz]\n- Nouă strategie de indiciu de rezervă „Lanț de forțare dinamic”, cu vizualizarea legăturilor [Bart Uliasz]\n- Importare și exportare îmbunătățite, cu alegerea strategiei la fiecare importare și evaluarea dificultății [Bart Uliasz, Rainer Popella]\n- Rafinări ale interfeței: tastatură cu butoane pătrate, ecran de titlu în modul peisaj și păstrarea jocului la navigare înapoi [Bart Uliasz]\n- Interacțiuni cu tastatura, export în flux al dosarelor mari, optimizări de memorie și remedieri de stabilitate [Bart Uliasz]\n- Numeroase remedieri de erori [Bart Uliasz]\n- Actualizări ale traducerilor [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Doar valorile care repetă o cifră în același rând, coloană sau careu</string>
+    <string name="tutorial_explore_features">Mai sunt multe funcții de descoperit, iar o mare parte din joc poate fi ajustată după gustul tău în Setari. Distracție plăcută!</string>
+    <string name="tutorial_hint_button">Te-ai blocat? Atinge butonul de indiciu pentru a primi un sfat despre ce tehnică de rezolvare poate fi folosită pentru pasul următor.</string>
+    <string name="move_right_on_insert_off">Mutare la dreapta după introducerea valorii: Dezactivat</string>
+    <string name="move_right_on_insert_on">Mutare la dreapta după introducerea valorii: Activat</string>
+    <string name="highlight_wrong_values_mistakes_summary">Orice valoare care nu se potrivește cu soluția puzzle-ului, chiar și fără un conflict vizibil</string>
+    <string name="newest_first">Cele mai noi întâi</string>
+    <string name="oldest_first">Cele mai vechi întâi</string>
+    <string name="highlight_wrong_values_off_summary">Valorile incorecte nu sunt evidențiate</string>
+    <string name="pencil_marks_title">Notițe</string>
+    <string name="secondary_pencil_marks_summary">Notițe suplimentare de-a lungul marginilor celulei</string>
 </resources>

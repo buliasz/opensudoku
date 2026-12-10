@@ -62,7 +62,7 @@
     <string name="game_settings">Ajustaments del joc</string>
     <string name="highlight_directly_wrong_values">Només els valors que directament infringeixin les regles del Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Valors que no coincideixin amb la solució final</string>
-    <string name="highlight_wrong_values_summary">Ressalta les cel·les amb valors incorrectes (les anotacions de llapis s'ignoren)</string>
+    <string name="highlight_wrong_values_summary">Ressalta les cel·les amb valors incorrectes</string>
     <string name="input_methods">Ajustaments d'entrada</string>
     <string name="popup">Finestra emergent</string>
     <string name="insert_on_tap">Insereix en tocar la cel·la</string>
@@ -819,7 +819,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Resposta tàctil en prémer botons i en completar el puzle</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Reprodueix sons per als errors, les xifres completades i en completar el puzle</string>
     <string name="enable_hints">Habilita el botó de pista</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra el botó de pista sota el tauler per a orientar-vos durant el joc. Si es desactiva el botó, la funció continua disponible al menú de tres punts de la part superior.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra el botó de pista sota el tauler. Quan s'amaga, les pistes continuen disponibles al menú ⋮.</string>
     <string name="default_hint_detail">Detall de pista per defecte</string>
     <string name="default_import_strategy">Estratègia d'importació per defecte</string>
     <string name="system">Sistema</string>
@@ -1050,4 +1050,17 @@
     <string name="theme_paper_dark">Paper fosc</string>
     <string name="theme_graph_paper_dark">Paper mil·limetrat fosc</string>
     <string name="theme_high_contrast_dark">Alt contrast fosc</string>
+    <string name="highlight_wrong_values_conflicts">Conflictes</string>
+    <string name="changes_in_v5_0_4">- Compatibilitat nativa completa amb la plataforma iOS gràcies a Compose Multiplatform [Bart Uliasz]\n- Migració arquitectònica d'Android i iOS a un nucli compartit de Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de base de dades SQLite unificat amb SQLDelight i migració automàtica de l'esquema [Bart Uliasz]\n- Nova estratègia de pista de reserva «Cadena de forçament dinàmica» amb visualització dels enllaços [Bart Uliasz]\n- Importació i exportació de puzles millorades, amb selecció de l'estratègia per a cada importació i valoracions de dificultat [Bart Uliasz, Rainer Popella]\n- Refinaments de la interfície i l'experiència d'usuari: teclat amb botons quadrats, pantalla de títol en horitzontal i conservació de la partida en navegar enrere [Bart Uliasz]\n- Interaccions del teclat, exportació en flux de carpetes grans, optimitzacions de memòria i correccions d'estabilitat [Bart Uliasz]\n- Nombroses correccions d'errors [Bart Uliasz]\n- Actualitzacions de traduccions [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Només els valors que repeteixen una xifra a la mateixa fila, columna o requadre</string>
+    <string name="tutorial_explore_features">Hi ha moltes més funcions per descobrir, i gran part del joc es pot ajustar al vostre gust a la Configuració. Gaudiu explorant-lo!</string>
+    <string name="tutorial_hint_button">Us heu encallat? Toqueu el botó de pista per a obtenir consell sobre quina tècnica de resolució podeu usar per a fer el pas següent.</string>
+    <string name="move_right_on_insert_off">Mou a la dreta en inserir un valor: Desactivat</string>
+    <string name="move_right_on_insert_on">Mou a la dreta en inserir un valor: Activat</string>
+    <string name="highlight_wrong_values_mistakes_summary">Qualsevol valor que no coincideixi amb la solució del puzle, fins i tot sense cap conflicte visible</string>
+    <string name="newest_first">Primer els més nous</string>
+    <string name="oldest_first">Primer els més antics</string>
+    <string name="highlight_wrong_values_off_summary">Els valors incorrectes no es ressalten</string>
+    <string name="pencil_marks_title">Anotacions</string>
+    <string name="secondary_pencil_marks_summary">Anotacions addicionals al llarg de les vores de la cel·la</string>
 </resources>

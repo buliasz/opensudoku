@@ -63,7 +63,7 @@
     <string name="board_view_settings">Pomocne w trakcie gry</string>
     <string name="highlight_directly_wrong_values">Wyłącznie wartości bezpośrednio niezgodne z zasadami Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Wartości niezgodne z końcowym rozwiązaniem</string>
-    <string name="highlight_wrong_values_summary">Wyróżnij komórki zawierające niewłaściwe wartości (adnotacje są ignorowane)</string>
+    <string name="highlight_wrong_values_summary">Wyróżnij komórki zawierające niewłaściwe wartości</string>
     <string name="input_methods">Ustawienia wprowadzania</string>
     <string name="popup">Pop-up</string>
     <string name="insert_on_tap">Wstaw przez kliknięcie pola</string>
@@ -848,7 +848,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Wibracja przy naciśnięciu przycisków i ukończeniu łamigłówki</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Odtwarzaj dźwięki przy pomyłkach, ukończonych cyfrach i ukończeniu łamigłówki</string>
     <string name="enable_hints">Włącz przycisk podpowiedzi</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Pokazuj przycisk podpowiedzi pod planszą podczas gry. Po jego wyłączeniu podpowiedzi są nadal dostępne w menu z trzema kropkami u góry.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Pokazuj przycisk podpowiedzi pod planszą. Po jego ukryciu podpowiedzi są nadal dostępne w menu ⋮.</string>
     <string name="default_hint_detail">Domyślny poziom podpowiedzi</string>
     <string name="default_import_strategy">Domyślna strategia importu</string>
     <string name="system">Systemowy</string>
@@ -1086,4 +1086,16 @@
     <string name="changes_in_v5_0_4">- Pełna natywna obsługa iOS dzięki Compose Multiplatform [Bart Uliasz]\n- Migracja architektury Androida i iOS do wspólnego rdzenia Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ujednolicony silnik bazy danych SQLite oparty na SQLDelight z automatyczną migracją schematu [Bart Uliasz]\n- Nowa awaryjna strategia podpowiedzi Dynamic Forcing Chain z wizualizacją powiązań [Bart Uliasz]\n- Ulepszony import i eksport łamigłówek z wyborem strategii dla każdego importu i oceną trudności [Bart Uliasz, Rainer Popella]\n- Dopracowanie interfejsu: kwadratowy układ klawiatury, poziomy układ ekranu tytułowego i zachowanie rozgrywki przy cofaniu [Bart Uliasz]\n- Obsługa klawiatury, strumieniowy eksport dużych folderów, optymalizacje pamięci i poprawki stabilności [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="newest_first">Najnowsze najpierw</string>
     <string name="oldest_first">Najstarsze najpierw</string>
+    <string name="highlight_wrong_values_conflicts">Konflikty</string>
+    <string name="highlight_wrong_values_conflicts_summary">Tylko wartości powtarzające cyfrę w tym samym wierszu, kolumnie lub bloku</string>
+    <string name="tutorial_explore_features">Jest jeszcze wiele funkcji do odkrycia, a dużą część gry możesz dostosować do swoich upodobań w Ustawieniach. Miłego odkrywania!</string>
+    <string name="tutorial_hint_button">Utknąłeś? Dotknij przycisku podpowiedzi, aby dowiedzieć się, której techniki rozwiązywania możesz użyć w następnym kroku.</string>
+    <string name="im_popup_tutorial">Jesteś teraz w trybie wprowadzania <i>Pop-up</i>. Dotknij dowolnej komórki, aby edytować jej zawartość.</string>
+    <string name="move_right_on_insert_off">Przechodź w prawo po wpisaniu wartości: Wyłączone</string>
+    <string name="move_right_on_insert_on">Przechodź w prawo po wpisaniu wartości: Włączone</string>
+    <string name="highlight_wrong_values_mistakes_summary">Każda wartość niezgodna z rozwiązaniem łamigłówki, nawet bez widocznego konfliktu</string>
+    <string name="highlight_wrong_values_off_summary">Błędne wartości nie są podświetlane</string>
+    <string name="pencil_marks_title">Adnotacje</string>
+    <string name="secondary_pencil_marks_summary">Dodatkowe adnotacje wzdłuż krawędzi komórki</string>
+    <string name="tutorial_switch_input_method">Zwróć uwagę na przycisk w prawym dolnym rogu. Za jego pomocą możesz przełączyć się na inny tryb wprowadzania.</string>
 </resources>

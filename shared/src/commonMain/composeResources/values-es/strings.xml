@@ -69,7 +69,7 @@
     <string name="board_view_settings">Ayudas en el juego</string>
     <string name="highlight_directly_wrong_values">Sólo valores que rompen directamente las reglas del Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Valores que no coinciden con la solución final</string>
-    <string name="highlight_wrong_values_summary">Resaltar los valores que no coincidan con la solución final del puzle (se ignoran las notas)</string>
+    <string name="highlight_wrong_values_summary">Resaltar las celdas con valores incorrectos</string>
     <string name="input_methods">Ajustes de entrada</string>
     <string name="popup">Ventana emergente</string>
     <string name="insert_on_tap">Insertar al tocar</string>
@@ -838,7 +838,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibración al pulsar botones y al completar el puzle</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Reproduce sonidos al cometer errores, completar dígitos y terminar el puzle</string>
     <string name="enable_hints">Activar botón de pista</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Muestra el botón de pista debajo del tablero para obtener ayuda durante la partida. Si desactivas el botón, la función sigue disponible en el menú de tres puntos de la parte superior.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Muestra el botón de pista debajo del tablero. Si está oculto, las pistas siguen disponibles en el menú ⋮.</string>
     <string name="default_hint_detail">Detalle de pista predeterminado</string>
     <string name="default_import_strategy">Estrategia de importación predeterminada</string>
     <string name="system">Sistema</string>
@@ -1068,4 +1068,17 @@
     <string name="theme_paper_dark">Papel oscuro</string>
     <string name="theme_graph_paper_dark">Papel cuadriculado oscuro</string>
     <string name="theme_high_contrast_dark">Alto contraste oscuro</string>
+    <string name="highlight_wrong_values_conflicts">Conflictos</string>
+    <string name="changes_in_v5_0_4">- Compatibilidad nativa completa con iOS mediante Compose Multiplatform [Bart Uliasz]\n- Migración de la arquitectura de Android e iOS a un núcleo compartido de Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de base de datos SQLite unificado con SQLDelight y migración automática del esquema [Bart Uliasz]\n- Nueva estrategia de pistas de último recurso «Cadena de forzado dinámica» con visualización de enlaces [Bart Uliasz]\n- Importación y exportación de puzles mejoradas, con selección de estrategia en cada importación y puntuaciones de dificultad [Bart Uliasz, Rainer Popella]\n- Mejoras de interfaz: teclado con botones cuadrados, pantalla de título en horizontal y conservación de la partida en la navegación [Bart Uliasz]\n- Interacciones del teclado, exportación en flujo de carpetas grandes, optimizaciones de memoria y correcciones de estabilidad [Bart Uliasz]\n- Numerosas correcciones de errores [Bart Uliasz]\n- Actualización de las traducciones [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Solo los valores que repiten un dígito en la misma fila, columna o bloque</string>
+    <string name="tutorial_explore_features">Hay muchas más funciones por descubrir y gran parte del juego se puede ajustar a tu gusto en Ajustes. ¡Diviértete explorando!</string>
+    <string name="tutorial_hint_button">¿Te has atascado? Toca el botón de pista para recibir consejo sobre qué técnica de resolución puedes usar para dar el siguiente paso.</string>
+    <string name="move_right_on_insert_off">Mover a la derecha al insertar un valor: Desactivado</string>
+    <string name="move_right_on_insert_on">Mover a la derecha al insertar un valor: Activado</string>
+    <string name="highlight_wrong_values_mistakes_summary">Cualquier valor que no coincida con la solución del puzle, aunque no haya ningún conflicto visible</string>
+    <string name="newest_first">Más recientes primero</string>
+    <string name="oldest_first">Más antiguos primero</string>
+    <string name="highlight_wrong_values_off_summary">Los valores incorrectos no se resaltan</string>
+    <string name="pencil_marks_title">Anotaciones</string>
+    <string name="secondary_pencil_marks_summary">Anotaciones adicionales a lo largo de los bordes de la celda</string>
 </resources>

@@ -64,7 +64,7 @@
     <string name="board_view_settings">Pomocníci</string>
     <string name="highlight_directly_wrong_values">Pouze hodnoty v rozporu s pravidly</string>
     <string name="highlight_indirectly_wrong_values">Hodnoty znemožňující vyřešení</string>
-    <string name="highlight_wrong_values_summary">Zvýrazněte pole s nesprávnou hodnotou (poznámky jsou ignorovány).</string>
+    <string name="highlight_wrong_values_summary">Zvýraznit pole s nesprávnou hodnotou</string>
     <string name="input_methods">Vstupní módy</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Dotykem vložit do buňky</string>
@@ -842,7 +842,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Hmatová odezva při stisku tlačítek a po dokončení sudoku</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Přehrává zvuky při chybách, dokončených číslicích a dokončení sudoku</string>
     <string name="enable_hints">Povolit tlačítko tipu</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Zobrazí pod deskou tlačítko tipu pro pomoc během hry. I při vypnutém tlačítku lze tuto funkci použít z nabídky se třemi tečkami nahoře.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Zobrazí pod deskou tlačítko tipu. Když je skryté, tipy zůstávají dostupné v nabídce ⋮.</string>
     <string name="default_hint_detail">Výchozí podrobnost tipu</string>
     <string name="default_import_strategy">Výchozí strategie importu</string>
     <string name="system">Systém</string>
@@ -1087,4 +1087,17 @@
     <string name="theme_paper_dark">Papír tmavý</string>
     <string name="theme_graph_paper_dark">Milimetrový papír tmavý</string>
     <string name="theme_high_contrast_dark">Vysoký kontrast tmavý</string>
+    <string name="highlight_wrong_values_conflicts">Konflikty</string>
+    <string name="changes_in_v5_0_4">- Plná nativní podpora platformy iOS pomocí Compose Multiplatform [Bart Uliasz]\n- Architektonický přechod Androidu a iOS na sdílené jádro Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Jednotný databázový engine SQLite využívající SQLDelight s automatickou migrací schématu [Bart Uliasz]\n- Nová záložní strategie tipů &quot;Dynamický vynucovací řetězec&quot; se zobrazením vazeb [Bart Uliasz]\n- Vylepšený import &amp; export sudoku s volbou strategie pro každý import a s hodnocením obtížnosti [Bart Uliasz, Rainer Popella]\n- Vylepšení rozhraní: čtvercová klávesnice, úvodní obrazovka na šířku a zachování rozehrané hry při navigaci zpět [Bart Uliasz]\n- Interakce s klávesnicí, průběžný export velkých složek, optimalizace paměti a opravy stability [Bart Uliasz]\n- Množství oprav chyb [Bart Uliasz]\n- Aktualizace překladů [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Pouze hodnoty, které opakují číslici ve stejném řádku, sloupci nebo bloku</string>
+    <string name="tutorial_explore_features">Čeká vás mnoho dalších funkcí a velkou část hry si můžete přizpůsobit v Nastavení. Příjemné objevování!</string>
+    <string name="tutorial_hint_button">Nevíte si rady? Klepněte na tlačítko Tip a získáte radu, kterou techniku řešení lze použít pro další krok.</string>
+    <string name="move_right_on_insert_off">Posun doprava po vložení hodnoty: Vypnuto</string>
+    <string name="move_right_on_insert_on">Posun doprava po vložení hodnoty: Zapnuto</string>
+    <string name="highlight_wrong_values_mistakes_summary">Jakákoli hodnota, která neodpovídá řešení, i bez viditelného konfliktu</string>
+    <string name="newest_first">Nejnovější nejdříve</string>
+    <string name="oldest_first">Nejstarší nejdříve</string>
+    <string name="highlight_wrong_values_off_summary">Chybné hodnoty se nezvýrazňují</string>
+    <string name="pencil_marks_title">Značky</string>
+    <string name="secondary_pencil_marks_summary">Další značky podél okrajů buňky</string>
 </resources>
