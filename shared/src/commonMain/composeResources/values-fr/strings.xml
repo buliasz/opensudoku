@@ -64,7 +64,7 @@
     <string name="board_view_settings">Aides de jeu</string>
     <string name="highlight_directly_wrong_values">Seules les valeurs qui enfreignent directement les règles du Sudoku</string>
     <string name="highlight_indirectly_wrong_values">Valeurs qui ne correspondent pas à la solution finale</string>
-    <string name="highlight_wrong_values_summary">Mettez en surbrillance les valeurs qui ne correspondent pas à la solution finale du puzzle (les notes sont ignorées)</string>
+    <string name="highlight_wrong_values_summary">Surligner les cellules contenant des valeurs incorrectes</string>
     <string name="input_methods">Paramètres de saisie</string>
     <string name="popup">Fenêtre popup</string>
     <string name="insert_on_tap">Toucher la cellule pour insérer</string>
@@ -835,7 +835,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibration à l'appui sur les boutons et à la fin de la grille</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Jouer un son pour les erreurs, les chiffres complétés et la fin de la grille</string>
     <string name="enable_hints">Activer le bouton Indice</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Afficher le bouton Indice sous la grille pour être guidé pendant la partie. Si le bouton est désactivé, cette fonction reste accessible depuis le menu à trois points en haut.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Afficher le bouton Indice sous la grille. S'il est masqué, les indices restent accessibles depuis le menu ⋮.</string>
     <string name="default_hint_detail">Niveau de détail des indices par défaut</string>
     <string name="default_import_strategy">Stratégie d'import par défaut</string>
     <string name="system">Système</string>
@@ -1065,4 +1065,17 @@
     <string name="theme_paper_dark">Papier sombre</string>
     <string name="theme_graph_paper_dark">Papier quadrillé sombre</string>
     <string name="theme_high_contrast_dark">Contraste élevé sombre</string>
+    <string name="highlight_wrong_values_conflicts">Conflits</string>
+    <string name="changes_in_v5_0_4">- Prise en charge native complète de la plateforme iOS avec Compose Multiplatform [Bart Uliasz]\n- Migration de l'architecture Android et iOS vers un noyau Kotlin Multiplatform (KMP) partagé [Bart Uliasz]\n- Moteur de base de données SQLite unifié avec SQLDelight et migration automatique du schéma [Bart Uliasz]\n- Nouvelle stratégie d'indice de secours « Chaîne de forçage dynamique » avec visualisation des liens [Bart Uliasz]\n- Import &amp; export de grilles améliorés, avec choix de la stratégie à chaque import et évaluation de la difficulté [Bart Uliasz, Rainer Popella]\n- Améliorations de l'interface : clavier à touches carrées, écran d'accueil en mode paysage et conservation de la partie lors de la navigation [Bart Uliasz]\n- Interactions avec le clavier, export en flux des grands dossiers, optimisations de la mémoire et corrections de stabilité [Bart Uliasz]\n- Nombreuses corrections de bogues [Bart Uliasz]\n- Mises à jour des traductions [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Uniquement les valeurs qui répètent un chiffre dans la même ligne, colonne ou bloc</string>
+    <string name="tutorial_explore_features">Il reste encore de nombreuses fonctionnalités à découvrir, et une grande partie du jeu peut être ajustée à votre goût dans les Paramètres. Bonne exploration !</string>
+    <string name="tutorial_hint_button">Bloqué ? Appuyez sur le bouton Indice pour savoir quelle technique de résolution permet de faire l'étape suivante.</string>
+    <string name="move_right_on_insert_off">Déplacer à droite après la saisie d'une valeur : Désactivé</string>
+    <string name="move_right_on_insert_on">Déplacer à droite après la saisie d'une valeur : Activé</string>
+    <string name="highlight_wrong_values_mistakes_summary">Toute valeur qui ne correspond pas à la solution de la grille, même sans conflit visible</string>
+    <string name="newest_first">Plus récentes d'abord</string>
+    <string name="oldest_first">Plus anciennes d'abord</string>
+    <string name="highlight_wrong_values_off_summary">Les valeurs incorrectes ne sont pas surlignées</string>
+    <string name="pencil_marks_title">Notes</string>
+    <string name="secondary_pencil_marks_summary">Notes supplémentaires le long des bords de la cellule</string>
 </resources>

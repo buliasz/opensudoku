@@ -76,7 +76,7 @@
     <string name="board_view_settings">הגדרות תצוגת לוח הסודוקו</string>
     <string name="highlight_directly_wrong_values">רק ערכים שמפרים ישירות את חוקי הסודוקו</string>
     <string name="highlight_indirectly_wrong_values">ערכים שאינם תואמים את הפתרון הסופי</string>
-    <string name="highlight_wrong_values_summary">הדגשת משבצות עם ערכים שגויים (סימוני עיפרון לא נבדקים)</string>
+    <string name="highlight_wrong_values_summary">הדגשת משבצות עם ערכים שגויים</string>
     <string name="input_methods">הגדרות קלט</string>
     <string name="popup">חלון קופץ</string>
     <string name="insert_on_tap">הכנסה בהקשה על משבצת</string>
@@ -812,7 +812,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">רטט בלחיצה על כפתורים ובסיום חידה</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">השמעת צלילים בטעויות, בהשלמת ספרות ובסיום חידה</string>
     <string name="enable_hints">הפעלת כפתור הרמז</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">הצגת כפתור רמז מתחת ללוח להכוונה במהלך המשחק. גם כשהכפתור כבוי, אפשר להשתמש בתכונה דרך תפריט שלוש הנקודות שלמעלה.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">הצגת כפתור רמז מתחת ללוח. כשהוא מוסתר, הרמזים נשארים זמינים בתפריט ⋮.</string>
     <string name="default_hint_detail">רמת פירוט ברירת מחדל לרמז</string>
     <string name="default_import_strategy">אסטרטגיית ייבוא ברירת מחדל</string>
     <string name="system">מערכת</string>
@@ -1061,4 +1061,19 @@
     <string name="theme_paper_dark">נייר כהה</string>
     <string name="theme_graph_paper_dark">נייר משבצות כהה</string>
     <string name="theme_high_contrast_dark">ניגודיות גבוהה כהה</string>
+    <string name="highlight_wrong_values_conflicts">התנגשויות</string>
+    <string name="changes_in_v5_0_4">- תמיכה מלאה ומקורית בפלטפורמת iOS בעזרת Compose Multiplatform [Bart Uliasz]\n- מעבר ארכיטקטוני של Android ו־iOS לליבה משותפת של Kotlin Multiplatform (KMP) [Bart Uliasz]\n- מנוע מסד נתונים SQLite אחיד בעזרת SQLDelight עם הסבת סכמה אוטומטית [Bart Uliasz]\n- אסטרטגיית רמז גיבוי חדשה &quot;שרשרת כפייה דינמית&quot; עם הצגת הקישורים [Bart Uliasz]\n- ייבוא וייצוא חידות משופרים, עם בחירת אסטרטגיה לכל ייבוא ודירוגי קושי [Bart Uliasz, Rainer Popella]\n- שיפורי ממשק וחוויית משתמש: לוח מקשים בפריסה ריבועית, פריסת מסך פתיחה לרוחב, ושמירת המשחק במחסנית הניווט [Bart Uliasz]\n- אינטראקציות בלוח המקשים, ייצוא זורם של תיקיות גדולות, אופטימיזציות זיכרון ותיקוני יציבות [Bart Uliasz]\n- תיקוני באגים רבים [Bart Uliasz]\n- עדכוני תרגומים [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">רק ערכים שחוזרים על ספרה באותה שורה, עמודה או ריבוע</string>
+    <string name="tutorial_explore_features">יש עוד תכונות רבות לגלות, ואת רוב המשחק אפשר להתאים לטעמך בהגדרות. גילוי מהנה!</string>
+    <string name="tutorial_hint_button">נתקעתם? הקישו על כפתור הרמז כדי לקבל עצה באיזו טכניקת פתרון אפשר להשתמש לצעד הבא.</string>
+    <string name="im_popup_tutorial">כעת אתם במצב הקלט <i>חלון קופץ</i>. הקישו על משבצת כלשהי כדי לערוך את תוכנה.</string>
+    <string name="move_right_on_insert_off">מעבר ימינה לאחר הכנסת ערך: כבוי</string>
+    <string name="move_right_on_insert_on">מעבר ימינה לאחר הכנסת ערך: פועל</string>
+    <string name="highlight_wrong_values_mistakes_summary">כל ערך שאינו תואם את פתרון החידה, גם ללא התנגשות גלויה</string>
+    <string name="newest_first">החדשים ביותר תחילה</string>
+    <string name="oldest_first">הישנים ביותר תחילה</string>
+    <string name="highlight_wrong_values_off_summary">ערכים שגויים אינם מודגשים</string>
+    <string name="pencil_marks_title">סימוני עיפרון</string>
+    <string name="secondary_pencil_marks_summary">סימוני עיפרון נוספים לאורך שולי המשבצת</string>
+    <string name="tutorial_switch_input_method">שימו לב לכפתור בפינה הימנית התחתונה. בעזרתו אפשר לעבור למצב קלט אחר.</string>
 </resources>

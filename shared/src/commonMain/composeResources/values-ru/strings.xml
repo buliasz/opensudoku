@@ -177,7 +177,7 @@
     <string name="theme_emerald">Изумруд</string>
     <string name="folder_already_exists">Папка с таким названием уже существует. Пожалуйста, выберите уникальное название.</string>
     <string name="highlight_directly_wrong_values">Только значения, непосредственно нарушающие правила судоку</string>
-    <string name="highlight_wrong_values_summary">Выделять ячейки, которые не удовлетворяют конечному решению (пометки игнорируются)</string>
+    <string name="highlight_wrong_values_summary">Выделять ячейки с неверными значениями</string>
     <string name="fill_in_valid_marks">Укажите допустимые основные отметки</string>
     <string name="clear_all_marks">Очистить все пометки</string>
     <plurals name="n_puzzles">
@@ -847,7 +847,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Вибрация при нажатии кнопок и завершении пазла</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Воспроизводить звуки при ошибках, завершённых цифрах и завершении пазла</string>
     <string name="enable_hints">Кнопка подсказки</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Показывать кнопку подсказки под полем во время игры. Если кнопка отключена, функцией по-прежнему можно пользоваться через меню с тремя точками вверху.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Показывать кнопку подсказки под полем. Если она скрыта, подсказки по-прежнему доступны в меню ⋮.</string>
     <string name="default_hint_detail">Подробность подсказки по умолчанию</string>
     <string name="default_import_strategy">Стратегия импорта по умолчанию</string>
     <string name="system">Системная</string>
@@ -1085,4 +1085,17 @@
     <string name="theme_paper_dark">Тёмная бумага</string>
     <string name="theme_graph_paper_dark">Тёмная миллиметровая бумага</string>
     <string name="theme_high_contrast_dark">Высокий контраст (тёмная)</string>
+    <string name="highlight_wrong_values_conflicts">Конфликты</string>
+    <string name="changes_in_v5_0_4">- Полная нативная поддержка iOS с Compose Multiplatform [Bart Uliasz]\n- Перенос архитектуры Android и iOS на общее ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Единый движок базы данных SQLite на SQLDelight с автоматической миграцией схемы [Bart Uliasz]\n- Новая резервная стратегия подсказок «Динамическая цепь принуждения» с визуализацией связей [Bart Uliasz]\n- Улучшенные импорт и экспорт пазлов с выбором стратегии для каждого импорта и оценкой сложности [Bart Uliasz, Rainer Popella]\n- Доработки интерфейса: квадратная клавиатура, горизонтальная раскладка главного экрана и сохранение игры при навигации назад [Bart Uliasz]\n- Работа с клавиатурой, потоковый экспорт больших папок, оптимизация памяти и исправления стабильности [Bart Uliasz]\n- Многочисленные исправления ошибок [Bart Uliasz]\n- Обновления переводов [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Только значения, повторяющие цифру в той же строке, столбце или блоке</string>
+    <string name="tutorial_explore_features">Вас ждёт ещё много функций, а большую часть игры можно настроить по своему вкусу в Настройках. Приятного изучения!</string>
+    <string name="tutorial_hint_button">Застряли? Нажмите кнопку подсказки, чтобы узнать, какой метод решения можно применить для следующего шага.</string>
+    <string name="move_right_on_insert_off">Сдвиг вправо после ввода значения: Выкл.</string>
+    <string name="move_right_on_insert_on">Сдвиг вправо после ввода значения: Вкл.</string>
+    <string name="highlight_wrong_values_mistakes_summary">Любое значение, не совпадающее с решением, даже без видимого конфликта</string>
+    <string name="newest_first">Сначала новые</string>
+    <string name="oldest_first">Сначала старые</string>
+    <string name="highlight_wrong_values_off_summary">Неверные значения не подсвечиваются</string>
+    <string name="pencil_marks_title">Пометки</string>
+    <string name="secondary_pencil_marks_summary">Дополнительные пометки вдоль краёв ячейки</string>
 </resources>

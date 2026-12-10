@@ -58,7 +58,7 @@
     <string name="board_view_settings">Pelin avustajat</string>
     <string name="highlight_indirectly_wrong_values">Ratkaisua vastaamattomat numerot</string>
     <string name="highlight_directly_wrong_values">Vain suoraan Sudokun sääntöjä rikkovat numerot</string>
-    <string name="highlight_wrong_values_summary">Korosta väärän numeron sisältävät solut (ei koske apumerkintöjä)</string>
+    <string name="highlight_wrong_values_summary">Korosta väärän numeron sisältävät solut</string>
     <string name="select_on_tap">Valitse solu ja syötä</string>
     <string name="insert_on_tap_abbr">Sijoita solun napautuksella</string>
     <string name="move_right_on_insert">Siirry oikealle numeron syöttämisen jälkeen</string>
@@ -819,7 +819,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Tuntopalaute painikkeita painettaessa ja pulman valmistuessa</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Toista äänipalaute virheistä, valmiista numeroista ja pulman ratkaisemisesta</string>
     <string name="enable_hints">Näytä vinkkipainike</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Näytä vinkkipainike laudan alla opastukseksi pelin aikana. Kun painike on pois käytöstä, toimintoa voi silti käyttää yläreunan kolmen pisteen valikosta.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Näytä vinkkipainike laudan alla. Kun se on piilotettu, vinkit ovat edelleen saatavilla ⋮-valikossa.</string>
     <string name="default_hint_detail">Vinkin oletustarkkuus</string>
     <string name="default_import_strategy">Oletustuontistrategia</string>
     <string name="system">Järjestelmä</string>
@@ -1045,4 +1045,17 @@
     <string name="theme_paper_dark">Tumma paperi</string>
     <string name="theme_graph_paper_dark">Tumma kaavapaperi</string>
     <string name="theme_high_contrast_dark">Tumma suuri kontrasti</string>
+    <string name="highlight_wrong_values_conflicts">Ristiriidat</string>
+    <string name="changes_in_v5_0_4">- Täysi natiivi iOS-tuki Compose Multiplatformilla [Bart Uliasz]\n- Androidin ja iOS:n arkkitehtuuri siirretty yhteiseen Kotlin Multiplatform (KMP) -ytimeen [Bart Uliasz]\n- Yhtenäinen SQLite-tietokantamoottori SQLDelightilla ja automaattisella skeeman siirrolla [Bart Uliasz]\n- Uusi "Dynaaminen pakkoketju" -varavinkkistrategia linkkien visualisoinnilla [Bart Uliasz]\n- Parannettu pulmien tuonti ja vienti: tuontistrategian valinta jokaiselle tuonnille ja vaikeusarviot [Bart Uliasz, Rainer Popella]\n- Käyttöliittymän hienosäätöjä: neliön muotoinen näppäimistö, vaakasuuntainen aloitusnäyttö ja pelitilan säilyminen siirryttäessä takaisin [Bart Uliasz]\n- Näppäimistön toiminnot, suurten kansioiden virtautettu vienti, muistioptimoinnit ja vakauskorjaukset [Bart Uliasz]\n- Lukuisia virhekorjauksia [Bart Uliasz]\n- Käännösten päivityksiä [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Vain arvot, jotka toistavat numeron samalla rivillä, pylväässä tai laatikossa</string>
+    <string name="tutorial_explore_features">Löydettävää on vielä paljon, ja suurta osaa pelistä voi säätää mieleiseksi Asetuksissa. Hauskoja löytöretkiä!</string>
+    <string name="tutorial_hint_button">Jumissa? Napauta Vinkki-painiketta saadaksesi neuvon siitä, millä ratkaisutekniikalla seuraavan siirron voi tehdä.</string>
+    <string name="move_right_on_insert_off">Siirry oikealle numeron syötön jälkeen: Pois</string>
+    <string name="move_right_on_insert_on">Siirry oikealle numeron syötön jälkeen: Päällä</string>
+    <string name="highlight_wrong_values_mistakes_summary">Mikä tahansa arvo, joka ei vastaa pulman ratkaisua, vaikka näkyvää ristiriitaa ei olisi</string>
+    <string name="newest_first">Uusimmat ensin</string>
+    <string name="oldest_first">Vanhimmat ensin</string>
+    <string name="highlight_wrong_values_off_summary">Vääriä numeroita ei korosteta</string>
+    <string name="pencil_marks_title">Apumerkinnät</string>
+    <string name="secondary_pencil_marks_summary">Lisäapumerkinnät solun reunoilla</string>
 </resources>

@@ -60,7 +60,7 @@
     <string name="board_view_settings">Spiel-Hilfen</string>
     <string name="highlight_directly_wrong_values">Nur Werte, welche gegen die Sudoku-Regeln verstoßen</string>
     <string name="highlight_indirectly_wrong_values">Nur Zahlen, welche nicht der Lösung entsprechen</string>
-    <string name="highlight_wrong_values_summary">Zahlen hervorheben, welche nicht mit der endgültigen Lösung des Rätsels übereinstimmen (Kandidaten werden ignoriert)</string>
+    <string name="highlight_wrong_values_summary">Zellen mit falschen Werten hervorheben</string>
     <string name="input_methods">Eingabe-Methoden</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Zuerst eine Zahl auswählen</string>
@@ -822,7 +822,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibration beim Tippen auf Schaltflächen und beim Lösen des Rätsels</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Töne bei Fehlern, vollständigen Zahlen und beim Lösen des Rätsels abspielen</string>
     <string name="enable_hints">Hinweis-Schaltfläche aktivieren</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Hinweis-Schaltfläche unter dem Spielfeld zur Unterstützung während des Spiels anzeigen. Auch bei deaktivierter Schaltfläche ist die Funktion über das Drei-Punkte-Menü oben verfügbar.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Hinweis-Schaltfläche unter dem Spielfeld anzeigen. Wenn sie ausgeblendet ist, sind Hinweise weiterhin über das Menü ⋮ verfügbar.</string>
     <string name="default_hint_detail">Standard-Hinweisstufe</string>
     <string name="default_import_strategy">Standard-Importstrategie</string>
     <string name="system">System</string>
@@ -1045,4 +1045,17 @@
     <string name="theme_paper_dark">Papier Dunkel</string>
     <string name="theme_graph_paper_dark">Karopapier Dunkel</string>
     <string name="theme_high_contrast_dark">Hoher Kontrast Dunkel</string>
+    <string name="highlight_wrong_values_conflicts">Konflikte</string>
+    <string name="changes_in_v5_0_4">- Vollständige native Unterstützung der iOS-Plattform mit Compose Multiplatform [Bart Uliasz]\n- Architekturumstellung von Android und iOS auf einen gemeinsamen Kern mit Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Einheitliche SQLite-Datenbank mit SQLDelight und automatischer Schemamigration [Bart Uliasz]\n- Neue Ausweich-Hinweisstrategie "Dynamic Forcing Chain" mit Darstellung der Verknüpfungen [Bart Uliasz]\n- Verbesserter Import &amp; Export von Rätseln mit Wahl der Strategie für jeden Import und Schwierigkeitsbewertungen [Bart Uliasz, Rainer Popella]\n- Verbesserungen der Benutzeroberfläche: quadratisches Tastenfeld, Titelbildschirm im Querformat und Erhalt des Spielstands beim Zurücknavigieren [Bart Uliasz]\n- Interaktionen mit dem Tastenfeld, gestreamter Export großer Ordner, Speicheroptimierungen und Stabilitätskorrekturen [Bart Uliasz]\n- Zahlreiche Fehlerbehebungen [Bart Uliasz]\n- Aktualisierte Übersetzungen [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Nur Werte, die eine Ziffer in derselben Zeile, Spalte oder demselben Block wiederholen</string>
+    <string name="tutorial_explore_features">Es gibt noch viele weitere Funktionen zu entdecken, und vieles am Spiel lässt sich in den Einstellungen nach Ihren Wünschen anpassen. Viel Spaß beim Erkunden!</string>
+    <string name="tutorial_hint_button">Nicht weiter? Tippen Sie auf die Hinweis-Schaltfläche, um einen Tipp zu erhalten, mit welcher Lösungstechnik sich der nächste Schritt machen lässt.</string>
+    <string name="move_right_on_insert_off">Nach Eingabe nach rechts springen: Aus</string>
+    <string name="move_right_on_insert_on">Nach Eingabe nach rechts springen: An</string>
+    <string name="highlight_wrong_values_mistakes_summary">Jeder Wert, der nicht mit der Lösung des Rätsels übereinstimmt, auch ohne sichtbaren Konflikt</string>
+    <string name="newest_first">Neueste zuerst</string>
+    <string name="oldest_first">Älteste zuerst</string>
+    <string name="highlight_wrong_values_off_summary">Falsche Werte werden nicht hervorgehoben</string>
+    <string name="pencil_marks_title">Kandidaten</string>
+    <string name="secondary_pencil_marks_summary">Zusätzliche Kandidaten entlang der Zellränder</string>
 </resources>

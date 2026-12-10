@@ -64,7 +64,7 @@
     <string name="board_view_settings">Segédletek</string>
     <string name="highlight_directly_wrong_values">Hibás értékek kiemelése</string>
     <string name="highlight_indirectly_wrong_values">Közvetetten hibás értékek kiemelése</string>
-    <string name="highlight_wrong_values_summary">Jelölje ki azokat az értékeket, amelyek nem felelnek meg a végső rejtvénymegoldásnak (a jegyzeteket figyelmen kívül hagyja).</string>
+    <string name="highlight_wrong_values_summary">Hibás értékű cellák kiemelése</string>
     <string name="input_methods">Beviteli módok</string>
     <string name="popup">Felugró ablak</string>
     <string name="insert_on_tap">Beszúrás koppintásra</string>
@@ -824,7 +824,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Rezgés gombnyomáskor és a feladvány befejezésekor</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Hangjelzés hibáknál, elfogyott számoknál és a feladvány befejezésekor</string>
     <string name="enable_hints">Segítség gomb engedélyezése</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">A segítség gomb megjelenítése a tábla alatt játék közbeni útmutatáshoz. A gomb kikapcsolása után a funkció továbbra is elérhető a felső hárompontos menüből.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">A segítség gomb megjelenítése a tábla alatt. Elrejtve a segítség továbbra is elérhető a ⋮ menüben.</string>
     <string name="default_hint_detail">Segítség alapértelmezett részletessége</string>
     <string name="default_import_strategy">Alapértelmezett importálási stratégia</string>
     <string name="system">Rendszer</string>
@@ -1051,4 +1051,19 @@
     <string name="theme_paper_dark">Sötét papírlap</string>
     <string name="theme_graph_paper_dark">Sötét milliméterpapír</string>
     <string name="theme_high_contrast_dark">Sötét kontrasztos</string>
+    <string name="highlight_wrong_values_conflicts">Ütközések</string>
+    <string name="changes_in_v5_0_4">- Teljes natív iOS-támogatás Compose Multiplatformmal [Bart Uliasz]\n- Az Android és iOS alkalmazás átállt egy közös Kotlin Multiplatform (KMP) magra [Bart Uliasz]\n- Egységes SQLite adatbázismotor SQLDelighttal, automatikus sémamigrációval [Bart Uliasz]\n- Új „Dinamikus kényszerlánc” tartalék segítségstratégia a láncszemek megjelenítésével [Bart Uliasz]\n- Továbbfejlesztett feladvány-importálás és -exportálás, importálásonként választható stratégiával és nehézségi értékeléssel [Bart Uliasz, Rainer Popella]\n- Felhasználói felület finomításai: négyzetes billentyűzet, fekvő kezdőképernyő és a játékállapot megőrzése navigáláskor [Bart Uliasz]\n- Billentyűzet-interakciók, nagy mappák folyamatos exportálása, memóriaoptimalizálás és stabilitási javítások [Bart Uliasz]\n- Számos hibajavítás [Bart Uliasz]\n- Fordítások frissítése [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Csak azok az értékek, amelyek megismételnek egy számot ugyanabban a sorban, oszlopban vagy szektorban</string>
+    <string name="tutorial_explore_features">Még rengeteg felfedezésre váró funkció van, és a játék nagy része a Beállításokban a saját ízlésed szerint módosítható. Jó felfedezést!</string>
+    <string name="tutorial_hint_button">Elakadtál? Koppints a Segítség gombra, és tanácsot kapsz, melyik megoldási technikával teheted meg a következő lépést.</string>
+    <string name="im_popup_tutorial">Most a <i>Felugró ablak</i> beviteli módban vagy. Koppints bármelyik cellára a tartalma szerkesztéséhez.</string>
+    <string name="move_right_on_insert_off">Jobbra lépés érték beírása után: Ki</string>
+    <string name="move_right_on_insert_on">Jobbra lépés érték beírása után: Be</string>
+    <string name="highlight_wrong_values_mistakes_summary">Bármely érték, amely nem egyezik a feladvány megoldásával, akkor is, ha nincs látható ütközés</string>
+    <string name="newest_first">Legújabb elöl</string>
+    <string name="oldest_first">Legrégebbi elöl</string>
+    <string name="highlight_wrong_values_off_summary">A hibás értékek nincsenek kiemelve</string>
+    <string name="pencil_marks_title">Ceruzajelek</string>
+    <string name="secondary_pencil_marks_summary">További ceruzajelek a cella szélei mentén</string>
+    <string name="tutorial_switch_input_method">Figyeld meg a jobb alsó sarokban lévő gombot. Ezzel a gombbal másik beviteli módra válthatsz.</string>
 </resources>

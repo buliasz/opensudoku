@@ -64,7 +64,7 @@
     <string name="board_view_settings">Ajudantes de Jogo</string>
     <string name="highlight_directly_wrong_values">Apenas valores que violam diretamente as regras do Sudoku.</string>
     <string name="highlight_indirectly_wrong_values">Valores que não correspondem à solução final</string>
-    <string name="highlight_wrong_values_summary">Realce valores que não correspondem à solução final do quebra-cabeça (as notas são ignoradas).</string>
+    <string name="highlight_wrong_values_summary">Destaca células com valores incorretos</string>
     <string name="input_methods">Configurações de entrada</string>
     <string name="popup">Popup</string>
     <string name="insert_on_tap">Inserir ao tocar</string>
@@ -830,7 +830,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibração ao pressionar botões e ao concluir o quebra-cabeça</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Reproduz sons para erros, dígitos completos e conclusão do quebra-cabeça</string>
     <string name="enable_hints">Ativar botão de dica</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra o botão de dica abaixo do tabuleiro para orientação durante o jogo. Com o botão desativado, ainda é possível usar este recurso pelo menu de três pontos no topo.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra o botão de dica abaixo do tabuleiro. Quando oculto, as dicas continuam disponíveis no menu ⋮.</string>
     <string name="default_hint_detail">Detalhe padrão da dica</string>
     <string name="default_import_strategy">Estratégia de importação padrão</string>
     <string name="system">Sistema</string>
@@ -1063,4 +1063,19 @@
     <string name="theme_paper_dark">Papel escuro</string>
     <string name="theme_graph_paper_dark">Papel quadriculado escuro</string>
     <string name="theme_high_contrast_dark">Alto contraste escuro</string>
+    <string name="highlight_wrong_values_conflicts">Conflitos</string>
+    <string name="changes_in_v5_0_4">- Suporte nativo completo à plataforma iOS com Compose Multiplatform [Bart Uliasz]\n- Migração da arquitetura do Android e do iOS para um núcleo compartilhado Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de banco de dados SQLite unificado com SQLDelight e migração automática de esquema [Bart Uliasz]\n- Nova estratégia de dica alternativa "Cadeia de forçamento dinâmica" com visualização dos elos [Bart Uliasz]\n- Importação e exportação de quebra-cabeças aprimoradas, com escolha da estratégia em cada importação e avaliações de dificuldade [Bart Uliasz, Rainer Popella]\n- Refinamentos de UI/UX: teclado numérico quadrado, tela inicial em paisagem e preservação do jogo na navegação [Bart Uliasz]\n- Interações do teclado, exportação em streaming de pastas grandes, otimizações de memória e correções de estabilidade [Bart Uliasz]\n- Diversas correções de bugs [Bart Uliasz]\n- Atualizações de traduções [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Apenas valores que repetem um dígito na mesma linha, coluna ou caixa</string>
+    <string name="tutorial_explore_features">Há muitos outros recursos para descobrir, e boa parte do jogo pode ser ajustada ao seu gosto nas Configurações. Divirta-se explorando!</string>
+    <string name="tutorial_hint_button">Travou? Toque no botão de dica para receber uma sugestão de qual técnica de resolução pode ser usada para dar o próximo passo.</string>
+    <string name="im_popup_tutorial">Você está agora no modo de entrada <i>Popup</i>. Toque em qualquer célula para editar seu conteúdo.</string>
+    <string name="move_right_on_insert_off">Mover para a direita ao inserir valor: Desativado</string>
+    <string name="move_right_on_insert_on">Mover para a direita ao inserir valor: Ativado</string>
+    <string name="highlight_wrong_values_mistakes_summary">Qualquer valor que não corresponda à solução do quebra-cabeça, mesmo sem conflito visível</string>
+    <string name="newest_first">Mais recentes primeiro</string>
+    <string name="oldest_first">Mais antigos primeiro</string>
+    <string name="highlight_wrong_values_off_summary">Valores incorretos não são destacados</string>
+    <string name="pencil_marks_title">Marcas de lápis</string>
+    <string name="secondary_pencil_marks_summary">Marcas de lápis extras ao longo das bordas da célula</string>
+    <string name="tutorial_switch_input_method">Observe o botão no canto inferior direito. Você pode usá-lo para mudar para outro modo de entrada.</string>
 </resources>

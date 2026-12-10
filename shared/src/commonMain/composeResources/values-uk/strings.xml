@@ -80,7 +80,7 @@
     <string name="board_view_settings">Налаштування вигляду поля судоку</string>
     <string name="highlight_directly_wrong_values">Лише значення, що прямо порушують правила судоку</string>
     <string name="highlight_indirectly_wrong_values">Значення, що не збігаються з остаточним розв'язком</string>
-    <string name="highlight_wrong_values_summary">Підсвічувати клітинки з неправильно введеними значеннями (позначки не враховуються)</string>
+    <string name="highlight_wrong_values_summary">Підсвічувати клітинки з неправильно введеними значеннями</string>
     <string name="input_methods">Налаштування введення</string>
     <string name="popup">Спливне вікно</string>
     <string name="insert_on_tap">Вставлення дотиком до клітинки</string>
@@ -817,7 +817,7 @@
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Вібрація під час натискання кнопок і завершення пазла</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Звукові сигнали для помилок, завершених цифр і завершення пазла</string>
     <string name="enable_hints">Кнопка підказки</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Показувати під полем кнопку підказки, що допомагає під час гри. Якщо кнопку вимкнено, цією функцією все одно можна скористатися через меню з трьома крапками вгорі.</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Показувати під полем кнопку підказки. Якщо її приховано, підказки й далі доступні в меню ⋮.</string>
     <string name="default_hint_detail">Типова детальність підказки</string>
     <string name="default_import_strategy">Типова стратегія імпорту</string>
     <string name="system">Системний</string>
@@ -1072,4 +1072,19 @@
     <string name="theme_paper_dark">Темний папір</string>
     <string name="theme_graph_paper_dark">Темний папір у клітинку</string>
     <string name="theme_high_contrast_dark">Висока контрастність, темна</string>
+    <string name="highlight_wrong_values_conflicts">Конфлікти</string>
+    <string name="changes_in_v5_0_4">- Повна нативна підтримка платформи iOS завдяки Compose Multiplatform [Bart Uliasz]\n- Перенесення архітектури Android та iOS на спільне ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Уніфікований рушій бази даних SQLite на основі SQLDelight з автоматичною міграцією схеми [Bart Uliasz]\n- Нова резервна стратегія підказок «Динамічний примусовий ланцюжок» з візуалізацією зв'язків [Bart Uliasz]\n- Покращений імпорт і експорт пазлів із вибором стратегії для кожного імпорту та оцінками складності [Bart Uliasz, Rainer Popella]\n- Удосконалення інтерфейсу: квадратна клавіатура, альбомний макет титульного екрана та збереження гри в стеку навігації [Bart Uliasz]\n- Взаємодія з клавіатурою, потоковий експорт великих тек, оптимізація пам’яті та виправлення стабільності [Bart Uliasz]\n- Численні виправлення помилок [Bart Uliasz]\n- Оновлення перекладів [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="highlight_wrong_values_conflicts_summary">Лише значення, що повторюють цифру в тому самому рядку, стовпці або блоці</string>
+    <string name="tutorial_explore_features">На вас чекає ще багато функцій, а більшу частину гри можна налаштувати на свій смак у Налаштуваннях. Приємного дослідження!</string>
+    <string name="tutorial_hint_button">Застрягли? Натисніть кнопку підказки, щоб дізнатися, який метод розв’язання можна застосувати для наступного кроку.</string>
+    <string name="im_popup_tutorial">Зараз ви в режимі введення <i>Спливне вікно</i>. Торкніться будь-якої клітинки, щоб змінити її вміст.</string>
+    <string name="move_right_on_insert_off">Перехід праворуч після введення значення: Вимк.</string>
+    <string name="move_right_on_insert_on">Перехід праворуч після введення значення: Увімк.</string>
+    <string name="highlight_wrong_values_mistakes_summary">Будь-яке значення, що не збігається з розв’язком пазла, навіть без видимого конфлікту</string>
+    <string name="newest_first">Спочатку нові</string>
+    <string name="oldest_first">Спочатку старі</string>
+    <string name="highlight_wrong_values_off_summary">Неправильні значення не підсвічуються</string>
+    <string name="pencil_marks_title">Позначки</string>
+    <string name="secondary_pencil_marks_summary">Додаткові позначки вздовж країв клітинки</string>
+    <string name="tutorial_switch_input_method">Зверніть увагу на кнопку в правому нижньому куті. За її допомогою можна перемкнутися на інший режим введення.</string>
 </resources>
