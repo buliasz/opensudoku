@@ -58,7 +58,6 @@ import org.moire.opensudoku.game.rating.RatingResultState
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
-import org.moire.opensudoku.ui.common.localizedStrategyLevelName
 import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
 import opensudoku.shared.generated.resources.analyzing_solving_strategies
 import opensudoku.shared.generated.resources.close
@@ -177,7 +176,7 @@ fun PuzzleRatingDialog(
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
                             Text(
-                                text = localizedStrategyLevelName(ratingLevel),
+                                text = ratingLevel.getStrategyLevelName(stringResolver),
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = levelColor

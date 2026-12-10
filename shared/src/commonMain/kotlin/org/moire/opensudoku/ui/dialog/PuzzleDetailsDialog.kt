@@ -45,7 +45,7 @@ import org.moire.opensudoku.game.formatDateTime
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
-import org.moire.opensudoku.ui.common.localizedStrategyLevelName
+import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.cells_completed
@@ -185,7 +185,7 @@ fun PuzzleDetailsDialog(
                         label = stringResource(Res.string.difficulty_rating),
                         value = stringResource(
                             Res.string.rating_level_value,
-                            localizedStrategyLevelName(levelEnum),
+                            levelEnum.getStrategyLevelName(rememberLocalizedSolverStringResolver()),
                             game.ratingValue
                         )
                     )

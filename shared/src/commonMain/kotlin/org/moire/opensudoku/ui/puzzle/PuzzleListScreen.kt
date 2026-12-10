@@ -75,7 +75,8 @@ import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.common.LocalizedUiMessage
-import org.moire.opensudoku.ui.common.localizedStrategyLevelName
+import org.moire.opensudoku.game.nextstep.StringResolver
+import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
 import org.moire.opensudoku.ui.common.localizedUiMessageText
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
@@ -180,6 +181,7 @@ fun PuzzleListScreen(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
+    val stringResolver = rememberLocalizedSolverStringResolver()
     val clipboardManager = LocalClipboardManager.current
     val emptyClipboardMessage = stringResource(Res.string.clipboard_empty_puzzle_hint)
     val unrecognizedClipboardMessage = stringResource(Res.string.clipboard_unrecognized_puzzle_hint)
@@ -591,6 +593,7 @@ fun PuzzleListScreen(
                     items(filteredAndSortedPuzzles, key = { it.id }) { game ->
                         PuzzleRow(
                             game = game,
+                            stringResolver = stringResolver,
                             showTime = showTime,
                             showMistakes = showMistakes,
                             onClick = { onPuzzleClicked(game.id) },
@@ -809,6 +812,7 @@ private fun StatusChip(
 @Composable
 private fun PuzzleRow(
     game: SudokuGame,
+    stringResolver: StringResolver,
     showTime: Boolean = true,
     showMistakes: Boolean = true,
     onClick: () -> Unit,
@@ -885,7 +889,7 @@ private fun PuzzleRow(
                     Text(
                         text = "⭐ " + stringResource(
                             Res.string.rating_level_value,
-                            localizedStrategyLevelName(levelEnum),
+                            levelEnum.getStrategyLevelName(stringResolver),
                             game.ratingValue
                         ),
                         fontSize = 11.sp,
