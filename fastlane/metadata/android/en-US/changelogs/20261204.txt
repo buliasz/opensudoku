@@ -3,4 +3,4 @@
 - Stopped game clock when running in background and restored gameplay state [Bart Uliasz]
 - Fixed header timer mismatch, system bar and cutout overlaps in landscape, and layout alignment [Bart Uliasz]
 - Restored and updated localized string resources across all supported languages [Bart Uliasz]
-- Translations updates [Bart Uliasz, user 54392, Rainer Popella, Riezchy Amien]
+- Translations updates [Bart Uliasz, Rainer Popella, Riezchy Amien]

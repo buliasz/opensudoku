@@ -1,10 +1,19 @@
+**5.0.4**
+- Reworked puzzle editor layout and input: keyboard support, "Move right on value insert" option, and "Save to Folder" dialog \[Bart Uliasz\]
+- Restored the introductory tutorial \[Bart Uliasz\]
+- Moved portrait Hint button to the left of the keypad and reordered overflow menus \[Bart Uliasz\]
+- Newest puzzles listed first by default, creation dates kept on import \[Bart Uliasz\]
+- Clearer incorrect value highlighting settings and improved text spacing \[Bart Uliasz\]
+- Bug fixes \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, bittin, kahntrazt, Rainer Popella\]
+
 **5.0.3**
 - Improved keypad interactions, mode icons, active digit highlighting, and pop-up dial behavior \[Bart Uliasz\]
 - Streamed large folder imports and exports to optimize memory usage \[Bart Uliasz\]
 - Stopped game clock when running in background and restored gameplay state \[Bart Uliasz\]
 - Fixed header timer mismatch, system bar and cutout overlaps in landscape, and layout alignment \[Bart Uliasz\]
 - Restored and updated localized string resources across all supported languages \[Bart Uliasz\]
-- Translations updates \[Bart Uliasz, user 54392, Rainer Popella, Riezchy Amien\]
+- Translations updates \[Bart Uliasz, Rainer Popella, Riezchy Amien\]
 
 **5.0.2**
 - Prevented inactivity timeout during gameplay \[Bart Uliasz\]

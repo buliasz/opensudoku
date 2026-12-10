@@ -1,0 +1,7 @@
+- Reworked puzzle editor layout and input: keyboard support, "Move right on value insert" option, and "Save to Folder" dialog [Bart Uliasz]
+- Restored the introductory tutorial [Bart Uliasz]
+- Moved portrait Hint button to the left of the keypad and reordered overflow menus [Bart Uliasz]
+- Newest puzzles listed first by default, creation dates kept on import [Bart Uliasz]
+- Clearer incorrect value highlighting settings and improved text spacing [Bart Uliasz]
+- Bug fixes [Bart Uliasz]
+- Translations updates [Bart Uliasz, bittin, kahntrazt, Rainer Popella]
