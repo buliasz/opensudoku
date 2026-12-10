@@ -17,34 +17,34 @@ import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.StringTokenizer
 
 class EditCellPrimaryMarksCommand : AbstractSingleCellCommand {
-	private lateinit var marks: CellMarks
-	private lateinit var oldMarks: CellMarks
+    private lateinit var marks: CellMarks
+    private lateinit var oldMarks: CellMarks
 
-	constructor(cell: Cell, marks: CellMarks) : super(cell) {
-		this.marks = marks
-	}
+    constructor(cell: Cell, marks: CellMarks) : super(cell) {
+        this.marks = marks
+    }
 
-	internal constructor()
+    internal constructor()
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		marks.serialize(data)
-		oldMarks.serialize(data)
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        marks.serialize(data)
+        oldMarks.serialize(data)
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		marks = CellMarks.deserialize(data.nextToken())
-		oldMarks = CellMarks.deserialize(data.nextToken())
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        marks = CellMarks.deserialize(data.nextToken())
+        oldMarks = CellMarks.deserialize(data.nextToken())
+    }
 
-	override fun execute() {
-		oldMarks = cell.primaryMarks
-		cell.primaryMarks = marks
-	}
+    override fun execute() {
+        oldMarks = cell.primaryMarks
+        cell.primaryMarks = marks
+    }
 
-	override fun undo(): Cell {
-		cell.primaryMarks = oldMarks
-		return cell
-	}
+    override fun undo(): Cell {
+        cell.primaryMarks = oldMarks
+        return cell
+    }
 }

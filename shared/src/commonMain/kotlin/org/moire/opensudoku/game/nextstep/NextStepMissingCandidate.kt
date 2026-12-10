@@ -27,85 +27,85 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepMissingCandidate(
-	private val stringResolver: StringResolver,
-	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(stringResolver)
+    private val stringResolver: StringResolver,
+    private val board: SudokuBoard,
+    private val hintLevel: HintLevels ): NextStep(stringResolver)
 {
 
-	override fun search(): Boolean {
-		return checkCellsForMissingCandidate()
-	}
+    override fun search(): Boolean {
+        return checkCellsForMissingCandidate()
+    }
 
-	/** checkCellsForMissingCandidate()
-	 *
-	 * Check the primary marks for every empty cell.
-	 * The marks must contain the solution value as a candidate.
-	 *
-	 * Message:
-	 * 			"Missing Candidate: {5}"
-	 * 			" ⊞ Cell ➠ [ r3c6 ]"
-	 * 			" ✎ add candidate {5} into [ r3c6 ]"
-	 * 		    "Are your primary pencil marks OK?"
-	 */
-	private fun checkCellsForMissingCandidate(): Boolean {
-		board.cells.forEach { row ->
-			row.forEach forCells@{ cell ->
-				if (cell.value > 0) return@forCells // cell has already a value
-				if (cell.primaryMarks.hasNumber(cell.solution)) return@forCells // candidate ok
-				// missing candidate found
-				val missingCell = cell
-				val missingCandidate = missingCell.solution
-				nextStepState = NextStepStates.PROBLEM_FOUND
-				nextStepStrategyId = StrategyIds.MISSING_CANDIDATES
-				nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
-				when (hintLevel) {
-					HintLevels.LEVEL1 -> {
-						nextStepText = "$nextStepStrategyName\n\n"
-						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
-					}
+    /** checkCellsForMissingCandidate()
+     *
+     * Check the primary marks for every empty cell.
+     * The marks must contain the solution value as a candidate.
+     *
+     * Message:
+     * 			"Missing Candidate: {5}"
+     * 			" ⊞ Cell ➠ [ r3c6 ]"
+     * 			" ✎ add candidate {5} into [ r3c6 ]"
+     * 		    "Are your primary pencil marks OK?"
+     */
+    private fun checkCellsForMissingCandidate(): Boolean {
+        board.cells.forEach { row ->
+            row.forEach forCells@{ cell ->
+                if (cell.value > 0) return@forCells // cell has already a value
+                if (cell.primaryMarks.hasNumber(cell.solution)) return@forCells // candidate ok
+                // missing candidate found
+                val missingCell = cell
+                val missingCandidate = missingCell.solution
+                nextStepState = NextStepStates.PROBLEM_FOUND
+                nextStepStrategyId = StrategyIds.MISSING_CANDIDATES
+                nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
+                when (hintLevel) {
+                    HintLevels.LEVEL1 -> {
+                        nextStepText = "$nextStepStrategyName\n\n"
+                        nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
+                    }
 
-					HintLevels.LEVEL2 -> {
-						nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n\n"
-						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
-					}
+                    HintLevels.LEVEL2 -> {
+                        nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n\n"
+                        nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
+                    }
 
-					HintLevels.LEVEL3 -> {
-						nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n"
-						nextStepText +=
-							stringResolver.getString(
-								R.string.hint_strategy_missing_candidate_cell,
-								"[${missingCell.gridAddress}]"
-							) + "\n\n"
-						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
-						cellsToHighlight[HintHighlight.CAUSE] =
-							listOf(missingCell.rowIndex to missingCell.columnIndex)
-					}
+                    HintLevels.LEVEL3 -> {
+                        nextStepText = "$nextStepStrategyName: {${missingCandidate}}\n"
+                        nextStepText +=
+                            stringResolver.getString(
+                                R.string.hint_strategy_missing_candidate_cell,
+                                "[${missingCell.gridAddress}]"
+                            ) + "\n\n"
+                        nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
+                        cellsToHighlight[HintHighlight.CAUSE] =
+                            listOf(missingCell.rowIndex to missingCell.columnIndex)
+                    }
 
-					HintLevels.LEVEL4 -> {
-						nextStepText = "$nextStepStrategyName: {$missingCandidate}\n"
-						nextStepText +=
-							stringResolver.getString(
-								R.string.hint_strategy_missing_candidate_cell,
-								"[${missingCell.gridAddress}]"
-							) + "\n"
-						nextStepText +=
-							stringResolver.getString(
-								R.string.hint_add_candidate_into,
-								"{$missingCandidate}","[${missingCell.gridAddress}]"
-							) + "\n\n"
-						nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
-						cellsToHighlight[HintHighlight.CAUSE] =
-							listOf(missingCell.rowIndex to missingCell.columnIndex)
-						cellsToHighlight[HintHighlight.TARGET] =
-							listOf(missingCell.rowIndex to missingCell.columnIndex)
-					}
-				}
-				return@checkCellsForMissingCandidate true
-			}
-		}
-		// no missing candidate found
-		return false
-	}
+                    HintLevels.LEVEL4 -> {
+                        nextStepText = "$nextStepStrategyName: {$missingCandidate}\n"
+                        nextStepText +=
+                            stringResolver.getString(
+                                R.string.hint_strategy_missing_candidate_cell,
+                                "[${missingCell.gridAddress}]"
+                            ) + "\n"
+                        nextStepText +=
+                            stringResolver.getString(
+                                R.string.hint_add_candidate_into,
+                                "{$missingCandidate}","[${missingCell.gridAddress}]"
+                            ) + "\n\n"
+                        nextStepText += stringResolver.getString(R.string.hint_strategy_missing_candidate_note)
+                        cellsToHighlight[HintHighlight.CAUSE] =
+                            listOf(missingCell.rowIndex to missingCell.columnIndex)
+                        cellsToHighlight[HintHighlight.TARGET] =
+                            listOf(missingCell.rowIndex to missingCell.columnIndex)
+                    }
+                }
+                return@checkCellsForMissingCandidate true
+            }
+        }
+        // no missing candidate found
+        return false
+    }
 
 }
 

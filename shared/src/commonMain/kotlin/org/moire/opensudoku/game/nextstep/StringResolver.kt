@@ -17,9 +17,9 @@ package org.moire.opensudoku.game.nextstep
  * Interface to resolve localized formatted strings and plurals without coupling domain logic to Android Context.
  */
 fun interface StringResolver {
-	fun getString(stringRes: String, vararg formatArgs: Any): String
+    fun getString(stringRes: String, vararg formatArgs: Any): String
 
-	fun getQuantityString(pluralsRes: String, quantity: Int, vararg formatArgs: Any): String {
-		return getString(pluralsRes, *formatArgs)
-	}
+    fun getQuantityString(pluralsRes: String, quantity: Int, vararg formatArgs: Any): String {
+        return getString(pluralsRes, *formatArgs)
+    }
 }

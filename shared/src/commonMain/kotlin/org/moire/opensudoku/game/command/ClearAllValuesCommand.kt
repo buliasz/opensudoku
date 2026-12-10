@@ -17,49 +17,49 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.StringTokenizer
 
 class ClearAllValuesCommand : AbstractCellCommand() {
-	private var valuesBeforeCommandEntries: MutableList<ValueEntry> = ArrayList()
+    private var valuesBeforeCommandEntries: MutableList<ValueEntry> = ArrayList()
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(valuesBeforeCommandEntries.size).append("|")
-		for (entry in valuesBeforeCommandEntries) {
-			data.append(entry.rowIndex).append("|")
-			data.append(entry.colIndex).append("|")
-			data.append(entry.value).append("|")
-		}
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(valuesBeforeCommandEntries.size).append("|")
+        for (entry in valuesBeforeCommandEntries) {
+            data.append(entry.rowIndex).append("|")
+            data.append(entry.colIndex).append("|")
+            data.append(entry.value).append("|")
+        }
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		val size = data.nextToken().toInt()
-		repeat(size) {
-			val row = data.nextToken().toInt()
-			val col = data.nextToken().toInt()
-			val value = data.nextToken().toInt()
-			valuesBeforeCommandEntries.add(ValueEntry(row, col, value))
-		}
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        val size = data.nextToken().toInt()
+        repeat(size) {
+            val row = data.nextToken().toInt()
+            val col = data.nextToken().toInt()
+            val value = data.nextToken().toInt()
+            valuesBeforeCommandEntries.add(ValueEntry(row, col, value))
+        }
+    }
 
-	override fun execute() {
-		val cells = cells
-		valuesBeforeCommandEntries.clear()
-		cells.cells.forEachIndexed { rowIndex, row ->
-			row.forEachIndexed { colIndex, cell ->
-				if (cell.isEditable && cell.value != 0) {
-					valuesBeforeCommandEntries.add(ValueEntry(rowIndex, colIndex, cell.value))
-					cell.value = 0
-				}
-			}
-		}
-	}
+    override fun execute() {
+        val cells = cells
+        valuesBeforeCommandEntries.clear()
+        cells.cells.forEachIndexed { rowIndex, row ->
+            row.forEachIndexed { colIndex, cell ->
+                if (cell.isEditable && cell.value != 0) {
+                    valuesBeforeCommandEntries.add(ValueEntry(rowIndex, colIndex, cell.value))
+                    cell.value = 0
+                }
+            }
+        }
+    }
 
-	override fun undo(): Cell? {
-		val cells = cells
-		for (entry in valuesBeforeCommandEntries) {
-			cells.getCell(entry.rowIndex, entry.colIndex).value = entry.value
-		}
-		return valuesBeforeCommandEntries.lastOrNull()?.let { cells.getCell(it.rowIndex, it.colIndex) }
-	}
+    override fun undo(): Cell? {
+        val cells = cells
+        for (entry in valuesBeforeCommandEntries) {
+            cells.getCell(entry.rowIndex, entry.colIndex).value = entry.value
+        }
+        return valuesBeforeCommandEntries.lastOrNull()?.let { cells.getCell(it.rowIndex, it.colIndex) }
+    }
 
-	private class ValueEntry(var rowIndex: Int, var colIndex: Int, var value: Int)
+    private class ValueEntry(var rowIndex: Int, var colIndex: Int, var value: Int)
 }

@@ -16,21 +16,21 @@ package org.moire.opensudoku.game.command
 import org.moire.opensudoku.game.CellMarks
 
 class ClearAllMarksCommand : AbstractMultiMarksCommand() {
-	override fun execute() {
-		val cells = cells
-		primaryMarksBeforeCommandEntries.clear()
-		secondaryMarksBeforeCommandEntries.clear()
-		cells.cells.forEachIndexed { rowIndex, row ->
-			row.forEachIndexed { columnIndex, cell ->
-				if (!cell.primaryMarks.isEmpty) {
-					primaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.primaryMarks))
-					cell.primaryMarks = CellMarks()
-				}
-				if (!cell.secondaryMarks.isEmpty) {
-					secondaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.secondaryMarks))
-					cell.secondaryMarks = CellMarks()
-				}
-			}
-		}
-	}
+    override fun execute() {
+        val cells = cells
+        primaryMarksBeforeCommandEntries.clear()
+        secondaryMarksBeforeCommandEntries.clear()
+        cells.cells.forEachIndexed { rowIndex, row ->
+            row.forEachIndexed { columnIndex, cell ->
+                if (!cell.primaryMarks.isEmpty) {
+                    primaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.primaryMarks))
+                    cell.primaryMarks = CellMarks()
+                }
+                if (!cell.secondaryMarks.isEmpty) {
+                    secondaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.secondaryMarks))
+                    cell.secondaryMarks = CellMarks()
+                }
+            }
+        }
+    }
 }

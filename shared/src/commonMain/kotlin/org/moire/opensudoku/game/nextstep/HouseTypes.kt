@@ -29,25 +29,25 @@ import org.moire.opensudoku.game.SudokuBoard
  * 		- cells in a box (or sector)
  */
 enum class HouseTypes() {
-	ROW, COL, BOX;
+    ROW, COL, BOX;
 
-	private fun houseShortcut(): String {
-		return when( this ) {
-			ROW -> SudokuBoard.ADDRESS_PREFIX_ROW
-			COL -> SudokuBoard.ADDRESS_PREFIX_COLUMN
-			BOX -> SudokuBoard.ADDRESS_PREFIX_SECTOR
-		}
-	}
+    private fun houseShortcut(): String {
+        return when( this ) {
+            ROW -> SudokuBoard.ADDRESS_PREFIX_ROW
+            COL -> SudokuBoard.ADDRESS_PREFIX_COLUMN
+            BOX -> SudokuBoard.ADDRESS_PREFIX_SECTOR
+        }
+    }
 
-	private fun houseNumber(cell: Cell): Int {
-		val number = when( this ) {
-			ROW -> cell.rowIndex + 1
-			COL -> cell.columnIndex + 1
-			BOX -> (cell.rowIndex / 3 * 3) + (cell.columnIndex / 3) + 1
-		}
-		return number
-	}
+    private fun houseNumber(cell: Cell): Int {
+        val number = when( this ) {
+            ROW -> cell.rowIndex + 1
+            COL -> cell.columnIndex + 1
+            BOX -> (cell.rowIndex / 3 * 3) + (cell.columnIndex / 3) + 1
+        }
+        return number
+    }
 
-	fun houseAdr(cell: Cell): String = "${houseShortcut()}${houseNumber(cell)}"
+    fun houseAdr(cell: Cell): String = "${houseShortcut()}${houseNumber(cell)}"
 }
 

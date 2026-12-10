@@ -17,35 +17,35 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.StringTokenizer
 
 abstract class AbstractMultiColorCommand : AbstractCellCommand() {
-	protected var colorsBeforeCommandEntries: MutableList<ColorEntry> = ArrayList()
+    protected var colorsBeforeCommandEntries: MutableList<ColorEntry> = ArrayList()
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(colorsBeforeCommandEntries.size).append("|")
-		for (entry in colorsBeforeCommandEntries) {
-			data.append(entry.rowIndex).append("|")
-			data.append(entry.colIndex).append("|")
-			data.append(entry.color).append("|")
-		}
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(colorsBeforeCommandEntries.size).append("|")
+        for (entry in colorsBeforeCommandEntries) {
+            data.append(entry.rowIndex).append("|")
+            data.append(entry.colIndex).append("|")
+            data.append(entry.color).append("|")
+        }
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		val size = data.nextToken().toInt()
-		repeat(size) {
-			val row = data.nextToken().toInt()
-			val col = data.nextToken().toInt()
-			val color = data.nextToken().toInt()
-			colorsBeforeCommandEntries.add(ColorEntry(row, col, color))
-		}
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        val size = data.nextToken().toInt()
+        repeat(size) {
+            val row = data.nextToken().toInt()
+            val col = data.nextToken().toInt()
+            val color = data.nextToken().toInt()
+            colorsBeforeCommandEntries.add(ColorEntry(row, col, color))
+        }
+    }
 
-	override fun undo(): Cell? {
-		for (entry in colorsBeforeCommandEntries) {
-			cells.getCell(entry.rowIndex, entry.colIndex).color = entry.color
-		}
-		return null
-	}
+    override fun undo(): Cell? {
+        for (entry in colorsBeforeCommandEntries) {
+            cells.getCell(entry.rowIndex, entry.colIndex).color = entry.color
+        }
+        return null
+    }
 
-	protected class ColorEntry(var rowIndex: Int, var colIndex: Int, var color: Int)
+    protected class ColorEntry(var rowIndex: Int, var colIndex: Int, var color: Int)
 }

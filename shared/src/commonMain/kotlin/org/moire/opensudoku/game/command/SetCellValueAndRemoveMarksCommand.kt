@@ -18,54 +18,54 @@ import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.StringTokenizer
 
 class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
-	private var cellRow = 0
-	private var cellColumn = 0
-	private var value = 0
-	private var oldValue = 0
+    private var cellRow = 0
+    private var cellColumn = 0
+    private var value = 0
+    private var oldValue = 0
 
-	constructor(cell: Cell, value: Int) {
-		cellRow = cell.rowIndex
-		cellColumn = cell.columnIndex
-		this.value = value
-	}
+    constructor(cell: Cell, value: Int) {
+        cellRow = cell.rowIndex
+        cellColumn = cell.columnIndex
+        this.value = value
+    }
 
-	internal constructor()
+    internal constructor()
 
-	val cell: Cell
-		get() = cells.getCell(cellRow, cellColumn)
+    val cell: Cell
+        get() = cells.getCell(cellRow, cellColumn)
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(cellRow).append("|")
-		data.append(cellColumn).append("|")
-		data.append(value).append("|")
-		data.append(oldValue).append("|")
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(cellRow).append("|")
+        data.append(cellColumn).append("|")
+        data.append(value).append("|")
+        data.append(oldValue).append("|")
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		cellRow = data.nextToken().toInt()
-		cellColumn = data.nextToken().toInt()
-		value = data.nextToken().toInt()
-		oldValue = data.nextToken().toInt()
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        cellRow = data.nextToken().toInt()
+        cellColumn = data.nextToken().toInt()
+        value = data.nextToken().toInt()
+        oldValue = data.nextToken().toInt()
+    }
 
-	override fun execute() {
-		primaryMarksBeforeCommandEntries.clear()
-		secondaryMarksBeforeCommandEntries.clear()
-		saveOldMarks()
-		cells.removeMarksForChangedCell(cell, value)
-		if (value > 0) {
-			cell.primaryMarks = CellMarks.EMPTY
-			cell.secondaryMarks = CellMarks.EMPTY
-		}
-		oldValue = cell.value
-		cell.value = value
-	}
+    override fun execute() {
+        primaryMarksBeforeCommandEntries.clear()
+        secondaryMarksBeforeCommandEntries.clear()
+        saveOldMarks()
+        cells.removeMarksForChangedCell(cell, value)
+        if (value > 0) {
+            cell.primaryMarks = CellMarks.EMPTY
+            cell.secondaryMarks = CellMarks.EMPTY
+        }
+        oldValue = cell.value
+        cell.value = value
+    }
 
-	override fun undo(): Cell {
-		super.undo()
-		cell.value = oldValue
-		return cell
-	}
+    override fun undo(): Cell {
+        super.undo()
+        cell.value = oldValue
+        return cell
+    }
 }

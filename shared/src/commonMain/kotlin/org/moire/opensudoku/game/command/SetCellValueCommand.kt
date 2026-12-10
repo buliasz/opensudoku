@@ -22,54 +22,54 @@ import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.StringTokenizer
 
 class SetCellValueCommand : AbstractSingleCellCommand {
-	private var value = 0
-	private var oldValue = 0
-	private var oldPrimaryMarks: CellMarks = CellMarks.EMPTY
-	private var oldSecondaryMarks: CellMarks = CellMarks.EMPTY
+    private var value = 0
+    private var oldValue = 0
+    private var oldPrimaryMarks: CellMarks = CellMarks.EMPTY
+    private var oldSecondaryMarks: CellMarks = CellMarks.EMPTY
 
-	constructor(cell: Cell, value: Int) : super(cell) {
-		this.value = value
-	}
+    constructor(cell: Cell, value: Int) : super(cell) {
+        this.value = value
+    }
 
-	internal constructor()
+    internal constructor()
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(value).append("|")
-		data.append(oldValue).append("|")
-		oldPrimaryMarks.serialize(data)
-		oldSecondaryMarks.serialize(data)
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(value).append("|")
+        data.append(oldValue).append("|")
+        oldPrimaryMarks.serialize(data)
+        oldSecondaryMarks.serialize(data)
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		value = data.nextToken().toInt()
-		oldValue = data.nextToken().toInt()
-		val next = data.peekToken()
-		if (next != null && next.isNotEmpty() && !next.startsWith("c")) {
-			oldPrimaryMarks = CellMarks.deserialize(data.nextToken())
-			val next2 = data.peekToken()
-			if (next2 != null && next2.isNotEmpty() && !next2.startsWith("c")) {
-				oldSecondaryMarks = CellMarks.deserialize(data.nextToken())
-			}
-		}
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        value = data.nextToken().toInt()
+        oldValue = data.nextToken().toInt()
+        val next = data.peekToken()
+        if (next != null && next.isNotEmpty() && !next.startsWith("c")) {
+            oldPrimaryMarks = CellMarks.deserialize(data.nextToken())
+            val next2 = data.peekToken()
+            if (next2 != null && next2.isNotEmpty() && !next2.startsWith("c")) {
+                oldSecondaryMarks = CellMarks.deserialize(data.nextToken())
+            }
+        }
+    }
 
-	override fun execute() {
-		oldValue = cell.value
-		oldPrimaryMarks = cell.primaryMarks
-		oldSecondaryMarks = cell.secondaryMarks
-		if (value > 0) {
-			cell.primaryMarks = CellMarks.EMPTY
-			cell.secondaryMarks = CellMarks.EMPTY
-		}
-		cell.value = value
-	}
+    override fun execute() {
+        oldValue = cell.value
+        oldPrimaryMarks = cell.primaryMarks
+        oldSecondaryMarks = cell.secondaryMarks
+        if (value > 0) {
+            cell.primaryMarks = CellMarks.EMPTY
+            cell.secondaryMarks = CellMarks.EMPTY
+        }
+        cell.value = value
+    }
 
-	override fun undo(): Cell {
-		cell.value = oldValue
-		cell.primaryMarks = oldPrimaryMarks
-		cell.secondaryMarks = oldSecondaryMarks
-		return cell
-	}
+    override fun undo(): Cell {
+        cell.value = oldValue
+        cell.primaryMarks = oldPrimaryMarks
+        cell.secondaryMarks = oldSecondaryMarks
+        return cell
+    }
 }

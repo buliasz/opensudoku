@@ -26,13 +26,13 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Naked Group" with size 4.
  */
 class NextStepNakedQuad(
-	stringResolver: StringResolver,
-	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepNakedGroup( stringResolver, board, hintLevel )
+    stringResolver: StringResolver,
+    board: SudokuBoard,
+    hintLevel: HintLevels ): NextStepNakedGroup( stringResolver, board, hintLevel )
 {
 
-	override fun search(): Boolean {
-		return checkForNakedGroup(4)
-	}
+    override fun search(): Boolean {
+        return checkForNakedGroup(4)
+    }
 
 }

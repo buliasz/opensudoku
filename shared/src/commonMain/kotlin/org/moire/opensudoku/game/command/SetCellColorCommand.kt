@@ -18,27 +18,27 @@ import org.moire.opensudoku.game.StringTokenizer
 
 class SetCellColorCommand(cell: Cell, private var newColor: Int) : AbstractSingleCellCommand(cell) {
 
-	private var oldColor: Int = 0
+    private var oldColor: Int = 0
 
-	constructor() : this(Cell(), 0)
+    constructor() : this(Cell(), 0)
 
-	override fun execute() {
-		oldColor = cell.color
-		cell.color = newColor
-	}
+    override fun execute() {
+        oldColor = cell.color
+        cell.color = newColor
+    }
 
-	override fun undo(): Cell {
-		cell.color = oldColor
-		return cell
-	}
+    override fun undo(): Cell {
+        cell.color = oldColor
+        return cell
+    }
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(newColor).append("|")
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(newColor).append("|")
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		newColor = data.nextToken().toInt()
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        newColor = data.nextToken().toInt()
+    }
 }

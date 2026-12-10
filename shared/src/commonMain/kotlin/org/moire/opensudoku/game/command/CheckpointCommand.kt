@@ -21,6 +21,6 @@ package org.moire.opensudoku.game.command
 import org.moire.opensudoku.game.Cell
 
 class CheckpointCommand : AbstractCommand() {
-	override fun execute() {}
-	override fun undo(): Cell? = null
+    override fun execute() {}
+    override fun undo(): Cell? = null
 }

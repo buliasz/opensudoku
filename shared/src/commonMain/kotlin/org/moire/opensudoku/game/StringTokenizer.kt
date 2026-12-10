@@ -17,32 +17,32 @@ package org.moire.opensudoku.game
  * Pure Kotlin multiplatform replacement for java.util.StringTokenizer.
  */
 class StringTokenizer(private val data: String, private val delimiter: String = "|") {
-	private var pos = 0
+    private var pos = 0
 
-	fun hasMoreTokens(): Boolean = pos < data.length
+    fun hasMoreTokens(): Boolean = pos < data.length
 
-	fun peekToken(): String? {
-		if (pos >= data.length) return null
-		val nextDelim = data.indexOf(delimiter, pos)
-		return if (nextDelim == -1) {
-			data.substring(pos)
-		} else {
-			data.substring(pos, nextDelim)
-		}
-	}
+    fun peekToken(): String? {
+        if (pos >= data.length) return null
+        val nextDelim = data.indexOf(delimiter, pos)
+        return if (nextDelim == -1) {
+            data.substring(pos)
+        } else {
+            data.substring(pos, nextDelim)
+        }
+    }
 
-	fun nextToken(): String {
-		if (pos >= data.length) throw NoSuchElementException("No more tokens")
-		val nextDelim = data.indexOf(delimiter, pos)
-		val token = if (nextDelim == -1) {
-			val t = data.substring(pos)
-			pos = data.length
-			t
-		} else {
-			val t = data.substring(pos, nextDelim)
-			pos = nextDelim + delimiter.length
-			t
-		}
-		return token
-	}
+    fun nextToken(): String {
+        if (pos >= data.length) throw NoSuchElementException("No more tokens")
+        val nextDelim = data.indexOf(delimiter, pos)
+        val token = if (nextDelim == -1) {
+            val t = data.substring(pos)
+            pos = data.length
+            t
+        } else {
+            val t = data.substring(pos, nextDelim)
+            pos = nextDelim + delimiter.length
+            t
+        }
+        return token
+    }
 }
