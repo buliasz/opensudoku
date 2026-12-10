@@ -654,7 +654,7 @@
     <string name="changes_in_v4_8_0">- New 'Puzzle info' option in game screen menu [Bart Uliasz]\n- New 'Experimental Functions' option in Settings [Bart Uliasz]\n- New puzzle scanning using camera experimental feature [Bart Uliasz, Nik Clayton]\n- New cell coloring experimental feature [Andras Porjesz]\n- New cell value overwrite confirmation [Bart Uliasz]\n- New 'Apply' button for hint function [Rainer Popella]\n- Added random puzzle folder info toast [Bart Uliasz]\n- Performance improvements by caching SUID and solutions [Bart Uliasz]\n- Fixed database stability issues [Bart Uliasz]\n- Bugfixes and stability improvements [Bart Uliasz, Rainer Popella]\n- Translations updates [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
     <string name="changes_in_v4_9_0">- Experimental Puzzle Scanning feature improvements (portrait scanning support, new 'Edit' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) [Bart Uliasz]\n- New 'with mistakes' and 'with hints' filter options [Bart Uliasz]\n- Improved primary color selection for custom themes [Bart Uliasz]\n- Full edge-to-edge support for all major screens [Bart Uliasz]\n- Updated targetSdk to 37 [Bart Uliasz]\n- Translations updates [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
     <string name="changes_in_v5_0_4">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Keypad interactions, streamed large folder exports, memory optimizations, and stability fixes [Bart Uliasz]\n- Numerous bug fixes [Bart Uliasz]\n- Translations updates [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-    <string name="changes_in_v5_0_2">- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- New &quot;Dynamic Forcing Chain&quot; fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Refined hint-chain selection [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_2">- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Refined hint-chain selection [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="changes_in_v5_0_0">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="changes_in_v4_11_3">- Fix crash on 16 KB page size compatible devices [Bart Uliasz]</string>
     <string name="changes_in_v4_11_2">- Improvements to puzzle rating and strategy storage [Rainer Popella]\n- Translations updates [RainSlide]</string>
@@ -722,7 +722,7 @@
     <string name="secondary_marks_positional_summary">Place secondary pencil marks in predefined positions along the cell edges</string>
     <string name="secondary_marks_corners_first_summary">Fill the corners first, then move toward the center</string>
     <string name="gameplay_highlighting">Gameplay &amp; Highlighting</string>
-    <string name="difficulty_rating_details">Difficulty Rating Details</string>
+    <string name="difficulty_rating_details">Create and show Difficulty Rating</string>
     <string name="rating_score">Rating Score</string>
     <string name="clean_open_source_sudoku">Clean, open-source Sudoku</string>
     <string name="sound_effects">Sound Effects</string>
@@ -742,7 +742,6 @@
         <item quantity="one">Importing 1 puzzle</item>
         <item quantity="other">Importing %1$d puzzles</item>
     </plurals>
-
     <string name="no_matching_puzzle">No Matching Puzzle</string>
     <string name="could_not_find_any_puzzle_matching_your_random_criteria_would_you_like_to_adjust_your_filters">Could not find any puzzle matching your random criteria. Would you like to adjust your filters?</string>
     <string name="change_filters">Change Filters</string>
@@ -785,7 +784,7 @@
     <string name="mistakes">Mistakes</string>
     <string name="hints_used">Hints Used</string>
     <string name="checkpoint">Checkpoint</string>
-    <string name="difficulty_rating">Difficulty Rating</string>
+    <string name="difficulty_rating">Difficulty</string>
     <string name="puzzle_difficulty_rating">Puzzle Difficulty Rating</string>
     <string name="analyzing_solving_strategies">Analyzing solving strategies...</string>
     <string name="unable_to_rate_puzzle">Unable to rate puzzle</string>
@@ -872,8 +871,8 @@
     <string name="playing_time_fastest">Playing Time (Fastest)</string>
     <string name="playing_time_longest">Playing Time (Longest)</string>
     <string name="recently_played">Recently Played</string>
-    <string name="difficulty_rating_highest_first">Difficulty Rating (Highest First)</string>
-    <string name="difficulty_rating_lowest_first">Difficulty Rating (Lowest First)</string>
+    <string name="difficulty_rating_highest_first">Difficulty (Highest First)</string>
+    <string name="difficulty_rating_lowest_first">Difficulty (Lowest First)</string>
     <string name="solved_puzzles_first">Solved Puzzles First</string>
     <string name="unsolved_puzzles_first">Unsolved Puzzles First</string>
     <string name="scan_puzzle_2">Scan Puzzle</string>
@@ -889,9 +888,83 @@
     <string name="with_mistakes_2">With Mistakes</string>
     <string name="with_hints_2">With Hints</string>
     <string name="bart_uliasz" translatable="false">Bart Uliasz</string>
-    <string name="oscar_garcia_amor_roman_masek" translatable="false">Óscar García Amor&#10;Roman Mašek</string>
-    <string name="rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel" translatable="false">Rainer Popella&#10;Nik Clayton&#10;Sergey Pimanov&#10;TacoTheDank&#10;steve3424&#10;Chris Lane&#10;Justin Nordin&#10;Jesus Fuentes&#10;Daniel&#10;Роман</string>
-    <string name="andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t" translatable="false">Andreas Pettersson&#10;Andrei Stepanov&#10;AndyRn.t.me&#10;anenasa&#10;Bart Uliasz&#10;bebehei&#10;bittin&#10;ceskyDJ&#10;Christian Weiske (cweiske)&#10;Claudio Strizzolo&#10;cyclingcat&#10;Diego Pierotto&#10;Dragos Miron&#10;Dream X&#10;E2EEAES256&#10;Erik Dorner&#10;Ettore Atalan&#10;fabpolli&#10;gallegonovato&#10;Gokay Can Kayki&#10;guy-teube&#10;hamburger2048&#10;Jens Persson&#10;Joan Montané&#10;Joaquim Pedroto Costa&#10;Joonas Reinholm&#10;José M.&#10;kaajjo&#10;kahntrazt&#10;kevinshq&#10;Laur&#10;Libor Rejč&#10;Luan M. D. Lima&#10;Lula Bye&#10;madcrow&#10;Maksim_220 Кабанов&#10;Manuel Tassi&#10;Martin Helff&#10;Martin Sobola&#10;Michalis&#10;michte&#10;Muha Aliss&#10;Nico&#10;ONE (LonelyChinaDay)&#10;Oğuz Ersen&#10;Paulo Schopf&#10;Poesty Li&#10;Porrumentzio&#10;Rainer Popella&#10;RainSlide&#10;Riezchy Amien&#10;Roman Serov&#10;ssantos&#10;Stankendesokies&#10;Stunkymonkey&#10;tetify&#10;Tubix&#10;Vit Hnilica&#10;Xavier FORESTIER&#10;Yurt Page&#10;zatrit&#10;Óscar García Amor&#10;Ștefan Zaharia&#10;தமிழ்நேரம் (anishprabu.t)&#10;大王叫我来巡山</string>
+    <string name="oscar_garcia_amor_roman_masek" translatable="false">Óscar García Amor
+Roman Mašek</string>
+    <string name="rainer_popella_nik_clayton_sergey_pimanov_tacothedank_steve3424_chris_lane_justin_nordin_jesus_fuentes_daniel" translatable="false">Rainer Popella
+Nik Clayton
+Sergey Pimanov
+TacoTheDank
+steve3424
+Chris Lane
+Justin Nordin
+Jesus Fuentes
+Daniel
+Роман</string>
+    <string name="andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t" translatable="false">Andreas Pettersson
+Andrei Stepanov
+AndyRn.t.me
+anenasa
+Bart Uliasz
+bebehei
+bittin
+ceskyDJ
+Christian Weiske (cweiske)
+Claudio Strizzolo
+cyclingcat
+Diego Pierotto
+Dragos Miron
+Dream X
+E2EEAES256
+Erik Dorner
+Ettore Atalan
+fabpolli
+gallegonovato
+Gokay Can Kayki
+guy-teube
+hamburger2048
+Jens Persson
+Joan Montané
+Joaquim Pedroto Costa
+Joonas Reinholm
+José M.
+kaajjo
+kahntrazt
+kevinshq
+Laur
+Libor Rejč
+Luan M. D. Lima
+Lula Bye
+madcrow
+Maksim_220 Кабанов
+Manuel Tassi
+Martin Helff
+Martin Sobola
+Michalis
+michte
+Muha Aliss
+Nico
+ONE (LonelyChinaDay)
+Oğuz Ersen
+Paulo Schopf
+Poesty Li
+Porrumentzio
+Rainer Popella
+RainSlide
+Riezchy Amien
+Roman Serov
+ssantos
+Stankendesokies
+Stunkymonkey
+tetify
+Tubix
+Vit Hnilica
+Xavier FORESTIER
+Yurt Page
+zatrit
+Óscar García Amor
+Ștefan Zaharia
+தமிழ்நேரம் (anishprabu.t)
+大王叫我来巡山</string>
     <string name="licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0">Licensed under the GNU General Public License v3.0 (GPL-3.0).</string>
     <string name="features">Features</string>
     <string name="contributors_2">Contributors</string>
