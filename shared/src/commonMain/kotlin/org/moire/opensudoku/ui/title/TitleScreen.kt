@@ -136,17 +136,10 @@ fun TitleScreen(
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
                             DropdownMenuItem(
-                                text = { Text("💾  " + stringResource(Res.string.save_logs)) },
+                                text = { Text("ℹ️  " + stringResource(Res.string.about)) },
                                 onClick = {
                                     showOptionsMenu = false
-                                    onSaveLogsClicked()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("💡  " + stringResource(Res.string.hint_strategies_menue_item)) },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onHintStrategiesClicked()
+                                    onAboutClicked()
                                 }
                             )
                             DropdownMenuItem(
@@ -157,10 +150,17 @@ fun TitleScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("ℹ️  " + stringResource(Res.string.about)) },
+                                text = { Text("💡  " + stringResource(Res.string.hint_strategies_menue_item)) },
                                 onClick = {
                                     showOptionsMenu = false
-                                    onAboutClicked()
+                                    onHintStrategiesClicked()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("💾  " + stringResource(Res.string.save_logs)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onSaveLogsClicked()
                                 }
                             )
                         }

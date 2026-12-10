@@ -149,7 +149,6 @@ import opensudoku.shared.generated.resources.close
 import opensudoku.shared.generated.resources.`continue`
 import opensudoku.shared.generated.resources.copy_to_clipboard
 import opensudoku.shared.generated.resources.difficulty_rating_details
-import opensudoku.shared.generated.resources.edit_user_note
 import opensudoku.shared.generated.resources.export_to_file
 import opensudoku.shared.generated.resources.fill_all_pencil_marks_19
 import opensudoku.shared.generated.resources.fill_valid_pencil_marks
@@ -509,77 +508,6 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("📝  " + stringResource(Res.string.edit_user_note)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        showEditNoteDialog = true
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        showCopyDialog = true
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        if (onExportPuzzle != null) {
-                                            onExportPuzzle(gameState.game)
-                                        } else {
-                                            coroutineScope.launch(Dispatchers.Default) {
-                                                val folderName = gameState.folderName.ifEmpty { defaultFolderName }
-                                                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                                                val timestamp = getTimestamp()
-                                                val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
-                                                withContext(Dispatchers.Main) {
-                                                    shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}-$timestamp.opensudoku", xml)
-                                                }
-                                            }
-                                        }
-                                        bannerMessage = LocalizedUiMessage(Res.string.exported_puzzle, prefix = "✓ ")
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            "🎮  " + stringResource(
-                                                Res.string.input_mode,
-                                                inputModeShortNames.getValue(gameState.inputMethod)
-                                            )
-                                        )
-                                    },
-                                    enabled = enabledInputMethods.size > 1,
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        val newMode = gameState.cycleInputMethod(enabledInputMethods)
-                                        onInputMethodChanged?.invoke(newMode)
-                                        bannerMessage = LocalizedUiMessage(
-                                            Res.string.input_mode,
-                                            listOf(inputModeShortNames.getValue(newMode))
-                                        )
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            (if (currentBellEnabled) "🔊  " else "🔇  ") +
-                                                stringResource(if (currentBellEnabled) Res.string.sound_on else Res.string.sound_off)
-                                        )
-                                    },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        val newState = !currentBellEnabled
-                                        currentBellEnabled = newState
-                                        onToggleBell?.invoke(newState)
-                                        bannerMessage = LocalizedUiMessage(
-                                            if (newState) Res.string.sound_on else Res.string.sound_off
-                                        )
-                                    }
-                                )
-                                DropdownMenuItem(
                                     text = { Text("💡  " + stringResource(Res.string.hint_next_step)) },
                                     onClick = {
                                         showOptionsMenu = false
@@ -590,6 +518,32 @@ fun OpenSudokuPlayScreen(
                                             currentHintLevel = gameState.getActiveHintLevel(defaultHintLevel)
                                             activeHint = gameState.findNextStepHint(currentHintLevel)
                                         }
+                                    }
+                                )
+
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                                DropdownMenuItem(
+                                    text = { Text("✏️  " + stringResource(Res.string.fill_valid_pencil_marks)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.fillInValidMarks()
+                                        bannerMessage = LocalizedUiMessage(Res.string.filled_valid_pencil_marks)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📝  " + stringResource(Res.string.fill_all_pencil_marks_19)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        gameState.fillInAllMarks()
+                                        bannerMessage = LocalizedUiMessage(Res.string.filled_all_pencil_marks)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("🧹  " + stringResource(Res.string.clear_all_pencil_marks)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showClearPencilMarksDialog = true
                                     }
                                 )
 
@@ -633,32 +587,6 @@ fun OpenSudokuPlayScreen(
 
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
-                                DropdownMenuItem(
-                                    text = { Text("✏️  " + stringResource(Res.string.fill_valid_pencil_marks)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        gameState.fillInValidMarks()
-                                        bannerMessage = LocalizedUiMessage(Res.string.filled_valid_pencil_marks)
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("📝  " + stringResource(Res.string.fill_all_pencil_marks_19)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        gameState.fillInAllMarks()
-                                        bannerMessage = LocalizedUiMessage(Res.string.filled_all_pencil_marks)
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("🧹  " + stringResource(Res.string.clear_all_pencil_marks)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        showClearPencilMarksDialog = true
-                                    }
-                                )
-
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-
                                 val canSolveCell = gameState.selectedCell?.let { it.isEditable && it.value == 0 } == true
                                 DropdownMenuItem(
                                     text = { Text("🎯  " + stringResource(Res.string.solve_selected_cell)) },
@@ -684,6 +612,53 @@ fun OpenSudokuPlayScreen(
                                     onClick = {
                                         showOptionsMenu = false
                                         showResetDialog = true
+                                    }
+                                )
+
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            (if (currentBellEnabled) "🔊  " else "🔇  ") +
+                                                stringResource(if (currentBellEnabled) Res.string.sound_on else Res.string.sound_off)
+                                        )
+                                    },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        val newState = !currentBellEnabled
+                                        currentBellEnabled = newState
+                                        onToggleBell?.invoke(newState)
+                                        bannerMessage = LocalizedUiMessage(
+                                            if (newState) Res.string.sound_on else Res.string.sound_off
+                                        )
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showCopyDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        if (onExportPuzzle != null) {
+                                            onExportPuzzle(gameState.game)
+                                        } else {
+                                            coroutineScope.launch(Dispatchers.Default) {
+                                                val folderName = gameState.folderName.ifEmpty { defaultFolderName }
+                                                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
+                                                val timestamp = getTimestamp()
+                                                val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
+                                                withContext(Dispatchers.Main) {
+                                                    shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}-$timestamp.opensudoku", xml)
+                                                }
+                                            }
+                                        }
+                                        bannerMessage = LocalizedUiMessage(Res.string.exported_puzzle, prefix = "✓ ")
                                     }
                                 )
 
