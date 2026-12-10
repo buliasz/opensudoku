@@ -47,100 +47,100 @@ import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
-	private var pendingScanCallback: ((String) -> Unit)? = null
+    private var pendingScanCallback: ((String) -> Unit)? = null
 
-	private val scanLauncher = registerForActivityResult(
-		ActivityResultContracts.StartActivityForResult()
-	) { result ->
-		if (result.resultCode == Activity.RESULT_OK) {
-			val cellCollection = result.data?.getStringExtra(Tag.CELL_COLLECTION)
-			if (!cellCollection.isNullOrEmpty()) {
-				pendingScanCallback?.invoke(cellCollection)
-			}
-		}
-		pendingScanCallback = null
-	}
+    private val scanLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val cellCollection = result.data?.getStringExtra(Tag.CELL_COLLECTION)
+            if (!cellCollection.isNullOrEmpty()) {
+                pendingScanCallback?.invoke(cellCollection)
+            }
+        }
+        pendingScanCallback = null
+    }
 
-	override fun onCreate(savedInstanceState: Bundle?) {
-		super.onCreate(savedInstanceState)
-		enableEdgeToEdge()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
-		setContent {
-			val context = LocalContext.current
-			val database = remember {
-				val driver = AndroidDatabaseDriverFactory(context).createDriver()
-				val db = OpenSudokuDatabase(driver)
-				DatabaseSeeder.seedIfEmpty(db)
-				db
-			}
-			val repository = remember(database) {
-				SqlDelightSudokuRepository(database)
-			}
-			val settingsRepository = remember(context) {
-				val settings = AndroidSettingsFactory(context).createSettings()
-				GameSettingsRepository(settings)
-			}
+        setContent {
+            val context = LocalContext.current
+            val database = remember {
+                val driver = AndroidDatabaseDriverFactory(context).createDriver()
+                val db = OpenSudokuDatabase(driver)
+                DatabaseSeeder.seedIfEmpty(db)
+                db
+            }
+            val repository = remember(database) {
+                SqlDelightSudokuRepository(database)
+            }
+            val settingsRepository = remember(context) {
+                val settings = AndroidSettingsFactory(context).createSettings()
+                GameSettingsRepository(settings)
+            }
 
-			var externalFile by remember { mutableStateOf<ImportFile?>(null) }
+            var externalFile by remember { mutableStateOf<ImportFile?>(null) }
 
-			LaunchedEffect(intent) {
-				externalFile = withContext(Dispatchers.IO) { copyImportIntentToCache(intent) }
-			}
+            LaunchedEffect(intent) {
+                externalFile = withContext(Dispatchers.IO) { copyImportIntentToCache(intent) }
+            }
 
-			OpenSudokuApp(
-				repository = repository,
-				settingsRepository = settingsRepository,
-				onScanPuzzle = { folderId, onScanned ->
-					pendingScanCallback = onScanned
-					val scanIntent = Intent(this@MainActivity, SudokuScanActivity::class.java).apply {
-						putExtra(Tag.FOLDER_ID, folderId)
-					}
-					scanLauncher.launch(scanIntent)
-				},
-				externalFile = externalFile,
-				onExternalFileImported = {
-					externalFile = null
-				}
-			)
-		}
-	}
+            OpenSudokuApp(
+                repository = repository,
+                settingsRepository = settingsRepository,
+                onScanPuzzle = { folderId, onScanned ->
+                    pendingScanCallback = onScanned
+                    val scanIntent = Intent(this@MainActivity, SudokuScanActivity::class.java).apply {
+                        putExtra(Tag.FOLDER_ID, folderId)
+                    }
+                    scanLauncher.launch(scanIntent)
+                },
+                externalFile = externalFile,
+                onExternalFileImported = {
+                    externalFile = null
+                }
+            )
+        }
+    }
 
-	override fun onNewIntent(intent: Intent) {
-		super.onNewIntent(intent)
-		setIntent(intent)
-	}
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
 
-	/**
-	 * Copies a file (or shared text) opened with the app into the app cache, so the import can stream it
-	 * instead of loading it into memory. Returns null when the intent carries nothing to import.
-	 */
-	private fun copyImportIntentToCache(incomingIntent: Intent?): ImportFile? {
-		if (incomingIntent == null) return null
-		val action = incomingIntent.action
-		val isView = action == Intent.ACTION_VIEW
-		val isSend = action == Intent.ACTION_SEND
-		if (!isView && !isSend) return null
+    /**
+     * Copies a file (or shared text) opened with the app into the app cache, so the import can stream it
+     * instead of loading it into memory. Returns null when the intent carries nothing to import.
+     */
+    private fun copyImportIntentToCache(incomingIntent: Intent?): ImportFile? {
+        if (incomingIntent == null) return null
+        val action = incomingIntent.action
+        val isView = action == Intent.ACTION_VIEW
+        val isSend = action == Intent.ACTION_SEND
+        if (!isView && !isSend) return null
 
-		val uri: Uri? = incomingIntent.data
-			?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-				incomingIntent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-			} else {
-				@Suppress("DEPRECATION")
-				incomingIntent.getParcelableExtra(Intent.EXTRA_STREAM)
-			}
+        val uri: Uri? = incomingIntent.data
+            ?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                incomingIntent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                incomingIntent.getParcelableExtra(Intent.EXTRA_STREAM)
+            }
 
-		val file = try {
-			if (uri != null) {
-				val fileName = queryDisplayName(this, uri) ?: uri.lastPathSegment
-				copyUriToImportCache(this, uri, EXTERNAL_IMPORT_CACHE_NAME, fileName)
-			} else {
-				val text = incomingIntent.getStringExtra(Intent.EXTRA_TEXT)
-				if (text.isNullOrBlank()) return null
-				copyToImportCache(this, text.byteInputStream(Charsets.UTF_8), EXTERNAL_IMPORT_CACHE_NAME, null)
-			}
-		} catch (_: Exception) {
-			null
-		}
-		return file?.takeIf { it.sizeBytes > 0L }
-	}
+        val file = try {
+            if (uri != null) {
+                val fileName = queryDisplayName(this, uri) ?: uri.lastPathSegment
+                copyUriToImportCache(this, uri, EXTERNAL_IMPORT_CACHE_NAME, fileName)
+            } else {
+                val text = incomingIntent.getStringExtra(Intent.EXTRA_TEXT)
+                if (text.isNullOrBlank()) return null
+                copyToImportCache(this, text.byteInputStream(Charsets.UTF_8), EXTERNAL_IMPORT_CACHE_NAME, null)
+            }
+        } catch (_: Exception) {
+            null
+        }
+        return file?.takeIf { it.sizeBytes > 0L }
+    }
 }

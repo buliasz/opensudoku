@@ -17,35 +17,35 @@ package org.moire.opensudoku.game
  * Typical examples of instances are Sudoku row, column or sector (3x3 group of cells).
  */
 class CellGroup {
-	val cells = Array(SudokuBoard.SUDOKU_SIZE) { Cell() }
-	private var position = 0
-	fun addCell(cell: Cell) {
-		cells[position] = cell
-		position++
-	}
+    val cells = Array(SudokuBoard.SUDOKU_SIZE) { Cell() }
+    private var position = 0
+    fun addCell(cell: Cell) {
+        cells[position] = cell
+        position++
+    }
 
-	/**
-	 * Validates numbers in given Sudoku group - numbers must be unique. Cells with invalid numbers are marked (see [Cell.isValid]).
-	 * Method expects that cell's invalid properties has been set to false ([SudokuBoard.validateAllCells] does this).
-	 *
-	 * @return True if validation is successful.
-	 */
-	fun validate(): Boolean {
-		var isAllValid = true
-		val alreadyFoundValuesToCellMap = HashMap<Int, Cell>()
-		for (cell in cells) {
-			val cellValue = cell.value
-			if (cellValue == 0) continue
-			if (alreadyFoundValuesToCellMap.containsKey(cellValue)) {
-				cell.isValid = false
-				alreadyFoundValuesToCellMap.getValue(cellValue).isValid = false
-				isAllValid = false
-			} else {
-				alreadyFoundValuesToCellMap[cellValue] = cell
-			}
-		}
-		return isAllValid
-	}
+    /**
+     * Validates numbers in given Sudoku group - numbers must be unique. Cells with invalid numbers are marked (see [Cell.isValid]).
+     * Method expects that cell's invalid properties has been set to false ([SudokuBoard.validateAllCells] does this).
+     *
+     * @return True if validation is successful.
+     */
+    fun validate(): Boolean {
+        var isAllValid = true
+        val alreadyFoundValuesToCellMap = HashMap<Int, Cell>()
+        for (cell in cells) {
+            val cellValue = cell.value
+            if (cellValue == 0) continue
+            if (alreadyFoundValuesToCellMap.containsKey(cellValue)) {
+                cell.isValid = false
+                alreadyFoundValuesToCellMap.getValue(cellValue).isValid = false
+                isAllValid = false
+            } else {
+                alreadyFoundValuesToCellMap[cellValue] = cell
+            }
+        }
+        return isAllValid
+    }
 
-	operator fun contains(value: Int): Boolean = cells.any { it.value == value }
+    operator fun contains(value: Int): Boolean = cells.any { it.value == value }
 }

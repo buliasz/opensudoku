@@ -27,13 +27,13 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepHiddenTriple(
-	stringResolver: StringResolver,
-	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepHiddenGroup( stringResolver, board, hintLevel )
+    stringResolver: StringResolver,
+    board: SudokuBoard,
+    hintLevel: HintLevels ): NextStepHiddenGroup( stringResolver, board, hintLevel )
 {
 
-	override fun search(): Boolean {
-		return checkForHiddenGroup(3)
-	}
+    override fun search(): Boolean {
+        return checkForHiddenGroup(3)
+    }
 
 }

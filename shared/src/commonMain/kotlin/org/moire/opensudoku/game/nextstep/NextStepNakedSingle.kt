@@ -20,77 +20,77 @@ import org.moire.opensudoku.game.SudokuBoard
 /** Strategy: Naked Single
  */
 class NextStepNakedSingle(
-	private val stringResolver: StringResolver,
-	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(stringResolver) {
+    private val stringResolver: StringResolver,
+    private val board: SudokuBoard,
+    private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
-	override fun search(): Boolean {
-		return checkForNakedSingle()
-	}
+    override fun search(): Boolean {
+        return checkForNakedSingle()
+    }
 
-	/** Strategy: Naked Single
-	 *
-	 * Find a cell with only one candidate
-	 *
-	 * Message:
-	 *
-	 * 		"Naked Single"
-	 *  	" ⊞ Candidate ➠ {5}"
-	 *  	" ⊞ Cell ➠ [ r5c2 ]"
-	 * 		" ✎ enter value {5} into [ r5c2 ]"
-	 *
-	 */
-	private fun checkForNakedSingle(): Boolean {
+    /** Strategy: Naked Single
+     *
+     * Find a cell with only one candidate
+     *
+     * Message:
+     *
+     * 		"Naked Single"
+     *  	" ⊞ Candidate ➠ {5}"
+     *  	" ⊞ Cell ➠ [ r5c2 ]"
+     * 		" ✎ enter value {5} into [ r5c2 ]"
+     *
+     */
+    private fun checkForNakedSingle(): Boolean {
 
-		board.cells.forEach { house ->
-			house.forEach forEachCell@{ cell ->
-				if (cell.value > 0) return@forEachCell // cell has already a value
-				if (cell.primaryMarks.marksValues.size != 1) return@forEachCell // not only one candidate
-				val actionCandidate = cell.primaryMarks.marksValues.first()
-				nextStepState = NextStepStates.STEP_FOUND
-				nextStepStrategyId = StrategyIds.NAKED_SINGLE
-				nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
-				nextStepActionSetValues[actionCandidate] = mutableListOf(cell)
-				when(hintLevel) {
-					HintLevels.LEVEL1 -> {
-						nextStepText = nextStepStrategyName
-					}
-					HintLevels.LEVEL2 -> {
-						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + stringResolver.getString(
-							R.string.hint_strategy_naked_single_candidate,
-							"{$actionCandidate}")
-					}
-					HintLevels.LEVEL3 -> {
-						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + stringResolver.getString(
-							R.string.hint_strategy_naked_single_candidate,
-							"{$actionCandidate}")
-						nextStepText += "\n" + stringResolver.getString(
-							R.string.hint_strategy_naked_single_cell,
-							"[${cell.gridAddress}]")
-						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-					}
-					HintLevels.LEVEL4 -> {
-						nextStepText = nextStepStrategyName
-						nextStepText += "\n" + stringResolver.getString(
-							R.string.hint_strategy_naked_single_candidate,
-							"{$actionCandidate}")
-						nextStepText += "\n" + stringResolver.getString(
-							R.string.hint_strategy_naked_single_cell,
-							"[${cell.gridAddress}]")
-						nextStepText += "\n" + getNextStepActionSetValuesAsText()
-						cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
-						cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
-					}
-				}
-				return@checkForNakedSingle true
-			} // forEachCell@
-		} // forEach house
-		return false
-	}
+        board.cells.forEach { house ->
+            house.forEach forEachCell@{ cell ->
+                if (cell.value > 0) return@forEachCell // cell has already a value
+                if (cell.primaryMarks.marksValues.size != 1) return@forEachCell // not only one candidate
+                val actionCandidate = cell.primaryMarks.marksValues.first()
+                nextStepState = NextStepStates.STEP_FOUND
+                nextStepStrategyId = StrategyIds.NAKED_SINGLE
+                nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
+                nextStepActionSetValues[actionCandidate] = mutableListOf(cell)
+                when(hintLevel) {
+                    HintLevels.LEVEL1 -> {
+                        nextStepText = nextStepStrategyName
+                    }
+                    HintLevels.LEVEL2 -> {
+                        nextStepText = nextStepStrategyName
+                        nextStepText += "\n" + stringResolver.getString(
+                            R.string.hint_strategy_naked_single_candidate,
+                            "{$actionCandidate}")
+                    }
+                    HintLevels.LEVEL3 -> {
+                        nextStepText = nextStepStrategyName
+                        nextStepText += "\n" + stringResolver.getString(
+                            R.string.hint_strategy_naked_single_candidate,
+                            "{$actionCandidate}")
+                        nextStepText += "\n" + stringResolver.getString(
+                            R.string.hint_strategy_naked_single_cell,
+                            "[${cell.gridAddress}]")
+                        cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
+                        cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
+                    }
+                    HintLevels.LEVEL4 -> {
+                        nextStepText = nextStepStrategyName
+                        nextStepText += "\n" + stringResolver.getString(
+                            R.string.hint_strategy_naked_single_candidate,
+                            "{$actionCandidate}")
+                        nextStepText += "\n" + stringResolver.getString(
+                            R.string.hint_strategy_naked_single_cell,
+                            "[${cell.gridAddress}]")
+                        nextStepText += "\n" + getNextStepActionSetValuesAsText()
+                        cellsToHighlight[HintHighlight.REGION] = listOf(cell).map { it.rowIndex to it.columnIndex }
+                        cellsToHighlight[HintHighlight.CAUSE] = listOf(cell).map { it.rowIndex to it.columnIndex }
+                        cellsToHighlight[HintHighlight.TARGET] = listOf(cell).map { it.rowIndex to it.columnIndex }
+                    }
+                }
+                return@checkForNakedSingle true
+            } // forEachCell@
+        } // forEach house
+        return false
+    }
 
 }
 

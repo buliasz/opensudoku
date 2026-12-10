@@ -26,65 +26,65 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepWrongValue(
-	private val stringResolver: StringResolver,
-	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(stringResolver)
+    private val stringResolver: StringResolver,
+    private val board: SudokuBoard,
+    private val hintLevel: HintLevels ): NextStep(stringResolver)
 {
 
-	override fun search(): Boolean {
-		return checkCellsForWrongValue()
-	}
+    override fun search(): Boolean {
+        return checkCellsForWrongValue()
+    }
 
-	/** checkCellsForWrongValue()
-	 *
-	 * Check all cells in the grid for a wrong value
-	 *
-	 * Message:
-	 * 			"Wrong value: {9}"
-	 * 			" ⊞ Cell ➠ [ r5c7 ]"
-	 * 			" ✎ replace {4} with {8}"
-	 */
-	private fun checkCellsForWrongValue(): Boolean {
-		board.cells.forEach {
-			it.forEach forCells@{ cell ->
-				if (!cell.isEditable) return@forCells // cell was given
-				if (cell.value == 0) return@forCells // cell is empty
-				if (cell.value == cell.solution)  return@forCells // value is ok
-				// wrong value found
-				val wrongCell = cell
-				val wrongValue = wrongCell.value
-				val correctValue = wrongCell.solution
-				nextStepState = NextStepStates.PROBLEM_FOUND
-				nextStepStrategyId = StrategyIds.WRONG_VALUES
-				nextStepStrategyName  = nextStepStrategyId.getStrategyName(stringResolver)
-				when (hintLevel) {
-				   HintLevels.LEVEL1 -> { nextStepText = nextStepStrategyName }
-				   HintLevels.LEVEL2 -> { nextStepText = "$nextStepStrategyName: {${wrongValue}}" }
-				   HintLevels.LEVEL3 -> {
-					   nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
-					   nextStepText +=
-						   stringResolver.getString(R.string.hint_strategy_wrong_value_cell,
-							   "[${wrongCell.gridAddress}]")
-					   cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
-				   }
-				   HintLevels.LEVEL4 -> {
-					   nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
-					   nextStepText +=
-						   stringResolver.getString(R.string.hint_strategy_wrong_value_cell,
-							   "[${wrongCell.gridAddress}]\n")
-					   nextStepText +=
-						   stringResolver.getString(R.string.hint_replace_value,
-							   "{$wrongValue}","{$correctValue}")
-					   cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
-					   cellsToHighlight[HintHighlight.TARGET] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
-				   }
-				}
-				return@checkCellsForWrongValue true
-			}
-		}
-		// no wrong cell found
-		return false
-	}
+    /** checkCellsForWrongValue()
+     *
+     * Check all cells in the grid for a wrong value
+     *
+     * Message:
+     * 			"Wrong value: {9}"
+     * 			" ⊞ Cell ➠ [ r5c7 ]"
+     * 			" ✎ replace {4} with {8}"
+     */
+    private fun checkCellsForWrongValue(): Boolean {
+        board.cells.forEach {
+            it.forEach forCells@{ cell ->
+                if (!cell.isEditable) return@forCells // cell was given
+                if (cell.value == 0) return@forCells // cell is empty
+                if (cell.value == cell.solution)  return@forCells // value is ok
+                // wrong value found
+                val wrongCell = cell
+                val wrongValue = wrongCell.value
+                val correctValue = wrongCell.solution
+                nextStepState = NextStepStates.PROBLEM_FOUND
+                nextStepStrategyId = StrategyIds.WRONG_VALUES
+                nextStepStrategyName  = nextStepStrategyId.getStrategyName(stringResolver)
+                when (hintLevel) {
+                   HintLevels.LEVEL1 -> { nextStepText = nextStepStrategyName }
+                   HintLevels.LEVEL2 -> { nextStepText = "$nextStepStrategyName: {${wrongValue}}" }
+                   HintLevels.LEVEL3 -> {
+                       nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
+                       nextStepText +=
+                           stringResolver.getString(R.string.hint_strategy_wrong_value_cell,
+                               "[${wrongCell.gridAddress}]")
+                       cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
+                   }
+                   HintLevels.LEVEL4 -> {
+                       nextStepText = "$nextStepStrategyName: {${wrongValue}}\n"
+                       nextStepText +=
+                           stringResolver.getString(R.string.hint_strategy_wrong_value_cell,
+                               "[${wrongCell.gridAddress}]\n")
+                       nextStepText +=
+                           stringResolver.getString(R.string.hint_replace_value,
+                               "{$wrongValue}","{$correctValue}")
+                       cellsToHighlight[HintHighlight.CAUSE] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
+                       cellsToHighlight[HintHighlight.TARGET] = listOf(wrongCell.rowIndex to wrongCell.columnIndex)
+                   }
+                }
+                return@checkCellsForWrongValue true
+            }
+        }
+        // no wrong cell found
+        return false
+    }
 
 }
 

@@ -19,63 +19,63 @@ import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.StringTokenizer
 
 abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
-	protected var primaryMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
-	protected var secondaryMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(primaryMarksBeforeCommandEntries.size).append("|")
-		for (marksEntry in primaryMarksBeforeCommandEntries) {
-			data.append(marksEntry.rowIndex).append("|")
-			data.append(marksEntry.colIndex).append("|")
-			marksEntry.marks.serialize(data)
-		}
-		data.append(secondaryMarksBeforeCommandEntries.size).append("|")
-		for (marksEntry in secondaryMarksBeforeCommandEntries) {
-			data.append(marksEntry.rowIndex).append("|")
-			data.append(marksEntry.colIndex).append("|")
-			marksEntry.marks.serialize(data)
-		}
-	}
+    protected var primaryMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
+    protected var secondaryMarksBeforeCommandEntries: MutableList<MarksEntry> = ArrayList()
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(primaryMarksBeforeCommandEntries.size).append("|")
+        for (marksEntry in primaryMarksBeforeCommandEntries) {
+            data.append(marksEntry.rowIndex).append("|")
+            data.append(marksEntry.colIndex).append("|")
+            marksEntry.marks.serialize(data)
+        }
+        data.append(secondaryMarksBeforeCommandEntries.size).append("|")
+        for (marksEntry in secondaryMarksBeforeCommandEntries) {
+            data.append(marksEntry.rowIndex).append("|")
+            data.append(marksEntry.colIndex).append("|")
+            marksEntry.marks.serialize(data)
+        }
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		var marksSize = data.nextToken().toInt()
-		repeat(marksSize) {
-			val row = data.nextToken().toInt()
-			val col = data.nextToken().toInt()
-			primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
-		}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        var marksSize = data.nextToken().toInt()
+        repeat(marksSize) {
+            val row = data.nextToken().toInt()
+            val col = data.nextToken().toInt()
+            primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+        }
 
-		// There are no tokens for secondary marks if deserializing data from before double marks existed.
-		if (dataVersion < SudokuBoard.DATA_VERSION_4 || !data.hasMoreTokens()) {
-			return
-		}
-		marksSize = data.nextToken().toInt()
-		repeat(marksSize) {
-			val row = data.nextToken().toInt()
-			val col = data.nextToken().toInt()
-			secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
-		}
-	}
+        // There are no tokens for secondary marks if deserializing data from before double marks existed.
+        if (dataVersion < SudokuBoard.DATA_VERSION_4 || !data.hasMoreTokens()) {
+            return
+        }
+        marksSize = data.nextToken().toInt()
+        repeat(marksSize) {
+            val row = data.nextToken().toInt()
+            val col = data.nextToken().toInt()
+            secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+        }
+    }
 
-	override fun undo(): Cell? {
-		for (marksEntry in primaryMarksBeforeCommandEntries) {
-			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).primaryMarks = marksEntry.marks
-		}
-		for (marksEntry in secondaryMarksBeforeCommandEntries) {
-			cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).secondaryMarks = marksEntry.marks
-		}
-		return null
-	}
+    override fun undo(): Cell? {
+        for (marksEntry in primaryMarksBeforeCommandEntries) {
+            cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).primaryMarks = marksEntry.marks
+        }
+        for (marksEntry in secondaryMarksBeforeCommandEntries) {
+            cells.getCell(marksEntry.rowIndex, marksEntry.colIndex).secondaryMarks = marksEntry.marks
+        }
+        return null
+    }
 
-	protected fun saveOldMarks() {
-		for (row in 0..<SudokuBoard.SUDOKU_SIZE) {
-			for (col in 0..<SudokuBoard.SUDOKU_SIZE) {
-				primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).primaryMarks))
-				secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).secondaryMarks))
-			}
-		}
-	}
+    protected fun saveOldMarks() {
+        for (row in 0..<SudokuBoard.SUDOKU_SIZE) {
+            for (col in 0..<SudokuBoard.SUDOKU_SIZE) {
+                primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).primaryMarks))
+                secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).secondaryMarks))
+            }
+        }
+    }
 
-	protected class MarksEntry(var rowIndex: Int, var colIndex: Int, var marks: CellMarks)
+    protected class MarksEntry(var rowIndex: Int, var colIndex: Int, var marks: CellMarks)
 }

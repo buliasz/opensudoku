@@ -18,14 +18,14 @@ import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
 
 class OpenSudoku : Application() {
-	init {
-		if (BuildConfig.DEBUG) {
-			StrictMode.setVmPolicy(
-				VmPolicy.Builder()
-					.detectLeakedClosableObjects()
-					.penaltyLog()
-					.build()
-			)
-		}
-	}
+    init {
+        if (BuildConfig.DEBUG) {
+            StrictMode.setVmPolicy(
+                VmPolicy.Builder()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    .build()
+            )
+        }
+    }
 }

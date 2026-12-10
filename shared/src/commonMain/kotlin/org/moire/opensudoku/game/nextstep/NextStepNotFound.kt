@@ -22,21 +22,21 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepNotFound(
-	stringResolver: StringResolver,
-	@Suppress("unused") private val board: SudokuBoard,
-	@Suppress("unused") private val hintLevel: HintLevels ): NextStep(stringResolver) {
+    stringResolver: StringResolver,
+    @Suppress("unused") private val board: SudokuBoard,
+    @Suppress("unused") private val hintLevel: HintLevels ): NextStep(stringResolver) {
 
-	init {
-		nextStepState = NextStepStates.STEP_NOT_FOUND
-		nextStepStrategyId = StrategyIds.NO_NEXT_STEP_FOUND
-		nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
-		nextStepText = stringResolver.getString(R.string.hint_no_step_found)
+    init {
+        nextStepState = NextStepStates.STEP_NOT_FOUND
+        nextStepStrategyId = StrategyIds.NO_NEXT_STEP_FOUND
+        nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
+        nextStepText = stringResolver.getString(R.string.hint_no_step_found)
 
-	}
+    }
 
-	override fun search(): Boolean {
-		return true
-	}
+    override fun search(): Boolean {
+        return true
+    }
 
 }
 

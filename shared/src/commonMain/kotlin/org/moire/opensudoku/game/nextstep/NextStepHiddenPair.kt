@@ -26,13 +26,13 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Hidden Group" with size 2.
  */
 class NextStepHiddenPair(
-	stringResolver: StringResolver,
-	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepHiddenGroup( stringResolver, board, hintLevel )
+    stringResolver: StringResolver,
+    board: SudokuBoard,
+    hintLevel: HintLevels ): NextStepHiddenGroup( stringResolver, board, hintLevel )
 {
 
-	override fun search(): Boolean {
-		return checkForHiddenGroup(2)
-	}
+    override fun search(): Boolean {
+        return checkForHiddenGroup(2)
+    }
 
 }

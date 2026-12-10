@@ -20,43 +20,43 @@ val base62values = base62codes.associateWith { code -> base62codes.indexOf(code)
 val bi62 = 62.toBigInteger()
 
 interface SuidGenerator {
-	fun encode(board: SudokuBoard): String
-	fun decode(encodedBase62: String): String
+    fun encode(board: SudokuBoard): String
+    fun decode(encodedBase62: String): String
 
-	fun generateInitialValuesBitmap(board: SudokuBoard): BigInteger {
-		var ret = BigInteger.ZERO
-		for (rowIndex in 0..8) {
-			for (columnIndex in 0..8) {
-				ret = ret shl 1
-				if (board.cells[rowIndex][columnIndex].value != 0) ret = ret or BigInteger.ONE
-			}
-		}
-		return ret
-	}
+    fun generateInitialValuesBitmap(board: SudokuBoard): BigInteger {
+        var ret = BigInteger.ZERO
+        for (rowIndex in 0..8) {
+            for (columnIndex in 0..8) {
+                ret = ret shl 1
+                if (board.cells[rowIndex][columnIndex].value != 0) ret = ret or BigInteger.ONE
+            }
+        }
+        return ret
+    }
 
-	fun applyInitialValuesBitmap(targetBoard: SudokuBoard, visibilityBI: BigInteger) {
-		var remainingEncBI = visibilityBI
-		for (rowIndex in 8 downTo 0) {
-			for (columnIndex in 8 downTo 0) {
-				if ((remainingEncBI and BigInteger.ONE) == BigInteger.ZERO) targetBoard.cells[rowIndex][columnIndex].value = 0
-				remainingEncBI = remainingEncBI shr 1
-			}
-		}
-	}
+    fun applyInitialValuesBitmap(targetBoard: SudokuBoard, visibilityBI: BigInteger) {
+        var remainingEncBI = visibilityBI
+        for (rowIndex in 8 downTo 0) {
+            for (columnIndex in 8 downTo 0) {
+                if ((remainingEncBI and BigInteger.ONE) == BigInteger.ZERO) targetBoard.cells[rowIndex][columnIndex].value = 0
+                remainingEncBI = remainingEncBI shr 1
+            }
+        }
+    }
 }
 
 val BigInteger.base62: String get() {
-	var tmpBI = this
-	var ret = ""
-	while (tmpBI > 0.toBigInteger()) {
-		ret = base62codes[(tmpBI % bi62).toInt()] + ret
-		tmpBI /= bi62
-	}
-	return ret
+    var tmpBI = this
+    var ret = ""
+    while (tmpBI > 0.toBigInteger()) {
+        ret = base62codes[(tmpBI % bi62).toInt()] + ret
+        tmpBI /= bi62
+    }
+    return ret
 }
 
 fun String.base62ToBigInteger(): BigInteger {
-	var bi = 0.toBigInteger()
-	this.forEach { code -> bi = bi * bi62 + base62values[code]!!.toBigInteger() }
-	return bi
+    var bi = 0.toBigInteger()
+    this.forEach { code -> bi = bi * bi62 + base62values[code]!!.toBigInteger() }
+    return bi
 }

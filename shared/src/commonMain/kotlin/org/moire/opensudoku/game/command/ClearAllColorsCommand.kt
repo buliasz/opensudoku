@@ -14,16 +14,16 @@
 package org.moire.opensudoku.game.command
 
 class ClearAllColorsCommand : AbstractMultiColorCommand() {
-	override fun execute() {
-		val cells = cells
-		colorsBeforeCommandEntries.clear()
-		cells.cells.forEachIndexed { rowIndex, row ->
-			row.forEachIndexed { columnIndex, cell ->
-				if (cell.color != 0) {
-					colorsBeforeCommandEntries.add(ColorEntry(rowIndex, columnIndex, cell.color))
-					cell.color = 0
-				}
-			}
-		}
-	}
+    override fun execute() {
+        val cells = cells
+        colorsBeforeCommandEntries.clear()
+        cells.cells.forEachIndexed { rowIndex, row ->
+            row.forEachIndexed { columnIndex, cell ->
+                if (cell.color != 0) {
+                    colorsBeforeCommandEntries.add(ColorEntry(rowIndex, columnIndex, cell.color))
+                    cell.color = 0
+                }
+            }
+        }
+    }
 }

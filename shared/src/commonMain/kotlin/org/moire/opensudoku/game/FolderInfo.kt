@@ -18,18 +18,18 @@
 package org.moire.opensudoku.game
 
 class FolderInfo(val id: Long, val name: String, val created: Long) {
-	/**
-	 * Total count of puzzles in the folder.
-	 */
-	var puzzleCount = 0
+    /**
+     * Total count of puzzles in the folder.
+     */
+    var puzzleCount = 0
 
-	/**
-	 * Count of solved puzzles in the folder.
-	 */
-	var solvedCount = 0
+    /**
+     * Count of solved puzzles in the folder.
+     */
+    var solvedCount = 0
 
-	/**
-	 * Count of puzzles in "playing" state in the folder.
-	 */
-	var playingCount = 0
+    /**
+     * Count of puzzles in "playing" state in the folder.
+     */
+    var playingCount = 0
 }

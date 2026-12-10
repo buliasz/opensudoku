@@ -22,28 +22,28 @@ import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.game.StringTokenizer
 
 abstract class AbstractSingleCellCommand : AbstractCellCommand {
-	private var cellRow = 0
-	private var cellColumn = 0
+    private var cellRow = 0
+    private var cellColumn = 0
 
-	constructor(cell: Cell) {
-		cellRow = cell.rowIndex
-		cellColumn = cell.columnIndex
-	}
+    constructor(cell: Cell) {
+        cellRow = cell.rowIndex
+        cellColumn = cell.columnIndex
+    }
 
-	internal constructor()
+    internal constructor()
 
-	override fun serialize(data: StringBuilder) {
-		super.serialize(data)
-		data.append(cellRow).append("|")
-		data.append(cellColumn).append("|")
-	}
+    override fun serialize(data: StringBuilder) {
+        super.serialize(data)
+        data.append(cellRow).append("|")
+        data.append(cellColumn).append("|")
+    }
 
-	override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-		super.deserialize(data, dataVersion)
-		cellRow = data.nextToken().toInt()
-		cellColumn = data.nextToken().toInt()
-	}
+    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
+        super.deserialize(data, dataVersion)
+        cellRow = data.nextToken().toInt()
+        cellColumn = data.nextToken().toInt()
+    }
 
-	val cell: Cell
-		get() = cells.getCell(cellRow, cellColumn)
+    val cell: Cell
+        get() = cells.getCell(cellRow, cellColumn)
 }

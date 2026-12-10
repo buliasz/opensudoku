@@ -16,16 +16,16 @@ package org.moire.opensudoku.game.command
 import org.moire.opensudoku.game.CellMarks
 
 class ClearAllSecondaryMarksCommand : AbstractMultiMarksCommand() {
-	override fun execute() {
-		val cells = cells
-		secondaryMarksBeforeCommandEntries.clear()
-		cells.cells.forEachIndexed { rowIndex, row ->
-			row.forEachIndexed { columnIndex, cell ->
-				if (!cell.secondaryMarks.isEmpty) {
-					secondaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.secondaryMarks))
-					cell.secondaryMarks = CellMarks()
-				}
-			}
-		}
-	}
+    override fun execute() {
+        val cells = cells
+        secondaryMarksBeforeCommandEntries.clear()
+        cells.cells.forEachIndexed { rowIndex, row ->
+            row.forEachIndexed { columnIndex, cell ->
+                if (!cell.secondaryMarks.isEmpty) {
+                    secondaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.secondaryMarks))
+                    cell.secondaryMarks = CellMarks()
+                }
+            }
+        }
+    }
 }

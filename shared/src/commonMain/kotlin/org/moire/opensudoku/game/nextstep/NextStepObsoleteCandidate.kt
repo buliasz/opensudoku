@@ -26,92 +26,92 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepObsoleteCandidate(
-	private val stringResolver: StringResolver,
-	private val board: SudokuBoard,
-	private val hintLevel: HintLevels ): NextStep(stringResolver)
+    private val stringResolver: StringResolver,
+    private val board: SudokuBoard,
+    private val hintLevel: HintLevels ): NextStep(stringResolver)
 {
 
-	override fun search(): Boolean {
-		return checkCellsForObsoleteCandidate()
-	}
+    override fun search(): Boolean {
+        return checkCellsForObsoleteCandidate()
+    }
 
-	/** checkCellsForObsoleteCandidate()
-	 *
-	 * Check that a value of solved cell in not in use as a candidate
-	 * in all houses for the solved cell.
-	 *
-	 * Message:
-	 * 			"Obsolete Candidate: {5}"
-	 * 			" ⊞ Cell ➠ [ r3c6 ]"
-	 * 			" ✎ remove candidate {5} from [ r3c6 ]"
-	 */
-	private fun checkCellsForObsoleteCandidate(): Boolean {
-		board.cells.forEach { row ->
-			row.forEach forCells@{ cell ->
-				if (cell.value > 0) return@forCells // cell has already a value
-				val rowCells = cell.row
-				val colCells = cell.column
-				val boxCells = cell.sector
-				for (candidate in cell.primaryMarks.marksValues) {
-					for (group in arrayOf(rowCells, colCells, boxCells)) {
-						if ((group ?: continue).contains(candidate)) {
-							// obsolete candidate found
-							val obsoleteCell = cell
-							val obsoleteCandidate = candidate
-							val obsoleteGroup = group
-							nextStepState = NextStepStates.PROBLEM_FOUND
-							nextStepStrategyId = StrategyIds.OBSOLETE_CANDIDATES
-							nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
-							nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)
-							when (hintLevel) {
-								HintLevels.LEVEL1 -> {
-									nextStepText = nextStepStrategyName
-								}
+    /** checkCellsForObsoleteCandidate()
+     *
+     * Check that a value of solved cell in not in use as a candidate
+     * in all houses for the solved cell.
+     *
+     * Message:
+     * 			"Obsolete Candidate: {5}"
+     * 			" ⊞ Cell ➠ [ r3c6 ]"
+     * 			" ✎ remove candidate {5} from [ r3c6 ]"
+     */
+    private fun checkCellsForObsoleteCandidate(): Boolean {
+        board.cells.forEach { row ->
+            row.forEach forCells@{ cell ->
+                if (cell.value > 0) return@forCells // cell has already a value
+                val rowCells = cell.row
+                val colCells = cell.column
+                val boxCells = cell.sector
+                for (candidate in cell.primaryMarks.marksValues) {
+                    for (group in arrayOf(rowCells, colCells, boxCells)) {
+                        if ((group ?: continue).contains(candidate)) {
+                            // obsolete candidate found
+                            val obsoleteCell = cell
+                            val obsoleteCandidate = candidate
+                            val obsoleteGroup = group
+                            nextStepState = NextStepStates.PROBLEM_FOUND
+                            nextStepStrategyId = StrategyIds.OBSOLETE_CANDIDATES
+                            nextStepStrategyName = nextStepStrategyId.getStrategyName(stringResolver)
+                            nextStepActionRemoveCandidates[candidate] = mutableListOf(cell)
+                            when (hintLevel) {
+                                HintLevels.LEVEL1 -> {
+                                    nextStepText = nextStepStrategyName
+                                }
 
-								HintLevels.LEVEL2 -> {
-									nextStepText = "$nextStepStrategyName: {$obsoleteCandidate}"
-								}
+                                HintLevels.LEVEL2 -> {
+                                    nextStepText = "$nextStepStrategyName: {$obsoleteCandidate}"
+                                }
 
-								HintLevels.LEVEL3 -> {
-									nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
-									nextStepText +=
-										stringResolver.getString(
-											R.string.hint_strategy_wrong_value_cell,
-											"[${obsoleteCell.gridAddress}]"
-										)
-									cellsToHighlight[HintHighlight.REGION] =
-										obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.CAUSE] = obsoleteGroup.cells
-										.filter { it.value == obsoleteCandidate }
-										.map { it.rowIndex to it.columnIndex }
-								}
+                                HintLevels.LEVEL3 -> {
+                                    nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
+                                    nextStepText +=
+                                        stringResolver.getString(
+                                            R.string.hint_strategy_wrong_value_cell,
+                                            "[${obsoleteCell.gridAddress}]"
+                                        )
+                                    cellsToHighlight[HintHighlight.REGION] =
+                                        obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }
+                                    cellsToHighlight[HintHighlight.CAUSE] = obsoleteGroup.cells
+                                        .filter { it.value == obsoleteCandidate }
+                                        .map { it.rowIndex to it.columnIndex }
+                                }
 
-								HintLevels.LEVEL4 -> {
-									nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
-									nextStepText +=
-										stringResolver.getString(
-											R.string.hint_strategy_obsolete_candidate_cell,
-											"[${obsoleteCell.gridAddress}]\n"
-										)
-									nextStepText += getNextStepActionRemoveCandidatesAsText()
-									cellsToHighlight[HintHighlight.REGION] =
-										obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.CAUSE] = obsoleteGroup.cells
-										.filter { it.value == obsoleteCandidate }
-										.map { it.rowIndex to it.columnIndex }
-									cellsToHighlight[HintHighlight.TARGET] =
-										listOf(obsoleteCell).map { it.rowIndex to it.columnIndex }
-								}
-							}
-							return@checkCellsForObsoleteCandidate true
-						}
-					}
-				}
-			}
-		}
-		// no obsolete candidate found
-		return false
-	}
+                                HintLevels.LEVEL4 -> {
+                                    nextStepText = "$nextStepStrategyName: {${obsoleteCandidate}}\n"
+                                    nextStepText +=
+                                        stringResolver.getString(
+                                            R.string.hint_strategy_obsolete_candidate_cell,
+                                            "[${obsoleteCell.gridAddress}]\n"
+                                        )
+                                    nextStepText += getNextStepActionRemoveCandidatesAsText()
+                                    cellsToHighlight[HintHighlight.REGION] =
+                                        obsoleteGroup.cells.map { it.rowIndex to it.columnIndex }
+                                    cellsToHighlight[HintHighlight.CAUSE] = obsoleteGroup.cells
+                                        .filter { it.value == obsoleteCandidate }
+                                        .map { it.rowIndex to it.columnIndex }
+                                    cellsToHighlight[HintHighlight.TARGET] =
+                                        listOf(obsoleteCell).map { it.rowIndex to it.columnIndex }
+                                }
+                            }
+                            return@checkCellsForObsoleteCandidate true
+                        }
+                    }
+                }
+            }
+        }
+        // no obsolete candidate found
+        return false
+    }
 
 }
 

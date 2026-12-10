@@ -14,11 +14,11 @@
 package org.moire.opensudoku.game
 
 class Node {
-	lateinit var left: Node
-	lateinit var right: Node
-	lateinit var up: Node
-	lateinit var down: Node
-	lateinit var columnHeader: Node
-	var rowID: Int = -1
-	var count: Int = 0
+    lateinit var left: Node
+    lateinit var right: Node
+    lateinit var up: Node
+    lateinit var down: Node
+    lateinit var columnHeader: Node
+    var rowID: Int = -1
+    var count: Int = 0
 }

@@ -26,13 +26,13 @@ import org.moire.opensudoku.game.SudokuBoard
  *  It is a "Fish Basic Group" with size 4.
  */
 class NextStepFish4nJellyfish(
-	stringResolver: StringResolver,
-	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepFishBasicGroup( stringResolver, board, hintLevel )
+    stringResolver: StringResolver,
+    board: SudokuBoard,
+    hintLevel: HintLevels ): NextStepFishBasicGroup( stringResolver, board, hintLevel )
 {
 
-	override fun search(): Boolean {
-		return checkForFishBasicGroup(4)
-	}
+    override fun search(): Boolean {
+        return checkForFishBasicGroup(4)
+    }
 
 }

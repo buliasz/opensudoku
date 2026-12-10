@@ -24,5 +24,5 @@ import org.moire.opensudoku.game.SudokuBoard
  * Generic command acting on one or more cells.
  */
 abstract class AbstractCellCommand : AbstractCommand() {
-	lateinit var cells: SudokuBoard
+    lateinit var cells: SudokuBoard
 }

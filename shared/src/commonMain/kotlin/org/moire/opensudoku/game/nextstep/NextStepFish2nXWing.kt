@@ -27,13 +27,13 @@ import org.moire.opensudoku.game.SudokuBoard
  *
  */
 class NextStepFish2nXWing(
-	stringResolver: StringResolver,
-	board: SudokuBoard,
-	hintLevel: HintLevels ): NextStepFishBasicGroup( stringResolver, board, hintLevel )
+    stringResolver: StringResolver,
+    board: SudokuBoard,
+    hintLevel: HintLevels ): NextStepFishBasicGroup( stringResolver, board, hintLevel )
 {
 
-	override fun search(): Boolean {
-		return checkForFishBasicGroup(2)
-	}
+    override fun search(): Boolean {
+        return checkForFishBasicGroup(2)
+    }
 
 }
