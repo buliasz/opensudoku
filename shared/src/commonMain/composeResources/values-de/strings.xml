@@ -345,7 +345,7 @@
     <string name="hint_strategy_remote_pair_chain">⊞ Zellen in Kette ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Virtuelles Paar ➠ %1$s</string>
     <string name="highlight_wrong_values">Hebe Zellen mit falschen Werten hervor</string>
-    <string name="play_random_puzzle">Zufällig ungelöstes Puzzle spielen</string>
+    <string name="play_random_puzzle">Zufälliges Rätsel spielen</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
     <string name="invalid_puzzle">Ungültiges Rätsel</string>
     <string name="full_change_log">Das Änderungsprotokoll aller Vorgängerversionen ist in der Datei CHANGELOG.md online verfügbar:</string>
@@ -608,7 +608,7 @@
     <string name="no_solution_alert">Dieses Rätsel hat KEINE Lösung.</string>
     <string name="pencil_marks_background_2">Hintergrund Kandidaten</string>
     <string name="pencil_marks_text_2">Kandidatentext</string>
-    <string name="play_random_puzzle_2">Zufällig ungelöstes Puzzle spielen</string>
+    <string name="play_random_puzzle_2">Zufälliges Rätsel spielen</string>
     <string name="popup_2">Popup</string>
     <string name="primary_pencil_marks">Haupt-Kandidatenliste</string>
     <string name="puzzle_not_started">Nicht begonnen</string>
@@ -648,7 +648,7 @@
     <string name="secondary_marks_positional_summary">Zusatz-Kandidaten an festen Positionen entlang der Zellränder platzieren</string>
     <string name="secondary_marks_corners_first_summary">Zuerst die Ecken füllen, dann zur Mitte hin</string>
     <string name="gameplay_highlighting">Spiel &amp; Hervorhebung</string>
-    <string name="difficulty_rating_details">Details zur Schwierigkeitsbewertung</string>
+    <string name="difficulty_rating_details">Schierigkeitsbewertung erstellen und anzeigen</string>
     <string name="rating_score">Bewertungszahl</string>
     <string name="clean_open_source_sudoku">Schlichtes Open-Source-Sudoku</string>
     <string name="target_folder_defined_in_file_desc">Die Rätsel werden in die in der Datei angegebenen Ordner importiert.</string>
@@ -700,8 +700,8 @@
     <string name="mistakes">Fehler</string>
     <string name="hints_used">Genutzte Hinweise</string>
     <string name="checkpoint">Sicherungspunkt</string>
-    <string name="difficulty_rating">Schwierigkeitsbewertung</string>
-    <string name="puzzle_difficulty_rating">Schwierigkeitsbewertung des Rätsels</string>
+    <string name="difficulty_rating">Schwierigkeit</string>
+    <string name="puzzle_difficulty_rating">Schwierigkeit des Rätsels</string>
     <string name="analyzing_solving_strategies">Lösungsstrategien werden analysiert...</string>
     <string name="unable_to_rate_puzzle">Rätsel kann nicht bewertet werden</string>
     <string name="difficulty_level">Schwierigkeitsgrad</string>
@@ -776,8 +776,8 @@
     <string name="playing_time_fastest">Spielzeit (kürzeste zuerst)</string>
     <string name="playing_time_longest">Spielzeit (längste zuerst)</string>
     <string name="recently_played">Zuletzt gespielt</string>
-    <string name="difficulty_rating_highest_first">Schwierigkeitsbewertung (höchste zuerst)</string>
-    <string name="difficulty_rating_lowest_first">Schwierigkeitsbewertung (niedrigste zuerst)</string>
+    <string name="difficulty_rating_highest_first">Schwierigkeit (höchste zuerst)</string>
+    <string name="difficulty_rating_lowest_first">Schwierigkeit (niedrigste zuerst)</string>
     <string name="solved_puzzles_first">Gelöste Rätsel zuerst</string>
     <string name="unsolved_puzzles_first">Ungelöste Rätsel zuerst</string>
     <string name="export_folder_puzzles">Rätsel des Ordners exportieren</string>
