@@ -22,7 +22,6 @@ import org.moire.opensudoku.db.OpenSudokuDatabase
 import org.moire.opensudoku.db.createTestDriver
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
-import org.moire.opensudoku.game.command.SetCellValueCommand
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import kotlin.test.AfterTest
@@ -355,30 +354,38 @@ class SudokuRepositoryTest {
         val puzzle3 = "590000007040010083008034900001402000069000820000109300004670200980040030700000016"
 
         // Pre-insert puzzle 1 into folder
-        val (board1, _) = SudokuBoard.deserialize(puzzle1, false)
-        repository.insertPuzzle(SudokuGame(board1).apply { folderId = folder.id })
+        val [board1, _] = SudokuBoard.deserialize(puzzle1, false)
+		repository.insertPuzzle(SudokuGame(board1).apply { folderId = folder.id ; userNote = "(0) New puzzle1"})
+
+		val lastPlayedDefault = 10000L
+		val lastPlayedLower = lastPlayedDefault - 1L
+		val lastPlayedHigher = lastPlayedDefault + 1L
 
         val batchPuzzles = listOf(
-            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle1, userNote = "Duplicate of 1"),
-            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "New 2"),
-            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "Duplicate within batch"),
-            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "New 3")
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle1, userNote = "(1) Duplicate of puzzle1, lastPlayed =="),
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "(2) New puzzle2"),
+            org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "(3) Duplicate of puzzle2, lastPlayed equal"),
+			org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "(4) New puzzle3", lastPlayed = lastPlayedDefault),
+			org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "(5) Duplicate of puzzle3. import lastPlayed lower", lastPlayed = lastPlayedLower),
+			org.moire.opensudoku.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "(6) Duplicate of puzzle3. import lastPlayed higher", lastPlayed = lastPlayedHigher)
         )
 
         var progressCount = 0
         val result = repository.batchInsertPuzzles(
             targetFolderId = folder.id,
             puzzles = batchPuzzles,
-            onProgress = { current, total, imported, duplicates ->
+			importStrategy = ImportStrategy.NO_DUPLICATES,
+            onProgress = { /*current*/ _, total, /*imported*/ _, /*duplicates*/ _ ->
                 progressCount++
-                total shouldBe 4
+                total shouldBe 6
             }
         )
 
-        result.totalProcessed shouldBe 4
-        result.importedCount shouldBe 2 // puzzle2 and puzzle3
-        result.duplicatesCount shouldBe 2 // puzzle1 (pre-existing) and duplicate puzzle2
-        result.isCancelled shouldBe false
+        result.totalProcessed shouldBe 6
+        result.importedCount shouldBe 2 // (2), (4)
+        result.updatedCount shouldBe 1 // (6)
+		result.duplicatesCount shouldBe 3 // (1) , (3), (5)
+		result.isCancelled shouldBe false
         progressCount shouldBe 1
 
         val inFolder = repository.getPuzzlesForFolder(folder.id)
@@ -430,7 +437,7 @@ class SudokuRepositoryTest {
 
         val puzzleStr = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
         // Pre-insert puzzle into folder1
-        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        val [board, _] = SudokuBoard.deserialize(puzzleStr, false)
         repository.insertPuzzle(SudokuGame(board).apply {
             folderId = folder1.id
         })
@@ -524,7 +531,7 @@ class SudokuRepositoryTest {
         val folder2 = repository.insertFolder("Target Folder 2", 400L)
 
         val puzzleStr = "234567891567891234891234567345678912678912345912345678123456789456789123789123456"
-        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        val [board, _] = SudokuBoard.deserialize(puzzleStr, false)
         repository.insertPuzzle(SudokuGame(board).apply {
             folderId = folder1.id
         })
@@ -560,7 +567,7 @@ class SudokuRepositoryTest {
         val folder = repository.insertFolder("Sync Folder", 500L)
         val puzzleStr = "345678912678912345912345678123456789456789123789123456234567891567891234891234567"
 
-        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        val [board, _] = SudokuBoard.deserialize(puzzleStr, false)
         repository.insertPuzzle(SudokuGame(board).apply {
             folderId = folder.id
             userNote = "Original Note"
@@ -594,7 +601,7 @@ class SudokuRepositoryTest {
     fun testBatchImportAllDuplicatesDoesNotCreateFolder() {
         val folder = repository.insertFolder("Existing Folder", 600L)
         val puzzleStr = "456789123789123456123456789567891234891234567234567891678912345912345678345678912"
-        val (board, _) = SudokuBoard.deserialize(puzzleStr, false)
+        val [board, _] = SudokuBoard.deserialize(puzzleStr, false)
         repository.insertPuzzle(SudokuGame(board).apply {
             folderId = folder.id
         })
