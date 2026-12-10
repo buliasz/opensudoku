@@ -753,7 +753,7 @@ fun OpenSudokuPlayScreen(
                             !keypadHighlightingEnabled && sameValueHighlightMode == SameValueHighlightMode.NONE,
                         isColoringEnabled = isCellColoringEnabled,
                         isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
-                        isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.selectedKeypadDigit == 0,
+                        isEraseActive = gameState.inputMethod == InputMethodMode.INSERT_ON_TAP && gameState.isEraseArmed,
                         onDigitGridBoundsChanged = { tutorialTargetBounds[TutorialTarget.DIGITS] = it },
                         onTutorialTargetBoundsChanged = { target, bounds -> tutorialTargetBounds[target] = bounds },
                         inputMethod = gameState.inputMethod,
@@ -790,7 +790,7 @@ fun OpenSudokuPlayScreen(
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                 }
                                 if (gameState.inputMethod == InputMethodMode.INSERT_ON_TAP) {
-                                    gameState.selectedKeypadDigit = 0
+                                    gameState.onEraseKeyClicked()
                                 } else {
                                     gameState.eraseSelectedCell()
                                 }

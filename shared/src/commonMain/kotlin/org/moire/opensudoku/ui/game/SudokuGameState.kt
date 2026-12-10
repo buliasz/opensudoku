@@ -67,7 +67,24 @@ class SudokuGameState(
     var editMode by mutableStateOf(SudokuEditMode.VALUE)
     var inputMethod by mutableStateOf(initialInputMethod)
     var sameValueHighlightMode by mutableStateOf(initialSameValueHighlightMode)
-    var selectedKeypadDigit by mutableStateOf(0)
+    private var _selectedKeypadDigit by mutableStateOf(0)
+    var selectedKeypadDigit: Int
+        get() = _selectedKeypadDigit
+        set(value) {
+            _selectedKeypadDigit = value
+            if (value != 0) isEraseArmed = false
+        }
+
+    // "Insert on tap": the Erase key is armed only by tapping it; with neither a digit nor Erase armed, a cell tap only selects the cell.
+    var isEraseArmed by mutableStateOf(false)
+        private set
+
+    fun onEraseKeyClicked() {
+        if (isPaused) return
+        val arm = !isEraseArmed
+        selectedKeypadDigit = 0
+        isEraseArmed = arm
+    }
     var highlightedKeypadDigit by mutableStateOf(0)
 
     // Keypad highlighting: long-press highlighting of a digit and its frame on the keypad.
@@ -350,7 +367,7 @@ class SudokuGameState(
                         boardVersion++
                         isCompleted = game.board.isSolved
                         onStateChanged?.invoke()
-                    } else if (selectedKeypadDigit == 0) {
+                    } else if (isEraseArmed) {
                         eraseSelectedCell()
                     }
                 }
@@ -417,6 +434,7 @@ class SudokuGameState(
         val nextIndex = if (currentIndex >= 0) (currentIndex + 1) % list.size else 0
         inputMethod = list[nextIndex]
         selectedKeypadDigit = 0
+        isEraseArmed = false
         highlightedKeypadDigit = 0
         showPopupDial = false
         if (inputMethod == InputMethodMode.POPUP_DIAL) {
