@@ -26,10 +26,6 @@ import opensudoku.shared.generated.resources.import_strategy_sync_name
 import opensudoku.shared.generated.resources.input_mode_control_panel_short
 import opensudoku.shared.generated.resources.input_mode_insert_on_tap_short
 import opensudoku.shared.generated.resources.input_mode_popup_dial_short
-import opensudoku.shared.generated.resources.hint_strategy_level_advanced
-import opensudoku.shared.generated.resources.hint_strategy_level_basic
-import opensudoku.shared.generated.resources.hint_strategy_level_intermediate
-import opensudoku.shared.generated.resources.hint_strategy_level_master
 import opensudoku.shared.generated.resources.theme_classic_opensudoku
 import opensudoku.shared.generated.resources.theme_latte
 import opensudoku.shared.generated.resources.theme_sunrise
@@ -52,7 +48,6 @@ import opensudoku.shared.generated.resources.theme_custom_light
 import opensudoku.shared.generated.resources.theme_custom_dark
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
-import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 
 data class LocalizedUiMessage(
     val resource: StringResource,
@@ -83,15 +78,6 @@ fun localizedInputMethodShortName(mode: InputMethodMode): String = when (mode) {
     InputMethodMode.CONTROL_PANEL -> stringResource(Res.string.input_mode_control_panel_short)
     InputMethodMode.INSERT_ON_TAP -> stringResource(Res.string.input_mode_insert_on_tap_short)
     InputMethodMode.POPUP_DIAL -> stringResource(Res.string.input_mode_popup_dial_short)
-}
-
-@Composable
-fun localizedStrategyLevelName(level: StrategyLevelIds): String = when (level) {
-    StrategyLevelIds.NONE -> "./."
-    StrategyLevelIds.BASIC -> stringResource(Res.string.hint_strategy_level_basic)
-    StrategyLevelIds.INTERMEDIATE -> stringResource(Res.string.hint_strategy_level_intermediate)
-    StrategyLevelIds.ADVANCED -> stringResource(Res.string.hint_strategy_level_advanced)
-    StrategyLevelIds.MASTER -> stringResource(Res.string.hint_strategy_level_master)
 }
 
 @Composable
