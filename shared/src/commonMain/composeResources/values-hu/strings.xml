@@ -64,9 +64,7 @@
     <string name="board_view_settings">Segédletek</string>
     <string name="highlight_directly_wrong_values">Hibás értékek kiemelése</string>
     <string name="highlight_indirectly_wrong_values">Közvetetten hibás értékek kiemelése</string>
-    <string name="highlight_wrong_values_summary">Jelölje ki azokat az értékeket, amelyek nem felelnek meg a végső rejtvénymegoldásnak (a jegyzeteket
-		figyelmen kívül hagyja).
-	</string>
+    <string name="highlight_wrong_values_summary">Jelölje ki azokat az értékeket, amelyek nem felelnek meg a végső rejtvénymegoldásnak (a jegyzeteket figyelmen kívül hagyja).</string>
     <string name="input_methods">Beviteli módok</string>
     <string name="popup">Felugró ablak</string>
     <string name="insert_on_tap">Beszúrás koppintásra</string>
@@ -325,7 +323,6 @@
     </plurals>
     <string name="sound_effects">Hang</string>
     <string name="resume_puzzle">Folytatás</string>
-
     <string name="cell_border_2">Cella keret</string>
     <string name="clear_all_pencil_marks">Minden megjegyzés törlése</string>
     <string name="copy_to_clipboard">Másolás vágólapra</string>
