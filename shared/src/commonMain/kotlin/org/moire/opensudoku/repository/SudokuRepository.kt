@@ -48,9 +48,13 @@ interface SudokuRepository {
         withMistakes: Boolean = false,
         withHints: Boolean = false
     ): Long
+    /**
+     * Small chunks: a played puzzle's command stack stores pencil marks of up to 81 cells per move,
+     * so a single row can take 100+ KB and 1000 such rows exceed a 256 MB Android heap (issue #264).
+     */
     fun getPuzzlesForFolderSequence(
         folderId: Long,
-        chunkSize: Int = 1000
+        chunkSize: Int = 100
     ): Sequence<SudokuGame>
     fun insertPuzzle(game: SudokuGame): Long
     fun insertPuzzleWithId(game: SudokuGame)

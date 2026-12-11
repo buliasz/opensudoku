@@ -31,8 +31,9 @@ import java.io.File
 import kotlin.concurrent.thread
 
 /**
- * One-off device check for issue #253: export a 400,000-puzzle folder and import it back with Sync,
+ * One-off device check for issues #253 and #264: export a 400,000-puzzle folder and import it back with Sync,
  * on Android SQLite and within the app's real heap limit, through the same code paths as the app.
+ * A run of consecutive puzzles is played with long undo histories, so whole export chunks are large (#264).
  * Uses its own database name, so the app's puzzles are not touched.
  *
  * Takes minutes, so it only runs when asked for:
@@ -45,6 +46,8 @@ class LargeFolderExportImportDeviceTest {
     private val total = 400_000
     private val inProgressEvery = 1000
     private val deletedCount = 100
+    private val longHistoryStart = 200_001
+    private val longHistoryCount = 2000
     private val basePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
 
     @Test
@@ -79,9 +82,11 @@ class LargeFolderExportImportDeviceTest {
 
             // 2. Put some puzzles in progress, with an undoable move.
             val inProgressIds = mutableListOf<Long>()
+            val longHistoryIds = mutableListOf<Long>()
             val lastIds = ArrayDeque<Long>()
             repository.getPuzzlesForFolderSequence(folder.id).forEachIndexed { index, game ->
                 if (index % inProgressEvery == 0) inProgressIds.add(game.id)
+                else if (index - longHistoryStart in 0 until longHistoryCount) longHistoryIds.add(game.id)
                 lastIds.addLast(game.id)
                 if (lastIds.size > deletedCount) lastIds.removeFirst()
             }
@@ -98,6 +103,27 @@ class LargeFolderExportImportDeviceTest {
                     movedCells[id] = cell.rowIndex to cell.columnIndex
                 }
             }
+
+            // 2b. Play consecutive puzzles almost to the end with all pencil marks filled in: every value entry
+            // stores the marks of all 81 cells, as on a real device after many solved puzzles (issue #264).
+            var historyChars = 0L
+            heap.phase("play long histories") {
+                for ((n, id) in longHistoryIds.withIndex()) {
+                    val game = repository.getPuzzle(id)!!
+                    game.board.solutionCount
+                    game.fillInMarksWithAllValuesManual()
+                    val emptyCells = game.board.cells.flatten().filter { it.isEditable && it.value == 0 }
+                    for (cell in emptyCells.dropLast(1)) {
+                        game.setCellValue(cell, cell.solution, true)
+                    }
+                    game.state = SudokuGame.GAME_STATE_PLAYING
+                    game.playingDuration = 600_000L + n
+                    game.lastPlayed = 1_710_000_000_000L + n
+                    historyChars += game.commandStack.serialize().length
+                    repository.updatePuzzle(game)
+                }
+            }
+            log("Long undo history: %d KB per puzzle".format(historyChars / longHistoryIds.size / 1024))
 
             // 3. Export exactly as the app does: chunked sequence streamed into a buffered file writer.
             heap.phase("export") {
@@ -154,7 +180,7 @@ class LargeFolderExportImportDeviceTest {
                 assertEquals(total.toLong(), freshRepository.countPuzzlesForFolder(restoredFolder.id))
                 val restoredInProgress = freshRepository.getPuzzlesForFolderSequence(restoredFolder.id)
                     .count { it.state == SudokuGame.GAME_STATE_PLAYING }
-                assertEquals(inProgressIds.size, restoredInProgress)
+                assertEquals(inProgressIds.size + longHistoryIds.size, restoredInProgress)
             } finally {
                 freshDriver.close()
             }

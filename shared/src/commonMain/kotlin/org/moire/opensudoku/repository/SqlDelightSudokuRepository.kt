@@ -410,13 +410,15 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         val chunkSize = 500
 
         source.usePuzzles { puzzles ->
-            for (chunk in puzzles.chunked(chunkSize)) {
+            // Puzzles are pulled one by one: a list of parsed puzzles with long command stacks can exceed the heap (issue #264).
+            val iterator = puzzles.iterator()
+            while (iterator.hasNext()) {
                 if (isCancelled()) {
                     cancelled = true
                     break
                 }
                 database.transaction {
-                    for (puzzle in chunk) {
+                    for (puzzle in iterator.asSequence().take(chunkSize)) {
                         if (isCancelled()) {
                             cancelled = true
                             break
