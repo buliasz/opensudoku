@@ -564,7 +564,7 @@
     <string name="secondary_marks_corners_first">角落优先</string>
     <string name="secondary_pencil_marks_disabled">禁用了辅助铅笔记号（仅单记号）</string>
     <string name="gameplay_highlighting">游戏特色和突出显示</string>
-    <string name="difficulty_rating_details">创建并显示难度等级</string>
+    <string name="difficulty_rating_details">评估并显示难度等级</string>
     <string name="rating_score">等级分</string>
     <string name="clean_open_source_sudoku">干净、开源的数独游戏</string>
     <string name="sound_on">声音：开</string>
