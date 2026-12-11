@@ -648,7 +648,7 @@
     <string name="secondary_marks_positional_summary">Zusatz-Kandidaten an festen Positionen entlang der Zellränder platzieren</string>
     <string name="secondary_marks_corners_first_summary">Zuerst die Ecken füllen, dann zur Mitte hin</string>
     <string name="gameplay_highlighting">Spiel &amp; Hervorhebung</string>
-    <string name="difficulty_rating_details">Schierigkeitsbewertung erstellen und anzeigen</string>
+    <string name="difficulty_rating_details">Schwierigkeitsbewertung ermitteln und anzeigen</string>
     <string name="rating_score">Bewertungszahl</string>
     <string name="clean_open_source_sudoku">Schlichtes Open-Source-Sudoku</string>
     <string name="target_folder_defined_in_file_desc">Die Rätsel werden in die in der Datei angegebenen Ordner importiert.</string>

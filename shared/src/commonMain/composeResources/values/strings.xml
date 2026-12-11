@@ -722,7 +722,7 @@
     <string name="secondary_marks_positional_summary">Place secondary pencil marks in predefined positions along the cell edges</string>
     <string name="secondary_marks_corners_first_summary">Fill the corners first, then move toward the center</string>
     <string name="gameplay_highlighting">Gameplay &amp; Highlighting</string>
-    <string name="difficulty_rating_details">Create and show Difficulty Rating</string>
+    <string name="difficulty_rating_details">Assess and show Difficulty Rating</string>
     <string name="rating_score">Rating Score</string>
     <string name="clean_open_source_sudoku">Clean, open-source Sudoku</string>
     <string name="sound_effects">Sound Effects</string>
