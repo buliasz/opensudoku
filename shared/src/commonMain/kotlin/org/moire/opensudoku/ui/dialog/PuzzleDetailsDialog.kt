@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -78,6 +80,7 @@ import opensudoku.shared.generated.resources.copied
 import opensudoku.shared.generated.resources.add_note
 import opensudoku.shared.generated.resources.edit
 import opensudoku.shared.generated.resources.completed_progress_value
+import org.moire.opensudoku.game.nextstep.StrategyIds
 
 @Composable
 fun PuzzleDetailsDialog(
@@ -149,7 +152,10 @@ fun PuzzleDetailsDialog(
         },
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp)
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 InfoRow(
@@ -178,17 +184,6 @@ fun PuzzleDetailsDialog(
                 InfoRow(label = stringResource(Res.string.hints_used), value = "${game.hintUsage ?: 0}")
                 if (hasCheckpoint) {
                     InfoRow(label = stringResource(Res.string.checkpoint), value = stringResource(Res.string.active_status) + " 🔖")
-                }
-                if (game.ratingLevel > 0) {
-                    val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
-                    InfoRow(
-                        label = stringResource(Res.string.difficulty_rating),
-                        value = stringResource(
-                            Res.string.rating_level_value,
-                            levelEnum.getStrategyLevelName(rememberLocalizedSolverStringResolver()),
-                            game.ratingValue
-                        )
-                    )
                 }
                 InfoRow(
                     label = "SUID",
@@ -234,6 +229,26 @@ fun PuzzleDetailsDialog(
                         )
                     }
                 }
+                // show Rating
+                if (game.ratingLevel > 0) {
+                    val myStringResolver = rememberLocalizedSolverStringResolver()
+                    val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
+                    var msg = stringResource( Res.string.rating_level_value,
+                        levelEnum.getStrategyLevelName(myStringResolver)
+                        ,game.ratingValue )
+                    if (game.ratingVersion < StrategyIds.RATING_VERSION) {
+                        msg += "  🚫"
+                    }
+                    InfoRow( label = stringResource(Res.string.difficulty_rating),value = msg )
+                    if (game.ratingStrategies.isNotEmpty()) {
+                        msg = ""
+                        for((key, value) in game.ratingStrategies) {
+                            if ( msg.isNotEmpty() ) msg += "\n"
+                            msg += "$value * ${key.getStrategyName(myStringResolver)}"
+                        }
+                        InfoRowSingleColumn( value = msg )
+                    }
+                }
             }
         },
         confirmButton = {
@@ -275,6 +290,23 @@ private fun InfoRow(
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             color = if (onClick != null) colors.activeModeBackground else colors.keypadButtonContent
+        )
+    }
+}
+
+@Composable
+private fun InfoRowSingleColumn( value: String ) {
+    val colors = LocalSudokuColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.Top
+    ) {
+        Text(
+            text = value,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.keypadButtonContent
         )
     }
 }
