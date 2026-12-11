@@ -564,7 +564,7 @@
     <string name="secondary_marks_corners_first">角落优先</string>
     <string name="secondary_pencil_marks_disabled">禁用了辅助铅笔记号（仅单记号）</string>
     <string name="gameplay_highlighting">游戏特色和突出显示</string>
-    <string name="difficulty_rating_details">难度等级详情</string>
+    <string name="difficulty_rating_details">创建并显示难度等级</string>
     <string name="rating_score">等级分</string>
     <string name="clean_open_source_sudoku">干净、开源的数独游戏</string>
     <string name="sound_on">声音：开</string>
@@ -685,7 +685,7 @@
     <string name="mistakes">错误</string>
     <string name="hints_used">已用提示</string>
     <string name="checkpoint">检查点</string>
-    <string name="difficulty_rating">难度评级</string>
+    <string name="difficulty_rating">难度</string>
     <string name="puzzle_difficulty_rating">谜题难度评级</string>
     <string name="analyzing_solving_strategies">正在分析解题策略…</string>
     <string name="unable_to_rate_puzzle">无法评级此谜题</string>
@@ -761,8 +761,8 @@
     <string name="playing_time_fastest">游戏时长（最短）</string>
     <string name="playing_time_longest">游戏时长（最长）</string>
     <string name="recently_played">最近游玩</string>
-    <string name="difficulty_rating_highest_first">难度评级（从高到低）</string>
-    <string name="difficulty_rating_lowest_first">难度评级（从低到高）</string>
+    <string name="difficulty_rating_highest_first">难度（从高到低）</string>
+    <string name="difficulty_rating_lowest_first">难度（从低到高）</string>
     <string name="solved_puzzles_first">已解决的谜题优先</string>
     <string name="unsolved_puzzles_first">未解决的谜题优先</string>
     <string name="export_folder_puzzles">导出文件夹中的谜题</string>
@@ -1024,7 +1024,7 @@
     <string name="theme_paper_dark">深色墙纸</string>
     <string name="theme_graph_paper_dark">深色图纸</string>
     <string name="theme_high_contrast_dark">深色高对比度</string>
-    <string name="changes_in_v5_0_4">- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 带链接可视化的新的动态强制链回退提示策略 [Bart Uliasz]\n- 增强谜题导入和导出功能，每次导入可进行策略选择和难度评级[Bart Uliasz, Rainer Popella]\n- UI/UX 改进 : 方形键盘布局、横向标题布局和返回堆栈游戏玩法保留 [Bart Uliasz]\n- 键盘互动，简化大文件夹导出，内存优化，稳定性修复 [Bart Uliasz]\n- 翻译更新 [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_4">- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 带链接可视化的新的动态强制链回退提示策略 [Bart Uliasz]\n- 增强谜题导入和导出功能，每次导入可进行策略选择和难度评级[Bart Uliasz, Rainer Popella]\n- UI/UX 改进 : 方形键盘布局、横向标题布局和返回堆栈游戏玩法保留 [Bart Uliasz]\n- 键盘互动，简化大文件夹导出，内存优化，稳定性修复 [Bart Uliasz]\n- 大量 bug 修复 [Bart Uliasz]\n- 翻译更新 [[Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts">冲突</string>
     <string name="highlight_wrong_values_conflicts_summary">仅限在同一行、列或宫中重复数字的数值</string>
     <string name="tutorial_explore_features">还有更多功能等你发现，游戏的许多方面都可以在设置中按你的喜好调整。祝你探索愉快！</string>
