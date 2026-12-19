@@ -234,6 +234,7 @@ fun OpenSudokuPlayScreen(
     screenBorderSize: Int = 0,
     defaultHintLevel: HintLevels = HintLevels.LEVEL1,
     isCellColoringEnabled: Boolean = true,
+    isSecondaryColoringEnabled: Boolean = false,
     highlightCompletedValues: Boolean = true,
     selectedFont: String = "123456789",
     doubleMarksMode: DoubleMarksMode = DoubleMarksMode.SINGLE,
@@ -875,6 +876,7 @@ fun OpenSudokuPlayScreen(
                         PlayBoardView(
                             gameState = gameState,
                             isCellColoringEnabled = isCellColoringEnabled,
+                            isSecondaryColoringEnabled = isSecondaryColoringEnabled,
                             isHapticFeedbackEnabled = isHapticFeedbackEnabled,
                             platformFeedback = platformFeedback,
                             selectedFont = selectedFont,
@@ -925,6 +927,7 @@ fun OpenSudokuPlayScreen(
                     PlayBoardView(
                         gameState = gameState,
                         isCellColoringEnabled = isCellColoringEnabled,
+                        isSecondaryColoringEnabled = isSecondaryColoringEnabled,
                         isHapticFeedbackEnabled = isHapticFeedbackEnabled,
                         platformFeedback = platformFeedback,
                         selectedFont = selectedFont,
@@ -1578,6 +1581,7 @@ fun OpenSudokuPlayScreen(
 private fun PlayBoardView(
     gameState: SudokuGameState,
     isCellColoringEnabled: Boolean,
+    isSecondaryColoringEnabled: Boolean = false,
     isHapticFeedbackEnabled: Boolean,
     platformFeedback: org.moire.opensudoku.platform.PlatformFeedback,
     selectedFont: String = "123456789",
@@ -1613,6 +1617,7 @@ private fun PlayBoardView(
                 selectedCol = gameState.selectedCol,
                 highlightedValue = gameState.highlightedValue,
                 isBackgroundColorEnabled = isCellColoringEnabled,
+                isSecondaryColoringEnabled = isSecondaryColoringEnabled,
                 doubleMarksMode = doubleMarksMode,
                 sameValueHighlightMode = sameValueHighlightMode,
                 selectedFont = selectedFont,

@@ -147,6 +147,8 @@ import opensudoku.shared.generated.resources.popup_pop_up_on_cell_tap
 import opensudoku.shared.generated.resources.prevent_screen_timeout_while_playing_a_puzzle
 import opensudoku.shared.generated.resources.scan_puzzle_with_camera
 import opensudoku.shared.generated.resources.screen_border_inset
+import opensudoku.shared.generated.resources.secondary_coloring
+import opensudoku.shared.generated.resources.secondary_coloring_summary
 import opensudoku.shared.generated.resources.secondary_marks_corners_first
 import opensudoku.shared.generated.resources.secondary_marks_off
 import opensudoku.shared.generated.resources.secondary_marks_positional
@@ -324,6 +326,9 @@ fun SettingsScreen(
     }
     var isCellColoringEnabled by remember {
         mutableStateOf(settingsRepository?.isBackgroundColorEnabled ?: true)
+    }
+    var isSecondaryColoringEnabled by remember {
+        mutableStateOf(settingsRepository?.isSecondaryColoringEnabled ?: false)
     }
     var importStrategy by remember {
         mutableStateOf(settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES)
@@ -656,6 +661,20 @@ fun SettingsScreen(
                     onCheckedChange = { checked ->
                         isCellColoringEnabled = checked
                         settingsRepository?.isBackgroundColorEnabled = checked
+                        onSettingsChanged()
+                    }
+                )
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = stringResource(Res.string.secondary_coloring),
+                    subtitle = stringResource(Res.string.secondary_coloring_summary),
+                    checked = isSecondaryColoringEnabled,
+                    enabled = isCellColoringEnabled,
+                    onCheckedChange = { checked ->
+                        isSecondaryColoringEnabled = checked
+                        settingsRepository?.isSecondaryColoringEnabled = checked
                         onSettingsChanged()
                     }
                 )

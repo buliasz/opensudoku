@@ -658,6 +658,8 @@ zatrit
     <string name="tap_safety_zone_smart_summary">Like Dead Zone, but a value still goes into the tapped cell or its nearest neighbor if that cell has it as a pencil mark.</string>
     <string name="cell_background_coloring">Cell Background Coloring</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Enable 9-color pastel palette for cell marking and advanced solving techniques</string>
+    <string name="secondary_coloring">Secondary Coloring</string>
+    <string name="secondary_coloring_summary">Enable secondary coloring mode when cell background coloring is on</string>
     <string name="default_input_method">Default Input Method</string>
     <string name="cell_first_select_on_cell_tap">Cell-First (Select on cell tap)</string>
     <string name="select_cell_first_then_choose_digit_from_keypad">Select cell first, then choose digit from keypad</string>

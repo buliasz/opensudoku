@@ -62,6 +62,7 @@ class GameSettingsRepositoryTest {
         repository.digitCountMode shouldBe DigitCountMode.OFF
         repository.doubleMarksMode shouldBe DoubleMarksMode.SINGLE
         repository.isBackgroundColorEnabled shouldBe false
+        repository.isSecondaryColoringEnabled shouldBe false
         repository.isShowHints shouldBe true
         repository.isShowPuzzleListOnStartup shouldBe false
         repository.keepScreenOn shouldBe true
@@ -106,6 +107,10 @@ class GameSettingsRepositoryTest {
         repository.hasSeenLongTapTutorial = true
         repository.hasSeenLongTapTutorial shouldBe true
         GameSettingsRepository(mapSettings).hasSeenLongTapTutorial shouldBe true
+
+        repository.isSecondaryColoringEnabled = true
+        repository.isSecondaryColoringEnabled shouldBe true
+        GameSettingsRepository(mapSettings).isSecondaryColoringEnabled shouldBe true
     }
 
     @Test

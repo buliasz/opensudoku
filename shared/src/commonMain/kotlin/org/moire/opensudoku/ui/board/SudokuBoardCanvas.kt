@@ -53,6 +53,8 @@ import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
+import org.moire.opensudoku.ui.theme.calculateContrastRatio
+import org.moire.opensudoku.ui.theme.getContrastingContentColor
 
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.LocalGameSettingsRepository
@@ -123,6 +125,7 @@ fun SudokuBoardCanvas(
     highlightInvalidPencilMarks: Boolean = false,
     isEvenBoxColoringEnabled: Boolean = true,
     isBackgroundColorEnabled: Boolean = true,
+    isSecondaryColoringEnabled: Boolean = false,
     blinkingDigit: Int = 0,
     isStrategyHighlightActive: Boolean = false,
     activeHintCandidates: Map<Pair<Int, Int>, Set<Int>> = emptyMap(),
@@ -149,6 +152,7 @@ fun SudokuBoardCanvas(
     val effectiveHighlightTouchedCell = if (isStrategyHighlightActive) false else highlightTouchedCell
     val effectiveHighlightWrongValues = if (isStrategyHighlightActive) WrongValueHighlightMode.OFF else highlightWrongValues
     val effectiveIsBackgroundColorEnabled = if (isStrategyHighlightActive) false else isBackgroundColorEnabled
+    val effectiveIsSecondaryColoringEnabled = effectiveIsBackgroundColorEnabled && isSecondaryColoringEnabled
     val effectiveHighlightInvalidPencilMarks = if (isStrategyHighlightActive) false else highlightInvalidPencilMarks
     val effectiveBlinkingDigit = if (isStrategyHighlightActive) 0 else blinkingDigit
 
@@ -280,13 +284,24 @@ fun SudokuBoardCanvas(
 
                 // Draw cell value
                 if (cell.value != 0 && (effectiveBlinkingDigit == 0 || cell.value != effectiveBlinkingDigit)) {
+                    val valueTextColor = if (
+                        effectiveIsSecondaryColoringEnabled &&
+                        !isHintError &&
+                        !isInvalid &&
+                        !isTouched &&
+                        isSameValue
+                    ) {
+                        getCellTintColor(cell.value, colors.isDark, settingsRepo) ?: cellColors.valueText
+                    } else {
+                        cellColors.valueText
+                    }
                     val fontWeight = if (!cell.isEditable) FontWeight.SemiBold else FontWeight.Normal
 
                     val textLayout = textMeasurer.measure(
                         text = formatSudokuDigit(cell.value, selectedFont),
                         style = TextStyle(
                             fontSize = mainTextSizeSp,
-                            color = cellColors.valueText,
+                            color = valueTextColor,
                             fontWeight = fontWeight
                         )
                     )
@@ -313,6 +328,8 @@ fun SudokuBoardCanvas(
                         highlightInvalidPencilMarks = effectiveHighlightInvalidPencilMarks,
                         candidateMarks = activeHintCandidates[row to col],
                         isStrategyHighlightActive = isStrategyHighlightActive,
+                        isSecondaryColoringEnabled = effectiveIsSecondaryColoringEnabled,
+                        settingsRepo = settingsRepo,
                         markTextSizeSp = markTextSizeSp,
                         colors = colors,
                         markTextColor = cellColors.markText,
@@ -688,6 +705,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     highlightInvalidPencilMarks: Boolean,
     candidateMarks: Set<Int>?,
     isStrategyHighlightActive: Boolean,
+    isSecondaryColoringEnabled: Boolean,
+    settingsRepo: GameSettingsRepository?,
     markTextSizeSp: androidx.compose.ui.unit.TextUnit,
     colors: SudokuColorScheme,
     markTextColor: Color,
@@ -733,8 +752,13 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                     center = offset
                 )
             } else if (isHighlighted) {
+                val highlightCircleColor = if (isSecondaryColoringEnabled) {
+                    getCellTintColor(value, colors.isDark, settingsRepo) ?: colors.pencilMarksBackground
+                } else {
+                    colors.pencilMarksBackground
+                }
                 drawCircle(
-                    color = colors.pencilMarksBackground,
+                    color = highlightCircleColor,
                     radius = circleRadius,
                     center = offset
                 )
@@ -809,8 +833,14 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                         center = offset
                     )
                 } else if (isHighlighted) {
+                    val highlightCircleColor = if (isSecondaryColoringEnabled) {
+                        getCellTintColor(value, colors.isDark, settingsRepo) ?: colors.pencilMarksBackground
+                    } else {
+                        colors.pencilMarksBackground
+                    }
+
                     drawCircle(
-                        color = colors.pencilMarksBackground,
+                        color = highlightCircleColor,
                         radius = circleRadius,
                         center = offset
                     )
@@ -890,9 +920,15 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                         cell.sector?.contains(value) == true
                 )
 
+                val highlightCircleColor = if (isSecondaryColoringEnabled) {
+                    getCellTintColor(value, colors.isDark, settingsRepo) ?: colors.pencilMarksBackground
+                } else {
+                    colors.pencilMarksBackground
+                }
+
                 if (isHighlighted) {
                     drawCircle(
-                        color = colors.pencilMarksBackground,
+                        color = highlightCircleColor,
                         radius = circleRadius,
                         center = offset
                     )
@@ -907,7 +943,14 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 val textColor = when {
                     isInvalid -> colors.textInvalid
-                    isHighlighted -> colors.textMarkHighlighted
+                    isHighlighted -> if (
+                        isSecondaryColoringEnabled &&
+                        calculateContrastRatio(colors.textMarkHighlighted, highlightCircleColor) < 3.0f
+                    ) {
+                        getContrastingContentColor(highlightCircleColor)
+                    } else {
+                        colors.textMarkHighlighted
+                    }
                     else -> markTextColor
                 }
 

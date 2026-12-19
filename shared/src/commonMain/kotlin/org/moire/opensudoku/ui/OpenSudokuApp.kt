@@ -1284,6 +1284,7 @@ private fun PlayScreenContainer(
     val screenBorderSize = settingsRepository?.screenBorderSize ?: 0
     val defaultHintLevel = settingsRepository?.defaultHintLevel ?: org.moire.opensudoku.game.nextstep.HintLevels.LEVEL1
     val isCellColoringEnabled = settingsRepository?.isBackgroundColorEnabled ?: true
+    val isSecondaryColoringEnabled = settingsRepository?.isSecondaryColoringEnabled ?: false
     val highlightCompletedValues = settingsRepository?.isHighlightCompletedValues ?: true
     val selectedFont = settingsRepository?.selectedFont ?: "123456789"
     val doubleMarksMode = settingsRepository?.doubleMarksMode ?: org.moire.opensudoku.gui.settings.DoubleMarksMode.SINGLE
@@ -1307,6 +1308,7 @@ private fun PlayScreenContainer(
         screenBorderSize = screenBorderSize,
         defaultHintLevel = defaultHintLevel,
         isCellColoringEnabled = isCellColoringEnabled,
+        isSecondaryColoringEnabled = isSecondaryColoringEnabled,
         highlightCompletedValues = highlightCompletedValues,
         selectedFont = selectedFont,
         doubleMarksMode = doubleMarksMode,

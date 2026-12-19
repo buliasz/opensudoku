@@ -81,6 +81,7 @@ const val IM_INSERT_ON_TAP_ENABLED = "insert_on_tap"
 const val IM_SELECT_ON_TAP_ENABLED = "select_on_tap"
 const val HIGHLIGHT_SIMILAR = "highlight_similar"
 const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
+const val SECONDARY_COLORING_ENABLED = "secondary_coloring_enabled"
 const val SHOW_HINTS = "show_hints"
 const val SCAN_PUZZLE_ENABLED = "scan_puzzle_enabled"
 const val LIGHT_THEME_KEY = "light_theme"
@@ -382,6 +383,10 @@ class GameSettingsRepository(val settings: Settings) {
     var isBackgroundColorEnabled: Boolean
         get() = settings.getBoolean(BACKGROUND_COLOR_ENABLED, false)
         set(value) = settings.putBoolean(BACKGROUND_COLOR_ENABLED, value)
+
+    var isSecondaryColoringEnabled: Boolean
+        get() = settings.getBoolean(SECONDARY_COLORING_ENABLED, false)
+        set(value) = settings.putBoolean(SECONDARY_COLORING_ENABLED, value)
 
     /** Experimental: scanning a printed puzzle with the camera. */
     var isScanPuzzleEnabled: Boolean
